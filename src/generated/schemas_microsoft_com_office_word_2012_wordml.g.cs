@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
@@ -15,141 +17,109 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2013.Word;
 
+file static class Ns
+{
+    public const string w = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    public const string w15 = "http://schemas.microsoft.com/office/word/2012/wordml";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:color.</para>
+/// <para>The w15:color element.</para>
 /// </summary>
 public partial class Color : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "color"), new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Color"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "color"), new(Ns.w, "CT_Color"));
 
-    /// <summary>Run Content Color. Represents w:val in the schema: xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Run Content Color. Represents w:val in the schema</summary>
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Run Content Theme Color. Represents w:themeColor in the schema: xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main</summary>
-    public EnumValue<OfficeOpenXml.Wordprocessing.ThemeColorValues>? ThemeColor
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Wordprocessing.ThemeColorValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Run Content Theme Color. Represents w:themeColor in the schema</summary>
+    public EnumValue<OfficeOpenXml.Wordprocessing.ThemeColorValues>? ThemeColor { get => GetAttribute<EnumValue<OfficeOpenXml.Wordprocessing.ThemeColorValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Run Content Theme Color Tint. Represents w:themeTint in the schema: xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main</summary>
-    public StringValue? ThemeTint
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Run Content Theme Color Tint. Represents w:themeTint in the schema</summary>
+    public StringValue? ThemeTint { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Run Content Theme Color Shade. Represents w:themeShade in the schema: xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main</summary>
-    public StringValue? ThemeShade
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Run Content Theme Color Shade. Represents w:themeShade in the schema</summary>
+    public StringValue? ThemeShade { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<Color>()
-            .AddAttribute("w:val", _ => _.Val, _ =>
+        builder.AddAttribute<StringValue>("w:val", nameof(Val), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddUnion(union =>
             {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<EnumValue<OfficeOpenXml.Wordprocessing.AutomaticColorValues>>(EnumValidator.Instance);
-                    union.AddValidator<HexBinaryValue>(new StringValidator() { Length = (3L) });
-                });
-            })
-            .AddAttribute("w:themeColor", _ => _.ThemeColor)
-            .AddAttribute("w:themeTint", _ => _.ThemeTint, _ => _.AddValidator(new StringValidator() { Pattern = ("[0-9a-fA-F]*"), MinLength = (1L), MaxLength = (2L) }))
-            .AddAttribute("w:themeShade", _ => _.ThemeShade, _ => _.AddValidator(new StringValidator() { Pattern = ("[0-9a-fA-F]*"), MinLength = (1L), MaxLength = (2L) }));
+                union.AddValidator<EnumValue<OfficeOpenXml.Wordprocessing.AutomaticColorValues>>(EnumValidator.Instance);
+                union.AddValidator<HexBinaryValue>(new StringValidator() { Length = (3L) });
+            });
+        });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Wordprocessing.ThemeColorValues>>("w:themeColor", nameof(ThemeColor));
+        builder.AddAttribute<StringValue>("w:themeTint", nameof(ThemeTint), new StringValidator() { Pattern = ("[0-9a-fA-F]*"), MinLength = (1L), MaxLength = (2L) });
+        builder.AddAttribute<StringValue>("w:themeShade", nameof(ThemeShade), new StringValidator() { Pattern = ("[0-9a-fA-F]*"), MinLength = (1L), MaxLength = (2L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Color>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:dataBinding.</para>
+/// <para>The w15:dataBinding element.</para>
 /// </summary>
 public partial class DataBinding : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "dataBinding"), new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_DataBinding"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "dataBinding"), new(Ns.w, "CT_DataBinding"));
 
-    /// <summary>XML Namespace Prefix Mappings. Represents w:prefixMappings in the schema: xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main</summary>
-    public StringValue? PrefixMappings
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>XML Namespace Prefix Mappings. Represents w:prefixMappings in the schema</summary>
+    public StringValue? PrefixMappings { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents w:xpath in the schema: xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main</summary>
-    public StringValue? XPath
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents w:xpath in the schema</summary>
+    public StringValue? XPath { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Custom XML Data Storage ID. Represents w:storeItemID in the schema: xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main</summary>
-    public StringValue? StoreItemId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Custom XML Data Storage ID. Represents w:storeItemID in the schema</summary>
+    public StringValue? StoreItemId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<DataBinding>()
-            .AddAttribute("w:prefixMappings", _ => _.PrefixMappings)
-            .AddAttribute("w:xpath", _ => _.XPath, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("w:storeItemID", _ => _.StoreItemId, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("w:prefixMappings", nameof(PrefixMappings));
+        builder.AddAttribute<StringValue>("w:xpath", nameof(XPath), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("w:storeItemID", nameof(StoreItemId), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataBinding>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:appearance.</para>
+/// <para>The w15:appearance element.</para>
 /// </summary>
 public partial class Appearance : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "appearance"), new("http://schemas.microsoft.com/office/word/2012/wordml", "CT_SdtAppearance"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "appearance"), new(Ns.w15, "CT_SdtAppearance"));
 
-    /// <summary>Only available in Office 2013 and later. Represents w15:val in the schema: xmlns:w15=http://schemas.microsoft.com/office/word/2012/wordml</summary>
-    public EnumValue<SdtAppearance>? Val
-    {
-        get => GetAttribute<EnumValue<SdtAppearance>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2013 and later. Represents w15:val in the schema</summary>
+    public EnumValue<SdtAppearance>? Val { get => GetAttribute<EnumValue<SdtAppearance>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<Appearance>()
-            .AddAttribute("w15:val", _ => _.Val, _ => _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013)));
+        builder.AddAttribute<EnumValue<SdtAppearance>>("w15:val", nameof(Val), new OfficeVersionValidator(FileFormatVersions.Office2013));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Appearance>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:commentsEx.</para>
+/// <para>The w15:commentsEx element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -159,23 +129,15 @@ public partial class Appearance : OpenXmlLeafElement
 /// </remarks>
 public partial class CommentsEx : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "commentsEx"), new("http://schemas.microsoft.com/office/word/2012/wordml", "CT_CommentsEx"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "commentsEx"), new(Ns.w15, "CT_CommentsEx"));
 
-    public CommentsEx()
-    {
-    }
+    public CommentsEx() { }
 
-    public CommentsEx(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CommentsEx(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CommentsEx(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CommentsEx(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CommentsEx(string outerXml) : base(outerXml)
-    {
-    }
+    public CommentsEx(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -183,50 +145,35 @@ public partial class CommentsEx : OpenXmlPartRootElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddChild(CommentEx.ElementType, static () => new CommentEx());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(CommentEx.ElementType, 0, 0, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(CommentEx.ElementType, 0, 0, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentsEx>(deep);
 
-    internal CommentsEx(WordprocessingCommentsExPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal CommentsEx(WordprocessingCommentsExPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the WordprocessingCommentsExPart
-    /// </summary>
+    /// <summary>Loads the DOM from the WordprocessingCommentsExPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(WordprocessingCommentsExPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the WordprocessingCommentsExPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the WordprocessingCommentsExPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(WordprocessingCommentsExPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the WordprocessingCommentsExPart associated with this element.
-    /// </summary>
-    public WordprocessingCommentsExPart? WordprocessingCommentsExPart
-    {
-        get => OpenXmlPart as WordprocessingCommentsExPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the WordprocessingCommentsExPart associated with this element.</summary>
+    public WordprocessingCommentsExPart? WordprocessingCommentsExPart { get => OpenXmlPart as WordprocessingCommentsExPart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:people.</para>
+/// <para>The w15:people element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -236,23 +183,15 @@ public partial class CommentsEx : OpenXmlPartRootElement
 /// </remarks>
 public partial class People : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "people"), new("http://schemas.microsoft.com/office/word/2012/wordml", "CT_People"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "people"), new(Ns.w15, "CT_People"));
 
-    public People()
-    {
-    }
+    public People() { }
 
-    public People(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public People(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public People(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public People(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public People(string outerXml) : base(outerXml)
-    {
-    }
+    public People(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -260,77 +199,54 @@ public partial class People : OpenXmlPartRootElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddChild(Person.ElementType, static () => new Person());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Person.ElementType, 0, 0, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Person.ElementType, 0, 0, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<People>(deep);
 
-    internal People(WordprocessingPeoplePart ownerPart) : base(ownerPart)
-    {
-    }
+    internal People(WordprocessingPeoplePart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the WordprocessingPeoplePart
-    /// </summary>
+    /// <summary>Loads the DOM from the WordprocessingPeoplePart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(WordprocessingPeoplePart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the WordprocessingPeoplePart.
-    /// </summary>
+    /// <summary>Saves the DOM into the WordprocessingPeoplePart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(WordprocessingPeoplePart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the WordprocessingPeoplePart associated with this element.
-    /// </summary>
-    public WordprocessingPeoplePart? WordprocessingPeoplePart
-    {
-        get => OpenXmlPart as WordprocessingPeoplePart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the WordprocessingPeoplePart associated with this element.</summary>
+    public WordprocessingPeoplePart? WordprocessingPeoplePart { get => OpenXmlPart as WordprocessingPeoplePart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:repeatingSection.</para>
+/// <para>The w15:repeatingSection element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Word.DoNotAllowInsertDeleteSection" /> <c>&lt;w15:doNotAllowInsertDeleteSection></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Word.SectionTitle" /> <c>&lt;w15:sectionTitle></c></item>
+///   <item><see cref="Office2013.Word.DoNotAllowInsertDeleteSection" /> <c>&lt;w15:doNotAllowInsertDeleteSection></c></item>
+///   <item><see cref="Office2013.Word.SectionTitle" /> <c>&lt;w15:sectionTitle></c></item>
 /// </list>
 /// </remarks>
 public partial class SdtRepeatedSection : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "repeatingSection"), new("http://schemas.microsoft.com/office/word/2012/wordml", "CT_SdtRepeatedSection"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "repeatingSection"), new(Ns.w15, "CT_SdtRepeatedSection"));
 
-    public SdtRepeatedSection()
-    {
-    }
+    public SdtRepeatedSection() { }
 
-    public SdtRepeatedSection(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SdtRepeatedSection(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SdtRepeatedSection(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SdtRepeatedSection(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SdtRepeatedSection(string outerXml) : base(outerXml)
-    {
-    }
+    public SdtRepeatedSection(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -339,38 +255,27 @@ public partial class SdtRepeatedSection : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddChild(DoNotAllowInsertDeleteSection.ElementType, static () => new DoNotAllowInsertDeleteSection());
         builder.AddChild(SectionTitle.ElementType, static () => new SectionTitle());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(SectionTitle.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(DoNotAllowInsertDeleteSection.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SectionTitle.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(DoNotAllowInsertDeleteSection.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <summary>Represents w15:sectionTitle. xmlns:w15 = http://schemas.microsoft.com/office/word/2012/wordml</summary>
-    public SectionTitle? SectionTitle
-    {
-        get => GetElement(SectionTitle.ElementType) as SectionTitle;
-        set => SetElement(value, SectionTitle.ElementType);
-    }
+    /// <summary>Represents w15:sectionTitle</summary>
+    public SectionTitle? SectionTitle { get => GetElement(SectionTitle.ElementType) as SectionTitle; set => SetElement(value, SectionTitle.ElementType); }
 
-    /// <summary>Represents w15:doNotAllowInsertDeleteSection. xmlns:w15 = http://schemas.microsoft.com/office/word/2012/wordml</summary>
-    public DoNotAllowInsertDeleteSection? DoNotAllowInsertDeleteSection
-    {
-        get => GetElement(DoNotAllowInsertDeleteSection.ElementType) as DoNotAllowInsertDeleteSection;
-        set => SetElement(value, DoNotAllowInsertDeleteSection.ElementType);
-    }
+    /// <summary>Represents w15:doNotAllowInsertDeleteSection</summary>
+    public DoNotAllowInsertDeleteSection? DoNotAllowInsertDeleteSection { get => GetElement(DoNotAllowInsertDeleteSection.ElementType) as DoNotAllowInsertDeleteSection; set => SetElement(value, DoNotAllowInsertDeleteSection.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SdtRepeatedSection>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:repeatingSectionItem.</para>
+/// <para>The w15:repeatingSectionItem element.</para>
 /// </summary>
 public partial class SdtRepeatedSectionItem : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "repeatingSectionItem"), new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_Empty"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "repeatingSectionItem"), new(Ns.w, "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -379,17 +284,16 @@ public partial class SdtRepeatedSectionItem : OpenXmlLeafElement
         builder.Availability = FileFormatVersions.Office2013;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SdtRepeatedSectionItem>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:chartTrackingRefBased.</para>
+/// <para>The w15:chartTrackingRefBased element.</para>
 /// </summary>
 public partial class ChartTrackingRefBased : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "chartTrackingRefBased"), new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "chartTrackingRefBased"), new(Ns.w, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -398,17 +302,16 @@ public partial class ChartTrackingRefBased : OnOffType
         builder.Availability = FileFormatVersions.Office2013;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ChartTrackingRefBased>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:collapsed.</para>
+/// <para>The w15:collapsed element.</para>
 /// </summary>
 public partial class DefaultCollapsed : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "collapsed"), new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "collapsed"), new(Ns.w, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -417,17 +320,16 @@ public partial class DefaultCollapsed : OnOffType
         builder.Availability = FileFormatVersions.Office2013;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DefaultCollapsed>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:webExtensionLinked.</para>
+/// <para>The w15:webExtensionLinked element.</para>
 /// </summary>
 public partial class WebExtensionLinked : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "webExtensionLinked"), new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "webExtensionLinked"), new(Ns.w, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -436,17 +338,16 @@ public partial class WebExtensionLinked : OnOffType
         builder.Availability = FileFormatVersions.Office2013;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WebExtensionLinked>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:webExtensionCreated.</para>
+/// <para>The w15:webExtensionCreated element.</para>
 /// </summary>
 public partial class WebExtensionCreated : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "webExtensionCreated"), new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "webExtensionCreated"), new(Ns.w, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -455,17 +356,16 @@ public partial class WebExtensionCreated : OnOffType
         builder.Availability = FileFormatVersions.Office2013;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WebExtensionCreated>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:doNotAllowInsertDeleteSection.</para>
+/// <para>The w15:doNotAllowInsertDeleteSection element.</para>
 /// </summary>
 public partial class DoNotAllowInsertDeleteSection : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "doNotAllowInsertDeleteSection"), new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "doNotAllowInsertDeleteSection"), new(Ns.w, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -474,180 +374,136 @@ public partial class DoNotAllowInsertDeleteSection : OnOffType
         builder.Availability = FileFormatVersions.Office2013;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DoNotAllowInsertDeleteSection>(deep);
 }
 
 public abstract partial class OnOffType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.w, "CT_OnOff"));
 
-    /// <summary>On/Off Value. Represents w:val in the schema: xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main</summary>
-    public OnOffValue? Val
-    {
-        get => GetAttribute<OnOffValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>On/Off Value. Represents w:val in the schema</summary>
+    public OnOffValue? Val { get => GetAttribute<OnOffValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<OnOffType>()
-            .AddAttribute("w:val", _ => _.Val);
+        builder.AddAttribute<OnOffValue>("w:val", nameof(Val));
     }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:docId.</para>
+/// <para>The w15:docId element.</para>
 /// </summary>
 public partial class PersistentDocumentId : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "docId"), new("http://schemas.microsoft.com/office/word/2012/wordml", "CT_Guid"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "docId"), new(Ns.w15, "CT_Guid"));
 
-    /// <summary>Only available in Office 2013 and later. Represents w15:val in the schema: xmlns:w15=http://schemas.microsoft.com/office/word/2012/wordml</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2013 and later. Represents w15:val in the schema</summary>
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<PersistentDocumentId>()
-            .AddAttribute("w15:val", _ => _.Val, _ =>
-            {
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013));
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            });
+        builder.AddAttribute<StringValue>("w15:val", nameof(Val), _ =>
+        {
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013));
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PersistentDocumentId>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:footnoteColumns.</para>
+/// <para>The w15:footnoteColumns element.</para>
 /// </summary>
 public partial class FootnoteColumns : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "footnoteColumns"), new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_DecimalNumber"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "footnoteColumns"), new(Ns.w, "CT_DecimalNumber"));
 
-    /// <summary>Decimal Number Value. Represents w:val in the schema: xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main</summary>
-    public Int32Value? Val
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Decimal Number Value. Represents w:val in the schema</summary>
+    public Int32Value? Val { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<FootnoteColumns>()
-            .AddAttribute("w:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<Int32Value>("w:val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FootnoteColumns>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:commentEx.</para>
+/// <para>The w15:commentEx element.</para>
 /// </summary>
 public partial class CommentEx : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "commentEx"), new("http://schemas.microsoft.com/office/word/2012/wordml", "CT_CommentEx"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "commentEx"), new(Ns.w15, "CT_CommentEx"));
 
-    /// <summary>Only available in Office 2013 and later. Represents w15:paraId in the schema: xmlns:w15=http://schemas.microsoft.com/office/word/2012/wordml</summary>
-    public HexBinaryValue? ParaId
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2013 and later. Represents w15:paraId in the schema</summary>
+    public HexBinaryValue? ParaId { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
-    /// <summary>Only available in Office 2013 and later. Represents w15:paraIdParent in the schema: xmlns:w15=http://schemas.microsoft.com/office/word/2012/wordml</summary>
-    public HexBinaryValue? ParaIdParent
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2013 and later. Represents w15:paraIdParent in the schema</summary>
+    public HexBinaryValue? ParaIdParent { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
-    /// <summary>Only available in Office 2013 and later. Represents w15:done in the schema: xmlns:w15=http://schemas.microsoft.com/office/word/2012/wordml</summary>
-    public OnOffValue? Done
-    {
-        get => GetAttribute<OnOffValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2013 and later. Represents w15:done in the schema</summary>
+    public OnOffValue? Done { get => GetAttribute<OnOffValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<CommentEx>()
-            .AddAttribute("w15:paraId", _ => _.ParaId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013));
-                _.AddValidator(new StringValidator() { Length = (4L) });
-            })
-            .AddAttribute("w15:paraIdParent", _ => _.ParaIdParent, _ =>
-            {
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013));
-                _.AddValidator(new StringValidator() { Length = (4L) });
-            })
-            .AddAttribute("w15:done", _ => _.Done, _ => _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013)));
+        builder.AddAttribute<HexBinaryValue>("w15:paraId", nameof(ParaId), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013));
+            _.AddValidator(new StringValidator() { Length = (4L) });
+        });
+        builder.AddAttribute<HexBinaryValue>("w15:paraIdParent", nameof(ParaIdParent), _ =>
+        {
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013));
+            _.AddValidator(new StringValidator() { Length = (4L) });
+        });
+        builder.AddAttribute<OnOffValue>("w15:done", nameof(Done), new OfficeVersionValidator(FileFormatVersions.Office2013));
         builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("w15:paraId"), @"[0-9a-fA-F]{8}") { Application = ApplicationType.Word, Version = FileFormatVersions.Office2013 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("w15:done"), 1, int.MaxValue) { Application = ApplicationType.Word, Version = FileFormatVersions.Office2013 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentEx>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:person.</para>
+/// <para>The w15:person element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Word.PresenceInfo" /> <c>&lt;w15:presenceInfo></c></item>
+///   <item><see cref="Office2013.Word.PresenceInfo" /> <c>&lt;w15:presenceInfo></c></item>
 /// </list>
 /// </remarks>
 public partial class Person : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "person"), new("http://schemas.microsoft.com/office/word/2012/wordml", "CT_Person"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "person"), new(Ns.w15, "CT_Person"));
 
-    public Person()
-    {
-    }
+    public Person() { }
 
-    public Person(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Person(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Person(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Person(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Person(string outerXml) : base(outerXml)
-    {
-    }
+    public Person(string outerXml) : base(outerXml) { }
 
-    /// <summary>Only available in Office 2013 and later. Represents w15:author in the schema: xmlns:w15=http://schemas.microsoft.com/office/word/2012/wordml</summary>
-    public StringValue? Author
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2013 and later. Represents w15:author in the schema</summary>
+    public StringValue? Author { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -655,100 +511,76 @@ public partial class Person : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddChild(PresenceInfo.ElementType, static () => new PresenceInfo());
-        builder.AddElement<Person>()
-            .AddAttribute("w15:author", _ => _.Author, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013));
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("w15:author", nameof(Author), _ =>
         {
-            new ElementParticle(PresenceInfo.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013));
+        });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(PresenceInfo.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <summary>Represents w15:presenceInfo. xmlns:w15 = http://schemas.microsoft.com/office/word/2012/wordml</summary>
-    public PresenceInfo? PresenceInfo
-    {
-        get => GetElement(PresenceInfo.ElementType) as PresenceInfo;
-        set => SetElement(value, PresenceInfo.ElementType);
-    }
+    /// <summary>Represents w15:presenceInfo</summary>
+    public PresenceInfo? PresenceInfo { get => GetElement(PresenceInfo.ElementType) as PresenceInfo; set => SetElement(value, PresenceInfo.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Person>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:presenceInfo.</para>
+/// <para>The w15:presenceInfo element.</para>
 /// </summary>
 public partial class PresenceInfo : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "presenceInfo"), new("http://schemas.microsoft.com/office/word/2012/wordml", "CT_PresenceInfo"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "presenceInfo"), new(Ns.w15, "CT_PresenceInfo"));
 
-    /// <summary>Only available in Office 2013 and later. Represents w15:providerId in the schema: xmlns:w15=http://schemas.microsoft.com/office/word/2012/wordml</summary>
-    public StringValue? ProviderId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2013 and later. Represents w15:providerId in the schema</summary>
+    public StringValue? ProviderId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Only available in Office 2013 and later. Represents w15:userId in the schema: xmlns:w15=http://schemas.microsoft.com/office/word/2012/wordml</summary>
-    public StringValue? UserId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2013 and later. Represents w15:userId in the schema</summary>
+    public StringValue? UserId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<PresenceInfo>()
-            .AddAttribute("w15:providerId", _ => _.ProviderId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013));
-            })
-            .AddAttribute("w15:userId", _ => _.UserId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013));
-            });
+        builder.AddAttribute<StringValue>("w15:providerId", nameof(ProviderId), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013));
+        });
+        builder.AddAttribute<StringValue>("w15:userId", nameof(UserId), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2013));
+        });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("w15:providerId"), 1, 100) { Application = ApplicationType.Word, Version = FileFormatVersions.Office2013 });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("w15:userId"), 1, 300) { Application = ApplicationType.Word, Version = FileFormatVersions.Office2013 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PresenceInfo>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w15:sectionTitle.</para>
+/// <para>The w15:sectionTitle element.</para>
 /// </summary>
 public partial class SectionTitle : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordml", "sectionTitle"), new("http://schemas.openxmlformats.org/wordprocessingml/2006/main", "CT_String"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w15, "sectionTitle"), new(Ns.w, "CT_String"));
 
-    /// <summary>String Value. Represents w:val in the schema: xmlns:w=http://schemas.openxmlformats.org/wordprocessingml/2006/main</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>String Value. Represents w:val in the schema</summary>
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<SectionTitle>()
-            .AddAttribute("w:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("w:val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SectionTitle>(deep);
 }
 
@@ -757,18 +589,11 @@ public readonly record struct SdtAppearance : IEnumValue, IEnumValueFactory<SdtA
     private readonly string? _value;
     public SdtAppearance(string value) => _value = value;
     SdtAppearance IEnumValueFactory<SdtAppearance>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "boundingBox" => true,
-        "tags" => true,
-        "hidden" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "boundingBox" or "tags" or "hidden";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "boundingBox";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2013;
     public static SdtAppearance BoundingBox => new("boundingBox");
     public static SdtAppearance Tags => new("tags");
     public static SdtAppearance Hidden => new("hidden");
-
 }

@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the ExtendedChartPart
-/// </summary>
 public partial class ExtendedChartPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<EmbeddedPackagePart>,
@@ -25,26 +22,13 @@ public partial class ExtendedChartPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2014/relationships/chartEx";
     private OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartSpace? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the ExtendedChartPart OpenXmlType
-    /// </summary>
-    internal ExtendedChartPart()
-    {
-    }
+    internal ExtendedChartPart() { }
 
-    /// <summary>
-    /// Gets the ChartColorStyleParts of the ExtendedChartPart
-    /// </summary>
     public IEnumerable<ChartColorStylePart> ChartColorStyleParts => GetPartsOfType<ChartColorStylePart>();
 
-    /// <summary>
-    /// Gets the ChartDrawingPart of the ExtendedChartPart
-    /// </summary>
     public ChartDrawingPart? ChartDrawingPart => GetSubPartOfType<ChartDrawingPart>();
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartSpace? ChartSpace
     {
         get
@@ -64,50 +48,24 @@ public partial class ExtendedChartPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the ChartStyleParts of the ExtendedChartPart
-    /// </summary>
     public IEnumerable<ChartStylePart> ChartStyleParts => GetPartsOfType<ChartStylePart>();
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the EmbeddedPackagePart of the ExtendedChartPart
-    /// </summary>
     public EmbeddedPackagePart? EmbeddedPackagePart => GetSubPartOfType<EmbeddedPackagePart>();
 
-    /// <summary>
-    /// Gets the ImageParts of the ExtendedChartPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartSpace;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartSpace; }
 
     internal override OpenXmlPartRootElement? PartRootElement => ChartSpace;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets the ThemeOverridePart of the ExtendedChartPart
-    /// </summary>
     public ThemeOverridePart? ThemeOverridePart => GetSubPartOfType<ThemeOverridePart>();
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -125,5 +83,4 @@ public partial class ExtendedChartPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

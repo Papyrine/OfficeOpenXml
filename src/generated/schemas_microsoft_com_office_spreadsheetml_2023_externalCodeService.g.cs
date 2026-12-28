@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,38 +16,33 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.ExternalCodeService;
 
+file static class Ns
+{
+    public const string xlecs = "http://schemas.microsoft.com/office/spreadsheetml/2023/externalCodeService";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlecs:externalCodeService.</para>
+/// <para>The xlecs:externalCodeService element.</para>
 /// </summary>
 public partial class ExternalCodeService : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/externalCodeService", "externalCodeService"), new("http://schemas.microsoft.com/office/spreadsheetml/2023/externalCodeService", "CT_ExternalCodeService"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlecs, "externalCodeService"), new(Ns.xlecs, "CT_ExternalCodeService"));
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public UInt32Value? AutoShow
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? AutoShow { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public UInt32Value? Timeout
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Timeout { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddElement<ExternalCodeService>()
-            .AddAttribute("autoShow", _ => _.AutoShow)
-            .AddAttribute("timeout", _ => _.Timeout);
+        builder.AddAttribute<UInt32Value>("autoShow", nameof(AutoShow));
+        builder.AddAttribute<UInt32Value>("timeout", nameof(Timeout));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExternalCodeService>(deep);
 }

@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,712 +16,391 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2010.CustomUI;
 
+file static class Ns
+{
+    public const string mso14 = "http://schemas.microsoft.com/office/2009/07/customui";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:control.</para>
+/// <para>The mso14:control element.</para>
 /// </summary>
 public partial class ControlCloneRegular : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "control"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ControlCloneRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "control"), new(Ns.mso14, "CT_ControlCloneRegular"));
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ControlCloneRegular>()
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:size"), builder.CreateQName("mso14:getSize")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ControlCloneRegular>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:button.</para>
+/// <para>The mso14:button element.</para>
 /// </summary>
 public partial class ButtonRegular : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "button"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ButtonRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "button"), new(Ns.mso14, "CT_ButtonRegular"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ButtonRegular>()
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:insertAfterMso"), builder.CreateQName("mso14:insertAfterQ"), builder.CreateQName("mso14:insertBeforeMso"), builder.CreateQName("mso14:insertBeforeQ")) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:size"), builder.CreateQName("mso14:getSize")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ButtonRegular>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:checkBox.</para>
+/// <para>The mso14:checkBox element.</para>
 /// </summary>
 public partial class CheckBox : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "checkBox"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_CheckBox"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "checkBox"), new(Ns.mso14, "CT_CheckBox"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetPressed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetPressed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<CheckBox>()
-            .AddAttribute("getPressed", _ => _.GetPressed, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("getPressed", nameof(GetPressed), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CheckBox>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:gallery.</para>
+/// <para>The mso14:gallery element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -730,366 +411,162 @@ public partial class CheckBox : OpenXmlLeafElement
 /// </remarks>
 public partial class GalleryRegular : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "gallery"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_GalleryRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "gallery"), new(Ns.mso14, "CT_GalleryRegular"));
 
-    public GalleryRegular()
-    {
-    }
+    public GalleryRegular() { }
 
-    public GalleryRegular(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public GalleryRegular(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public GalleryRegular(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public GalleryRegular(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public GalleryRegular(string outerXml) : base(outerXml)
-    {
-    }
+    public GalleryRegular(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? InvalidateContentOnDrop
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? InvalidateContentOnDrop { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? Columns
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? Columns { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? Rows
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? Rows { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? ItemWidth
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? ItemWidth { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? ItemHeight
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? ItemHeight { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemWidth
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemWidth { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemHeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemHeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowItemLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<GalleryShowInRibbonValues>? ShowInRibbon
-    {
-        get => GetAttribute<EnumValue<GalleryShowInRibbonValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<GalleryShowInRibbonValues>? ShowInRibbon { get => GetAttribute<EnumValue<GalleryShowInRibbonValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowItemImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemCount
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemCount { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? SizeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SizeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSelectedItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSelectedItemIndex
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemIndex { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1098,436 +575,264 @@ public partial class GalleryRegular : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(ButtonRegular.ElementType, static () => new ButtonRegular());
         builder.AddChild(Item.ElementType, static () => new Item());
-        builder.AddElement<GalleryRegular>()
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("invalidateContentOnDrop", _ => _.InvalidateContentOnDrop)
-            .AddAttribute("columns", _ => _.Columns, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) }))
-            .AddAttribute("rows", _ => _.Rows, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) }))
-            .AddAttribute("itemWidth", _ => _.ItemWidth, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) }))
-            .AddAttribute("itemHeight", _ => _.ItemHeight, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) }))
-            .AddAttribute("getItemWidth", _ => _.GetItemWidth, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemHeight", _ => _.GetItemHeight, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showItemLabel", _ => _.ShowItemLabel)
-            .AddAttribute("showInRibbon", _ => _.ShowInRibbon)
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showItemImage", _ => _.ShowItemImage)
-            .AddAttribute("getItemCount", _ => _.GetItemCount, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemLabel", _ => _.GetItemLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemScreentip", _ => _.GetItemScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemSupertip", _ => _.GetItemSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemImage", _ => _.GetItemImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemID", _ => _.GetItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("sizeString", _ => _.SizeString, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemID", _ => _.GetSelectedItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemIndex", _ => _.GetSelectedItemIndex, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(Item.ElementType, 0, 1000, version: FileFormatVersions.Office2010),
-                    new ElementParticle(ButtonRegular.ElementType, 0, 16, version: FileFormatVersions.Office2010)
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("invalidateContentOnDrop", nameof(InvalidateContentOnDrop));
+        builder.AddAttribute<IntegerValue>("columns", nameof(Columns), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("rows", nameof(Rows), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("itemWidth", nameof(ItemWidth), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("itemHeight", nameof(ItemHeight), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) });
+        builder.AddAttribute<StringValue>("getItemWidth", nameof(GetItemWidth), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemHeight", nameof(GetItemHeight), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showItemLabel", nameof(ShowItemLabel));
+        builder.AddAttribute<EnumValue<GalleryShowInRibbonValues>>("showInRibbon", nameof(ShowInRibbon));
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showItemImage", nameof(ShowItemImage));
+        builder.AddAttribute<StringValue>("getItemCount", nameof(GetItemCount), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemLabel", nameof(GetItemLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemScreentip", nameof(GetItemScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemSupertip", nameof(GetItemSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemImage", nameof(GetItemImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemID", nameof(GetItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("sizeString", nameof(SizeString), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemID", nameof(GetSelectedItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemIndex", nameof(GetSelectedItemIndex), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Sequence([
+                    Particle.Element(Item.ElementType, 0, 1000, version: FileFormatVersions.Office2010),
+                    Particle.Element(ButtonRegular.ElementType, 0, 16, version: FileFormatVersions.Office2010)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<GalleryRegular>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:toggleButton.</para>
+/// <para>The mso14:toggleButton element.</para>
 /// </summary>
 public partial class ToggleButtonRegular : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "toggleButton"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ToggleButtonRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "toggleButton"), new(Ns.mso14, "CT_ToggleButtonRegular"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetPressed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetPressed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ToggleButtonRegular>()
-            .AddAttribute("getPressed", _ => _.GetPressed, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("getPressed", nameof(GetPressed), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ToggleButtonRegular>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:menuSeparator.</para>
+/// <para>The mso14:menuSeparator element.</para>
 /// </summary>
 public partial class MenuSeparator : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "menuSeparator"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_MenuSeparator"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "menuSeparator"), new(Ns.mso14, "CT_MenuSeparator"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetTitle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetTitle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<MenuSeparator>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("title", _ => _.Title, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getTitle", _ => _.GetTitle, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("title", nameof(Title), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getTitle", nameof(GetTitle), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MenuSeparator>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:splitButton.</para>
+/// <para>The mso14:splitButton element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1539,135 +844,63 @@ public partial class MenuSeparator : OpenXmlLeafElement
 /// </remarks>
 public partial class SplitButtonRegular : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "splitButton"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_SplitButtonRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "splitButton"), new(Ns.mso14, "CT_SplitButtonRegular"));
 
-    public SplitButtonRegular()
-    {
-    }
+    public SplitButtonRegular() { }
 
-    public SplitButtonRegular(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SplitButtonRegular(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SplitButtonRegular(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SplitButtonRegular(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SplitButtonRegular(string outerXml) : base(outerXml)
-    {
-    }
+    public SplitButtonRegular(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1677,44 +910,36 @@ public partial class SplitButtonRegular : OpenXmlCompositeElement
         builder.AddChild(MenuRegular.ElementType, static () => new MenuRegular());
         builder.AddChild(VisibleButton.ElementType, static () => new VisibleButton());
         builder.AddChild(VisibleToggleButton.ElementType, static () => new VisibleToggleButton());
-        builder.AddElement<SplitButtonRegular>()
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
-                {
-                    new ElementParticle(VisibleButton.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(VisibleToggleButton.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                },
-                new ElementParticle(MenuRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            }
-        };
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence(0, 1, [
+                Particle.Choice(0, 1, [
+                    Particle.Element(VisibleButton.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(VisibleToggleButton.ElementType, version: FileFormatVersions.Office2010)]),
+                Particle.Element(MenuRegular.ElementType, version: FileFormatVersions.Office2010)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SplitButtonRegular>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:menu.</para>
+/// <para>The mso14:menu element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1732,233 +957,105 @@ public partial class SplitButtonRegular : OpenXmlCompositeElement
 /// </remarks>
 public partial class MenuRegular : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "menu"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_MenuRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "menu"), new(Ns.mso14, "CT_MenuRegular"));
 
-    public MenuRegular()
-    {
-    }
+    public MenuRegular() { }
 
-    public MenuRegular(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MenuRegular(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MenuRegular(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MenuRegular(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MenuRegular(string outerXml) : base(outerXml)
-    {
-    }
+    public MenuRegular(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ItemSizeValues>? ItemSize
-    {
-        get => GetAttribute<EnumValue<ItemSizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ItemSizeValues>? ItemSize { get => GetAttribute<EnumValue<ItemSizeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1974,348 +1071,206 @@ public partial class MenuRegular : OpenXmlCompositeElement
         builder.AddChild(MenuSeparator.ElementType, static () => new MenuSeparator());
         builder.AddChild(SplitButtonRegular.ElementType, static () => new SplitButtonRegular());
         builder.AddChild(ToggleButtonRegular.ElementType, static () => new ToggleButtonRegular());
-        builder.AddElement<MenuRegular>()
-            .AddAttribute("itemSize", _ => _.ItemSize)
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(ControlCloneRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(ButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(CheckBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(GalleryRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(ToggleButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(MenuSeparator.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(SplitButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(MenuRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(DynamicMenuRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                        }
-                    }
-                }
-            }
-        };
+        builder.AddAttribute<EnumValue<ItemSizeValues>>("itemSize", nameof(ItemSize));
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Choice(0, 1000, [
+                    Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                        Particle.Choice([
+                            Particle.Element(ControlCloneRegular.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(ButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(CheckBox.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(GalleryRegular.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(ToggleButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(MenuSeparator.ElementType, version: FileFormatVersions.Office2010)])]),
+                    Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                        Particle.Choice([
+                            Particle.Element(SplitButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(MenuRegular.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(DynamicMenuRegular.ElementType, version: FileFormatVersions.Office2010)])])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MenuRegular>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:dynamicMenu.</para>
+/// <para>The mso14:dynamicMenu element.</para>
 /// </summary>
 public partial class DynamicMenuRegular : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "dynamicMenu"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_DynamicMenuRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "dynamicMenu"), new(Ns.mso14, "CT_DynamicMenuRegular"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetContent
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetContent { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? InvalidateContentOnDrop
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? InvalidateContentOnDrop { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<DynamicMenuRegular>()
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getContent", _ => _.GetContent, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
-            })
-            .AddAttribute("invalidateContentOnDrop", _ => _.InvalidateContentOnDrop)
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getContent", nameof(GetContent), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        });
+        builder.AddAttribute<BooleanValue>("invalidateContentOnDrop", nameof(InvalidateContentOnDrop));
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DynamicMenuRegular>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:splitButton.</para>
+/// <para>The mso14:splitButton element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -2327,135 +1282,63 @@ public partial class DynamicMenuRegular : OpenXmlLeafElement
 /// </remarks>
 public partial class SplitButtonWithTitle : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "splitButton"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_SplitButtonWithTitle"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "splitButton"), new(Ns.mso14, "CT_SplitButtonWithTitle"));
 
-    public SplitButtonWithTitle()
-    {
-    }
+    public SplitButtonWithTitle() { }
 
-    public SplitButtonWithTitle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SplitButtonWithTitle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SplitButtonWithTitle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SplitButtonWithTitle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SplitButtonWithTitle(string outerXml) : base(outerXml)
-    {
-    }
+    public SplitButtonWithTitle(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2465,44 +1348,36 @@ public partial class SplitButtonWithTitle : OpenXmlCompositeElement
         builder.AddChild(MenuWithTitle.ElementType, static () => new MenuWithTitle());
         builder.AddChild(VisibleButton.ElementType, static () => new VisibleButton());
         builder.AddChild(VisibleToggleButton.ElementType, static () => new VisibleToggleButton());
-        builder.AddElement<SplitButtonWithTitle>()
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
-                {
-                    new ElementParticle(VisibleButton.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(VisibleToggleButton.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                },
-                new ElementParticle(MenuWithTitle.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            }
-        };
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence(0, 1, [
+                Particle.Choice(0, 1, [
+                    Particle.Element(VisibleButton.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(VisibleToggleButton.ElementType, version: FileFormatVersions.Office2010)]),
+                Particle.Element(MenuWithTitle.ElementType, version: FileFormatVersions.Office2010)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SplitButtonWithTitle>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:menu.</para>
+/// <para>The mso14:menu element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -2520,233 +1395,105 @@ public partial class SplitButtonWithTitle : OpenXmlCompositeElement
 /// </remarks>
 public partial class MenuWithTitle : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "menu"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_MenuWithTitle"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "menu"), new(Ns.mso14, "CT_MenuWithTitle"));
 
-    public MenuWithTitle()
-    {
-    }
+    public MenuWithTitle() { }
 
-    public MenuWithTitle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MenuWithTitle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MenuWithTitle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MenuWithTitle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MenuWithTitle(string outerXml) : base(outerXml)
-    {
-    }
+    public MenuWithTitle(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ItemSizeValues>? ItemSize
-    {
-        get => GetAttribute<EnumValue<ItemSizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ItemSizeValues>? ItemSize { get => GetAttribute<EnumValue<ItemSizeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetTitle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetTitle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2762,1423 +1509,783 @@ public partial class MenuWithTitle : OpenXmlCompositeElement
         builder.AddChild(MenuWithTitle.ElementType, static () => new MenuWithTitle());
         builder.AddChild(SplitButtonWithTitle.ElementType, static () => new SplitButtonWithTitle());
         builder.AddChild(ToggleButtonRegular.ElementType, static () => new ToggleButtonRegular());
-        builder.AddElement<MenuWithTitle>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("itemSize", _ => _.ItemSize)
-            .AddAttribute("title", _ => _.Title, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getTitle", _ => _.GetTitle, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(ControlCloneRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(ButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(CheckBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(GalleryRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(ToggleButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(MenuSeparator.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(SplitButtonWithTitle.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(MenuWithTitle.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(DynamicMenuRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                        }
-                    }
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ItemSizeValues>>("itemSize", nameof(ItemSize));
+        builder.AddAttribute<StringValue>("title", nameof(Title), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getTitle", nameof(GetTitle), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Choice(0, 1000, [
+                    Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                        Particle.Choice([
+                            Particle.Element(ControlCloneRegular.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(ButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(CheckBox.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(GalleryRegular.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(ToggleButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(MenuSeparator.ElementType, version: FileFormatVersions.Office2010)])]),
+                    Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                        Particle.Choice([
+                            Particle.Element(SplitButtonWithTitle.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(MenuWithTitle.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(DynamicMenuRegular.ElementType, version: FileFormatVersions.Office2010)])])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MenuWithTitle>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:menuSeparator.</para>
+/// <para>The mso14:menuSeparator element.</para>
 /// </summary>
 public partial class MenuSeparatorNoTitle : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "menuSeparator"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_MenuSeparatorNoTitle"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "menuSeparator"), new(Ns.mso14, "CT_MenuSeparatorNoTitle"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<MenuSeparatorNoTitle>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MenuSeparatorNoTitle>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:control.</para>
+/// <para>The mso14:control element.</para>
 /// </summary>
 public partial class ControlClone : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "control"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ControlClone"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "control"), new(Ns.mso14, "CT_ControlClone"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ControlClone>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:size"), builder.CreateQName("mso14:getSize")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ControlClone>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:labelControl.</para>
+/// <para>The mso14:labelControl element.</para>
 /// </summary>
 public partial class LabelControl : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "labelControl"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_LabelControl"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "labelControl"), new(Ns.mso14, "CT_LabelControl"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<LabelControl>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LabelControl>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:button.</para>
+/// <para>The mso14:button element.</para>
 /// </summary>
 public partial class Button : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "button"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Button"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "button"), new(Ns.mso14, "CT_Button"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<Button>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:insertAfterMso"), builder.CreateQName("mso14:insertAfterQ"), builder.CreateQName("mso14:insertBeforeMso"), builder.CreateQName("mso14:insertBeforeQ")) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:size"), builder.CreateQName("mso14:getSize")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Button>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:toggleButton.</para>
+/// <para>The mso14:toggleButton element.</para>
 /// </summary>
 public partial class ToggleButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "toggleButton"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ToggleButton"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "toggleButton"), new(Ns.mso14, "CT_ToggleButton"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetPressed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetPressed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ToggleButton>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getPressed", _ => _.GetPressed, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getPressed", nameof(GetPressed), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ToggleButton>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:editBox.</para>
+/// <para>The mso14:editBox element.</para>
 /// </summary>
 public partial class EditBox : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "editBox"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_EditBox"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "editBox"), new(Ns.mso14, "CT_EditBox"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? MaxLength
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? MaxLength { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnChange
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnChange { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? SizeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SizeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<EditBox>()
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("maxLength", _ => _.MaxLength, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) }))
-            .AddAttribute("getText", _ => _.GetText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onChange", _ => _.OnChange, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("sizeString", _ => _.SizeString, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<IntegerValue>("maxLength", nameof(MaxLength), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) });
+        builder.AddAttribute<StringValue>("getText", nameof(GetText), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onChange", nameof(OnChange), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("sizeString", nameof(SizeString), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EditBox>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:comboBox.</para>
+/// <para>The mso14:comboBox element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -4188,296 +2295,132 @@ public partial class EditBox : OpenXmlLeafElement
 /// </remarks>
 public partial class ComboBox : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "comboBox"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ComboBox"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "comboBox"), new(Ns.mso14, "CT_ComboBox"));
 
-    public ComboBox()
-    {
-    }
+    public ComboBox() { }
 
-    public ComboBox(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ComboBox(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ComboBox(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ComboBox(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ComboBox(string outerXml) : base(outerXml)
-    {
-    }
+    public ComboBox(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowItemImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemCount
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemCount { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? SizeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SizeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? InvalidateContentOnDrop
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? InvalidateContentOnDrop { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? MaxLength
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? MaxLength { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnChange
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnChange { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4485,62 +2428,56 @@ public partial class ComboBox : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(Item.ElementType, static () => new Item());
-        builder.AddElement<ComboBox>()
-            .AddAttribute("showItemImage", _ => _.ShowItemImage)
-            .AddAttribute("getItemCount", _ => _.GetItemCount, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemLabel", _ => _.GetItemLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemScreentip", _ => _.GetItemScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemSupertip", _ => _.GetItemSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemImage", _ => _.GetItemImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemID", _ => _.GetItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("sizeString", _ => _.SizeString, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("invalidateContentOnDrop", _ => _.InvalidateContentOnDrop)
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("maxLength", _ => _.MaxLength, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) }))
-            .AddAttribute("getText", _ => _.GetText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onChange", _ => _.OnChange, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(Item.ElementType, 0, 1000, version: FileFormatVersions.Office2010)
-            }
-        };
+        builder.AddAttribute<BooleanValue>("showItemImage", nameof(ShowItemImage));
+        builder.AddAttribute<StringValue>("getItemCount", nameof(GetItemCount), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemLabel", nameof(GetItemLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemScreentip", nameof(GetItemScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemSupertip", nameof(GetItemSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemImage", nameof(GetItemImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemID", nameof(GetItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("sizeString", nameof(SizeString), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("invalidateContentOnDrop", nameof(InvalidateContentOnDrop));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<IntegerValue>("maxLength", nameof(MaxLength), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) });
+        builder.AddAttribute<StringValue>("getText", nameof(GetText), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onChange", nameof(OnChange), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Element(Item.ElementType, 0, 1000, version: FileFormatVersions.Office2010)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ComboBox>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:dropDown.</para>
+/// <para>The mso14:dropDown element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -4551,296 +2488,132 @@ public partial class ComboBox : OpenXmlCompositeElement
 /// </remarks>
 public partial class DropDownRegular : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "dropDown"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_DropDownRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "dropDown"), new(Ns.mso14, "CT_DropDownRegular"));
 
-    public DropDownRegular()
-    {
-    }
+    public DropDownRegular() { }
 
-    public DropDownRegular(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DropDownRegular(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DropDownRegular(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DropDownRegular(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DropDownRegular(string outerXml) : base(outerXml)
-    {
-    }
+    public DropDownRegular(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowItemImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemCount
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemCount { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? SizeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SizeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSelectedItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSelectedItemIndex
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemIndex { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowItemLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4849,63 +2622,57 @@ public partial class DropDownRegular : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(ButtonRegular.ElementType, static () => new ButtonRegular());
         builder.AddChild(Item.ElementType, static () => new Item());
-        builder.AddElement<DropDownRegular>()
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showItemImage", _ => _.ShowItemImage)
-            .AddAttribute("getItemCount", _ => _.GetItemCount, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemLabel", _ => _.GetItemLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemScreentip", _ => _.GetItemScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemSupertip", _ => _.GetItemSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemImage", _ => _.GetItemImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemID", _ => _.GetItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("sizeString", _ => _.SizeString, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemID", _ => _.GetSelectedItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemIndex", _ => _.GetSelectedItemIndex, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showItemLabel", _ => _.ShowItemLabel)
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(Item.ElementType, 0, 1000, version: FileFormatVersions.Office2010),
-                new ElementParticle(ButtonRegular.ElementType, 0, 16, version: FileFormatVersions.Office2010)
-            }
-        };
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showItemImage", nameof(ShowItemImage));
+        builder.AddAttribute<StringValue>("getItemCount", nameof(GetItemCount), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemLabel", nameof(GetItemLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemScreentip", nameof(GetItemScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemSupertip", nameof(GetItemSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemImage", nameof(GetItemImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemID", nameof(GetItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("sizeString", nameof(SizeString), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemID", nameof(GetSelectedItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemIndex", nameof(GetSelectedItemIndex), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showItemLabel", nameof(ShowItemLabel));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Element(Item.ElementType, 0, 1000, version: FileFormatVersions.Office2010),
+                Particle.Element(ButtonRegular.ElementType, 0, 16, version: FileFormatVersions.Office2010)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DropDownRegular>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:gallery.</para>
+/// <para>The mso14:gallery element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -4916,380 +2683,168 @@ public partial class DropDownRegular : OpenXmlCompositeElement
 /// </remarks>
 public partial class Gallery : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "gallery"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Gallery"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "gallery"), new(Ns.mso14, "CT_Gallery"));
 
-    public Gallery()
-    {
-    }
+    public Gallery() { }
 
-    public Gallery(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Gallery(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Gallery(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Gallery(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Gallery(string outerXml) : base(outerXml)
-    {
-    }
+    public Gallery(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? InvalidateContentOnDrop
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? InvalidateContentOnDrop { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? Columns
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? Columns { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? Rows
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? Rows { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? ItemWidth
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? ItemWidth { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? ItemHeight
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? ItemHeight { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemWidth
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemWidth { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemHeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemHeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowItemLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<GalleryShowInRibbonValues>? ShowInRibbon
-    {
-        get => GetAttribute<EnumValue<GalleryShowInRibbonValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<GalleryShowInRibbonValues>? ShowInRibbon { get => GetAttribute<EnumValue<GalleryShowInRibbonValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowItemImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemCount
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemCount { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? SizeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SizeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSelectedItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSelectedItemIndex
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemIndex { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5298,81 +2853,71 @@ public partial class Gallery : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(ButtonRegular.ElementType, static () => new ButtonRegular());
         builder.AddChild(Item.ElementType, static () => new Item());
-        builder.AddElement<Gallery>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("invalidateContentOnDrop", _ => _.InvalidateContentOnDrop)
-            .AddAttribute("columns", _ => _.Columns, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) }))
-            .AddAttribute("rows", _ => _.Rows, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) }))
-            .AddAttribute("itemWidth", _ => _.ItemWidth, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) }))
-            .AddAttribute("itemHeight", _ => _.ItemHeight, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) }))
-            .AddAttribute("getItemWidth", _ => _.GetItemWidth, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemHeight", _ => _.GetItemHeight, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showItemLabel", _ => _.ShowItemLabel)
-            .AddAttribute("showInRibbon", _ => _.ShowInRibbon)
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showItemImage", _ => _.ShowItemImage)
-            .AddAttribute("getItemCount", _ => _.GetItemCount, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemLabel", _ => _.GetItemLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemScreentip", _ => _.GetItemScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemSupertip", _ => _.GetItemSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemImage", _ => _.GetItemImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemID", _ => _.GetItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("sizeString", _ => _.SizeString, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemID", _ => _.GetSelectedItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemIndex", _ => _.GetSelectedItemIndex, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                    {
-                        new ElementParticle(Item.ElementType, 0, 1000, version: FileFormatVersions.Office2010),
-                        new ElementParticle(ButtonRegular.ElementType, 0, 16, version: FileFormatVersions.Office2010)
-                    }
-                }
-            }
-        };
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("invalidateContentOnDrop", nameof(InvalidateContentOnDrop));
+        builder.AddAttribute<IntegerValue>("columns", nameof(Columns), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("rows", nameof(Rows), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("itemWidth", nameof(ItemWidth), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("itemHeight", nameof(ItemHeight), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) });
+        builder.AddAttribute<StringValue>("getItemWidth", nameof(GetItemWidth), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemHeight", nameof(GetItemHeight), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showItemLabel", nameof(ShowItemLabel));
+        builder.AddAttribute<EnumValue<GalleryShowInRibbonValues>>("showInRibbon", nameof(ShowInRibbon));
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showItemImage", nameof(ShowItemImage));
+        builder.AddAttribute<StringValue>("getItemCount", nameof(GetItemCount), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemLabel", nameof(GetItemLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemScreentip", nameof(GetItemScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemSupertip", nameof(GetItemSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemImage", nameof(GetItemImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemID", nameof(GetItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("sizeString", nameof(SizeString), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemID", nameof(GetSelectedItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemIndex", nameof(GetSelectedItemIndex), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Sequence([
+                    Particle.Sequence([
+                        Particle.Element(Item.ElementType, 0, 1000, version: FileFormatVersions.Office2010),
+                        Particle.Element(ButtonRegular.ElementType, 0, 16, version: FileFormatVersions.Office2010)])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Gallery>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:menu.</para>
+/// <para>The mso14:menu element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -5390,247 +2935,111 @@ public partial class Gallery : OpenXmlCompositeElement
 /// </remarks>
 public partial class Menu : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "menu"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Menu"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "menu"), new(Ns.mso14, "CT_Menu"));
 
-    public Menu()
-    {
-    }
+    public Menu() { }
 
-    public Menu(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Menu(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Menu(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Menu(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Menu(string outerXml) : base(outerXml)
-    {
-    }
+    public Menu(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ItemSizeValues>? ItemSize
-    {
-        get => GetAttribute<EnumValue<ItemSizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ItemSizeValues>? ItemSize { get => GetAttribute<EnumValue<ItemSizeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5646,369 +3055,217 @@ public partial class Menu : OpenXmlCompositeElement
         builder.AddChild(MenuSeparator.ElementType, static () => new MenuSeparator());
         builder.AddChild(SplitButtonRegular.ElementType, static () => new SplitButtonRegular());
         builder.AddChild(ToggleButtonRegular.ElementType, static () => new ToggleButtonRegular());
-        builder.AddElement<Menu>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("itemSize", _ => _.ItemSize)
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                            {
-                                new ElementParticle(ControlCloneRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                                new ElementParticle(ButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                                new ElementParticle(CheckBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                                new ElementParticle(GalleryRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                                new ElementParticle(ToggleButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                                new ElementParticle(MenuSeparator.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                            }
-                        },
-                        new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                            {
-                                new ElementParticle(SplitButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                                new ElementParticle(MenuRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                                new ElementParticle(DynamicMenuRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                            }
-                        }
-                    }
-                }
-            }
-        };
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ItemSizeValues>>("itemSize", nameof(ItemSize));
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Sequence([
+                    Particle.Choice(0, 1000, [
+                        Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                            Particle.Choice([
+                                Particle.Element(ControlCloneRegular.ElementType, version: FileFormatVersions.Office2010),
+                                Particle.Element(ButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                                Particle.Element(CheckBox.ElementType, version: FileFormatVersions.Office2010),
+                                Particle.Element(GalleryRegular.ElementType, version: FileFormatVersions.Office2010),
+                                Particle.Element(ToggleButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                                Particle.Element(MenuSeparator.ElementType, version: FileFormatVersions.Office2010)])]),
+                        Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                            Particle.Choice([
+                                Particle.Element(SplitButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                                Particle.Element(MenuRegular.ElementType, version: FileFormatVersions.Office2010),
+                                Particle.Element(DynamicMenuRegular.ElementType, version: FileFormatVersions.Office2010)])])])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Menu>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:dynamicMenu.</para>
+/// <para>The mso14:dynamicMenu element.</para>
 /// </summary>
 public partial class DynamicMenu : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "dynamicMenu"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_DynamicMenu"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "dynamicMenu"), new(Ns.mso14, "CT_DynamicMenu"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetContent
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetContent { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? InvalidateContentOnDrop
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? InvalidateContentOnDrop { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<DynamicMenu>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getContent", _ => _.GetContent, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
-            })
-            .AddAttribute("invalidateContentOnDrop", _ => _.InvalidateContentOnDrop)
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getContent", nameof(GetContent), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        });
+        builder.AddAttribute<BooleanValue>("invalidateContentOnDrop", nameof(InvalidateContentOnDrop));
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DynamicMenu>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:splitButton.</para>
+/// <para>The mso14:splitButton element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -6020,149 +3277,69 @@ public partial class DynamicMenu : OpenXmlLeafElement
 /// </remarks>
 public partial class SplitButton : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "splitButton"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_SplitButton"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "splitButton"), new(Ns.mso14, "CT_SplitButton"));
 
-    public SplitButton()
-    {
-    }
+    public SplitButton() { }
 
-    public SplitButton(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SplitButton(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SplitButton(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SplitButton(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SplitButton(string outerXml) : base(outerXml)
-    {
-    }
+    public SplitButton(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6172,49 +3349,39 @@ public partial class SplitButton : OpenXmlCompositeElement
         builder.AddChild(MenuRegular.ElementType, static () => new MenuRegular());
         builder.AddChild(VisibleButton.ElementType, static () => new VisibleButton());
         builder.AddChild(VisibleToggleButton.ElementType, static () => new VisibleToggleButton());
-        builder.AddElement<SplitButton>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 0, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
-                    {
-                        new ElementParticle(VisibleButton.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(VisibleToggleButton.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    },
-                    new ElementParticle(MenuRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                }
-            }
-        };
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Sequence(0, 1, [
+                    Particle.Choice(0, 1, [
+                        Particle.Element(VisibleButton.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(VisibleToggleButton.ElementType, version: FileFormatVersions.Office2010)]),
+                    Particle.Element(MenuRegular.ElementType, version: FileFormatVersions.Office2010)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SplitButton>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:box.</para>
+/// <para>The mso14:box element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -6237,93 +3404,45 @@ public partial class SplitButton : OpenXmlCompositeElement
 /// </remarks>
 public partial class Box : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "box"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Box"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "box"), new(Ns.mso14, "CT_Box"));
 
-    public Box()
-    {
-    }
+    public Box() { }
 
-    public Box(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Box(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Box(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Box(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Box(string outerXml) : base(outerXml)
-    {
-    }
+    public Box(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<BoxStyleValues>? BoxStyle
-    {
-        get => GetAttribute<EnumValue<BoxStyleValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<BoxStyleValues>? BoxStyle { get => GetAttribute<EnumValue<BoxStyleValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6344,46 +3463,40 @@ public partial class Box : OpenXmlCompositeElement
         builder.AddChild(Menu.ElementType, static () => new Menu());
         builder.AddChild(SplitButton.ElementType, static () => new SplitButton());
         builder.AddChild(ToggleButton.ElementType, static () => new ToggleButton());
-        builder.AddElement<Box>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("boxStyle", _ => _.BoxStyle);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Group, 0, 1000, version: FileFormatVersions.Office2010)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-            {
-                new ElementParticle(ControlClone.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(LabelControl.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(Button.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(ToggleButton.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(CheckBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(EditBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(ComboBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(DropDownRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(Gallery.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(Menu.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(DynamicMenu.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(SplitButton.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(Box.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(ButtonGroup.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<BoxStyleValues>>("boxStyle", nameof(BoxStyle));
+        builder.Particle = Particle.Group(0, 1000, version: FileFormatVersions.Office2010, [
+            Particle.Choice([
+                Particle.Element(ControlClone.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(LabelControl.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(Button.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(ToggleButton.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(CheckBox.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(EditBox.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(ComboBox.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(DropDownRegular.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(Gallery.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(Menu.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(DynamicMenu.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(SplitButton.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(Box.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(ButtonGroup.ElementType, version: FileFormatVersions.Office2010)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Box>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:buttonGroup.</para>
+/// <para>The mso14:buttonGroup element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -6400,86 +3513,42 @@ public partial class Box : OpenXmlCompositeElement
 /// </remarks>
 public partial class ButtonGroup : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "buttonGroup"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ButtonGroup"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "buttonGroup"), new(Ns.mso14, "CT_ButtonGroup"));
 
-    public ButtonGroup()
-    {
-    }
+    public ButtonGroup() { }
 
-    public ButtonGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ButtonGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ButtonGroup(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ButtonGroup(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ButtonGroup(string outerXml) : base(outerXml)
-    {
-    }
+    public ButtonGroup(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6494,345 +3563,203 @@ public partial class ButtonGroup : OpenXmlCompositeElement
         builder.AddChild(Separator.ElementType, static () => new Separator());
         builder.AddChild(SplitButtonRegular.ElementType, static () => new SplitButtonRegular());
         builder.AddChild(ToggleButtonRegular.ElementType, static () => new ToggleButtonRegular());
-        builder.AddElement<ButtonGroup>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-            {
-                new ElementParticle(ControlCloneRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(ButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(ToggleButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(GalleryRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(MenuRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(DynamicMenuRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(SplitButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(Separator.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 1000, [
+                Particle.Element(ControlCloneRegular.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(ButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(ToggleButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(GalleryRegular.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(MenuRegular.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(DynamicMenuRegular.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(SplitButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(Separator.ElementType, version: FileFormatVersions.Office2010)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ButtonGroup>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:button.</para>
+/// <para>The mso14:button element.</para>
 /// </summary>
 public partial class BackstageMenuButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "button"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageMenuButton"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "button"), new(Ns.mso14, "CT_BackstageMenuButton"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? IsDefinitive
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsDefinitive { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<BackstageMenuButton>()
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("isDefinitive", _ => _.IsDefinitive)
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("isDefinitive", nameof(IsDefinitive));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:insertAfterMso"), builder.CreateQName("mso14:insertAfterQ"), builder.CreateQName("mso14:insertBeforeMso"), builder.CreateQName("mso14:insertBeforeQ")) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:size"), builder.CreateQName("mso14:getSize")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageMenuButton>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:checkBox.</para>
+/// <para>The mso14:checkBox element.</para>
 /// </summary>
 public partial class BackstageMenuCheckBox : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "checkBox"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageMenuCheckBox"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "checkBox"), new(Ns.mso14, "CT_BackstageMenuCheckBox"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetPressed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetPressed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<BackstageMenuCheckBox>()
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getPressed", _ => _.GetPressed, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getPressed", nameof(GetPressed), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageMenuCheckBox>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:menu.</para>
+/// <para>The mso14:menu element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -6842,135 +3769,63 @@ public partial class BackstageMenuCheckBox : OpenXmlLeafElement
 /// </remarks>
 public partial class BackstageSubMenu : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "menu"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageSubMenu"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "menu"), new(Ns.mso14, "CT_BackstageSubMenu"));
 
-    public BackstageSubMenu()
-    {
-    }
+    public BackstageSubMenu() { }
 
-    public BackstageSubMenu(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BackstageSubMenu(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BackstageSubMenu(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BackstageSubMenu(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BackstageSubMenu(string outerXml) : base(outerXml)
-    {
-    }
+    public BackstageSubMenu(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6978,740 +3833,416 @@ public partial class BackstageSubMenu : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(BackstageMenuGroup.ElementType, static () => new BackstageMenuGroup());
-        builder.AddElement<BackstageSubMenu>()
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-                {
-                    new ElementParticle(BackstageMenuGroup.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Choice(0, 1000, [
+                    Particle.Element(BackstageMenuGroup.ElementType, version: FileFormatVersions.Office2010)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageSubMenu>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:toggleButton.</para>
+/// <para>The mso14:toggleButton element.</para>
 /// </summary>
 public partial class BackstageMenuToggleButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "toggleButton"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageMenuToggleButton"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "toggleButton"), new(Ns.mso14, "CT_BackstageMenuToggleButton"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetPressed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetPressed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<BackstageMenuToggleButton>()
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getPressed", _ => _.GetPressed, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getPressed", nameof(GetPressed), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageMenuToggleButton>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:button.</para>
+/// <para>The mso14:button element.</para>
 /// </summary>
 public partial class BackstageGroupButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "button"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageGroupButton"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "button"), new(Ns.mso14, "CT_BackstageGroupButton"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? Expand
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? Expand { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<Style2Values>? Style
-    {
-        get => GetAttribute<EnumValue<Style2Values>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Style2Values>? Style { get => GetAttribute<EnumValue<Style2Values>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? IsDefinitive
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsDefinitive { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<BackstageGroupButton>()
-            .AddAttribute("expand", _ => _.Expand)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("isDefinitive", _ => _.IsDefinitive)
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<EnumValue<ExpandValues>>("expand", nameof(Expand));
+        builder.AddAttribute<EnumValue<Style2Values>>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("isDefinitive", nameof(IsDefinitive));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:insertAfterMso"), builder.CreateQName("mso14:insertAfterQ"), builder.CreateQName("mso14:insertBeforeMso"), builder.CreateQName("mso14:insertBeforeQ")) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:size"), builder.CreateQName("mso14:getSize")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageGroupButton>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:checkBox.</para>
+/// <para>The mso14:checkBox element.</para>
 /// </summary>
 public partial class BackstageCheckBox : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "checkBox"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageCheckBox"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "checkBox"), new(Ns.mso14, "CT_BackstageCheckBox"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? Expand
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? Expand { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetPressed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetPressed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<BackstageCheckBox>()
-            .AddAttribute("expand", _ => _.Expand)
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getPressed", _ => _.GetPressed, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<EnumValue<ExpandValues>>("expand", nameof(Expand));
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getPressed", nameof(GetPressed), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageCheckBox>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:editBox.</para>
+/// <para>The mso14:editBox element.</para>
 /// </summary>
 public partial class BackstageEditBox : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "editBox"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageEditBox"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "editBox"), new(Ns.mso14, "CT_BackstageEditBox"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? AlignLabel
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? AlignLabel { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? Expand
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? Expand { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnChange
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnChange { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? MaxLength
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? MaxLength { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? SizeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SizeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<BackstageEditBox>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("alignLabel", _ => _.AlignLabel)
-            .AddAttribute("expand", _ => _.Expand)
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getText", _ => _.GetText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onChange", _ => _.OnChange, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("maxLength", _ => _.MaxLength, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) }))
-            .AddAttribute("sizeString", _ => _.SizeString, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ExpandValues>>("alignLabel", nameof(AlignLabel));
+        builder.AddAttribute<EnumValue<ExpandValues>>("expand", nameof(Expand));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getText", nameof(GetText), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onChange", nameof(OnChange), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<IntegerValue>("maxLength", nameof(MaxLength), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) });
+        builder.AddAttribute<StringValue>("sizeString", nameof(SizeString), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageEditBox>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:dropDown.</para>
+/// <para>The mso14:dropDown element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -7721,184 +4252,84 @@ public partial class BackstageEditBox : OpenXmlLeafElement
 /// </remarks>
 public partial class BackstageDropDown : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "dropDown"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageDropDown"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "dropDown"), new(Ns.mso14, "CT_BackstageDropDown"));
 
-    public BackstageDropDown()
-    {
-    }
+    public BackstageDropDown() { }
 
-    public BackstageDropDown(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BackstageDropDown(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BackstageDropDown(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BackstageDropDown(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BackstageDropDown(string outerXml) : base(outerXml)
-    {
-    }
+    public BackstageDropDown(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? AlignLabel
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? AlignLabel { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? Expand
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? Expand { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSelectedItemIndex
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemIndex { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? SizeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SizeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemCount
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemCount { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7906,43 +4337,39 @@ public partial class BackstageDropDown : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(ItemBackstageItem.ElementType, static () => new ItemBackstageItem());
-        builder.AddElement<BackstageDropDown>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("alignLabel", _ => _.AlignLabel)
-            .AddAttribute("expand", _ => _.Expand)
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemIndex", _ => _.GetSelectedItemIndex, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("sizeString", _ => _.SizeString, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemCount", _ => _.GetItemCount, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemLabel", _ => _.GetItemLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemID", _ => _.GetItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ItemBackstageItem.ElementType, 0, 1000, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ExpandValues>>("alignLabel", nameof(AlignLabel));
+        builder.AddAttribute<EnumValue<ExpandValues>>("expand", nameof(Expand));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemIndex", nameof(GetSelectedItemIndex), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("sizeString", nameof(SizeString), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemCount", nameof(GetItemCount), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemLabel", nameof(GetItemLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemID", nameof(GetItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ItemBackstageItem.ElementType, 0, 1000, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageDropDown>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:radioGroup.</para>
+/// <para>The mso14:radioGroup element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -7952,149 +4379,69 @@ public partial class BackstageDropDown : OpenXmlCompositeElement
 /// </remarks>
 public partial class RadioGroup : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "radioGroup"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_RadioGroup"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "radioGroup"), new(Ns.mso14, "CT_RadioGroup"));
 
-    public RadioGroup()
-    {
-    }
+    public RadioGroup() { }
 
-    public RadioGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RadioGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RadioGroup(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RadioGroup(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RadioGroup(string outerXml) : base(outerXml)
-    {
-    }
+    public RadioGroup(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? AlignLabel
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? AlignLabel { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? Expand
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? Expand { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSelectedItemIndex
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemIndex { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemCount
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemCount { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -8102,38 +4449,34 @@ public partial class RadioGroup : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(RadioButtonBackstageItem.ElementType, static () => new RadioButtonBackstageItem());
-        builder.AddElement<RadioGroup>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("alignLabel", _ => _.AlignLabel)
-            .AddAttribute("expand", _ => _.Expand)
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemIndex", _ => _.GetSelectedItemIndex, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemCount", _ => _.GetItemCount, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemLabel", _ => _.GetItemLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemID", _ => _.GetItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RadioButtonBackstageItem.ElementType, 0, 1000, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ExpandValues>>("alignLabel", nameof(AlignLabel));
+        builder.AddAttribute<EnumValue<ExpandValues>>("expand", nameof(Expand));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemIndex", nameof(GetSelectedItemIndex), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemCount", nameof(GetItemCount), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemLabel", nameof(GetItemLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemID", nameof(GetItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RadioButtonBackstageItem.ElementType, 0, 1000, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RadioGroup>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:comboBox.</para>
+/// <para>The mso14:comboBox element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -8143,156 +4486,72 @@ public partial class RadioGroup : OpenXmlCompositeElement
 /// </remarks>
 public partial class BackstageComboBox : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "comboBox"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageComboBox"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "comboBox"), new(Ns.mso14, "CT_BackstageComboBox"));
 
-    public BackstageComboBox()
-    {
-    }
+    public BackstageComboBox() { }
 
-    public BackstageComboBox(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BackstageComboBox(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BackstageComboBox(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BackstageComboBox(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BackstageComboBox(string outerXml) : base(outerXml)
-    {
-    }
+    public BackstageComboBox(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? AlignLabel
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? AlignLabel { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? Expand
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? Expand { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnChange
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnChange { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? SizeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SizeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemCount
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemCount { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -8300,359 +4559,211 @@ public partial class BackstageComboBox : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(ItemBackstageItem.ElementType, static () => new ItemBackstageItem());
-        builder.AddElement<BackstageComboBox>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("alignLabel", _ => _.AlignLabel)
-            .AddAttribute("expand", _ => _.Expand)
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getText", _ => _.GetText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onChange", _ => _.OnChange, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("sizeString", _ => _.SizeString, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemCount", _ => _.GetItemCount, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemLabel", _ => _.GetItemLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemID", _ => _.GetItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ItemBackstageItem.ElementType, 0, 1000, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ExpandValues>>("alignLabel", nameof(AlignLabel));
+        builder.AddAttribute<EnumValue<ExpandValues>>("expand", nameof(Expand));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getText", nameof(GetText), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onChange", nameof(OnChange), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("sizeString", nameof(SizeString), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemCount", nameof(GetItemCount), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemLabel", nameof(GetItemLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemID", nameof(GetItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ItemBackstageItem.ElementType, 0, 1000, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageComboBox>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:hyperlink.</para>
+/// <para>The mso14:hyperlink element.</para>
 /// </summary>
 public partial class Hyperlink : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "hyperlink"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Hyperlink"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "hyperlink"), new(Ns.mso14, "CT_Hyperlink"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? AlignLabel
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? AlignLabel { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? Expand
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? Expand { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Target
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Target { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetTarget
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetTarget { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<Hyperlink>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("alignLabel", _ => _.AlignLabel)
-            .AddAttribute("expand", _ => _.Expand)
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("target", _ => _.Target, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getTarget", _ => _.GetTarget, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ExpandValues>>("alignLabel", nameof(AlignLabel));
+        builder.AddAttribute<EnumValue<ExpandValues>>("expand", nameof(Expand));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("target", nameof(Target), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getTarget", nameof(GetTarget), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Hyperlink>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:labelControl.</para>
+/// <para>The mso14:labelControl element.</para>
 /// </summary>
 public partial class BackstageLabelControl : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "labelControl"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageLabelControl"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "labelControl"), new(Ns.mso14, "CT_BackstageLabelControl"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? AlignLabel
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? AlignLabel { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? Expand
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? Expand { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? NoWrap
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? NoWrap { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<BackstageLabelControl>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("alignLabel", _ => _.AlignLabel)
-            .AddAttribute("expand", _ => _.Expand)
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("noWrap", _ => _.NoWrap);
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ExpandValues>>("alignLabel", nameof(AlignLabel));
+        builder.AddAttribute<EnumValue<ExpandValues>>("expand", nameof(Expand));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("noWrap", nameof(NoWrap));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageLabelControl>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:groupBox.</para>
+/// <para>The mso14:groupBox element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -8672,65 +4783,33 @@ public partial class BackstageLabelControl : OpenXmlLeafElement
 /// </remarks>
 public partial class GroupBox : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "groupBox"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_GroupBox"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "groupBox"), new(Ns.mso14, "CT_GroupBox"));
 
-    public GroupBox()
-    {
-    }
+    public GroupBox() { }
 
-    public GroupBox(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public GroupBox(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public GroupBox(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public GroupBox(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public GroupBox(string outerXml) : base(outerXml)
-    {
-    }
+    public GroupBox(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? Expand
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? Expand { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -8748,42 +4827,34 @@ public partial class GroupBox : OpenXmlCompositeElement
         builder.AddChild(ImageControl.ElementType, static () => new ImageControl());
         builder.AddChild(LayoutContainer.ElementType, static () => new LayoutContainer());
         builder.AddChild(RadioGroup.ElementType, static () => new RadioGroup());
-        builder.AddElement<GroupBox>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("expand", _ => _.Expand)
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1000, version: FileFormatVersions.Office2010)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(BackstageGroupButton.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageCheckBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageEditBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageDropDown.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(RadioGroup.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageComboBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(Hyperlink.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageLabelControl.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(GroupBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(LayoutContainer.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(ImageControl.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ExpandValues>>("expand", nameof(Expand));
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1000, version: FileFormatVersions.Office2010, [
+                Particle.Choice([
+                    Particle.Element(BackstageGroupButton.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageCheckBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageEditBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageDropDown.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(RadioGroup.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageComboBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(Hyperlink.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageLabelControl.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(GroupBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(LayoutContainer.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(ImageControl.ElementType, version: FileFormatVersions.Office2010)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<GroupBox>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:layoutContainer.</para>
+/// <para>The mso14:layoutContainer element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -8803,65 +4874,33 @@ public partial class GroupBox : OpenXmlCompositeElement
 /// </remarks>
 public partial class LayoutContainer : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "layoutContainer"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_LayoutContainer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "layoutContainer"), new(Ns.mso14, "CT_LayoutContainer"));
 
-    public LayoutContainer()
-    {
-    }
+    public LayoutContainer() { }
 
-    public LayoutContainer(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LayoutContainer(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LayoutContainer(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LayoutContainer(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LayoutContainer(string outerXml) : base(outerXml)
-    {
-    }
+    public LayoutContainer(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? Align
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? Align { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ExpandValues>? Expand
-    {
-        get => GetAttribute<EnumValue<ExpandValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExpandValues>? Expand { get => GetAttribute<EnumValue<ExpandValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<LayoutChildrenValues>? LayoutChildren
-    {
-        get => GetAttribute<EnumValue<LayoutChildrenValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<LayoutChildrenValues>? LayoutChildren { get => GetAttribute<EnumValue<LayoutChildrenValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -8879,158 +4918,100 @@ public partial class LayoutContainer : OpenXmlCompositeElement
         builder.AddChild(ImageControl.ElementType, static () => new ImageControl());
         builder.AddChild(LayoutContainer.ElementType, static () => new LayoutContainer());
         builder.AddChild(RadioGroup.ElementType, static () => new RadioGroup());
-        builder.AddElement<LayoutContainer>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("align", _ => _.Align)
-            .AddAttribute("expand", _ => _.Expand)
-            .AddAttribute("layoutChildren", _ => _.LayoutChildren);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1000, version: FileFormatVersions.Office2010)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(BackstageGroupButton.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageCheckBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageEditBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageDropDown.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(RadioGroup.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageComboBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(Hyperlink.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageLabelControl.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(GroupBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(LayoutContainer.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(ImageControl.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ExpandValues>>("align", nameof(Align));
+        builder.AddAttribute<EnumValue<ExpandValues>>("expand", nameof(Expand));
+        builder.AddAttribute<EnumValue<LayoutChildrenValues>>("layoutChildren", nameof(LayoutChildren));
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1000, version: FileFormatVersions.Office2010, [
+                Particle.Choice([
+                    Particle.Element(BackstageGroupButton.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageCheckBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageEditBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageDropDown.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(RadioGroup.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageComboBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(Hyperlink.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageLabelControl.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(GroupBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(LayoutContainer.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(ImageControl.ElementType, version: FileFormatVersions.Office2010)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LayoutContainer>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:imageControl.</para>
+/// <para>The mso14:imageControl element.</para>
 /// </summary>
 public partial class ImageControl : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "imageControl"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ImageControl"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "imageControl"), new(Ns.mso14, "CT_ImageControl"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? AltText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? AltText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetAltText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetAltText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ImageControl>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("altText", _ => _.AltText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getAltText", _ => _.GetAltText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("altText", nameof(AltText), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getAltText", nameof(GetAltText), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ImageControl>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:group.</para>
+/// <para>The mso14:group element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -9042,149 +5023,69 @@ public partial class ImageControl : OpenXmlLeafElement
 /// </remarks>
 public partial class BackstageGroup : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "group"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageGroup"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "group"), new(Ns.mso14, "CT_BackstageGroup"));
 
-    public BackstageGroup()
-    {
-    }
+    public BackstageGroup() { }
 
-    public BackstageGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BackstageGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BackstageGroup(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BackstageGroup(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BackstageGroup(string outerXml) : base(outerXml)
-    {
-    }
+    public BackstageGroup(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<StyleValues>? Style
-    {
-        get => GetAttribute<EnumValue<StyleValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<StyleValues>? Style { get => GetAttribute<EnumValue<StyleValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetStyle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetStyle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? HelperText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? HelperText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetHelperText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetHelperText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -9194,43 +5095,37 @@ public partial class BackstageGroup : OpenXmlCompositeElement
         builder.AddChild(TopItemsGroupControls.ElementType, static () => new TopItemsGroupControls());
         builder.AddChild(BottomItemsGroupControls.ElementType, static () => new BottomItemsGroupControls());
         builder.AddChild(PrimaryItem.ElementType, static () => new PrimaryItem());
-        builder.AddElement<BackstageGroup>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("getStyle", _ => _.GetStyle, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("helperText", _ => _.HelperText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getHelperText", _ => _.GetHelperText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
-            {
-                new ElementParticle(PrimaryItem.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            },
-            new ElementParticle(TopItemsGroupControls.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(BottomItemsGroupControls.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<StyleValues>>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("getStyle", nameof(GetStyle), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("helperText", nameof(HelperText), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getHelperText", nameof(GetHelperText), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 1, [
+                Particle.Element(PrimaryItem.ElementType, 0, 1, version: FileFormatVersions.Office2010)]),
+            Particle.Element(TopItemsGroupControls.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(BottomItemsGroupControls.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageGroup>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:taskGroup.</para>
+/// <para>The mso14:taskGroup element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -9240,142 +5135,66 @@ public partial class BackstageGroup : OpenXmlCompositeElement
 /// </remarks>
 public partial class TaskGroup : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "taskGroup"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_TaskGroup"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "taskGroup"), new(Ns.mso14, "CT_TaskGroup"));
 
-    public TaskGroup()
-    {
-    }
+    public TaskGroup() { }
 
-    public TaskGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TaskGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TaskGroup(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TaskGroup(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TaskGroup(string outerXml) : base(outerXml)
-    {
-    }
+    public TaskGroup(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? HelperText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? HelperText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetHelperText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetHelperText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<TaskSizesValues>? AllowedTaskSizes
-    {
-        get => GetAttribute<EnumValue<TaskSizesValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<TaskSizesValues>? AllowedTaskSizes { get => GetAttribute<EnumValue<TaskSizesValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -9383,37 +5202,33 @@ public partial class TaskGroup : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(TaskGroupCategory.ElementType, static () => new TaskGroupCategory());
-        builder.AddElement<TaskGroup>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("helperText", _ => _.HelperText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getHelperText", _ => _.GetHelperText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("allowedTaskSizes", _ => _.AllowedTaskSizes);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(TaskGroupCategory.ElementType, 0, 100, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("helperText", nameof(HelperText), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getHelperText", nameof(GetHelperText), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<TaskSizesValues>>("allowedTaskSizes", nameof(AllowedTaskSizes));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(TaskGroupCategory.ElementType, 0, 100, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TaskGroup>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:menu.</para>
+/// <para>The mso14:menu element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -9431,44 +5246,24 @@ public partial class TaskGroup : OpenXmlCompositeElement
 /// </remarks>
 public partial class MenuRoot : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "menu"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_MenuRoot"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "menu"), new(Ns.mso14, "CT_MenuRoot"));
 
-    public MenuRoot()
-    {
-    }
+    public MenuRoot() { }
 
-    public MenuRoot(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MenuRoot(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MenuRoot(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MenuRoot(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MenuRoot(string outerXml) : base(outerXml)
-    {
-    }
+    public MenuRoot(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetTitle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetTitle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ItemSizeValues>? ItemSize
-    {
-        get => GetAttribute<EnumValue<ItemSizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ItemSizeValues>? ItemSize { get => GetAttribute<EnumValue<ItemSizeValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -9484,89 +5279,59 @@ public partial class MenuRoot : OpenXmlCompositeElement
         builder.AddChild(MenuSeparator.ElementType, static () => new MenuSeparator());
         builder.AddChild(SplitButtonRegular.ElementType, static () => new SplitButtonRegular());
         builder.AddChild(ToggleButtonRegular.ElementType, static () => new ToggleButtonRegular());
-        builder.AddElement<MenuRoot>()
-            .AddAttribute("title", _ => _.Title, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getTitle", _ => _.GetTitle, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("itemSize", _ => _.ItemSize);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(ControlCloneRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(ButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(CheckBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(GalleryRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(ToggleButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(MenuSeparator.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                },
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(SplitButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(MenuRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(DynamicMenuRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("title", nameof(Title), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getTitle", nameof(GetTitle), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ItemSizeValues>>("itemSize", nameof(ItemSize));
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 1000, [
+                Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                    Particle.Choice([
+                        Particle.Element(ControlCloneRegular.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(ButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(CheckBox.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(GalleryRegular.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(ToggleButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(MenuSeparator.ElementType, version: FileFormatVersions.Office2010)])]),
+                Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                    Particle.Choice([
+                        Particle.Element(SplitButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(MenuRegular.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(DynamicMenuRegular.ElementType, version: FileFormatVersions.Office2010)])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MenuRoot>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:customUI.</para>
+/// <para>The mso14:customUI element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.Backstage" /> <c>&lt;mso14:backstage></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.Commands" /> <c>&lt;mso14:commands></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.ContextMenus" /> <c>&lt;mso14:contextMenus></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.Ribbon" /> <c>&lt;mso14:ribbon></c></item>
+///   <item><see cref="Office2010.CustomUI.Backstage" /> <c>&lt;mso14:backstage></c></item>
+///   <item><see cref="Office2010.CustomUI.Commands" /> <c>&lt;mso14:commands></c></item>
+///   <item><see cref="Office2010.CustomUI.ContextMenus" /> <c>&lt;mso14:contextMenus></c></item>
+///   <item><see cref="Office2010.CustomUI.Ribbon" /> <c>&lt;mso14:ribbon></c></item>
 /// </list>
 /// </remarks>
 public partial class CustomUI : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "customUI"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_CustomUI"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "customUI"), new(Ns.mso14, "CT_CustomUI"));
 
-    public CustomUI()
-    {
-    }
+    public CustomUI() { }
 
-    public CustomUI(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CustomUI(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CustomUI(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CustomUI(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CustomUI(string outerXml) : base(outerXml)
-    {
-    }
+    public CustomUI(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnLoad
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnLoad { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? LoadImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? LoadImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -9577,768 +5342,432 @@ public partial class CustomUI : OpenXmlPartRootElement
         builder.AddChild(Commands.ElementType, static () => new Commands());
         builder.AddChild(ContextMenus.ElementType, static () => new ContextMenus());
         builder.AddChild(Ribbon.ElementType, static () => new Ribbon());
-        builder.AddElement<CustomUI>()
-            .AddAttribute("onLoad", _ => _.OnLoad, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("loadImage", _ => _.LoadImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Commands.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(Ribbon.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(Backstage.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ContextMenus.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("onLoad", nameof(OnLoad), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("loadImage", nameof(LoadImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Commands.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(Ribbon.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(Backstage.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(ContextMenus.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents mso14:commands. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public Commands? Commands
-    {
-        get => GetElement(Commands.ElementType) as Commands;
-        set => SetElement(value, Commands.ElementType);
-    }
+    /// <summary>Represents mso14:commands</summary>
+    public Commands? Commands { get => GetElement(Commands.ElementType) as Commands; set => SetElement(value, Commands.ElementType); }
 
-    /// <summary>Represents mso14:ribbon. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public Ribbon? Ribbon
-    {
-        get => GetElement(Ribbon.ElementType) as Ribbon;
-        set => SetElement(value, Ribbon.ElementType);
-    }
+    /// <summary>Represents mso14:ribbon</summary>
+    public Ribbon? Ribbon { get => GetElement(Ribbon.ElementType) as Ribbon; set => SetElement(value, Ribbon.ElementType); }
 
-    /// <summary>Represents mso14:backstage. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public Backstage? Backstage
-    {
-        get => GetElement(Backstage.ElementType) as Backstage;
-        set => SetElement(value, Backstage.ElementType);
-    }
+    /// <summary>Represents mso14:backstage</summary>
+    public Backstage? Backstage { get => GetElement(Backstage.ElementType) as Backstage; set => SetElement(value, Backstage.ElementType); }
 
-    /// <summary>Represents mso14:contextMenus. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public ContextMenus? ContextMenus
-    {
-        get => GetElement(ContextMenus.ElementType) as ContextMenus;
-        set => SetElement(value, ContextMenus.ElementType);
-    }
+    /// <summary>Represents mso14:contextMenus</summary>
+    public ContextMenus? ContextMenus { get => GetElement(ContextMenus.ElementType) as ContextMenus; set => SetElement(value, ContextMenus.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomUI>(deep);
 
-    internal CustomUI(RibbonAndBackstageCustomizationsPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal CustomUI(RibbonAndBackstageCustomizationsPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the RibbonAndBackstageCustomizationsPart
-    /// </summary>
+    /// <summary>Loads the DOM from the RibbonAndBackstageCustomizationsPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(RibbonAndBackstageCustomizationsPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the RibbonAndBackstageCustomizationsPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the RibbonAndBackstageCustomizationsPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(RibbonAndBackstageCustomizationsPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the RibbonAndBackstageCustomizationsPart associated with this element.
-    /// </summary>
-    public RibbonAndBackstageCustomizationsPart? RibbonAndBackstageCustomizationsPart
-    {
-        get => OpenXmlPart as RibbonAndBackstageCustomizationsPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the RibbonAndBackstageCustomizationsPart associated with this element.</summary>
+    public RibbonAndBackstageCustomizationsPart? RibbonAndBackstageCustomizationsPart { get => OpenXmlPart as RibbonAndBackstageCustomizationsPart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:item.</para>
+/// <para>The mso14:item element.</para>
 /// </summary>
 public partial class Item : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "item"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Item"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "item"), new(Ns.mso14, "CT_Item"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<Item>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Item>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:button.</para>
+/// <para>The mso14:button element.</para>
 /// </summary>
 public partial class VisibleButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "button"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_VisibleButton"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "button"), new(Ns.mso14, "CT_VisibleButton"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<VisibleButton>()
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:insertAfterMso"), builder.CreateQName("mso14:insertAfterQ"), builder.CreateQName("mso14:insertBeforeMso"), builder.CreateQName("mso14:insertBeforeQ")) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:size"), builder.CreateQName("mso14:getSize")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VisibleButton>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:toggleButton.</para>
+/// <para>The mso14:toggleButton element.</para>
 /// </summary>
 public partial class VisibleToggleButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "toggleButton"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_VisibleToggleButton"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "toggleButton"), new(Ns.mso14, "CT_VisibleToggleButton"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetPressed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetPressed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<VisibleToggleButton>()
-            .AddAttribute("getPressed", _ => _.GetPressed, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("getPressed", nameof(GetPressed), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VisibleToggleButton>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:separator.</para>
+/// <para>The mso14:separator element.</para>
 /// </summary>
 public partial class Separator : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "separator"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Separator"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "separator"), new(Ns.mso14, "CT_Separator"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<Separator>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Separator>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:dialogBoxLauncher.</para>
+/// <para>The mso14:dialogBoxLauncher element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.ButtonRegular" /> <c>&lt;mso14:button></c></item>
+///   <item><see cref="Office2010.CustomUI.ButtonRegular" /> <c>&lt;mso14:button></c></item>
 /// </list>
 /// </remarks>
 public partial class DialogBoxLauncher : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "dialogBoxLauncher"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_DialogLauncher"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "dialogBoxLauncher"), new(Ns.mso14, "CT_DialogLauncher"));
 
-    public DialogBoxLauncher()
-    {
-    }
+    public DialogBoxLauncher() { }
 
-    public DialogBoxLauncher(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DialogBoxLauncher(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DialogBoxLauncher(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DialogBoxLauncher(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DialogBoxLauncher(string outerXml) : base(outerXml)
-    {
-    }
+    public DialogBoxLauncher(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -10346,26 +5775,19 @@ public partial class DialogBoxLauncher : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(ButtonRegular.ElementType, static () => new ButtonRegular());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ButtonRegular.ElementType, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents mso14:button. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public ButtonRegular? ButtonRegular
-    {
-        get => GetElement(ButtonRegular.ElementType) as ButtonRegular;
-        set => SetElement(value, ButtonRegular.ElementType);
-    }
+    /// <summary>Represents mso14:button</summary>
+    public ButtonRegular? ButtonRegular { get => GetElement(ButtonRegular.ElementType) as ButtonRegular; set => SetElement(value, ButtonRegular.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DialogBoxLauncher>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:group.</para>
+/// <para>The mso14:group element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -10390,184 +5812,84 @@ public partial class DialogBoxLauncher : OpenXmlCompositeElement
 /// </remarks>
 public partial class Group : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "group"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Group"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "group"), new(Ns.mso14, "CT_Group"));
 
-    public Group()
-    {
-    }
+    public Group() { }
 
-    public Group(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Group(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Group(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Group(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Group(string outerXml) : base(outerXml)
-    {
-    }
+    public Group(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? AutoScale
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? AutoScale { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? CenterVertically
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? CenterVertically { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -10590,331 +5912,197 @@ public partial class Group : OpenXmlCompositeElement
         builder.AddChild(Separator.ElementType, static () => new Separator());
         builder.AddChild(SplitButton.ElementType, static () => new SplitButton());
         builder.AddChild(ToggleButton.ElementType, static () => new ToggleButton());
-        builder.AddElement<Group>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("autoScale", _ => _.AutoScale)
-            .AddAttribute("centerVertically", _ => _.CenterVertically);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(ControlClone.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(LabelControl.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(Button.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(ToggleButton.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(CheckBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(EditBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(ComboBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(DropDownRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(Gallery.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(Menu.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(DynamicMenu.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(SplitButton.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(Box.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                            new ElementParticle(ButtonGroup.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                        }
-                    },
-                    new ElementParticle(Separator.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                }
-            },
-            new ElementParticle(DialogBoxLauncher.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("autoScale", nameof(AutoScale));
+        builder.AddAttribute<BooleanValue>("centerVertically", nameof(CenterVertically));
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Choice(0, 1000, [
+                    Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                        Particle.Choice([
+                            Particle.Element(ControlClone.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(LabelControl.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(Button.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(ToggleButton.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(CheckBox.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(EditBox.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(ComboBox.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(DropDownRegular.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(Gallery.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(Menu.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(DynamicMenu.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(SplitButton.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(Box.ElementType, version: FileFormatVersions.Office2010),
+                            Particle.Element(ButtonGroup.ElementType, version: FileFormatVersions.Office2010)])]),
+                    Particle.Element(Separator.ElementType, version: FileFormatVersions.Office2010)])]),
+            Particle.Element(DialogBoxLauncher.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Group>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:control.</para>
+/// <para>The mso14:control element.</para>
 /// </summary>
 public partial class ControlCloneQat : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "control"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ControlCloneQat"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "control"), new(Ns.mso14, "CT_ControlCloneQat"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ControlCloneQat>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:size"), builder.CreateQName("mso14:getSize")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ControlCloneQat>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:sharedControls.</para>
+/// <para>The mso14:sharedControls element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -10926,47 +6114,34 @@ public partial class ControlCloneQat : OpenXmlLeafElement
 /// </remarks>
 public partial class SharedControlsQatItems : QatItemsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "sharedControls"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_QatItems"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "sharedControls"), new(Ns.mso14, "CT_QatItems"));
 
-    public SharedControlsQatItems()
-    {
-    }
+    public SharedControlsQatItems() { }
 
-    public SharedControlsQatItems(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SharedControlsQatItems(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SharedControlsQatItems(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SharedControlsQatItems(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SharedControlsQatItems(string outerXml) : base(outerXml)
-    {
-    }
+    public SharedControlsQatItems(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-            {
-                new ElementParticle(ControlCloneQat.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(ButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(Separator.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 1000, [
+                Particle.Element(ControlCloneQat.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(ButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(Separator.ElementType, version: FileFormatVersions.Office2010)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SharedControlsQatItems>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:documentControls.</para>
+/// <para>The mso14:documentControls element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -10978,41 +6153,28 @@ public partial class SharedControlsQatItems : QatItemsType
 /// </remarks>
 public partial class DocumentControlsQatItems : QatItemsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "documentControls"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_QatItems"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "documentControls"), new(Ns.mso14, "CT_QatItems"));
 
-    public DocumentControlsQatItems()
-    {
-    }
+    public DocumentControlsQatItems() { }
 
-    public DocumentControlsQatItems(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DocumentControlsQatItems(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DocumentControlsQatItems(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DocumentControlsQatItems(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DocumentControlsQatItems(string outerXml) : base(outerXml)
-    {
-    }
+    public DocumentControlsQatItems(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-            {
-                new ElementParticle(ControlCloneQat.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(ButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(Separator.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 1000, [
+                Particle.Element(ControlCloneQat.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(ButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(Separator.ElementType, version: FileFormatVersions.Office2010)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DocumentControlsQatItems>(deep);
 }
 
@@ -11027,23 +6189,15 @@ public partial class DocumentControlsQatItems : QatItemsType
 /// </remarks>
 public abstract partial class QatItemsType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_QatItems"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.mso14, "CT_QatItems"));
 
-    protected QatItemsType()
-    {
-    }
+    protected QatItemsType() { }
 
-    protected QatItemsType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    protected QatItemsType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    protected QatItemsType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    protected QatItemsType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    protected QatItemsType(string outerXml) : base(outerXml)
-    {
-    }
+    protected QatItemsType(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -11056,7 +6210,7 @@ public abstract partial class QatItemsType : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:tab.</para>
+/// <para>The mso14:tab element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -11066,121 +6220,57 @@ public abstract partial class QatItemsType : OpenXmlCompositeElement
 /// </remarks>
 public partial class Tab : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "tab"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Tab"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "tab"), new(Ns.mso14, "CT_Tab"));
 
-    public Tab()
-    {
-    }
+    public Tab() { }
 
-    public Tab(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Tab(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Tab(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Tab(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Tab(string outerXml) : base(outerXml)
-    {
-    }
+    public Tab(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -11188,37 +6278,31 @@ public partial class Tab : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(Group.ElementType, static () => new Group());
-        builder.AddElement<Tab>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 100)
-            {
-                new ElementParticle(Group.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 100, [
+                Particle.Element(Group.ElementType, version: FileFormatVersions.Office2010)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Tab>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:tabSet.</para>
+/// <para>The mso14:tabSet element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -11228,44 +6312,24 @@ public partial class Tab : OpenXmlCompositeElement
 /// </remarks>
 public partial class TabSet : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "tabSet"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_TabSet"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "tabSet"), new(Ns.mso14, "CT_TabSet"));
 
-    public TabSet()
-    {
-    }
+    public TabSet() { }
 
-    public TabSet(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TabSet(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TabSet(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TabSet(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TabSet(string outerXml) : base(outerXml)
-    {
-    }
+    public TabSet(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -11273,106 +6337,76 @@ public partial class TabSet : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(Tab.ElementType, static () => new Tab());
-        builder.AddElement<TabSet>()
-            .AddAttribute("idMso", _ => _.IdMso, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
-            })
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), _ =>
         {
-            new ElementParticle(Tab.ElementType, 0, 50, version: FileFormatVersions.Office2010)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Tab.ElementType, 0, 50, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TabSet>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:command.</para>
+/// <para>The mso14:command element.</para>
 /// </summary>
 public partial class Command : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "command"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Command"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "command"), new(Ns.mso14, "CT_Command"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<Command>()
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Command>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:qat.</para>
+/// <para>The mso14:qat element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.SharedControlsQatItems" /> <c>&lt;mso14:sharedControls></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.DocumentControlsQatItems" /> <c>&lt;mso14:documentControls></c></item>
+///   <item><see cref="Office2010.CustomUI.SharedControlsQatItems" /> <c>&lt;mso14:sharedControls></c></item>
+///   <item><see cref="Office2010.CustomUI.DocumentControlsQatItems" /> <c>&lt;mso14:documentControls></c></item>
 /// </list>
 /// </remarks>
 public partial class QuickAccessToolbar : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "qat"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Qat"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "qat"), new(Ns.mso14, "CT_Qat"));
 
-    public QuickAccessToolbar()
-    {
-    }
+    public QuickAccessToolbar() { }
 
-    public QuickAccessToolbar(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public QuickAccessToolbar(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public QuickAccessToolbar(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public QuickAccessToolbar(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public QuickAccessToolbar(string outerXml) : base(outerXml)
-    {
-    }
+    public QuickAccessToolbar(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -11381,34 +6415,23 @@ public partial class QuickAccessToolbar : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(SharedControlsQatItems.ElementType, static () => new SharedControlsQatItems());
         builder.AddChild(DocumentControlsQatItems.ElementType, static () => new DocumentControlsQatItems());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(SharedControlsQatItems.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(DocumentControlsQatItems.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SharedControlsQatItems.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(DocumentControlsQatItems.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents mso14:sharedControls. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public SharedControlsQatItems? SharedControlsQatItems
-    {
-        get => GetElement(SharedControlsQatItems.ElementType) as SharedControlsQatItems;
-        set => SetElement(value, SharedControlsQatItems.ElementType);
-    }
+    /// <summary>Represents mso14:sharedControls</summary>
+    public SharedControlsQatItems? SharedControlsQatItems { get => GetElement(SharedControlsQatItems.ElementType) as SharedControlsQatItems; set => SetElement(value, SharedControlsQatItems.ElementType); }
 
-    /// <summary>Represents mso14:documentControls. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public DocumentControlsQatItems? DocumentControlsQatItems
-    {
-        get => GetElement(DocumentControlsQatItems.ElementType) as DocumentControlsQatItems;
-        set => SetElement(value, DocumentControlsQatItems.ElementType);
-    }
+    /// <summary>Represents mso14:documentControls</summary>
+    public DocumentControlsQatItems? DocumentControlsQatItems { get => GetElement(DocumentControlsQatItems.ElementType) as DocumentControlsQatItems; set => SetElement(value, DocumentControlsQatItems.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<QuickAccessToolbar>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:tabs.</para>
+/// <para>The mso14:tabs element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -11418,23 +6441,15 @@ public partial class QuickAccessToolbar : OpenXmlCompositeElement
 /// </remarks>
 public partial class Tabs : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "tabs"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Tabs"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "tabs"), new(Ns.mso14, "CT_Tabs"));
 
-    public Tabs()
-    {
-    }
+    public Tabs() { }
 
-    public Tabs(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Tabs(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Tabs(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Tabs(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Tabs(string outerXml) : base(outerXml)
-    {
-    }
+    public Tabs(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -11442,19 +6457,16 @@ public partial class Tabs : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(Tab.ElementType, static () => new Tab());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Tab.ElementType, 1, 100, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Tab.ElementType, 1, 100, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Tabs>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:contextualTabs.</para>
+/// <para>The mso14:contextualTabs element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -11464,23 +6476,15 @@ public partial class Tabs : OpenXmlCompositeElement
 /// </remarks>
 public partial class ContextualTabs : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "contextualTabs"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ContextualTabs"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "contextualTabs"), new(Ns.mso14, "CT_ContextualTabs"));
 
-    public ContextualTabs()
-    {
-    }
+    public ContextualTabs() { }
 
-    public ContextualTabs(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ContextualTabs(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ContextualTabs(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ContextualTabs(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ContextualTabs(string outerXml) : base(outerXml)
-    {
-    }
+    public ContextualTabs(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -11488,19 +6492,16 @@ public partial class ContextualTabs : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(TabSet.ElementType, static () => new TabSet());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(TabSet.ElementType, 1, 100, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(TabSet.ElementType, 1, 100, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContextualTabs>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:contextMenu.</para>
+/// <para>The mso14:contextMenu element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -11518,30 +6519,18 @@ public partial class ContextualTabs : OpenXmlCompositeElement
 /// </remarks>
 public partial class ContextMenu : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "contextMenu"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ContextMenu"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "contextMenu"), new(Ns.mso14, "CT_ContextMenu"));
 
-    public ContextMenu()
-    {
-    }
+    public ContextMenu() { }
 
-    public ContextMenu(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ContextMenu(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ContextMenu(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ContextMenu(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ContextMenu(string outerXml) : base(outerXml)
-    {
-    }
+    public ContextMenu(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -11557,42 +6546,32 @@ public partial class ContextMenu : OpenXmlCompositeElement
         builder.AddChild(MenuSeparatorNoTitle.ElementType, static () => new MenuSeparatorNoTitle());
         builder.AddChild(SplitButtonRegular.ElementType, static () => new SplitButtonRegular());
         builder.AddChild(ToggleButtonRegular.ElementType, static () => new ToggleButtonRegular());
-        builder.AddElement<ContextMenu>()
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(ControlCloneRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(ButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(CheckBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(GalleryRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(ToggleButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(SplitButtonRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(MenuRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(DynamicMenuRegular.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(MenuSeparatorNoTitle.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 1000, [
+                Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                    Particle.Choice([
+                        Particle.Element(ControlCloneRegular.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(ButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(CheckBox.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(GalleryRegular.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(ToggleButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(SplitButtonRegular.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(MenuRegular.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(DynamicMenuRegular.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(MenuSeparatorNoTitle.ElementType, version: FileFormatVersions.Office2010)])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContextMenu>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:item.</para>
+/// <para>The mso14:item element.</para>
 /// </summary>
 public partial class ItemBackstageItem : BackstageItemType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "item"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageItem"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "item"), new(Ns.mso14, "CT_BackstageItem"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -11601,17 +6580,16 @@ public partial class ItemBackstageItem : BackstageItemType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ItemBackstageItem>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:radioButton.</para>
+/// <para>The mso14:radioButton element.</para>
 /// </summary>
 public partial class RadioButtonBackstageItem : BackstageItemType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "radioButton"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageItem"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "radioButton"), new(Ns.mso14, "CT_BackstageItem"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -11620,231 +6598,135 @@ public partial class RadioButtonBackstageItem : BackstageItemType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RadioButtonBackstageItem>(deep);
 }
 
 /// <summary>This class is available in Office 2010 and above.</summary>
 public abstract partial class BackstageItemType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageItem"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.mso14, "CT_BackstageItem"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<BackstageItemType>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:button.</para>
+/// <para>The mso14:button element.</para>
 /// </summary>
 public partial class BackstageRegularButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "button"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageRegularButton"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "button"), new(Ns.mso14, "CT_BackstageRegularButton"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? IsDefinitive
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsDefinitive { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<BackstageRegularButton>()
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("isDefinitive", _ => _.IsDefinitive)
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("isDefinitive", nameof(IsDefinitive));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:insertAfterMso"), builder.CreateQName("mso14:insertAfterQ"), builder.CreateQName("mso14:insertBeforeMso"), builder.CreateQName("mso14:insertBeforeQ")) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:size"), builder.CreateQName("mso14:getSize")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageRegularButton>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:menu.</para>
+/// <para>The mso14:menu element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -11854,149 +6736,69 @@ public partial class BackstageRegularButton : OpenXmlLeafElement
 /// </remarks>
 public partial class BackstagePrimaryMenu : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "menu"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstagePrimaryMenu"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "menu"), new(Ns.mso14, "CT_BackstagePrimaryMenu"));
 
-    public BackstagePrimaryMenu()
-    {
-    }
+    public BackstagePrimaryMenu() { }
 
-    public BackstagePrimaryMenu(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BackstagePrimaryMenu(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BackstagePrimaryMenu(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BackstagePrimaryMenu(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BackstagePrimaryMenu(string outerXml) : base(outerXml)
-    {
-    }
+    public BackstagePrimaryMenu(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -12004,44 +6806,36 @@ public partial class BackstagePrimaryMenu : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(BackstageMenuGroup.ElementType, static () => new BackstageMenuGroup());
-        builder.AddElement<BackstagePrimaryMenu>()
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-                {
-                    new ElementParticle(BackstageMenuGroup.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Choice(0, 1000, [
+                    Particle.Element(BackstageMenuGroup.ElementType, version: FileFormatVersions.Office2010)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstagePrimaryMenu>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:menuGroup.</para>
+/// <para>The mso14:menuGroup element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -12054,65 +6848,33 @@ public partial class BackstagePrimaryMenu : OpenXmlCompositeElement
 /// </remarks>
 public partial class BackstageMenuGroup : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "menuGroup"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageMenuGroup"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "menuGroup"), new(Ns.mso14, "CT_BackstageMenuGroup"));
 
-    public BackstageMenuGroup()
-    {
-    }
+    public BackstageMenuGroup() { }
 
-    public BackstageMenuGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BackstageMenuGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BackstageMenuGroup(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BackstageMenuGroup(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BackstageMenuGroup(string outerXml) : base(outerXml)
-    {
-    }
+    public BackstageMenuGroup(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<ItemSizeValues>? ItemSize
-    {
-        get => GetAttribute<EnumValue<ItemSizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ItemSizeValues>? ItemSize { get => GetAttribute<EnumValue<ItemSizeValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -12123,65 +6885,47 @@ public partial class BackstageMenuGroup : OpenXmlCompositeElement
         builder.AddChild(BackstageMenuCheckBox.ElementType, static () => new BackstageMenuCheckBox());
         builder.AddChild(BackstageMenuToggleButton.ElementType, static () => new BackstageMenuToggleButton());
         builder.AddChild(BackstageSubMenu.ElementType, static () => new BackstageSubMenu());
-        builder.AddElement<BackstageMenuGroup>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("itemSize", _ => _.ItemSize);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(BackstageMenuButton.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(BackstageMenuCheckBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(BackstageSubMenu.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(BackstageMenuToggleButton.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ItemSizeValues>>("itemSize", nameof(ItemSize));
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 1000, [
+                Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                    Particle.Choice([
+                        Particle.Element(BackstageMenuButton.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(BackstageMenuCheckBox.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(BackstageSubMenu.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(BackstageMenuToggleButton.ElementType, version: FileFormatVersions.Office2010)])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageMenuGroup>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:primaryItem.</para>
+/// <para>The mso14:primaryItem element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.BackstagePrimaryMenu" /> <c>&lt;mso14:menu></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.BackstageRegularButton" /> <c>&lt;mso14:button></c></item>
+///   <item><see cref="Office2010.CustomUI.BackstagePrimaryMenu" /> <c>&lt;mso14:menu></c></item>
+///   <item><see cref="Office2010.CustomUI.BackstageRegularButton" /> <c>&lt;mso14:button></c></item>
 /// </list>
 /// </remarks>
 public partial class PrimaryItem : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "primaryItem"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_PrimaryItem"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "primaryItem"), new(Ns.mso14, "CT_PrimaryItem"));
 
-    public PrimaryItem()
-    {
-    }
+    public PrimaryItem() { }
 
-    public PrimaryItem(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PrimaryItem(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PrimaryItem(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PrimaryItem(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PrimaryItem(string outerXml) : base(outerXml)
-    {
-    }
+    public PrimaryItem(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -12190,34 +6934,23 @@ public partial class PrimaryItem : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(BackstagePrimaryMenu.ElementType, static () => new BackstagePrimaryMenu());
         builder.AddChild(BackstageRegularButton.ElementType, static () => new BackstageRegularButton());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-        {
-            new ElementParticle(BackstageRegularButton.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(BackstagePrimaryMenu.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Choice([
+            Particle.Element(BackstageRegularButton.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(BackstagePrimaryMenu.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents mso14:button. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public BackstageRegularButton? BackstageRegularButton
-    {
-        get => GetElement(BackstageRegularButton.ElementType) as BackstageRegularButton;
-        set => SetElement(value, BackstageRegularButton.ElementType);
-    }
+    /// <summary>Represents mso14:button</summary>
+    public BackstageRegularButton? BackstageRegularButton { get => GetElement(BackstageRegularButton.ElementType) as BackstageRegularButton; set => SetElement(value, BackstageRegularButton.ElementType); }
 
-    /// <summary>Represents mso14:menu. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public BackstagePrimaryMenu? BackstagePrimaryMenu
-    {
-        get => GetElement(BackstagePrimaryMenu.ElementType) as BackstagePrimaryMenu;
-        set => SetElement(value, BackstagePrimaryMenu.ElementType);
-    }
+    /// <summary>Represents mso14:menu</summary>
+    public BackstagePrimaryMenu? BackstagePrimaryMenu { get => GetElement(BackstagePrimaryMenu.ElementType) as BackstagePrimaryMenu; set => SetElement(value, BackstagePrimaryMenu.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PrimaryItem>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:topItems.</para>
+/// <para>The mso14:topItems element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -12237,58 +6970,43 @@ public partial class PrimaryItem : OpenXmlCompositeElement
 /// </remarks>
 public partial class TopItemsGroupControls : GroupControlsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "topItems"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_GroupControls"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "topItems"), new(Ns.mso14, "CT_GroupControls"));
 
-    public TopItemsGroupControls()
-    {
-    }
+    public TopItemsGroupControls() { }
 
-    public TopItemsGroupControls(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TopItemsGroupControls(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TopItemsGroupControls(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TopItemsGroupControls(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TopItemsGroupControls(string outerXml) : base(outerXml)
-    {
-    }
+    public TopItemsGroupControls(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1000, version: FileFormatVersions.Office2010)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(BackstageGroupButton.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageCheckBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageEditBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageDropDown.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(RadioGroup.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageComboBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(Hyperlink.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageLabelControl.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(GroupBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(LayoutContainer.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(ImageControl.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                }
-            }
-        };
+        builder.Particle = Particle.Choice(0, 1000, [
+            Particle.Group(0, 1000, version: FileFormatVersions.Office2010, [
+                Particle.Choice([
+                    Particle.Element(BackstageGroupButton.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageCheckBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageEditBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageDropDown.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(RadioGroup.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageComboBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(Hyperlink.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageLabelControl.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(GroupBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(LayoutContainer.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(ImageControl.ElementType, version: FileFormatVersions.Office2010)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TopItemsGroupControls>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:bottomItems.</para>
+/// <para>The mso14:bottomItems element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -12308,52 +7026,37 @@ public partial class TopItemsGroupControls : GroupControlsType
 /// </remarks>
 public partial class BottomItemsGroupControls : GroupControlsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "bottomItems"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_GroupControls"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "bottomItems"), new(Ns.mso14, "CT_GroupControls"));
 
-    public BottomItemsGroupControls()
-    {
-    }
+    public BottomItemsGroupControls() { }
 
-    public BottomItemsGroupControls(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BottomItemsGroupControls(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BottomItemsGroupControls(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BottomItemsGroupControls(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BottomItemsGroupControls(string outerXml) : base(outerXml)
-    {
-    }
+    public BottomItemsGroupControls(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1000, version: FileFormatVersions.Office2010)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(BackstageGroupButton.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageCheckBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageEditBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageDropDown.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(RadioGroup.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageComboBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(Hyperlink.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(BackstageLabelControl.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(GroupBox.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(LayoutContainer.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(ImageControl.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                }
-            }
-        };
+        builder.Particle = Particle.Choice(0, 1000, [
+            Particle.Group(0, 1000, version: FileFormatVersions.Office2010, [
+                Particle.Choice([
+                    Particle.Element(BackstageGroupButton.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageCheckBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageEditBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageDropDown.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(RadioGroup.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageComboBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(Hyperlink.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(BackstageLabelControl.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(GroupBox.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(LayoutContainer.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(ImageControl.ElementType, version: FileFormatVersions.Office2010)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BottomItemsGroupControls>(deep);
 }
 
@@ -12376,23 +7079,15 @@ public partial class BottomItemsGroupControls : GroupControlsType
 /// </remarks>
 public abstract partial class GroupControlsType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_GroupControls"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.mso14, "CT_GroupControls"));
 
-    protected GroupControlsType()
-    {
-    }
+    protected GroupControlsType() { }
 
-    protected GroupControlsType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    protected GroupControlsType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    protected GroupControlsType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    protected GroupControlsType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    protected GroupControlsType(string outerXml) : base(outerXml)
-    {
-    }
+    protected GroupControlsType(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -12413,7 +7108,7 @@ public abstract partial class GroupControlsType : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:category.</para>
+/// <para>The mso14:category element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -12423,107 +7118,51 @@ public abstract partial class GroupControlsType : OpenXmlCompositeElement
 /// </remarks>
 public partial class TaskGroupCategory : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "category"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_TaskGroupCategory"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "category"), new(Ns.mso14, "CT_TaskGroupCategory"));
 
-    public TaskGroupCategory()
-    {
-    }
+    public TaskGroupCategory() { }
 
-    public TaskGroupCategory(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TaskGroupCategory(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TaskGroupCategory(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TaskGroupCategory(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TaskGroupCategory(string outerXml) : base(outerXml)
-    {
-    }
+    public TaskGroupCategory(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -12531,236 +7170,138 @@ public partial class TaskGroupCategory : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(TaskGroupTask.ElementType, static () => new TaskGroupTask());
-        builder.AddElement<TaskGroupCategory>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(TaskGroupTask.ElementType, 0, 1000, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(TaskGroupTask.ElementType, 0, 1000, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TaskGroupCategory>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:task.</para>
+/// <para>The mso14:task element.</para>
 /// </summary>
 public partial class TaskGroupTask : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "task"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_TaskGroupTask"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "task"), new(Ns.mso14, "CT_TaskGroupTask"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? IsDefinitive
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsDefinitive { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<TaskGroupTask>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("isDefinitive", _ => _.IsDefinitive)
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("isDefinitive", nameof(IsDefinitive));
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TaskGroupTask>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:category.</para>
+/// <para>The mso14:category element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -12770,107 +7311,51 @@ public partial class TaskGroupTask : OpenXmlLeafElement
 /// </remarks>
 public partial class TaskFormGroupCategory : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "category"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_TaskFormGroupCategory"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "category"), new(Ns.mso14, "CT_TaskFormGroupCategory"));
 
-    public TaskFormGroupCategory()
-    {
-    }
+    public TaskFormGroupCategory() { }
 
-    public TaskFormGroupCategory(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TaskFormGroupCategory(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TaskFormGroupCategory(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TaskFormGroupCategory(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TaskFormGroupCategory(string outerXml) : base(outerXml)
-    {
-    }
+    public TaskFormGroupCategory(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -12878,32 +7363,28 @@ public partial class TaskFormGroupCategory : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(TaskFormGroupTask.ElementType, static () => new TaskFormGroupTask());
-        builder.AddElement<TaskFormGroupCategory>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(TaskFormGroupTask.ElementType, 0, 1000, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(TaskFormGroupTask.ElementType, 0, 1000, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TaskFormGroupCategory>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:task.</para>
+/// <para>The mso14:task element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -12913,170 +7394,78 @@ public partial class TaskFormGroupCategory : OpenXmlCompositeElement
 /// </remarks>
 public partial class TaskFormGroupTask : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "task"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_TaskFormGroupTask"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "task"), new(Ns.mso14, "CT_TaskFormGroupTask"));
 
-    public TaskFormGroupTask()
-    {
-    }
+    public TaskFormGroupTask() { }
 
-    public TaskFormGroupTask(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TaskFormGroupTask(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TaskFormGroupTask(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TaskFormGroupTask(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TaskFormGroupTask(string outerXml) : base(outerXml)
-    {
-    }
+    public TaskFormGroupTask(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -13084,41 +7473,37 @@ public partial class TaskFormGroupTask : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(BackstageGroup.ElementType, static () => new BackstageGroup());
-        builder.AddElement<TaskFormGroupTask>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(BackstageGroup.ElementType, 0, 1000, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(BackstageGroup.ElementType, 0, 1000, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TaskFormGroupTask>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:taskFormGroup.</para>
+/// <para>The mso14:taskFormGroup element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -13128,114 +7513,54 @@ public partial class TaskFormGroupTask : OpenXmlCompositeElement
 /// </remarks>
 public partial class TaskFormGroup : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "taskFormGroup"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_TaskFormGroup"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "taskFormGroup"), new(Ns.mso14, "CT_TaskFormGroup"));
 
-    public TaskFormGroup()
-    {
-    }
+    public TaskFormGroup() { }
 
-    public TaskFormGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TaskFormGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TaskFormGroup(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TaskFormGroup(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TaskFormGroup(string outerXml) : base(outerXml)
-    {
-    }
+    public TaskFormGroup(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? HelperText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? HelperText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetHelperText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetHelperText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<TaskSizesValues>? AllowedTaskSizes
-    {
-        get => GetAttribute<EnumValue<TaskSizesValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<TaskSizesValues>? AllowedTaskSizes { get => GetAttribute<EnumValue<TaskSizesValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -13243,33 +7568,29 @@ public partial class TaskFormGroup : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(TaskFormGroupCategory.ElementType, static () => new TaskFormGroupCategory());
-        builder.AddElement<TaskFormGroup>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("helperText", _ => _.HelperText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getHelperText", _ => _.GetHelperText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("allowedTaskSizes", _ => _.AllowedTaskSizes);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(TaskFormGroupCategory.ElementType, 0, 100, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("helperText", nameof(HelperText), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getHelperText", nameof(GetHelperText), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<TaskSizesValues>>("allowedTaskSizes", nameof(AllowedTaskSizes));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(TaskFormGroupCategory.ElementType, 0, 100, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TaskFormGroup>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:firstColumn.</para>
+/// <para>The mso14:firstColumn element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -13281,23 +7602,15 @@ public partial class TaskFormGroup : OpenXmlCompositeElement
 /// </remarks>
 public partial class BackstageGroups : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "firstColumn"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageGroups"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "firstColumn"), new(Ns.mso14, "CT_BackstageGroups"));
 
-    public BackstageGroups()
-    {
-    }
+    public BackstageGroups() { }
 
-    public BackstageGroups(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BackstageGroups(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BackstageGroups(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BackstageGroups(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BackstageGroups(string outerXml) : base(outerXml)
-    {
-    }
+    public BackstageGroups(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -13307,33 +7620,22 @@ public partial class BackstageGroups : OpenXmlCompositeElement
         builder.AddChild(BackstageGroup.ElementType, static () => new BackstageGroup());
         builder.AddChild(TaskFormGroup.ElementType, static () => new TaskFormGroup());
         builder.AddChild(TaskGroup.ElementType, static () => new TaskGroup());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
-            {
-                new ElementParticle(TaskFormGroup.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            },
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(BackstageGroup.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                        new ElementParticle(TaskGroup.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                    }
-                }
-            }
-        };
+        builder.Particle = Particle.Choice([
+            Particle.Choice(0, 1, [
+                Particle.Element(TaskFormGroup.ElementType, version: FileFormatVersions.Office2010)]),
+            Particle.Choice(0, 1000, [
+                Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                    Particle.Choice([
+                        Particle.Element(BackstageGroup.ElementType, version: FileFormatVersions.Office2010),
+                        Particle.Element(TaskGroup.ElementType, version: FileFormatVersions.Office2010)])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageGroups>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:secondColumn.</para>
+/// <para>The mso14:secondColumn element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -13344,23 +7646,15 @@ public partial class BackstageGroups : OpenXmlCompositeElement
 /// </remarks>
 public partial class SimpleGroups : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "secondColumn"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_SimpleGroups"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "secondColumn"), new(Ns.mso14, "CT_SimpleGroups"));
 
-    public SimpleGroups()
-    {
-    }
+    public SimpleGroups() { }
 
-    public SimpleGroups(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SimpleGroups(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SimpleGroups(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SimpleGroups(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SimpleGroups(string outerXml) : base(outerXml)
-    {
-    }
+    public SimpleGroups(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -13369,214 +7663,107 @@ public partial class SimpleGroups : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(BackstageGroup.ElementType, static () => new BackstageGroup());
         builder.AddChild(TaskGroup.ElementType, static () => new TaskGroup());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2010)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(BackstageGroup.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                    new ElementParticle(TaskGroup.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-                }
-            }
-        };
+        builder.Particle = Particle.Choice(0, 1000, [
+            Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                Particle.Choice([
+                    Particle.Element(BackstageGroup.ElementType, version: FileFormatVersions.Office2010),
+                    Particle.Element(TaskGroup.ElementType, version: FileFormatVersions.Office2010)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SimpleGroups>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:tab.</para>
+/// <para>The mso14:tab element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.BackstageGroups" /> <c>&lt;mso14:firstColumn></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.SimpleGroups" /> <c>&lt;mso14:secondColumn></c></item>
+///   <item><see cref="Office2010.CustomUI.BackstageGroups" /> <c>&lt;mso14:firstColumn></c></item>
+///   <item><see cref="Office2010.CustomUI.SimpleGroups" /> <c>&lt;mso14:secondColumn></c></item>
 /// </list>
 /// </remarks>
 public partial class BackstageTab : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "tab"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageTab"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "tab"), new(Ns.mso14, "CT_BackstageTab"));
 
-    public BackstageTab()
-    {
-    }
+    public BackstageTab() { }
 
-    public BackstageTab(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BackstageTab(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BackstageTab(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BackstageTab(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BackstageTab(string outerXml) : base(outerXml)
-    {
-    }
+    public BackstageTab(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetTitle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetTitle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? ColumnWidthPercent
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? ColumnWidthPercent { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? FirstColumnMinWidth
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? FirstColumnMinWidth { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? FirstColumnMaxWidth
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? FirstColumnMaxWidth { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? SecondColumnMinWidth
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? SecondColumnMinWidth { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public IntegerValue? SecondColumnMaxWidth
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? SecondColumnMaxWidth { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -13585,248 +7772,150 @@ public partial class BackstageTab : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(BackstageGroups.ElementType, static () => new BackstageGroups());
         builder.AddChild(SimpleGroups.ElementType, static () => new SimpleGroups());
-        builder.AddElement<BackstageTab>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("title", _ => _.Title, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getTitle", _ => _.GetTitle, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("columnWidthPercent", _ => _.ColumnWidthPercent, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (99L), IsPositive = (true) }))
-            .AddAttribute("firstColumnMinWidth", _ => _.FirstColumnMinWidth, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (10000L), IsPositive = (true) }))
-            .AddAttribute("firstColumnMaxWidth", _ => _.FirstColumnMaxWidth, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (10000L), IsPositive = (true) }))
-            .AddAttribute("secondColumnMinWidth", _ => _.SecondColumnMinWidth, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (10000L), IsPositive = (true) }))
-            .AddAttribute("secondColumnMaxWidth", _ => _.SecondColumnMaxWidth, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (10000L), IsPositive = (true) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(BackstageGroups.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(SimpleGroups.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("title", nameof(Title), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getTitle", nameof(GetTitle), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<IntegerValue>("columnWidthPercent", nameof(ColumnWidthPercent), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (99L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("firstColumnMinWidth", nameof(FirstColumnMinWidth), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (10000L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("firstColumnMaxWidth", nameof(FirstColumnMaxWidth), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (10000L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("secondColumnMinWidth", nameof(SecondColumnMinWidth), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (10000L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("secondColumnMaxWidth", nameof(SecondColumnMaxWidth), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (10000L), IsPositive = (true) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(BackstageGroups.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(SimpleGroups.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents mso14:firstColumn. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public BackstageGroups? BackstageGroups
-    {
-        get => GetElement(BackstageGroups.ElementType) as BackstageGroups;
-        set => SetElement(value, BackstageGroups.ElementType);
-    }
+    /// <summary>Represents mso14:firstColumn</summary>
+    public BackstageGroups? BackstageGroups { get => GetElement(BackstageGroups.ElementType) as BackstageGroups; set => SetElement(value, BackstageGroups.ElementType); }
 
-    /// <summary>Represents mso14:secondColumn. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public SimpleGroups? SimpleGroups
-    {
-        get => GetElement(SimpleGroups.ElementType) as SimpleGroups;
-        set => SetElement(value, SimpleGroups.ElementType);
-    }
+    /// <summary>Represents mso14:secondColumn</summary>
+    public SimpleGroups? SimpleGroups { get => GetElement(SimpleGroups.ElementType) as SimpleGroups; set => SetElement(value, SimpleGroups.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageTab>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:button.</para>
+/// <para>The mso14:button element.</para>
 /// </summary>
 public partial class BackstageFastCommandButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "button"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_BackstageFastCommandButton"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "button"), new(Ns.mso14, "CT_BackstageFastCommandButton"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertAfterQ in the schema</summary>
-    public StringValue? InsertAfterQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents insertBeforeQ in the schema</summary>
-    public StringValue? InsertBeforeQulifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQulifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents idQ in the schema</summary>
-    public StringValue? QualifiedId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QualifiedId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? IsDefinitive
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsDefinitive { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<BackstageFastCommandButton>()
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQulifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.QualifiedId, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("isDefinitive", _ => _.IsDefinitive)
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQulifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(QualifiedId), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("isDefinitive", nameof(IsDefinitive));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:insertAfterMso"), builder.CreateQName("mso14:insertAfterQ"), builder.CreateQName("mso14:insertBeforeMso"), builder.CreateQName("mso14:insertBeforeQ")) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeMutualExclusive(builder.CreateQName("mso14:size"), builder.CreateQName("mso14:getSize")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackstageFastCommandButton>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:commands.</para>
+/// <para>The mso14:commands element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -13836,23 +7925,15 @@ public partial class BackstageFastCommandButton : OpenXmlLeafElement
 /// </remarks>
 public partial class Commands : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "commands"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Commands"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "commands"), new(Ns.mso14, "CT_Commands"));
 
-    public Commands()
-    {
-    }
+    public Commands() { }
 
-    public Commands(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Commands(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Commands(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Commands(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Commands(string outerXml) : base(outerXml)
-    {
-    }
+    public Commands(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -13860,54 +7941,39 @@ public partial class Commands : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(Command.ElementType, static () => new Command());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Command.ElementType, 1, 5000, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Command.ElementType, 1, 5000, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Commands>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:ribbon.</para>
+/// <para>The mso14:ribbon element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.ContextualTabs" /> <c>&lt;mso14:contextualTabs></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.QuickAccessToolbar" /> <c>&lt;mso14:qat></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.CustomUI.Tabs" /> <c>&lt;mso14:tabs></c></item>
+///   <item><see cref="Office2010.CustomUI.ContextualTabs" /> <c>&lt;mso14:contextualTabs></c></item>
+///   <item><see cref="Office2010.CustomUI.QuickAccessToolbar" /> <c>&lt;mso14:qat></c></item>
+///   <item><see cref="Office2010.CustomUI.Tabs" /> <c>&lt;mso14:tabs></c></item>
 /// </list>
 /// </remarks>
 public partial class Ribbon : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "ribbon"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Ribbon"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "ribbon"), new(Ns.mso14, "CT_Ribbon"));
 
-    public Ribbon()
-    {
-    }
+    public Ribbon() { }
 
-    public Ribbon(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Ribbon(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Ribbon(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Ribbon(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Ribbon(string outerXml) : base(outerXml)
-    {
-    }
+    public Ribbon(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? StartFromScratch
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? StartFromScratch { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -13917,44 +7983,28 @@ public partial class Ribbon : OpenXmlCompositeElement
         builder.AddChild(ContextualTabs.ElementType, static () => new ContextualTabs());
         builder.AddChild(QuickAccessToolbar.ElementType, static () => new QuickAccessToolbar());
         builder.AddChild(Tabs.ElementType, static () => new Tabs());
-        builder.AddElement<Ribbon>()
-            .AddAttribute("startFromScratch", _ => _.StartFromScratch);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.All, 1, 1)
-        {
-            new ElementParticle(QuickAccessToolbar.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(Tabs.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ContextualTabs.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<BooleanValue>("startFromScratch", nameof(StartFromScratch));
+        builder.Particle = Particle.All([
+            Particle.Element(QuickAccessToolbar.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(Tabs.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(ContextualTabs.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents mso14:qat. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public QuickAccessToolbar? QuickAccessToolbar
-    {
-        get => GetElement(QuickAccessToolbar.ElementType) as QuickAccessToolbar;
-        set => SetElement(value, QuickAccessToolbar.ElementType);
-    }
+    /// <summary>Represents mso14:qat</summary>
+    public QuickAccessToolbar? QuickAccessToolbar { get => GetElement(QuickAccessToolbar.ElementType) as QuickAccessToolbar; set => SetElement(value, QuickAccessToolbar.ElementType); }
 
-    /// <summary>Represents mso14:tabs. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public Tabs? Tabs
-    {
-        get => GetElement(Tabs.ElementType) as Tabs;
-        set => SetElement(value, Tabs.ElementType);
-    }
+    /// <summary>Represents mso14:tabs</summary>
+    public Tabs? Tabs { get => GetElement(Tabs.ElementType) as Tabs; set => SetElement(value, Tabs.ElementType); }
 
-    /// <summary>Represents mso14:contextualTabs. xmlns:mso14 = http://schemas.microsoft.com/office/2009/07/customui</summary>
-    public ContextualTabs? ContextualTabs
-    {
-        get => GetElement(ContextualTabs.ElementType) as ContextualTabs;
-        set => SetElement(value, ContextualTabs.ElementType);
-    }
+    /// <summary>Represents mso14:contextualTabs</summary>
+    public ContextualTabs? ContextualTabs { get => GetElement(ContextualTabs.ElementType) as ContextualTabs; set => SetElement(value, ContextualTabs.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Ribbon>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:backstage.</para>
+/// <para>The mso14:backstage element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -13965,37 +8015,21 @@ public partial class Ribbon : OpenXmlCompositeElement
 /// </remarks>
 public partial class Backstage : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "backstage"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_Backstage"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "backstage"), new(Ns.mso14, "CT_Backstage"));
 
-    public Backstage()
-    {
-    }
+    public Backstage() { }
 
-    public Backstage(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Backstage(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Backstage(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Backstage(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Backstage(string outerXml) : base(outerXml)
-    {
-    }
+    public Backstage(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnShow
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnShow { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? OnHide
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnHide { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -14004,26 +8038,20 @@ public partial class Backstage : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(BackstageFastCommandButton.ElementType, static () => new BackstageFastCommandButton());
         builder.AddChild(BackstageTab.ElementType, static () => new BackstageTab());
-        builder.AddElement<Backstage>()
-            .AddAttribute("onShow", _ => _.OnShow, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onHide", _ => _.OnHide, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 255)
-            {
-                new ElementParticle(BackstageTab.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(BackstageFastCommandButton.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            }
-        };
+        builder.AddAttribute<StringValue>("onShow", nameof(OnShow), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onHide", nameof(OnHide), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 255, [
+                Particle.Element(BackstageTab.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(BackstageFastCommandButton.ElementType, version: FileFormatVersions.Office2010)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Backstage>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is mso14:contextMenus.</para>
+/// <para>The mso14:contextMenus element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -14033,23 +8061,15 @@ public partial class Backstage : OpenXmlCompositeElement
 /// </remarks>
 public partial class ContextMenus : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2009/07/customui", "contextMenus"), new("http://schemas.microsoft.com/office/2009/07/customui", "CT_ContextMenus"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso14, "contextMenus"), new(Ns.mso14, "CT_ContextMenus"));
 
-    public ContextMenus()
-    {
-    }
+    public ContextMenus() { }
 
-    public ContextMenus(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ContextMenus(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ContextMenus(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ContextMenus(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ContextMenus(string outerXml) : base(outerXml)
-    {
-    }
+    public ContextMenus(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -14057,13 +8077,10 @@ public partial class ContextMenus : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(ContextMenu.ElementType, static () => new ContextMenu());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ContextMenu.ElementType, 1, 1000, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ContextMenu.ElementType, 1, 1000, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContextMenus>(deep);
 }
 
@@ -14072,19 +8089,13 @@ public readonly record struct GalleryShowInRibbonValues : IEnumValue, IEnumValue
     private readonly string? _value;
     public GalleryShowInRibbonValues(string value) => _value = value;
     GalleryShowInRibbonValues IEnumValueFactory<GalleryShowInRibbonValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "false" => true,
-        "0" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "false" or "0";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "false";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
     public static GalleryShowInRibbonValues False => new("false");
     /// <summary>Represents "0" in the schema</summary>
     public static GalleryShowInRibbonValues Zero => new("0");
-
 }
 
 public readonly record struct SizeValues : IEnumValue, IEnumValueFactory<SizeValues>
@@ -14092,18 +8103,12 @@ public readonly record struct SizeValues : IEnumValue, IEnumValueFactory<SizeVal
     private readonly string? _value;
     public SizeValues(string value) => _value = value;
     SizeValues IEnumValueFactory<SizeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "normal" => true,
-        "large" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "normal" or "large";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "normal";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
     public static SizeValues Normal => new("normal");
     public static SizeValues Large => new("large");
-
 }
 
 public readonly record struct ItemSizeValues : IEnumValue, IEnumValueFactory<ItemSizeValues>
@@ -14111,18 +8116,12 @@ public readonly record struct ItemSizeValues : IEnumValue, IEnumValueFactory<Ite
     private readonly string? _value;
     public ItemSizeValues(string value) => _value = value;
     ItemSizeValues IEnumValueFactory<ItemSizeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "normal" => true,
-        "large" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "normal" or "large";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "normal";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
     public static ItemSizeValues Normal => new("normal");
     public static ItemSizeValues Large => new("large");
-
 }
 
 public readonly record struct BoxStyleValues : IEnumValue, IEnumValueFactory<BoxStyleValues>
@@ -14130,18 +8129,12 @@ public readonly record struct BoxStyleValues : IEnumValue, IEnumValueFactory<Box
     private readonly string? _value;
     public BoxStyleValues(string value) => _value = value;
     BoxStyleValues IEnumValueFactory<BoxStyleValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "horizontal" => true,
-        "vertical" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "horizontal" or "vertical";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "horizontal";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
     public static BoxStyleValues Horizontal => new("horizontal");
     public static BoxStyleValues Vertical => new("vertical");
-
 }
 
 public readonly record struct TaskSizesValues : IEnumValue, IEnumValueFactory<TaskSizesValues>
@@ -14149,16 +8142,7 @@ public readonly record struct TaskSizesValues : IEnumValue, IEnumValueFactory<Ta
     private readonly string? _value;
     public TaskSizesValues(string value) => _value = value;
     TaskSizesValues IEnumValueFactory<TaskSizesValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "largeMediumSmall" => true,
-        "largeMedium" => true,
-        "large" => true,
-        "mediumSmall" => true,
-        "medium" => true,
-        "small" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "largeMediumSmall" or "largeMedium" or "large" or "mediumSmall" or "medium" or "small";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "largeMediumSmall";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
@@ -14168,7 +8152,6 @@ public readonly record struct TaskSizesValues : IEnumValue, IEnumValueFactory<Ta
     public static TaskSizesValues MediumSmall => new("mediumSmall");
     public static TaskSizesValues Medium => new("medium");
     public static TaskSizesValues Small => new("small");
-
 }
 
 public readonly record struct ExpandValues : IEnumValue, IEnumValueFactory<ExpandValues>
@@ -14176,19 +8159,7 @@ public readonly record struct ExpandValues : IEnumValue, IEnumValueFactory<Expan
     private readonly string? _value;
     public ExpandValues(string value) => _value = value;
     ExpandValues IEnumValueFactory<ExpandValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "topLeft" => true,
-        "top" => true,
-        "topRight" => true,
-        "left" => true,
-        "center" => true,
-        "right" => true,
-        "bottomLeft" => true,
-        "bottom" => true,
-        "bottomRight" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "topLeft" or "top" or "topRight" or "left" or "center" or "right" or "bottomLeft" or "bottom" or "bottomRight";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "topLeft";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
@@ -14201,7 +8172,6 @@ public readonly record struct ExpandValues : IEnumValue, IEnumValueFactory<Expan
     public static ExpandValues BottomLeft => new("bottomLeft");
     public static ExpandValues Bottom => new("bottom");
     public static ExpandValues BottomRight => new("bottomRight");
-
 }
 
 public readonly record struct StyleValues : IEnumValue, IEnumValueFactory<StyleValues>
@@ -14209,20 +8179,13 @@ public readonly record struct StyleValues : IEnumValue, IEnumValueFactory<StyleV
     private readonly string? _value;
     public StyleValues(string value) => _value = value;
     StyleValues IEnumValueFactory<StyleValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "normal" => true,
-        "warning" => true,
-        "error" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "normal" or "warning" or "error";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "normal";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
     public static StyleValues Normal => new("normal");
     public static StyleValues Warning => new("warning");
     public static StyleValues Error => new("error");
-
 }
 
 public readonly record struct Style2Values : IEnumValue, IEnumValueFactory<Style2Values>
@@ -14230,20 +8193,13 @@ public readonly record struct Style2Values : IEnumValue, IEnumValueFactory<Style
     private readonly string? _value;
     public Style2Values(string value) => _value = value;
     Style2Values IEnumValueFactory<Style2Values>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "normal" => true,
-        "borderless" => true,
-        "large" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "normal" or "borderless" or "large";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "normal";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
     public static Style2Values Normal => new("normal");
     public static Style2Values Borderless => new("borderless");
     public static Style2Values Large => new("large");
-
 }
 
 public readonly record struct LayoutChildrenValues : IEnumValue, IEnumValueFactory<LayoutChildrenValues>
@@ -14251,16 +8207,10 @@ public readonly record struct LayoutChildrenValues : IEnumValue, IEnumValueFacto
     private readonly string? _value;
     public LayoutChildrenValues(string value) => _value = value;
     LayoutChildrenValues IEnumValueFactory<LayoutChildrenValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "horizontal" => true,
-        "vertical" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "horizontal" or "vertical";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "horizontal";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
     public static LayoutChildrenValues Horizontal => new("horizontal");
     public static LayoutChildrenValues Vertical => new("vertical");
-
 }

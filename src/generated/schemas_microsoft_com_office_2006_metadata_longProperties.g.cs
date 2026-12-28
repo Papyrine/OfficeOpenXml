@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,7 +16,12 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.LongProperties;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is lp:LongProperties.</summary>
+file static class Ns
+{
+    public const string lp = "http://schemas.microsoft.com/office/2006/metadata/longProperties";
+}
+
+/// <summary>The lp:LongProperties element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -23,71 +30,50 @@ namespace OfficeOpenXml.Office.LongProperties;
 /// </remarks>
 public partial class LongProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/metadata/longProperties", "LongProperties"), new("http://schemas.microsoft.com/office/2006/metadata/longProperties", "CT_LongProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.lp, "LongProperties"), new(Ns.lp, "CT_LongProperties"));
 
-    public LongProperties()
-    {
-    }
+    public LongProperties() { }
 
-    public LongProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LongProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LongProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LongProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LongProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public LongProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(LongProperty.ElementType, static () => new LongProperty());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LongProperty.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LongProperty.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LongProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is lp:LongProp.</summary>
+/// <summary>The lp:LongProp element.</summary>
 public partial class LongProperty : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/metadata/longProperties", "LongProp"), new("http://schemas.microsoft.com/office/2006/metadata/longProperties", "CT_LongProp"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.lp, "LongProp"), new(Ns.lp, "CT_LongProp"));
 
-    public LongProperty()
-    {
-    }
+    public LongProperty() { }
 
-    public LongProperty(string text) : base(text)
-    {
-    }
+    public LongProperty(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
         return new StringValue { InnerText = text };
     }
 
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<LongProperty>()
-            .AddAttribute("name", _ => _.Name);
+        builder.AddAttribute<StringValue>("name", nameof(Name));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LongProperty>(deep);
 }

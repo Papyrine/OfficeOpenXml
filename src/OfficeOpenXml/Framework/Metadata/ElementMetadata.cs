@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Linq.Expressions;
-
 class ElementMetadata : IElementMetadata
 {
     readonly Lazy<ElementFactoryCollection>? children;
@@ -52,8 +50,32 @@ class ElementMetadata : IElementMetadata
         List<IValidator>? constraints;
         OpenXmlSchemaType type;
 
-        public Builder<TElement> AddElement<TElement>()
-            where TElement : OpenXmlElement => new(this);
+        /// <summary>
+        /// Adds an attribute. The property is given by its name, and not as an expression such as <c>_ => _.Id</c>. An
+        /// expression is compiled to code that builds a tree of objects, and there are thousands of attributes.
+        /// </summary>
+        public void AddAttribute<TSimpleType>(string name, string propertyName, Action<AttributeMetadata.Builder<TSimpleType>>? action = null)
+            where TSimpleType : OpenXmlSimpleType, new()
+        {
+            var attribute = new AttributeMetadata.Builder<TSimpleType>(CreateQName(name), propertyName);
+
+            action?.Invoke(attribute);
+
+            Add(attribute);
+        }
+
+        /// <summary>
+        /// Adds an attribute with one validator, which most of those with validators have. It doesn't need a delegate.
+        /// </summary>
+        public void AddAttribute<TSimpleType>(string name, string propertyName, IValidator validator)
+            where TSimpleType : OpenXmlSimpleType, new()
+        {
+            var attribute = new AttributeMetadata.Builder<TSimpleType>(CreateQName(name), propertyName);
+
+            attribute.AddValidator(validator);
+
+            Add(attribute);
+        }
 
         public void AddConstraint(SemanticConstraint constraint)
         {
@@ -108,30 +130,6 @@ class ElementMetadata : IElementMetadata
             }
 
             return attributes;
-        }
-    }
-
-    public class Builder<TElement>(Builder builder) : ValidatorBuilder
-      where TElement : OpenXmlElement
-    {
-        readonly Builder builder = builder;
-
-        public Builder<TElement> AddAttribute<TSimpleType>(string name, Expression<Func<TElement, TSimpleType?>> expression, Action<AttributeMetadata.Builder<TSimpleType>>? action = null)
-            where TSimpleType : OpenXmlSimpleType, new()
-        {
-            if (expression.Body is MemberExpression member)
-            {
-                var qname = this.builder.CreateQName(name);
-                var builder = new AttributeMetadata.Builder<TSimpleType>(qname, member.Member.Name);
-
-                action?.Invoke(builder);
-
-                this.builder.Add(builder);
-
-                return this;
-            }
-
-            throw new InvalidOperationException();
         }
     }
 }

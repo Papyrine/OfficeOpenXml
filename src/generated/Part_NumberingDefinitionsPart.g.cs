@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the NumberingDefinitionsPart
-/// </summary>
 public partial class NumberingDefinitionsPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<ImagePart>
@@ -24,37 +21,15 @@ public partial class NumberingDefinitionsPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering";
     private OfficeOpenXml.Wordprocessing.Numbering? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the NumberingDefinitionsPart OpenXmlType
-    /// </summary>
-    internal NumberingDefinitionsPart()
-    {
-    }
+    internal NumberingDefinitionsPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the ImageParts of the NumberingDefinitionsPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Wordprocessing.Numbering; }
 
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Wordprocessing.Numbering;
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Wordprocessing.Numbering? Numbering
     {
         get
@@ -76,12 +51,10 @@ public partial class NumberingDefinitionsPart : OpenXmlPart,
 
     internal override OpenXmlPartRootElement? PartRootElement => Numbering;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -93,5 +66,4 @@ public partial class NumberingDefinitionsPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

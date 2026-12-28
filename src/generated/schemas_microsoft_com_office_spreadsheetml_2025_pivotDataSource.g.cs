@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
@@ -15,42 +17,35 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2025.PivotDataSource;
 
+file static class Ns
+{
+    public const string xlpds = "http://schemas.microsoft.com/office/spreadsheetml/2025/pivotDataSource";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlpds:pivotCacheDataSource.</para>
+/// <para>The xlpds:pivotCacheDataSource element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Excel.Formula" /> <c>&lt;xne:f></c></item>
+///   <item><see cref="Office.Excel.Formula" /> <c>&lt;xne:f></c></item>
 /// </list>
 /// </remarks>
 public partial class PivotCacheDataSource : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2025/pivotDataSource", "pivotCacheDataSource"), new("http://schemas.microsoft.com/office/spreadsheetml/2025/pivotDataSource", "CT_PivotCacheDataSource"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlpds, "pivotCacheDataSource"), new(Ns.xlpds, "CT_PivotCacheDataSource"));
 
-    public PivotCacheDataSource()
-    {
-    }
+    public PivotCacheDataSource() { }
 
-    public PivotCacheDataSource(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PivotCacheDataSource(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PivotCacheDataSource(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PivotCacheDataSource(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PivotCacheDataSource(string outerXml) : base(outerXml)
-    {
-    }
+    public PivotCacheDataSource(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public StringValue? Ref
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Ref { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -58,21 +53,13 @@ public partial class PivotCacheDataSource : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(OfficeOpenXml.Office.Excel.Formula.ElementType, static () => new OfficeOpenXml.Office.Excel.Formula());
-        builder.AddElement<PivotCacheDataSource>()
-            .AddAttribute("ref", _ => _.Ref);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Office.Excel.Formula.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("ref", nameof(Ref));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Office.Excel.Formula.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents xne:f. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
-    public OfficeOpenXml.Office.Excel.Formula? Formula
-    {
-        get => GetElement(OfficeOpenXml.Office.Excel.Formula.ElementType) as OfficeOpenXml.Office.Excel.Formula;
-        set => SetElement(value, OfficeOpenXml.Office.Excel.Formula.ElementType);
-    }
+    /// <summary>Represents xne:f</summary>
+    public OfficeOpenXml.Office.Excel.Formula? Formula { get => GetElement(OfficeOpenXml.Office.Excel.Formula.ElementType) as OfficeOpenXml.Office.Excel.Formula; set => SetElement(value, OfficeOpenXml.Office.Excel.Formula.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PivotCacheDataSource>(deep);
 }

@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the PresentationDocument
-/// </summary>
 public partial class PresentationDocument : OpenXmlPackage,
     ISupportedRelationship<PresentationPart>,
     ISupportedRelationship<ThumbnailPart>
@@ -39,5 +36,4 @@ public partial class PresentationDocument : OpenXmlPackage,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

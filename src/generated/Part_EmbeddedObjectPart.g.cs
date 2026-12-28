@@ -13,26 +13,16 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the EmbeddedObjectPart
-/// </summary>
 public partial class EmbeddedObjectPart : OpenXmlPart
 {
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/oleObject";
 
-    /// <summary>
-    /// Creates an instance of the EmbeddedObjectPart OpenXmlType
-    /// </summary>
-    internal EmbeddedObjectPart()
-    {
-    }
+    internal EmbeddedObjectPart() { }
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -40,5 +30,4 @@ public partial class EmbeddedObjectPart : OpenXmlPart
         string ITargetFeature.Name => "embeddedObject";
         string ITargetFeature.Path => "embeddings";
     }
-
 }

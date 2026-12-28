@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,9 +16,14 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2016.ExcelAc;
 
+file static class Ns
+{
+    public const string x16 = "http://schemas.microsoft.com/office/spreadsheetml/2014/11/main";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is x16:modelTimeGroupings.</para>
+/// <para>The x16:modelTimeGroupings element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -26,23 +33,15 @@ namespace OfficeOpenXml.Office2016.ExcelAc;
 /// </remarks>
 public partial class ModelTimeGroupings : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "modelTimeGroupings"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "CT_ModelTimeGroupings"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.x16, "modelTimeGroupings"), new(Ns.x16, "CT_ModelTimeGroupings"));
 
-    public ModelTimeGroupings()
-    {
-    }
+    public ModelTimeGroupings() { }
 
-    public ModelTimeGroupings(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ModelTimeGroupings(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ModelTimeGroupings(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ModelTimeGroupings(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ModelTimeGroupings(string outerXml) : base(outerXml)
-    {
-    }
+    public ModelTimeGroupings(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -50,19 +49,16 @@ public partial class ModelTimeGroupings : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddChild(ModelTimeGrouping.ElementType, static () => new ModelTimeGrouping());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ModelTimeGrouping.ElementType, 1, 0, version: FileFormatVersions.Office2016)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ModelTimeGrouping.ElementType, 1, 0, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ModelTimeGroupings>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is x16:modelTimeGrouping.</para>
+/// <para>The x16:modelTimeGrouping element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -72,44 +68,24 @@ public partial class ModelTimeGroupings : OpenXmlCompositeElement
 /// </remarks>
 public partial class ModelTimeGrouping : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "modelTimeGrouping"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "CT_ModelTimeGrouping"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.x16, "modelTimeGrouping"), new(Ns.x16, "CT_ModelTimeGrouping"));
 
-    public ModelTimeGrouping()
-    {
-    }
+    public ModelTimeGrouping() { }
 
-    public ModelTimeGrouping(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ModelTimeGrouping(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ModelTimeGrouping(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ModelTimeGrouping(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ModelTimeGrouping(string outerXml) : base(outerXml)
-    {
-    }
+    public ModelTimeGrouping(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? TableName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? TableName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? ColumnName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ColumnName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? ColumnId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ColumnId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -117,69 +93,47 @@ public partial class ModelTimeGrouping : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddChild(CalculatedTimeColumn.ElementType, static () => new CalculatedTimeColumn());
-        builder.AddElement<ModelTimeGrouping>()
-            .AddAttribute("tableName", _ => _.TableName, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("columnName", _ => _.ColumnName, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("columnId", _ => _.ColumnId, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(CalculatedTimeColumn.ElementType, 1, 0, version: FileFormatVersions.Office2016)
-        };
+        builder.AddAttribute<StringValue>("tableName", nameof(TableName), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("columnName", nameof(ColumnName), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("columnId", nameof(ColumnId), RequiredValidator.Instance);
+        builder.Particle = Particle.Sequence([
+            Particle.Element(CalculatedTimeColumn.ElementType, 1, 0, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ModelTimeGrouping>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is x16:calculatedTimeColumn.</para>
+/// <para>The x16:calculatedTimeColumn element.</para>
 /// </summary>
 public partial class CalculatedTimeColumn : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "calculatedTimeColumn"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/11/main", "CT_CalculatedTimeColumn"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.x16, "calculatedTimeColumn"), new(Ns.x16, "CT_CalculatedTimeColumn"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? ColumnName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ColumnName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? ColumnId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ColumnId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<ModelTimeGroupingContentType>? ContentType
-    {
-        get => GetAttribute<EnumValue<ModelTimeGroupingContentType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ModelTimeGroupingContentType>? ContentType { get => GetAttribute<EnumValue<ModelTimeGroupingContentType>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? IsSelected
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsSelected { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<CalculatedTimeColumn>()
-            .AddAttribute("columnName", _ => _.ColumnName, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("columnId", _ => _.ColumnId, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("contentType", _ => _.ContentType, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("isSelected", _ => _.IsSelected, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("columnName", nameof(ColumnName), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("columnId", nameof(ColumnId), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<ModelTimeGroupingContentType>>("contentType", nameof(ContentType), RequiredValidator.Instance);
+        builder.AddAttribute<BooleanValue>("isSelected", nameof(IsSelected), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CalculatedTimeColumn>(deep);
 }
 
@@ -188,19 +142,7 @@ public readonly record struct ModelTimeGroupingContentType : IEnumValue, IEnumVa
     private readonly string? _value;
     public ModelTimeGroupingContentType(string value) => _value = value;
     ModelTimeGroupingContentType IEnumValueFactory<ModelTimeGroupingContentType>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "years" => true,
-        "quarters" => true,
-        "monthsindex" => true,
-        "months" => true,
-        "daysindex" => true,
-        "days" => true,
-        "hours" => true,
-        "minutes" => true,
-        "seconds" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "years" or "quarters" or "monthsindex" or "months" or "daysindex" or "days" or "hours" or "minutes" or "seconds";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "years";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
@@ -213,5 +155,4 @@ public readonly record struct ModelTimeGroupingContentType : IEnumValue, IEnumVa
     public static ModelTimeGroupingContentType Hours => new("hours");
     public static ModelTimeGroupingContentType Minutes => new("minutes");
     public static ModelTimeGroupingContentType Seconds => new("seconds");
-
 }

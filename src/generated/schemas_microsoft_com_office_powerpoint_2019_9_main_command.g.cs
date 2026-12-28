@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Office2016.Presentation.Command;
 using OfficeOpenXml.Packaging;
@@ -15,36 +17,33 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command;
 
+file static class Ns
+{
+    public const string pc2 = "http://schemas.microsoft.com/office/powerpoint/2019/9/main/command";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is pc2:cmMkLst.</para>
+/// <para>The pc2:cmMkLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList" /> <c>&lt;pc:sldMkLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2Moniker" /> <c>&lt;pc2:cmMK></c></item>
+///   <item><see cref="Office2016.Presentation.Command.SlideMonikerList" /> <c>&lt;pc:sldMkLst></c></item>
+///   <item><see cref="Office.PowerPoint.Y2019.Main.Command.CommentV2Moniker" /> <c>&lt;pc2:cmMK></c></item>
 /// </list>
 /// </remarks>
 public partial class CommentV2MonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "cmMkLst"), new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "CT_CommentV2MonikerList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.pc2, "cmMkLst"), new(Ns.pc2, "CT_CommentV2MonikerList"));
 
-    public CommentV2MonikerList()
-    {
-    }
+    public CommentV2MonikerList() { }
 
-    public CommentV2MonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CommentV2MonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CommentV2MonikerList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CommentV2MonikerList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CommentV2MonikerList(string outerXml) : base(outerXml)
-    {
-    }
+    public CommentV2MonikerList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -53,61 +52,42 @@ public partial class CommentV2MonikerList : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType, static () => new OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList());
         builder.AddChild(CommentV2Moniker.ElementType, static () => new CommentV2Moniker());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(CommentV2Moniker.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType, version: FileFormatVersions.Office2016),
+            Particle.Element(CommentV2Moniker.ElementType, version: FileFormatVersions.Microsoft365)]);
     }
 
-    /// <summary>Represents pc:sldMkLst. xmlns:pc = http://schemas.microsoft.com/office/powerpoint/2013/main/command</summary>
-    public OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList? SlideMonikerList
-    {
-        get => GetElement(OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType) as OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList;
-        set => SetElement(value, OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType);
-    }
+    /// <summary>Represents pc:sldMkLst</summary>
+    public OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList? SlideMonikerList { get => GetElement(OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType) as OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList; set => SetElement(value, OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType); }
 
-    /// <summary>Represents pc2:cmMK. xmlns:pc2 = http://schemas.microsoft.com/office/powerpoint/2019/9/main/command</summary>
-    public CommentV2Moniker? CommentV2Moniker
-    {
-        get => GetElement(CommentV2Moniker.ElementType) as CommentV2Moniker;
-        set => SetElement(value, CommentV2Moniker.ElementType);
-    }
+    /// <summary>Represents pc2:cmMK</summary>
+    public CommentV2Moniker? CommentV2Moniker { get => GetElement(CommentV2Moniker.ElementType) as CommentV2Moniker; set => SetElement(value, CommentV2Moniker.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentV2MonikerList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is pc2:cmRplyMkLst.</para>
+/// <para>The pc2:cmRplyMkLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentReplyV2Moniker" /> <c>&lt;pc2:cmRplyMk></c></item>
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2019.Main.Command.CommentV2MonikerList" /> <c>&lt;pc2:cmMkLst></c></item>
+///   <item><see cref="Office.PowerPoint.Y2019.Main.Command.CommentReplyV2Moniker" /> <c>&lt;pc2:cmRplyMk></c></item>
+///   <item><see cref="Office.PowerPoint.Y2019.Main.Command.CommentV2MonikerList" /> <c>&lt;pc2:cmMkLst></c></item>
 /// </list>
 /// </remarks>
 public partial class CommentReplyV2MonikerList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "cmRplyMkLst"), new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "CT_CommentReplyV2MonikerList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.pc2, "cmRplyMkLst"), new(Ns.pc2, "CT_CommentReplyV2MonikerList"));
 
-    public CommentReplyV2MonikerList()
-    {
-    }
+    public CommentReplyV2MonikerList() { }
 
-    public CommentReplyV2MonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CommentReplyV2MonikerList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CommentReplyV2MonikerList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CommentReplyV2MonikerList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CommentReplyV2MonikerList(string outerXml) : base(outerXml)
-    {
-    }
+    public CommentReplyV2MonikerList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -116,91 +96,68 @@ public partial class CommentReplyV2MonikerList : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(CommentReplyV2Moniker.ElementType, static () => new CommentReplyV2Moniker());
         builder.AddChild(CommentV2MonikerList.ElementType, static () => new CommentV2MonikerList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(CommentV2MonikerList.ElementType, 1, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(CommentReplyV2Moniker.ElementType, 1, 1, version: FileFormatVersions.Microsoft365)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(CommentV2MonikerList.ElementType, version: FileFormatVersions.Microsoft365),
+            Particle.Element(CommentReplyV2Moniker.ElementType, version: FileFormatVersions.Microsoft365)]);
     }
 
-    /// <summary>Represents pc2:cmMkLst. xmlns:pc2 = http://schemas.microsoft.com/office/powerpoint/2019/9/main/command</summary>
-    public CommentV2MonikerList? CommentV2MonikerList
-    {
-        get => GetElement(CommentV2MonikerList.ElementType) as CommentV2MonikerList;
-        set => SetElement(value, CommentV2MonikerList.ElementType);
-    }
+    /// <summary>Represents pc2:cmMkLst</summary>
+    public CommentV2MonikerList? CommentV2MonikerList { get => GetElement(CommentV2MonikerList.ElementType) as CommentV2MonikerList; set => SetElement(value, CommentV2MonikerList.ElementType); }
 
-    /// <summary>Represents pc2:cmRplyMk. xmlns:pc2 = http://schemas.microsoft.com/office/powerpoint/2019/9/main/command</summary>
-    public CommentReplyV2Moniker? CommentReplyV2Moniker
-    {
-        get => GetElement(CommentReplyV2Moniker.ElementType) as CommentReplyV2Moniker;
-        set => SetElement(value, CommentReplyV2Moniker.ElementType);
-    }
+    /// <summary>Represents pc2:cmRplyMk</summary>
+    public CommentReplyV2Moniker? CommentReplyV2Moniker { get => GetElement(CommentReplyV2Moniker.ElementType) as CommentReplyV2Moniker; set => SetElement(value, CommentReplyV2Moniker.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentReplyV2MonikerList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is pc2:cmMK.</para>
+/// <para>The pc2:cmMK element.</para>
 /// </summary>
 public partial class CommentV2Moniker : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "cmMK"), new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "CT_CommentV2Moniker"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.pc2, "cmMK"), new(Ns.pc2, "CT_CommentV2Moniker"));
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddElement<CommentV2Moniker>()
-            .AddAttribute("id", _ => _.Id, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            });
+        builder.AddAttribute<StringValue>("id", nameof(Id), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentV2Moniker>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is pc2:cmRplyMk.</para>
+/// <para>The pc2:cmRplyMk element.</para>
 /// </summary>
 public partial class CommentReplyV2Moniker : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "cmRplyMk"), new("http://schemas.microsoft.com/office/powerpoint/2019/9/main/command", "CT_CommentReplyV2Moniker"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.pc2, "cmRplyMk"), new(Ns.pc2, "CT_CommentReplyV2Moniker"));
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddElement<CommentReplyV2Moniker>()
-            .AddAttribute("id", _ => _.Id, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            });
+        builder.AddAttribute<StringValue>("id", nameof(Id), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentReplyV2Moniker>(deep);
 }

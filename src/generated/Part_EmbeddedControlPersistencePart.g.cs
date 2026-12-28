@@ -13,32 +13,19 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the EmbeddedControlPersistencePart
-/// </summary>
 public partial class EmbeddedControlPersistencePart : OpenXmlPart,
     ISupportedRelationship<EmbeddedControlPersistenceBinaryDataPart>
 {
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/control";
 
-    /// <summary>
-    /// Creates an instance of the EmbeddedControlPersistencePart OpenXmlType
-    /// </summary>
-    internal EmbeddedControlPersistencePart()
-    {
-    }
+    internal EmbeddedControlPersistencePart() { }
 
-    /// <summary>
-    /// Gets the EmbeddedControlPersistenceBinaryDataParts of the EmbeddedControlPersistencePart
-    /// </summary>
     public IEnumerable<EmbeddedControlPersistenceBinaryDataPart> EmbeddedControlPersistenceBinaryDataParts => GetPartsOfType<EmbeddedControlPersistenceBinaryDataPart>();
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -52,5 +39,4 @@ public partial class EmbeddedControlPersistencePart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

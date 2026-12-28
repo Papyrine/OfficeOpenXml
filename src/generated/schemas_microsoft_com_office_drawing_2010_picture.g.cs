@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Packaging;
@@ -15,9 +17,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2010.Drawing.Pictures;
 
+file static class Ns
+{
+    public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    public const string pic14 = "http://schemas.microsoft.com/office/drawing/2010/picture";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is pic14:style.</para>
+/// <para>The pic14:style element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -30,23 +38,15 @@ namespace OfficeOpenXml.Office2010.Drawing.Pictures;
 /// </remarks>
 public partial class ShapeStyle : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/picture", "style"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeStyle"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.pic14, "style"), new(Ns.a, "CT_ShapeStyle"));
 
-    public ShapeStyle()
-    {
-    }
+    public ShapeStyle() { }
 
-    public ShapeStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ShapeStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ShapeStyle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ShapeStyle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ShapeStyle(string outerXml) : base(outerXml)
-    {
-    }
+    public ShapeStyle(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -57,50 +57,31 @@ public partial class ShapeStyle : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.LineReference.ElementType, static () => new OfficeOpenXml.Drawing.LineReference());
         builder.AddChild(OfficeOpenXml.Drawing.FillReference.ElementType, static () => new OfficeOpenXml.Drawing.FillReference());
         builder.AddChild(OfficeOpenXml.Drawing.EffectReference.ElementType, static () => new OfficeOpenXml.Drawing.EffectReference());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.LineReference.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.FillReference.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.EffectReference.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.FontReference.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.LineReference.ElementType),
+            Particle.Element(OfficeOpenXml.Drawing.FillReference.ElementType),
+            Particle.Element(OfficeOpenXml.Drawing.EffectReference.ElementType),
+            Particle.Element(OfficeOpenXml.Drawing.FontReference.ElementType)]);
     }
 
-    /// <summary>Represents a:lnRef. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.LineReference? LineReference
-    {
-        get => GetElement(OfficeOpenXml.Drawing.LineReference.ElementType) as OfficeOpenXml.Drawing.LineReference;
-        set => SetElement(value, OfficeOpenXml.Drawing.LineReference.ElementType);
-    }
+    /// <summary>Represents a:lnRef</summary>
+    public OfficeOpenXml.Drawing.LineReference? LineReference { get => GetElement(OfficeOpenXml.Drawing.LineReference.ElementType) as OfficeOpenXml.Drawing.LineReference; set => SetElement(value, OfficeOpenXml.Drawing.LineReference.ElementType); }
 
-    /// <summary>Represents a:fillRef. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.FillReference? FillReference
-    {
-        get => GetElement(OfficeOpenXml.Drawing.FillReference.ElementType) as OfficeOpenXml.Drawing.FillReference;
-        set => SetElement(value, OfficeOpenXml.Drawing.FillReference.ElementType);
-    }
+    /// <summary>Represents a:fillRef</summary>
+    public OfficeOpenXml.Drawing.FillReference? FillReference { get => GetElement(OfficeOpenXml.Drawing.FillReference.ElementType) as OfficeOpenXml.Drawing.FillReference; set => SetElement(value, OfficeOpenXml.Drawing.FillReference.ElementType); }
 
-    /// <summary>Represents a:effectRef. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.EffectReference? EffectReference
-    {
-        get => GetElement(OfficeOpenXml.Drawing.EffectReference.ElementType) as OfficeOpenXml.Drawing.EffectReference;
-        set => SetElement(value, OfficeOpenXml.Drawing.EffectReference.ElementType);
-    }
+    /// <summary>Represents a:effectRef</summary>
+    public OfficeOpenXml.Drawing.EffectReference? EffectReference { get => GetElement(OfficeOpenXml.Drawing.EffectReference.ElementType) as OfficeOpenXml.Drawing.EffectReference; set => SetElement(value, OfficeOpenXml.Drawing.EffectReference.ElementType); }
 
-    /// <summary>Represents a:fontRef. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.FontReference? FontReference
-    {
-        get => GetElement(OfficeOpenXml.Drawing.FontReference.ElementType) as OfficeOpenXml.Drawing.FontReference;
-        set => SetElement(value, OfficeOpenXml.Drawing.FontReference.ElementType);
-    }
+    /// <summary>Represents a:fontRef</summary>
+    public OfficeOpenXml.Drawing.FontReference? FontReference { get => GetElement(OfficeOpenXml.Drawing.FontReference.ElementType) as OfficeOpenXml.Drawing.FontReference; set => SetElement(value, OfficeOpenXml.Drawing.FontReference.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeStyle>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is pic14:extLst.</para>
+/// <para>The pic14:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -110,23 +91,15 @@ public partial class ShapeStyle : OpenXmlCompositeElement
 /// </remarks>
 public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/picture", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.pic14, "extLst"), new(Ns.a, "CT_OfficeArtExtensionList"));
 
-    public OfficeArtExtensionList()
-    {
-    }
+    public OfficeArtExtensionList() { }
 
-    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public OfficeArtExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -134,18 +107,11 @@ public partial class OfficeArtExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group([
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeArtExtensionList>(deep);
 }

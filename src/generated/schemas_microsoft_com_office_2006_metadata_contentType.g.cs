@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,102 +16,63 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.ContentType;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ct:contentTypeSchema.</summary>
+file static class Ns
+{
+    public const string ct = "http://schemas.microsoft.com/office/2006/metadata/contentType";
+}
+
+/// <summary>The ct:contentTypeSchema element.</summary>
 public partial class ContentTypeSchema : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/metadata/contentType", "contentTypeSchema"), new("http://schemas.microsoft.com/office/2006/metadata/contentType", "CT_ContentTypeSchema"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ct, "contentTypeSchema"), new(Ns.ct, "CT_ContentTypeSchema"));
 
-    public ContentTypeSchema()
-    {
-    }
+    public ContentTypeSchema() { }
 
-    public ContentTypeSchema(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ContentTypeSchema(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ContentTypeSchema(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ContentTypeSchema(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ContentTypeSchema(string outerXml) : base(outerXml)
-    {
-    }
+    public ContentTypeSchema(string outerXml) : base(outerXml) { }
 
-    /// <summary>Represents ct:_ in the schema: xmlns:ct=http://schemas.microsoft.com/office/2006/metadata/contentType</summary>
-    public StringValue? UnderScore
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ct:_ in the schema</summary>
+    public StringValue? UnderScore { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents ma:_ in the schema: xmlns:ma=http://schemas.microsoft.com/office/2006/metadata/properties/metaAttributes</summary>
-    public StringValue? ReservedAttributeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ma:_ in the schema</summary>
+    public StringValue? ReservedAttributeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents ma:contentTypeName in the schema: xmlns:ma=http://schemas.microsoft.com/office/2006/metadata/properties/metaAttributes</summary>
-    public StringValue? ContentTypeName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ma:contentTypeName in the schema</summary>
+    public StringValue? ContentTypeName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents ma:contentTypeID in the schema: xmlns:ma=http://schemas.microsoft.com/office/2006/metadata/properties/metaAttributes</summary>
-    public StringValue? ContentTypeID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ma:contentTypeID in the schema</summary>
+    public StringValue? ContentTypeID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents ma:contentTypeVersion in the schema: xmlns:ma=http://schemas.microsoft.com/office/2006/metadata/properties/metaAttributes</summary>
-    public Int32Value? ContentTypeVersion
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ma:contentTypeVersion in the schema</summary>
+    public Int32Value? ContentTypeVersion { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    /// <summary>Represents ma:contentTypeDescription in the schema: xmlns:ma=http://schemas.microsoft.com/office/2006/metadata/properties/metaAttributes</summary>
-    public StringValue? ContentTypeDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ma:contentTypeDescription in the schema</summary>
+    public StringValue? ContentTypeDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents ma:contentTypeScope in the schema: xmlns:ma=http://schemas.microsoft.com/office/2006/metadata/properties/metaAttributes</summary>
-    public StringValue? ContentTypeScope
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ma:contentTypeScope in the schema</summary>
+    public StringValue? ContentTypeScope { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents ma:versionID in the schema: xmlns:ma=http://schemas.microsoft.com/office/2006/metadata/properties/metaAttributes</summary>
-    public StringValue? VersionID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ma:versionID in the schema</summary>
+    public StringValue? VersionID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<ContentTypeSchema>()
-            .AddAttribute("ct:_", _ => _.UnderScore)
-            .AddAttribute("ma:_", _ => _.ReservedAttributeString)
-            .AddAttribute("ma:contentTypeName", _ => _.ContentTypeName)
-            .AddAttribute("ma:contentTypeID", _ => _.ContentTypeID, _ => _.AddValidator(new StringValidator() { Pattern = ("0x([0-9A-Fa-f][1-9A-Fa-f]|[1-9A-Fa-f][0-9A-Fa-f]|00[0-9A-Fa-f]{32})*"), MinLength = (2L), MaxLength = (1026L) }))
-            .AddAttribute("ma:contentTypeVersion", _ => _.ContentTypeVersion, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L) }))
-            .AddAttribute("ma:contentTypeDescription", _ => _.ContentTypeDescription)
-            .AddAttribute("ma:contentTypeScope", _ => _.ContentTypeScope)
-            .AddAttribute("ma:versionID", _ => _.VersionID);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new AnyParticle(XsdAny.Any, 1, 0)
-        };
+        builder.AddAttribute<StringValue>("ct:_", nameof(UnderScore));
+        builder.AddAttribute<StringValue>("ma:_", nameof(ReservedAttributeString));
+        builder.AddAttribute<StringValue>("ma:contentTypeName", nameof(ContentTypeName));
+        builder.AddAttribute<StringValue>("ma:contentTypeID", nameof(ContentTypeID), new StringValidator() { Pattern = ("0x([0-9A-Fa-f][1-9A-Fa-f]|[1-9A-Fa-f][0-9A-Fa-f]|00[0-9A-Fa-f]{32})*"), MinLength = (2L), MaxLength = (1026L) });
+        builder.AddAttribute<Int32Value>("ma:contentTypeVersion", nameof(ContentTypeVersion), new NumberValidator() { MinInclusive = (0L) });
+        builder.AddAttribute<StringValue>("ma:contentTypeDescription", nameof(ContentTypeDescription));
+        builder.AddAttribute<StringValue>("ma:contentTypeScope", nameof(ContentTypeScope));
+        builder.AddAttribute<StringValue>("ma:versionID", nameof(VersionID));
+        builder.Particle = Particle.Sequence([
+            Particle.Any(XsdAny.Any, 1, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContentTypeSchema>(deep);
 }

@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the ChartsheetPart
-/// </summary>
 public partial class ChartsheetPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<ImagePart>
@@ -24,16 +21,9 @@ public partial class ChartsheetPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chartsheet";
     private OfficeOpenXml.Spreadsheet.Chartsheet? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the ChartsheetPart OpenXmlType
-    /// </summary>
-    internal ChartsheetPart()
-    {
-    }
+    internal ChartsheetPart() { }
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Spreadsheet.Chartsheet? Chartsheet
     {
         get
@@ -53,50 +43,24 @@ public partial class ChartsheetPart : OpenXmlPart,
         }
     }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the DrawingsPart of the ChartsheetPart
-    /// </summary>
     public DrawingsPart? DrawingsPart => GetSubPartOfType<DrawingsPart>();
 
-    /// <summary>
-    /// Gets the ImageParts of the ChartsheetPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Spreadsheet.Chartsheet;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Spreadsheet.Chartsheet; }
 
     internal override OpenXmlPartRootElement? PartRootElement => Chartsheet;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets the SpreadsheetPrinterSettingsParts of the ChartsheetPart
-    /// </summary>
     public IEnumerable<SpreadsheetPrinterSettingsPart> SpreadsheetPrinterSettingsParts => GetPartsOfType<SpreadsheetPrinterSettingsPart>();
 
-    /// <summary>
-    /// Gets the VmlDrawingParts of the ChartsheetPart
-    /// </summary>
     public IEnumerable<VmlDrawingPart> VmlDrawingParts => GetPartsOfType<VmlDrawingPart>();
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -112,5 +76,4 @@ public partial class ChartsheetPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

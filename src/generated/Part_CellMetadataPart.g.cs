@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the CellMetadataPart
-/// </summary>
 public partial class CellMetadataPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,32 +20,13 @@ public partial class CellMetadataPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sheetMetadata";
     private OfficeOpenXml.Spreadsheet.Metadata? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the CellMetadataPart OpenXmlType
-    /// </summary>
-    internal CellMetadataPart()
-    {
-    }
+    internal CellMetadataPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Spreadsheet.Metadata; }
 
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Spreadsheet.Metadata;
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Spreadsheet.Metadata? Metadata
     {
         get
@@ -70,16 +48,13 @@ public partial class CellMetadataPart : OpenXmlPart,
 
     internal override OpenXmlPartRootElement? PartRootElement => Metadata;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "metadata";
     }
-
 }

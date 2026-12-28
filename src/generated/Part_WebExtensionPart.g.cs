@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the WebExtensionPart
-/// </summary>
 public partial class WebExtensionPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<ImagePart>
@@ -24,42 +21,19 @@ public partial class WebExtensionPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2011/relationships/webextension";
     private OfficeOpenXml.Office2013.WebExtension.WebExtension? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the WebExtensionPart OpenXmlType
-    /// </summary>
-    internal WebExtensionPart()
-    {
-    }
+    internal WebExtensionPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the ImageParts of the WebExtensionPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2013.WebExtension.WebExtension;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2013.WebExtension.WebExtension; }
 
     internal override OpenXmlPartRootElement? PartRootElement => WebExtension;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2013.WebExtension.WebExtension? WebExtension
     {
         get
@@ -83,10 +57,9 @@ public partial class WebExtensionPart : OpenXmlPart,
     {
         return version.AtLeast(FileFormatVersions.Office2013);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -99,5 +72,4 @@ public partial class WebExtensionPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

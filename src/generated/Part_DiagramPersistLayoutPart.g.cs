@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the DiagramPersistLayoutPart
-/// </summary>
 public partial class DiagramPersistLayoutPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<ImagePart>
@@ -24,19 +21,11 @@ public partial class DiagramPersistLayoutPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2007/relationships/diagramDrawing";
     private OfficeOpenXml.Office.Drawing.Drawing? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the DiagramPersistLayoutPart OpenXmlType
-    /// </summary>
-    internal DiagramPersistLayoutPart()
-    {
-    }
+    internal DiagramPersistLayoutPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office.Drawing.Drawing? Drawing
     {
         get
@@ -56,32 +45,16 @@ public partial class DiagramPersistLayoutPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the ImageParts of the DiagramPersistLayoutPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office.Drawing.Drawing;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office.Drawing.Drawing; }
 
     internal override OpenXmlPartRootElement? PartRootElement => Drawing;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -94,5 +67,4 @@ public partial class DiagramPersistLayoutPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

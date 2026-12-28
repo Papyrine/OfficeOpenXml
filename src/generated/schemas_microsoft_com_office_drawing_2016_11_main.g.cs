@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,30 +16,29 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Drawing;
 
+file static class Ns
+{
+    public const string a1611 = "http://schemas.microsoft.com/office/drawing/2016/11/main";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a1611:picAttrSrcUrl.</para>
+/// <para>The a1611:picAttrSrcUrl element.</para>
 /// </summary>
 public partial class PictureAttributionSourceURL : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2016/11/main", "picAttrSrcUrl"), new("http://schemas.microsoft.com/office/drawing/2016/11/main", "CT_PictureAttributionSourceURL"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a1611, "picAttrSrcUrl"), new(Ns.a1611, "CT_PictureAttributionSourceURL"));
 
-    /// <summary>Only available in Office 2019 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2019 and later. Represents r:id in the schema</summary>
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddElement<PictureAttributionSourceURL>()
-            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("r:id", nameof(Id), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PictureAttributionSourceURL>(deep);
 }

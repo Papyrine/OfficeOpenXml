@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the RdRichValueWebImagePart
-/// </summary>
 public partial class RdRichValueWebImagePart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,37 +20,17 @@ public partial class RdRichValueWebImagePart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2020/07/relationships/rdRichValueWebImage";
     private OfficeOpenXml.Office2021.Excel.RichDataWebImage.WebImagesSupportingRichData? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the RdRichValueWebImagePart OpenXmlType
-    /// </summary>
-    internal RdRichValueWebImagePart()
-    {
-    }
+    internal RdRichValueWebImagePart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2021.Excel.RichDataWebImage.WebImagesSupportingRichData;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2021.Excel.RichDataWebImage.WebImagesSupportingRichData; }
 
     internal override OpenXmlPartRootElement? PartRootElement => WebImagesSupportingRichData;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2021.Excel.RichDataWebImage.WebImagesSupportingRichData? WebImagesSupportingRichData
     {
         get
@@ -77,15 +54,13 @@ public partial class RdRichValueWebImagePart : OpenXmlPart,
     {
         return version.AtLeast(FileFormatVersions.Office2021);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "rdRichValueWebImage";
         string ITargetFeature.Path => "richData";
     }
-
 }

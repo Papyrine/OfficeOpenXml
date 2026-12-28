@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -19,14 +21,7 @@ public readonly record struct ExtendedBrushPropertyName : IEnumValue, IEnumValue
     private readonly string? _value;
     public ExtendedBrushPropertyName(string value) => _value = value;
     ExtendedBrushPropertyName IEnumValueFactory<ExtendedBrushPropertyName>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "inkEffects" => true,
-        "anchorX" => true,
-        "anchorY" => true,
-        "scaleFactor" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "inkEffects" or "anchorX" or "anchorY" or "scaleFactor";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "inkEffects";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2019;
@@ -34,7 +29,6 @@ public readonly record struct ExtendedBrushPropertyName : IEnumValue, IEnumValue
     public static ExtendedBrushPropertyName AnchorX => new("anchorX");
     public static ExtendedBrushPropertyName AnchorY => new("anchorY");
     public static ExtendedBrushPropertyName ScaleFactor => new("scaleFactor");
-
 }
 
 public readonly record struct InkEffectsType : IEnumValue, IEnumValueFactory<InkEffectsType>
@@ -42,20 +36,7 @@ public readonly record struct InkEffectsType : IEnumValue, IEnumValueFactory<Ink
     private readonly string? _value;
     public InkEffectsType(string value) => _value = value;
     InkEffectsType IEnumValueFactory<InkEffectsType>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "pencil" => true,
-        "rainbow" => true,
-        "galaxy" => true,
-        "gold" => true,
-        "silver" => true,
-        "lava" => true,
-        "ocean" => true,
-        "rosegold" => true,
-        "bronze" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "pencil" or "rainbow" or "galaxy" or "gold" or "silver" or "lava" or "ocean" or "rosegold" or "bronze";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2019;
@@ -69,5 +50,4 @@ public readonly record struct InkEffectsType : IEnumValue, IEnumValueFactory<Ink
     public static InkEffectsType Ocean => new("ocean");
     public static InkEffectsType Rosegold => new("rosegold");
     public static InkEffectsType Bronze => new("bronze");
-
 }

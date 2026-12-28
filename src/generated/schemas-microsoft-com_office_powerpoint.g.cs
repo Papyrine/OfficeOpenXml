@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,10 +16,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Vml.Presentation;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is pvml:iscomment.</summary>
+file static class Ns
+{
+    public const string pvml = "urn:schemas-microsoft-com:office:powerpoint";
+}
+
+/// <summary>The pvml:iscomment element.</summary>
 public partial class InkAnnotationFlag : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:powerpoint", "iscomment"), new("urn:schemas-microsoft-com:office:powerpoint", "CT_Empty"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.pvml, "iscomment"), new(Ns.pvml, "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -25,33 +32,26 @@ public partial class InkAnnotationFlag : OpenXmlLeafElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<InkAnnotationFlag>(deep);
 }
 
 /// <summary>
 /// <para>VML Diagram Text.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is pvml:textdata.</para>
+/// <para>The pvml:textdata element.</para>
 /// </summary>
 public partial class TextData : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:powerpoint", "textdata"), new("urn:schemas-microsoft-com:office:powerpoint", "CT_Rel"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.pvml, "textdata"), new(Ns.pvml, "CT_Rel"));
 
     /// <summary>Text Reference</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<TextData>()
-            .AddAttribute("id", _ => _.Id);
+        builder.AddAttribute<StringValue>("id", nameof(Id));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextData>(deep);
 }

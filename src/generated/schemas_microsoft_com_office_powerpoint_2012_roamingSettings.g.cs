@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,21 +16,23 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2013.PowerPoint.Roaming;
 
+file static class Ns
+{
+    public const string pRoam = "http://schemas.microsoft.com/office/powerpoint/2012/roamingSettings";
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is pRoam:key.</para>
+/// <para>The pRoam:key element.</para>
 /// </summary>
 public partial class Key : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2012/roamingSettings", "key"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.pRoam, "key"), new(Ns.xsd, "string"));
 
-    public Key()
-    {
-    }
+    public Key() { }
 
-    public Key(string text) : base(text)
-    {
-    }
+    public Key(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -42,25 +46,20 @@ public partial class Key : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Office2013;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Key>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is pRoam:value.</para>
+/// <para>The pRoam:value element.</para>
 /// </summary>
 public partial class Value : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2012/roamingSettings", "value"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.pRoam, "value"), new(Ns.xsd, "string"));
 
-    public Value()
-    {
-    }
+    public Value() { }
 
-    public Value(string text) : base(text)
-    {
-    }
+    public Value(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -74,40 +73,31 @@ public partial class Value : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Office2013;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Value>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is pRoam:props.</para>
+/// <para>The pRoam:props element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.PowerPoint.Roaming.Key" /> <c>&lt;pRoam:key></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.PowerPoint.Roaming.Value" /> <c>&lt;pRoam:value></c></item>
+///   <item><see cref="Office2013.PowerPoint.Roaming.Key" /> <c>&lt;pRoam:key></c></item>
+///   <item><see cref="Office2013.PowerPoint.Roaming.Value" /> <c>&lt;pRoam:value></c></item>
 /// </list>
 /// </remarks>
 public partial class RoamingProperty : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2012/roamingSettings", "props"), new("http://schemas.microsoft.com/office/powerpoint/2012/roamingSettings", "CT_RoamingProperty"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.pRoam, "props"), new(Ns.pRoam, "CT_RoamingProperty"));
 
-    public RoamingProperty()
-    {
-    }
+    public RoamingProperty() { }
 
-    public RoamingProperty(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RoamingProperty(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RoamingProperty(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RoamingProperty(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RoamingProperty(string outerXml) : base(outerXml)
-    {
-    }
+    public RoamingProperty(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -116,27 +106,16 @@ public partial class RoamingProperty : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddChild(Key.ElementType, static () => new Key());
         builder.AddChild(Value.ElementType, static () => new Value());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Key.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(Value.ElementType, 1, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Key.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(Value.ElementType, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <summary>Represents pRoam:key. xmlns:pRoam = http://schemas.microsoft.com/office/powerpoint/2012/roamingSettings</summary>
-    public Key? Key
-    {
-        get => GetElement(Key.ElementType) as Key;
-        set => SetElement(value, Key.ElementType);
-    }
+    /// <summary>Represents pRoam:key</summary>
+    public Key? Key { get => GetElement(Key.ElementType) as Key; set => SetElement(value, Key.ElementType); }
 
-    /// <summary>Represents pRoam:value. xmlns:pRoam = http://schemas.microsoft.com/office/powerpoint/2012/roamingSettings</summary>
-    public Value? Value
-    {
-        get => GetElement(Value.ElementType) as Value;
-        set => SetElement(value, Value.ElementType);
-    }
+    /// <summary>Represents pRoam:value</summary>
+    public Value? Value { get => GetElement(Value.ElementType) as Value; set => SetElement(value, Value.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RoamingProperty>(deep);
 }

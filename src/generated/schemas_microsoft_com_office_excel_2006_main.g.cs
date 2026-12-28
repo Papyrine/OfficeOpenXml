@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
@@ -15,58 +17,56 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.Excel;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xne:macrosheet.</summary>
+file static class Ns
+{
+    public const string x = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    public const string xne = "http://schemas.microsoft.com/office/excel/2006/main";
+}
+
+/// <summary>The xne:macrosheet element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Spreadsheet.AutoFilter" /> <c>&lt;x:autoFilter></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Columns" /> <c>&lt;x:cols></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.ConditionalFormatting" /> <c>&lt;x:conditionalFormatting></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.CustomProperties" /> <c>&lt;x:customProperties></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.CustomSheetViews" /> <c>&lt;x:customSheetViews></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.DataConsolidate" /> <c>&lt;x:dataConsolidate></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Drawing" /> <c>&lt;x:drawing></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.DrawingHeaderFooter" /> <c>&lt;x:drawingHF></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.ExtensionList" /> <c>&lt;x:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.HeaderFooter" /> <c>&lt;x:headerFooter></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.LegacyDrawing" /> <c>&lt;x:legacyDrawing></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.LegacyDrawingHeaderFooter" /> <c>&lt;x:legacyDrawingHF></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.OleObjects" /> <c>&lt;x:oleObjects></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.RowBreaks" /> <c>&lt;x:rowBreaks></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.ColumnBreaks" /> <c>&lt;x:colBreaks></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.PageMargins" /> <c>&lt;x:pageMargins></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.PageSetup" /> <c>&lt;x:pageSetup></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.PhoneticProperties" /> <c>&lt;x:phoneticPr></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.PrintOptions" /> <c>&lt;x:printOptions></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Picture" /> <c>&lt;x:picture></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.SheetData" /> <c>&lt;x:sheetData></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.SheetDimension" /> <c>&lt;x:dimension></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.SheetFormatProperties" /> <c>&lt;x:sheetFormatPr></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.SheetProperties" /> <c>&lt;x:sheetPr></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.SheetProtection" /> <c>&lt;x:sheetProtection></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.SheetViews" /> <c>&lt;x:sheetViews></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.SortState" /> <c>&lt;x:sortState></c></item>
+///   <item><see cref="Spreadsheet.AutoFilter" /> <c>&lt;x:autoFilter></c></item>
+///   <item><see cref="Spreadsheet.Columns" /> <c>&lt;x:cols></c></item>
+///   <item><see cref="Spreadsheet.ConditionalFormatting" /> <c>&lt;x:conditionalFormatting></c></item>
+///   <item><see cref="Spreadsheet.CustomProperties" /> <c>&lt;x:customProperties></c></item>
+///   <item><see cref="Spreadsheet.CustomSheetViews" /> <c>&lt;x:customSheetViews></c></item>
+///   <item><see cref="Spreadsheet.DataConsolidate" /> <c>&lt;x:dataConsolidate></c></item>
+///   <item><see cref="Spreadsheet.Drawing" /> <c>&lt;x:drawing></c></item>
+///   <item><see cref="Spreadsheet.DrawingHeaderFooter" /> <c>&lt;x:drawingHF></c></item>
+///   <item><see cref="Spreadsheet.ExtensionList" /> <c>&lt;x:extLst></c></item>
+///   <item><see cref="Spreadsheet.HeaderFooter" /> <c>&lt;x:headerFooter></c></item>
+///   <item><see cref="Spreadsheet.LegacyDrawing" /> <c>&lt;x:legacyDrawing></c></item>
+///   <item><see cref="Spreadsheet.LegacyDrawingHeaderFooter" /> <c>&lt;x:legacyDrawingHF></c></item>
+///   <item><see cref="Spreadsheet.OleObjects" /> <c>&lt;x:oleObjects></c></item>
+///   <item><see cref="Spreadsheet.RowBreaks" /> <c>&lt;x:rowBreaks></c></item>
+///   <item><see cref="Spreadsheet.ColumnBreaks" /> <c>&lt;x:colBreaks></c></item>
+///   <item><see cref="Spreadsheet.PageMargins" /> <c>&lt;x:pageMargins></c></item>
+///   <item><see cref="Spreadsheet.PageSetup" /> <c>&lt;x:pageSetup></c></item>
+///   <item><see cref="Spreadsheet.PhoneticProperties" /> <c>&lt;x:phoneticPr></c></item>
+///   <item><see cref="Spreadsheet.PrintOptions" /> <c>&lt;x:printOptions></c></item>
+///   <item><see cref="Spreadsheet.Picture" /> <c>&lt;x:picture></c></item>
+///   <item><see cref="Spreadsheet.SheetData" /> <c>&lt;x:sheetData></c></item>
+///   <item><see cref="Spreadsheet.SheetDimension" /> <c>&lt;x:dimension></c></item>
+///   <item><see cref="Spreadsheet.SheetFormatProperties" /> <c>&lt;x:sheetFormatPr></c></item>
+///   <item><see cref="Spreadsheet.SheetProperties" /> <c>&lt;x:sheetPr></c></item>
+///   <item><see cref="Spreadsheet.SheetProtection" /> <c>&lt;x:sheetProtection></c></item>
+///   <item><see cref="Spreadsheet.SheetViews" /> <c>&lt;x:sheetViews></c></item>
+///   <item><see cref="Spreadsheet.SortState" /> <c>&lt;x:sortState></c></item>
 /// </list>
 /// </remarks>
 public partial class Macrosheet : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "macrosheet"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Macrosheet"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xne, "macrosheet"), new(Ns.x, "CT_Macrosheet"));
 
-    public Macrosheet()
-    {
-    }
+    public Macrosheet() { }
 
-    public Macrosheet(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Macrosheet(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Macrosheet(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Macrosheet(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Macrosheet(string outerXml) : base(outerXml)
-    {
-    }
+    public Macrosheet(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -99,128 +99,89 @@ public partial class Macrosheet : OpenXmlPartRootElement
         builder.AddChild(OfficeOpenXml.Spreadsheet.SheetProtection.ElementType, static () => new OfficeOpenXml.Spreadsheet.SheetProtection());
         builder.AddChild(OfficeOpenXml.Spreadsheet.SheetViews.ElementType, static () => new OfficeOpenXml.Spreadsheet.SheetViews());
         builder.AddChild(OfficeOpenXml.Spreadsheet.SortState.ElementType, static () => new OfficeOpenXml.Spreadsheet.SortState());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Spreadsheet.SheetProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.SheetDimension.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.SheetViews.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.SheetFormatProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Columns.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.SheetData.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.SheetProtection.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.AutoFilter.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.SortState.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.DataConsolidate.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.CustomSheetViews.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.PhoneticProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.ConditionalFormatting.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.PrintOptions.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.PageMargins.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.PageSetup.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.HeaderFooter.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.RowBreaks.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.ColumnBreaks.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.CustomProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Drawing.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.LegacyDrawing.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.LegacyDrawingHeaderFooter.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Picture.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.OleObjects.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.DrawingHeaderFooter.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Spreadsheet.SheetProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.SheetDimension.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.SheetViews.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.SheetFormatProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.Columns.ElementType, 0, 0),
+            Particle.Element(OfficeOpenXml.Spreadsheet.SheetData.ElementType),
+            Particle.Element(OfficeOpenXml.Spreadsheet.SheetProtection.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.AutoFilter.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.SortState.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.DataConsolidate.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.CustomSheetViews.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.PhoneticProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.ConditionalFormatting.ElementType, 0, 0),
+            Particle.Element(OfficeOpenXml.Spreadsheet.PrintOptions.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.PageMargins.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.PageSetup.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.HeaderFooter.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.RowBreaks.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.ColumnBreaks.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.CustomProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.Drawing.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.LegacyDrawing.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.LegacyDrawingHeaderFooter.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.Picture.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.OleObjects.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.DrawingHeaderFooter.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents x:sheetPr. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.SheetProperties? SheetProperties
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.SheetProperties.ElementType) as OfficeOpenXml.Spreadsheet.SheetProperties;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.SheetProperties.ElementType);
-    }
+    /// <summary>Represents x:sheetPr</summary>
+    public OfficeOpenXml.Spreadsheet.SheetProperties? SheetProperties { get => GetElement(OfficeOpenXml.Spreadsheet.SheetProperties.ElementType) as OfficeOpenXml.Spreadsheet.SheetProperties; set => SetElement(value, OfficeOpenXml.Spreadsheet.SheetProperties.ElementType); }
 
-    /// <summary>Represents x:dimension. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.SheetDimension? SheetDimension
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.SheetDimension.ElementType) as OfficeOpenXml.Spreadsheet.SheetDimension;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.SheetDimension.ElementType);
-    }
+    /// <summary>Represents x:dimension</summary>
+    public OfficeOpenXml.Spreadsheet.SheetDimension? SheetDimension { get => GetElement(OfficeOpenXml.Spreadsheet.SheetDimension.ElementType) as OfficeOpenXml.Spreadsheet.SheetDimension; set => SetElement(value, OfficeOpenXml.Spreadsheet.SheetDimension.ElementType); }
 
-    /// <summary>Macro Sheet Views. Represents x:sheetViews. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.SheetViews? SheetViews
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.SheetViews.ElementType) as OfficeOpenXml.Spreadsheet.SheetViews;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.SheetViews.ElementType);
-    }
+    /// <summary>Macro Sheet Views. Represents x:sheetViews</summary>
+    public OfficeOpenXml.Spreadsheet.SheetViews? SheetViews { get => GetElement(OfficeOpenXml.Spreadsheet.SheetViews.ElementType) as OfficeOpenXml.Spreadsheet.SheetViews; set => SetElement(value, OfficeOpenXml.Spreadsheet.SheetViews.ElementType); }
 
-    /// <summary>Represents x:sheetFormatPr. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.SheetFormatProperties? SheetFormatProperties
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.SheetFormatProperties.ElementType) as OfficeOpenXml.Spreadsheet.SheetFormatProperties;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.SheetFormatProperties.ElementType);
-    }
+    /// <summary>Represents x:sheetFormatPr</summary>
+    public OfficeOpenXml.Spreadsheet.SheetFormatProperties? SheetFormatProperties { get => GetElement(OfficeOpenXml.Spreadsheet.SheetFormatProperties.ElementType) as OfficeOpenXml.Spreadsheet.SheetFormatProperties; set => SetElement(value, OfficeOpenXml.Spreadsheet.SheetFormatProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Macrosheet>(deep);
 
-    internal Macrosheet(MacroSheetPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal Macrosheet(MacroSheetPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the MacroSheetPart
-    /// </summary>
+    /// <summary>Loads the DOM from the MacroSheetPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(MacroSheetPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the MacroSheetPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the MacroSheetPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(MacroSheetPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the MacroSheetPart associated with this element.
-    /// </summary>
-    public MacroSheetPart? MacroSheetPart
-    {
-        get => OpenXmlPart as MacroSheetPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the MacroSheetPart associated with this element.</summary>
+    public MacroSheetPart? MacroSheetPart { get => OpenXmlPart as MacroSheetPart; internal set => OpenXmlPart = value; }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xne:worksheetSortMap.</summary>
+/// <summary>The xne:worksheetSortMap element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Excel.ColumnSortMap" /> <c>&lt;xne:colSortMap></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Excel.RowSortMap" /> <c>&lt;xne:rowSortMap></c></item>
+///   <item><see cref="Office.Excel.ColumnSortMap" /> <c>&lt;xne:colSortMap></c></item>
+///   <item><see cref="Office.Excel.RowSortMap" /> <c>&lt;xne:rowSortMap></c></item>
 /// </list>
 /// </remarks>
 public partial class WorksheetSortMap : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "worksheetSortMap"), new("http://schemas.microsoft.com/office/excel/2006/main", "CT_WorksheetSortMap"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xne, "worksheetSortMap"), new(Ns.xne, "CT_WorksheetSortMap"));
 
-    public WorksheetSortMap()
-    {
-    }
+    public WorksheetSortMap() { }
 
-    public WorksheetSortMap(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public WorksheetSortMap(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public WorksheetSortMap(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public WorksheetSortMap(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public WorksheetSortMap(string outerXml) : base(outerXml)
-    {
-    }
+    public WorksheetSortMap(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -228,77 +189,50 @@ public partial class WorksheetSortMap : OpenXmlPartRootElement
         builder.SetSchema(ElementType);
         builder.AddChild(ColumnSortMap.ElementType, static () => new ColumnSortMap());
         builder.AddChild(RowSortMap.ElementType, static () => new RowSortMap());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RowSortMap.ElementType, 0, 1),
-            new ElementParticle(ColumnSortMap.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RowSortMap.ElementType, 0, 1),
+            Particle.Element(ColumnSortMap.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents xne:rowSortMap. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
-    public RowSortMap? RowSortMap
-    {
-        get => GetElement(RowSortMap.ElementType) as RowSortMap;
-        set => SetElement(value, RowSortMap.ElementType);
-    }
+    /// <summary>Represents xne:rowSortMap</summary>
+    public RowSortMap? RowSortMap { get => GetElement(RowSortMap.ElementType) as RowSortMap; set => SetElement(value, RowSortMap.ElementType); }
 
-    /// <summary>Represents xne:colSortMap. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
-    public ColumnSortMap? ColumnSortMap
-    {
-        get => GetElement(ColumnSortMap.ElementType) as ColumnSortMap;
-        set => SetElement(value, ColumnSortMap.ElementType);
-    }
+    /// <summary>Represents xne:colSortMap</summary>
+    public ColumnSortMap? ColumnSortMap { get => GetElement(ColumnSortMap.ElementType) as ColumnSortMap; set => SetElement(value, ColumnSortMap.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WorksheetSortMap>(deep);
 
-    internal WorksheetSortMap(WorksheetSortMapPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal WorksheetSortMap(WorksheetSortMapPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the WorksheetSortMapPart
-    /// </summary>
+    /// <summary>Loads the DOM from the WorksheetSortMapPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(WorksheetSortMapPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the WorksheetSortMapPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the WorksheetSortMapPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(WorksheetSortMapPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the WorksheetSortMapPart associated with this element.
-    /// </summary>
-    public WorksheetSortMapPart? WorksheetSortMapPart
-    {
-        get => OpenXmlPart as WorksheetSortMapPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the WorksheetSortMapPart associated with this element.</summary>
+    public WorksheetSortMapPart? WorksheetSortMapPart { get => OpenXmlPart as WorksheetSortMapPart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xne:sqref.</para>
+/// <para>The xne:sqref element.</para>
 /// </summary>
 public partial class ReferenceSequence : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "sqref"), new("http://schemas.microsoft.com/office/excel/2006/main", "ST_Sqref"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xne, "sqref"), new(Ns.xne, "ST_Sqref"));
 
-    public ReferenceSequence()
-    {
-    }
+    public ReferenceSequence() { }
 
-    public ReferenceSequence(string text) : base(text)
-    {
-    }
+    public ReferenceSequence(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -313,25 +247,20 @@ public partial class ReferenceSequence : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ReferenceSequence>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xne:f.</para>
+/// <para>The xne:f element.</para>
 /// </summary>
 public partial class Formula : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "f"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Formula"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xne, "f"), new(Ns.x, "ST_Formula"));
 
-    public Formula()
-    {
-    }
+    public Formula() { }
 
-    public Formula(string text) : base(text)
-    {
-    }
+    public Formula(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -345,11 +274,10 @@ public partial class Formula : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Formula>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xne:rowSortMap.</summary>
+/// <summary>The xne:rowSortMap element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -358,56 +286,36 @@ public partial class Formula : OpenXmlLeafTextElement
 /// </remarks>
 public partial class RowSortMap : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "rowSortMap"), new("http://schemas.microsoft.com/office/excel/2006/main", "CT_RowSortMap"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xne, "rowSortMap"), new(Ns.xne, "CT_RowSortMap"));
 
-    public RowSortMap()
-    {
-    }
+    public RowSortMap() { }
 
-    public RowSortMap(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RowSortMap(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RowSortMap(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RowSortMap(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RowSortMap(string outerXml) : base(outerXml)
-    {
-    }
+    public RowSortMap(string outerXml) : base(outerXml) { }
 
     /// <summary>Reference</summary>
-    public StringValue? Ref
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Ref { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public UInt32Value? Count
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Count { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(RowSortMapItem.ElementType, static () => new RowSortMapItem());
-        builder.AddElement<RowSortMap>()
-            .AddAttribute("ref", _ => _.Ref, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("count", _ => _.Count, _ => _.AddValidator(new NumberValidator() { MaxInclusive = (536870910L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RowSortMapItem.ElementType, 1, 536870910)
-        };
+        builder.AddAttribute<StringValue>("ref", nameof(Ref), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("count", nameof(Count), new NumberValidator() { MaxInclusive = (536870910L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RowSortMapItem.ElementType, 1, 536870910)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RowSortMap>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xne:colSortMap.</summary>
+/// <summary>The xne:colSortMap element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -416,62 +324,42 @@ public partial class RowSortMap : OpenXmlCompositeElement
 /// </remarks>
 public partial class ColumnSortMap : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "colSortMap"), new("http://schemas.microsoft.com/office/excel/2006/main", "CT_ColSortMap"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xne, "colSortMap"), new(Ns.xne, "CT_ColSortMap"));
 
-    public ColumnSortMap()
-    {
-    }
+    public ColumnSortMap() { }
 
-    public ColumnSortMap(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ColumnSortMap(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ColumnSortMap(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ColumnSortMap(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ColumnSortMap(string outerXml) : base(outerXml)
-    {
-    }
+    public ColumnSortMap(string outerXml) : base(outerXml) { }
 
     /// <summary>Reference</summary>
-    public StringValue? Ref
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Ref { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public UInt32Value? Count
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Count { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ColumnSortMapItem.ElementType, static () => new ColumnSortMapItem());
-        builder.AddElement<ColumnSortMap>()
-            .AddAttribute("ref", _ => _.Ref, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("count", _ => _.Count, _ => _.AddValidator(new NumberValidator() { MaxInclusive = (536870910L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ColumnSortMapItem.ElementType, 1, 536870910)
-        };
+        builder.AddAttribute<StringValue>("ref", nameof(Ref), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("count", nameof(Count), new NumberValidator() { MaxInclusive = (536870910L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ColumnSortMapItem.ElementType, 1, 536870910)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnSortMap>(deep);
 }
 
 /// <summary>
 /// <para>Row.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xne:row.</para>
+/// <para>The xne:row element.</para>
 /// </summary>
 public partial class RowSortMapItem : SortMapItemType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "row"), new("http://schemas.microsoft.com/office/excel/2006/main", "CT_SortMapItem"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xne, "row"), new(Ns.xne, "CT_SortMapItem"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -479,17 +367,16 @@ public partial class RowSortMapItem : SortMapItemType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RowSortMapItem>(deep);
 }
 
 /// <summary>
 /// <para>Column.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xne:col.</para>
+/// <para>The xne:col element.</para>
 /// </summary>
 public partial class ColumnSortMapItem : SortMapItemType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/excel/2006/main", "col"), new("http://schemas.microsoft.com/office/excel/2006/main", "CT_SortMapItem"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xne, "col"), new(Ns.xne, "CT_SortMapItem"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -497,33 +384,23 @@ public partial class ColumnSortMapItem : SortMapItemType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnSortMapItem>(deep);
 }
 
 public abstract partial class SortMapItemType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/excel/2006/main", "CT_SortMapItem"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.xne, "CT_SortMapItem"));
 
     /// <summary>New Value</summary>
-    public UInt32Value? NewVal
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? NewVal { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Old Value</summary>
-    public UInt32Value? OldVal
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? OldVal { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<SortMapItemType>()
-            .AddAttribute("newVal", _ => _.NewVal, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("oldVal", _ => _.OldVal, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<UInt32Value>("newVal", nameof(NewVal), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("oldVal", nameof(OldVal), RequiredValidator.Instance);
     }
 }

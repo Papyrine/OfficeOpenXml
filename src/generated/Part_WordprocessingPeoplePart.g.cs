@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the WordprocessingPeoplePart
-/// </summary>
 public partial class WordprocessingPeoplePart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,34 +20,15 @@ public partial class WordprocessingPeoplePart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2011/relationships/people";
     private OfficeOpenXml.Office2013.Word.People? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the WordprocessingPeoplePart OpenXmlType
-    /// </summary>
-    internal WordprocessingPeoplePart()
-    {
-    }
+    internal WordprocessingPeoplePart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2013.Word.People;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2013.Word.People; }
 
     internal override OpenXmlPartRootElement? PartRootElement => People;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2013.Word.People? People
     {
         get
@@ -70,21 +48,18 @@ public partial class WordprocessingPeoplePart : OpenXmlPart,
         }
     }
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
     internal override bool IsInVersion(FileFormatVersions version)
     {
         return version.AtLeast(FileFormatVersions.Office2013);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "people";
     }
-
 }

@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,42 +16,37 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2016.Word.Symex;
 
+file static class Ns
+{
+    public const string w16se = "http://schemas.microsoft.com/office/word/2015/wordml/symex";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w16se:symEx.</para>
+/// <para>The w16se:symEx element.</para>
 /// </summary>
 public partial class SymEx : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2015/wordml/symex", "symEx"), new("http://schemas.microsoft.com/office/word/2015/wordml/symex", "CT_SymEx"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w16se, "symEx"), new(Ns.w16se, "CT_SymEx"));
 
-    /// <summary>Only available in Office 2016 and later. Represents w16se:font in the schema: xmlns:w16se=http://schemas.microsoft.com/office/word/2015/wordml/symex</summary>
-    public StringValue? Font
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2016 and later. Represents w16se:font in the schema</summary>
+    public StringValue? Font { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Only available in Office 2016 and later. Represents w16se:char in the schema: xmlns:w16se=http://schemas.microsoft.com/office/word/2015/wordml/symex</summary>
-    public HexBinaryValue? Char
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2016 and later. Represents w16se:char in the schema</summary>
+    public HexBinaryValue? Char { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<SymEx>()
-            .AddAttribute("w16se:font", _ => _.Font, _ => _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2016)))
-            .AddAttribute("w16se:char", _ => _.Char, _ =>
-            {
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2016));
-                _.AddValidator(new StringValidator() { Length = (4L) });
-            });
+        builder.AddAttribute<StringValue>("w16se:font", nameof(Font), new OfficeVersionValidator(FileFormatVersions.Office2016));
+        builder.AddAttribute<HexBinaryValue>("w16se:char", nameof(Char), _ =>
+        {
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2016));
+            _.AddValidator(new StringValidator() { Length = (4L) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SymEx>(deep);
 }

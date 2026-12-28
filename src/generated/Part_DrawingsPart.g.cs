@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the DrawingsPart
-/// </summary>
 public partial class DrawingsPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<CustomXmlPart>,
@@ -25,87 +22,37 @@ public partial class DrawingsPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/drawing";
     private OfficeOpenXml.Drawing.Spreadsheet.WorksheetDrawing? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the DrawingsPart OpenXmlType
-    /// </summary>
-    internal DrawingsPart()
-    {
-    }
+    internal DrawingsPart() { }
 
-    /// <summary>
-    /// Gets the ChartParts of the DrawingsPart
-    /// </summary>
     public IEnumerable<ChartPart> ChartParts => GetPartsOfType<ChartPart>();
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the CustomXmlParts of the DrawingsPart
-    /// </summary>
     public IEnumerable<CustomXmlPart> CustomXmlParts => GetPartsOfType<CustomXmlPart>();
 
-    /// <summary>
-    /// Gets the DiagramColorsParts of the DrawingsPart
-    /// </summary>
     public IEnumerable<DiagramColorsPart> DiagramColorsParts => GetPartsOfType<DiagramColorsPart>();
 
-    /// <summary>
-    /// Gets the DiagramDataParts of the DrawingsPart
-    /// </summary>
     public IEnumerable<DiagramDataPart> DiagramDataParts => GetPartsOfType<DiagramDataPart>();
 
-    /// <summary>
-    /// Gets the DiagramLayoutDefinitionParts of the DrawingsPart
-    /// </summary>
     public IEnumerable<DiagramLayoutDefinitionPart> DiagramLayoutDefinitionParts => GetPartsOfType<DiagramLayoutDefinitionPart>();
 
-    /// <summary>
-    /// Gets the DiagramPersistLayoutParts of the DrawingsPart
-    /// </summary>
     public IEnumerable<DiagramPersistLayoutPart> DiagramPersistLayoutParts => GetPartsOfType<DiagramPersistLayoutPart>();
 
-    /// <summary>
-    /// Gets the DiagramStyleParts of the DrawingsPart
-    /// </summary>
     public IEnumerable<DiagramStylePart> DiagramStyleParts => GetPartsOfType<DiagramStylePart>();
 
-    /// <summary>
-    /// Gets the ExtendedChartParts of the DrawingsPart
-    /// </summary>
     public IEnumerable<ExtendedChartPart> ExtendedChartParts => GetPartsOfType<ExtendedChartPart>();
 
-    /// <summary>
-    /// Gets the ImageParts of the DrawingsPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Drawing.Spreadsheet.WorksheetDrawing;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Drawing.Spreadsheet.WorksheetDrawing; }
 
     internal override OpenXmlPartRootElement? PartRootElement => WorksheetDrawing;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets the WebExtensionParts of the DrawingsPart
-    /// </summary>
     public IEnumerable<WebExtensionPart> WebExtensionParts => GetPartsOfType<WebExtensionPart>();
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Drawing.Spreadsheet.WorksheetDrawing? WorksheetDrawing
     {
         get
@@ -124,10 +71,9 @@ public partial class DrawingsPart : OpenXmlPart,
             SetDomTree(value);
         }
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -149,5 +95,4 @@ public partial class DrawingsPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

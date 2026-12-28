@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Packaging;
@@ -15,42 +17,36 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.Drawing.Y2021.ScriptLink;
 
+file static class Ns
+{
+    public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    public const string asl = "http://schemas.microsoft.com/office/drawing/2021/scriptlink";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is asl:scriptLink.</para>
+/// <para>The asl:scriptLink element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Drawing.Y2021.ScriptLink.OfficeArtExtensionList" /> <c>&lt;asl:extLst></c></item>
+///   <item><see cref="Office.Drawing.Y2021.ScriptLink.OfficeArtExtensionList" /> <c>&lt;asl:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class ScriptLink : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2021/scriptlink", "scriptLink"), new("http://schemas.microsoft.com/office/drawing/2021/scriptlink", "CT_ScriptLink"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.asl, "scriptLink"), new(Ns.asl, "CT_ScriptLink"));
 
-    public ScriptLink()
-    {
-    }
+    public ScriptLink() { }
 
-    public ScriptLink(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ScriptLink(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ScriptLink(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ScriptLink(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ScriptLink(string outerXml) : base(outerXml)
-    {
-    }
+    public ScriptLink(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -58,28 +54,20 @@ public partial class ScriptLink : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
-        builder.AddElement<ScriptLink>()
-            .AddAttribute("val", _ => _.Val);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
-        };
+        builder.AddAttribute<StringValue>("val", nameof(Val));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)]);
     }
 
-    /// <summary>Represents asl:extLst. xmlns:asl = http://schemas.microsoft.com/office/drawing/2021/scriptlink</summary>
-    public OfficeArtExtensionList? OfficeArtExtensionList
-    {
-        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
-        set => SetElement(value, OfficeArtExtensionList.ElementType);
-    }
+    /// <summary>Represents asl:extLst</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList { get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList; set => SetElement(value, OfficeArtExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ScriptLink>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is asl:extLst.</para>
+/// <para>The asl:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -89,23 +77,15 @@ public partial class ScriptLink : OpenXmlCompositeElement
 /// </remarks>
 public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2021/scriptlink", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.asl, "extLst"), new(Ns.a, "CT_OfficeArtExtensionList"));
 
-    public OfficeArtExtensionList()
-    {
-    }
+    public OfficeArtExtensionList() { }
 
-    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public OfficeArtExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -113,18 +93,11 @@ public partial class OfficeArtExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group([
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeArtExtensionList>(deep);
 }

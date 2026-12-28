@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the WorksheetPart
-/// </summary>
 public partial class WorksheetPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<CustomPropertyPart>,
@@ -29,127 +26,53 @@ public partial class WorksheetPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet";
     private OfficeOpenXml.Spreadsheet.Worksheet? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the WorksheetPart OpenXmlType
-    /// </summary>
-    internal WorksheetPart()
-    {
-    }
+    internal WorksheetPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the ControlPropertiesParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<ControlPropertiesPart> ControlPropertiesParts => GetPartsOfType<ControlPropertiesPart>();
 
-    /// <summary>
-    /// Gets the CustomPropertyParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<CustomPropertyPart> CustomPropertyParts => GetPartsOfType<CustomPropertyPart>();
 
-    /// <summary>
-    /// Gets the DrawingsPart of the WorksheetPart
-    /// </summary>
     public DrawingsPart? DrawingsPart => GetSubPartOfType<DrawingsPart>();
 
-    /// <summary>
-    /// Gets the EmbeddedControlPersistenceBinaryDataParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<EmbeddedControlPersistenceBinaryDataPart> EmbeddedControlPersistenceBinaryDataParts => GetPartsOfType<EmbeddedControlPersistenceBinaryDataPart>();
 
-    /// <summary>
-    /// Gets the EmbeddedControlPersistenceParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<EmbeddedControlPersistencePart> EmbeddedControlPersistenceParts => GetPartsOfType<EmbeddedControlPersistencePart>();
 
-    /// <summary>
-    /// Gets the EmbeddedObjectParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<EmbeddedObjectPart> EmbeddedObjectParts => GetPartsOfType<EmbeddedObjectPart>();
 
-    /// <summary>
-    /// Gets the EmbeddedPackageParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<EmbeddedPackagePart> EmbeddedPackageParts => GetPartsOfType<EmbeddedPackagePart>();
 
-    /// <summary>
-    /// Gets the ImageParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Spreadsheet.Worksheet; }
 
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Spreadsheet.Worksheet;
-        }
-    }
-
-    /// <summary>
-    /// Gets the Model3DReferenceRelationshipParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<Model3DReferenceRelationshipPart> Model3DReferenceRelationshipParts => GetPartsOfType<Model3DReferenceRelationshipPart>();
 
-    /// <summary>
-    /// Gets the NamedSheetViewsParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<NamedSheetViewsPart> NamedSheetViewsParts => GetPartsOfType<NamedSheetViewsPart>();
 
     internal override OpenXmlPartRootElement? PartRootElement => Worksheet;
 
-    /// <summary>
-    /// Gets the PivotTableParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<PivotTablePart> PivotTableParts => GetPartsOfType<PivotTablePart>();
 
-    /// <summary>
-    /// Gets the QueryTableParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<QueryTablePart> QueryTableParts => GetPartsOfType<QueryTablePart>();
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets the SingleCellTablePart of the WorksheetPart
-    /// </summary>
     public SingleCellTablePart? SingleCellTablePart => GetSubPartOfType<SingleCellTablePart>();
 
-    /// <summary>
-    /// Gets the SlicersParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<SlicersPart> SlicersParts => GetPartsOfType<SlicersPart>();
 
-    /// <summary>
-    /// Gets the SpreadsheetPrinterSettingsParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<SpreadsheetPrinterSettingsPart> SpreadsheetPrinterSettingsParts => GetPartsOfType<SpreadsheetPrinterSettingsPart>();
 
-    /// <summary>
-    /// Gets the TableDefinitionParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<TableDefinitionPart> TableDefinitionParts => GetPartsOfType<TableDefinitionPart>();
 
-    /// <summary>
-    /// Gets the TimeLineParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<TimeLinePart> TimeLineParts => GetPartsOfType<TimeLinePart>();
 
-    /// <summary>
-    /// Gets the VmlDrawingParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<VmlDrawingPart> VmlDrawingParts => GetPartsOfType<VmlDrawingPart>();
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Spreadsheet.Worksheet? Worksheet
     {
         get
@@ -169,24 +92,14 @@ public partial class WorksheetPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the WorksheetCommentsPart of the WorksheetPart
-    /// </summary>
     public WorksheetCommentsPart? WorksheetCommentsPart => GetSubPartOfType<WorksheetCommentsPart>();
 
-    /// <summary>
-    /// Gets the WorksheetSortMapPart of the WorksheetPart
-    /// </summary>
     public WorksheetSortMapPart? WorksheetSortMapPart => GetSubPartOfType<WorksheetSortMapPart>();
 
-    /// <summary>
-    /// Gets the WorksheetThreadedCommentsParts of the WorksheetPart
-    /// </summary>
     public IEnumerable<WorksheetThreadedCommentsPart> WorksheetThreadedCommentsParts => GetPartsOfType<WorksheetThreadedCommentsPart>();
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -219,5 +132,4 @@ public partial class WorksheetPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

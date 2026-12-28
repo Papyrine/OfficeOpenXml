@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Office2010.Drawing;
@@ -17,37 +19,37 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2010.PowerPoint;
 
+file static class Ns
+{
+    public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    public const string a14 = "http://schemas.microsoft.com/office/drawing/2010/main";
+    public const string p = "http://schemas.openxmlformats.org/presentationml/2006/main";
+    public const string p14 = "http://schemas.microsoft.com/office/powerpoint/2010/main";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:nvContentPartPr.</para>
+/// <para>The p14:nvContentPartPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.NonVisualDrawingProperties" /> <c>&lt;p14:cNvPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.NonVisualInkContentPartProperties" /> <c>&lt;p14:cNvContentPartPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.ApplicationNonVisualDrawingProperties" /> <c>&lt;p14:nvPr></c></item>
+///   <item><see cref="Office2010.PowerPoint.NonVisualDrawingProperties" /> <c>&lt;p14:cNvPr></c></item>
+///   <item><see cref="Office2010.PowerPoint.NonVisualInkContentPartProperties" /> <c>&lt;p14:cNvContentPartPr></c></item>
+///   <item><see cref="Office2010.PowerPoint.ApplicationNonVisualDrawingProperties" /> <c>&lt;p14:nvPr></c></item>
 /// </list>
 /// </remarks>
 public partial class NonVisualContentPartProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "nvContentPartPr"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_ContentPartNonVisual"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "nvContentPartPr"), new(Ns.p14, "CT_ContentPartNonVisual"));
 
-    public NonVisualContentPartProperties()
-    {
-    }
+    public NonVisualContentPartProperties() { }
 
-    public NonVisualContentPartProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public NonVisualContentPartProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public NonVisualContentPartProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public NonVisualContentPartProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public NonVisualContentPartProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public NonVisualContentPartProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -57,42 +59,27 @@ public partial class NonVisualContentPartProperties : OpenXmlCompositeElement
         builder.AddChild(NonVisualDrawingProperties.ElementType, static () => new NonVisualDrawingProperties());
         builder.AddChild(NonVisualInkContentPartProperties.ElementType, static () => new NonVisualInkContentPartProperties());
         builder.AddChild(ApplicationNonVisualDrawingProperties.ElementType, static () => new ApplicationNonVisualDrawingProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(NonVisualDrawingProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(NonVisualInkContentPartProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ApplicationNonVisualDrawingProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(NonVisualDrawingProperties.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(NonVisualInkContentPartProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(ApplicationNonVisualDrawingProperties.ElementType, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents p14:cNvPr. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public NonVisualDrawingProperties? NonVisualDrawingProperties
-    {
-        get => GetElement(NonVisualDrawingProperties.ElementType) as NonVisualDrawingProperties;
-        set => SetElement(value, NonVisualDrawingProperties.ElementType);
-    }
+    /// <summary>Represents p14:cNvPr</summary>
+    public NonVisualDrawingProperties? NonVisualDrawingProperties { get => GetElement(NonVisualDrawingProperties.ElementType) as NonVisualDrawingProperties; set => SetElement(value, NonVisualDrawingProperties.ElementType); }
 
-    /// <summary>Represents p14:cNvContentPartPr. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public NonVisualInkContentPartProperties? NonVisualInkContentPartProperties
-    {
-        get => GetElement(NonVisualInkContentPartProperties.ElementType) as NonVisualInkContentPartProperties;
-        set => SetElement(value, NonVisualInkContentPartProperties.ElementType);
-    }
+    /// <summary>Represents p14:cNvContentPartPr</summary>
+    public NonVisualInkContentPartProperties? NonVisualInkContentPartProperties { get => GetElement(NonVisualInkContentPartProperties.ElementType) as NonVisualInkContentPartProperties; set => SetElement(value, NonVisualInkContentPartProperties.ElementType); }
 
-    /// <summary>Represents p14:nvPr. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public ApplicationNonVisualDrawingProperties? ApplicationNonVisualDrawingProperties
-    {
-        get => GetElement(ApplicationNonVisualDrawingProperties.ElementType) as ApplicationNonVisualDrawingProperties;
-        set => SetElement(value, ApplicationNonVisualDrawingProperties.ElementType);
-    }
+    /// <summary>Represents p14:nvPr</summary>
+    public ApplicationNonVisualDrawingProperties? ApplicationNonVisualDrawingProperties { get => GetElement(ApplicationNonVisualDrawingProperties.ElementType) as ApplicationNonVisualDrawingProperties; set => SetElement(value, ApplicationNonVisualDrawingProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualContentPartProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:xfrm.</para>
+/// <para>The p14:xfrm element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -103,44 +90,24 @@ public partial class NonVisualContentPartProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class Transform2D : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "xfrm"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Transform2D"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "xfrm"), new(Ns.a, "CT_Transform2D"));
 
-    public Transform2D()
-    {
-    }
+    public Transform2D() { }
 
-    public Transform2D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Transform2D(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Transform2D(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Transform2D(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Transform2D(string outerXml) : base(outerXml)
-    {
-    }
+    public Transform2D(string outerXml) : base(outerXml) { }
 
     /// <summary>Represents rot in the schema</summary>
-    public Int32Value? Rotation
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Rotation { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents flipH in the schema</summary>
-    public BooleanValue? HorizontalFlip
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? HorizontalFlip { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents flipV in the schema</summary>
-    public BooleanValue? VerticalFlip
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? VerticalFlip { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -149,71 +116,47 @@ public partial class Transform2D : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Drawing.Offset.ElementType, static () => new OfficeOpenXml.Drawing.Offset());
         builder.AddChild(OfficeOpenXml.Drawing.Extents.ElementType, static () => new OfficeOpenXml.Drawing.Extents());
-        builder.AddElement<Transform2D>()
-            .AddAttribute("rot", _ => _.Rotation)
-            .AddAttribute("flipH", _ => _.HorizontalFlip)
-            .AddAttribute("flipV", _ => _.VerticalFlip);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.Offset.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Extents.ElementType, 0, 1)
-        };
+        builder.AddAttribute<Int32Value>("rot", nameof(Rotation));
+        builder.AddAttribute<BooleanValue>("flipH", nameof(HorizontalFlip));
+        builder.AddAttribute<BooleanValue>("flipV", nameof(VerticalFlip));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.Offset.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Extents.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents a:off. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Offset? Offset
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Offset.ElementType) as OfficeOpenXml.Drawing.Offset;
-        set => SetElement(value, OfficeOpenXml.Drawing.Offset.ElementType);
-    }
+    /// <summary>Represents a:off</summary>
+    public OfficeOpenXml.Drawing.Offset? Offset { get => GetElement(OfficeOpenXml.Drawing.Offset.ElementType) as OfficeOpenXml.Drawing.Offset; set => SetElement(value, OfficeOpenXml.Drawing.Offset.ElementType); }
 
-    /// <summary>Represents a:ext. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Extents? Extents
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Extents.ElementType) as OfficeOpenXml.Drawing.Extents;
-        set => SetElement(value, OfficeOpenXml.Drawing.Extents.ElementType);
-    }
+    /// <summary>Represents a:ext</summary>
+    public OfficeOpenXml.Drawing.Extents? Extents { get => GetElement(OfficeOpenXml.Drawing.Extents.ElementType) as OfficeOpenXml.Drawing.Extents; set => SetElement(value, OfficeOpenXml.Drawing.Extents.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Transform2D>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:extLst.</para>
+/// <para>The p14:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Presentation.Extension" /> <c>&lt;p:ext></c></item>
+///   <item><see cref="Presentation.Extension" /> <c>&lt;p:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionListModify : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "extLst"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_ExtensionListModify"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "extLst"), new(Ns.p, "CT_ExtensionListModify"));
 
-    public ExtensionListModify()
-    {
-    }
+    public ExtensionListModify() { }
 
-    public ExtensionListModify(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ExtensionListModify(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ExtensionListModify(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ExtensionListModify(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ExtensionListModify(string outerXml) : base(outerXml)
-    {
-    }
+    public ExtensionListModify(string outerXml) : base(outerXml) { }
 
     /// <summary>Represents mod in the schema</summary>
-    public BooleanValue? Modify
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Modify { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -221,70 +164,46 @@ public partial class ExtensionListModify : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Presentation.Extension.ElementType, static () => new OfficeOpenXml.Presentation.Extension());
-        builder.AddElement<ExtensionListModify>()
-            .AddAttribute("mod", _ => _.Modify);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Presentation.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.AddAttribute<BooleanValue>("mod", nameof(Modify));
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Presentation.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionListModify>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:media.</para>
+/// <para>The p14:media element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.ExtensionList" /> <c>&lt;p14:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.MediaBookmarkList" /> <c>&lt;p14:bmkLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.MediaFade" /> <c>&lt;p14:fade></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.MediaTrim" /> <c>&lt;p14:trim></c></item>
+///   <item><see cref="Office2010.PowerPoint.ExtensionList" /> <c>&lt;p14:extLst></c></item>
+///   <item><see cref="Office2010.PowerPoint.MediaBookmarkList" /> <c>&lt;p14:bmkLst></c></item>
+///   <item><see cref="Office2010.PowerPoint.MediaFade" /> <c>&lt;p14:fade></c></item>
+///   <item><see cref="Office2010.PowerPoint.MediaTrim" /> <c>&lt;p14:trim></c></item>
 /// </list>
 /// </remarks>
 public partial class Media : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "media"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_Media"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "media"), new(Ns.p14, "CT_Media"));
 
-    public Media()
-    {
-    }
+    public Media() { }
 
-    public Media(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Media(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Media(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Media(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Media(string outerXml) : base(outerXml)
-    {
-    }
+    public Media(string outerXml) : base(outerXml) { }
 
-    /// <summary>Embedded Picture Reference. Represents r:embed in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Embed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Picture Reference. Represents r:embed in the schema</summary>
+    public StringValue? Embed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Linked Picture Reference. Represents r:link in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Link
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Linked Picture Reference. Represents r:link in the schema</summary>
+    public StringValue? Link { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -295,59 +214,39 @@ public partial class Media : OpenXmlCompositeElement
         builder.AddChild(MediaBookmarkList.ElementType, static () => new MediaBookmarkList());
         builder.AddChild(MediaFade.ElementType, static () => new MediaFade());
         builder.AddChild(MediaTrim.ElementType, static () => new MediaTrim());
-        builder.AddElement<Media>()
-            .AddAttribute("r:embed", _ => _.Embed)
-            .AddAttribute("r:link", _ => _.Link);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(MediaTrim.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(MediaFade.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(MediaBookmarkList.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("r:embed", nameof(Embed));
+        builder.AddAttribute<StringValue>("r:link", nameof(Link));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(MediaTrim.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(MediaFade.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(MediaBookmarkList.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:link")) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:embed")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <summary>Represents p14:trim. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public MediaTrim? MediaTrim
-    {
-        get => GetElement(MediaTrim.ElementType) as MediaTrim;
-        set => SetElement(value, MediaTrim.ElementType);
-    }
+    /// <summary>Represents p14:trim</summary>
+    public MediaTrim? MediaTrim { get => GetElement(MediaTrim.ElementType) as MediaTrim; set => SetElement(value, MediaTrim.ElementType); }
 
-    /// <summary>Represents p14:fade. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public MediaFade? MediaFade
-    {
-        get => GetElement(MediaFade.ElementType) as MediaFade;
-        set => SetElement(value, MediaFade.ElementType);
-    }
+    /// <summary>Represents p14:fade</summary>
+    public MediaFade? MediaFade { get => GetElement(MediaFade.ElementType) as MediaFade; set => SetElement(value, MediaFade.ElementType); }
 
-    /// <summary>Represents p14:bmkLst. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public MediaBookmarkList? MediaBookmarkList
-    {
-        get => GetElement(MediaBookmarkList.ElementType) as MediaBookmarkList;
-        set => SetElement(value, MediaBookmarkList.ElementType);
-    }
+    /// <summary>Represents p14:bmkLst</summary>
+    public MediaBookmarkList? MediaBookmarkList { get => GetElement(MediaBookmarkList.ElementType) as MediaBookmarkList; set => SetElement(value, MediaBookmarkList.ElementType); }
 
-    /// <summary>Represents p14:extLst. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents p14:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Media>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:vortex.</para>
+/// <para>The p14:vortex element.</para>
 /// </summary>
 public partial class VortexTransition : SideDirectionTransitionType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "vortex"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_SideDirectionTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "vortex"), new(Ns.p, "CT_SideDirectionTransition"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -356,17 +255,16 @@ public partial class VortexTransition : SideDirectionTransitionType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VortexTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:pan.</para>
+/// <para>The p14:pan element.</para>
 /// </summary>
 public partial class PanTransition : SideDirectionTransitionType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "pan"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_SideDirectionTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "pan"), new(Ns.p, "CT_SideDirectionTransition"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -375,36 +273,30 @@ public partial class PanTransition : SideDirectionTransitionType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PanTransition>(deep);
 }
 
 public abstract partial class SideDirectionTransitionType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_SideDirectionTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.p, "CT_SideDirectionTransition"));
 
     /// <summary>Represents dir in the schema</summary>
-    public EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>? Direction
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>? Direction { get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<SideDirectionTransitionType>()
-            .AddAttribute("dir", _ => _.Direction, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>>("dir", nameof(Direction), new StringValidator() { IsToken = (true) });
     }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:switch.</para>
+/// <para>The p14:switch element.</para>
 /// </summary>
 public partial class SwitchTransition : LeftRightDirectionTransitionType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "switch"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LeftRightDirectionTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "switch"), new(Ns.p14, "CT_LeftRightDirectionTransition"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -413,17 +305,16 @@ public partial class SwitchTransition : LeftRightDirectionTransitionType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SwitchTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:flip.</para>
+/// <para>The p14:flip element.</para>
 /// </summary>
 public partial class FlipTransition : LeftRightDirectionTransitionType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "flip"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LeftRightDirectionTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "flip"), new(Ns.p14, "CT_LeftRightDirectionTransition"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -432,17 +323,16 @@ public partial class FlipTransition : LeftRightDirectionTransitionType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FlipTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:ferris.</para>
+/// <para>The p14:ferris element.</para>
 /// </summary>
 public partial class FerrisTransition : LeftRightDirectionTransitionType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "ferris"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LeftRightDirectionTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "ferris"), new(Ns.p14, "CT_LeftRightDirectionTransition"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -451,17 +341,16 @@ public partial class FerrisTransition : LeftRightDirectionTransitionType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FerrisTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:gallery.</para>
+/// <para>The p14:gallery element.</para>
 /// </summary>
 public partial class GalleryTransition : LeftRightDirectionTransitionType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "gallery"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LeftRightDirectionTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "gallery"), new(Ns.p14, "CT_LeftRightDirectionTransition"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -470,17 +359,16 @@ public partial class GalleryTransition : LeftRightDirectionTransitionType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<GalleryTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:conveyor.</para>
+/// <para>The p14:conveyor element.</para>
 /// </summary>
 public partial class ConveyorTransition : LeftRightDirectionTransitionType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "conveyor"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LeftRightDirectionTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "conveyor"), new(Ns.p14, "CT_LeftRightDirectionTransition"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -489,72 +377,60 @@ public partial class ConveyorTransition : LeftRightDirectionTransitionType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ConveyorTransition>(deep);
 }
 
 /// <summary>This class is available in Office 2010 and above.</summary>
 public abstract partial class LeftRightDirectionTransitionType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LeftRightDirectionTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.p14, "CT_LeftRightDirectionTransition"));
 
     /// <summary>Only available in Office 2010 and later. Represents dir in the schema</summary>
-    public EnumValue<TransitionLeftRightDirectionTypeValues>? Direction
-    {
-        get => GetAttribute<EnumValue<TransitionLeftRightDirectionTypeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<TransitionLeftRightDirectionTypeValues>? Direction { get => GetAttribute<EnumValue<TransitionLeftRightDirectionTypeValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<LeftRightDirectionTransitionType>()
-            .AddAttribute("dir", _ => _.Direction, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<TransitionLeftRightDirectionTypeValues>>("dir", nameof(Direction), new StringValidator() { IsToken = (true) });
     }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:ripple.</para>
+/// <para>The p14:ripple element.</para>
 /// </summary>
 public partial class RippleTransition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "ripple"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_RippleTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "ripple"), new(Ns.p14, "CT_RippleTransition"));
 
     /// <summary>Only available in Office 2010 and later. Represents dir in the schema</summary>
-    public StringValue? Direction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Direction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<RippleTransition>()
-            .AddAttribute("dir", _ => _.Direction, _ =>
+        builder.AddAttribute<StringValue>("dir", nameof(Direction), _ =>
+        {
+            _.AddUnion(union =>
             {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<EnumValue<OfficeOpenXml.Presentation.TransitionCornerDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<TransitionCenterDirectionTypeValues>>(EnumValidator.Instance);
-                });
+                union.AddValidator<EnumValue<OfficeOpenXml.Presentation.TransitionCornerDirectionValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<TransitionCenterDirectionTypeValues>>(EnumValidator.Instance);
             });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RippleTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:honeycomb.</para>
+/// <para>The p14:honeycomb element.</para>
 /// </summary>
 public partial class HoneycombTransition : EmptyType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "honeycomb"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "honeycomb"), new(Ns.p, "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -563,17 +439,16 @@ public partial class HoneycombTransition : EmptyType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HoneycombTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:flash.</para>
+/// <para>The p14:flash element.</para>
 /// </summary>
 public partial class FlashTransition : EmptyType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "flash"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "flash"), new(Ns.p, "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -582,13 +457,12 @@ public partial class FlashTransition : EmptyType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FlashTransition>(deep);
 }
 
 public abstract partial class EmptyType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_Empty"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.p, "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -598,55 +472,41 @@ public abstract partial class EmptyType : OpenXmlLeafElement
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:prism.</para>
+/// <para>The p14:prism element.</para>
 /// </summary>
 public partial class PrismTransition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "prism"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_PrismTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "prism"), new(Ns.p14, "CT_PrismTransition"));
 
     /// <summary>Only available in Office 2010 and later. Represents dir in the schema</summary>
-    public EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>? Direction
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>? Direction { get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? IsContent
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsContent { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? IsInverted
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsInverted { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<PrismTransition>()
-            .AddAttribute("dir", _ => _.Direction, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("isContent", _ => _.IsContent)
-            .AddAttribute("isInverted", _ => _.IsInverted);
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>>("dir", nameof(Direction), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<BooleanValue>("isContent", nameof(IsContent));
+        builder.AddAttribute<BooleanValue>("isInverted", nameof(IsInverted));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PrismTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:doors.</para>
+/// <para>The p14:doors element.</para>
 /// </summary>
 public partial class DoorsTransition : OrientationTransitionType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "doors"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_OrientationTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "doors"), new(Ns.p, "CT_OrientationTransition"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -655,17 +515,16 @@ public partial class DoorsTransition : OrientationTransitionType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DoorsTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:window.</para>
+/// <para>The p14:window element.</para>
 /// </summary>
 public partial class WindowTransition : OrientationTransitionType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "window"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_OrientationTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "window"), new(Ns.p, "CT_OrientationTransition"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -674,267 +533,199 @@ public partial class WindowTransition : OrientationTransitionType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WindowTransition>(deep);
 }
 
 public abstract partial class OrientationTransitionType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_OrientationTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.p, "CT_OrientationTransition"));
 
     /// <summary>Transition Direction. Represents dir in the schema</summary>
-    public EnumValue<OfficeOpenXml.Presentation.DirectionValues>? Direction
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.DirectionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Presentation.DirectionValues>? Direction { get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.DirectionValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<OrientationTransitionType>()
-            .AddAttribute("dir", _ => _.Direction, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Presentation.DirectionValues>>("dir", nameof(Direction), new StringValidator() { IsToken = (true) });
     }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:glitter.</para>
+/// <para>The p14:glitter element.</para>
 /// </summary>
 public partial class GlitterTransition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "glitter"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_GlitterTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "glitter"), new(Ns.p14, "CT_GlitterTransition"));
 
     /// <summary>Only available in Office 2010 and later. Represents dir in the schema</summary>
-    public EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>? Direction
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>? Direction { get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<TransitionPatternValues>? Pattern
-    {
-        get => GetAttribute<EnumValue<TransitionPatternValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<TransitionPatternValues>? Pattern { get => GetAttribute<EnumValue<TransitionPatternValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<GlitterTransition>()
-            .AddAttribute("dir", _ => _.Direction, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("pattern", _ => _.Pattern, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionSlideDirectionValues>>("dir", nameof(Direction), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<TransitionPatternValues>>("pattern", nameof(Pattern), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<GlitterTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:warp.</para>
+/// <para>The p14:warp element.</para>
 /// </summary>
 public partial class WarpTransition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "warp"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_InOutTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "warp"), new(Ns.p, "CT_InOutTransition"));
 
     /// <summary>Represents dir in the schema</summary>
-    public EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>? Direction
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>? Direction { get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<WarpTransition>()
-            .AddAttribute("dir", _ => _.Direction, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>>("dir", nameof(Direction), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WarpTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:flythrough.</para>
+/// <para>The p14:flythrough element.</para>
 /// </summary>
 public partial class FlythroughTransition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "flythrough"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_FlyThroughTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "flythrough"), new(Ns.p14, "CT_FlyThroughTransition"));
 
     /// <summary>Only available in Office 2010 and later. Represents dir in the schema</summary>
-    public EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>? Direction
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>? Direction { get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? HasBounce
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? HasBounce { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<FlythroughTransition>()
-            .AddAttribute("dir", _ => _.Direction, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("hasBounce", _ => _.HasBounce);
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>>("dir", nameof(Direction), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<BooleanValue>("hasBounce", nameof(HasBounce));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FlythroughTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:shred.</para>
+/// <para>The p14:shred element.</para>
 /// </summary>
 public partial class ShredTransition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "shred"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_ShredTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "shred"), new(Ns.p14, "CT_ShredTransition"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<TransitionShredPatternValues>? Pattern
-    {
-        get => GetAttribute<EnumValue<TransitionShredPatternValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<TransitionShredPatternValues>? Pattern { get => GetAttribute<EnumValue<TransitionShredPatternValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents dir in the schema</summary>
-    public EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>? Direction
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>? Direction { get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ShredTransition>()
-            .AddAttribute("pattern", _ => _.Pattern, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("dir", _ => _.Direction, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<TransitionShredPatternValues>>("pattern", nameof(Pattern), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Presentation.TransitionInOutDirectionValues>>("dir", nameof(Direction), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShredTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:reveal.</para>
+/// <para>The p14:reveal element.</para>
 /// </summary>
 public partial class RevealTransition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "reveal"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_RevealTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "reveal"), new(Ns.p14, "CT_RevealTransition"));
 
     /// <summary>Only available in Office 2010 and later. Represents thruBlk in the schema</summary>
-    public BooleanValue? ThroughBlack
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ThroughBlack { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents dir in the schema</summary>
-    public EnumValue<TransitionLeftRightDirectionTypeValues>? Direction
-    {
-        get => GetAttribute<EnumValue<TransitionLeftRightDirectionTypeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<TransitionLeftRightDirectionTypeValues>? Direction { get => GetAttribute<EnumValue<TransitionLeftRightDirectionTypeValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<RevealTransition>()
-            .AddAttribute("thruBlk", _ => _.ThroughBlack)
-            .AddAttribute("dir", _ => _.Direction, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<BooleanValue>("thruBlk", nameof(ThroughBlack));
+        builder.AddAttribute<EnumValue<TransitionLeftRightDirectionTypeValues>>("dir", nameof(Direction), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevealTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:wheelReverse.</para>
+/// <para>The p14:wheelReverse element.</para>
 /// </summary>
 public partial class WheelReverseTransition : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "wheelReverse"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_WheelTransition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "wheelReverse"), new(Ns.p, "CT_WheelTransition"));
 
-    public UInt32Value? Spokes
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Spokes { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<WheelReverseTransition>()
-            .AddAttribute("spokes", _ => _.Spokes);
+        builder.AddAttribute<UInt32Value>("spokes", nameof(Spokes));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WheelReverseTransition>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:bmkTgt.</para>
+/// <para>The p14:bmkTgt element.</para>
 /// </summary>
 public partial class BookmarkTarget : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "bmkTgt"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaBookmarkTarget"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "bmkTgt"), new(Ns.p14, "CT_MediaBookmarkTarget"));
 
     /// <summary>Only available in Office 2010 and later. Represents spid in the schema</summary>
-    public UInt32Value? ShapeId
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? ShapeId { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents bmkName in the schema</summary>
-    public StringValue? BookmarkName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? BookmarkName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<BookmarkTarget>()
-            .AddAttribute("spid", _ => _.ShapeId, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("bmkName", _ => _.BookmarkName, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<UInt32Value>("spid", nameof(ShapeId), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("bmkName", nameof(BookmarkName), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BookmarkTarget>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:sectionPr.</para>
+/// <para>The p14:sectionPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -944,23 +735,15 @@ public partial class BookmarkTarget : OpenXmlLeafElement
 /// </remarks>
 public partial class SectionProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "sectionPr"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_SectionProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "sectionPr"), new(Ns.p14, "CT_SectionProperties"));
 
-    public SectionProperties()
-    {
-    }
+    public SectionProperties() { }
 
-    public SectionProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SectionProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SectionProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SectionProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SectionProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public SectionProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -968,19 +751,16 @@ public partial class SectionProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(SectionOld.ElementType, static () => new SectionOld());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(SectionOld.ElementType, 1, 0, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SectionOld.ElementType, 1, 0, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SectionProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:sectionLst.</para>
+/// <para>The p14:sectionLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -990,23 +770,15 @@ public partial class SectionProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class SectionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "sectionLst"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_SectionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "sectionLst"), new(Ns.p14, "CT_SectionList"));
 
-    public SectionList()
-    {
-    }
+    public SectionList() { }
 
-    public SectionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SectionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SectionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SectionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SectionList(string outerXml) : base(outerXml)
-    {
-    }
+    public SectionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1014,47 +786,38 @@ public partial class SectionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(Section.ElementType, static () => new Section());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Section.ElementType, 1, 0, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Section.ElementType, 1, 0, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SectionList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:browseMode.</para>
+/// <para>The p14:browseMode element.</para>
 /// </summary>
 public partial class BrowseMode : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "browseMode"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_BrowseMode"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "browseMode"), new(Ns.p14, "CT_BrowseMode"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? ShowStatus
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowStatus { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<BrowseMode>()
-            .AddAttribute("showStatus", _ => _.ShowStatus);
+        builder.AddAttribute<BooleanValue>("showStatus", nameof(ShowStatus));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BrowseMode>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:laserClr.</para>
+/// <para>The p14:laserClr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1069,23 +832,15 @@ public partial class BrowseMode : OpenXmlLeafElement
 /// </remarks>
 public partial class LaserColor : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "laserClr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Color"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "laserClr"), new(Ns.a, "CT_Color"));
 
-    public LaserColor()
-    {
-    }
+    public LaserColor() { }
 
-    public LaserColor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LaserColor(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LaserColor(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LaserColor(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LaserColor(string outerXml) : base(outerXml)
-    {
-    }
+    public LaserColor(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1098,156 +853,107 @@ public partial class LaserColor : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
         builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
         builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HslColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SystemColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SchemeColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetColor.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group([
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HslColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SystemColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SchemeColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetColor.ElementType)])])]);
     }
 
-    /// <summary>Represents a:scrgbClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.RgbColorModelPercentage? RgbColorModelPercentage
-    {
-        get => GetElement(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType) as OfficeOpenXml.Drawing.RgbColorModelPercentage;
-        set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType);
-    }
+    /// <summary>Represents a:scrgbClr</summary>
+    public OfficeOpenXml.Drawing.RgbColorModelPercentage? RgbColorModelPercentage { get => GetElement(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType) as OfficeOpenXml.Drawing.RgbColorModelPercentage; set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType); }
 
-    /// <summary>Represents a:srgbClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.RgbColorModelHex? RgbColorModelHex
-    {
-        get => GetElement(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType) as OfficeOpenXml.Drawing.RgbColorModelHex;
-        set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelHex.ElementType);
-    }
+    /// <summary>Represents a:srgbClr</summary>
+    public OfficeOpenXml.Drawing.RgbColorModelHex? RgbColorModelHex { get => GetElement(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType) as OfficeOpenXml.Drawing.RgbColorModelHex; set => SetElement(value, OfficeOpenXml.Drawing.RgbColorModelHex.ElementType); }
 
-    /// <summary>Represents a:hslClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.HslColor? HslColor
-    {
-        get => GetElement(OfficeOpenXml.Drawing.HslColor.ElementType) as OfficeOpenXml.Drawing.HslColor;
-        set => SetElement(value, OfficeOpenXml.Drawing.HslColor.ElementType);
-    }
+    /// <summary>Represents a:hslClr</summary>
+    public OfficeOpenXml.Drawing.HslColor? HslColor { get => GetElement(OfficeOpenXml.Drawing.HslColor.ElementType) as OfficeOpenXml.Drawing.HslColor; set => SetElement(value, OfficeOpenXml.Drawing.HslColor.ElementType); }
 
-    /// <summary>Represents a:sysClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.SystemColor? SystemColor
-    {
-        get => GetElement(OfficeOpenXml.Drawing.SystemColor.ElementType) as OfficeOpenXml.Drawing.SystemColor;
-        set => SetElement(value, OfficeOpenXml.Drawing.SystemColor.ElementType);
-    }
+    /// <summary>Represents a:sysClr</summary>
+    public OfficeOpenXml.Drawing.SystemColor? SystemColor { get => GetElement(OfficeOpenXml.Drawing.SystemColor.ElementType) as OfficeOpenXml.Drawing.SystemColor; set => SetElement(value, OfficeOpenXml.Drawing.SystemColor.ElementType); }
 
-    /// <summary>Represents a:schemeClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.SchemeColor? SchemeColor
-    {
-        get => GetElement(OfficeOpenXml.Drawing.SchemeColor.ElementType) as OfficeOpenXml.Drawing.SchemeColor;
-        set => SetElement(value, OfficeOpenXml.Drawing.SchemeColor.ElementType);
-    }
+    /// <summary>Represents a:schemeClr</summary>
+    public OfficeOpenXml.Drawing.SchemeColor? SchemeColor { get => GetElement(OfficeOpenXml.Drawing.SchemeColor.ElementType) as OfficeOpenXml.Drawing.SchemeColor; set => SetElement(value, OfficeOpenXml.Drawing.SchemeColor.ElementType); }
 
-    /// <summary>Represents a:prstClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.PresetColor? PresetColor
-    {
-        get => GetElement(OfficeOpenXml.Drawing.PresetColor.ElementType) as OfficeOpenXml.Drawing.PresetColor;
-        set => SetElement(value, OfficeOpenXml.Drawing.PresetColor.ElementType);
-    }
+    /// <summary>Represents a:prstClr</summary>
+    public OfficeOpenXml.Drawing.PresetColor? PresetColor { get => GetElement(OfficeOpenXml.Drawing.PresetColor.ElementType) as OfficeOpenXml.Drawing.PresetColor; set => SetElement(value, OfficeOpenXml.Drawing.PresetColor.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LaserColor>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:defaultImageDpi.</para>
+/// <para>The p14:defaultImageDpi element.</para>
 /// </summary>
 public partial class DefaultImageDpi : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "defaultImageDpi"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_DefaultImageDpi"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "defaultImageDpi"), new(Ns.p14, "CT_DefaultImageDpi"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public UInt32Value? Val
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Val { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<DefaultImageDpi>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<UInt32Value>("val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DefaultImageDpi>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:discardImageEditData.</para>
+/// <para>The p14:discardImageEditData element.</para>
 /// </summary>
 public partial class DiscardImageEditData : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "discardImageEditData"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_DiscardImageEditData"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "discardImageEditData"), new(Ns.p14, "CT_DiscardImageEditData"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Val
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<DiscardImageEditData>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<BooleanValue>("val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DiscardImageEditData>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:showMediaCtrls.</para>
+/// <para>The p14:showMediaCtrls element.</para>
 /// </summary>
 public partial class ShowMediaControls : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "showMediaCtrls"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_ShowMediaControls"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "showMediaCtrls"), new(Ns.p14, "CT_ShowMediaControls"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Val
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ShowMediaControls>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<BooleanValue>("val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShowMediaControls>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:laserTraceLst.</para>
+/// <para>The p14:laserTraceLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1257,23 +963,15 @@ public partial class ShowMediaControls : OpenXmlLeafElement
 /// </remarks>
 public partial class LaserTraceList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "laserTraceLst"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LaserTraceList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "laserTraceLst"), new(Ns.p14, "CT_LaserTraceList"));
 
-    public LaserTraceList()
-    {
-    }
+    public LaserTraceList() { }
 
-    public LaserTraceList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LaserTraceList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LaserTraceList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LaserTraceList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LaserTraceList(string outerXml) : base(outerXml)
-    {
-    }
+    public LaserTraceList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1281,23 +979,20 @@ public partial class LaserTraceList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(TracePointList.ElementType, static () => new TracePointList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(TracePointList.ElementType, 0, 0, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(TracePointList.ElementType, 0, 0, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LaserTraceList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:creationId.</para>
+/// <para>The p14:creationId element.</para>
 /// </summary>
 public partial class CreationId : RandomIdType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "creationId"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_RandomId"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "creationId"), new(Ns.p14, "CT_RandomId"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1306,17 +1001,16 @@ public partial class CreationId : RandomIdType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CreationId>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:modId.</para>
+/// <para>The p14:modId element.</para>
 /// </summary>
 public partial class ModificationId : RandomIdType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "modId"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_RandomId"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "modId"), new(Ns.p14, "CT_RandomId"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1325,65 +1019,51 @@ public partial class ModificationId : RandomIdType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ModificationId>(deep);
 }
 
 /// <summary>This class is available in Office 2010 and above.</summary>
 public abstract partial class RandomIdType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_RandomId"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.p14, "CT_RandomId"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public UInt32Value? Val
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Val { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<RandomIdType>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<UInt32Value>("val", nameof(Val), RequiredValidator.Instance);
     }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:showEvtLst.</para>
+/// <para>The p14:showEvtLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.PlayEventRecord" /> <c>&lt;p14:playEvt></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.StopEventRecord" /> <c>&lt;p14:stopEvt></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.PauseEventRecord" /> <c>&lt;p14:pauseEvt></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.ResumeEventRecord" /> <c>&lt;p14:resumeEvt></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.SeekEventRecord" /> <c>&lt;p14:seekEvt></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.NullEventRecord" /> <c>&lt;p14:nullEvt></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.TriggerEventRecord" /> <c>&lt;p14:triggerEvt></c></item>
+///   <item><see cref="Office2010.PowerPoint.PlayEventRecord" /> <c>&lt;p14:playEvt></c></item>
+///   <item><see cref="Office2010.PowerPoint.StopEventRecord" /> <c>&lt;p14:stopEvt></c></item>
+///   <item><see cref="Office2010.PowerPoint.PauseEventRecord" /> <c>&lt;p14:pauseEvt></c></item>
+///   <item><see cref="Office2010.PowerPoint.ResumeEventRecord" /> <c>&lt;p14:resumeEvt></c></item>
+///   <item><see cref="Office2010.PowerPoint.SeekEventRecord" /> <c>&lt;p14:seekEvt></c></item>
+///   <item><see cref="Office2010.PowerPoint.NullEventRecord" /> <c>&lt;p14:nullEvt></c></item>
+///   <item><see cref="Office2010.PowerPoint.TriggerEventRecord" /> <c>&lt;p14:triggerEvt></c></item>
 /// </list>
 /// </remarks>
 public partial class ShowEventRecordList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "showEvtLst"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_ShowEventRecordList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "showEvtLst"), new(Ns.p14, "CT_ShowEventRecordList"));
 
-    public ShowEventRecordList()
-    {
-    }
+    public ShowEventRecordList() { }
 
-    public ShowEventRecordList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ShowEventRecordList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ShowEventRecordList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ShowEventRecordList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ShowEventRecordList(string outerXml) : base(outerXml)
-    {
-    }
+    public ShowEventRecordList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1397,77 +1077,44 @@ public partial class ShowEventRecordList : OpenXmlCompositeElement
         builder.AddChild(SeekEventRecord.ElementType, static () => new SeekEventRecord());
         builder.AddChild(NullEventRecord.ElementType, static () => new NullEventRecord());
         builder.AddChild(TriggerEventRecord.ElementType, static () => new TriggerEventRecord());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
-            {
-                new ElementParticle(TriggerEventRecord.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(PlayEventRecord.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(StopEventRecord.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(PauseEventRecord.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(ResumeEventRecord.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(SeekEventRecord.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(NullEventRecord.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 0, [
+                Particle.Element(TriggerEventRecord.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(PlayEventRecord.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(StopEventRecord.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(PauseEventRecord.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(ResumeEventRecord.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(SeekEventRecord.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(NullEventRecord.ElementType, version: FileFormatVersions.Office2010)])]);
     }
 
-    /// <summary>Represents p14:triggerEvt. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public TriggerEventRecord? TriggerEventRecord
-    {
-        get => GetElement(TriggerEventRecord.ElementType) as TriggerEventRecord;
-        set => SetElement(value, TriggerEventRecord.ElementType);
-    }
+    /// <summary>Represents p14:triggerEvt</summary>
+    public TriggerEventRecord? TriggerEventRecord { get => GetElement(TriggerEventRecord.ElementType) as TriggerEventRecord; set => SetElement(value, TriggerEventRecord.ElementType); }
 
-    /// <summary>Represents p14:playEvt. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public PlayEventRecord? PlayEventRecord
-    {
-        get => GetElement(PlayEventRecord.ElementType) as PlayEventRecord;
-        set => SetElement(value, PlayEventRecord.ElementType);
-    }
+    /// <summary>Represents p14:playEvt</summary>
+    public PlayEventRecord? PlayEventRecord { get => GetElement(PlayEventRecord.ElementType) as PlayEventRecord; set => SetElement(value, PlayEventRecord.ElementType); }
 
-    /// <summary>Represents p14:stopEvt. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public StopEventRecord? StopEventRecord
-    {
-        get => GetElement(StopEventRecord.ElementType) as StopEventRecord;
-        set => SetElement(value, StopEventRecord.ElementType);
-    }
+    /// <summary>Represents p14:stopEvt</summary>
+    public StopEventRecord? StopEventRecord { get => GetElement(StopEventRecord.ElementType) as StopEventRecord; set => SetElement(value, StopEventRecord.ElementType); }
 
-    /// <summary>Represents p14:pauseEvt. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public PauseEventRecord? PauseEventRecord
-    {
-        get => GetElement(PauseEventRecord.ElementType) as PauseEventRecord;
-        set => SetElement(value, PauseEventRecord.ElementType);
-    }
+    /// <summary>Represents p14:pauseEvt</summary>
+    public PauseEventRecord? PauseEventRecord { get => GetElement(PauseEventRecord.ElementType) as PauseEventRecord; set => SetElement(value, PauseEventRecord.ElementType); }
 
-    /// <summary>Represents p14:resumeEvt. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public ResumeEventRecord? ResumeEventRecord
-    {
-        get => GetElement(ResumeEventRecord.ElementType) as ResumeEventRecord;
-        set => SetElement(value, ResumeEventRecord.ElementType);
-    }
+    /// <summary>Represents p14:resumeEvt</summary>
+    public ResumeEventRecord? ResumeEventRecord { get => GetElement(ResumeEventRecord.ElementType) as ResumeEventRecord; set => SetElement(value, ResumeEventRecord.ElementType); }
 
-    /// <summary>Represents p14:seekEvt. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public SeekEventRecord? SeekEventRecord
-    {
-        get => GetElement(SeekEventRecord.ElementType) as SeekEventRecord;
-        set => SetElement(value, SeekEventRecord.ElementType);
-    }
+    /// <summary>Represents p14:seekEvt</summary>
+    public SeekEventRecord? SeekEventRecord { get => GetElement(SeekEventRecord.ElementType) as SeekEventRecord; set => SetElement(value, SeekEventRecord.ElementType); }
 
-    /// <summary>Represents p14:nullEvt. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public NullEventRecord? NullEventRecord
-    {
-        get => GetElement(NullEventRecord.ElementType) as NullEventRecord;
-        set => SetElement(value, NullEventRecord.ElementType);
-    }
+    /// <summary>Represents p14:nullEvt</summary>
+    public NullEventRecord? NullEventRecord { get => GetElement(NullEventRecord.ElementType) as NullEventRecord; set => SetElement(value, NullEventRecord.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShowEventRecordList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:cNvPr.</para>
+/// <para>The p14:cNvPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1479,57 +1126,29 @@ public partial class ShowEventRecordList : OpenXmlCompositeElement
 /// </remarks>
 public partial class NonVisualDrawingProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "cNvPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualDrawingProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "cNvPr"), new(Ns.a, "CT_NonVisualDrawingProps"));
 
-    public NonVisualDrawingProperties()
-    {
-    }
+    public NonVisualDrawingProperties() { }
 
-    public NonVisualDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public NonVisualDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public NonVisualDrawingProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public NonVisualDrawingProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public NonVisualDrawingProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public NonVisualDrawingProperties(string outerXml) : base(outerXml) { }
 
     /// <summary>Application defined unique identifier</summary>
-    public UInt32Value? Id
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Id { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Name compatible with Object Model (non-unique)</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Description of the drawing element. Represents descr in the schema</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Flag determining to show or hide this element</summary>
-    public BooleanValue? Hidden
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Hidden { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1539,82 +1158,54 @@ public partial class NonVisualDrawingProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnClick());
         builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnHover());
         builder.AddChild(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList());
-        builder.AddElement<NonVisualDrawingProperties>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("descr", _ => _.Description)
-            .AddAttribute("hidden", _ => _.Hidden)
-            .AddAttribute("title", _ => _.Title);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<UInt32Value>("id", nameof(Id), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("name", nameof(Name), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("descr", nameof(Description));
+        builder.AddAttribute<BooleanValue>("hidden", nameof(Hidden));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Hyperlink associated with clicking or selecting the element. Represents a:hlinkClick. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.HyperlinkOnClick? HyperlinkOnClick
-    {
-        get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnClick;
-        set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType);
-    }
+    /// <summary>Hyperlink associated with clicking or selecting the element. Represents a:hlinkClick</summary>
+    public OfficeOpenXml.Drawing.HyperlinkOnClick? HyperlinkOnClick { get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnClick; set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType); }
 
-    /// <summary>Hyperlink associated with hovering over the element. Represents a:hlinkHover. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.HyperlinkOnHover? HyperlinkOnHover
-    {
-        get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnHover;
-        set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType);
-    }
+    /// <summary>Hyperlink associated with hovering over the element. Represents a:hlinkHover</summary>
+    public OfficeOpenXml.Drawing.HyperlinkOnHover? HyperlinkOnHover { get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnHover; set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType); }
 
-    /// <summary>Future extension. Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList? NonVisualDrawingPropertiesExtensionList
-    {
-        get => GetElement(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType);
-    }
+    /// <summary>Future extension. Represents a:extLst</summary>
+    public OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList? NonVisualDrawingPropertiesExtensionList { get => GetElement(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList; set => SetElement(value, OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualDrawingProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:cNvContentPartPr.</para>
+/// <para>The p14:cNvContentPartPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList" /> <c>&lt;a14:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ContentPartLocks" /> <c>&lt;a14:cpLocks></c></item>
+///   <item><see cref="Office2010.Drawing.OfficeArtExtensionList" /> <c>&lt;a14:extLst></c></item>
+///   <item><see cref="Office2010.Drawing.ContentPartLocks" /> <c>&lt;a14:cpLocks></c></item>
 /// </list>
 /// </remarks>
 public partial class NonVisualInkContentPartProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "cNvContentPartPr"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_NonVisualInkContentPartProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "cNvContentPartPr"), new(Ns.a14, "CT_NonVisualInkContentPartProperties"));
 
-    public NonVisualInkContentPartProperties()
-    {
-    }
+    public NonVisualInkContentPartProperties() { }
 
-    public NonVisualInkContentPartProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public NonVisualInkContentPartProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public NonVisualInkContentPartProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public NonVisualInkContentPartProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public NonVisualInkContentPartProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public NonVisualInkContentPartProperties(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? IsComment
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsComment { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1623,36 +1214,24 @@ public partial class NonVisualInkContentPartProperties : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList());
         builder.AddChild(OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.ContentPartLocks());
-        builder.AddElement<NonVisualInkContentPartProperties>()
-            .AddAttribute("isComment", _ => _.IsComment);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<BooleanValue>("isComment", nameof(IsComment));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents a14:cpLocks. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public OfficeOpenXml.Office2010.Drawing.ContentPartLocks? ContentPartLocks
-    {
-        get => GetElement(OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType) as OfficeOpenXml.Office2010.Drawing.ContentPartLocks;
-        set => SetElement(value, OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType);
-    }
+    /// <summary>Represents a14:cpLocks</summary>
+    public OfficeOpenXml.Office2010.Drawing.ContentPartLocks? ContentPartLocks { get => GetElement(OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType) as OfficeOpenXml.Office2010.Drawing.ContentPartLocks; set => SetElement(value, OfficeOpenXml.Office2010.Drawing.ContentPartLocks.ElementType); }
 
-    /// <summary>Represents a14:extLst. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList? OfficeArtExtensionList
-    {
-        get => GetElement(OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList;
-        set => SetElement(value, OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType);
-    }
+    /// <summary>Represents a14:extLst</summary>
+    public OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList? OfficeArtExtensionList { get => GetElement(OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType) as OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList; set => SetElement(value, OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualInkContentPartProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:nvPr.</para>
+/// <para>The p14:nvPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1662,43 +1241,27 @@ public partial class NonVisualInkContentPartProperties : OpenXmlCompositeElement
 ///   <item><see cref="OfficeOpenXml.Drawing.WaveAudioFile" /> <c>&lt;a:wavAudioFile></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.QuickTimeFromFile" /> <c>&lt;a:quickTimeFile></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.VideoFromFile" /> <c>&lt;a:videoFile></c></item>
-///   <item><see cref="OfficeOpenXml.Presentation.ApplicationNonVisualDrawingPropertiesExtensionList" /> <c>&lt;p:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Presentation.CustomerDataList" /> <c>&lt;p:custDataLst></c></item>
-///   <item><see cref="OfficeOpenXml.Presentation.PlaceholderShape" /> <c>&lt;p:ph></c></item>
+///   <item><see cref="Presentation.ApplicationNonVisualDrawingPropertiesExtensionList" /> <c>&lt;p:extLst></c></item>
+///   <item><see cref="Presentation.CustomerDataList" /> <c>&lt;p:custDataLst></c></item>
+///   <item><see cref="Presentation.PlaceholderShape" /> <c>&lt;p:ph></c></item>
 /// </list>
 /// </remarks>
 public partial class ApplicationNonVisualDrawingProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "nvPr"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_ApplicationNonVisualDrawingProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "nvPr"), new(Ns.p, "CT_ApplicationNonVisualDrawingProps"));
 
-    public ApplicationNonVisualDrawingProperties()
-    {
-    }
+    public ApplicationNonVisualDrawingProperties() { }
 
-    public ApplicationNonVisualDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ApplicationNonVisualDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ApplicationNonVisualDrawingProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ApplicationNonVisualDrawingProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ApplicationNonVisualDrawingProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public ApplicationNonVisualDrawingProperties(string outerXml) : base(outerXml) { }
 
     /// <summary>Is a Photo Album</summary>
-    public BooleanValue? IsPhoto
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsPhoto { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? UserDrawn
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? UserDrawn { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1713,152 +1276,110 @@ public partial class ApplicationNonVisualDrawingProperties : OpenXmlCompositeEle
         builder.AddChild(OfficeOpenXml.Presentation.ApplicationNonVisualDrawingPropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Presentation.ApplicationNonVisualDrawingPropertiesExtensionList());
         builder.AddChild(OfficeOpenXml.Presentation.CustomerDataList.ElementType, static () => new OfficeOpenXml.Presentation.CustomerDataList());
         builder.AddChild(OfficeOpenXml.Presentation.PlaceholderShape.ElementType, static () => new OfficeOpenXml.Presentation.PlaceholderShape());
-        builder.AddElement<ApplicationNonVisualDrawingProperties>()
-            .AddAttribute("isPhoto", _ => _.IsPhoto)
-            .AddAttribute("userDrawn", _ => _.UserDrawn);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Presentation.PlaceholderShape.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.AudioFromCD.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.WaveAudioFile.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.AudioFromFile.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.VideoFromFile.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.QuickTimeFromFile.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Presentation.CustomerDataList.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Presentation.ApplicationNonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<BooleanValue>("isPhoto", nameof(IsPhoto));
+        builder.AddAttribute<BooleanValue>("userDrawn", nameof(UserDrawn));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Presentation.PlaceholderShape.ElementType, 0, 1),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.AudioFromCD.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.WaveAudioFile.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.AudioFromFile.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.VideoFromFile.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.QuickTimeFromFile.ElementType)])]),
+            Particle.Element(OfficeOpenXml.Presentation.CustomerDataList.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Presentation.ApplicationNonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents p:ph. xmlns:p = http://schemas.openxmlformats.org/presentationml/2006/main</summary>
-    public OfficeOpenXml.Presentation.PlaceholderShape? PlaceholderShape
-    {
-        get => GetElement(OfficeOpenXml.Presentation.PlaceholderShape.ElementType) as OfficeOpenXml.Presentation.PlaceholderShape;
-        set => SetElement(value, OfficeOpenXml.Presentation.PlaceholderShape.ElementType);
-    }
+    /// <summary>Represents p:ph</summary>
+    public OfficeOpenXml.Presentation.PlaceholderShape? PlaceholderShape { get => GetElement(OfficeOpenXml.Presentation.PlaceholderShape.ElementType) as OfficeOpenXml.Presentation.PlaceholderShape; set => SetElement(value, OfficeOpenXml.Presentation.PlaceholderShape.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ApplicationNonVisualDrawingProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:bmk.</para>
+/// <para>The p14:bmk element.</para>
 /// </summary>
 public partial class MediaBookmark : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "bmk"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaBookmark"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "bmk"), new(Ns.p14, "CT_MediaBookmark"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Time
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Time { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<MediaBookmark>()
-            .AddAttribute("name", _ => _.Name)
-            .AddAttribute("time", _ => _.Time);
+        builder.AddAttribute<StringValue>("name", nameof(Name));
+        builder.AddAttribute<StringValue>("time", nameof(Time));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("p14:name"), true, builder.CreateQName("p14:bmkLst")) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("p14:time"), true, builder.CreateQName("p14:bmkLst")) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MediaBookmark>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:trim.</para>
+/// <para>The p14:trim element.</para>
 /// </summary>
 public partial class MediaTrim : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "trim"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaTrim"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "trim"), new(Ns.p14, "CT_MediaTrim"));
 
     /// <summary>Only available in Office 2010 and later. Represents st in the schema</summary>
-    public StringValue? Start
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Start { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? End
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? End { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<MediaTrim>()
-            .AddAttribute("st", _ => _.Start)
-            .AddAttribute("end", _ => _.End);
+        builder.AddAttribute<StringValue>("st", nameof(Start));
+        builder.AddAttribute<StringValue>("end", nameof(End));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MediaTrim>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:fade.</para>
+/// <para>The p14:fade element.</para>
 /// </summary>
 public partial class MediaFade : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "fade"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaFade"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "fade"), new(Ns.p14, "CT_MediaFade"));
 
     /// <summary>Only available in Office 2010 and later. Represents in in the schema</summary>
-    public StringValue? InDuration
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InDuration { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents out in the schema</summary>
-    public StringValue? OutDuration
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OutDuration { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<MediaFade>()
-            .AddAttribute("in", _ => _.InDuration)
-            .AddAttribute("out", _ => _.OutDuration);
+        builder.AddAttribute<StringValue>("in", nameof(InDuration));
+        builder.AddAttribute<StringValue>("out", nameof(OutDuration));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MediaFade>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:bmkLst.</para>
+/// <para>The p14:bmkLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1868,23 +1389,15 @@ public partial class MediaFade : OpenXmlLeafElement
 /// </remarks>
 public partial class MediaBookmarkList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "bmkLst"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaBookmarkList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "bmkLst"), new(Ns.p14, "CT_MediaBookmarkList"));
 
-    public MediaBookmarkList()
-    {
-    }
+    public MediaBookmarkList() { }
 
-    public MediaBookmarkList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MediaBookmarkList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MediaBookmarkList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MediaBookmarkList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MediaBookmarkList(string outerXml) : base(outerXml)
-    {
-    }
+    public MediaBookmarkList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1892,45 +1405,34 @@ public partial class MediaBookmarkList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(MediaBookmark.ElementType, static () => new MediaBookmark());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(MediaBookmark.ElementType, 0, 0, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(MediaBookmark.ElementType, 0, 0, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MediaBookmarkList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:extLst.</para>
+/// <para>The p14:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Presentation.Extension" /> <c>&lt;p:ext></c></item>
+///   <item><see cref="Presentation.Extension" /> <c>&lt;p:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "extLst"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_ExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "extLst"), new(Ns.p, "CT_ExtensionList"));
 
-    public ExtensionList()
-    {
-    }
+    public ExtensionList() { }
 
-    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public ExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1938,72 +1440,45 @@ public partial class ExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Presentation.Extension.ElementType, static () => new OfficeOpenXml.Presentation.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Presentation.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Presentation.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:section.</para>
+/// <para>The p14:section element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.ExtensionList" /> <c>&lt;p14:extLst></c></item>
+///   <item><see cref="Office2010.PowerPoint.ExtensionList" /> <c>&lt;p14:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class SectionOld : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "section"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_SectionOld"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "section"), new(Ns.p14, "CT_SectionOld"));
 
-    public SectionOld()
-    {
-    }
+    public SectionOld() { }
 
-    public SectionOld(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SectionOld(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SectionOld(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SectionOld(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SectionOld(string outerXml) : base(outerXml)
-    {
-    }
+    public SectionOld(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents slideIdLst in the schema</summary>
-    public ListValue<UInt32Value>? SlideIdList
-    {
-        get => GetAttribute<ListValue<UInt32Value>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<UInt32Value>? SlideIdList { get => GetAttribute<ListValue<UInt32Value>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2011,62 +1486,48 @@ public partial class SectionOld : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
-        builder.AddElement<SectionOld>()
-            .AddAttribute("name", _ => _.Name)
-            .AddAttribute("slideIdLst", _ => _.SlideIdList, _ => _.AddValidator(new NumberValidator() { MaxExclusive = (2147483648L), MinInclusive = (256L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("name", nameof(Name));
+        builder.AddAttribute<ListValue<UInt32Value>>("slideIdLst", nameof(SlideIdList), new NumberValidator() { MaxExclusive = (2147483648L), MinInclusive = (256L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents p14:extLst. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents p14:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SectionOld>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:sldId.</para>
+/// <para>The p14:sldId element.</para>
 /// </summary>
 public partial class SectionSlideIdListEntry : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "sldId"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_SectionSlideIdListEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "sldId"), new(Ns.p14, "CT_SectionSlideIdListEntry"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public UInt32Value? Id
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Id { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<SectionSlideIdListEntry>()
-            .AddAttribute("id", _ => _.Id, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MaxExclusive = (2147483648L), MinInclusive = (256L) });
-            });
+        builder.AddAttribute<UInt32Value>("id", nameof(Id), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MaxExclusive = (2147483648L), MinInclusive = (256L) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SectionSlideIdListEntry>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:sldIdLst.</para>
+/// <para>The p14:sldIdLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -2076,23 +1537,15 @@ public partial class SectionSlideIdListEntry : OpenXmlLeafElement
 /// </remarks>
 public partial class SectionSlideIdList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "sldIdLst"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_SectionSlideIdList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "sldIdLst"), new(Ns.p14, "CT_SectionSlideIdList"));
 
-    public SectionSlideIdList()
-    {
-    }
+    public SectionSlideIdList() { }
 
-    public SectionSlideIdList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SectionSlideIdList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SectionSlideIdList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SectionSlideIdList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SectionSlideIdList(string outerXml) : base(outerXml)
-    {
-    }
+    public SectionSlideIdList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2100,60 +1553,41 @@ public partial class SectionSlideIdList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(SectionSlideIdListEntry.ElementType, static () => new SectionSlideIdListEntry());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(SectionSlideIdListEntry.ElementType, 0, 0, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SectionSlideIdListEntry.ElementType, 0, 0, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SectionSlideIdList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:section.</para>
+/// <para>The p14:section element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.ExtensionList" /> <c>&lt;p14:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.PowerPoint.SectionSlideIdList" /> <c>&lt;p14:sldIdLst></c></item>
+///   <item><see cref="Office2010.PowerPoint.ExtensionList" /> <c>&lt;p14:extLst></c></item>
+///   <item><see cref="Office2010.PowerPoint.SectionSlideIdList" /> <c>&lt;p14:sldIdLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Section : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "section"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_Section"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "section"), new(Ns.p14, "CT_Section"));
 
-    public Section()
-    {
-    }
+    public Section() { }
 
-    public Section(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Section(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Section(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Section(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Section(string outerXml) : base(outerXml)
-    {
-    }
+    public Section(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2162,89 +1596,63 @@ public partial class Section : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddChild(SectionSlideIdList.ElementType, static () => new SectionSlideIdList());
-        builder.AddElement<Section>()
-            .AddAttribute("name", _ => _.Name)
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(SectionSlideIdList.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("name", nameof(Name));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SectionSlideIdList.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents p14:sldIdLst. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public SectionSlideIdList? SectionSlideIdList
-    {
-        get => GetElement(SectionSlideIdList.ElementType) as SectionSlideIdList;
-        set => SetElement(value, SectionSlideIdList.ElementType);
-    }
+    /// <summary>Represents p14:sldIdLst</summary>
+    public SectionSlideIdList? SectionSlideIdList { get => GetElement(SectionSlideIdList.ElementType) as SectionSlideIdList; set => SetElement(value, SectionSlideIdList.ElementType); }
 
-    /// <summary>Represents p14:extLst. xmlns:p14 = http://schemas.microsoft.com/office/powerpoint/2010/main</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents p14:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Section>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:tracePt.</para>
+/// <para>The p14:tracePt element.</para>
 /// </summary>
 public partial class TracePoint : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "tracePt"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LaserTracePoint"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "tracePt"), new(Ns.p14, "CT_LaserTracePoint"));
 
     /// <summary>Only available in Office 2010 and later. Represents t in the schema</summary>
-    public StringValue? Time
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Time { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents x in the schema</summary>
-    public Int64Value? XCoordinate
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? XCoordinate { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents y in the schema</summary>
-    public Int64Value? YCoordinate
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? YCoordinate { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<TracePoint>()
-            .AddAttribute("t", _ => _.Time, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("x", _ => _.XCoordinate, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
-            })
-            .AddAttribute("y", _ => _.YCoordinate, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
-            });
+        builder.AddAttribute<StringValue>("t", nameof(Time), RequiredValidator.Instance);
+        builder.AddAttribute<Int64Value>("x", nameof(XCoordinate), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        });
+        builder.AddAttribute<Int64Value>("y", nameof(YCoordinate), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TracePoint>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:tracePtLst.</para>
+/// <para>The p14:tracePtLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -2254,23 +1662,15 @@ public partial class TracePoint : OpenXmlLeafElement
 /// </remarks>
 public partial class TracePointList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "tracePtLst"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_LaserTrace"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "tracePtLst"), new(Ns.p14, "CT_LaserTrace"));
 
-    public TracePointList()
-    {
-    }
+    public TracePointList() { }
 
-    public TracePointList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TracePointList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TracePointList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TracePointList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TracePointList(string outerXml) : base(outerXml)
-    {
-    }
+    public TracePointList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2278,71 +1678,54 @@ public partial class TracePointList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(TracePoint.ElementType, static () => new TracePoint());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(TracePoint.ElementType, 0, 0, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(TracePoint.ElementType, 0, 0, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TracePointList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:triggerEvt.</para>
+/// <para>The p14:triggerEvt element.</para>
 /// </summary>
 public partial class TriggerEventRecord : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "triggerEvt"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_TriggerEventRecord"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "triggerEvt"), new(Ns.p14, "CT_TriggerEventRecord"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<OfficeOpenXml.Presentation.TriggerEventValues>? Type
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TriggerEventValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Presentation.TriggerEventValues>? Type { get => GetAttribute<EnumValue<OfficeOpenXml.Presentation.TriggerEventValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Time
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Time { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents objId in the schema</summary>
-    public UInt32Value? ObjectId
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? ObjectId { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<TriggerEventRecord>()
-            .AddAttribute("type", _ => _.Type, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("time", _ => _.Time, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("objId", _ => _.ObjectId, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Presentation.TriggerEventValues>>("type", nameof(Type), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<StringValue>("time", nameof(Time), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("objId", nameof(ObjectId), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TriggerEventRecord>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:playEvt.</para>
+/// <para>The p14:playEvt element.</para>
 /// </summary>
 public partial class PlayEventRecord : MediaPlaybackEventRecordType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "playEvt"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaPlaybackEventRecord"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "playEvt"), new(Ns.p14, "CT_MediaPlaybackEventRecord"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2351,17 +1734,16 @@ public partial class PlayEventRecord : MediaPlaybackEventRecordType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PlayEventRecord>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:stopEvt.</para>
+/// <para>The p14:stopEvt element.</para>
 /// </summary>
 public partial class StopEventRecord : MediaPlaybackEventRecordType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "stopEvt"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaPlaybackEventRecord"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "stopEvt"), new(Ns.p14, "CT_MediaPlaybackEventRecord"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2370,17 +1752,16 @@ public partial class StopEventRecord : MediaPlaybackEventRecordType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StopEventRecord>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:pauseEvt.</para>
+/// <para>The p14:pauseEvt element.</para>
 /// </summary>
 public partial class PauseEventRecord : MediaPlaybackEventRecordType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "pauseEvt"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaPlaybackEventRecord"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "pauseEvt"), new(Ns.p14, "CT_MediaPlaybackEventRecord"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2389,17 +1770,16 @@ public partial class PauseEventRecord : MediaPlaybackEventRecordType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PauseEventRecord>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:resumeEvt.</para>
+/// <para>The p14:resumeEvt element.</para>
 /// </summary>
 public partial class ResumeEventRecord : MediaPlaybackEventRecordType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "resumeEvt"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaPlaybackEventRecord"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "resumeEvt"), new(Ns.p14, "CT_MediaPlaybackEventRecord"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2408,115 +1788,81 @@ public partial class ResumeEventRecord : MediaPlaybackEventRecordType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ResumeEventRecord>(deep);
 }
 
 /// <summary>This class is available in Office 2010 and above.</summary>
 public abstract partial class MediaPlaybackEventRecordType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaPlaybackEventRecord"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.p14, "CT_MediaPlaybackEventRecord"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Time
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Time { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents objId in the schema</summary>
-    public UInt32Value? ObjectId
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? ObjectId { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<MediaPlaybackEventRecordType>()
-            .AddAttribute("time", _ => _.Time, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("objId", _ => _.ObjectId, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("time", nameof(Time), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("objId", nameof(ObjectId), RequiredValidator.Instance);
     }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:seekEvt.</para>
+/// <para>The p14:seekEvt element.</para>
 /// </summary>
 public partial class SeekEventRecord : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "seekEvt"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_MediaSeekEventRecord"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "seekEvt"), new(Ns.p14, "CT_MediaSeekEventRecord"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Time
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Time { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents objId in the schema</summary>
-    public UInt32Value? ObjectId
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? ObjectId { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Seek
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Seek { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<SeekEventRecord>()
-            .AddAttribute("time", _ => _.Time, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("objId", _ => _.ObjectId, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("seek", _ => _.Seek, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("time", nameof(Time), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("objId", nameof(ObjectId), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("seek", nameof(Seek), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SeekEventRecord>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p14:nullEvt.</para>
+/// <para>The p14:nullEvt element.</para>
 /// </summary>
 public partial class NullEventRecord : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2010/main", "nullEvt"), new("http://schemas.microsoft.com/office/powerpoint/2010/main", "CT_NullEventRecord"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p14, "nullEvt"), new(Ns.p14, "CT_NullEventRecord"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? Time
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Time { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents objId in the schema</summary>
-    public UInt32Value? ObjectId
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? ObjectId { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<NullEventRecord>()
-            .AddAttribute("time", _ => _.Time, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("objId", _ => _.ObjectId, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("time", nameof(Time), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("objId", nameof(ObjectId), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NullEventRecord>(deep);
 }
 
@@ -2525,18 +1871,12 @@ public readonly record struct TransitionPatternValues : IEnumValue, IEnumValueFa
     private readonly string? _value;
     public TransitionPatternValues(string value) => _value = value;
     TransitionPatternValues IEnumValueFactory<TransitionPatternValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "diamond" => true,
-        "hexagon" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "diamond" or "hexagon";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "diamond";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
     public static TransitionPatternValues Diamond => new("diamond");
     public static TransitionPatternValues Hexagon => new("hexagon");
-
 }
 
 public readonly record struct TransitionCenterDirectionTypeValues : IEnumValue, IEnumValueFactory<TransitionCenterDirectionTypeValues>
@@ -2544,16 +1884,11 @@ public readonly record struct TransitionCenterDirectionTypeValues : IEnumValue, 
     private readonly string? _value;
     public TransitionCenterDirectionTypeValues(string value) => _value = value;
     TransitionCenterDirectionTypeValues IEnumValueFactory<TransitionCenterDirectionTypeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "center" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "center";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "center";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
     public static TransitionCenterDirectionTypeValues Center => new("center");
-
 }
 
 public readonly record struct TransitionShredPatternValues : IEnumValue, IEnumValueFactory<TransitionShredPatternValues>
@@ -2561,18 +1896,12 @@ public readonly record struct TransitionShredPatternValues : IEnumValue, IEnumVa
     private readonly string? _value;
     public TransitionShredPatternValues(string value) => _value = value;
     TransitionShredPatternValues IEnumValueFactory<TransitionShredPatternValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "strip" => true,
-        "rectangle" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "strip" or "rectangle";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "strip";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
     public static TransitionShredPatternValues Strip => new("strip");
     public static TransitionShredPatternValues Rectangle => new("rectangle");
-
 }
 
 public readonly record struct TransitionLeftRightDirectionTypeValues : IEnumValue, IEnumValueFactory<TransitionLeftRightDirectionTypeValues>
@@ -2580,12 +1909,7 @@ public readonly record struct TransitionLeftRightDirectionTypeValues : IEnumValu
     private readonly string? _value;
     public TransitionLeftRightDirectionTypeValues(string value) => _value = value;
     TransitionLeftRightDirectionTypeValues IEnumValueFactory<TransitionLeftRightDirectionTypeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "l" => true,
-        "r" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "l" or "r";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "l";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2010;
@@ -2593,5 +1917,4 @@ public readonly record struct TransitionLeftRightDirectionTypeValues : IEnumValu
     public static TransitionLeftRightDirectionTypeValues Left => new("l");
     /// <summary>Represents "r" in the schema</summary>
     public static TransitionLeftRightDirectionTypeValues Right => new("r");
-
 }

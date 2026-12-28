@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,615 +16,294 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.CustomUI;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:control.</summary>
+file static class Ns
+{
+    public const string mso = "http://schemas.microsoft.com/office/2006/01/customui";
+}
+
+/// <summary>The mso:control element.</summary>
 public partial class UnsizedControlClone : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "control"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_ControlCloneRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "control"), new(Ns.mso, "CT_ControlCloneRegular"));
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<UnsizedControlClone>()
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UnsizedControlClone>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:button.</summary>
+/// <summary>The mso:button element.</summary>
 public partial class UnsizedButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "button"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_ButtonRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "button"), new(Ns.mso, "CT_ButtonRegular"));
 
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<UnsizedButton>()
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UnsizedButton>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:checkBox.</summary>
+/// <summary>The mso:checkBox element.</summary>
 public partial class CheckBox : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "checkBox"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_CheckBox"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "checkBox"), new(Ns.mso, "CT_CheckBox"));
 
-    public StringValue? GetPressed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetPressed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<CheckBox>()
-            .AddAttribute("getPressed", _ => _.GetPressed, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("getPressed", nameof(GetPressed), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CheckBox>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:gallery.</summary>
+/// <summary>The mso:gallery element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -632,311 +313,111 @@ public partial class CheckBox : OpenXmlLeafElement
 /// </remarks>
 public partial class UnsizedGallery : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "gallery"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_GalleryRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "gallery"), new(Ns.mso, "CT_GalleryRegular"));
 
-    public UnsizedGallery()
-    {
-    }
+    public UnsizedGallery() { }
 
-    public UnsizedGallery(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public UnsizedGallery(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public UnsizedGallery(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public UnsizedGallery(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public UnsizedGallery(string outerXml) : base(outerXml)
-    {
-    }
+    public UnsizedGallery(string outerXml) : base(outerXml) { }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? InvalidateContentOnDrop
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? InvalidateContentOnDrop { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public IntegerValue? Columns
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? Columns { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    public IntegerValue? Rows
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? Rows { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    public IntegerValue? ItemWidth
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? ItemWidth { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    public IntegerValue? ItemHeight
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? ItemHeight { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemWidth
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemWidth { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemHeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemHeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowItemLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowItemImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemCount
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemCount { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? SizeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SizeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSelectedItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSelectedItemIndex
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemIndex { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -944,378 +425,210 @@ public partial class UnsizedGallery : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(UnsizedButton.ElementType, static () => new UnsizedButton());
         builder.AddChild(Item.ElementType, static () => new Item());
-        builder.AddElement<UnsizedGallery>()
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("invalidateContentOnDrop", _ => _.InvalidateContentOnDrop)
-            .AddAttribute("columns", _ => _.Columns, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) }))
-            .AddAttribute("rows", _ => _.Rows, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) }))
-            .AddAttribute("itemWidth", _ => _.ItemWidth, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) }))
-            .AddAttribute("itemHeight", _ => _.ItemHeight, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) }))
-            .AddAttribute("getItemWidth", _ => _.GetItemWidth, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemHeight", _ => _.GetItemHeight, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showItemLabel", _ => _.ShowItemLabel)
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showItemImage", _ => _.ShowItemImage)
-            .AddAttribute("getItemCount", _ => _.GetItemCount, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemLabel", _ => _.GetItemLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemScreentip", _ => _.GetItemScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemSupertip", _ => _.GetItemSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemImage", _ => _.GetItemImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemID", _ => _.GetItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("sizeString", _ => _.SizeString, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemID", _ => _.GetSelectedItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemIndex", _ => _.GetSelectedItemIndex, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(Item.ElementType, 0, 1000),
-                    new ElementParticle(UnsizedButton.ElementType, 0, 16)
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("invalidateContentOnDrop", nameof(InvalidateContentOnDrop));
+        builder.AddAttribute<IntegerValue>("columns", nameof(Columns), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("rows", nameof(Rows), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("itemWidth", nameof(ItemWidth), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("itemHeight", nameof(ItemHeight), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) });
+        builder.AddAttribute<StringValue>("getItemWidth", nameof(GetItemWidth), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemHeight", nameof(GetItemHeight), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showItemLabel", nameof(ShowItemLabel));
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showItemImage", nameof(ShowItemImage));
+        builder.AddAttribute<StringValue>("getItemCount", nameof(GetItemCount), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemLabel", nameof(GetItemLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemScreentip", nameof(GetItemScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemSupertip", nameof(GetItemSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemImage", nameof(GetItemImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemID", nameof(GetItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("sizeString", nameof(SizeString), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemID", nameof(GetSelectedItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemIndex", nameof(GetSelectedItemIndex), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Sequence([
+                    Particle.Element(Item.ElementType, 0, 1000),
+                    Particle.Element(UnsizedButton.ElementType, 0, 16)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UnsizedGallery>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:toggleButton.</summary>
+/// <summary>The mso:toggleButton element.</summary>
 public partial class UnsizedToggleButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "toggleButton"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_ToggleButtonRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "toggleButton"), new(Ns.mso, "CT_ToggleButtonRegular"));
 
-    public StringValue? GetPressed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetPressed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<UnsizedToggleButton>()
-            .AddAttribute("getPressed", _ => _.GetPressed, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("getPressed", nameof(GetPressed), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UnsizedToggleButton>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:menuSeparator.</summary>
+/// <summary>The mso:menuSeparator element.</summary>
 public partial class MenuSeparator : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "menuSeparator"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_MenuSeparator"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "menuSeparator"), new(Ns.mso, "CT_MenuSeparator"));
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetTitle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetTitle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<MenuSeparator>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("title", _ => _.Title, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getTitle", _ => _.GetTitle, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("title", nameof(Title), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getTitle", nameof(GetTitle), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MenuSeparator>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:splitButton.</summary>
+/// <summary>The mso:splitButton element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -1326,119 +639,47 @@ public partial class MenuSeparator : OpenXmlLeafElement
 /// </remarks>
 public partial class UnsizedSplitButton : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "splitButton"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_SplitButtonRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "splitButton"), new(Ns.mso, "CT_SplitButtonRegular"));
 
-    public UnsizedSplitButton()
-    {
-    }
+    public UnsizedSplitButton() { }
 
-    public UnsizedSplitButton(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public UnsizedSplitButton(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public UnsizedSplitButton(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public UnsizedSplitButton(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public UnsizedSplitButton(string outerXml) : base(outerXml)
-    {
-    }
+    public UnsizedSplitButton(string outerXml) : base(outerXml) { }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1447,42 +688,34 @@ public partial class UnsizedSplitButton : OpenXmlCompositeElement
         builder.AddChild(UnsizedMenu.ElementType, static () => new UnsizedMenu());
         builder.AddChild(VisibleButton.ElementType, static () => new VisibleButton());
         builder.AddChild(VisibleToggleButton.ElementType, static () => new VisibleToggleButton());
-        builder.AddElement<UnsizedSplitButton>()
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
-                {
-                    new ElementParticle(VisibleButton.ElementType, 1, 1),
-                    new ElementParticle(VisibleToggleButton.ElementType, 1, 1)
-                },
-                new ElementParticle(UnsizedMenu.ElementType, 1, 1)
-            }
-        };
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence(0, 1, [
+                Particle.Choice(0, 1, [
+                    Particle.Element(VisibleButton.ElementType),
+                    Particle.Element(VisibleToggleButton.ElementType)]),
+                Particle.Element(UnsizedMenu.ElementType)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UnsizedSplitButton>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:menu.</summary>
+/// <summary>The mso:menu element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -1499,203 +732,75 @@ public partial class UnsizedSplitButton : OpenXmlCompositeElement
 /// </remarks>
 public partial class UnsizedMenu : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "menu"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_MenuRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "menu"), new(Ns.mso, "CT_MenuRegular"));
 
-    public UnsizedMenu()
-    {
-    }
+    public UnsizedMenu() { }
 
-    public UnsizedMenu(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public UnsizedMenu(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public UnsizedMenu(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public UnsizedMenu(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public UnsizedMenu(string outerXml) : base(outerXml)
-    {
-    }
+    public UnsizedMenu(string outerXml) : base(outerXml) { }
 
-    public EnumValue<ItemSizeValues>? ItemSize
-    {
-        get => GetAttribute<EnumValue<ItemSizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ItemSizeValues>? ItemSize { get => GetAttribute<EnumValue<ItemSizeValues>>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1710,311 +815,169 @@ public partial class UnsizedMenu : OpenXmlCompositeElement
         builder.AddChild(MenuSeparator.ElementType, static () => new MenuSeparator());
         builder.AddChild(UnsizedSplitButton.ElementType, static () => new UnsizedSplitButton());
         builder.AddChild(UnsizedToggleButton.ElementType, static () => new UnsizedToggleButton());
-        builder.AddElement<UnsizedMenu>()
-            .AddAttribute("itemSize", _ => _.ItemSize)
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(UnsizedControlClone.ElementType, 1, 1),
-                            new ElementParticle(UnsizedButton.ElementType, 1, 1),
-                            new ElementParticle(CheckBox.ElementType, 1, 1),
-                            new ElementParticle(UnsizedGallery.ElementType, 1, 1),
-                            new ElementParticle(UnsizedToggleButton.ElementType, 1, 1),
-                            new ElementParticle(MenuSeparator.ElementType, 1, 1)
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(UnsizedSplitButton.ElementType, 1, 1),
-                            new ElementParticle(UnsizedMenu.ElementType, 1, 1),
-                            new ElementParticle(UnsizedDynamicMenu.ElementType, 1, 1)
-                        }
-                    }
-                }
-            }
-        };
+        builder.AddAttribute<EnumValue<ItemSizeValues>>("itemSize", nameof(ItemSize));
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Choice(0, 1000, [
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(UnsizedControlClone.ElementType),
+                            Particle.Element(UnsizedButton.ElementType),
+                            Particle.Element(CheckBox.ElementType),
+                            Particle.Element(UnsizedGallery.ElementType),
+                            Particle.Element(UnsizedToggleButton.ElementType),
+                            Particle.Element(MenuSeparator.ElementType)])]),
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(UnsizedSplitButton.ElementType),
+                            Particle.Element(UnsizedMenu.ElementType),
+                            Particle.Element(UnsizedDynamicMenu.ElementType)])])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UnsizedMenu>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:dynamicMenu.</summary>
+/// <summary>The mso:dynamicMenu element.</summary>
 public partial class UnsizedDynamicMenu : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "dynamicMenu"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_DynamicMenuRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "dynamicMenu"), new(Ns.mso, "CT_DynamicMenuRegular"));
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetContent
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetContent { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? InvalidateContentOnDrop
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? InvalidateContentOnDrop { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<UnsizedDynamicMenu>()
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getContent", _ => _.GetContent, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
-            })
-            .AddAttribute("invalidateContentOnDrop", _ => _.InvalidateContentOnDrop)
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getContent", nameof(GetContent), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        });
+        builder.AddAttribute<BooleanValue>("invalidateContentOnDrop", nameof(InvalidateContentOnDrop));
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UnsizedDynamicMenu>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:splitButton.</summary>
+/// <summary>The mso:splitButton element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -2025,119 +988,47 @@ public partial class UnsizedDynamicMenu : OpenXmlLeafElement
 /// </remarks>
 public partial class SplitButtonWithTitle : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "splitButton"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_SplitButtonWithTitle"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "splitButton"), new(Ns.mso, "CT_SplitButtonWithTitle"));
 
-    public SplitButtonWithTitle()
-    {
-    }
+    public SplitButtonWithTitle() { }
 
-    public SplitButtonWithTitle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SplitButtonWithTitle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SplitButtonWithTitle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SplitButtonWithTitle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SplitButtonWithTitle(string outerXml) : base(outerXml)
-    {
-    }
+    public SplitButtonWithTitle(string outerXml) : base(outerXml) { }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2146,42 +1037,34 @@ public partial class SplitButtonWithTitle : OpenXmlCompositeElement
         builder.AddChild(MenuWithTitle.ElementType, static () => new MenuWithTitle());
         builder.AddChild(VisibleButton.ElementType, static () => new VisibleButton());
         builder.AddChild(VisibleToggleButton.ElementType, static () => new VisibleToggleButton());
-        builder.AddElement<SplitButtonWithTitle>()
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
-                {
-                    new ElementParticle(VisibleButton.ElementType, 1, 1),
-                    new ElementParticle(VisibleToggleButton.ElementType, 1, 1)
-                },
-                new ElementParticle(MenuWithTitle.ElementType, 1, 1)
-            }
-        };
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence(0, 1, [
+                Particle.Choice(0, 1, [
+                    Particle.Element(VisibleButton.ElementType),
+                    Particle.Element(VisibleToggleButton.ElementType)]),
+                Particle.Element(MenuWithTitle.ElementType)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SplitButtonWithTitle>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:menu.</summary>
+/// <summary>The mso:menu element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -2198,203 +1081,75 @@ public partial class SplitButtonWithTitle : OpenXmlCompositeElement
 /// </remarks>
 public partial class MenuWithTitle : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "menu"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_MenuWithTitle"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "menu"), new(Ns.mso, "CT_MenuWithTitle"));
 
-    public MenuWithTitle()
-    {
-    }
+    public MenuWithTitle() { }
 
-    public MenuWithTitle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MenuWithTitle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MenuWithTitle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MenuWithTitle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MenuWithTitle(string outerXml) : base(outerXml)
-    {
-    }
+    public MenuWithTitle(string outerXml) : base(outerXml) { }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public EnumValue<ItemSizeValues>? ItemSize
-    {
-        get => GetAttribute<EnumValue<ItemSizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ItemSizeValues>? ItemSize { get => GetAttribute<EnumValue<ItemSizeValues>>(); set => SetAttribute(value); }
 
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetTitle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetTitle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2409,1176 +1164,566 @@ public partial class MenuWithTitle : OpenXmlCompositeElement
         builder.AddChild(MenuWithTitle.ElementType, static () => new MenuWithTitle());
         builder.AddChild(SplitButtonWithTitle.ElementType, static () => new SplitButtonWithTitle());
         builder.AddChild(UnsizedToggleButton.ElementType, static () => new UnsizedToggleButton());
-        builder.AddElement<MenuWithTitle>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("itemSize", _ => _.ItemSize)
-            .AddAttribute("title", _ => _.Title, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getTitle", _ => _.GetTitle, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(UnsizedControlClone.ElementType, 1, 1),
-                            new ElementParticle(UnsizedButton.ElementType, 1, 1),
-                            new ElementParticle(CheckBox.ElementType, 1, 1),
-                            new ElementParticle(UnsizedGallery.ElementType, 1, 1),
-                            new ElementParticle(UnsizedToggleButton.ElementType, 1, 1),
-                            new ElementParticle(MenuSeparator.ElementType, 1, 1)
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(SplitButtonWithTitle.ElementType, 1, 1),
-                            new ElementParticle(MenuWithTitle.ElementType, 1, 1),
-                            new ElementParticle(UnsizedDynamicMenu.ElementType, 1, 1)
-                        }
-                    }
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ItemSizeValues>>("itemSize", nameof(ItemSize));
+        builder.AddAttribute<StringValue>("title", nameof(Title), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getTitle", nameof(GetTitle), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Choice(0, 1000, [
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(UnsizedControlClone.ElementType),
+                            Particle.Element(UnsizedButton.ElementType),
+                            Particle.Element(CheckBox.ElementType),
+                            Particle.Element(UnsizedGallery.ElementType),
+                            Particle.Element(UnsizedToggleButton.ElementType),
+                            Particle.Element(MenuSeparator.ElementType)])]),
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(SplitButtonWithTitle.ElementType),
+                            Particle.Element(MenuWithTitle.ElementType),
+                            Particle.Element(UnsizedDynamicMenu.ElementType)])])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MenuWithTitle>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:control.</summary>
+/// <summary>The mso:control element.</summary>
 public partial class ControlClone : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "control"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_ControlClone"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "control"), new(Ns.mso, "CT_ControlClone"));
 
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<ControlClone>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ControlClone>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:labelControl.</summary>
+/// <summary>The mso:labelControl element.</summary>
 public partial class TextLabel : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "labelControl"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_LabelControl"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "labelControl"), new(Ns.mso, "CT_LabelControl"));
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<TextLabel>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextLabel>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:button.</summary>
+/// <summary>The mso:button element.</summary>
 public partial class Button : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "button"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_Button"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "button"), new(Ns.mso, "CT_Button"));
 
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Button>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Button>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:toggleButton.</summary>
+/// <summary>The mso:toggleButton element.</summary>
 public partial class ToggleButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "toggleButton"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_ToggleButton"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "toggleButton"), new(Ns.mso, "CT_ToggleButton"));
 
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetPressed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetPressed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<ToggleButton>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getPressed", _ => _.GetPressed, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getPressed", nameof(GetPressed), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ToggleButton>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:editBox.</summary>
+/// <summary>The mso:editBox element.</summary>
 public partial class EditBox : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "editBox"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_EditBox"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "editBox"), new(Ns.mso, "CT_EditBox"));
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public IntegerValue? MaxLength
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? MaxLength { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? OnChange
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnChange { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? SizeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SizeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<EditBox>()
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("maxLength", _ => _.MaxLength, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) }))
-            .AddAttribute("getText", _ => _.GetText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onChange", _ => _.OnChange, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("sizeString", _ => _.SizeString, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<IntegerValue>("maxLength", nameof(MaxLength), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) });
+        builder.AddAttribute<StringValue>("getText", nameof(GetText), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onChange", nameof(OnChange), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("sizeString", nameof(SizeString), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EditBox>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:comboBox.</summary>
+/// <summary>The mso:comboBox element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -3587,317 +1732,147 @@ public partial class EditBox : OpenXmlLeafElement
 /// </remarks>
 public partial class ComboBox : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "comboBox"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_ComboBox"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "comboBox"), new(Ns.mso, "CT_ComboBox"));
 
-    public ComboBox()
-    {
-    }
+    public ComboBox() { }
 
-    public ComboBox(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ComboBox(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ComboBox(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ComboBox(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ComboBox(string outerXml) : base(outerXml)
-    {
-    }
+    public ComboBox(string outerXml) : base(outerXml) { }
 
-    public BooleanValue? ShowItemImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemCount
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemCount { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? SizeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SizeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? InvalidateContentOnDrop
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? InvalidateContentOnDrop { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public IntegerValue? MaxLength
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? MaxLength { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? OnChange
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnChange { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Item.ElementType, static () => new Item());
-        builder.AddElement<ComboBox>()
-            .AddAttribute("showItemImage", _ => _.ShowItemImage)
-            .AddAttribute("getItemCount", _ => _.GetItemCount, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemLabel", _ => _.GetItemLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemScreentip", _ => _.GetItemScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemSupertip", _ => _.GetItemSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemImage", _ => _.GetItemImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemID", _ => _.GetItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("sizeString", _ => _.SizeString, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("invalidateContentOnDrop", _ => _.InvalidateContentOnDrop)
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("maxLength", _ => _.MaxLength, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) }))
-            .AddAttribute("getText", _ => _.GetText, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onChange", _ => _.OnChange, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(Item.ElementType, 0, 1000)
-            }
-        };
+        builder.AddAttribute<BooleanValue>("showItemImage", nameof(ShowItemImage));
+        builder.AddAttribute<StringValue>("getItemCount", nameof(GetItemCount), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemLabel", nameof(GetItemLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemScreentip", nameof(GetItemScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemSupertip", nameof(GetItemSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemImage", nameof(GetItemImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemID", nameof(GetItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("sizeString", nameof(SizeString), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("invalidateContentOnDrop", nameof(InvalidateContentOnDrop));
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<IntegerValue>("maxLength", nameof(MaxLength), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) });
+        builder.AddAttribute<StringValue>("getText", nameof(GetText), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onChange", nameof(OnChange), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Element(Item.ElementType, 0, 1000)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ComboBox>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:dropDown.</summary>
+/// <summary>The mso:dropDown element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -3907,257 +1882,93 @@ public partial class ComboBox : OpenXmlCompositeElement
 /// </remarks>
 public partial class DropDown : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "dropDown"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_DropDownRegular"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "dropDown"), new(Ns.mso, "CT_DropDownRegular"));
 
-    public DropDown()
-    {
-    }
+    public DropDown() { }
 
-    public DropDown(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DropDown(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DropDown(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DropDown(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DropDown(string outerXml) : base(outerXml)
-    {
-    }
+    public DropDown(string outerXml) : base(outerXml) { }
 
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowItemImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemCount
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemCount { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? SizeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SizeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSelectedItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSelectedItemIndex
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemIndex { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowItemLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4165,61 +1976,55 @@ public partial class DropDown : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(UnsizedButton.ElementType, static () => new UnsizedButton());
         builder.AddChild(Item.ElementType, static () => new Item());
-        builder.AddElement<DropDown>()
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showItemImage", _ => _.ShowItemImage)
-            .AddAttribute("getItemCount", _ => _.GetItemCount, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemLabel", _ => _.GetItemLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemScreentip", _ => _.GetItemScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemSupertip", _ => _.GetItemSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemImage", _ => _.GetItemImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemID", _ => _.GetItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("sizeString", _ => _.SizeString, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemID", _ => _.GetSelectedItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemIndex", _ => _.GetSelectedItemIndex, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showItemLabel", _ => _.ShowItemLabel)
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new ElementParticle(Item.ElementType, 0, 1000),
-                new ElementParticle(UnsizedButton.ElementType, 0, 16)
-            }
-        };
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showItemImage", nameof(ShowItemImage));
+        builder.AddAttribute<StringValue>("getItemCount", nameof(GetItemCount), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemLabel", nameof(GetItemLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemScreentip", nameof(GetItemScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemSupertip", nameof(GetItemSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemImage", nameof(GetItemImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemID", nameof(GetItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("sizeString", nameof(SizeString), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemID", nameof(GetSelectedItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemIndex", nameof(GetSelectedItemIndex), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showItemLabel", nameof(ShowItemLabel));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Element(Item.ElementType, 0, 1000),
+                Particle.Element(UnsizedButton.ElementType, 0, 16)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DropDown>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:gallery.</summary>
+/// <summary>The mso:gallery element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -4229,323 +2034,115 @@ public partial class DropDown : OpenXmlCompositeElement
 /// </remarks>
 public partial class Gallery : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "gallery"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_Gallery"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "gallery"), new(Ns.mso, "CT_Gallery"));
 
-    public Gallery()
-    {
-    }
+    public Gallery() { }
 
-    public Gallery(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Gallery(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Gallery(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Gallery(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Gallery(string outerXml) : base(outerXml)
-    {
-    }
+    public Gallery(string outerXml) : base(outerXml) { }
 
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? InvalidateContentOnDrop
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? InvalidateContentOnDrop { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public IntegerValue? Columns
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? Columns { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    public IntegerValue? Rows
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? Rows { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    public IntegerValue? ItemWidth
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? ItemWidth { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    public IntegerValue? ItemHeight
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? ItemHeight { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemWidth
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemWidth { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemHeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemHeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowItemLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowItemImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItemImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemCount
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemCount { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? SizeString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SizeString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSelectedItemID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSelectedItemIndex
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSelectedItemIndex { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4553,78 +2150,68 @@ public partial class Gallery : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(UnsizedButton.ElementType, static () => new UnsizedButton());
         builder.AddChild(Item.ElementType, static () => new Item());
-        builder.AddElement<Gallery>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("invalidateContentOnDrop", _ => _.InvalidateContentOnDrop)
-            .AddAttribute("columns", _ => _.Columns, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) }))
-            .AddAttribute("rows", _ => _.Rows, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) }))
-            .AddAttribute("itemWidth", _ => _.ItemWidth, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) }))
-            .AddAttribute("itemHeight", _ => _.ItemHeight, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) }))
-            .AddAttribute("getItemWidth", _ => _.GetItemWidth, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemHeight", _ => _.GetItemHeight, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showItemLabel", _ => _.ShowItemLabel)
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showItemImage", _ => _.ShowItemImage)
-            .AddAttribute("getItemCount", _ => _.GetItemCount, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemLabel", _ => _.GetItemLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemScreentip", _ => _.GetItemScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemSupertip", _ => _.GetItemSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemImage", _ => _.GetItemImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getItemID", _ => _.GetItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("sizeString", _ => _.SizeString, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemID", _ => _.GetSelectedItemID, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSelectedItemIndex", _ => _.GetSelectedItemIndex, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                    {
-                        new ElementParticle(Item.ElementType, 0, 1000),
-                        new ElementParticle(UnsizedButton.ElementType, 0, 16)
-                    }
-                }
-            }
-        };
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("invalidateContentOnDrop", nameof(InvalidateContentOnDrop));
+        builder.AddAttribute<IntegerValue>("columns", nameof(Columns), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("rows", nameof(Rows), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (1024L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("itemWidth", nameof(ItemWidth), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) });
+        builder.AddAttribute<IntegerValue>("itemHeight", nameof(ItemHeight), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (4096L), IsPositive = (true) });
+        builder.AddAttribute<StringValue>("getItemWidth", nameof(GetItemWidth), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemHeight", nameof(GetItemHeight), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showItemLabel", nameof(ShowItemLabel));
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showItemImage", nameof(ShowItemImage));
+        builder.AddAttribute<StringValue>("getItemCount", nameof(GetItemCount), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemLabel", nameof(GetItemLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemScreentip", nameof(GetItemScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemSupertip", nameof(GetItemSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemImage", nameof(GetItemImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getItemID", nameof(GetItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("sizeString", nameof(SizeString), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemID", nameof(GetSelectedItemID), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSelectedItemIndex", nameof(GetSelectedItemIndex), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Sequence([
+                    Particle.Sequence([
+                        Particle.Element(Item.ElementType, 0, 1000),
+                        Particle.Element(UnsizedButton.ElementType, 0, 16)])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Gallery>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:menu.</summary>
+/// <summary>The mso:menu element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -4641,215 +2228,79 @@ public partial class Gallery : OpenXmlCompositeElement
 /// </remarks>
 public partial class Menu : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "menu"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_Menu"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "menu"), new(Ns.mso, "CT_Menu"));
 
-    public Menu()
-    {
-    }
+    public Menu() { }
 
-    public Menu(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Menu(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Menu(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Menu(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Menu(string outerXml) : base(outerXml)
-    {
-    }
+    public Menu(string outerXml) : base(outerXml) { }
 
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public EnumValue<ItemSizeValues>? ItemSize
-    {
-        get => GetAttribute<EnumValue<ItemSizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ItemSizeValues>? ItemSize { get => GetAttribute<EnumValue<ItemSizeValues>>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4864,330 +2315,178 @@ public partial class Menu : OpenXmlCompositeElement
         builder.AddChild(MenuSeparator.ElementType, static () => new MenuSeparator());
         builder.AddChild(UnsizedSplitButton.ElementType, static () => new UnsizedSplitButton());
         builder.AddChild(UnsizedToggleButton.ElementType, static () => new UnsizedToggleButton());
-        builder.AddElement<Menu>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("itemSize", _ => _.ItemSize)
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                            {
-                                new ElementParticle(UnsizedControlClone.ElementType, 1, 1),
-                                new ElementParticle(UnsizedButton.ElementType, 1, 1),
-                                new ElementParticle(CheckBox.ElementType, 1, 1),
-                                new ElementParticle(UnsizedGallery.ElementType, 1, 1),
-                                new ElementParticle(UnsizedToggleButton.ElementType, 1, 1),
-                                new ElementParticle(MenuSeparator.ElementType, 1, 1)
-                            }
-                        },
-                        new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                            {
-                                new ElementParticle(UnsizedSplitButton.ElementType, 1, 1),
-                                new ElementParticle(UnsizedMenu.ElementType, 1, 1),
-                                new ElementParticle(UnsizedDynamicMenu.ElementType, 1, 1)
-                            }
-                        }
-                    }
-                }
-            }
-        };
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ItemSizeValues>>("itemSize", nameof(ItemSize));
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Sequence([
+                    Particle.Choice(0, 1000, [
+                        Particle.Group([
+                            Particle.Choice([
+                                Particle.Element(UnsizedControlClone.ElementType),
+                                Particle.Element(UnsizedButton.ElementType),
+                                Particle.Element(CheckBox.ElementType),
+                                Particle.Element(UnsizedGallery.ElementType),
+                                Particle.Element(UnsizedToggleButton.ElementType),
+                                Particle.Element(MenuSeparator.ElementType)])]),
+                        Particle.Group([
+                            Particle.Choice([
+                                Particle.Element(UnsizedSplitButton.ElementType),
+                                Particle.Element(UnsizedMenu.ElementType),
+                                Particle.Element(UnsizedDynamicMenu.ElementType)])])])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Menu>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:dynamicMenu.</summary>
+/// <summary>The mso:dynamicMenu element.</summary>
 public partial class DynamicMenu : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "dynamicMenu"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_DynamicMenu"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "dynamicMenu"), new(Ns.mso, "CT_DynamicMenu"));
 
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetContent
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetContent { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? InvalidateContentOnDrop
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? InvalidateContentOnDrop { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<DynamicMenu>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getContent", _ => _.GetContent, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
-            })
-            .AddAttribute("invalidateContentOnDrop", _ => _.InvalidateContentOnDrop)
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getContent", nameof(GetContent), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        });
+        builder.AddAttribute<BooleanValue>("invalidateContentOnDrop", nameof(InvalidateContentOnDrop));
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DynamicMenu>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:splitButton.</summary>
+/// <summary>The mso:splitButton element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -5198,131 +2497,51 @@ public partial class DynamicMenu : OpenXmlLeafElement
 /// </remarks>
 public partial class SplitButton : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "splitButton"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_SplitButton"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "splitButton"), new(Ns.mso, "CT_SplitButton"));
 
-    public SplitButton()
-    {
-    }
+    public SplitButton() { }
 
-    public SplitButton(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SplitButton(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SplitButton(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SplitButton(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SplitButton(string outerXml) : base(outerXml)
-    {
-    }
+    public SplitButton(string outerXml) : base(outerXml) { }
 
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5331,47 +2550,37 @@ public partial class SplitButton : OpenXmlCompositeElement
         builder.AddChild(UnsizedMenu.ElementType, static () => new UnsizedMenu());
         builder.AddChild(VisibleButton.ElementType, static () => new VisibleButton());
         builder.AddChild(VisibleToggleButton.ElementType, static () => new VisibleToggleButton());
-        builder.AddElement<SplitButton>()
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 0, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
-                    {
-                        new ElementParticle(VisibleButton.ElementType, 1, 1),
-                        new ElementParticle(VisibleToggleButton.ElementType, 1, 1)
-                    },
-                    new ElementParticle(UnsizedMenu.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Sequence(0, 1, [
+                    Particle.Choice(0, 1, [
+                        Particle.Element(VisibleButton.ElementType),
+                        Particle.Element(VisibleToggleButton.ElementType)]),
+                    Particle.Element(UnsizedMenu.ElementType)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SplitButton>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:box.</summary>
+/// <summary>The mso:box element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -5393,77 +2602,33 @@ public partial class SplitButton : OpenXmlCompositeElement
 /// </remarks>
 public partial class Box : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "box"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_Box"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "box"), new(Ns.mso, "CT_Box"));
 
-    public Box()
-    {
-    }
+    public Box() { }
 
-    public Box(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Box(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Box(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Box(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Box(string outerXml) : base(outerXml)
-    {
-    }
+    public Box(string outerXml) : base(outerXml) { }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public EnumValue<BoxStyleValues>? BoxStyle
-    {
-        get => GetAttribute<EnumValue<BoxStyleValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<BoxStyleValues>? BoxStyle { get => GetAttribute<EnumValue<BoxStyleValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5483,43 +2648,37 @@ public partial class Box : OpenXmlCompositeElement
         builder.AddChild(Menu.ElementType, static () => new Menu());
         builder.AddChild(SplitButton.ElementType, static () => new SplitButton());
         builder.AddChild(ToggleButton.ElementType, static () => new ToggleButton());
-        builder.AddElement<Box>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("boxStyle", _ => _.BoxStyle);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Group, 0, 1000)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-            {
-                new ElementParticle(ControlClone.ElementType, 1, 1),
-                new ElementParticle(TextLabel.ElementType, 1, 1),
-                new ElementParticle(Button.ElementType, 1, 1),
-                new ElementParticle(ToggleButton.ElementType, 1, 1),
-                new ElementParticle(CheckBox.ElementType, 1, 1),
-                new ElementParticle(EditBox.ElementType, 1, 1),
-                new ElementParticle(ComboBox.ElementType, 1, 1),
-                new ElementParticle(DropDown.ElementType, 1, 1),
-                new ElementParticle(Gallery.ElementType, 1, 1),
-                new ElementParticle(Menu.ElementType, 1, 1),
-                new ElementParticle(DynamicMenu.ElementType, 1, 1),
-                new ElementParticle(SplitButton.ElementType, 1, 1),
-                new ElementParticle(Box.ElementType, 1, 1),
-                new ElementParticle(ButtonGroup.ElementType, 1, 1)
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<BoxStyleValues>>("boxStyle", nameof(BoxStyle));
+        builder.Particle = Particle.Group(0, 1000, [
+            Particle.Choice([
+                Particle.Element(ControlClone.ElementType),
+                Particle.Element(TextLabel.ElementType),
+                Particle.Element(Button.ElementType),
+                Particle.Element(ToggleButton.ElementType),
+                Particle.Element(CheckBox.ElementType),
+                Particle.Element(EditBox.ElementType),
+                Particle.Element(ComboBox.ElementType),
+                Particle.Element(DropDown.ElementType),
+                Particle.Element(Gallery.ElementType),
+                Particle.Element(Menu.ElementType),
+                Particle.Element(DynamicMenu.ElementType),
+                Particle.Element(SplitButton.ElementType),
+                Particle.Element(Box.ElementType),
+                Particle.Element(ButtonGroup.ElementType)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Box>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:buttonGroup.</summary>
+/// <summary>The mso:buttonGroup element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -5534,71 +2693,31 @@ public partial class Box : OpenXmlCompositeElement
 /// </remarks>
 public partial class ButtonGroup : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "buttonGroup"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_ButtonGroup"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "buttonGroup"), new(Ns.mso, "CT_ButtonGroup"));
 
-    public ButtonGroup()
-    {
-    }
+    public ButtonGroup() { }
 
-    public ButtonGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ButtonGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ButtonGroup(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ButtonGroup(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ButtonGroup(string outerXml) : base(outerXml)
-    {
-    }
+    public ButtonGroup(string outerXml) : base(outerXml) { }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5611,35 +2730,29 @@ public partial class ButtonGroup : OpenXmlCompositeElement
         builder.AddChild(UnsizedMenu.ElementType, static () => new UnsizedMenu());
         builder.AddChild(UnsizedSplitButton.ElementType, static () => new UnsizedSplitButton());
         builder.AddChild(UnsizedToggleButton.ElementType, static () => new UnsizedToggleButton());
-        builder.AddElement<ButtonGroup>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-            {
-                new ElementParticle(UnsizedControlClone.ElementType, 1, 1),
-                new ElementParticle(UnsizedButton.ElementType, 1, 1),
-                new ElementParticle(UnsizedToggleButton.ElementType, 1, 1),
-                new ElementParticle(UnsizedGallery.ElementType, 1, 1),
-                new ElementParticle(UnsizedMenu.ElementType, 1, 1),
-                new ElementParticle(UnsizedDynamicMenu.ElementType, 1, 1),
-                new ElementParticle(UnsizedSplitButton.ElementType, 1, 1)
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 1000, [
+                Particle.Element(UnsizedControlClone.ElementType),
+                Particle.Element(UnsizedButton.ElementType),
+                Particle.Element(UnsizedToggleButton.ElementType),
+                Particle.Element(UnsizedGallery.ElementType),
+                Particle.Element(UnsizedMenu.ElementType),
+                Particle.Element(UnsizedDynamicMenu.ElementType),
+                Particle.Element(UnsizedSplitButton.ElementType)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ButtonGroup>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:menu.</summary>
+/// <summary>The mso:menu element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -5656,41 +2769,21 @@ public partial class ButtonGroup : OpenXmlCompositeElement
 /// </remarks>
 public partial class MenuRoot : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "menu"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_MenuRoot"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "menu"), new(Ns.mso, "CT_MenuRoot"));
 
-    public MenuRoot()
-    {
-    }
+    public MenuRoot() { }
 
-    public MenuRoot(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MenuRoot(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MenuRoot(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MenuRoot(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MenuRoot(string outerXml) : base(outerXml)
-    {
-    }
+    public MenuRoot(string outerXml) : base(outerXml) { }
 
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetTitle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetTitle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public EnumValue<ItemSizeValues>? ItemSize
-    {
-        get => GetAttribute<EnumValue<ItemSizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ItemSizeValues>? ItemSize { get => GetAttribute<EnumValue<ItemSizeValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5705,82 +2798,52 @@ public partial class MenuRoot : OpenXmlCompositeElement
         builder.AddChild(MenuSeparator.ElementType, static () => new MenuSeparator());
         builder.AddChild(UnsizedSplitButton.ElementType, static () => new UnsizedSplitButton());
         builder.AddChild(UnsizedToggleButton.ElementType, static () => new UnsizedToggleButton());
-        builder.AddElement<MenuRoot>()
-            .AddAttribute("title", _ => _.Title, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getTitle", _ => _.GetTitle, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("itemSize", _ => _.ItemSize);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(UnsizedControlClone.ElementType, 1, 1),
-                        new ElementParticle(UnsizedButton.ElementType, 1, 1),
-                        new ElementParticle(CheckBox.ElementType, 1, 1),
-                        new ElementParticle(UnsizedGallery.ElementType, 1, 1),
-                        new ElementParticle(UnsizedToggleButton.ElementType, 1, 1),
-                        new ElementParticle(MenuSeparator.ElementType, 1, 1)
-                    }
-                },
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(UnsizedSplitButton.ElementType, 1, 1),
-                        new ElementParticle(UnsizedMenu.ElementType, 1, 1),
-                        new ElementParticle(UnsizedDynamicMenu.ElementType, 1, 1)
-                    }
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("title", nameof(Title), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getTitle", nameof(GetTitle), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<ItemSizeValues>>("itemSize", nameof(ItemSize));
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 1000, [
+                Particle.Group([
+                    Particle.Choice([
+                        Particle.Element(UnsizedControlClone.ElementType),
+                        Particle.Element(UnsizedButton.ElementType),
+                        Particle.Element(CheckBox.ElementType),
+                        Particle.Element(UnsizedGallery.ElementType),
+                        Particle.Element(UnsizedToggleButton.ElementType),
+                        Particle.Element(MenuSeparator.ElementType)])]),
+                Particle.Group([
+                    Particle.Choice([
+                        Particle.Element(UnsizedSplitButton.ElementType),
+                        Particle.Element(UnsizedMenu.ElementType),
+                        Particle.Element(UnsizedDynamicMenu.ElementType)])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MenuRoot>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:customUI.</summary>
+/// <summary>The mso:customUI element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.CustomUI.RepurposedCommands" /> <c>&lt;mso:commands></c></item>
-///   <item><see cref="OfficeOpenXml.Office.CustomUI.Ribbon" /> <c>&lt;mso:ribbon></c></item>
+///   <item><see cref="Office.CustomUI.RepurposedCommands" /> <c>&lt;mso:commands></c></item>
+///   <item><see cref="Office.CustomUI.Ribbon" /> <c>&lt;mso:ribbon></c></item>
 /// </list>
 /// </remarks>
 public partial class CustomUI : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "customUI"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_CustomUI"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "customUI"), new(Ns.mso, "CT_CustomUI"));
 
-    public CustomUI()
-    {
-    }
+    public CustomUI() { }
 
-    public CustomUI(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CustomUI(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CustomUI(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CustomUI(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CustomUI(string outerXml) : base(outerXml)
-    {
-    }
+    public CustomUI(string outerXml) : base(outerXml) { }
 
-    public StringValue? OnLoad
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnLoad { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? LoadImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? LoadImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5788,645 +2851,326 @@ public partial class CustomUI : OpenXmlPartRootElement
         builder.SetSchema(ElementType);
         builder.AddChild(RepurposedCommands.ElementType, static () => new RepurposedCommands());
         builder.AddChild(Ribbon.ElementType, static () => new Ribbon());
-        builder.AddElement<CustomUI>()
-            .AddAttribute("onLoad", _ => _.OnLoad, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("loadImage", _ => _.LoadImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RepurposedCommands.ElementType, 0, 1),
-            new ElementParticle(Ribbon.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("onLoad", nameof(OnLoad), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("loadImage", nameof(LoadImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RepurposedCommands.ElementType, 0, 1),
+            Particle.Element(Ribbon.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents mso:commands. xmlns:mso = http://schemas.microsoft.com/office/2006/01/customui</summary>
-    public RepurposedCommands? RepurposedCommands
-    {
-        get => GetElement(RepurposedCommands.ElementType) as RepurposedCommands;
-        set => SetElement(value, RepurposedCommands.ElementType);
-    }
+    /// <summary>Represents mso:commands</summary>
+    public RepurposedCommands? RepurposedCommands { get => GetElement(RepurposedCommands.ElementType) as RepurposedCommands; set => SetElement(value, RepurposedCommands.ElementType); }
 
-    /// <summary>Represents mso:ribbon. xmlns:mso = http://schemas.microsoft.com/office/2006/01/customui</summary>
-    public Ribbon? Ribbon
-    {
-        get => GetElement(Ribbon.ElementType) as Ribbon;
-        set => SetElement(value, Ribbon.ElementType);
-    }
+    /// <summary>Represents mso:ribbon</summary>
+    public Ribbon? Ribbon { get => GetElement(Ribbon.ElementType) as Ribbon; set => SetElement(value, Ribbon.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomUI>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:item.</summary>
+/// <summary>The mso:item element.</summary>
 public partial class Item : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "item"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_Item"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "item"), new(Ns.mso, "CT_Item"));
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Item>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Item>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:button.</summary>
+/// <summary>The mso:button element.</summary>
 public partial class VisibleButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "button"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_VisibleButton"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "button"), new(Ns.mso, "CT_VisibleButton"));
 
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<VisibleButton>()
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VisibleButton>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:toggleButton.</summary>
+/// <summary>The mso:toggleButton element.</summary>
 public partial class VisibleToggleButton : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "toggleButton"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_VisibleToggleButton"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "toggleButton"), new(Ns.mso, "CT_VisibleToggleButton"));
 
-    public StringValue? GetPressed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetPressed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<VisibleToggleButton>()
-            .AddAttribute("getPressed", _ => _.GetPressed, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("getPressed", nameof(GetPressed), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VisibleToggleButton>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:separator.</summary>
+/// <summary>The mso:separator element.</summary>
 public partial class VerticalSeparator : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "separator"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_Separator"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "separator"), new(Ns.mso, "CT_Separator"));
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<VerticalSeparator>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VerticalSeparator>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:dialogBoxLauncher.</summary>
+/// <summary>The mso:dialogBoxLauncher element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.CustomUI.UnsizedButton" /> <c>&lt;mso:button></c></item>
+///   <item><see cref="Office.CustomUI.UnsizedButton" /> <c>&lt;mso:button></c></item>
 /// </list>
 /// </remarks>
 public partial class DialogBoxLauncher : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "dialogBoxLauncher"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_DialogLauncher"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "dialogBoxLauncher"), new(Ns.mso, "CT_DialogLauncher"));
 
-    public DialogBoxLauncher()
-    {
-    }
+    public DialogBoxLauncher() { }
 
-    public DialogBoxLauncher(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DialogBoxLauncher(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DialogBoxLauncher(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DialogBoxLauncher(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DialogBoxLauncher(string outerXml) : base(outerXml)
-    {
-    }
+    public DialogBoxLauncher(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(UnsizedButton.ElementType, static () => new UnsizedButton());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(UnsizedButton.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(UnsizedButton.ElementType)]);
     }
 
-    /// <summary>Represents mso:button. xmlns:mso = http://schemas.microsoft.com/office/2006/01/customui</summary>
-    public UnsizedButton? UnsizedButton
-    {
-        get => GetElement(UnsizedButton.ElementType) as UnsizedButton;
-        set => SetElement(value, UnsizedButton.ElementType);
-    }
+    /// <summary>Represents mso:button</summary>
+    public UnsizedButton? UnsizedButton { get => GetElement(UnsizedButton.ElementType) as UnsizedButton; set => SetElement(value, UnsizedButton.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DialogBoxLauncher>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:group.</summary>
+/// <summary>The mso:group element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -6450,149 +3194,57 @@ public partial class DialogBoxLauncher : OpenXmlCompositeElement
 /// </remarks>
 public partial class Group : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "group"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_Group"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "group"), new(Ns.mso, "CT_Group"));
 
-    public Group()
-    {
-    }
+    public Group() { }
 
-    public Group(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Group(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Group(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Group(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Group(string outerXml) : base(outerXml)
-    {
-    }
+    public Group(string outerXml) : base(outerXml) { }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6614,292 +3266,158 @@ public partial class Group : OpenXmlCompositeElement
         builder.AddChild(VerticalSeparator.ElementType, static () => new VerticalSeparator());
         builder.AddChild(SplitButton.ElementType, static () => new SplitButton());
         builder.AddChild(ToggleButton.ElementType, static () => new ToggleButton());
-        builder.AddElement<Group>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(ControlClone.ElementType, 1, 1),
-                            new ElementParticle(TextLabel.ElementType, 1, 1),
-                            new ElementParticle(Button.ElementType, 1, 1),
-                            new ElementParticle(ToggleButton.ElementType, 1, 1),
-                            new ElementParticle(CheckBox.ElementType, 1, 1),
-                            new ElementParticle(EditBox.ElementType, 1, 1),
-                            new ElementParticle(ComboBox.ElementType, 1, 1),
-                            new ElementParticle(DropDown.ElementType, 1, 1),
-                            new ElementParticle(Gallery.ElementType, 1, 1),
-                            new ElementParticle(Menu.ElementType, 1, 1),
-                            new ElementParticle(DynamicMenu.ElementType, 1, 1),
-                            new ElementParticle(SplitButton.ElementType, 1, 1),
-                            new ElementParticle(Box.ElementType, 1, 1),
-                            new ElementParticle(ButtonGroup.ElementType, 1, 1)
-                        }
-                    },
-                    new ElementParticle(VerticalSeparator.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(DialogBoxLauncher.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Sequence([
+                Particle.Choice(0, 1000, [
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(ControlClone.ElementType),
+                            Particle.Element(TextLabel.ElementType),
+                            Particle.Element(Button.ElementType),
+                            Particle.Element(ToggleButton.ElementType),
+                            Particle.Element(CheckBox.ElementType),
+                            Particle.Element(EditBox.ElementType),
+                            Particle.Element(ComboBox.ElementType),
+                            Particle.Element(DropDown.ElementType),
+                            Particle.Element(Gallery.ElementType),
+                            Particle.Element(Menu.ElementType),
+                            Particle.Element(DynamicMenu.ElementType),
+                            Particle.Element(SplitButton.ElementType),
+                            Particle.Element(Box.ElementType),
+                            Particle.Element(ButtonGroup.ElementType)])]),
+                    Particle.Element(VerticalSeparator.ElementType)])]),
+            Particle.Element(DialogBoxLauncher.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Group>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:control.</summary>
+/// <summary>The mso:control element.</summary>
 public partial class QuickAccessToolbarControlClone : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "control"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_ControlCloneQat"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "control"), new(Ns.mso, "CT_ControlCloneQat"));
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetDescription
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetDescription { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public EnumValue<SizeValues>? Size
-    {
-        get => GetAttribute<EnumValue<SizeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SizeValues>? Size { get => GetAttribute<EnumValue<SizeValues>>(); set => SetAttribute(value); }
 
-    public StringValue? GetSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Image
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Image { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ImageMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Screentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Screentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetScreentip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetScreentip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Supertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Supertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetSupertip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetSupertip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowImage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowImage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetShowImage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetShowImage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<QuickAccessToolbarControlClone>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("description", _ => _.Description, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (4096L) }))
-            .AddAttribute("getDescription", _ => _.GetDescription, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("getSize", _ => _.GetSize, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("image", _ => _.Image, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("imageMso", _ => _.ImageMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getImage", _ => _.GetImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("screentip", _ => _.Screentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getScreentip", _ => _.GetScreentip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("supertip", _ => _.Supertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getSupertip", _ => _.GetSupertip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showLabel", _ => _.ShowLabel)
-            .AddAttribute("getShowLabel", _ => _.GetShowLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("showImage", _ => _.ShowImage)
-            .AddAttribute("getShowImage", _ => _.GetShowImage, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("description", nameof(Description), new StringValidator() { MinLength = (1L), MaxLength = (4096L) });
+        builder.AddAttribute<StringValue>("getDescription", nameof(GetDescription), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<EnumValue<SizeValues>>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("getSize", nameof(GetSize), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("image", nameof(Image), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("imageMso", nameof(ImageMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getImage", nameof(GetImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("screentip", nameof(Screentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getScreentip", nameof(GetScreentip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("supertip", nameof(Supertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getSupertip", nameof(GetSupertip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showLabel", nameof(ShowLabel));
+        builder.AddAttribute<StringValue>("getShowLabel", nameof(GetShowLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("showImage", nameof(ShowImage));
+        builder.AddAttribute<StringValue>("getShowImage", nameof(GetShowImage), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<QuickAccessToolbarControlClone>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:sharedControls.</summary>
+/// <summary>The mso:sharedControls element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -6910,44 +3428,31 @@ public partial class QuickAccessToolbarControlClone : OpenXmlLeafElement
 /// </remarks>
 public partial class SharedQatControls : QatItemsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "sharedControls"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_QatItems"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "sharedControls"), new(Ns.mso, "CT_QatItems"));
 
-    public SharedQatControls()
-    {
-    }
+    public SharedQatControls() { }
 
-    public SharedQatControls(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SharedQatControls(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SharedQatControls(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SharedQatControls(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SharedQatControls(string outerXml) : base(outerXml)
-    {
-    }
+    public SharedQatControls(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-            {
-                new ElementParticle(QuickAccessToolbarControlClone.ElementType, 1, 1),
-                new ElementParticle(UnsizedButton.ElementType, 1, 1),
-                new ElementParticle(VerticalSeparator.ElementType, 1, 1)
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 1000, [
+                Particle.Element(QuickAccessToolbarControlClone.ElementType),
+                Particle.Element(UnsizedButton.ElementType),
+                Particle.Element(VerticalSeparator.ElementType)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SharedQatControls>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:documentControls.</summary>
+/// <summary>The mso:documentControls element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -6958,40 +3463,27 @@ public partial class SharedQatControls : QatItemsType
 /// </remarks>
 public partial class DocumentSpecificQuickAccessToolbarControls : QatItemsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "documentControls"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_QatItems"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "documentControls"), new(Ns.mso, "CT_QatItems"));
 
-    public DocumentSpecificQuickAccessToolbarControls()
-    {
-    }
+    public DocumentSpecificQuickAccessToolbarControls() { }
 
-    public DocumentSpecificQuickAccessToolbarControls(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DocumentSpecificQuickAccessToolbarControls(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DocumentSpecificQuickAccessToolbarControls(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DocumentSpecificQuickAccessToolbarControls(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DocumentSpecificQuickAccessToolbarControls(string outerXml) : base(outerXml)
-    {
-    }
+    public DocumentSpecificQuickAccessToolbarControls(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-            {
-                new ElementParticle(QuickAccessToolbarControlClone.ElementType, 1, 1),
-                new ElementParticle(UnsizedButton.ElementType, 1, 1),
-                new ElementParticle(VerticalSeparator.ElementType, 1, 1)
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 1000, [
+                Particle.Element(QuickAccessToolbarControlClone.ElementType),
+                Particle.Element(UnsizedButton.ElementType),
+                Particle.Element(VerticalSeparator.ElementType)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DocumentSpecificQuickAccessToolbarControls>(deep);
 }
 
@@ -7005,23 +3497,15 @@ public partial class DocumentSpecificQuickAccessToolbarControls : QatItemsType
 /// </remarks>
 public abstract partial class QatItemsType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_QatItems"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.mso, "CT_QatItems"));
 
-    protected QatItemsType()
-    {
-    }
+    protected QatItemsType() { }
 
-    protected QatItemsType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    protected QatItemsType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    protected QatItemsType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    protected QatItemsType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    protected QatItemsType(string outerXml) : base(outerXml)
-    {
-    }
+    protected QatItemsType(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7032,7 +3516,7 @@ public abstract partial class QatItemsType : OpenXmlCompositeElement
     }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:tab.</summary>
+/// <summary>The mso:tab element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -7041,142 +3525,72 @@ public abstract partial class QatItemsType : OpenXmlCompositeElement
 /// </remarks>
 public partial class Tab : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "tab"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_Tab"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "tab"), new(Ns.mso, "CT_Tab"));
 
-    public Tab()
-    {
-    }
+    public Tab() { }
 
-    public Tab(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Tab(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Tab(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Tab(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Tab(string outerXml) : base(outerXml)
-    {
-    }
+    public Tab(string outerXml) : base(outerXml) { }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertAfterQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertAfterQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? InsertBeforeQ
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InsertBeforeQ { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Keytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Keytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetKeytip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetKeytip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Group.ElementType, static () => new Group());
-        builder.AddElement<Tab>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idQ", _ => _.IdQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("tag", _ => _.Tag, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("getLabel", _ => _.GetLabel, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterMso", _ => _.InsertAfterMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeMso", _ => _.InsertBeforeMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertAfterQ", _ => _.InsertAfterQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("insertBeforeQ", _ => _.InsertBeforeQ, _ => _.AddValidator(new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("keytip", _ => _.Keytip, _ => _.AddValidator(new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) }))
-            .AddAttribute("getKeytip", _ => _.GetKeytip, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 100)
-            {
-                new ElementParticle(Group.ElementType, 1, 1)
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsId = (true), IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idQ", nameof(IdQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("tag", nameof(Tag), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("label", nameof(Label), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("getLabel", nameof(GetLabel), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterMso", nameof(InsertAfterMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeMso", nameof(InsertBeforeMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertAfterQ", nameof(InsertAfterQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("insertBeforeQ", nameof(InsertBeforeQ), new StringValidator() { IsQName = (true), MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("keytip", nameof(Keytip), new StringValidator() { IsToken = (true), MinLength = (1L), MaxLength = (3L) });
+        builder.AddAttribute<StringValue>("getKeytip", nameof(GetKeytip), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 100, [
+                Particle.Element(Group.ElementType)])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Tab>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:tabSet.</summary>
+/// <summary>The mso:tabSet element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -7185,110 +3599,68 @@ public partial class Tab : OpenXmlCompositeElement
 /// </remarks>
 public partial class ContextualTabSet : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "tabSet"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_TabSet"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "tabSet"), new(Ns.mso, "CT_TabSet"));
 
-    public ContextualTabSet()
-    {
-    }
+    public ContextualTabSet() { }
 
-    public ContextualTabSet(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ContextualTabSet(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ContextualTabSet(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ContextualTabSet(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ContextualTabSet(string outerXml) : base(outerXml)
-    {
-    }
+    public ContextualTabSet(string outerXml) : base(outerXml) { }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetVisible
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetVisible { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Tab.ElementType, static () => new Tab());
-        builder.AddElement<ContextualTabSet>()
-            .AddAttribute("idMso", _ => _.IdMso, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
-            })
-            .AddAttribute("visible", _ => _.Visible)
-            .AddAttribute("getVisible", _ => _.GetVisible, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), _ =>
         {
-            new ElementParticle(Tab.ElementType, 0, 50)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
+        });
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.AddAttribute<StringValue>("getVisible", nameof(GetVisible), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Tab.ElementType, 0, 50)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContextualTabSet>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:command.</summary>
+/// <summary>The mso:command element.</summary>
 public partial class RepurposedCommand : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "command"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_Command"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "command"), new(Ns.mso, "CT_Command"));
 
-    public StringValue? OnAction
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OnAction { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Enabled
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Enabled { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? GetEnabled
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GetEnabled { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? IdMso
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? IdMso { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<RepurposedCommand>()
-            .AddAttribute("onAction", _ => _.OnAction, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("enabled", _ => _.Enabled)
-            .AddAttribute("getEnabled", _ => _.GetEnabled, _ => _.AddValidator(new StringValidator() { MinLength = (1L), MaxLength = (1024L) }))
-            .AddAttribute("idMso", _ => _.IdMso, _ => _.AddValidator(new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) }));
+        builder.AddAttribute<StringValue>("onAction", nameof(OnAction), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<BooleanValue>("enabled", nameof(Enabled));
+        builder.AddAttribute<StringValue>("getEnabled", nameof(GetEnabled), new StringValidator() { MinLength = (1L), MaxLength = (1024L) });
+        builder.AddAttribute<StringValue>("idMso", nameof(IdMso), new StringValidator() { IsToken = (true), IsNcName = (true), MinLength = (1L), MaxLength = (1024L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RepurposedCommand>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:officeMenu.</summary>
+/// <summary>The mso:officeMenu element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -7305,23 +3677,15 @@ public partial class RepurposedCommand : OpenXmlLeafElement
 /// </remarks>
 public partial class OfficeMenu : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "officeMenu"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_OfficeMenu"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "officeMenu"), new(Ns.mso, "CT_OfficeMenu"));
 
-    public OfficeMenu()
-    {
-    }
+    public OfficeMenu() { }
 
-    public OfficeMenu(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public OfficeMenu(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public OfficeMenu(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public OfficeMenu(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public OfficeMenu(string outerXml) : base(outerXml)
-    {
-    }
+    public OfficeMenu(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7336,66 +3700,45 @@ public partial class OfficeMenu : OpenXmlCompositeElement
         builder.AddChild(MenuWithTitle.ElementType, static () => new MenuWithTitle());
         builder.AddChild(SplitButtonWithTitle.ElementType, static () => new SplitButtonWithTitle());
         builder.AddChild(UnsizedToggleButton.ElementType, static () => new UnsizedToggleButton());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1000)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(UnsizedControlClone.ElementType, 1, 1),
-                        new ElementParticle(UnsizedButton.ElementType, 1, 1),
-                        new ElementParticle(CheckBox.ElementType, 1, 1),
-                        new ElementParticle(UnsizedGallery.ElementType, 1, 1),
-                        new ElementParticle(UnsizedToggleButton.ElementType, 1, 1),
-                        new ElementParticle(MenuSeparator.ElementType, 1, 1)
-                    }
-                },
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(SplitButtonWithTitle.ElementType, 1, 1),
-                        new ElementParticle(MenuWithTitle.ElementType, 1, 1),
-                        new ElementParticle(UnsizedDynamicMenu.ElementType, 1, 1)
-                    }
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Choice(0, 1000, [
+                Particle.Group([
+                    Particle.Choice([
+                        Particle.Element(UnsizedControlClone.ElementType),
+                        Particle.Element(UnsizedButton.ElementType),
+                        Particle.Element(CheckBox.ElementType),
+                        Particle.Element(UnsizedGallery.ElementType),
+                        Particle.Element(UnsizedToggleButton.ElementType),
+                        Particle.Element(MenuSeparator.ElementType)])]),
+                Particle.Group([
+                    Particle.Choice([
+                        Particle.Element(SplitButtonWithTitle.ElementType),
+                        Particle.Element(MenuWithTitle.ElementType),
+                        Particle.Element(UnsizedDynamicMenu.ElementType)])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeMenu>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:qat.</summary>
+/// <summary>The mso:qat element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.CustomUI.SharedQatControls" /> <c>&lt;mso:sharedControls></c></item>
-///   <item><see cref="OfficeOpenXml.Office.CustomUI.DocumentSpecificQuickAccessToolbarControls" /> <c>&lt;mso:documentControls></c></item>
+///   <item><see cref="Office.CustomUI.SharedQatControls" /> <c>&lt;mso:sharedControls></c></item>
+///   <item><see cref="Office.CustomUI.DocumentSpecificQuickAccessToolbarControls" /> <c>&lt;mso:documentControls></c></item>
 /// </list>
 /// </remarks>
 public partial class QuickAccessToolbar : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "qat"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_Qat"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "qat"), new(Ns.mso, "CT_Qat"));
 
-    public QuickAccessToolbar()
-    {
-    }
+    public QuickAccessToolbar() { }
 
-    public QuickAccessToolbar(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public QuickAccessToolbar(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public QuickAccessToolbar(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public QuickAccessToolbar(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public QuickAccessToolbar(string outerXml) : base(outerXml)
-    {
-    }
+    public QuickAccessToolbar(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7403,32 +3746,21 @@ public partial class QuickAccessToolbar : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(SharedQatControls.ElementType, static () => new SharedQatControls());
         builder.AddChild(DocumentSpecificQuickAccessToolbarControls.ElementType, static () => new DocumentSpecificQuickAccessToolbarControls());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(SharedQatControls.ElementType, 0, 1),
-            new ElementParticle(DocumentSpecificQuickAccessToolbarControls.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SharedQatControls.ElementType, 0, 1),
+            Particle.Element(DocumentSpecificQuickAccessToolbarControls.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents mso:sharedControls. xmlns:mso = http://schemas.microsoft.com/office/2006/01/customui</summary>
-    public SharedQatControls? SharedQatControls
-    {
-        get => GetElement(SharedQatControls.ElementType) as SharedQatControls;
-        set => SetElement(value, SharedQatControls.ElementType);
-    }
+    /// <summary>Represents mso:sharedControls</summary>
+    public SharedQatControls? SharedQatControls { get => GetElement(SharedQatControls.ElementType) as SharedQatControls; set => SetElement(value, SharedQatControls.ElementType); }
 
-    /// <summary>Represents mso:documentControls. xmlns:mso = http://schemas.microsoft.com/office/2006/01/customui</summary>
-    public DocumentSpecificQuickAccessToolbarControls? DocumentSpecificQuickAccessToolbarControls
-    {
-        get => GetElement(DocumentSpecificQuickAccessToolbarControls.ElementType) as DocumentSpecificQuickAccessToolbarControls;
-        set => SetElement(value, DocumentSpecificQuickAccessToolbarControls.ElementType);
-    }
+    /// <summary>Represents mso:documentControls</summary>
+    public DocumentSpecificQuickAccessToolbarControls? DocumentSpecificQuickAccessToolbarControls { get => GetElement(DocumentSpecificQuickAccessToolbarControls.ElementType) as DocumentSpecificQuickAccessToolbarControls; set => SetElement(value, DocumentSpecificQuickAccessToolbarControls.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<QuickAccessToolbar>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:tabs.</summary>
+/// <summary>The mso:tabs element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -7437,40 +3769,29 @@ public partial class QuickAccessToolbar : OpenXmlCompositeElement
 /// </remarks>
 public partial class Tabs : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "tabs"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_Tabs"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "tabs"), new(Ns.mso, "CT_Tabs"));
 
-    public Tabs()
-    {
-    }
+    public Tabs() { }
 
-    public Tabs(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Tabs(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Tabs(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Tabs(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Tabs(string outerXml) : base(outerXml)
-    {
-    }
+    public Tabs(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Tab.ElementType, static () => new Tab());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Tab.ElementType, 1, 100)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Tab.ElementType, 1, 100)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Tabs>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:contextualTabs.</summary>
+/// <summary>The mso:contextualTabs element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -7479,40 +3800,29 @@ public partial class Tabs : OpenXmlCompositeElement
 /// </remarks>
 public partial class ContextualTabSets : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "contextualTabs"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_ContextualTabs"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "contextualTabs"), new(Ns.mso, "CT_ContextualTabs"));
 
-    public ContextualTabSets()
-    {
-    }
+    public ContextualTabSets() { }
 
-    public ContextualTabSets(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ContextualTabSets(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ContextualTabSets(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ContextualTabSets(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ContextualTabSets(string outerXml) : base(outerXml)
-    {
-    }
+    public ContextualTabSets(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ContextualTabSet.ElementType, static () => new ContextualTabSet());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ContextualTabSet.ElementType, 1, 100)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ContextualTabSet.ElementType, 1, 100)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContextualTabSets>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:commands.</summary>
+/// <summary>The mso:commands element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -7521,74 +3831,51 @@ public partial class ContextualTabSets : OpenXmlCompositeElement
 /// </remarks>
 public partial class RepurposedCommands : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "commands"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_Commands"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "commands"), new(Ns.mso, "CT_Commands"));
 
-    public RepurposedCommands()
-    {
-    }
+    public RepurposedCommands() { }
 
-    public RepurposedCommands(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RepurposedCommands(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RepurposedCommands(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RepurposedCommands(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RepurposedCommands(string outerXml) : base(outerXml)
-    {
-    }
+    public RepurposedCommands(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(RepurposedCommand.ElementType, static () => new RepurposedCommand());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RepurposedCommand.ElementType, 1, 5000)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RepurposedCommand.ElementType, 1, 5000)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RepurposedCommands>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is mso:ribbon.</summary>
+/// <summary>The mso:ribbon element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.CustomUI.ContextualTabSets" /> <c>&lt;mso:contextualTabs></c></item>
-///   <item><see cref="OfficeOpenXml.Office.CustomUI.OfficeMenu" /> <c>&lt;mso:officeMenu></c></item>
-///   <item><see cref="OfficeOpenXml.Office.CustomUI.QuickAccessToolbar" /> <c>&lt;mso:qat></c></item>
-///   <item><see cref="OfficeOpenXml.Office.CustomUI.Tabs" /> <c>&lt;mso:tabs></c></item>
+///   <item><see cref="Office.CustomUI.ContextualTabSets" /> <c>&lt;mso:contextualTabs></c></item>
+///   <item><see cref="Office.CustomUI.OfficeMenu" /> <c>&lt;mso:officeMenu></c></item>
+///   <item><see cref="Office.CustomUI.QuickAccessToolbar" /> <c>&lt;mso:qat></c></item>
+///   <item><see cref="Office.CustomUI.Tabs" /> <c>&lt;mso:tabs></c></item>
 /// </list>
 /// </remarks>
 public partial class Ribbon : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/01/customui", "ribbon"), new("http://schemas.microsoft.com/office/2006/01/customui", "CT_Ribbon"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.mso, "ribbon"), new(Ns.mso, "CT_Ribbon"));
 
-    public Ribbon()
-    {
-    }
+    public Ribbon() { }
 
-    public Ribbon(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Ribbon(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Ribbon(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Ribbon(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Ribbon(string outerXml) : base(outerXml)
-    {
-    }
+    public Ribbon(string outerXml) : base(outerXml) { }
 
-    public BooleanValue? StartFromScratch
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? StartFromScratch { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7598,46 +3885,26 @@ public partial class Ribbon : OpenXmlCompositeElement
         builder.AddChild(OfficeMenu.ElementType, static () => new OfficeMenu());
         builder.AddChild(QuickAccessToolbar.ElementType, static () => new QuickAccessToolbar());
         builder.AddChild(Tabs.ElementType, static () => new Tabs());
-        builder.AddElement<Ribbon>()
-            .AddAttribute("startFromScratch", _ => _.StartFromScratch);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.All, 1, 1)
-        {
-            new ElementParticle(OfficeMenu.ElementType, 0, 1),
-            new ElementParticle(QuickAccessToolbar.ElementType, 0, 1),
-            new ElementParticle(Tabs.ElementType, 0, 1),
-            new ElementParticle(ContextualTabSets.ElementType, 0, 1)
-        };
+        builder.AddAttribute<BooleanValue>("startFromScratch", nameof(StartFromScratch));
+        builder.Particle = Particle.All([
+            Particle.Element(OfficeMenu.ElementType, 0, 1),
+            Particle.Element(QuickAccessToolbar.ElementType, 0, 1),
+            Particle.Element(Tabs.ElementType, 0, 1),
+            Particle.Element(ContextualTabSets.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents mso:officeMenu. xmlns:mso = http://schemas.microsoft.com/office/2006/01/customui</summary>
-    public OfficeMenu? OfficeMenu
-    {
-        get => GetElement(OfficeMenu.ElementType) as OfficeMenu;
-        set => SetElement(value, OfficeMenu.ElementType);
-    }
+    /// <summary>Represents mso:officeMenu</summary>
+    public OfficeMenu? OfficeMenu { get => GetElement(OfficeMenu.ElementType) as OfficeMenu; set => SetElement(value, OfficeMenu.ElementType); }
 
-    /// <summary>Represents mso:qat. xmlns:mso = http://schemas.microsoft.com/office/2006/01/customui</summary>
-    public QuickAccessToolbar? QuickAccessToolbar
-    {
-        get => GetElement(QuickAccessToolbar.ElementType) as QuickAccessToolbar;
-        set => SetElement(value, QuickAccessToolbar.ElementType);
-    }
+    /// <summary>Represents mso:qat</summary>
+    public QuickAccessToolbar? QuickAccessToolbar { get => GetElement(QuickAccessToolbar.ElementType) as QuickAccessToolbar; set => SetElement(value, QuickAccessToolbar.ElementType); }
 
-    /// <summary>Represents mso:tabs. xmlns:mso = http://schemas.microsoft.com/office/2006/01/customui</summary>
-    public Tabs? Tabs
-    {
-        get => GetElement(Tabs.ElementType) as Tabs;
-        set => SetElement(value, Tabs.ElementType);
-    }
+    /// <summary>Represents mso:tabs</summary>
+    public Tabs? Tabs { get => GetElement(Tabs.ElementType) as Tabs; set => SetElement(value, Tabs.ElementType); }
 
-    /// <summary>Represents mso:contextualTabs. xmlns:mso = http://schemas.microsoft.com/office/2006/01/customui</summary>
-    public ContextualTabSets? ContextualTabSets
-    {
-        get => GetElement(ContextualTabSets.ElementType) as ContextualTabSets;
-        set => SetElement(value, ContextualTabSets.ElementType);
-    }
+    /// <summary>Represents mso:contextualTabs</summary>
+    public ContextualTabSets? ContextualTabSets { get => GetElement(ContextualTabSets.ElementType) as ContextualTabSets; set => SetElement(value, ContextualTabSets.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Ribbon>(deep);
 }
 
@@ -7646,18 +3913,12 @@ public readonly record struct SizeValues : IEnumValue, IEnumValueFactory<SizeVal
     private readonly string? _value;
     public SizeValues(string value) => _value = value;
     SizeValues IEnumValueFactory<SizeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "normal" => true,
-        "large" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "normal" or "large";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "normal";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static SizeValues Normal => new("normal");
     public static SizeValues Large => new("large");
-
 }
 
 public readonly record struct ItemSizeValues : IEnumValue, IEnumValueFactory<ItemSizeValues>
@@ -7665,18 +3926,12 @@ public readonly record struct ItemSizeValues : IEnumValue, IEnumValueFactory<Ite
     private readonly string? _value;
     public ItemSizeValues(string value) => _value = value;
     ItemSizeValues IEnumValueFactory<ItemSizeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "normal" => true,
-        "large" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "normal" or "large";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "normal";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static ItemSizeValues Normal => new("normal");
     public static ItemSizeValues Large => new("large");
-
 }
 
 public readonly record struct BoxStyleValues : IEnumValue, IEnumValueFactory<BoxStyleValues>
@@ -7684,16 +3939,10 @@ public readonly record struct BoxStyleValues : IEnumValue, IEnumValueFactory<Box
     private readonly string? _value;
     public BoxStyleValues(string value) => _value = value;
     BoxStyleValues IEnumValueFactory<BoxStyleValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "horizontal" => true,
-        "vertical" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "horizontal" or "vertical";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "horizontal";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static BoxStyleValues Horizontal => new("horizontal");
     public static BoxStyleValues Vertical => new("vertical");
-
 }

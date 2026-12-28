@@ -14,9 +14,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the MainDocumentPart
-/// </summary>
 public partial class MainDocumentPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<ImagePart>
@@ -25,19 +22,11 @@ public partial class MainDocumentPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://sample.org/relationships/document";
     private Sample.Main.Document? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the MainDocumentPart OpenXmlType
-    /// </summary>
-    internal MainDocumentPart()
-    {
-    }
+    internal MainDocumentPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public Sample.Main.Document? Document
     {
         get
@@ -57,37 +46,17 @@ public partial class MainDocumentPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the ImageParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as Sample.Main.Document; }
 
-        set
-        {
-            _rootElement = value as Sample.Main.Document;
-        }
-    }
-
-    /// <summary>
-    /// Gets the NotesPart of the MainDocumentPart
-    /// </summary>
     public NotesPart? NotesPart => GetSubPartOfType<NotesPart>();
 
     internal override OpenXmlPartRootElement? PartRootElement => Document;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Adds a VideoRelationship to the MainDocumentPart
-    /// </summary>
+    /// <summary>Adds a VideoRelationship to the MainDocumentPart</summary>
     /// <param name="mediaDataPart">The part type of the VideoRelationship</param>
     /// <return>The newly added part</return>
     public VideoRelationship AddVideoRelationship(MediaDataPart mediaDataPart)
@@ -95,9 +64,7 @@ public partial class MainDocumentPart : OpenXmlPart,
         return AddDataPartReferenceRelationship<VideoRelationship>(mediaDataPart);
     }
 
-    /// <summary>
-    /// Adds a VideoRelationship to the MainDocumentPart
-    /// </summary>
+    /// <summary>Adds a VideoRelationship to the MainDocumentPart</summary>
     /// <param name="mediaDataPart">The part type of the VideoRelationship</param>
     /// <param name="id">The relationship id</param>
     /// <return>The newly added part</return>
@@ -105,10 +72,9 @@ public partial class MainDocumentPart : OpenXmlPart,
     {
         return AddDataPartReferenceRelationship<VideoRelationship>(mediaDataPart, id);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature, IKnownDataPartFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -123,5 +89,4 @@ public partial class MainDocumentPart : OpenXmlPart,
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
         bool IKnownDataPartFeature.IsKnown(string relationshipId) => relationshipId is VideoRelationship.RelationshipTypeConst;
     }
-
 }

@@ -154,8 +154,7 @@ public class StringRuleTests
         internal override void ConfigureMetadata(ElementMetadata.Builder builder)
         {
             base.ConfigureMetadata(builder);
-            builder.AddElement<ValueElement<T>>()
-                .AddAttribute("value", _ => _.Value, _ => _.AddValidator(new T().Create()));
+            builder.AddAttribute<StringValue>("value", nameof(Value), new T().Create());
         }
     }
 
@@ -171,8 +170,7 @@ public class StringRuleTests
         internal override void ConfigureMetadata(ElementMetadata.Builder builder)
         {
             base.ConfigureMetadata(builder);
-            builder.AddElement<ListElement<T>>()
-                .AddAttribute("values", _ => _.Values, _ => _.AddValidator(new T().Create()));
+            builder.AddAttribute<ListValue<StringValue>>("values", nameof(Values), new T().Create());
         }
     }
 }

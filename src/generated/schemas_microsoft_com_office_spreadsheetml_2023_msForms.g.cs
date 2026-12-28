@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
@@ -15,42 +17,36 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.MsForms;
 
+file static class Ns
+{
+    public const string x = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    public const string xlmsforms = "http://schemas.microsoft.com/office/spreadsheetml/2023/msForms";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlmsforms:question.</para>
+/// <para>The xlmsforms:question element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.SpreadSheetML.Y2023.MsForms.ExtensionList" /> <c>&lt;xlmsforms:extLst></c></item>
+///   <item><see cref="Office.SpreadSheetML.Y2023.MsForms.ExtensionList" /> <c>&lt;xlmsforms:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Question : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/msForms", "question"), new("http://schemas.microsoft.com/office/spreadsheetml/2023/msForms", "CT_Question"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlmsforms, "question"), new(Ns.xlmsforms, "CT_Question"));
 
-    public Question()
-    {
-    }
+    public Question() { }
 
-    public Question(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Question(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Question(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Question(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Question(string outerXml) : base(outerXml)
-    {
-    }
+    public Question(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -58,28 +54,20 @@ public partial class Question : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
-        builder.AddElement<Question>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), RequiredValidator.Instance);
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)]);
     }
 
-    /// <summary>Represents xlmsforms:extLst. xmlns:xlmsforms = http://schemas.microsoft.com/office/spreadsheetml/2023/msForms</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents xlmsforms:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Question>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlmsforms:msForm.</para>
+/// <para>The xlmsforms:msForm element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -90,51 +78,27 @@ public partial class Question : OpenXmlCompositeElement
 /// </remarks>
 public partial class MsForm : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/msForms", "msForm"), new("http://schemas.microsoft.com/office/spreadsheetml/2023/msForms", "CT_MsForm"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlmsforms, "msForm"), new(Ns.xlmsforms, "CT_MsForm"));
 
-    public MsForm()
-    {
-    }
+    public MsForm() { }
 
-    public MsForm(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MsForm(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MsForm(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MsForm(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MsForm(string outerXml) : base(outerXml)
-    {
-    }
+    public MsForm(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public BooleanValue? IsFormConnected
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsFormConnected { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public Int32Value? MaxResponseId
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? MaxResponseId { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public StringValue? LatestEventMarker
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? LatestEventMarker { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -143,37 +107,29 @@ public partial class MsForm : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddChild(SyncedQuestionId.ElementType, static () => new SyncedQuestionId());
-        builder.AddElement<MsForm>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("isFormConnected", _ => _.IsFormConnected)
-            .AddAttribute("maxResponseId", _ => _.MaxResponseId)
-            .AddAttribute("latestEventMarker", _ => _.LatestEventMarker);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(SyncedQuestionId.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), RequiredValidator.Instance);
+        builder.AddAttribute<BooleanValue>("isFormConnected", nameof(IsFormConnected));
+        builder.AddAttribute<Int32Value>("maxResponseId", nameof(MaxResponseId));
+        builder.AddAttribute<StringValue>("latestEventMarker", nameof(LatestEventMarker));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SyncedQuestionId.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MsForm>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlmsforms:syncedQuestionId.</para>
+/// <para>The xlmsforms:syncedQuestionId element.</para>
 /// </summary>
 public partial class SyncedQuestionId : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/msForms", "syncedQuestionId"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Xstring"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlmsforms, "syncedQuestionId"), new(Ns.x, "ST_Xstring"));
 
-    public SyncedQuestionId()
-    {
-    }
+    public SyncedQuestionId() { }
 
-    public SyncedQuestionId(string text) : base(text)
-    {
-    }
+    public SyncedQuestionId(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -187,39 +143,30 @@ public partial class SyncedQuestionId : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Microsoft365;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SyncedQuestionId>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlmsforms:extLst.</para>
+/// <para>The xlmsforms:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
+///   <item><see cref="Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/msForms", "extLst"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlmsforms, "extLst"), new(Ns.x, "CT_ExtensionList"));
 
-    public ExtensionList()
-    {
-    }
+    public ExtensionList() { }
 
-    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public ExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -227,18 +174,11 @@ public partial class ExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(OfficeOpenXml.Spreadsheet.Extension.ElementType, static () => new OfficeOpenXml.Spreadsheet.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionList>(deep);
 }

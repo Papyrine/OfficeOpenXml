@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,9 +16,14 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2021.Excel.RichValueRefreshIntervals;
 
+file static class Ns
+{
+    public const string xlrvr = "http://schemas.microsoft.com/office/spreadsheetml/2020/richvaluerefresh";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlrvr:refreshIntervals.</para>
+/// <para>The xlrvr:refreshIntervals element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -26,23 +33,15 @@ namespace OfficeOpenXml.Office2021.Excel.RichValueRefreshIntervals;
 /// </remarks>
 public partial class RichValueRefreshIntervals : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/richvaluerefresh", "refreshIntervals"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/richvaluerefresh", "CT_RichValueRefreshIntervals"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlrvr, "refreshIntervals"), new(Ns.xlrvr, "CT_RichValueRefreshIntervals"));
 
-    public RichValueRefreshIntervals()
-    {
-    }
+    public RichValueRefreshIntervals() { }
 
-    public RichValueRefreshIntervals(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RichValueRefreshIntervals(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RichValueRefreshIntervals(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RichValueRefreshIntervals(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RichValueRefreshIntervals(string outerXml) : base(outerXml)
-    {
-    }
+    public RichValueRefreshIntervals(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -50,56 +49,39 @@ public partial class RichValueRefreshIntervals : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(RichValueRefreshInterval.ElementType, static () => new RichValueRefreshInterval());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RichValueRefreshInterval.ElementType, 1, 0, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RichValueRefreshInterval.ElementType, 1, 0, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RichValueRefreshIntervals>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlrvr:refreshInterval.</para>
+/// <para>The xlrvr:refreshInterval element.</para>
 /// </summary>
 public partial class RichValueRefreshInterval : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/richvaluerefresh", "refreshInterval"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/richvaluerefresh", "CT_RichValueRefreshInterval"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlrvr, "refreshInterval"), new(Ns.xlrvr, "CT_RichValueRefreshInterval"));
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public Int32Value? ResourceIdInt
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? ResourceIdInt { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? ResourceIdStr
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ResourceIdStr { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public Int32Value? Interval
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Interval { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddElement<RichValueRefreshInterval>()
-            .AddAttribute("resourceIdInt", _ => _.ResourceIdInt)
-            .AddAttribute("resourceIdStr", _ => _.ResourceIdStr)
-            .AddAttribute("interval", _ => _.Interval, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<Int32Value>("resourceIdInt", nameof(ResourceIdInt));
+        builder.AddAttribute<StringValue>("resourceIdStr", nameof(ResourceIdStr));
+        builder.AddAttribute<Int32Value>("interval", nameof(Interval), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RichValueRefreshInterval>(deep);
 }

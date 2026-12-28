@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the DiagramStylePart
-/// </summary>
 public partial class DiagramStylePart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,37 +20,17 @@ public partial class DiagramStylePart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramQuickStyle";
     private OfficeOpenXml.Drawing.Diagrams.StyleDefinition? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the DiagramStylePart OpenXmlType
-    /// </summary>
-    internal DiagramStylePart()
-    {
-    }
+    internal DiagramStylePart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Drawing.Diagrams.StyleDefinition;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Drawing.Diagrams.StyleDefinition; }
 
     internal override OpenXmlPartRootElement? PartRootElement => StyleDefinition;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Drawing.Diagrams.StyleDefinition? StyleDefinition
     {
         get
@@ -72,15 +49,13 @@ public partial class DiagramStylePart : OpenXmlPart,
             SetDomTree(value);
         }
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "quickStyle";
         string ITargetFeature.Path => "../graphics";
     }
-
 }

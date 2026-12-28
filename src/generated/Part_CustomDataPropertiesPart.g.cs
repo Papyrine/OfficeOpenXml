@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the CustomDataPropertiesPart
-/// </summary>
 public partial class CustomDataPropertiesPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,24 +20,13 @@ public partial class CustomDataPropertiesPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2007/relationships/customDataProps";
     private OfficeOpenXml.Office2010.Excel.DatastoreItem? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the CustomDataPropertiesPart OpenXmlType
-    /// </summary>
-    internal CustomDataPropertiesPart()
-    {
-    }
+    internal CustomDataPropertiesPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the CustomDataPart of the CustomDataPropertiesPart
-    /// </summary>
     public CustomDataPart? CustomDataPart => GetSubPartOfType<CustomDataPart>();
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2010.Excel.DatastoreItem? DatastoreItem
     {
         get
@@ -60,32 +46,19 @@ public partial class CustomDataPropertiesPart : OpenXmlPart,
         }
     }
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2010.Excel.DatastoreItem;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2010.Excel.DatastoreItem; }
 
     internal override OpenXmlPartRootElement? PartRootElement => DatastoreItem;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
     internal override bool IsInVersion(FileFormatVersions version)
     {
         return version.AtLeast(FileFormatVersions.Office2010);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -98,5 +71,4 @@ public partial class CustomDataPropertiesPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

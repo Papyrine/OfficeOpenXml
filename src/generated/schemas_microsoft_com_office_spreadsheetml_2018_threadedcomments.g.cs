@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
@@ -15,9 +17,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Excel.ThreadedComments;
 
+file static class Ns
+{
+    public const string x = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    public const string xltc = "http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xltc:personList.</para>
+/// <para>The xltc:personList element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -28,23 +36,15 @@ namespace OfficeOpenXml.Office2019.Excel.ThreadedComments;
 /// </remarks>
 public partial class PersonList : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "personList"), new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "CT_PersonList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xltc, "personList"), new(Ns.xltc, "CT_PersonList"));
 
-    public PersonList()
-    {
-    }
+    public PersonList() { }
 
-    public PersonList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PersonList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PersonList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PersonList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PersonList(string outerXml) : base(outerXml)
-    {
-    }
+    public PersonList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -53,51 +53,36 @@ public partial class PersonList : OpenXmlPartRootElement
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddChild(Person.ElementType, static () => new Person());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Person.ElementType, 0, 0, version: FileFormatVersions.Office2019),
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Person.ElementType, 0, 0, version: FileFormatVersions.Office2019),
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PersonList>(deep);
 
-    internal PersonList(WorkbookPersonPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal PersonList(WorkbookPersonPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the WorkbookPersonPart
-    /// </summary>
+    /// <summary>Loads the DOM from the WorkbookPersonPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(WorkbookPersonPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the WorkbookPersonPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the WorkbookPersonPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(WorkbookPersonPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the WorkbookPersonPart associated with this element.
-    /// </summary>
-    public WorkbookPersonPart? WorkbookPersonPart
-    {
-        get => OpenXmlPart as WorkbookPersonPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the WorkbookPersonPart associated with this element.</summary>
+    public WorkbookPersonPart? WorkbookPersonPart { get => OpenXmlPart as WorkbookPersonPart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xltc:ThreadedComments.</para>
+/// <para>The xltc:ThreadedComments element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -108,23 +93,15 @@ public partial class PersonList : OpenXmlPartRootElement
 /// </remarks>
 public partial class ThreadedComments : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "ThreadedComments"), new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "CT_ThreadedComments"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xltc, "ThreadedComments"), new(Ns.xltc, "CT_ThreadedComments"));
 
-    public ThreadedComments()
-    {
-    }
+    public ThreadedComments() { }
 
-    public ThreadedComments(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ThreadedComments(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ThreadedComments(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ThreadedComments(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ThreadedComments(string outerXml) : base(outerXml)
-    {
-    }
+    public ThreadedComments(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -133,105 +110,66 @@ public partial class ThreadedComments : OpenXmlPartRootElement
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddChild(ThreadedComment.ElementType, static () => new ThreadedComment());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ThreadedComment.ElementType, 0, 0, version: FileFormatVersions.Office2019),
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ThreadedComment.ElementType, 0, 0, version: FileFormatVersions.Office2019),
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ThreadedComments>(deep);
 
-    internal ThreadedComments(WorksheetThreadedCommentsPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal ThreadedComments(WorksheetThreadedCommentsPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the WorksheetThreadedCommentsPart
-    /// </summary>
+    /// <summary>Loads the DOM from the WorksheetThreadedCommentsPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(WorksheetThreadedCommentsPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the WorksheetThreadedCommentsPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the WorksheetThreadedCommentsPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(WorksheetThreadedCommentsPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the WorksheetThreadedCommentsPart associated with this element.
-    /// </summary>
-    public WorksheetThreadedCommentsPart? WorksheetThreadedCommentsPart
-    {
-        get => OpenXmlPart as WorksheetThreadedCommentsPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the WorksheetThreadedCommentsPart associated with this element.</summary>
+    public WorksheetThreadedCommentsPart? WorksheetThreadedCommentsPart { get => OpenXmlPart as WorksheetThreadedCommentsPart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xltc:person.</para>
+/// <para>The xltc:person element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.ThreadedComments.ExtensionList" /> <c>&lt;xltc:extLst></c></item>
+///   <item><see cref="Office2019.Excel.ThreadedComments.ExtensionList" /> <c>&lt;xltc:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Person : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "person"), new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "CT_Person"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xltc, "person"), new(Ns.xltc, "CT_Person"));
 
-    public Person()
-    {
-    }
+    public Person() { }
 
-    public Person(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Person(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Person(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Person(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Person(string outerXml) : base(outerXml)
-    {
-    }
+    public Person(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? DisplayName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? DisplayName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? UserId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? UserId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? ProviderId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ProviderId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -239,61 +177,45 @@ public partial class Person : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
-        builder.AddElement<Person>()
-            .AddAttribute("displayName", _ => _.DisplayName, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("id", _ => _.Id, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("userId", _ => _.UserId)
-            .AddAttribute("providerId", _ => _.ProviderId);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("displayName", nameof(DisplayName), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("id", nameof(Id), _ =>
         {
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("userId", nameof(UserId));
+        builder.AddAttribute<StringValue>("providerId", nameof(ProviderId));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)]);
     }
 
-    /// <summary>Represents xltc:extLst. xmlns:xltc = http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents xltc:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Person>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xltc:extLst.</para>
+/// <para>The xltc:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
+///   <item><see cref="Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "extLst"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xltc, "extLst"), new(Ns.x, "CT_ExtensionList"));
 
-    public ExtensionList()
-    {
-    }
+    public ExtensionList() { }
 
-    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public ExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -301,95 +223,56 @@ public partial class ExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(OfficeOpenXml.Spreadsheet.Extension.ElementType, static () => new OfficeOpenXml.Spreadsheet.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xltc:threadedComment.</para>
+/// <para>The xltc:threadedComment element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.ThreadedComments.ExtensionList" /> <c>&lt;xltc:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.ThreadedComments.ThreadedCommentText" /> <c>&lt;xltc:text></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Excel.ThreadedComments.ThreadedCommentMentions" /> <c>&lt;xltc:mentions></c></item>
+///   <item><see cref="Office2019.Excel.ThreadedComments.ExtensionList" /> <c>&lt;xltc:extLst></c></item>
+///   <item><see cref="Office2019.Excel.ThreadedComments.ThreadedCommentText" /> <c>&lt;xltc:text></c></item>
+///   <item><see cref="Office2019.Excel.ThreadedComments.ThreadedCommentMentions" /> <c>&lt;xltc:mentions></c></item>
 /// </list>
 /// </remarks>
 public partial class ThreadedComment : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "threadedComment"), new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "CT_ThreadedComment"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xltc, "threadedComment"), new(Ns.xltc, "CT_ThreadedComment"));
 
-    public ThreadedComment()
-    {
-    }
+    public ThreadedComment() { }
 
-    public ThreadedComment(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ThreadedComment(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ThreadedComment(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ThreadedComment(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ThreadedComment(string outerXml) : base(outerXml)
-    {
-    }
+    public ThreadedComment(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? Ref
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Ref { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public DateTimeValue? DT
-    {
-        get => GetAttribute<DateTimeValue>();
-        set => SetAttribute(value);
-    }
+    public DateTimeValue? DT { get => GetAttribute<DateTimeValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? PersonId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? PersonId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? ParentId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ParentId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public BooleanValue? Done
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Done { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -399,69 +282,49 @@ public partial class ThreadedComment : OpenXmlCompositeElement
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddChild(ThreadedCommentText.ElementType, static () => new ThreadedCommentText());
         builder.AddChild(ThreadedCommentMentions.ElementType, static () => new ThreadedCommentMentions());
-        builder.AddElement<ThreadedComment>()
-            .AddAttribute("ref", _ => _.Ref)
-            .AddAttribute("dT", _ => _.DT)
-            .AddAttribute("personId", _ => _.PersonId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("id", _ => _.Id, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("parentId", _ => _.ParentId, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("done", _ => _.Done);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("ref", nameof(Ref));
+        builder.AddAttribute<DateTimeValue>("dT", nameof(DT));
+        builder.AddAttribute<StringValue>("personId", nameof(PersonId), _ =>
         {
-            new ElementParticle(ThreadedCommentText.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(ThreadedCommentMentions.ElementType, 0, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("id", nameof(Id), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("parentId", nameof(ParentId), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<BooleanValue>("done", nameof(Done));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ThreadedCommentText.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            Particle.Element(ThreadedCommentMentions.ElementType, 0, 1, version: FileFormatVersions.Office2019),
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)]);
     }
 
-    /// <summary>Represents xltc:text. xmlns:xltc = http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments</summary>
-    public ThreadedCommentText? ThreadedCommentText
-    {
-        get => GetElement(ThreadedCommentText.ElementType) as ThreadedCommentText;
-        set => SetElement(value, ThreadedCommentText.ElementType);
-    }
+    /// <summary>Represents xltc:text</summary>
+    public ThreadedCommentText? ThreadedCommentText { get => GetElement(ThreadedCommentText.ElementType) as ThreadedCommentText; set => SetElement(value, ThreadedCommentText.ElementType); }
 
-    /// <summary>Represents xltc:mentions. xmlns:xltc = http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments</summary>
-    public ThreadedCommentMentions? ThreadedCommentMentions
-    {
-        get => GetElement(ThreadedCommentMentions.ElementType) as ThreadedCommentMentions;
-        set => SetElement(value, ThreadedCommentMentions.ElementType);
-    }
+    /// <summary>Represents xltc:mentions</summary>
+    public ThreadedCommentMentions? ThreadedCommentMentions { get => GetElement(ThreadedCommentMentions.ElementType) as ThreadedCommentMentions; set => SetElement(value, ThreadedCommentMentions.ElementType); }
 
-    /// <summary>Represents xltc:extLst. xmlns:xltc = http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents xltc:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ThreadedComment>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xltc:text.</para>
+/// <para>The xltc:text element.</para>
 /// </summary>
 public partial class ThreadedCommentText : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "text"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Xstring"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xltc, "text"), new(Ns.x, "ST_Xstring"));
 
-    public ThreadedCommentText()
-    {
-    }
+    public ThreadedCommentText() { }
 
-    public ThreadedCommentText(string text) : base(text)
-    {
-    }
+    public ThreadedCommentText(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -475,13 +338,12 @@ public partial class ThreadedCommentText : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Office2019;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ThreadedCommentText>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xltc:mentions.</para>
+/// <para>The xltc:mentions element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -491,23 +353,15 @@ public partial class ThreadedCommentText : OpenXmlLeafTextElement
 /// </remarks>
 public partial class ThreadedCommentMentions : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "mentions"), new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "CT_ThreadedCommentMentions"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xltc, "mentions"), new(Ns.xltc, "CT_ThreadedCommentMentions"));
 
-    public ThreadedCommentMentions()
-    {
-    }
+    public ThreadedCommentMentions() { }
 
-    public ThreadedCommentMentions(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ThreadedCommentMentions(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ThreadedCommentMentions(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ThreadedCommentMentions(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ThreadedCommentMentions(string outerXml) : base(outerXml)
-    {
-    }
+    public ThreadedCommentMentions(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -515,72 +369,51 @@ public partial class ThreadedCommentMentions : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(Mention.ElementType, static () => new Mention());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Mention.ElementType, 0, 0, version: FileFormatVersions.Office2019)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Mention.ElementType, 0, 0, version: FileFormatVersions.Office2019)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ThreadedCommentMentions>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xltc:mention.</para>
+/// <para>The xltc:mention element.</para>
 /// </summary>
 public partial class Mention : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "mention"), new("http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments", "CT_Mention"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xltc, "mention"), new(Ns.xltc, "CT_Mention"));
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? MentionpersonId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MentionpersonId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? MentionId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MentionId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public UInt32Value? StartIndex
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? StartIndex { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public UInt32Value? Length
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Length { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddElement<Mention>()
-            .AddAttribute("mentionpersonId", _ => _.MentionpersonId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("mentionId", _ => _.MentionId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("startIndex", _ => _.StartIndex, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("length", _ => _.Length, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("mentionpersonId", nameof(MentionpersonId), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("mentionId", nameof(MentionId), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<UInt32Value>("startIndex", nameof(StartIndex), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("length", nameof(Length), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Mention>(deep);
 }

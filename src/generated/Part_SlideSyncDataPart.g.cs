@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the SlideSyncDataPart
-/// </summary>
 public partial class SlideSyncDataPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,37 +20,17 @@ public partial class SlideSyncDataPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideUpdateInfo";
     private OfficeOpenXml.Presentation.SlideSyncProperties? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the SlideSyncDataPart OpenXmlType
-    /// </summary>
-    internal SlideSyncDataPart()
-    {
-    }
+    internal SlideSyncDataPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Presentation.SlideSyncProperties;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Presentation.SlideSyncProperties; }
 
     internal override OpenXmlPartRootElement? PartRootElement => SlideSyncProperties;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Presentation.SlideSyncProperties? SlideSyncProperties
     {
         get
@@ -72,15 +49,13 @@ public partial class SlideSyncDataPart : OpenXmlPart,
             SetDomTree(value);
         }
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "slideUpdateInfo";
         string ITargetFeature.Path => "slideUpdateInfo";
     }
-
 }

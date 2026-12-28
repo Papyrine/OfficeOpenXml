@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Packaging;
@@ -15,145 +17,113 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2010.Drawing;
 
+file static class Ns
+{
+    public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    public const string a14 = "http://schemas.microsoft.com/office/drawing/2010/main";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:cameraTool.</para>
+/// <para>The a14:cameraTool element.</para>
 /// </summary>
 public partial class CameraTool : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "cameraTool"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_CameraTool"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "cameraTool"), new(Ns.a14, "CT_CameraTool"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public StringValue? CellRange
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CellRange { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents spid in the schema</summary>
-    public StringValue? ShapeId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ShapeId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<CameraTool>()
-            .AddAttribute("cellRange", _ => _.CellRange)
-            .AddAttribute("spid", _ => _.ShapeId);
+        builder.AddAttribute<StringValue>("cellRange", nameof(CellRange));
+        builder.AddAttribute<StringValue>("spid", nameof(ShapeId));
         builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("a14:spid"), @"_x0000_s(102[5-9]|10[3-9][0-9]|1[1-9][0-9]{2}|[1-9][0-9]{3,7}|1[0-9]{8}|2[0-5][0-9]{7}|26[0-7][0-9]{6}|268[0-3][0-9]{5}|2684[0-2][0-9]{4}|26843[0-4][0-9]{3}|268435[0-3][0-9]{2}|2684354[0-4][0-9]|26843545[0-6])") { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CameraTool>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:compatExt.</para>
+/// <para>The a14:compatExt element.</para>
 /// </summary>
 public partial class CompatExtension : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "compatExt"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_CompatExt"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "compatExt"), new(Ns.a14, "CT_CompatExt"));
 
     /// <summary>Only available in Office 2010 and later. Represents spid in the schema</summary>
-    public StringValue? ShapeId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ShapeId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<CompatExtension>()
-            .AddAttribute("spid", _ => _.ShapeId);
+        builder.AddAttribute<StringValue>("spid", nameof(ShapeId));
         builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("a14:spid"), @"_x0000_s(102[5-9]|10[3-9][0-9]|1[1-9][0-9]{2}|[1-9][0-9]{3,7}|1[0-9]{8}|2[0-5][0-9]{7}|26[0-7][0-9]{6}|268[0-3][0-9]{5}|2684[0-2][0-9]{4}|26843[0-4][0-9]{3}|268435[0-3][0-9]{2}|2684354[0-4][0-9]|26843545[0-6])") { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CompatExtension>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:isCanvas.</para>
+/// <para>The a14:isCanvas element.</para>
 /// </summary>
 public partial class IsCanvas : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "isCanvas"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_IsGvmlCanvas"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "isCanvas"), new(Ns.a14, "CT_IsGvmlCanvas"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Val
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<IsCanvas>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<BooleanValue>("val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<IsCanvas>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:contentPart.</para>
+/// <para>The a14:contentPart element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList" /> <c>&lt;a14:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.Transform2D" /> <c>&lt;a14:xfrm></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.NonVisualContentPartProperties" /> <c>&lt;a14:nvContentPartPr></c></item>
+///   <item><see cref="Office2010.Drawing.OfficeArtExtensionList" /> <c>&lt;a14:extLst></c></item>
+///   <item><see cref="Office2010.Drawing.Transform2D" /> <c>&lt;a14:xfrm></c></item>
+///   <item><see cref="Office2010.Drawing.NonVisualContentPartProperties" /> <c>&lt;a14:nvContentPartPr></c></item>
 /// </list>
 /// </remarks>
 public partial class GvmlContentPart : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "contentPart"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_GvmlContentPart"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "contentPart"), new(Ns.a14, "CT_GvmlContentPart"));
 
-    public GvmlContentPart()
-    {
-    }
+    public GvmlContentPart() { }
 
-    public GvmlContentPart(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public GvmlContentPart(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public GvmlContentPart(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public GvmlContentPart(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public GvmlContentPart(string outerXml) : base(outerXml)
-    {
-    }
+    public GvmlContentPart(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later. Represents bwMode in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Only available in Office 2010 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? RelationshipId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2010 and later. Represents r:id in the schema</summary>
+    public StringValue? RelationshipId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -163,73 +133,51 @@ public partial class GvmlContentPart : OpenXmlCompositeElement
         builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
         builder.AddChild(Transform2D.ElementType, static () => new Transform2D());
         builder.AddChild(NonVisualContentPartProperties.ElementType, static () => new NonVisualContentPartProperties());
-        builder.AddElement<GvmlContentPart>()
-            .AddAttribute("bwMode", _ => _.BlackWhiteMode, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("r:id", _ => _.RelationshipId, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(NonVisualContentPartProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(Transform2D.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>("bwMode", nameof(BlackWhiteMode), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<StringValue>("r:id", nameof(RelationshipId), RequiredValidator.Instance);
+        builder.Particle = Particle.Sequence([
+            Particle.Element(NonVisualContentPartProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(Transform2D.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents a14:nvContentPartPr. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public NonVisualContentPartProperties? NonVisualContentPartProperties
-    {
-        get => GetElement(NonVisualContentPartProperties.ElementType) as NonVisualContentPartProperties;
-        set => SetElement(value, NonVisualContentPartProperties.ElementType);
-    }
+    /// <summary>Represents a14:nvContentPartPr</summary>
+    public NonVisualContentPartProperties? NonVisualContentPartProperties { get => GetElement(NonVisualContentPartProperties.ElementType) as NonVisualContentPartProperties; set => SetElement(value, NonVisualContentPartProperties.ElementType); }
 
-    /// <summary>Represents a14:xfrm. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public Transform2D? Transform2D
-    {
-        get => GetElement(Transform2D.ElementType) as Transform2D;
-        set => SetElement(value, Transform2D.ElementType);
-    }
+    /// <summary>Represents a14:xfrm</summary>
+    public Transform2D? Transform2D { get => GetElement(Transform2D.ElementType) as Transform2D; set => SetElement(value, Transform2D.ElementType); }
 
-    /// <summary>Represents a14:extLst. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public OfficeArtExtensionList? OfficeArtExtensionList
-    {
-        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
-        set => SetElement(value, OfficeArtExtensionList.ElementType);
-    }
+    /// <summary>Represents a14:extLst</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList { get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList; set => SetElement(value, OfficeArtExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<GvmlContentPart>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:shadowObscured.</para>
+/// <para>The a14:shadowObscured element.</para>
 /// </summary>
 public partial class ShadowObscured : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "shadowObscured"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_ShadowObscured"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "shadowObscured"), new(Ns.a14, "CT_ShadowObscured"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Val
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ShadowObscured>()
-            .AddAttribute("val", _ => _.Val);
+        builder.AddAttribute<BooleanValue>("val", nameof(Val));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShadowObscured>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:hiddenFill.</para>
+/// <para>The a14:hiddenFill element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -244,23 +192,15 @@ public partial class ShadowObscured : OpenXmlLeafElement
 /// </remarks>
 public partial class HiddenFillProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "hiddenFill"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_FillProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "hiddenFill"), new(Ns.a, "CT_FillProperties"));
 
-    public HiddenFillProperties()
-    {
-    }
+    public HiddenFillProperties() { }
 
-    public HiddenFillProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public HiddenFillProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public HiddenFillProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public HiddenFillProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public HiddenFillProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public HiddenFillProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -273,72 +213,41 @@ public partial class HiddenFillProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.NoFill.ElementType, static () => new OfficeOpenXml.Drawing.NoFill());
         builder.AddChild(OfficeOpenXml.Drawing.PatternFill.ElementType, static () => new OfficeOpenXml.Drawing.PatternFill());
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.NoFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SolidFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GradientFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.BlipFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PatternFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GroupFill.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group([
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.NoFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SolidFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GradientFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.BlipFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PatternFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GroupFill.ElementType)])])]);
     }
 
-    /// <summary>Represents a:noFill. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.NoFill? NoFill
-    {
-        get => GetElement(OfficeOpenXml.Drawing.NoFill.ElementType) as OfficeOpenXml.Drawing.NoFill;
-        set => SetElement(value, OfficeOpenXml.Drawing.NoFill.ElementType);
-    }
+    /// <summary>Represents a:noFill</summary>
+    public OfficeOpenXml.Drawing.NoFill? NoFill { get => GetElement(OfficeOpenXml.Drawing.NoFill.ElementType) as OfficeOpenXml.Drawing.NoFill; set => SetElement(value, OfficeOpenXml.Drawing.NoFill.ElementType); }
 
-    /// <summary>Represents a:solidFill. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.SolidFill? SolidFill
-    {
-        get => GetElement(OfficeOpenXml.Drawing.SolidFill.ElementType) as OfficeOpenXml.Drawing.SolidFill;
-        set => SetElement(value, OfficeOpenXml.Drawing.SolidFill.ElementType);
-    }
+    /// <summary>Represents a:solidFill</summary>
+    public OfficeOpenXml.Drawing.SolidFill? SolidFill { get => GetElement(OfficeOpenXml.Drawing.SolidFill.ElementType) as OfficeOpenXml.Drawing.SolidFill; set => SetElement(value, OfficeOpenXml.Drawing.SolidFill.ElementType); }
 
-    /// <summary>Represents a:gradFill. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.GradientFill? GradientFill
-    {
-        get => GetElement(OfficeOpenXml.Drawing.GradientFill.ElementType) as OfficeOpenXml.Drawing.GradientFill;
-        set => SetElement(value, OfficeOpenXml.Drawing.GradientFill.ElementType);
-    }
+    /// <summary>Represents a:gradFill</summary>
+    public OfficeOpenXml.Drawing.GradientFill? GradientFill { get => GetElement(OfficeOpenXml.Drawing.GradientFill.ElementType) as OfficeOpenXml.Drawing.GradientFill; set => SetElement(value, OfficeOpenXml.Drawing.GradientFill.ElementType); }
 
-    /// <summary>Represents a:blipFill. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.BlipFill? BlipFill
-    {
-        get => GetElement(OfficeOpenXml.Drawing.BlipFill.ElementType) as OfficeOpenXml.Drawing.BlipFill;
-        set => SetElement(value, OfficeOpenXml.Drawing.BlipFill.ElementType);
-    }
+    /// <summary>Represents a:blipFill</summary>
+    public OfficeOpenXml.Drawing.BlipFill? BlipFill { get => GetElement(OfficeOpenXml.Drawing.BlipFill.ElementType) as OfficeOpenXml.Drawing.BlipFill; set => SetElement(value, OfficeOpenXml.Drawing.BlipFill.ElementType); }
 
-    /// <summary>Represents a:pattFill. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.PatternFill? PatternFill
-    {
-        get => GetElement(OfficeOpenXml.Drawing.PatternFill.ElementType) as OfficeOpenXml.Drawing.PatternFill;
-        set => SetElement(value, OfficeOpenXml.Drawing.PatternFill.ElementType);
-    }
+    /// <summary>Represents a:pattFill</summary>
+    public OfficeOpenXml.Drawing.PatternFill? PatternFill { get => GetElement(OfficeOpenXml.Drawing.PatternFill.ElementType) as OfficeOpenXml.Drawing.PatternFill; set => SetElement(value, OfficeOpenXml.Drawing.PatternFill.ElementType); }
 
-    /// <summary>Represents a:grpFill. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.GroupFill? GroupFill
-    {
-        get => GetElement(OfficeOpenXml.Drawing.GroupFill.ElementType) as OfficeOpenXml.Drawing.GroupFill;
-        set => SetElement(value, OfficeOpenXml.Drawing.GroupFill.ElementType);
-    }
+    /// <summary>Represents a:grpFill</summary>
+    public OfficeOpenXml.Drawing.GroupFill? GroupFill { get => GetElement(OfficeOpenXml.Drawing.GroupFill.ElementType) as OfficeOpenXml.Drawing.GroupFill; set => SetElement(value, OfficeOpenXml.Drawing.GroupFill.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HiddenFillProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:hiddenLine.</para>
+/// <para>The a14:hiddenLine element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -359,51 +268,27 @@ public partial class HiddenFillProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class HiddenLineProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "hiddenLine"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_LineProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "hiddenLine"), new(Ns.a, "CT_LineProperties"));
 
-    public HiddenLineProperties()
-    {
-    }
+    public HiddenLineProperties() { }
 
-    public HiddenLineProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public HiddenLineProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public HiddenLineProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public HiddenLineProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public HiddenLineProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public HiddenLineProperties(string outerXml) : base(outerXml) { }
 
     /// <summary>line width. Represents w in the schema</summary>
-    public Int32Value? Width
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Width { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>line cap. Represents cap in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.LineCapValues>? CapType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.LineCapValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.LineCapValues>? CapType { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.LineCapValues>>(); set => SetAttribute(value); }
 
     /// <summary>Represents cmpd in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.CompoundLineValues>? CompoundLineType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.CompoundLineValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.CompoundLineValues>? CompoundLineType { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.CompoundLineValues>>(); set => SetAttribute(value); }
 
     /// <summary>pen alignment. Represents algn in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.PenAlignmentValues>? Alignment
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.PenAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.PenAlignmentValues>? Alignment { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.PenAlignmentValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -422,53 +307,37 @@ public partial class HiddenLineProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.PatternFill.ElementType, static () => new OfficeOpenXml.Drawing.PatternFill());
         builder.AddChild(OfficeOpenXml.Drawing.PresetDash.ElementType, static () => new OfficeOpenXml.Drawing.PresetDash());
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
-        builder.AddElement<HiddenLineProperties>()
-            .AddAttribute("w", _ => _.Width, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (20116800L) }))
-            .AddAttribute("cap", _ => _.CapType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("cmpd", _ => _.CompoundLineType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("algn", _ => _.Alignment, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.NoFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SolidFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GradientFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PatternFill.ElementType, 1, 1)
-                }
-            },
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetDash.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.CustomDash.ElementType, 1, 1)
-                }
-            },
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.Round.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.LineJoinBevel.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Miter.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Drawing.HeadEnd.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.TailEnd.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.LinePropertiesExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<Int32Value>("w", nameof(Width), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (20116800L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.LineCapValues>>("cap", nameof(CapType), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.CompoundLineValues>>("cmpd", nameof(CompoundLineType), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.PenAlignmentValues>>("algn", nameof(Alignment), new StringValidator() { IsToken = (true) });
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.NoFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SolidFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GradientFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PatternFill.ElementType)])]),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.PresetDash.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.CustomDash.ElementType)])]),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.Round.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.LineJoinBevel.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Miter.ElementType)])]),
+            Particle.Element(OfficeOpenXml.Drawing.HeadEnd.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.TailEnd.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.LinePropertiesExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HiddenLineProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:hiddenEffects.</para>
+/// <para>The a14:hiddenEffects element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -479,23 +348,15 @@ public partial class HiddenLineProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class HiddenEffectsProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "hiddenEffects"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_EffectProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "hiddenEffects"), new(Ns.a, "CT_EffectProperties"));
 
-    public HiddenEffectsProperties()
-    {
-    }
+    public HiddenEffectsProperties() { }
 
-    public HiddenEffectsProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public HiddenEffectsProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public HiddenEffectsProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public HiddenEffectsProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public HiddenEffectsProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public HiddenEffectsProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -504,40 +365,25 @@ public partial class HiddenEffectsProperties : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Drawing.EffectDag.ElementType, static () => new OfficeOpenXml.Drawing.EffectDag());
         builder.AddChild(OfficeOpenXml.Drawing.EffectList.ElementType, static () => new OfficeOpenXml.Drawing.EffectList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectList.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectDag.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group([
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.EffectList.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.EffectDag.ElementType)])])]);
     }
 
-    /// <summary>Represents a:effectLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.EffectList? EffectList
-    {
-        get => GetElement(OfficeOpenXml.Drawing.EffectList.ElementType) as OfficeOpenXml.Drawing.EffectList;
-        set => SetElement(value, OfficeOpenXml.Drawing.EffectList.ElementType);
-    }
+    /// <summary>Represents a:effectLst</summary>
+    public OfficeOpenXml.Drawing.EffectList? EffectList { get => GetElement(OfficeOpenXml.Drawing.EffectList.ElementType) as OfficeOpenXml.Drawing.EffectList; set => SetElement(value, OfficeOpenXml.Drawing.EffectList.ElementType); }
 
-    /// <summary>Represents a:effectDag. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.EffectDag? EffectDag
-    {
-        get => GetElement(OfficeOpenXml.Drawing.EffectDag.ElementType) as OfficeOpenXml.Drawing.EffectDag;
-        set => SetElement(value, OfficeOpenXml.Drawing.EffectDag.ElementType);
-    }
+    /// <summary>Represents a:effectDag</summary>
+    public OfficeOpenXml.Drawing.EffectDag? EffectDag { get => GetElement(OfficeOpenXml.Drawing.EffectDag.ElementType) as OfficeOpenXml.Drawing.EffectDag; set => SetElement(value, OfficeOpenXml.Drawing.EffectDag.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HiddenEffectsProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:hiddenScene3d.</para>
+/// <para>The a14:hiddenScene3d element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -550,23 +396,15 @@ public partial class HiddenEffectsProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class HiddenScene3D : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "hiddenScene3d"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Scene3D"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "hiddenScene3d"), new(Ns.a, "CT_Scene3D"));
 
-    public HiddenScene3D()
-    {
-    }
+    public HiddenScene3D() { }
 
-    public HiddenScene3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public HiddenScene3D(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public HiddenScene3D(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public HiddenScene3D(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public HiddenScene3D(string outerXml) : base(outerXml)
-    {
-    }
+    public HiddenScene3D(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -577,50 +415,31 @@ public partial class HiddenScene3D : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Camera.ElementType, static () => new OfficeOpenXml.Drawing.Camera());
         builder.AddChild(OfficeOpenXml.Drawing.LightRig.ElementType, static () => new OfficeOpenXml.Drawing.LightRig());
         builder.AddChild(OfficeOpenXml.Drawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ExtensionList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.Camera.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.LightRig.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Backdrop.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.Camera.ElementType),
+            Particle.Element(OfficeOpenXml.Drawing.LightRig.ElementType),
+            Particle.Element(OfficeOpenXml.Drawing.Backdrop.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents a:camera. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Camera? Camera
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Camera.ElementType) as OfficeOpenXml.Drawing.Camera;
-        set => SetElement(value, OfficeOpenXml.Drawing.Camera.ElementType);
-    }
+    /// <summary>Represents a:camera</summary>
+    public OfficeOpenXml.Drawing.Camera? Camera { get => GetElement(OfficeOpenXml.Drawing.Camera.ElementType) as OfficeOpenXml.Drawing.Camera; set => SetElement(value, OfficeOpenXml.Drawing.Camera.ElementType); }
 
-    /// <summary>Represents a:lightRig. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.LightRig? LightRig
-    {
-        get => GetElement(OfficeOpenXml.Drawing.LightRig.ElementType) as OfficeOpenXml.Drawing.LightRig;
-        set => SetElement(value, OfficeOpenXml.Drawing.LightRig.ElementType);
-    }
+    /// <summary>Represents a:lightRig</summary>
+    public OfficeOpenXml.Drawing.LightRig? LightRig { get => GetElement(OfficeOpenXml.Drawing.LightRig.ElementType) as OfficeOpenXml.Drawing.LightRig; set => SetElement(value, OfficeOpenXml.Drawing.LightRig.ElementType); }
 
-    /// <summary>Represents a:backdrop. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Backdrop? Backdrop
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Backdrop.ElementType) as OfficeOpenXml.Drawing.Backdrop;
-        set => SetElement(value, OfficeOpenXml.Drawing.Backdrop.ElementType);
-    }
+    /// <summary>Represents a:backdrop</summary>
+    public OfficeOpenXml.Drawing.Backdrop? Backdrop { get => GetElement(OfficeOpenXml.Drawing.Backdrop.ElementType) as OfficeOpenXml.Drawing.Backdrop; set => SetElement(value, OfficeOpenXml.Drawing.Backdrop.ElementType); }
 
-    /// <summary>Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.ExtensionList? ExtensionList
-    {
-        get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType);
-    }
+    /// <summary>Represents a:extLst</summary>
+    public OfficeOpenXml.Drawing.ExtensionList? ExtensionList { get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList; set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HiddenScene3D>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:hiddenSp3d.</para>
+/// <para>The a14:hiddenSp3d element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -634,51 +453,27 @@ public partial class HiddenScene3D : OpenXmlCompositeElement
 /// </remarks>
 public partial class HiddenShape3D : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "hiddenSp3d"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Shape3D"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "hiddenSp3d"), new(Ns.a, "CT_Shape3D"));
 
-    public HiddenShape3D()
-    {
-    }
+    public HiddenShape3D() { }
 
-    public HiddenShape3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public HiddenShape3D(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public HiddenShape3D(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public HiddenShape3D(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public HiddenShape3D(string outerXml) : base(outerXml)
-    {
-    }
+    public HiddenShape3D(string outerXml) : base(outerXml) { }
 
     /// <summary>Shape Depth</summary>
-    public Int64Value? Z
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? Z { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents extrusionH in the schema</summary>
-    public Int64Value? ExtrusionHeight
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? ExtrusionHeight { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents contourW in the schema</summary>
-    public Int64Value? ContourWidth
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? ContourWidth { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Preset Material Type. Represents prstMaterial in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.PresetMaterialTypeValues>? PresetMaterial
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.PresetMaterialTypeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.PresetMaterialTypeValues>? PresetMaterial { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.PresetMaterialTypeValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -690,89 +485,57 @@ public partial class HiddenShape3D : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.ExtrusionColor.ElementType, static () => new OfficeOpenXml.Drawing.ExtrusionColor());
         builder.AddChild(OfficeOpenXml.Drawing.ContourColor.ElementType, static () => new OfficeOpenXml.Drawing.ContourColor());
         builder.AddChild(OfficeOpenXml.Drawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ExtensionList());
-        builder.AddElement<HiddenShape3D>()
-            .AddAttribute("z", _ => _.Z, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) }))
-            .AddAttribute("extrusionH", _ => _.ExtrusionHeight, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) }))
-            .AddAttribute("contourW", _ => _.ContourWidth, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) }))
-            .AddAttribute("prstMaterial", _ => _.PresetMaterial, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.BevelTop.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.BevelBottom.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ExtrusionColor.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ContourColor.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<Int64Value>("z", nameof(Z), new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        builder.AddAttribute<Int64Value>("extrusionH", nameof(ExtrusionHeight), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+        builder.AddAttribute<Int64Value>("contourW", nameof(ContourWidth), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.PresetMaterialTypeValues>>("prstMaterial", nameof(PresetMaterial), new StringValidator() { IsToken = (true) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.BevelTop.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.BevelBottom.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ExtrusionColor.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ContourColor.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents a:bevelT. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.BevelTop? BevelTop
-    {
-        get => GetElement(OfficeOpenXml.Drawing.BevelTop.ElementType) as OfficeOpenXml.Drawing.BevelTop;
-        set => SetElement(value, OfficeOpenXml.Drawing.BevelTop.ElementType);
-    }
+    /// <summary>Represents a:bevelT</summary>
+    public OfficeOpenXml.Drawing.BevelTop? BevelTop { get => GetElement(OfficeOpenXml.Drawing.BevelTop.ElementType) as OfficeOpenXml.Drawing.BevelTop; set => SetElement(value, OfficeOpenXml.Drawing.BevelTop.ElementType); }
 
-    /// <summary>Represents a:bevelB. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.BevelBottom? BevelBottom
-    {
-        get => GetElement(OfficeOpenXml.Drawing.BevelBottom.ElementType) as OfficeOpenXml.Drawing.BevelBottom;
-        set => SetElement(value, OfficeOpenXml.Drawing.BevelBottom.ElementType);
-    }
+    /// <summary>Represents a:bevelB</summary>
+    public OfficeOpenXml.Drawing.BevelBottom? BevelBottom { get => GetElement(OfficeOpenXml.Drawing.BevelBottom.ElementType) as OfficeOpenXml.Drawing.BevelBottom; set => SetElement(value, OfficeOpenXml.Drawing.BevelBottom.ElementType); }
 
-    /// <summary>Represents a:extrusionClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.ExtrusionColor? ExtrusionColor
-    {
-        get => GetElement(OfficeOpenXml.Drawing.ExtrusionColor.ElementType) as OfficeOpenXml.Drawing.ExtrusionColor;
-        set => SetElement(value, OfficeOpenXml.Drawing.ExtrusionColor.ElementType);
-    }
+    /// <summary>Represents a:extrusionClr</summary>
+    public OfficeOpenXml.Drawing.ExtrusionColor? ExtrusionColor { get => GetElement(OfficeOpenXml.Drawing.ExtrusionColor.ElementType) as OfficeOpenXml.Drawing.ExtrusionColor; set => SetElement(value, OfficeOpenXml.Drawing.ExtrusionColor.ElementType); }
 
-    /// <summary>Represents a:contourClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.ContourColor? ContourColor
-    {
-        get => GetElement(OfficeOpenXml.Drawing.ContourColor.ElementType) as OfficeOpenXml.Drawing.ContourColor;
-        set => SetElement(value, OfficeOpenXml.Drawing.ContourColor.ElementType);
-    }
+    /// <summary>Represents a:contourClr</summary>
+    public OfficeOpenXml.Drawing.ContourColor? ContourColor { get => GetElement(OfficeOpenXml.Drawing.ContourColor.ElementType) as OfficeOpenXml.Drawing.ContourColor; set => SetElement(value, OfficeOpenXml.Drawing.ContourColor.ElementType); }
 
-    /// <summary>Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.ExtensionList? ExtensionList
-    {
-        get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType);
-    }
+    /// <summary>Represents a:extLst</summary>
+    public OfficeOpenXml.Drawing.ExtensionList? ExtensionList { get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList; set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HiddenShape3D>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:imgProps.</para>
+/// <para>The a14:imgProps element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ImageLayer" /> <c>&lt;a14:imgLayer></c></item>
+///   <item><see cref="Office2010.Drawing.ImageLayer" /> <c>&lt;a14:imgLayer></c></item>
 /// </list>
 /// </remarks>
 public partial class ImageProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "imgProps"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_Photo"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "imgProps"), new(Ns.a14, "CT_Photo"));
 
-    public ImageProperties()
-    {
-    }
+    public ImageProperties() { }
 
-    public ImageProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ImageProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ImageProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ImageProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ImageProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public ImageProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -780,58 +543,45 @@ public partial class ImageProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(ImageLayer.ElementType, static () => new ImageLayer());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ImageLayer.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ImageLayer.ElementType, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents a14:imgLayer. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ImageLayer? ImageLayer
-    {
-        get => GetElement(ImageLayer.ElementType) as ImageLayer;
-        set => SetElement(value, ImageLayer.ElementType);
-    }
+    /// <summary>Represents a14:imgLayer</summary>
+    public ImageLayer? ImageLayer { get => GetElement(ImageLayer.ElementType) as ImageLayer; set => SetElement(value, ImageLayer.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ImageProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:useLocalDpi.</para>
+/// <para>The a14:useLocalDpi element.</para>
 /// </summary>
 public partial class UseLocalDpi : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "useLocalDpi"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_UseLocalDpi"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "useLocalDpi"), new(Ns.a14, "CT_UseLocalDpi"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Val
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<UseLocalDpi>()
-            .AddAttribute("val", _ => _.Val);
+        builder.AddAttribute<BooleanValue>("val", nameof(Val));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UseLocalDpi>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:m.</para>
+/// <para>The a14:m element.</para>
 /// </summary>
 public partial class TextMath : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "m"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_TextMath"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "m"), new(Ns.a14, "CT_TextMath"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -840,13 +590,12 @@ public partial class TextMath : OpenXmlLeafElement
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextMath>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:extLst.</para>
+/// <para>The a14:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -856,23 +605,15 @@ public partial class TextMath : OpenXmlLeafElement
 /// </remarks>
 public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "extLst"), new(Ns.a, "CT_OfficeArtExtensionList"));
 
-    public OfficeArtExtensionList()
-    {
-    }
+    public OfficeArtExtensionList() { }
 
-    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public OfficeArtExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -880,121 +621,66 @@ public partial class OfficeArtExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group([
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeArtExtensionList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:cpLocks.</para>
+/// <para>The a14:cpLocks element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList" /> <c>&lt;a14:extLst></c></item>
+///   <item><see cref="Office2010.Drawing.OfficeArtExtensionList" /> <c>&lt;a14:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class ContentPartLocks : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "cpLocks"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_ContentPartLocking"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "cpLocks"), new(Ns.a14, "CT_ContentPartLocking"));
 
-    public ContentPartLocks()
-    {
-    }
+    public ContentPartLocks() { }
 
-    public ContentPartLocks(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ContentPartLocks(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ContentPartLocks(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ContentPartLocks(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ContentPartLocks(string outerXml) : base(outerXml)
-    {
-    }
+    public ContentPartLocks(string outerXml) : base(outerXml) { }
 
     /// <summary>Disallow Shape Grouping. Represents noGrp in the schema</summary>
-    public BooleanValue? NoGrouping
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? NoGrouping { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Disallow Shape Selection. Represents noSelect in the schema</summary>
-    public BooleanValue? NoSelection
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? NoSelection { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Disallow Shape Rotation. Represents noRot in the schema</summary>
-    public BooleanValue? NoRotation
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? NoRotation { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Disallow Aspect Ratio Change</summary>
-    public BooleanValue? NoChangeAspect
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? NoChangeAspect { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Disallow Shape Movement</summary>
-    public BooleanValue? NoMove
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? NoMove { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Disallow Shape Resize</summary>
-    public BooleanValue? NoResize
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? NoResize { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Disallow Shape Point Editing</summary>
-    public BooleanValue? NoEditPoints
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? NoEditPoints { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Disallow Showing Adjust Handles</summary>
-    public BooleanValue? NoAdjustHandles
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? NoAdjustHandles { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Disallow Arrowhead Changes</summary>
-    public BooleanValue? NoChangeArrowheads
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? NoChangeArrowheads { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Disallow Shape Type Change</summary>
-    public BooleanValue? NoChangeShapeType
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? NoChangeShapeType { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1002,957 +688,697 @@ public partial class ContentPartLocks : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
-        builder.AddElement<ContentPartLocks>()
-            .AddAttribute("noGrp", _ => _.NoGrouping)
-            .AddAttribute("noSelect", _ => _.NoSelection)
-            .AddAttribute("noRot", _ => _.NoRotation)
-            .AddAttribute("noChangeAspect", _ => _.NoChangeAspect)
-            .AddAttribute("noMove", _ => _.NoMove)
-            .AddAttribute("noResize", _ => _.NoResize)
-            .AddAttribute("noEditPoints", _ => _.NoEditPoints)
-            .AddAttribute("noAdjustHandles", _ => _.NoAdjustHandles)
-            .AddAttribute("noChangeArrowheads", _ => _.NoChangeArrowheads)
-            .AddAttribute("noChangeShapeType", _ => _.NoChangeShapeType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<BooleanValue>("noGrp", nameof(NoGrouping));
+        builder.AddAttribute<BooleanValue>("noSelect", nameof(NoSelection));
+        builder.AddAttribute<BooleanValue>("noRot", nameof(NoRotation));
+        builder.AddAttribute<BooleanValue>("noChangeAspect", nameof(NoChangeAspect));
+        builder.AddAttribute<BooleanValue>("noMove", nameof(NoMove));
+        builder.AddAttribute<BooleanValue>("noResize", nameof(NoResize));
+        builder.AddAttribute<BooleanValue>("noEditPoints", nameof(NoEditPoints));
+        builder.AddAttribute<BooleanValue>("noAdjustHandles", nameof(NoAdjustHandles));
+        builder.AddAttribute<BooleanValue>("noChangeArrowheads", nameof(NoChangeArrowheads));
+        builder.AddAttribute<BooleanValue>("noChangeShapeType", nameof(NoChangeShapeType));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents a14:extLst. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public OfficeArtExtensionList? OfficeArtExtensionList
-    {
-        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
-        set => SetElement(value, OfficeArtExtensionList.ElementType);
-    }
+    /// <summary>Represents a14:extLst</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList { get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList; set => SetElement(value, OfficeArtExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContentPartLocks>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:foregroundMark.</para>
+/// <para>The a14:foregroundMark element.</para>
 /// </summary>
 public partial class ForegroundMark : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "foregroundMark"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectBackgroundRemovalForegroundMark"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "foregroundMark"), new(Ns.a14, "CT_PictureEffectBackgroundRemovalForegroundMark"));
 
     /// <summary>Only available in Office 2010 and later. Represents x1 in the schema</summary>
-    public Int32Value? FirstXCoordinate
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? FirstXCoordinate { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents y1 in the schema</summary>
-    public Int32Value? FirstYCoordinate
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? FirstYCoordinate { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents x2 in the schema</summary>
-    public Int32Value? SecondXCoordinate
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? SecondXCoordinate { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents y2 in the schema</summary>
-    public Int32Value? SecondYCoordinate
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? SecondYCoordinate { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ForegroundMark>()
-            .AddAttribute("x1", _ => _.FirstXCoordinate, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-            })
-            .AddAttribute("y1", _ => _.FirstYCoordinate, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-            })
-            .AddAttribute("x2", _ => _.SecondXCoordinate, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-            })
-            .AddAttribute("y2", _ => _.SecondYCoordinate, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-            });
+        builder.AddAttribute<Int32Value>("x1", nameof(FirstXCoordinate), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        });
+        builder.AddAttribute<Int32Value>("y1", nameof(FirstYCoordinate), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        });
+        builder.AddAttribute<Int32Value>("x2", nameof(SecondXCoordinate), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        });
+        builder.AddAttribute<Int32Value>("y2", nameof(SecondYCoordinate), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ForegroundMark>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:backgroundMark.</para>
+/// <para>The a14:backgroundMark element.</para>
 /// </summary>
 public partial class BackgroundMark : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "backgroundMark"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectBackgroundRemovalBackgroundMark"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "backgroundMark"), new(Ns.a14, "CT_PictureEffectBackgroundRemovalBackgroundMark"));
 
     /// <summary>Only available in Office 2010 and later. Represents x1 in the schema</summary>
-    public Int32Value? FirstXCoordinate
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? FirstXCoordinate { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents y1 in the schema</summary>
-    public Int32Value? FirstYCoordinate
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? FirstYCoordinate { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents x2 in the schema</summary>
-    public Int32Value? SecondXCoordinate
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? SecondXCoordinate { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents y2 in the schema</summary>
-    public Int32Value? SecondYCoordinate
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? SecondYCoordinate { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<BackgroundMark>()
-            .AddAttribute("x1", _ => _.FirstXCoordinate, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-            })
-            .AddAttribute("y1", _ => _.FirstYCoordinate, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-            })
-            .AddAttribute("x2", _ => _.SecondXCoordinate, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-            })
-            .AddAttribute("y2", _ => _.SecondYCoordinate, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-            });
+        builder.AddAttribute<Int32Value>("x1", nameof(FirstXCoordinate), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        });
+        builder.AddAttribute<Int32Value>("y1", nameof(FirstYCoordinate), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        });
+        builder.AddAttribute<Int32Value>("x2", nameof(SecondXCoordinate), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        });
+        builder.AddAttribute<Int32Value>("y2", nameof(SecondYCoordinate), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackgroundMark>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticBlur.</para>
+/// <para>The a14:artisticBlur element.</para>
 /// </summary>
 public partial class ArtisticBlur : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticBlur"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectBlur"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticBlur"), new(Ns.a14, "CT_PictureEffectBlur"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Radius
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Radius { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticBlur>()
-            .AddAttribute("radius", _ => _.Radius, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) }));
+        builder.AddAttribute<Int32Value>("radius", nameof(Radius), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticBlur>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticCement.</para>
+/// <para>The a14:artisticCement element.</para>
 /// </summary>
 public partial class ArtisticCement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticCement"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectCement"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticCement"), new(Ns.a14, "CT_PictureEffectCement"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? CrackSpacing
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? CrackSpacing { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticCement>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("crackSpacing", _ => _.CrackSpacing, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("crackSpacing", nameof(CrackSpacing), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticCement>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticChalkSketch.</para>
+/// <para>The a14:artisticChalkSketch element.</para>
 /// </summary>
 public partial class ArtisticChalkSketch : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticChalkSketch"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectChalkSketch"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticChalkSketch"), new(Ns.a14, "CT_PictureEffectChalkSketch"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Pressure
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Pressure { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticChalkSketch>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("pressure", _ => _.Pressure, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (4L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("pressure", nameof(Pressure), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (4L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticChalkSketch>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticCrisscrossEtching.</para>
+/// <para>The a14:artisticCrisscrossEtching element.</para>
 /// </summary>
 public partial class ArtisticCrisscrossEtching : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticCrisscrossEtching"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectCrisscrossEtching"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticCrisscrossEtching"), new(Ns.a14, "CT_PictureEffectCrisscrossEtching"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Pressure
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Pressure { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticCrisscrossEtching>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("pressure", _ => _.Pressure, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("pressure", nameof(Pressure), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticCrisscrossEtching>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticCutout.</para>
+/// <para>The a14:artisticCutout element.</para>
 /// </summary>
 public partial class ArtisticCutout : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticCutout"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectCutout"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticCutout"), new(Ns.a14, "CT_PictureEffectCutout"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? NumberOfShades
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? NumberOfShades { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticCutout>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("numberOfShades", _ => _.NumberOfShades, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (6L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("numberOfShades", nameof(NumberOfShades), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (6L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticCutout>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticFilmGrain.</para>
+/// <para>The a14:artisticFilmGrain element.</para>
 /// </summary>
 public partial class ArtisticFilmGrain : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticFilmGrain"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectFilmGrain"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticFilmGrain"), new(Ns.a14, "CT_PictureEffectFilmGrain"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? GrainSize
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? GrainSize { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticFilmGrain>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("grainSize", _ => _.GrainSize, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("grainSize", nameof(GrainSize), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticFilmGrain>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticGlass.</para>
+/// <para>The a14:artisticGlass element.</para>
 /// </summary>
 public partial class ArtisticGlass : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticGlass"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectGlass"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticGlass"), new(Ns.a14, "CT_PictureEffectGlass"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Scaling
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Scaling { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticGlass>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("scaling", _ => _.Scaling, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("scaling", nameof(Scaling), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticGlass>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticGlowDiffused.</para>
+/// <para>The a14:artisticGlowDiffused element.</para>
 /// </summary>
 public partial class ArtisticGlowDiffused : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticGlowDiffused"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectGlowDiffused"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticGlowDiffused"), new(Ns.a14, "CT_PictureEffectGlowDiffused"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Intensity
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Intensity { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticGlowDiffused>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("intensity", _ => _.Intensity, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("intensity", nameof(Intensity), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticGlowDiffused>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticGlowEdges.</para>
+/// <para>The a14:artisticGlowEdges element.</para>
 /// </summary>
 public partial class ArtisticGlowEdges : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticGlowEdges"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectGlowEdges"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticGlowEdges"), new(Ns.a14, "CT_PictureEffectGlowEdges"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Smoothness
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Smoothness { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticGlowEdges>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("smoothness", _ => _.Smoothness, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("smoothness", nameof(Smoothness), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticGlowEdges>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticLightScreen.</para>
+/// <para>The a14:artisticLightScreen element.</para>
 /// </summary>
 public partial class ArtisticLightScreen : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticLightScreen"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectLightScreen"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticLightScreen"), new(Ns.a14, "CT_PictureEffectLightScreen"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? GridSize
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? GridSize { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticLightScreen>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("gridSize", _ => _.GridSize, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("gridSize", nameof(GridSize), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticLightScreen>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticLineDrawing.</para>
+/// <para>The a14:artisticLineDrawing element.</para>
 /// </summary>
 public partial class ArtisticLineDrawing : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticLineDrawing"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectLineDrawing"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticLineDrawing"), new(Ns.a14, "CT_PictureEffectLineDrawing"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? PencilSize
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? PencilSize { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticLineDrawing>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("pencilSize", _ => _.PencilSize, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("pencilSize", nameof(PencilSize), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticLineDrawing>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticMarker.</para>
+/// <para>The a14:artisticMarker element.</para>
 /// </summary>
 public partial class ArtisticMarker : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticMarker"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectMarker"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticMarker"), new(Ns.a14, "CT_PictureEffectMarker"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Size
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Size { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticMarker>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("size", _ => _.Size, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("size", nameof(Size), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticMarker>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticMosiaicBubbles.</para>
+/// <para>The a14:artisticMosiaicBubbles element.</para>
 /// </summary>
 public partial class ArtisticMosaicBubbles : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticMosiaicBubbles"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectMosiaicBubbles"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticMosiaicBubbles"), new(Ns.a14, "CT_PictureEffectMosiaicBubbles"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Pressure
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Pressure { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticMosaicBubbles>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("pressure", _ => _.Pressure, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("pressure", nameof(Pressure), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticMosaicBubbles>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticPaintStrokes.</para>
+/// <para>The a14:artisticPaintStrokes element.</para>
 /// </summary>
 public partial class ArtisticPaintStrokes : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticPaintStrokes"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectPaintStrokes"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticPaintStrokes"), new(Ns.a14, "CT_PictureEffectPaintStrokes"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Intensity
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Intensity { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticPaintStrokes>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("intensity", _ => _.Intensity, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("intensity", nameof(Intensity), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticPaintStrokes>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticPaintBrush.</para>
+/// <para>The a14:artisticPaintBrush element.</para>
 /// </summary>
 public partial class ArtisticPaintBrush : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticPaintBrush"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectPaintBrush"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticPaintBrush"), new(Ns.a14, "CT_PictureEffectPaintBrush"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? BrushSize
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? BrushSize { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticPaintBrush>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("brushSize", _ => _.BrushSize, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("brushSize", nameof(BrushSize), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticPaintBrush>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticPastelsSmooth.</para>
+/// <para>The a14:artisticPastelsSmooth element.</para>
 /// </summary>
 public partial class ArtisticPastelsSmooth : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticPastelsSmooth"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectPastelsSmooth"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticPastelsSmooth"), new(Ns.a14, "CT_PictureEffectPastelsSmooth"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents scaling in the schema</summary>
-    public Int32Value? BrushSize
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? BrushSize { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticPastelsSmooth>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("scaling", _ => _.BrushSize, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("scaling", nameof(BrushSize), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticPastelsSmooth>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticPencilGrayscale.</para>
+/// <para>The a14:artisticPencilGrayscale element.</para>
 /// </summary>
 public partial class ArtisticPencilGrayscale : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticPencilGrayscale"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectPencilGrayscale"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticPencilGrayscale"), new(Ns.a14, "CT_PictureEffectPencilGrayscale"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents pencilSize in the schema</summary>
-    public Int32Value? BrushSize
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? BrushSize { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticPencilGrayscale>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("pencilSize", _ => _.BrushSize, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("pencilSize", nameof(BrushSize), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticPencilGrayscale>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticPencilSketch.</para>
+/// <para>The a14:artisticPencilSketch element.</para>
 /// </summary>
 public partial class ArtisticPencilSketch : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticPencilSketch"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectPencilSketch"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticPencilSketch"), new(Ns.a14, "CT_PictureEffectPencilSketch"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Pressure
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Pressure { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticPencilSketch>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("pressure", _ => _.Pressure, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("pressure", nameof(Pressure), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticPencilSketch>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticPhotocopy.</para>
+/// <para>The a14:artisticPhotocopy element.</para>
 /// </summary>
 public partial class ArtisticPhotocopy : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticPhotocopy"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectPhotocopy"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticPhotocopy"), new(Ns.a14, "CT_PictureEffectPhotocopy"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Detail
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Detail { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticPhotocopy>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("detail", _ => _.Detail, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("detail", nameof(Detail), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticPhotocopy>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticPlasticWrap.</para>
+/// <para>The a14:artisticPlasticWrap element.</para>
 /// </summary>
 public partial class ArtisticPlasticWrap : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticPlasticWrap"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectPlasticWrap"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticPlasticWrap"), new(Ns.a14, "CT_PictureEffectPlasticWrap"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Smoothness
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Smoothness { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticPlasticWrap>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("smoothness", _ => _.Smoothness, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("smoothness", nameof(Smoothness), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticPlasticWrap>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticTexturizer.</para>
+/// <para>The a14:artisticTexturizer element.</para>
 /// </summary>
 public partial class ArtisticTexturizer : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticTexturizer"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectTexturizer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticTexturizer"), new(Ns.a14, "CT_PictureEffectTexturizer"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Scaling
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Scaling { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticTexturizer>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("scaling", _ => _.Scaling, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("scaling", nameof(Scaling), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticTexturizer>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:artisticWatercolorSponge.</para>
+/// <para>The a14:artisticWatercolorSponge element.</para>
 /// </summary>
 public partial class ArtisticWatercolorSponge : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "artisticWatercolorSponge"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectWatercolorSponge"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "artisticWatercolorSponge"), new(Ns.a14, "CT_PictureEffectWatercolorSponge"));
 
     /// <summary>Only available in Office 2010 and later. Represents trans in the schema</summary>
-    public Int32Value? Transparancy
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Transparancy { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? BrushSize
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? BrushSize { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ArtisticWatercolorSponge>()
-            .AddAttribute("trans", _ => _.Transparancy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("brushSize", _ => _.BrushSize, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) }));
+        builder.AddAttribute<Int32Value>("trans", nameof(Transparancy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("brushSize", nameof(BrushSize), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArtisticWatercolorSponge>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:backgroundRemoval.</para>
+/// <para>The a14:backgroundRemoval element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1963,51 +1389,27 @@ public partial class ArtisticWatercolorSponge : OpenXmlLeafElement
 /// </remarks>
 public partial class BackgroundRemoval : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "backgroundRemoval"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectBackgroundRemoval"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "backgroundRemoval"), new(Ns.a14, "CT_PictureEffectBackgroundRemoval"));
 
-    public BackgroundRemoval()
-    {
-    }
+    public BackgroundRemoval() { }
 
-    public BackgroundRemoval(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BackgroundRemoval(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BackgroundRemoval(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BackgroundRemoval(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BackgroundRemoval(string outerXml) : base(outerXml)
-    {
-    }
+    public BackgroundRemoval(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later. Represents t in the schema</summary>
-    public Int32Value? MarqueeTop
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? MarqueeTop { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents b in the schema</summary>
-    public Int32Value? MarqueeBottom
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? MarqueeBottom { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents l in the schema</summary>
-    public Int32Value? MarqueeLeft
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? MarqueeLeft { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later. Represents r in the schema</summary>
-    public Int32Value? MarqueeRight
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? MarqueeRight { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2016,220 +1418,176 @@ public partial class BackgroundRemoval : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(BackgroundMark.ElementType, static () => new BackgroundMark());
         builder.AddChild(ForegroundMark.ElementType, static () => new ForegroundMark());
-        builder.AddElement<BackgroundRemoval>()
-            .AddAttribute("t", _ => _.MarqueeTop, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-            })
-            .AddAttribute("b", _ => _.MarqueeBottom, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-            })
-            .AddAttribute("l", _ => _.MarqueeLeft, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-            })
-            .AddAttribute("r", _ => _.MarqueeRight, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<Int32Value>("t", nameof(MarqueeTop), _ =>
         {
-            new ElementParticle(ForegroundMark.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-            new ElementParticle(BackgroundMark.ElementType, 0, 0, version: FileFormatVersions.Office2010)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        });
+        builder.AddAttribute<Int32Value>("b", nameof(MarqueeBottom), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        });
+        builder.AddAttribute<Int32Value>("l", nameof(MarqueeLeft), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        });
+        builder.AddAttribute<Int32Value>("r", nameof(MarqueeRight), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ForegroundMark.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+            Particle.Element(BackgroundMark.ElementType, 0, 0, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackgroundRemoval>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:brightnessContrast.</para>
+/// <para>The a14:brightnessContrast element.</para>
 /// </summary>
 public partial class BrightnessContrast : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "brightnessContrast"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectBrightnessContrast"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "brightnessContrast"), new(Ns.a14, "CT_PictureEffectBrightnessContrast"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Bright
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Bright { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Contrast
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Contrast { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<BrightnessContrast>()
-            .AddAttribute("bright", _ => _.Bright, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-100000L), MaxInclusive = (100000L) }))
-            .AddAttribute("contrast", _ => _.Contrast, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-100000L), MaxInclusive = (100000L) }));
+        builder.AddAttribute<Int32Value>("bright", nameof(Bright), new NumberValidator() { MinInclusive = (-100000L), MaxInclusive = (100000L) });
+        builder.AddAttribute<Int32Value>("contrast", nameof(Contrast), new NumberValidator() { MinInclusive = (-100000L), MaxInclusive = (100000L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BrightnessContrast>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:colorTemperature.</para>
+/// <para>The a14:colorTemperature element.</para>
 /// </summary>
 public partial class ColorTemperature : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "colorTemperature"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectColorTemperature"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "colorTemperature"), new(Ns.a14, "CT_PictureEffectColorTemperature"));
 
     /// <summary>Only available in Office 2010 and later. Represents colorTemp in the schema</summary>
-    public Int32Value? ColorTemperatureValue
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? ColorTemperatureValue { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<ColorTemperature>()
-            .AddAttribute("colorTemp", _ => _.ColorTemperatureValue, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1500L), MaxInclusive = (11500L) }));
+        builder.AddAttribute<Int32Value>("colorTemp", nameof(ColorTemperatureValue), new NumberValidator() { MinInclusive = (1500L), MaxInclusive = (11500L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorTemperature>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:saturation.</para>
+/// <para>The a14:saturation element.</para>
 /// </summary>
 public partial class Saturation : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "saturation"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectSaturation"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "saturation"), new(Ns.a14, "CT_PictureEffectSaturation"));
 
     /// <summary>Only available in Office 2010 and later. Represents sat in the schema</summary>
-    public Int32Value? SaturationAmount
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? SaturationAmount { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<Saturation>()
-            .AddAttribute("sat", _ => _.SaturationAmount, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (400000L) }));
+        builder.AddAttribute<Int32Value>("sat", nameof(SaturationAmount), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (400000L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Saturation>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:sharpenSoften.</para>
+/// <para>The a14:sharpenSoften element.</para>
 /// </summary>
 public partial class SharpenSoften : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "sharpenSoften"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffectSharpenSoften"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "sharpenSoften"), new(Ns.a14, "CT_PictureEffectSharpenSoften"));
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public Int32Value? Amount
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Amount { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<SharpenSoften>()
-            .AddAttribute("amount", _ => _.Amount, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-100000L), MaxInclusive = (100000L) }));
+        builder.AddAttribute<Int32Value>("amount", nameof(Amount), new NumberValidator() { MinInclusive = (-100000L), MaxInclusive = (100000L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SharpenSoften>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:imgEffect.</para>
+/// <para>The a14:imgEffect element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.BackgroundRemoval" /> <c>&lt;a14:backgroundRemoval></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticBlur" /> <c>&lt;a14:artisticBlur></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.BrightnessContrast" /> <c>&lt;a14:brightnessContrast></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticCement" /> <c>&lt;a14:artisticCement></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticChalkSketch" /> <c>&lt;a14:artisticChalkSketch></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ColorTemperature" /> <c>&lt;a14:colorTemperature></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticCrisscrossEtching" /> <c>&lt;a14:artisticCrisscrossEtching></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticCutout" /> <c>&lt;a14:artisticCutout></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticFilmGrain" /> <c>&lt;a14:artisticFilmGrain></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticGlass" /> <c>&lt;a14:artisticGlass></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticGlowDiffused" /> <c>&lt;a14:artisticGlowDiffused></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticGlowEdges" /> <c>&lt;a14:artisticGlowEdges></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticLightScreen" /> <c>&lt;a14:artisticLightScreen></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticLineDrawing" /> <c>&lt;a14:artisticLineDrawing></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticMarker" /> <c>&lt;a14:artisticMarker></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticMosaicBubbles" /> <c>&lt;a14:artisticMosiaicBubbles></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPaintBrush" /> <c>&lt;a14:artisticPaintBrush></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPaintStrokes" /> <c>&lt;a14:artisticPaintStrokes></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPastelsSmooth" /> <c>&lt;a14:artisticPastelsSmooth></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPencilGrayscale" /> <c>&lt;a14:artisticPencilGrayscale></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPencilSketch" /> <c>&lt;a14:artisticPencilSketch></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPhotocopy" /> <c>&lt;a14:artisticPhotocopy></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticPlasticWrap" /> <c>&lt;a14:artisticPlasticWrap></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.Saturation" /> <c>&lt;a14:saturation></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.SharpenSoften" /> <c>&lt;a14:sharpenSoften></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticTexturizer" /> <c>&lt;a14:artisticTexturizer></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ArtisticWatercolorSponge" /> <c>&lt;a14:artisticWatercolorSponge></c></item>
+///   <item><see cref="Office2010.Drawing.BackgroundRemoval" /> <c>&lt;a14:backgroundRemoval></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticBlur" /> <c>&lt;a14:artisticBlur></c></item>
+///   <item><see cref="Office2010.Drawing.BrightnessContrast" /> <c>&lt;a14:brightnessContrast></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticCement" /> <c>&lt;a14:artisticCement></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticChalkSketch" /> <c>&lt;a14:artisticChalkSketch></c></item>
+///   <item><see cref="Office2010.Drawing.ColorTemperature" /> <c>&lt;a14:colorTemperature></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticCrisscrossEtching" /> <c>&lt;a14:artisticCrisscrossEtching></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticCutout" /> <c>&lt;a14:artisticCutout></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticFilmGrain" /> <c>&lt;a14:artisticFilmGrain></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticGlass" /> <c>&lt;a14:artisticGlass></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticGlowDiffused" /> <c>&lt;a14:artisticGlowDiffused></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticGlowEdges" /> <c>&lt;a14:artisticGlowEdges></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticLightScreen" /> <c>&lt;a14:artisticLightScreen></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticLineDrawing" /> <c>&lt;a14:artisticLineDrawing></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticMarker" /> <c>&lt;a14:artisticMarker></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticMosaicBubbles" /> <c>&lt;a14:artisticMosiaicBubbles></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticPaintBrush" /> <c>&lt;a14:artisticPaintBrush></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticPaintStrokes" /> <c>&lt;a14:artisticPaintStrokes></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticPastelsSmooth" /> <c>&lt;a14:artisticPastelsSmooth></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticPencilGrayscale" /> <c>&lt;a14:artisticPencilGrayscale></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticPencilSketch" /> <c>&lt;a14:artisticPencilSketch></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticPhotocopy" /> <c>&lt;a14:artisticPhotocopy></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticPlasticWrap" /> <c>&lt;a14:artisticPlasticWrap></c></item>
+///   <item><see cref="Office2010.Drawing.Saturation" /> <c>&lt;a14:saturation></c></item>
+///   <item><see cref="Office2010.Drawing.SharpenSoften" /> <c>&lt;a14:sharpenSoften></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticTexturizer" /> <c>&lt;a14:artisticTexturizer></c></item>
+///   <item><see cref="Office2010.Drawing.ArtisticWatercolorSponge" /> <c>&lt;a14:artisticWatercolorSponge></c></item>
 /// </list>
 /// </remarks>
 public partial class ImageEffect : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "imgEffect"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureEffect"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "imgEffect"), new(Ns.a14, "CT_PictureEffect"));
 
-    public ImageEffect()
-    {
-    }
+    public ImageEffect() { }
 
-    public ImageEffect(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ImageEffect(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ImageEffect(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ImageEffect(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ImageEffect(string outerXml) : base(outerXml)
-    {
-    }
+    public ImageEffect(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Visible
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Visible { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2263,236 +1621,124 @@ public partial class ImageEffect : OpenXmlCompositeElement
         builder.AddChild(SharpenSoften.ElementType, static () => new SharpenSoften());
         builder.AddChild(ArtisticTexturizer.ElementType, static () => new ArtisticTexturizer());
         builder.AddChild(ArtisticWatercolorSponge.ElementType, static () => new ArtisticWatercolorSponge());
-        builder.AddElement<ImageEffect>()
-            .AddAttribute("visible", _ => _.Visible);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-        {
-            new ElementParticle(ArtisticBlur.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticCement.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticChalkSketch.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticCrisscrossEtching.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticCutout.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticFilmGrain.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticGlass.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticGlowDiffused.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticGlowEdges.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticLightScreen.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticLineDrawing.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticMarker.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticMosaicBubbles.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticPaintStrokes.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticPaintBrush.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticPastelsSmooth.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticPencilGrayscale.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticPencilSketch.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticPhotocopy.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticPlasticWrap.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticTexturizer.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ArtisticWatercolorSponge.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(BackgroundRemoval.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(BrightnessContrast.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(ColorTemperature.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(Saturation.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(SharpenSoften.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<BooleanValue>("visible", nameof(Visible));
+        builder.Particle = Particle.Choice([
+            Particle.Element(ArtisticBlur.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticCement.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticChalkSketch.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticCrisscrossEtching.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticCutout.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticFilmGrain.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticGlass.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticGlowDiffused.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticGlowEdges.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticLightScreen.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticLineDrawing.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticMarker.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticMosaicBubbles.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticPaintStrokes.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticPaintBrush.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticPastelsSmooth.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticPencilGrayscale.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticPencilSketch.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticPhotocopy.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticPlasticWrap.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticTexturizer.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ArtisticWatercolorSponge.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(BackgroundRemoval.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(BrightnessContrast.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(ColorTemperature.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(Saturation.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(SharpenSoften.ElementType, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents a14:artisticBlur. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticBlur? ArtisticBlur
-    {
-        get => GetElement(ArtisticBlur.ElementType) as ArtisticBlur;
-        set => SetElement(value, ArtisticBlur.ElementType);
-    }
+    /// <summary>Represents a14:artisticBlur</summary>
+    public ArtisticBlur? ArtisticBlur { get => GetElement(ArtisticBlur.ElementType) as ArtisticBlur; set => SetElement(value, ArtisticBlur.ElementType); }
 
-    /// <summary>Represents a14:artisticCement. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticCement? ArtisticCement
-    {
-        get => GetElement(ArtisticCement.ElementType) as ArtisticCement;
-        set => SetElement(value, ArtisticCement.ElementType);
-    }
+    /// <summary>Represents a14:artisticCement</summary>
+    public ArtisticCement? ArtisticCement { get => GetElement(ArtisticCement.ElementType) as ArtisticCement; set => SetElement(value, ArtisticCement.ElementType); }
 
-    /// <summary>Represents a14:artisticChalkSketch. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticChalkSketch? ArtisticChalkSketch
-    {
-        get => GetElement(ArtisticChalkSketch.ElementType) as ArtisticChalkSketch;
-        set => SetElement(value, ArtisticChalkSketch.ElementType);
-    }
+    /// <summary>Represents a14:artisticChalkSketch</summary>
+    public ArtisticChalkSketch? ArtisticChalkSketch { get => GetElement(ArtisticChalkSketch.ElementType) as ArtisticChalkSketch; set => SetElement(value, ArtisticChalkSketch.ElementType); }
 
-    /// <summary>Represents a14:artisticCrisscrossEtching. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticCrisscrossEtching? ArtisticCrisscrossEtching
-    {
-        get => GetElement(ArtisticCrisscrossEtching.ElementType) as ArtisticCrisscrossEtching;
-        set => SetElement(value, ArtisticCrisscrossEtching.ElementType);
-    }
+    /// <summary>Represents a14:artisticCrisscrossEtching</summary>
+    public ArtisticCrisscrossEtching? ArtisticCrisscrossEtching { get => GetElement(ArtisticCrisscrossEtching.ElementType) as ArtisticCrisscrossEtching; set => SetElement(value, ArtisticCrisscrossEtching.ElementType); }
 
-    /// <summary>Represents a14:artisticCutout. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticCutout? ArtisticCutout
-    {
-        get => GetElement(ArtisticCutout.ElementType) as ArtisticCutout;
-        set => SetElement(value, ArtisticCutout.ElementType);
-    }
+    /// <summary>Represents a14:artisticCutout</summary>
+    public ArtisticCutout? ArtisticCutout { get => GetElement(ArtisticCutout.ElementType) as ArtisticCutout; set => SetElement(value, ArtisticCutout.ElementType); }
 
-    /// <summary>Represents a14:artisticFilmGrain. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticFilmGrain? ArtisticFilmGrain
-    {
-        get => GetElement(ArtisticFilmGrain.ElementType) as ArtisticFilmGrain;
-        set => SetElement(value, ArtisticFilmGrain.ElementType);
-    }
+    /// <summary>Represents a14:artisticFilmGrain</summary>
+    public ArtisticFilmGrain? ArtisticFilmGrain { get => GetElement(ArtisticFilmGrain.ElementType) as ArtisticFilmGrain; set => SetElement(value, ArtisticFilmGrain.ElementType); }
 
-    /// <summary>Represents a14:artisticGlass. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticGlass? ArtisticGlass
-    {
-        get => GetElement(ArtisticGlass.ElementType) as ArtisticGlass;
-        set => SetElement(value, ArtisticGlass.ElementType);
-    }
+    /// <summary>Represents a14:artisticGlass</summary>
+    public ArtisticGlass? ArtisticGlass { get => GetElement(ArtisticGlass.ElementType) as ArtisticGlass; set => SetElement(value, ArtisticGlass.ElementType); }
 
-    /// <summary>Represents a14:artisticGlowDiffused. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticGlowDiffused? ArtisticGlowDiffused
-    {
-        get => GetElement(ArtisticGlowDiffused.ElementType) as ArtisticGlowDiffused;
-        set => SetElement(value, ArtisticGlowDiffused.ElementType);
-    }
+    /// <summary>Represents a14:artisticGlowDiffused</summary>
+    public ArtisticGlowDiffused? ArtisticGlowDiffused { get => GetElement(ArtisticGlowDiffused.ElementType) as ArtisticGlowDiffused; set => SetElement(value, ArtisticGlowDiffused.ElementType); }
 
-    /// <summary>Represents a14:artisticGlowEdges. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticGlowEdges? ArtisticGlowEdges
-    {
-        get => GetElement(ArtisticGlowEdges.ElementType) as ArtisticGlowEdges;
-        set => SetElement(value, ArtisticGlowEdges.ElementType);
-    }
+    /// <summary>Represents a14:artisticGlowEdges</summary>
+    public ArtisticGlowEdges? ArtisticGlowEdges { get => GetElement(ArtisticGlowEdges.ElementType) as ArtisticGlowEdges; set => SetElement(value, ArtisticGlowEdges.ElementType); }
 
-    /// <summary>Represents a14:artisticLightScreen. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticLightScreen? ArtisticLightScreen
-    {
-        get => GetElement(ArtisticLightScreen.ElementType) as ArtisticLightScreen;
-        set => SetElement(value, ArtisticLightScreen.ElementType);
-    }
+    /// <summary>Represents a14:artisticLightScreen</summary>
+    public ArtisticLightScreen? ArtisticLightScreen { get => GetElement(ArtisticLightScreen.ElementType) as ArtisticLightScreen; set => SetElement(value, ArtisticLightScreen.ElementType); }
 
-    /// <summary>Represents a14:artisticLineDrawing. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticLineDrawing? ArtisticLineDrawing
-    {
-        get => GetElement(ArtisticLineDrawing.ElementType) as ArtisticLineDrawing;
-        set => SetElement(value, ArtisticLineDrawing.ElementType);
-    }
+    /// <summary>Represents a14:artisticLineDrawing</summary>
+    public ArtisticLineDrawing? ArtisticLineDrawing { get => GetElement(ArtisticLineDrawing.ElementType) as ArtisticLineDrawing; set => SetElement(value, ArtisticLineDrawing.ElementType); }
 
-    /// <summary>Represents a14:artisticMarker. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticMarker? ArtisticMarker
-    {
-        get => GetElement(ArtisticMarker.ElementType) as ArtisticMarker;
-        set => SetElement(value, ArtisticMarker.ElementType);
-    }
+    /// <summary>Represents a14:artisticMarker</summary>
+    public ArtisticMarker? ArtisticMarker { get => GetElement(ArtisticMarker.ElementType) as ArtisticMarker; set => SetElement(value, ArtisticMarker.ElementType); }
 
-    /// <summary>Represents a14:artisticMosiaicBubbles. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticMosaicBubbles? ArtisticMosaicBubbles
-    {
-        get => GetElement(ArtisticMosaicBubbles.ElementType) as ArtisticMosaicBubbles;
-        set => SetElement(value, ArtisticMosaicBubbles.ElementType);
-    }
+    /// <summary>Represents a14:artisticMosiaicBubbles</summary>
+    public ArtisticMosaicBubbles? ArtisticMosaicBubbles { get => GetElement(ArtisticMosaicBubbles.ElementType) as ArtisticMosaicBubbles; set => SetElement(value, ArtisticMosaicBubbles.ElementType); }
 
-    /// <summary>Represents a14:artisticPaintStrokes. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticPaintStrokes? ArtisticPaintStrokes
-    {
-        get => GetElement(ArtisticPaintStrokes.ElementType) as ArtisticPaintStrokes;
-        set => SetElement(value, ArtisticPaintStrokes.ElementType);
-    }
+    /// <summary>Represents a14:artisticPaintStrokes</summary>
+    public ArtisticPaintStrokes? ArtisticPaintStrokes { get => GetElement(ArtisticPaintStrokes.ElementType) as ArtisticPaintStrokes; set => SetElement(value, ArtisticPaintStrokes.ElementType); }
 
-    /// <summary>Represents a14:artisticPaintBrush. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticPaintBrush? ArtisticPaintBrush
-    {
-        get => GetElement(ArtisticPaintBrush.ElementType) as ArtisticPaintBrush;
-        set => SetElement(value, ArtisticPaintBrush.ElementType);
-    }
+    /// <summary>Represents a14:artisticPaintBrush</summary>
+    public ArtisticPaintBrush? ArtisticPaintBrush { get => GetElement(ArtisticPaintBrush.ElementType) as ArtisticPaintBrush; set => SetElement(value, ArtisticPaintBrush.ElementType); }
 
-    /// <summary>Represents a14:artisticPastelsSmooth. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticPastelsSmooth? ArtisticPastelsSmooth
-    {
-        get => GetElement(ArtisticPastelsSmooth.ElementType) as ArtisticPastelsSmooth;
-        set => SetElement(value, ArtisticPastelsSmooth.ElementType);
-    }
+    /// <summary>Represents a14:artisticPastelsSmooth</summary>
+    public ArtisticPastelsSmooth? ArtisticPastelsSmooth { get => GetElement(ArtisticPastelsSmooth.ElementType) as ArtisticPastelsSmooth; set => SetElement(value, ArtisticPastelsSmooth.ElementType); }
 
-    /// <summary>Represents a14:artisticPencilGrayscale. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticPencilGrayscale? ArtisticPencilGrayscale
-    {
-        get => GetElement(ArtisticPencilGrayscale.ElementType) as ArtisticPencilGrayscale;
-        set => SetElement(value, ArtisticPencilGrayscale.ElementType);
-    }
+    /// <summary>Represents a14:artisticPencilGrayscale</summary>
+    public ArtisticPencilGrayscale? ArtisticPencilGrayscale { get => GetElement(ArtisticPencilGrayscale.ElementType) as ArtisticPencilGrayscale; set => SetElement(value, ArtisticPencilGrayscale.ElementType); }
 
-    /// <summary>Represents a14:artisticPencilSketch. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticPencilSketch? ArtisticPencilSketch
-    {
-        get => GetElement(ArtisticPencilSketch.ElementType) as ArtisticPencilSketch;
-        set => SetElement(value, ArtisticPencilSketch.ElementType);
-    }
+    /// <summary>Represents a14:artisticPencilSketch</summary>
+    public ArtisticPencilSketch? ArtisticPencilSketch { get => GetElement(ArtisticPencilSketch.ElementType) as ArtisticPencilSketch; set => SetElement(value, ArtisticPencilSketch.ElementType); }
 
-    /// <summary>Represents a14:artisticPhotocopy. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticPhotocopy? ArtisticPhotocopy
-    {
-        get => GetElement(ArtisticPhotocopy.ElementType) as ArtisticPhotocopy;
-        set => SetElement(value, ArtisticPhotocopy.ElementType);
-    }
+    /// <summary>Represents a14:artisticPhotocopy</summary>
+    public ArtisticPhotocopy? ArtisticPhotocopy { get => GetElement(ArtisticPhotocopy.ElementType) as ArtisticPhotocopy; set => SetElement(value, ArtisticPhotocopy.ElementType); }
 
-    /// <summary>Represents a14:artisticPlasticWrap. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticPlasticWrap? ArtisticPlasticWrap
-    {
-        get => GetElement(ArtisticPlasticWrap.ElementType) as ArtisticPlasticWrap;
-        set => SetElement(value, ArtisticPlasticWrap.ElementType);
-    }
+    /// <summary>Represents a14:artisticPlasticWrap</summary>
+    public ArtisticPlasticWrap? ArtisticPlasticWrap { get => GetElement(ArtisticPlasticWrap.ElementType) as ArtisticPlasticWrap; set => SetElement(value, ArtisticPlasticWrap.ElementType); }
 
-    /// <summary>Represents a14:artisticTexturizer. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticTexturizer? ArtisticTexturizer
-    {
-        get => GetElement(ArtisticTexturizer.ElementType) as ArtisticTexturizer;
-        set => SetElement(value, ArtisticTexturizer.ElementType);
-    }
+    /// <summary>Represents a14:artisticTexturizer</summary>
+    public ArtisticTexturizer? ArtisticTexturizer { get => GetElement(ArtisticTexturizer.ElementType) as ArtisticTexturizer; set => SetElement(value, ArtisticTexturizer.ElementType); }
 
-    /// <summary>Represents a14:artisticWatercolorSponge. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ArtisticWatercolorSponge? ArtisticWatercolorSponge
-    {
-        get => GetElement(ArtisticWatercolorSponge.ElementType) as ArtisticWatercolorSponge;
-        set => SetElement(value, ArtisticWatercolorSponge.ElementType);
-    }
+    /// <summary>Represents a14:artisticWatercolorSponge</summary>
+    public ArtisticWatercolorSponge? ArtisticWatercolorSponge { get => GetElement(ArtisticWatercolorSponge.ElementType) as ArtisticWatercolorSponge; set => SetElement(value, ArtisticWatercolorSponge.ElementType); }
 
-    /// <summary>Represents a14:backgroundRemoval. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public BackgroundRemoval? BackgroundRemoval
-    {
-        get => GetElement(BackgroundRemoval.ElementType) as BackgroundRemoval;
-        set => SetElement(value, BackgroundRemoval.ElementType);
-    }
+    /// <summary>Represents a14:backgroundRemoval</summary>
+    public BackgroundRemoval? BackgroundRemoval { get => GetElement(BackgroundRemoval.ElementType) as BackgroundRemoval; set => SetElement(value, BackgroundRemoval.ElementType); }
 
-    /// <summary>Represents a14:brightnessContrast. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public BrightnessContrast? BrightnessContrast
-    {
-        get => GetElement(BrightnessContrast.ElementType) as BrightnessContrast;
-        set => SetElement(value, BrightnessContrast.ElementType);
-    }
+    /// <summary>Represents a14:brightnessContrast</summary>
+    public BrightnessContrast? BrightnessContrast { get => GetElement(BrightnessContrast.ElementType) as BrightnessContrast; set => SetElement(value, BrightnessContrast.ElementType); }
 
-    /// <summary>Represents a14:colorTemperature. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ColorTemperature? ColorTemperature
-    {
-        get => GetElement(ColorTemperature.ElementType) as ColorTemperature;
-        set => SetElement(value, ColorTemperature.ElementType);
-    }
+    /// <summary>Represents a14:colorTemperature</summary>
+    public ColorTemperature? ColorTemperature { get => GetElement(ColorTemperature.ElementType) as ColorTemperature; set => SetElement(value, ColorTemperature.ElementType); }
 
-    /// <summary>Represents a14:saturation. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public Saturation? Saturation
-    {
-        get => GetElement(Saturation.ElementType) as Saturation;
-        set => SetElement(value, Saturation.ElementType);
-    }
+    /// <summary>Represents a14:saturation</summary>
+    public Saturation? Saturation { get => GetElement(Saturation.ElementType) as Saturation; set => SetElement(value, Saturation.ElementType); }
 
-    /// <summary>Represents a14:sharpenSoften. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public SharpenSoften? SharpenSoften
-    {
-        get => GetElement(SharpenSoften.ElementType) as SharpenSoften;
-        set => SetElement(value, SharpenSoften.ElementType);
-    }
+    /// <summary>Represents a14:sharpenSoften</summary>
+    public SharpenSoften? SharpenSoften { get => GetElement(SharpenSoften.ElementType) as SharpenSoften; set => SetElement(value, SharpenSoften.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ImageEffect>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:imgLayer.</para>
+/// <para>The a14:imgLayer element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -2502,30 +1748,18 @@ public partial class ImageEffect : OpenXmlCompositeElement
 /// </remarks>
 public partial class ImageLayer : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "imgLayer"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_PictureLayer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "imgLayer"), new(Ns.a14, "CT_PictureLayer"));
 
-    public ImageLayer()
-    {
-    }
+    public ImageLayer() { }
 
-    public ImageLayer(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ImageLayer(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ImageLayer(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ImageLayer(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ImageLayer(string outerXml) : base(outerXml)
-    {
-    }
+    public ImageLayer(string outerXml) : base(outerXml) { }
 
-    /// <summary>Only available in Office 2010 and later. Represents r:embed in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Embed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2010 and later. Represents r:embed in the schema</summary>
+    public StringValue? Embed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2533,21 +1767,17 @@ public partial class ImageLayer : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(ImageEffect.ElementType, static () => new ImageEffect());
-        builder.AddElement<ImageLayer>()
-            .AddAttribute("r:embed", _ => _.Embed);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ImageEffect.ElementType, 0, 0, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<StringValue>("r:embed", nameof(Embed));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ImageEffect.ElementType, 0, 0, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ImageLayer>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:cNvPr.</para>
+/// <para>The a14:cNvPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -2559,57 +1789,29 @@ public partial class ImageLayer : OpenXmlCompositeElement
 /// </remarks>
 public partial class NonVisualDrawingProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "cNvPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualDrawingProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "cNvPr"), new(Ns.a, "CT_NonVisualDrawingProps"));
 
-    public NonVisualDrawingProperties()
-    {
-    }
+    public NonVisualDrawingProperties() { }
 
-    public NonVisualDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public NonVisualDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public NonVisualDrawingProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public NonVisualDrawingProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public NonVisualDrawingProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public NonVisualDrawingProperties(string outerXml) : base(outerXml) { }
 
     /// <summary>Application defined unique identifier</summary>
-    public UInt32Value? Id
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Id { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Name compatible with Object Model (non-unique)</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Description of the drawing element. Represents descr in the schema</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Flag determining to show or hide this element</summary>
-    public BooleanValue? Hidden
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Hidden { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2619,82 +1821,54 @@ public partial class NonVisualDrawingProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnClick());
         builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnHover());
         builder.AddChild(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList());
-        builder.AddElement<NonVisualDrawingProperties>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("descr", _ => _.Description)
-            .AddAttribute("hidden", _ => _.Hidden)
-            .AddAttribute("title", _ => _.Title);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<UInt32Value>("id", nameof(Id), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("name", nameof(Name), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("descr", nameof(Description));
+        builder.AddAttribute<BooleanValue>("hidden", nameof(Hidden));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Hyperlink associated with clicking or selecting the element. Represents a:hlinkClick. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.HyperlinkOnClick? HyperlinkOnClick
-    {
-        get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnClick;
-        set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType);
-    }
+    /// <summary>Hyperlink associated with clicking or selecting the element. Represents a:hlinkClick</summary>
+    public OfficeOpenXml.Drawing.HyperlinkOnClick? HyperlinkOnClick { get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnClick; set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType); }
 
-    /// <summary>Hyperlink associated with hovering over the element. Represents a:hlinkHover. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.HyperlinkOnHover? HyperlinkOnHover
-    {
-        get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnHover;
-        set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType);
-    }
+    /// <summary>Hyperlink associated with hovering over the element. Represents a:hlinkHover</summary>
+    public OfficeOpenXml.Drawing.HyperlinkOnHover? HyperlinkOnHover { get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnHover; set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType); }
 
-    /// <summary>Future extension. Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList? NonVisualDrawingPropertiesExtensionList
-    {
-        get => GetElement(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType);
-    }
+    /// <summary>Future extension. Represents a:extLst</summary>
+    public OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList? NonVisualDrawingPropertiesExtensionList { get => GetElement(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList; set => SetElement(value, OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualDrawingProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:cNvContentPartPr.</para>
+/// <para>The a14:cNvContentPartPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.OfficeArtExtensionList" /> <c>&lt;a14:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.ContentPartLocks" /> <c>&lt;a14:cpLocks></c></item>
+///   <item><see cref="Office2010.Drawing.OfficeArtExtensionList" /> <c>&lt;a14:extLst></c></item>
+///   <item><see cref="Office2010.Drawing.ContentPartLocks" /> <c>&lt;a14:cpLocks></c></item>
 /// </list>
 /// </remarks>
 public partial class NonVisualInkContentPartProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "cNvContentPartPr"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_NonVisualInkContentPartProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "cNvContentPartPr"), new(Ns.a14, "CT_NonVisualInkContentPartProperties"));
 
-    public NonVisualInkContentPartProperties()
-    {
-    }
+    public NonVisualInkContentPartProperties() { }
 
-    public NonVisualInkContentPartProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public NonVisualInkContentPartProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public NonVisualInkContentPartProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public NonVisualInkContentPartProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public NonVisualInkContentPartProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public NonVisualInkContentPartProperties(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? IsComment
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsComment { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2703,63 +1877,43 @@ public partial class NonVisualInkContentPartProperties : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
         builder.AddChild(ContentPartLocks.ElementType, static () => new ContentPartLocks());
-        builder.AddElement<NonVisualInkContentPartProperties>()
-            .AddAttribute("isComment", _ => _.IsComment);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ContentPartLocks.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<BooleanValue>("isComment", nameof(IsComment));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ContentPartLocks.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents a14:cpLocks. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public ContentPartLocks? ContentPartLocks
-    {
-        get => GetElement(ContentPartLocks.ElementType) as ContentPartLocks;
-        set => SetElement(value, ContentPartLocks.ElementType);
-    }
+    /// <summary>Represents a14:cpLocks</summary>
+    public ContentPartLocks? ContentPartLocks { get => GetElement(ContentPartLocks.ElementType) as ContentPartLocks; set => SetElement(value, ContentPartLocks.ElementType); }
 
-    /// <summary>Represents a14:extLst. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public OfficeArtExtensionList? OfficeArtExtensionList
-    {
-        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
-        set => SetElement(value, OfficeArtExtensionList.ElementType);
-    }
+    /// <summary>Represents a14:extLst</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList { get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList; set => SetElement(value, OfficeArtExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualInkContentPartProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:nvContentPartPr.</para>
+/// <para>The a14:nvContentPartPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.NonVisualDrawingProperties" /> <c>&lt;a14:cNvPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.NonVisualInkContentPartProperties" /> <c>&lt;a14:cNvContentPartPr></c></item>
+///   <item><see cref="Office2010.Drawing.NonVisualDrawingProperties" /> <c>&lt;a14:cNvPr></c></item>
+///   <item><see cref="Office2010.Drawing.NonVisualInkContentPartProperties" /> <c>&lt;a14:cNvContentPartPr></c></item>
 /// </list>
 /// </remarks>
 public partial class NonVisualContentPartProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "nvContentPartPr"), new("http://schemas.microsoft.com/office/drawing/2010/main", "CT_GvmlContentPartNonVisual"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "nvContentPartPr"), new(Ns.a14, "CT_GvmlContentPartNonVisual"));
 
-    public NonVisualContentPartProperties()
-    {
-    }
+    public NonVisualContentPartProperties() { }
 
-    public NonVisualContentPartProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public NonVisualContentPartProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public NonVisualContentPartProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public NonVisualContentPartProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public NonVisualContentPartProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public NonVisualContentPartProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2768,34 +1922,23 @@ public partial class NonVisualContentPartProperties : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(NonVisualDrawingProperties.ElementType, static () => new NonVisualDrawingProperties());
         builder.AddChild(NonVisualInkContentPartProperties.ElementType, static () => new NonVisualInkContentPartProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(NonVisualDrawingProperties.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(NonVisualInkContentPartProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(NonVisualDrawingProperties.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(NonVisualInkContentPartProperties.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents a14:cNvPr. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public NonVisualDrawingProperties? NonVisualDrawingProperties
-    {
-        get => GetElement(NonVisualDrawingProperties.ElementType) as NonVisualDrawingProperties;
-        set => SetElement(value, NonVisualDrawingProperties.ElementType);
-    }
+    /// <summary>Represents a14:cNvPr</summary>
+    public NonVisualDrawingProperties? NonVisualDrawingProperties { get => GetElement(NonVisualDrawingProperties.ElementType) as NonVisualDrawingProperties; set => SetElement(value, NonVisualDrawingProperties.ElementType); }
 
-    /// <summary>Represents a14:cNvContentPartPr. xmlns:a14 = http://schemas.microsoft.com/office/drawing/2010/main</summary>
-    public NonVisualInkContentPartProperties? NonVisualInkContentPartProperties
-    {
-        get => GetElement(NonVisualInkContentPartProperties.ElementType) as NonVisualInkContentPartProperties;
-        set => SetElement(value, NonVisualInkContentPartProperties.ElementType);
-    }
+    /// <summary>Represents a14:cNvContentPartPr</summary>
+    public NonVisualInkContentPartProperties? NonVisualInkContentPartProperties { get => GetElement(NonVisualInkContentPartProperties.ElementType) as NonVisualInkContentPartProperties; set => SetElement(value, NonVisualInkContentPartProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualContentPartProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a14:xfrm.</para>
+/// <para>The a14:xfrm element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -2806,44 +1949,24 @@ public partial class NonVisualContentPartProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class Transform2D : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/main", "xfrm"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Transform2D"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a14, "xfrm"), new(Ns.a, "CT_Transform2D"));
 
-    public Transform2D()
-    {
-    }
+    public Transform2D() { }
 
-    public Transform2D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Transform2D(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Transform2D(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Transform2D(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Transform2D(string outerXml) : base(outerXml)
-    {
-    }
+    public Transform2D(string outerXml) : base(outerXml) { }
 
     /// <summary>Represents rot in the schema</summary>
-    public Int32Value? Rotation
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Rotation { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents flipH in the schema</summary>
-    public BooleanValue? HorizontalFlip
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? HorizontalFlip { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents flipV in the schema</summary>
-    public BooleanValue? VerticalFlip
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? VerticalFlip { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2852,31 +1975,19 @@ public partial class Transform2D : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2010;
         builder.AddChild(OfficeOpenXml.Drawing.Offset.ElementType, static () => new OfficeOpenXml.Drawing.Offset());
         builder.AddChild(OfficeOpenXml.Drawing.Extents.ElementType, static () => new OfficeOpenXml.Drawing.Extents());
-        builder.AddElement<Transform2D>()
-            .AddAttribute("rot", _ => _.Rotation)
-            .AddAttribute("flipH", _ => _.HorizontalFlip)
-            .AddAttribute("flipV", _ => _.VerticalFlip);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.Offset.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Extents.ElementType, 0, 1)
-        };
+        builder.AddAttribute<Int32Value>("rot", nameof(Rotation));
+        builder.AddAttribute<BooleanValue>("flipH", nameof(HorizontalFlip));
+        builder.AddAttribute<BooleanValue>("flipV", nameof(VerticalFlip));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.Offset.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Extents.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents a:off. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Offset? Offset
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Offset.ElementType) as OfficeOpenXml.Drawing.Offset;
-        set => SetElement(value, OfficeOpenXml.Drawing.Offset.ElementType);
-    }
+    /// <summary>Represents a:off</summary>
+    public OfficeOpenXml.Drawing.Offset? Offset { get => GetElement(OfficeOpenXml.Drawing.Offset.ElementType) as OfficeOpenXml.Drawing.Offset; set => SetElement(value, OfficeOpenXml.Drawing.Offset.ElementType); }
 
-    /// <summary>Represents a:ext. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Extents? Extents
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Extents.ElementType) as OfficeOpenXml.Drawing.Extents;
-        set => SetElement(value, OfficeOpenXml.Drawing.Extents.ElementType);
-    }
+    /// <summary>Represents a:ext</summary>
+    public OfficeOpenXml.Drawing.Extents? Extents { get => GetElement(OfficeOpenXml.Drawing.Extents.ElementType) as OfficeOpenXml.Drawing.Extents; set => SetElement(value, OfficeOpenXml.Drawing.Extents.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Transform2D>(deep);
 }

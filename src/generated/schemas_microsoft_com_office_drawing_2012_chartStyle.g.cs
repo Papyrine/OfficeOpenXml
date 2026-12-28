@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Packaging;
@@ -15,9 +17,16 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2013.Drawing.ChartStyle;
 
+file static class Ns
+{
+    public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    public const string cs = "http://schemas.microsoft.com/office/drawing/2012/chartStyle";
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:colorStyle.</para>
+/// <para>The cs:colorStyle element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -34,37 +43,21 @@ namespace OfficeOpenXml.Office2013.Drawing.ChartStyle;
 /// </remarks>
 public partial class ColorStyle : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "colorStyle"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_ColorStyle"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "colorStyle"), new(Ns.cs, "CT_ColorStyle"));
 
-    public ColorStyle()
-    {
-    }
+    public ColorStyle() { }
 
-    public ColorStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ColorStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ColorStyle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ColorStyle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ColorStyle(string outerXml) : base(outerXml)
-    {
-    }
+    public ColorStyle(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2013 and later. Represents meth in the schema</summary>
-    public StringValue? Method
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Method { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public UInt32Value? Id
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Id { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -79,138 +72,106 @@ public partial class ColorStyle : OpenXmlPartRootElement
         builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
         builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
         builder.AddChild(ColorStyleVariation.ElementType, static () => new ColorStyleVariation());
-        builder.AddElement<ColorStyle>()
-            .AddAttribute("meth", _ => _.Method, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<EnumValue<ColorStyleMethodEnum>>(EnumValidator.Instance);
-                    union.AddValidator(StringValidator.Instance);
-                });
-            })
-            .AddAttribute("id", _ => _.Id);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("meth", nameof(Method), _ =>
         {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 0)
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddUnion(union =>
             {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HslColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SystemColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SchemeColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetColor.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(ColorStyleVariation.ElementType, 0, 0, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+                union.AddValidator<EnumValue<ColorStyleMethodEnum>>(EnumValidator.Instance);
+                union.AddValidator(StringValidator.Instance);
+            });
+        });
+        builder.AddAttribute<UInt32Value>("id", nameof(Id));
+        builder.Particle = Particle.Sequence([
+            Particle.Group(1, 0, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HslColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SystemColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SchemeColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetColor.ElementType)])]),
+            Particle.Element(ColorStyleVariation.ElementType, 0, 0, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorStyle>(deep);
 
-    internal ColorStyle(ChartColorStylePart ownerPart) : base(ownerPart)
-    {
-    }
+    internal ColorStyle(ChartColorStylePart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the ChartColorStylePart
-    /// </summary>
+    /// <summary>Loads the DOM from the ChartColorStylePart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(ChartColorStylePart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the ChartColorStylePart.
-    /// </summary>
+    /// <summary>Saves the DOM into the ChartColorStylePart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(ChartColorStylePart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the ChartColorStylePart associated with this element.
-    /// </summary>
-    public ChartColorStylePart? ChartColorStylePart
-    {
-        get => OpenXmlPart as ChartColorStylePart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the ChartColorStylePart associated with this element.</summary>
+    public ChartColorStylePart? ChartColorStylePart { get => OpenXmlPart as ChartColorStylePart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:chartStyle.</para>
+/// <para>The cs:chartStyle element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.MarkerLayoutProperties" /> <c>&lt;cs:dataPointMarkerLayout></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.AxisTitle" /> <c>&lt;cs:axisTitle></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.CategoryAxis" /> <c>&lt;cs:categoryAxis></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartArea" /> <c>&lt;cs:chartArea></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataLabel" /> <c>&lt;cs:dataLabel></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataLabelCallout" /> <c>&lt;cs:dataLabelCallout></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataPoint" /> <c>&lt;cs:dataPoint></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataPoint3D" /> <c>&lt;cs:dataPoint3D></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataPointLine" /> <c>&lt;cs:dataPointLine></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataPointMarker" /> <c>&lt;cs:dataPointMarker></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataPointWireframe" /> <c>&lt;cs:dataPointWireframe></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DataTableStyle" /> <c>&lt;cs:dataTable></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DownBar" /> <c>&lt;cs:downBar></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.DropLine" /> <c>&lt;cs:dropLine></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ErrorBar" /> <c>&lt;cs:errorBar></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.Floor" /> <c>&lt;cs:floor></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.GridlineMajor" /> <c>&lt;cs:gridlineMajor></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.GridlineMinor" /> <c>&lt;cs:gridlineMinor></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.HiLoLine" /> <c>&lt;cs:hiLoLine></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LeaderLine" /> <c>&lt;cs:leaderLine></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LegendStyle" /> <c>&lt;cs:legend></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.PlotArea" /> <c>&lt;cs:plotArea></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.PlotArea3D" /> <c>&lt;cs:plotArea3D></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.SeriesAxis" /> <c>&lt;cs:seriesAxis></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.SeriesLine" /> <c>&lt;cs:seriesLine></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TitleStyle" /> <c>&lt;cs:title></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TrendlineStyle" /> <c>&lt;cs:trendline></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TrendlineLabel" /> <c>&lt;cs:trendlineLabel></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.UpBar" /> <c>&lt;cs:upBar></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ValueAxis" /> <c>&lt;cs:valueAxis></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.Wall" /> <c>&lt;cs:wall></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.MarkerLayoutProperties" /> <c>&lt;cs:dataPointMarkerLayout></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.AxisTitle" /> <c>&lt;cs:axisTitle></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.CategoryAxis" /> <c>&lt;cs:categoryAxis></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ChartArea" /> <c>&lt;cs:chartArea></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.DataLabel" /> <c>&lt;cs:dataLabel></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.DataLabelCallout" /> <c>&lt;cs:dataLabelCallout></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.DataPoint" /> <c>&lt;cs:dataPoint></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.DataPoint3D" /> <c>&lt;cs:dataPoint3D></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.DataPointLine" /> <c>&lt;cs:dataPointLine></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.DataPointMarker" /> <c>&lt;cs:dataPointMarker></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.DataPointWireframe" /> <c>&lt;cs:dataPointWireframe></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.DataTableStyle" /> <c>&lt;cs:dataTable></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.DownBar" /> <c>&lt;cs:downBar></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.DropLine" /> <c>&lt;cs:dropLine></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ErrorBar" /> <c>&lt;cs:errorBar></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.Floor" /> <c>&lt;cs:floor></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.GridlineMajor" /> <c>&lt;cs:gridlineMajor></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.GridlineMinor" /> <c>&lt;cs:gridlineMinor></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.HiLoLine" /> <c>&lt;cs:hiLoLine></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LeaderLine" /> <c>&lt;cs:leaderLine></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LegendStyle" /> <c>&lt;cs:legend></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.PlotArea" /> <c>&lt;cs:plotArea></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.PlotArea3D" /> <c>&lt;cs:plotArea3D></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.SeriesAxis" /> <c>&lt;cs:seriesAxis></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.SeriesLine" /> <c>&lt;cs:seriesLine></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TitleStyle" /> <c>&lt;cs:title></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TrendlineStyle" /> <c>&lt;cs:trendline></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TrendlineLabel" /> <c>&lt;cs:trendlineLabel></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.UpBar" /> <c>&lt;cs:upBar></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ValueAxis" /> <c>&lt;cs:valueAxis></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.Wall" /> <c>&lt;cs:wall></c></item>
 /// </list>
 /// </remarks>
 public partial class ChartStyle : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "chartStyle"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_ChartStyle"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "chartStyle"), new(Ns.cs, "CT_ChartStyle"));
 
-    public ChartStyle()
-    {
-    }
+    public ChartStyle() { }
 
-    public ChartStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ChartStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ChartStyle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ChartStyle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ChartStyle(string outerXml) : base(outerXml)
-    {
-    }
+    public ChartStyle(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public UInt32Value? Id
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Id { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -249,307 +210,163 @@ public partial class ChartStyle : OpenXmlPartRootElement
         builder.AddChild(UpBar.ElementType, static () => new UpBar());
         builder.AddChild(ValueAxis.ElementType, static () => new ValueAxis());
         builder.AddChild(Wall.ElementType, static () => new Wall());
-        builder.AddElement<ChartStyle>()
-            .AddAttribute("id", _ => _.Id);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(AxisTitle.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(CategoryAxis.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ChartArea.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(DataLabel.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(DataLabelCallout.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(DataPoint.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(DataPoint3D.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(DataPointLine.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(DataPointMarker.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(MarkerLayoutProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(DataPointWireframe.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(DataTableStyle.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(DownBar.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(DropLine.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ErrorBar.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(Floor.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(GridlineMajor.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(GridlineMinor.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(HiLoLine.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LeaderLine.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LegendStyle.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(PlotArea.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(PlotArea3D.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(SeriesAxis.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(SeriesLine.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TitleStyle.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TrendlineStyle.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TrendlineLabel.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(UpBar.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ValueAxis.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(Wall.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.AddAttribute<UInt32Value>("id", nameof(Id));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(AxisTitle.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(CategoryAxis.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ChartArea.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(DataLabel.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(DataLabelCallout.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(DataPoint.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(DataPoint3D.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(DataPointLine.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(DataPointMarker.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(MarkerLayoutProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(DataPointWireframe.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(DataTableStyle.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(DownBar.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(DropLine.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ErrorBar.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(Floor.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(GridlineMajor.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(GridlineMinor.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(HiLoLine.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LeaderLine.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LegendStyle.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(PlotArea.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(PlotArea3D.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(SeriesAxis.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(SeriesLine.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(TitleStyle.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(TrendlineStyle.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(TrendlineLabel.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(UpBar.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ValueAxis.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(Wall.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <summary>Represents cs:axisTitle. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public AxisTitle? AxisTitle
-    {
-        get => GetElement(AxisTitle.ElementType) as AxisTitle;
-        set => SetElement(value, AxisTitle.ElementType);
-    }
+    /// <summary>Represents cs:axisTitle</summary>
+    public AxisTitle? AxisTitle { get => GetElement(AxisTitle.ElementType) as AxisTitle; set => SetElement(value, AxisTitle.ElementType); }
 
-    /// <summary>Represents cs:categoryAxis. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public CategoryAxis? CategoryAxis
-    {
-        get => GetElement(CategoryAxis.ElementType) as CategoryAxis;
-        set => SetElement(value, CategoryAxis.ElementType);
-    }
+    /// <summary>Represents cs:categoryAxis</summary>
+    public CategoryAxis? CategoryAxis { get => GetElement(CategoryAxis.ElementType) as CategoryAxis; set => SetElement(value, CategoryAxis.ElementType); }
 
-    /// <summary>Represents cs:chartArea. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public ChartArea? ChartArea
-    {
-        get => GetElement(ChartArea.ElementType) as ChartArea;
-        set => SetElement(value, ChartArea.ElementType);
-    }
+    /// <summary>Represents cs:chartArea</summary>
+    public ChartArea? ChartArea { get => GetElement(ChartArea.ElementType) as ChartArea; set => SetElement(value, ChartArea.ElementType); }
 
-    /// <summary>Represents cs:dataLabel. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public DataLabel? DataLabel
-    {
-        get => GetElement(DataLabel.ElementType) as DataLabel;
-        set => SetElement(value, DataLabel.ElementType);
-    }
+    /// <summary>Represents cs:dataLabel</summary>
+    public DataLabel? DataLabel { get => GetElement(DataLabel.ElementType) as DataLabel; set => SetElement(value, DataLabel.ElementType); }
 
-    /// <summary>Represents cs:dataLabelCallout. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public DataLabelCallout? DataLabelCallout
-    {
-        get => GetElement(DataLabelCallout.ElementType) as DataLabelCallout;
-        set => SetElement(value, DataLabelCallout.ElementType);
-    }
+    /// <summary>Represents cs:dataLabelCallout</summary>
+    public DataLabelCallout? DataLabelCallout { get => GetElement(DataLabelCallout.ElementType) as DataLabelCallout; set => SetElement(value, DataLabelCallout.ElementType); }
 
-    /// <summary>Represents cs:dataPoint. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public DataPoint? DataPoint
-    {
-        get => GetElement(DataPoint.ElementType) as DataPoint;
-        set => SetElement(value, DataPoint.ElementType);
-    }
+    /// <summary>Represents cs:dataPoint</summary>
+    public DataPoint? DataPoint { get => GetElement(DataPoint.ElementType) as DataPoint; set => SetElement(value, DataPoint.ElementType); }
 
-    /// <summary>Represents cs:dataPoint3D. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public DataPoint3D? DataPoint3D
-    {
-        get => GetElement(DataPoint3D.ElementType) as DataPoint3D;
-        set => SetElement(value, DataPoint3D.ElementType);
-    }
+    /// <summary>Represents cs:dataPoint3D</summary>
+    public DataPoint3D? DataPoint3D { get => GetElement(DataPoint3D.ElementType) as DataPoint3D; set => SetElement(value, DataPoint3D.ElementType); }
 
-    /// <summary>Represents cs:dataPointLine. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public DataPointLine? DataPointLine
-    {
-        get => GetElement(DataPointLine.ElementType) as DataPointLine;
-        set => SetElement(value, DataPointLine.ElementType);
-    }
+    /// <summary>Represents cs:dataPointLine</summary>
+    public DataPointLine? DataPointLine { get => GetElement(DataPointLine.ElementType) as DataPointLine; set => SetElement(value, DataPointLine.ElementType); }
 
-    /// <summary>Represents cs:dataPointMarker. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public DataPointMarker? DataPointMarker
-    {
-        get => GetElement(DataPointMarker.ElementType) as DataPointMarker;
-        set => SetElement(value, DataPointMarker.ElementType);
-    }
+    /// <summary>Represents cs:dataPointMarker</summary>
+    public DataPointMarker? DataPointMarker { get => GetElement(DataPointMarker.ElementType) as DataPointMarker; set => SetElement(value, DataPointMarker.ElementType); }
 
-    /// <summary>Represents cs:dataPointMarkerLayout. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public MarkerLayoutProperties? MarkerLayoutProperties
-    {
-        get => GetElement(MarkerLayoutProperties.ElementType) as MarkerLayoutProperties;
-        set => SetElement(value, MarkerLayoutProperties.ElementType);
-    }
+    /// <summary>Represents cs:dataPointMarkerLayout</summary>
+    public MarkerLayoutProperties? MarkerLayoutProperties { get => GetElement(MarkerLayoutProperties.ElementType) as MarkerLayoutProperties; set => SetElement(value, MarkerLayoutProperties.ElementType); }
 
-    /// <summary>Represents cs:dataPointWireframe. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public DataPointWireframe? DataPointWireframe
-    {
-        get => GetElement(DataPointWireframe.ElementType) as DataPointWireframe;
-        set => SetElement(value, DataPointWireframe.ElementType);
-    }
+    /// <summary>Represents cs:dataPointWireframe</summary>
+    public DataPointWireframe? DataPointWireframe { get => GetElement(DataPointWireframe.ElementType) as DataPointWireframe; set => SetElement(value, DataPointWireframe.ElementType); }
 
-    /// <summary>Represents cs:dataTable. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public DataTableStyle? DataTableStyle
-    {
-        get => GetElement(DataTableStyle.ElementType) as DataTableStyle;
-        set => SetElement(value, DataTableStyle.ElementType);
-    }
+    /// <summary>Represents cs:dataTable</summary>
+    public DataTableStyle? DataTableStyle { get => GetElement(DataTableStyle.ElementType) as DataTableStyle; set => SetElement(value, DataTableStyle.ElementType); }
 
-    /// <summary>Represents cs:downBar. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public DownBar? DownBar
-    {
-        get => GetElement(DownBar.ElementType) as DownBar;
-        set => SetElement(value, DownBar.ElementType);
-    }
+    /// <summary>Represents cs:downBar</summary>
+    public DownBar? DownBar { get => GetElement(DownBar.ElementType) as DownBar; set => SetElement(value, DownBar.ElementType); }
 
-    /// <summary>Represents cs:dropLine. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public DropLine? DropLine
-    {
-        get => GetElement(DropLine.ElementType) as DropLine;
-        set => SetElement(value, DropLine.ElementType);
-    }
+    /// <summary>Represents cs:dropLine</summary>
+    public DropLine? DropLine { get => GetElement(DropLine.ElementType) as DropLine; set => SetElement(value, DropLine.ElementType); }
 
-    /// <summary>Represents cs:errorBar. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public ErrorBar? ErrorBar
-    {
-        get => GetElement(ErrorBar.ElementType) as ErrorBar;
-        set => SetElement(value, ErrorBar.ElementType);
-    }
+    /// <summary>Represents cs:errorBar</summary>
+    public ErrorBar? ErrorBar { get => GetElement(ErrorBar.ElementType) as ErrorBar; set => SetElement(value, ErrorBar.ElementType); }
 
-    /// <summary>Represents cs:floor. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public Floor? Floor
-    {
-        get => GetElement(Floor.ElementType) as Floor;
-        set => SetElement(value, Floor.ElementType);
-    }
+    /// <summary>Represents cs:floor</summary>
+    public Floor? Floor { get => GetElement(Floor.ElementType) as Floor; set => SetElement(value, Floor.ElementType); }
 
-    /// <summary>Represents cs:gridlineMajor. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public GridlineMajor? GridlineMajor
-    {
-        get => GetElement(GridlineMajor.ElementType) as GridlineMajor;
-        set => SetElement(value, GridlineMajor.ElementType);
-    }
+    /// <summary>Represents cs:gridlineMajor</summary>
+    public GridlineMajor? GridlineMajor { get => GetElement(GridlineMajor.ElementType) as GridlineMajor; set => SetElement(value, GridlineMajor.ElementType); }
 
-    /// <summary>Represents cs:gridlineMinor. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public GridlineMinor? GridlineMinor
-    {
-        get => GetElement(GridlineMinor.ElementType) as GridlineMinor;
-        set => SetElement(value, GridlineMinor.ElementType);
-    }
+    /// <summary>Represents cs:gridlineMinor</summary>
+    public GridlineMinor? GridlineMinor { get => GetElement(GridlineMinor.ElementType) as GridlineMinor; set => SetElement(value, GridlineMinor.ElementType); }
 
-    /// <summary>Represents cs:hiLoLine. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public HiLoLine? HiLoLine
-    {
-        get => GetElement(HiLoLine.ElementType) as HiLoLine;
-        set => SetElement(value, HiLoLine.ElementType);
-    }
+    /// <summary>Represents cs:hiLoLine</summary>
+    public HiLoLine? HiLoLine { get => GetElement(HiLoLine.ElementType) as HiLoLine; set => SetElement(value, HiLoLine.ElementType); }
 
-    /// <summary>Represents cs:leaderLine. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public LeaderLine? LeaderLine
-    {
-        get => GetElement(LeaderLine.ElementType) as LeaderLine;
-        set => SetElement(value, LeaderLine.ElementType);
-    }
+    /// <summary>Represents cs:leaderLine</summary>
+    public LeaderLine? LeaderLine { get => GetElement(LeaderLine.ElementType) as LeaderLine; set => SetElement(value, LeaderLine.ElementType); }
 
-    /// <summary>Represents cs:legend. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public LegendStyle? LegendStyle
-    {
-        get => GetElement(LegendStyle.ElementType) as LegendStyle;
-        set => SetElement(value, LegendStyle.ElementType);
-    }
+    /// <summary>Represents cs:legend</summary>
+    public LegendStyle? LegendStyle { get => GetElement(LegendStyle.ElementType) as LegendStyle; set => SetElement(value, LegendStyle.ElementType); }
 
-    /// <summary>Represents cs:plotArea. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public PlotArea? PlotArea
-    {
-        get => GetElement(PlotArea.ElementType) as PlotArea;
-        set => SetElement(value, PlotArea.ElementType);
-    }
+    /// <summary>Represents cs:plotArea</summary>
+    public PlotArea? PlotArea { get => GetElement(PlotArea.ElementType) as PlotArea; set => SetElement(value, PlotArea.ElementType); }
 
-    /// <summary>Represents cs:plotArea3D. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public PlotArea3D? PlotArea3D
-    {
-        get => GetElement(PlotArea3D.ElementType) as PlotArea3D;
-        set => SetElement(value, PlotArea3D.ElementType);
-    }
+    /// <summary>Represents cs:plotArea3D</summary>
+    public PlotArea3D? PlotArea3D { get => GetElement(PlotArea3D.ElementType) as PlotArea3D; set => SetElement(value, PlotArea3D.ElementType); }
 
-    /// <summary>Represents cs:seriesAxis. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public SeriesAxis? SeriesAxis
-    {
-        get => GetElement(SeriesAxis.ElementType) as SeriesAxis;
-        set => SetElement(value, SeriesAxis.ElementType);
-    }
+    /// <summary>Represents cs:seriesAxis</summary>
+    public SeriesAxis? SeriesAxis { get => GetElement(SeriesAxis.ElementType) as SeriesAxis; set => SetElement(value, SeriesAxis.ElementType); }
 
-    /// <summary>Represents cs:seriesLine. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public SeriesLine? SeriesLine
-    {
-        get => GetElement(SeriesLine.ElementType) as SeriesLine;
-        set => SetElement(value, SeriesLine.ElementType);
-    }
+    /// <summary>Represents cs:seriesLine</summary>
+    public SeriesLine? SeriesLine { get => GetElement(SeriesLine.ElementType) as SeriesLine; set => SetElement(value, SeriesLine.ElementType); }
 
-    /// <summary>Represents cs:title. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public TitleStyle? TitleStyle
-    {
-        get => GetElement(TitleStyle.ElementType) as TitleStyle;
-        set => SetElement(value, TitleStyle.ElementType);
-    }
+    /// <summary>Represents cs:title</summary>
+    public TitleStyle? TitleStyle { get => GetElement(TitleStyle.ElementType) as TitleStyle; set => SetElement(value, TitleStyle.ElementType); }
 
-    /// <summary>Represents cs:trendline. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public TrendlineStyle? TrendlineStyle
-    {
-        get => GetElement(TrendlineStyle.ElementType) as TrendlineStyle;
-        set => SetElement(value, TrendlineStyle.ElementType);
-    }
+    /// <summary>Represents cs:trendline</summary>
+    public TrendlineStyle? TrendlineStyle { get => GetElement(TrendlineStyle.ElementType) as TrendlineStyle; set => SetElement(value, TrendlineStyle.ElementType); }
 
-    /// <summary>Represents cs:trendlineLabel. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public TrendlineLabel? TrendlineLabel
-    {
-        get => GetElement(TrendlineLabel.ElementType) as TrendlineLabel;
-        set => SetElement(value, TrendlineLabel.ElementType);
-    }
+    /// <summary>Represents cs:trendlineLabel</summary>
+    public TrendlineLabel? TrendlineLabel { get => GetElement(TrendlineLabel.ElementType) as TrendlineLabel; set => SetElement(value, TrendlineLabel.ElementType); }
 
-    /// <summary>Represents cs:upBar. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public UpBar? UpBar
-    {
-        get => GetElement(UpBar.ElementType) as UpBar;
-        set => SetElement(value, UpBar.ElementType);
-    }
+    /// <summary>Represents cs:upBar</summary>
+    public UpBar? UpBar { get => GetElement(UpBar.ElementType) as UpBar; set => SetElement(value, UpBar.ElementType); }
 
-    /// <summary>Represents cs:valueAxis. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public ValueAxis? ValueAxis
-    {
-        get => GetElement(ValueAxis.ElementType) as ValueAxis;
-        set => SetElement(value, ValueAxis.ElementType);
-    }
+    /// <summary>Represents cs:valueAxis</summary>
+    public ValueAxis? ValueAxis { get => GetElement(ValueAxis.ElementType) as ValueAxis; set => SetElement(value, ValueAxis.ElementType); }
 
-    /// <summary>Represents cs:wall. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public Wall? Wall
-    {
-        get => GetElement(Wall.ElementType) as Wall;
-        set => SetElement(value, Wall.ElementType);
-    }
+    /// <summary>Represents cs:wall</summary>
+    public Wall? Wall { get => GetElement(Wall.ElementType) as Wall; set => SetElement(value, Wall.ElementType); }
 
-    /// <summary>Represents cs:extLst. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public OfficeArtExtensionList? OfficeArtExtensionList
-    {
-        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
-        set => SetElement(value, OfficeArtExtensionList.ElementType);
-    }
+    /// <summary>Represents cs:extLst</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList { get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList; set => SetElement(value, OfficeArtExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ChartStyle>(deep);
 
-    internal ChartStyle(ChartStylePart ownerPart) : base(ownerPart)
-    {
-    }
+    internal ChartStyle(ChartStylePart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the ChartStylePart
-    /// </summary>
+    /// <summary>Loads the DOM from the ChartStylePart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(ChartStylePart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the ChartStylePart.
-    /// </summary>
+    /// <summary>Saves the DOM into the ChartStylePart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(ChartStylePart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the ChartStylePart associated with this element.
-    /// </summary>
-    public ChartStylePart? ChartStylePart
-    {
-        get => OpenXmlPart as ChartStylePart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the ChartStylePart associated with this element.</summary>
+    public ChartStylePart? ChartStylePart { get => OpenXmlPart as ChartStylePart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:variation.</para>
+/// <para>The cs:variation element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -586,23 +403,15 @@ public partial class ChartStyle : OpenXmlPartRootElement
 /// </remarks>
 public partial class ColorStyleVariation : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "variation"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_ColorStyleVariation"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "variation"), new(Ns.cs, "CT_ColorStyleVariation"));
 
-    public ColorStyleVariation()
-    {
-    }
+    public ColorStyleVariation() { }
 
-    public ColorStyleVariation(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ColorStyleVariation(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ColorStyleVariation(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ColorStyleVariation(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ColorStyleVariation(string outerXml) : base(outerXml)
-    {
-    }
+    public ColorStyleVariation(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -637,52 +446,45 @@ public partial class ColorStyleVariation : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Alpha.ElementType, static () => new OfficeOpenXml.Drawing.Alpha());
         builder.AddChild(OfficeOpenXml.Drawing.AlphaModulation.ElementType, static () => new OfficeOpenXml.Drawing.AlphaModulation());
         builder.AddChild(OfficeOpenXml.Drawing.HueModulation.ElementType, static () => new OfficeOpenXml.Drawing.HueModulation());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.Tint.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Shade.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Complement.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Inverse.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Gray.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Alpha.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.AlphaOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.AlphaModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Hue.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HueOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HueModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Saturation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SaturationOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SaturationModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Luminance.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.LuminanceOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.LuminanceModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Red.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RedOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RedModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Green.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GreenOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GreenModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Blue.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.BlueOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.BlueModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Gamma.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.InverseGamma.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.Tint.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Shade.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Complement.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Inverse.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Gray.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Alpha.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.AlphaOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.AlphaModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Hue.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HueOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HueModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Saturation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SaturationOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SaturationModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Luminance.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.LuminanceOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.LuminanceModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Red.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RedOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RedModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Green.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GreenOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GreenModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Blue.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.BlueOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.BlueModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Gamma.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.InverseGamma.ElementType)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorStyleVariation>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:extLst.</para>
+/// <para>The cs:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -692,23 +494,15 @@ public partial class ColorStyleVariation : OpenXmlCompositeElement
 /// </remarks>
 public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "extLst"), new(Ns.a, "CT_OfficeArtExtensionList"));
 
-    public OfficeArtExtensionList()
-    {
-    }
+    public OfficeArtExtensionList() { }
 
-    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public OfficeArtExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -716,25 +510,18 @@ public partial class OfficeArtExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group([
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeArtExtensionList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:styleClr.</para>
+/// <para>The cs:styleClr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -771,30 +558,18 @@ public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 /// </remarks>
 public partial class StyleColor : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "styleClr"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleColor"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "styleClr"), new(Ns.cs, "CT_StyleColor"));
 
-    public StyleColor()
-    {
-    }
+    public StyleColor() { }
 
-    public StyleColor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public StyleColor(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public StyleColor(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public StyleColor(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public StyleColor(string outerXml) : base(outerXml)
-    {
-    }
+    public StyleColor(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -829,62 +604,54 @@ public partial class StyleColor : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Alpha.ElementType, static () => new OfficeOpenXml.Drawing.Alpha());
         builder.AddChild(OfficeOpenXml.Drawing.AlphaModulation.ElementType, static () => new OfficeOpenXml.Drawing.AlphaModulation());
         builder.AddChild(OfficeOpenXml.Drawing.HueModulation.ElementType, static () => new OfficeOpenXml.Drawing.HueModulation());
-        builder.AddElement<StyleColor>()
-            .AddAttribute("val", _ => _.Val, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<UInt32Value>(NumberValidator.Instance);
-                    union.AddValidator<EnumValue<StyleColorEnum>>(EnumValidator.Instance);
-                    union.AddValidator(StringValidator.Instance);
-                });
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("val", nameof(Val), _ =>
         {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+            _.AddUnion(union =>
             {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.Tint.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Shade.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Complement.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Inverse.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Gray.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Alpha.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.AlphaOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.AlphaModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Hue.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HueOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HueModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Saturation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SaturationOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SaturationModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Luminance.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.LuminanceOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.LuminanceModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Red.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RedOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RedModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Green.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GreenOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GreenModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Blue.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.BlueOffset.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.BlueModulation.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Gamma.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.InverseGamma.ElementType, 1, 1)
-                }
-            }
-        };
+                union.AddValidator<UInt32Value>(NumberValidator.Instance);
+                union.AddValidator<EnumValue<StyleColorEnum>>(EnumValidator.Instance);
+                union.AddValidator(StringValidator.Instance);
+            });
+        });
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.Tint.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Shade.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Complement.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Inverse.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Gray.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Alpha.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.AlphaOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.AlphaModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Hue.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HueOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HueModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Saturation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SaturationOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SaturationModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Luminance.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.LuminanceOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.LuminanceModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Red.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RedOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RedModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Green.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GreenOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GreenModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Blue.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.BlueOffset.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.BlueModulation.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Gamma.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.InverseGamma.ElementType)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleColor>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:lnRef.</para>
+/// <para>The cs:lnRef element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -900,54 +667,39 @@ public partial class StyleColor : OpenXmlCompositeElement
 /// </remarks>
 public partial class LineReference : StyleReference
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "lnRef"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleReference"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "lnRef"), new(Ns.cs, "CT_StyleReference"));
 
-    public LineReference()
-    {
-    }
+    public LineReference() { }
 
-    public LineReference(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LineReference(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LineReference(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LineReference(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LineReference(string outerXml) : base(outerXml)
-    {
-    }
+    public LineReference(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HslColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SystemColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SchemeColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetColor.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(StyleColor.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HslColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SystemColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SchemeColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetColor.ElementType)])]),
+            Particle.Element(StyleColor.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineReference>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:fillRef.</para>
+/// <para>The cs:fillRef element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -963,54 +715,39 @@ public partial class LineReference : StyleReference
 /// </remarks>
 public partial class FillReference : StyleReference
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "fillRef"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleReference"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "fillRef"), new(Ns.cs, "CT_StyleReference"));
 
-    public FillReference()
-    {
-    }
+    public FillReference() { }
 
-    public FillReference(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public FillReference(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public FillReference(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public FillReference(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public FillReference(string outerXml) : base(outerXml)
-    {
-    }
+    public FillReference(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HslColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SystemColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SchemeColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetColor.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(StyleColor.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HslColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SystemColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SchemeColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetColor.ElementType)])]),
+            Particle.Element(StyleColor.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FillReference>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:effectRef.</para>
+/// <para>The cs:effectRef element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1026,48 +763,33 @@ public partial class FillReference : StyleReference
 /// </remarks>
 public partial class EffectReference : StyleReference
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "effectRef"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleReference"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "effectRef"), new(Ns.cs, "CT_StyleReference"));
 
-    public EffectReference()
-    {
-    }
+    public EffectReference() { }
 
-    public EffectReference(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public EffectReference(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public EffectReference(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public EffectReference(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public EffectReference(string outerXml) : base(outerXml)
-    {
-    }
+    public EffectReference(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HslColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SystemColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SchemeColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetColor.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(StyleColor.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HslColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SystemColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SchemeColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetColor.ElementType)])]),
+            Particle.Element(StyleColor.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EffectReference>(deep);
 }
 
@@ -1086,37 +808,21 @@ public partial class EffectReference : StyleReference
 /// </remarks>
 public abstract partial class StyleReference : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleReference"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.cs, "CT_StyleReference"));
 
-    protected StyleReference()
-    {
-    }
+    protected StyleReference() { }
 
-    protected StyleReference(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    protected StyleReference(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    protected StyleReference(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    protected StyleReference(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    protected StyleReference(string outerXml) : base(outerXml)
-    {
-    }
+    protected StyleReference(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2013 and later. Represents idx in the schema</summary>
-    public UInt32Value? Index
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Index { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later. Represents mods in the schema</summary>
-    public ListValue<StringValue>? Modifiers
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? Modifiers { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1128,27 +834,22 @@ public abstract partial class StyleReference : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
         builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
         builder.AddChild(StyleColor.ElementType, static () => new StyleColor());
-        builder.AddElement<StyleReference>()
-            .AddAttribute("idx", _ => _.Index, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("mods", _ => _.Modifiers);
+        builder.AddAttribute<UInt32Value>("idx", nameof(Index), RequiredValidator.Instance);
+        builder.AddAttribute<ListValue<StringValue>>("mods", nameof(Modifiers));
     }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:lineWidthScale.</para>
+/// <para>The cs:lineWidthScale element.</para>
 /// </summary>
 public partial class LineWidthScale : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "lineWidthScale"), new("http://www.w3.org/2001/XMLSchema", "double"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "lineWidthScale"), new(Ns.xsd, "double"));
 
-    public LineWidthScale()
-    {
-    }
+    public LineWidthScale() { }
 
-    public LineWidthScale(string text) : base(text)
-    {
-    }
+    public LineWidthScale(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1163,13 +864,12 @@ public partial class LineWidthScale : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Office2013;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineWidthScale>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:fontRef.</para>
+/// <para>The cs:fontRef element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1185,37 +885,21 @@ public partial class LineWidthScale : OpenXmlLeafTextElement
 /// </remarks>
 public partial class FontReference : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "fontRef"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_FontReference"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "fontRef"), new(Ns.cs, "CT_FontReference"));
 
-    public FontReference()
-    {
-    }
+    public FontReference() { }
 
-    public FontReference(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public FontReference(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public FontReference(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public FontReference(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public FontReference(string outerXml) : base(outerXml)
-    {
-    }
+    public FontReference(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2013 and later. Represents idx in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.FontCollectionIndexValues>? Index
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.FontCollectionIndexValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.FontCollectionIndexValues>? Index { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.FontCollectionIndexValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later. Represents mods in the schema</summary>
-    public ListValue<StringValue>? Modifiers
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? Modifiers { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1229,38 +913,30 @@ public partial class FontReference : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
         builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
         builder.AddChild(StyleColor.ElementType, static () => new StyleColor());
-        builder.AddElement<FontReference>()
-            .AddAttribute("idx", _ => _.Index, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("mods", _ => _.Modifiers);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.FontCollectionIndexValues>>("idx", nameof(Index), _ =>
         {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HslColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SystemColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SchemeColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetColor.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(StyleColor.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<ListValue<StringValue>>("mods", nameof(Modifiers));
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HslColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SystemColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SchemeColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetColor.ElementType)])]),
+            Particle.Element(StyleColor.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FontReference>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:spPr.</para>
+/// <para>The cs:spPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1284,30 +960,18 @@ public partial class FontReference : OpenXmlCompositeElement
 /// </remarks>
 public partial class ShapeProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "spPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "spPr"), new(Ns.a, "CT_ShapeProperties"));
 
-    public ShapeProperties()
-    {
-    }
+    public ShapeProperties() { }
 
-    public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ShapeProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public ShapeProperties(string outerXml) : base(outerXml) { }
 
     /// <summary>Represents bwMode in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1329,60 +993,40 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.ShapePropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ShapePropertiesExtensionList());
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
         builder.AddChild(OfficeOpenXml.Drawing.Transform2D.ElementType, static () => new OfficeOpenXml.Drawing.Transform2D());
-        builder.AddElement<ShapeProperties>()
-            .AddAttribute("bwMode", _ => _.BlackWhiteMode, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.CustomGeometry.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetGeometry.ElementType, 1, 1)
-                }
-            },
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.NoFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SolidFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GradientFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.BlipFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PatternFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GroupFill.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Drawing.Outline.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectList.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectDag.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Drawing.Scene3DType.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Shape3DType.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ShapePropertiesExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>("bwMode", nameof(BlackWhiteMode), new StringValidator() { IsToken = (true) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.CustomGeometry.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetGeometry.ElementType)])]),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.NoFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SolidFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GradientFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.BlipFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PatternFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GroupFill.ElementType)])]),
+            Particle.Element(OfficeOpenXml.Drawing.Outline.ElementType, 0, 1),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.EffectList.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.EffectDag.ElementType)])]),
+            Particle.Element(OfficeOpenXml.Drawing.Scene3DType.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Shape3DType.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ShapePropertiesExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>2D Transform for Individual Objects. Represents a:xfrm. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Transform2D? Transform2D
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D;
-        set => SetElement(value, OfficeOpenXml.Drawing.Transform2D.ElementType);
-    }
+    /// <summary>2D Transform for Individual Objects. Represents a:xfrm</summary>
+    public OfficeOpenXml.Drawing.Transform2D? Transform2D { get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D; set => SetElement(value, OfficeOpenXml.Drawing.Transform2D.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:defRPr.</para>
+/// <para>The cs:defRPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1413,151 +1057,67 @@ public partial class ShapeProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class TextCharacterPropertiesType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "defRPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextCharacterProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "defRPr"), new(Ns.a, "CT_TextCharacterProperties"));
 
-    public TextCharacterPropertiesType()
-    {
-    }
+    public TextCharacterPropertiesType() { }
 
-    public TextCharacterPropertiesType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TextCharacterPropertiesType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TextCharacterPropertiesType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TextCharacterPropertiesType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TextCharacterPropertiesType(string outerXml) : base(outerXml)
-    {
-    }
+    public TextCharacterPropertiesType(string outerXml) : base(outerXml) { }
 
-    public BooleanValue? Kumimoji
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Kumimoji { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents lang in the schema</summary>
-    public StringValue? Language
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Language { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents altLang in the schema</summary>
-    public StringValue? AlternativeLanguage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? AlternativeLanguage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents sz in the schema</summary>
-    public Int32Value? FontSize
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? FontSize { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents b in the schema</summary>
-    public BooleanValue? Bold
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Bold { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents i in the schema</summary>
-    public BooleanValue? Italic
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Italic { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents u in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.TextUnderlineValues>? Underline
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextUnderlineValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.TextUnderlineValues>? Underline { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextUnderlineValues>>(); set => SetAttribute(value); }
 
-    public EnumValue<OfficeOpenXml.Drawing.TextStrikeValues>? Strike
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextStrikeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.TextStrikeValues>? Strike { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextStrikeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Represents kern in the schema</summary>
-    public Int32Value? Kerning
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Kerning { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents cap in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.TextCapsValues>? Capital
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextCapsValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.TextCapsValues>? Capital { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextCapsValues>>(); set => SetAttribute(value); }
 
     /// <summary>Represents spc in the schema</summary>
-    public Int32Value? Spacing
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Spacing { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents normalizeH in the schema</summary>
-    public BooleanValue? NormalizeHeight
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? NormalizeHeight { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public Int32Value? Baseline
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Baseline { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    public BooleanValue? NoProof
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? NoProof { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Dirty
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Dirty { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents err in the schema</summary>
-    public BooleanValue? SpellingError
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? SpellingError { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents smtClean in the schema</summary>
-    public BooleanValue? SmartTagClean
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? SmartTagClean { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents smtId in the schema</summary>
-    public UInt32Value? SmartTagId
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? SmartTagId { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents bmk in the schema</summary>
-    public StringValue? Bookmark
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Bookmark { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1586,91 +1146,67 @@ public partial class TextCharacterPropertiesType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.UnderlineFillText.ElementType, static () => new OfficeOpenXml.Drawing.UnderlineFillText());
         builder.AddChild(OfficeOpenXml.Drawing.UnderlineFill.ElementType, static () => new OfficeOpenXml.Drawing.UnderlineFill());
         builder.AddChild(OfficeOpenXml.Drawing.UnderlineFollowsText.ElementType, static () => new OfficeOpenXml.Drawing.UnderlineFollowsText());
-        builder.AddElement<TextCharacterPropertiesType>()
-            .AddAttribute("kumimoji", _ => _.Kumimoji)
-            .AddAttribute("lang", _ => _.Language)
-            .AddAttribute("altLang", _ => _.AlternativeLanguage)
-            .AddAttribute("sz", _ => _.FontSize, _ => _.AddValidator(new NumberValidator() { MinInclusive = (100L), MaxInclusive = (400000L) }))
-            .AddAttribute("b", _ => _.Bold)
-            .AddAttribute("i", _ => _.Italic)
-            .AddAttribute("u", _ => _.Underline, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("strike", _ => _.Strike, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("kern", _ => _.Kerning, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (400000L) }))
-            .AddAttribute("cap", _ => _.Capital, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("spc", _ => _.Spacing, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-400000L), MaxInclusive = (400000L) }))
-            .AddAttribute("normalizeH", _ => _.NormalizeHeight)
-            .AddAttribute("baseline", _ => _.Baseline)
-            .AddAttribute("noProof", _ => _.NoProof)
-            .AddAttribute("dirty", _ => _.Dirty)
-            .AddAttribute("err", _ => _.SpellingError)
-            .AddAttribute("smtClean", _ => _.SmartTagClean)
-            .AddAttribute("smtId", _ => _.SmartTagId)
-            .AddAttribute("bmk", _ => _.Bookmark);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.Outline.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.NoFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SolidFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GradientFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.BlipFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PatternFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GroupFill.ElementType, 1, 1)
-                }
-            },
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectList.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectDag.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Drawing.Highlight.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.UnderlineFollowsText.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.Underline.ElementType, 0, 1)
-                }
-            },
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.UnderlineFillText.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.UnderlineFill.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Drawing.LatinFont.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.EastAsianFont.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ComplexScriptFont.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.SymbolFont.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnMouseOver.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.RightToLeft.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<BooleanValue>("kumimoji", nameof(Kumimoji));
+        builder.AddAttribute<StringValue>("lang", nameof(Language));
+        builder.AddAttribute<StringValue>("altLang", nameof(AlternativeLanguage));
+        builder.AddAttribute<Int32Value>("sz", nameof(FontSize), new NumberValidator() { MinInclusive = (100L), MaxInclusive = (400000L) });
+        builder.AddAttribute<BooleanValue>("b", nameof(Bold));
+        builder.AddAttribute<BooleanValue>("i", nameof(Italic));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.TextUnderlineValues>>("u", nameof(Underline), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.TextStrikeValues>>("strike", nameof(Strike), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<Int32Value>("kern", nameof(Kerning), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (400000L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.TextCapsValues>>("cap", nameof(Capital), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<Int32Value>("spc", nameof(Spacing), new NumberValidator() { MinInclusive = (-400000L), MaxInclusive = (400000L) });
+        builder.AddAttribute<BooleanValue>("normalizeH", nameof(NormalizeHeight));
+        builder.AddAttribute<Int32Value>("baseline", nameof(Baseline));
+        builder.AddAttribute<BooleanValue>("noProof", nameof(NoProof));
+        builder.AddAttribute<BooleanValue>("dirty", nameof(Dirty));
+        builder.AddAttribute<BooleanValue>("err", nameof(SpellingError));
+        builder.AddAttribute<BooleanValue>("smtClean", nameof(SmartTagClean));
+        builder.AddAttribute<UInt32Value>("smtId", nameof(SmartTagId));
+        builder.AddAttribute<StringValue>("bmk", nameof(Bookmark));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.Outline.ElementType, 0, 1),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.NoFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SolidFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GradientFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.BlipFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PatternFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GroupFill.ElementType)])]),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.EffectList.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.EffectDag.ElementType)])]),
+            Particle.Element(OfficeOpenXml.Drawing.Highlight.ElementType, 0, 1),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.UnderlineFollowsText.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.Underline.ElementType, 0, 1)])]),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.UnderlineFillText.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.UnderlineFill.ElementType)])]),
+            Particle.Element(OfficeOpenXml.Drawing.LatinFont.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.EastAsianFont.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ComplexScriptFont.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.SymbolFont.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.HyperlinkOnMouseOver.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.RightToLeft.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents a:ln. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Outline? Outline
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Outline.ElementType) as OfficeOpenXml.Drawing.Outline;
-        set => SetElement(value, OfficeOpenXml.Drawing.Outline.ElementType);
-    }
+    /// <summary>Represents a:ln</summary>
+    public OfficeOpenXml.Drawing.Outline? Outline { get => GetElement(OfficeOpenXml.Drawing.Outline.ElementType) as OfficeOpenXml.Drawing.Outline; set => SetElement(value, OfficeOpenXml.Drawing.Outline.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextCharacterPropertiesType>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:bodyPr.</para>
+/// <para>The cs:bodyPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1687,154 +1223,70 @@ public partial class TextCharacterPropertiesType : OpenXmlCompositeElement
 /// </remarks>
 public partial class TextBodyProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "bodyPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBodyProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "bodyPr"), new(Ns.a, "CT_TextBodyProperties"));
 
-    public TextBodyProperties()
-    {
-    }
+    public TextBodyProperties() { }
 
-    public TextBodyProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TextBodyProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TextBodyProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TextBodyProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TextBodyProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public TextBodyProperties(string outerXml) : base(outerXml) { }
 
     /// <summary>Represents rot in the schema</summary>
-    public Int32Value? Rotation
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Rotation { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Paragraph Spacing. Represents spcFirstLastPara in the schema</summary>
-    public BooleanValue? UseParagraphSpacing
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? UseParagraphSpacing { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Text Vertical Overflow. Represents vertOverflow in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.TextVerticalOverflowValues>? VerticalOverflow
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextVerticalOverflowValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.TextVerticalOverflowValues>? VerticalOverflow { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextVerticalOverflowValues>>(); set => SetAttribute(value); }
 
     /// <summary>Text Horizontal Overflow. Represents horzOverflow in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.TextHorizontalOverflowValues>? HorizontalOverflow
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextHorizontalOverflowValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.TextHorizontalOverflowValues>? HorizontalOverflow { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextHorizontalOverflowValues>>(); set => SetAttribute(value); }
 
     /// <summary>Vertical Text. Represents vert in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.TextVerticalValues>? Vertical
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextVerticalValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.TextVerticalValues>? Vertical { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextVerticalValues>>(); set => SetAttribute(value); }
 
     /// <summary>Text Wrapping Type</summary>
-    public EnumValue<OfficeOpenXml.Drawing.TextWrappingValues>? Wrap
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextWrappingValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.TextWrappingValues>? Wrap { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextWrappingValues>>(); set => SetAttribute(value); }
 
     /// <summary>Represents lIns in the schema</summary>
-    public Int32Value? LeftInset
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? LeftInset { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents tIns in the schema</summary>
-    public Int32Value? TopInset
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? TopInset { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents rIns in the schema</summary>
-    public Int32Value? RightInset
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? RightInset { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents bIns in the schema</summary>
-    public Int32Value? BottomInset
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? BottomInset { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Number of Columns. Represents numCol in the schema</summary>
-    public Int32Value? ColumnCount
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? ColumnCount { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Space Between Columns. Represents spcCol in the schema</summary>
-    public Int32Value? ColumnSpacing
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? ColumnSpacing { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents rtlCol in the schema</summary>
-    public BooleanValue? RightToLeftColumns
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? RightToLeftColumns { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? FromWordArt
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? FromWordArt { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public EnumValue<OfficeOpenXml.Drawing.TextAnchoringTypeValues>? Anchor
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextAnchoringTypeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.TextAnchoringTypeValues>? Anchor { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.TextAnchoringTypeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Represents anchorCtr in the schema</summary>
-    public BooleanValue? AnchorCenter
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? AnchorCenter { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents forceAA in the schema</summary>
-    public BooleanValue? ForceAntiAlias
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ForceAntiAlias { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Text Upright. Represents upright in the schema</summary>
-    public BooleanValue? UpRight
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? UpRight { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents compatLnSpc in the schema</summary>
-    public BooleanValue? CompatibleLineSpacing
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? CompatibleLineSpacing { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1849,69 +1301,53 @@ public partial class TextBodyProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.NoAutoFit.ElementType, static () => new OfficeOpenXml.Drawing.NoAutoFit());
         builder.AddChild(OfficeOpenXml.Drawing.NormalAutoFit.ElementType, static () => new OfficeOpenXml.Drawing.NormalAutoFit());
         builder.AddChild(OfficeOpenXml.Drawing.ShapeAutoFit.ElementType, static () => new OfficeOpenXml.Drawing.ShapeAutoFit());
-        builder.AddElement<TextBodyProperties>()
-            .AddAttribute("rot", _ => _.Rotation)
-            .AddAttribute("spcFirstLastPara", _ => _.UseParagraphSpacing)
-            .AddAttribute("vertOverflow", _ => _.VerticalOverflow, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("horzOverflow", _ => _.HorizontalOverflow, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("vert", _ => _.Vertical, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("wrap", _ => _.Wrap, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("lIns", _ => _.LeftInset)
-            .AddAttribute("tIns", _ => _.TopInset)
-            .AddAttribute("rIns", _ => _.RightInset)
-            .AddAttribute("bIns", _ => _.BottomInset)
-            .AddAttribute("numCol", _ => _.ColumnCount, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (16L) }))
-            .AddAttribute("spcCol", _ => _.ColumnSpacing, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L) }))
-            .AddAttribute("rtlCol", _ => _.RightToLeftColumns)
-            .AddAttribute("fromWordArt", _ => _.FromWordArt)
-            .AddAttribute("anchor", _ => _.Anchor, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("anchorCtr", _ => _.AnchorCenter)
-            .AddAttribute("forceAA", _ => _.ForceAntiAlias)
-            .AddAttribute("upright", _ => _.UpRight)
-            .AddAttribute("compatLnSpc", _ => _.CompatibleLineSpacing);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.PresetTextWarp.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.NoAutoFit.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.NormalAutoFit.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.ShapeAutoFit.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Drawing.Scene3DType.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.Shape3DType.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.FlatText.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<Int32Value>("rot", nameof(Rotation));
+        builder.AddAttribute<BooleanValue>("spcFirstLastPara", nameof(UseParagraphSpacing));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.TextVerticalOverflowValues>>("vertOverflow", nameof(VerticalOverflow), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.TextHorizontalOverflowValues>>("horzOverflow", nameof(HorizontalOverflow), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.TextVerticalValues>>("vert", nameof(Vertical), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.TextWrappingValues>>("wrap", nameof(Wrap), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<Int32Value>("lIns", nameof(LeftInset));
+        builder.AddAttribute<Int32Value>("tIns", nameof(TopInset));
+        builder.AddAttribute<Int32Value>("rIns", nameof(RightInset));
+        builder.AddAttribute<Int32Value>("bIns", nameof(BottomInset));
+        builder.AddAttribute<Int32Value>("numCol", nameof(ColumnCount), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (16L) });
+        builder.AddAttribute<Int32Value>("spcCol", nameof(ColumnSpacing), new NumberValidator() { MinInclusive = (0L) });
+        builder.AddAttribute<BooleanValue>("rtlCol", nameof(RightToLeftColumns));
+        builder.AddAttribute<BooleanValue>("fromWordArt", nameof(FromWordArt));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.TextAnchoringTypeValues>>("anchor", nameof(Anchor), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<BooleanValue>("anchorCtr", nameof(AnchorCenter));
+        builder.AddAttribute<BooleanValue>("forceAA", nameof(ForceAntiAlias));
+        builder.AddAttribute<BooleanValue>("upright", nameof(UpRight));
+        builder.AddAttribute<BooleanValue>("compatLnSpc", nameof(CompatibleLineSpacing));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.PresetTextWarp.ElementType, 0, 1),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.NoAutoFit.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.NormalAutoFit.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.ShapeAutoFit.ElementType)])]),
+            Particle.Element(OfficeOpenXml.Drawing.Scene3DType.ElementType, 0, 1),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.Shape3DType.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.FlatText.ElementType)])]),
+            Particle.Element(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Preset Text Shape. Represents a:prstTxWarp. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.PresetTextWarp? PresetTextWarp
-    {
-        get => GetElement(OfficeOpenXml.Drawing.PresetTextWarp.ElementType) as OfficeOpenXml.Drawing.PresetTextWarp;
-        set => SetElement(value, OfficeOpenXml.Drawing.PresetTextWarp.ElementType);
-    }
+    /// <summary>Preset Text Shape. Represents a:prstTxWarp</summary>
+    public OfficeOpenXml.Drawing.PresetTextWarp? PresetTextWarp { get => GetElement(OfficeOpenXml.Drawing.PresetTextWarp.ElementType) as OfficeOpenXml.Drawing.PresetTextWarp; set => SetElement(value, OfficeOpenXml.Drawing.PresetTextWarp.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextBodyProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:categoryAxis.</para>
+/// <para>The cs:categoryAxis element.</para>
 /// </summary>
 public partial class CategoryAxisProperties : AxisProperties
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "categoryAxis"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_AxisProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "categoryAxis"), new(Ns.cs, "CT_AxisProps"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1920,17 +1356,16 @@ public partial class CategoryAxisProperties : AxisProperties
         builder.Availability = FileFormatVersions.Office2013;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CategoryAxisProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:seriesAxis.</para>
+/// <para>The cs:seriesAxis element.</para>
 /// </summary>
 public partial class SeriesAxisProperties : AxisProperties
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "seriesAxis"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_AxisProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "seriesAxis"), new(Ns.cs, "CT_AxisProps"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1939,17 +1374,16 @@ public partial class SeriesAxisProperties : AxisProperties
         builder.Availability = FileFormatVersions.Office2013;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SeriesAxisProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:valueAxis.</para>
+/// <para>The cs:valueAxis element.</para>
 /// </summary>
 public partial class ValueAxisProperties : AxisProperties
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "valueAxis"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_AxisProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "valueAxis"), new(Ns.cs, "CT_AxisProps"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1958,2293 +1392,1795 @@ public partial class ValueAxisProperties : AxisProperties
         builder.Availability = FileFormatVersions.Office2013;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ValueAxisProperties>(deep);
 }
 
 /// <summary>This class is available in Office 2013 and above.</summary>
 public abstract partial class AxisProperties : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_AxisProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.cs, "CT_AxisProps"));
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? Visible
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? Visible { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<TickMarkNinch>? MajorTick
-    {
-        get => GetAttribute<EnumValue<TickMarkNinch>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<TickMarkNinch>? MajorTick { get => GetAttribute<EnumValue<TickMarkNinch>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later. Represents minorTick in the schema</summary>
-    public EnumValue<TickMarkNinch>? MinorTickProp
-    {
-        get => GetAttribute<EnumValue<TickMarkNinch>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<TickMarkNinch>? MinorTickProp { get => GetAttribute<EnumValue<TickMarkNinch>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<TickLabelPositionNinch>? LabelPosition
-    {
-        get => GetAttribute<EnumValue<TickLabelPositionNinch>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<TickLabelPositionNinch>? LabelPosition { get => GetAttribute<EnumValue<TickLabelPositionNinch>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? MajorGridlines
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? MajorGridlines { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later. Represents minorGridlines in the schema</summary>
-    public EnumValue<Boolean>? MinorGridlinesProp
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? MinorGridlinesProp { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later. Represents title in the schema</summary>
-    public EnumValue<Boolean>? TitleProp
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? TitleProp { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<AxisProperties>()
-            .AddAttribute("visible", _ => _.Visible, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("majorTick", _ => _.MajorTick, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("minorTick", _ => _.MinorTickProp, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("labelPosition", _ => _.LabelPosition, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("majorGridlines", _ => _.MajorGridlines, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("minorGridlines", _ => _.MinorGridlinesProp, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("title", _ => _.TitleProp, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<Boolean>>("visible", nameof(Visible), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<TickMarkNinch>>("majorTick", nameof(MajorTick), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<TickMarkNinch>>("minorTick", nameof(MinorTickProp), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<TickLabelPositionNinch>>("labelPosition", nameof(LabelPosition), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("majorGridlines", nameof(MajorGridlines), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("minorGridlines", nameof(MinorGridlinesProp), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("title", nameof(TitleProp), new StringValidator() { IsToken = (true) });
     }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:dataSeries.</para>
+/// <para>The cs:dataSeries element.</para>
 /// </summary>
 public partial class DataSeries : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "dataSeries"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_DataSeriesProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "dataSeries"), new(Ns.cs, "CT_DataSeriesProps"));
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public SByteValue? Overlap
-    {
-        get => GetAttribute<SByteValue>();
-        set => SetAttribute(value);
-    }
+    public SByteValue? Overlap { get => GetAttribute<SByteValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public UInt16Value? GapWidth
-    {
-        get => GetAttribute<UInt16Value>();
-        set => SetAttribute(value);
-    }
+    public UInt16Value? GapWidth { get => GetAttribute<UInt16Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public UInt16Value? GapDepth
-    {
-        get => GetAttribute<UInt16Value>();
-        set => SetAttribute(value);
-    }
+    public UInt16Value? GapDepth { get => GetAttribute<UInt16Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public ByteValue? DoughnutHoleSize
-    {
-        get => GetAttribute<ByteValue>();
-        set => SetAttribute(value);
-    }
+    public ByteValue? DoughnutHoleSize { get => GetAttribute<ByteValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? MarkerVisible
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? MarkerVisible { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? HiloLines
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? HiloLines { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? DropLines
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? DropLines { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? SeriesLines
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? SeriesLines { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<DataSeries>()
-            .AddAttribute("overlap", _ => _.Overlap, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-100L), MaxInclusive = (100L) }))
-            .AddAttribute("gapWidth", _ => _.GapWidth, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (500L) }))
-            .AddAttribute("gapDepth", _ => _.GapDepth, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (500L) }))
-            .AddAttribute("doughnutHoleSize", _ => _.DoughnutHoleSize, _ => _.AddValidator(new NumberValidator() { MinInclusive = (10L), MaxInclusive = (90L) }))
-            .AddAttribute("markerVisible", _ => _.MarkerVisible, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("hiloLines", _ => _.HiloLines, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("dropLines", _ => _.DropLines, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("seriesLines", _ => _.SeriesLines, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<SByteValue>("overlap", nameof(Overlap), new NumberValidator() { MinInclusive = (-100L), MaxInclusive = (100L) });
+        builder.AddAttribute<UInt16Value>("gapWidth", nameof(GapWidth), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (500L) });
+        builder.AddAttribute<UInt16Value>("gapDepth", nameof(GapDepth), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (500L) });
+        builder.AddAttribute<ByteValue>("doughnutHoleSize", nameof(DoughnutHoleSize), new NumberValidator() { MinInclusive = (10L), MaxInclusive = (90L) });
+        builder.AddAttribute<EnumValue<Boolean>>("markerVisible", nameof(MarkerVisible), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("hiloLines", nameof(HiloLines), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("dropLines", nameof(DropLines), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("seriesLines", nameof(SeriesLines), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataSeries>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:dataLabels.</para>
+/// <para>The cs:dataLabels element.</para>
 /// </summary>
 public partial class DataLabels : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "dataLabels"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_DataLabelsProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "dataLabels"), new(Ns.cs, "CT_DataLabelsProps"));
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<DataLabelsPosition>? Position
-    {
-        get => GetAttribute<EnumValue<DataLabelsPosition>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<DataLabelsPosition>? Position { get => GetAttribute<EnumValue<DataLabelsPosition>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? Value
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? Value { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? SeriesName
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? SeriesName { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? CategoryName
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? CategoryName { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? LegendKey
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? LegendKey { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? Percentage
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? Percentage { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<DataLabels>()
-            .AddAttribute("position", _ => _.Position, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("value", _ => _.Value, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("seriesName", _ => _.SeriesName, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("categoryName", _ => _.CategoryName, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("legendKey", _ => _.LegendKey, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("percentage", _ => _.Percentage, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<DataLabelsPosition>>("position", nameof(Position), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("value", nameof(Value), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("seriesName", nameof(SeriesName), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("categoryName", nameof(CategoryName), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("legendKey", nameof(LegendKey), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("percentage", nameof(Percentage), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataLabels>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:dataTable.</para>
+/// <para>The cs:dataTable element.</para>
 /// </summary>
 public partial class DataTable : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "dataTable"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_DataTableProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "dataTable"), new(Ns.cs, "CT_DataTableProps"));
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? LegendKeys
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? LegendKeys { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? HorizontalBorder
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? HorizontalBorder { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? VerticalBorder
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? VerticalBorder { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? OutlineBorder
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? OutlineBorder { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<DataTable>()
-            .AddAttribute("legendKeys", _ => _.LegendKeys, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("horizontalBorder", _ => _.HorizontalBorder, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("verticalBorder", _ => _.VerticalBorder, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("outlineBorder", _ => _.OutlineBorder, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<Boolean>>("legendKeys", nameof(LegendKeys), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("horizontalBorder", nameof(HorizontalBorder), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("verticalBorder", nameof(VerticalBorder), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("outlineBorder", nameof(OutlineBorder), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataTable>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:legend.</para>
+/// <para>The cs:legend element.</para>
 /// </summary>
 public partial class Legend : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "legend"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_LegendProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "legend"), new(Ns.cs, "CT_LegendProps"));
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? Visible
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? Visible { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? IncludeInLayout
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? IncludeInLayout { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<LegendPosition>? Position
-    {
-        get => GetAttribute<EnumValue<LegendPosition>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<LegendPosition>? Position { get => GetAttribute<EnumValue<LegendPosition>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<Legend>()
-            .AddAttribute("visible", _ => _.Visible, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("includeInLayout", _ => _.IncludeInLayout, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("position", _ => _.Position, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<Boolean>>("visible", nameof(Visible), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("includeInLayout", nameof(IncludeInLayout), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<LegendPosition>>("position", nameof(Position), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Legend>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:title.</para>
+/// <para>The cs:title element.</para>
 /// </summary>
 public partial class Title : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "title"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_TitleProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "title"), new(Ns.cs, "CT_TitleProps"));
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<TitlePosition>? Position
-    {
-        get => GetAttribute<EnumValue<TitlePosition>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<TitlePosition>? Position { get => GetAttribute<EnumValue<TitlePosition>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<Title>()
-            .AddAttribute("position", _ => _.Position, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<TitlePosition>>("position", nameof(Position), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Title>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:trendline.</para>
+/// <para>The cs:trendline element.</para>
 /// </summary>
 public partial class Trendline : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "trendline"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_TrendlineProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "trendline"), new(Ns.cs, "CT_TrendlineProps"));
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? Add
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? Add { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<Boolean>? Equation
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? Equation { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later. Represents rsquared in the schema</summary>
-    public EnumValue<Boolean>? RSquared
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? RSquared { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<Trendline>()
-            .AddAttribute("add", _ => _.Add, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("equation", _ => _.Equation, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("rsquared", _ => _.RSquared, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<Boolean>>("add", nameof(Add), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("equation", nameof(Equation), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<Boolean>>("rsquared", nameof(RSquared), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Trendline>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:view3D.</para>
+/// <para>The cs:view3D element.</para>
 /// </summary>
 public partial class View3DProperties : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "view3D"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_View3DProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "view3D"), new(Ns.cs, "CT_View3DProps"));
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public SByteValue? RotX
-    {
-        get => GetAttribute<SByteValue>();
-        set => SetAttribute(value);
-    }
+    public SByteValue? RotX { get => GetAttribute<SByteValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public UInt16Value? RotY
-    {
-        get => GetAttribute<UInt16Value>();
-        set => SetAttribute(value);
-    }
+    public UInt16Value? RotY { get => GetAttribute<UInt16Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later. Represents rAngAx in the schema</summary>
-    public EnumValue<Boolean>? RightAngleAxes
-    {
-        get => GetAttribute<EnumValue<Boolean>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<Boolean>? RightAngleAxes { get => GetAttribute<EnumValue<Boolean>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public ByteValue? Perspective
-    {
-        get => GetAttribute<ByteValue>();
-        set => SetAttribute(value);
-    }
+    public ByteValue? Perspective { get => GetAttribute<ByteValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public UInt16Value? HeightPercent
-    {
-        get => GetAttribute<UInt16Value>();
-        set => SetAttribute(value);
-    }
+    public UInt16Value? HeightPercent { get => GetAttribute<UInt16Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public UInt16Value? DepthPercent
-    {
-        get => GetAttribute<UInt16Value>();
-        set => SetAttribute(value);
-    }
+    public UInt16Value? DepthPercent { get => GetAttribute<UInt16Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<View3DProperties>()
-            .AddAttribute("rotX", _ => _.RotX, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-90L), MaxInclusive = (90L) }))
-            .AddAttribute("rotY", _ => _.RotY, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (360L) }))
-            .AddAttribute("rAngAx", _ => _.RightAngleAxes, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("perspective", _ => _.Perspective, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (240L) }))
-            .AddAttribute("heightPercent", _ => _.HeightPercent, _ => _.AddValidator(new NumberValidator() { MinInclusive = (5L), MaxInclusive = (500L) }))
-            .AddAttribute("depthPercent", _ => _.DepthPercent, _ => _.AddValidator(new NumberValidator() { MinInclusive = (20L), MaxInclusive = (2000L) }));
+        builder.AddAttribute<SByteValue>("rotX", nameof(RotX), new NumberValidator() { MinInclusive = (-90L), MaxInclusive = (90L) });
+        builder.AddAttribute<UInt16Value>("rotY", nameof(RotY), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (360L) });
+        builder.AddAttribute<EnumValue<Boolean>>("rAngAx", nameof(RightAngleAxes), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<ByteValue>("perspective", nameof(Perspective), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (240L) });
+        builder.AddAttribute<UInt16Value>("heightPercent", nameof(HeightPercent), new NumberValidator() { MinInclusive = (5L), MaxInclusive = (500L) });
+        builder.AddAttribute<UInt16Value>("depthPercent", nameof(DepthPercent), new NumberValidator() { MinInclusive = (20L), MaxInclusive = (2000L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<View3DProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:axisTitle.</para>
+/// <para>The cs:axisTitle element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class AxisTitle : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "axisTitle"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "axisTitle"), new(Ns.cs, "CT_StyleEntry"));
 
-    public AxisTitle()
-    {
-    }
+    public AxisTitle() { }
 
-    public AxisTitle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public AxisTitle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public AxisTitle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public AxisTitle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public AxisTitle(string outerXml) : base(outerXml)
-    {
-    }
+    public AxisTitle(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AxisTitle>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:categoryAxis.</para>
+/// <para>The cs:categoryAxis element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class CategoryAxis : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "categoryAxis"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "categoryAxis"), new(Ns.cs, "CT_StyleEntry"));
 
-    public CategoryAxis()
-    {
-    }
+    public CategoryAxis() { }
 
-    public CategoryAxis(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CategoryAxis(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CategoryAxis(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CategoryAxis(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CategoryAxis(string outerXml) : base(outerXml)
-    {
-    }
+    public CategoryAxis(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CategoryAxis>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:chartArea.</para>
+/// <para>The cs:chartArea element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class ChartArea : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "chartArea"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "chartArea"), new(Ns.cs, "CT_StyleEntry"));
 
-    public ChartArea()
-    {
-    }
+    public ChartArea() { }
 
-    public ChartArea(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ChartArea(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ChartArea(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ChartArea(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ChartArea(string outerXml) : base(outerXml)
-    {
-    }
+    public ChartArea(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ChartArea>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:dataLabel.</para>
+/// <para>The cs:dataLabel element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class DataLabel : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "dataLabel"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "dataLabel"), new(Ns.cs, "CT_StyleEntry"));
 
-    public DataLabel()
-    {
-    }
+    public DataLabel() { }
 
-    public DataLabel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DataLabel(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataLabel(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DataLabel(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataLabel(string outerXml) : base(outerXml)
-    {
-    }
+    public DataLabel(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataLabel>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:dataLabelCallout.</para>
+/// <para>The cs:dataLabelCallout element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class DataLabelCallout : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "dataLabelCallout"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "dataLabelCallout"), new(Ns.cs, "CT_StyleEntry"));
 
-    public DataLabelCallout()
-    {
-    }
+    public DataLabelCallout() { }
 
-    public DataLabelCallout(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DataLabelCallout(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataLabelCallout(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DataLabelCallout(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataLabelCallout(string outerXml) : base(outerXml)
-    {
-    }
+    public DataLabelCallout(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataLabelCallout>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:dataPoint.</para>
+/// <para>The cs:dataPoint element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class DataPoint : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "dataPoint"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "dataPoint"), new(Ns.cs, "CT_StyleEntry"));
 
-    public DataPoint()
-    {
-    }
+    public DataPoint() { }
 
-    public DataPoint(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DataPoint(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataPoint(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DataPoint(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataPoint(string outerXml) : base(outerXml)
-    {
-    }
+    public DataPoint(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataPoint>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:dataPoint3D.</para>
+/// <para>The cs:dataPoint3D element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class DataPoint3D : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "dataPoint3D"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "dataPoint3D"), new(Ns.cs, "CT_StyleEntry"));
 
-    public DataPoint3D()
-    {
-    }
+    public DataPoint3D() { }
 
-    public DataPoint3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DataPoint3D(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataPoint3D(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DataPoint3D(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataPoint3D(string outerXml) : base(outerXml)
-    {
-    }
+    public DataPoint3D(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataPoint3D>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:dataPointLine.</para>
+/// <para>The cs:dataPointLine element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class DataPointLine : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "dataPointLine"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "dataPointLine"), new(Ns.cs, "CT_StyleEntry"));
 
-    public DataPointLine()
-    {
-    }
+    public DataPointLine() { }
 
-    public DataPointLine(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DataPointLine(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataPointLine(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DataPointLine(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataPointLine(string outerXml) : base(outerXml)
-    {
-    }
+    public DataPointLine(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataPointLine>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:dataPointMarker.</para>
+/// <para>The cs:dataPointMarker element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class DataPointMarker : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "dataPointMarker"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "dataPointMarker"), new(Ns.cs, "CT_StyleEntry"));
 
-    public DataPointMarker()
-    {
-    }
+    public DataPointMarker() { }
 
-    public DataPointMarker(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DataPointMarker(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataPointMarker(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DataPointMarker(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataPointMarker(string outerXml) : base(outerXml)
-    {
-    }
+    public DataPointMarker(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataPointMarker>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:dataPointWireframe.</para>
+/// <para>The cs:dataPointWireframe element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class DataPointWireframe : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "dataPointWireframe"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "dataPointWireframe"), new(Ns.cs, "CT_StyleEntry"));
 
-    public DataPointWireframe()
-    {
-    }
+    public DataPointWireframe() { }
 
-    public DataPointWireframe(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DataPointWireframe(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataPointWireframe(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DataPointWireframe(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataPointWireframe(string outerXml) : base(outerXml)
-    {
-    }
+    public DataPointWireframe(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataPointWireframe>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:dataTable.</para>
+/// <para>The cs:dataTable element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class DataTableStyle : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "dataTable"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "dataTable"), new(Ns.cs, "CT_StyleEntry"));
 
-    public DataTableStyle()
-    {
-    }
+    public DataTableStyle() { }
 
-    public DataTableStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DataTableStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataTableStyle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DataTableStyle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataTableStyle(string outerXml) : base(outerXml)
-    {
-    }
+    public DataTableStyle(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataTableStyle>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:downBar.</para>
+/// <para>The cs:downBar element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class DownBar : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "downBar"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "downBar"), new(Ns.cs, "CT_StyleEntry"));
 
-    public DownBar()
-    {
-    }
+    public DownBar() { }
 
-    public DownBar(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DownBar(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DownBar(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DownBar(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DownBar(string outerXml) : base(outerXml)
-    {
-    }
+    public DownBar(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DownBar>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:dropLine.</para>
+/// <para>The cs:dropLine element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class DropLine : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "dropLine"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "dropLine"), new(Ns.cs, "CT_StyleEntry"));
 
-    public DropLine()
-    {
-    }
+    public DropLine() { }
 
-    public DropLine(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DropLine(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DropLine(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DropLine(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DropLine(string outerXml) : base(outerXml)
-    {
-    }
+    public DropLine(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DropLine>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:errorBar.</para>
+/// <para>The cs:errorBar element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class ErrorBar : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "errorBar"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "errorBar"), new(Ns.cs, "CT_StyleEntry"));
 
-    public ErrorBar()
-    {
-    }
+    public ErrorBar() { }
 
-    public ErrorBar(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ErrorBar(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ErrorBar(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ErrorBar(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ErrorBar(string outerXml) : base(outerXml)
-    {
-    }
+    public ErrorBar(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ErrorBar>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:floor.</para>
+/// <para>The cs:floor element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class Floor : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "floor"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "floor"), new(Ns.cs, "CT_StyleEntry"));
 
-    public Floor()
-    {
-    }
+    public Floor() { }
 
-    public Floor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Floor(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Floor(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Floor(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Floor(string outerXml) : base(outerXml)
-    {
-    }
+    public Floor(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Floor>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:gridlineMajor.</para>
+/// <para>The cs:gridlineMajor element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class GridlineMajor : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "gridlineMajor"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "gridlineMajor"), new(Ns.cs, "CT_StyleEntry"));
 
-    public GridlineMajor()
-    {
-    }
+    public GridlineMajor() { }
 
-    public GridlineMajor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public GridlineMajor(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public GridlineMajor(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public GridlineMajor(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public GridlineMajor(string outerXml) : base(outerXml)
-    {
-    }
+    public GridlineMajor(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<GridlineMajor>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:gridlineMinor.</para>
+/// <para>The cs:gridlineMinor element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class GridlineMinor : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "gridlineMinor"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "gridlineMinor"), new(Ns.cs, "CT_StyleEntry"));
 
-    public GridlineMinor()
-    {
-    }
+    public GridlineMinor() { }
 
-    public GridlineMinor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public GridlineMinor(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public GridlineMinor(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public GridlineMinor(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public GridlineMinor(string outerXml) : base(outerXml)
-    {
-    }
+    public GridlineMinor(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<GridlineMinor>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:hiLoLine.</para>
+/// <para>The cs:hiLoLine element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class HiLoLine : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "hiLoLine"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "hiLoLine"), new(Ns.cs, "CT_StyleEntry"));
 
-    public HiLoLine()
-    {
-    }
+    public HiLoLine() { }
 
-    public HiLoLine(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public HiLoLine(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public HiLoLine(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public HiLoLine(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public HiLoLine(string outerXml) : base(outerXml)
-    {
-    }
+    public HiLoLine(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HiLoLine>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:leaderLine.</para>
+/// <para>The cs:leaderLine element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class LeaderLine : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "leaderLine"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "leaderLine"), new(Ns.cs, "CT_StyleEntry"));
 
-    public LeaderLine()
-    {
-    }
+    public LeaderLine() { }
 
-    public LeaderLine(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LeaderLine(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LeaderLine(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LeaderLine(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LeaderLine(string outerXml) : base(outerXml)
-    {
-    }
+    public LeaderLine(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LeaderLine>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:legend.</para>
+/// <para>The cs:legend element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class LegendStyle : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "legend"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "legend"), new(Ns.cs, "CT_StyleEntry"));
 
-    public LegendStyle()
-    {
-    }
+    public LegendStyle() { }
 
-    public LegendStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LegendStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LegendStyle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LegendStyle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LegendStyle(string outerXml) : base(outerXml)
-    {
-    }
+    public LegendStyle(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LegendStyle>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:plotArea.</para>
+/// <para>The cs:plotArea element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class PlotArea : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "plotArea"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "plotArea"), new(Ns.cs, "CT_StyleEntry"));
 
-    public PlotArea()
-    {
-    }
+    public PlotArea() { }
 
-    public PlotArea(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PlotArea(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PlotArea(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PlotArea(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PlotArea(string outerXml) : base(outerXml)
-    {
-    }
+    public PlotArea(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PlotArea>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:plotArea3D.</para>
+/// <para>The cs:plotArea3D element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class PlotArea3D : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "plotArea3D"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "plotArea3D"), new(Ns.cs, "CT_StyleEntry"));
 
-    public PlotArea3D()
-    {
-    }
+    public PlotArea3D() { }
 
-    public PlotArea3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PlotArea3D(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PlotArea3D(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PlotArea3D(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PlotArea3D(string outerXml) : base(outerXml)
-    {
-    }
+    public PlotArea3D(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PlotArea3D>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:seriesAxis.</para>
+/// <para>The cs:seriesAxis element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class SeriesAxis : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "seriesAxis"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "seriesAxis"), new(Ns.cs, "CT_StyleEntry"));
 
-    public SeriesAxis()
-    {
-    }
+    public SeriesAxis() { }
 
-    public SeriesAxis(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SeriesAxis(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SeriesAxis(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SeriesAxis(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SeriesAxis(string outerXml) : base(outerXml)
-    {
-    }
+    public SeriesAxis(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SeriesAxis>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:seriesLine.</para>
+/// <para>The cs:seriesLine element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class SeriesLine : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "seriesLine"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "seriesLine"), new(Ns.cs, "CT_StyleEntry"));
 
-    public SeriesLine()
-    {
-    }
+    public SeriesLine() { }
 
-    public SeriesLine(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SeriesLine(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SeriesLine(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SeriesLine(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SeriesLine(string outerXml) : base(outerXml)
-    {
-    }
+    public SeriesLine(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SeriesLine>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:title.</para>
+/// <para>The cs:title element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class TitleStyle : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "title"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "title"), new(Ns.cs, "CT_StyleEntry"));
 
-    public TitleStyle()
-    {
-    }
+    public TitleStyle() { }
 
-    public TitleStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TitleStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TitleStyle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TitleStyle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TitleStyle(string outerXml) : base(outerXml)
-    {
-    }
+    public TitleStyle(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TitleStyle>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:trendline.</para>
+/// <para>The cs:trendline element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class TrendlineStyle : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "trendline"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "trendline"), new(Ns.cs, "CT_StyleEntry"));
 
-    public TrendlineStyle()
-    {
-    }
+    public TrendlineStyle() { }
 
-    public TrendlineStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TrendlineStyle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TrendlineStyle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TrendlineStyle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TrendlineStyle(string outerXml) : base(outerXml)
-    {
-    }
+    public TrendlineStyle(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TrendlineStyle>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:trendlineLabel.</para>
+/// <para>The cs:trendlineLabel element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class TrendlineLabel : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "trendlineLabel"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "trendlineLabel"), new(Ns.cs, "CT_StyleEntry"));
 
-    public TrendlineLabel()
-    {
-    }
+    public TrendlineLabel() { }
 
-    public TrendlineLabel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TrendlineLabel(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TrendlineLabel(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TrendlineLabel(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TrendlineLabel(string outerXml) : base(outerXml)
-    {
-    }
+    public TrendlineLabel(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TrendlineLabel>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:upBar.</para>
+/// <para>The cs:upBar element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class UpBar : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "upBar"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "upBar"), new(Ns.cs, "CT_StyleEntry"));
 
-    public UpBar()
-    {
-    }
+    public UpBar() { }
 
-    public UpBar(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public UpBar(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public UpBar(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public UpBar(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public UpBar(string outerXml) : base(outerXml)
-    {
-    }
+    public UpBar(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UpBar>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:valueAxis.</para>
+/// <para>The cs:valueAxis element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class ValueAxis : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "valueAxis"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "valueAxis"), new(Ns.cs, "CT_StyleEntry"));
 
-    public ValueAxis()
-    {
-    }
+    public ValueAxis() { }
 
-    public ValueAxis(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ValueAxis(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ValueAxis(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ValueAxis(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ValueAxis(string outerXml) : base(outerXml)
-    {
-    }
+    public ValueAxis(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ValueAxis>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:wall.</para>
+/// <para>The cs:wall element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public partial class Wall : StyleEntry
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "wall"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "wall"), new(Ns.cs, "CT_StyleEntry"));
 
-    public Wall()
-    {
-    }
+    public Wall() { }
 
-    public Wall(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Wall(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Wall(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Wall(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Wall(string outerXml) : base(outerXml)
-    {
-    }
+    public Wall(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LineReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FillReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(EffectReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(FontReference.ElementType, 1, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LineReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(LineWidthScale.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(FillReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(EffectReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FontReference.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(ShapeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextCharacterPropertiesType.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(TextBodyProperties.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Wall>(deep);
 }
 
@@ -4252,43 +3188,31 @@ public partial class Wall : StyleEntry
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
-///   <item><see cref="OfficeOpenXml.Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.OfficeArtExtensionList" /> <c>&lt;cs:extLst></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.ShapeProperties" /> <c>&lt;cs:spPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextBodyProperties" /> <c>&lt;cs:bodyPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.TextCharacterPropertiesType" /> <c>&lt;cs:defRPr></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FontReference" /> <c>&lt;cs:fontRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineReference" /> <c>&lt;cs:lnRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.FillReference" /> <c>&lt;cs:fillRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.EffectReference" /> <c>&lt;cs:effectRef></c></item>
+///   <item><see cref="Office2013.Drawing.ChartStyle.LineWidthScale" /> <c>&lt;cs:lineWidthScale></c></item>
 /// </list>
 /// </remarks>
 public abstract partial class StyleEntry : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_StyleEntry"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.cs, "CT_StyleEntry"));
 
-    protected StyleEntry()
-    {
-    }
+    protected StyleEntry() { }
 
-    protected StyleEntry(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    protected StyleEntry(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    protected StyleEntry(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    protected StyleEntry(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    protected StyleEntry(string outerXml) : base(outerXml)
-    {
-    }
+    protected StyleEntry(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2013 and later. Represents mods in the schema</summary>
-    public ListValue<StringValue>? Modifiers
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? Modifiers { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4302,107 +3226,60 @@ public abstract partial class StyleEntry : OpenXmlCompositeElement
         builder.AddChild(FillReference.ElementType, static () => new FillReference());
         builder.AddChild(EffectReference.ElementType, static () => new EffectReference());
         builder.AddChild(LineWidthScale.ElementType, static () => new LineWidthScale());
-        builder.AddElement<StyleEntry>()
-            .AddAttribute("mods", _ => _.Modifiers);
+        builder.AddAttribute<ListValue<StringValue>>("mods", nameof(Modifiers));
     }
 
-    /// <summary>Represents cs:lnRef. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public LineReference? LineReference
-    {
-        get => GetElement(LineReference.ElementType) as LineReference;
-        set => SetElement(value, LineReference.ElementType);
-    }
+    /// <summary>Represents cs:lnRef</summary>
+    public LineReference? LineReference { get => GetElement(LineReference.ElementType) as LineReference; set => SetElement(value, LineReference.ElementType); }
 
-    /// <summary>Represents cs:lineWidthScale. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public LineWidthScale? LineWidthScale
-    {
-        get => GetElement(LineWidthScale.ElementType) as LineWidthScale;
-        set => SetElement(value, LineWidthScale.ElementType);
-    }
+    /// <summary>Represents cs:lineWidthScale</summary>
+    public LineWidthScale? LineWidthScale { get => GetElement(LineWidthScale.ElementType) as LineWidthScale; set => SetElement(value, LineWidthScale.ElementType); }
 
-    /// <summary>Represents cs:fillRef. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public FillReference? FillReference
-    {
-        get => GetElement(FillReference.ElementType) as FillReference;
-        set => SetElement(value, FillReference.ElementType);
-    }
+    /// <summary>Represents cs:fillRef</summary>
+    public FillReference? FillReference { get => GetElement(FillReference.ElementType) as FillReference; set => SetElement(value, FillReference.ElementType); }
 
-    /// <summary>Represents cs:effectRef. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public EffectReference? EffectReference
-    {
-        get => GetElement(EffectReference.ElementType) as EffectReference;
-        set => SetElement(value, EffectReference.ElementType);
-    }
+    /// <summary>Represents cs:effectRef</summary>
+    public EffectReference? EffectReference { get => GetElement(EffectReference.ElementType) as EffectReference; set => SetElement(value, EffectReference.ElementType); }
 
-    /// <summary>Represents cs:fontRef. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public FontReference? FontReference
-    {
-        get => GetElement(FontReference.ElementType) as FontReference;
-        set => SetElement(value, FontReference.ElementType);
-    }
+    /// <summary>Represents cs:fontRef</summary>
+    public FontReference? FontReference { get => GetElement(FontReference.ElementType) as FontReference; set => SetElement(value, FontReference.ElementType); }
 
-    /// <summary>Represents cs:spPr. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public ShapeProperties? ShapeProperties
-    {
-        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
-        set => SetElement(value, ShapeProperties.ElementType);
-    }
+    /// <summary>Represents cs:spPr</summary>
+    public ShapeProperties? ShapeProperties { get => GetElement(ShapeProperties.ElementType) as ShapeProperties; set => SetElement(value, ShapeProperties.ElementType); }
 
-    /// <summary>Represents cs:defRPr. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public TextCharacterPropertiesType? TextCharacterPropertiesType
-    {
-        get => GetElement(TextCharacterPropertiesType.ElementType) as TextCharacterPropertiesType;
-        set => SetElement(value, TextCharacterPropertiesType.ElementType);
-    }
+    /// <summary>Represents cs:defRPr</summary>
+    public TextCharacterPropertiesType? TextCharacterPropertiesType { get => GetElement(TextCharacterPropertiesType.ElementType) as TextCharacterPropertiesType; set => SetElement(value, TextCharacterPropertiesType.ElementType); }
 
-    /// <summary>Represents cs:bodyPr. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public TextBodyProperties? TextBodyProperties
-    {
-        get => GetElement(TextBodyProperties.ElementType) as TextBodyProperties;
-        set => SetElement(value, TextBodyProperties.ElementType);
-    }
+    /// <summary>Represents cs:bodyPr</summary>
+    public TextBodyProperties? TextBodyProperties { get => GetElement(TextBodyProperties.ElementType) as TextBodyProperties; set => SetElement(value, TextBodyProperties.ElementType); }
 
-    /// <summary>Represents cs:extLst. xmlns:cs = http://schemas.microsoft.com/office/drawing/2012/chartStyle</summary>
-    public OfficeArtExtensionList? OfficeArtExtensionList
-    {
-        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
-        set => SetElement(value, OfficeArtExtensionList.ElementType);
-    }
+    /// <summary>Represents cs:extLst</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList { get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList; set => SetElement(value, OfficeArtExtensionList.ElementType); }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is cs:dataPointMarkerLayout.</para>
+/// <para>The cs:dataPointMarkerLayout element.</para>
 /// </summary>
 public partial class MarkerLayoutProperties : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "dataPointMarkerLayout"), new("http://schemas.microsoft.com/office/drawing/2012/chartStyle", "CT_MarkerLayout"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cs, "dataPointMarkerLayout"), new(Ns.cs, "CT_MarkerLayout"));
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public EnumValue<MarkerStyle>? Symbol
-    {
-        get => GetAttribute<EnumValue<MarkerStyle>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<MarkerStyle>? Symbol { get => GetAttribute<EnumValue<MarkerStyle>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public ByteValue? Size
-    {
-        get => GetAttribute<ByteValue>();
-        set => SetAttribute(value);
-    }
+    public ByteValue? Size { get => GetAttribute<ByteValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<MarkerLayoutProperties>()
-            .AddAttribute("symbol", _ => _.Symbol, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("size", _ => _.Size, _ => _.AddValidator(new NumberValidator() { MinInclusive = (2L), MaxInclusive = (72L) }));
+        builder.AddAttribute<EnumValue<MarkerStyle>>("symbol", nameof(Symbol), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<ByteValue>("size", nameof(Size), new NumberValidator() { MinInclusive = (2L), MaxInclusive = (72L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MarkerLayoutProperties>(deep);
 }
 
@@ -4411,15 +3288,7 @@ public readonly record struct ColorStyleMethodEnum : IEnumValue, IEnumValueFacto
     private readonly string? _value;
     public ColorStyleMethodEnum(string value) => _value = value;
     ColorStyleMethodEnum IEnumValueFactory<ColorStyleMethodEnum>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "cycle" => true,
-        "withinLinear" => true,
-        "acrossLinear" => true,
-        "withinLinearReversed" => true,
-        "acrossLinearReversed" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "cycle" or "withinLinear" or "acrossLinear" or "withinLinearReversed" or "acrossLinearReversed";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "cycle";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2013;
@@ -4428,7 +3297,6 @@ public readonly record struct ColorStyleMethodEnum : IEnumValue, IEnumValueFacto
     public static ColorStyleMethodEnum AcrossLinear => new("acrossLinear");
     public static ColorStyleMethodEnum WithinLinearReversed => new("withinLinearReversed");
     public static ColorStyleMethodEnum AcrossLinearReversed => new("acrossLinearReversed");
-
 }
 
 public readonly record struct StyleReferenceModifierEnum : IEnumValue, IEnumValueFactory<StyleReferenceModifierEnum>
@@ -4436,16 +3304,11 @@ public readonly record struct StyleReferenceModifierEnum : IEnumValue, IEnumValu
     private readonly string? _value;
     public StyleReferenceModifierEnum(string value) => _value = value;
     StyleReferenceModifierEnum IEnumValueFactory<StyleReferenceModifierEnum>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "ignoreCSTransforms" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "ignoreCSTransforms";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "ignoreCSTransforms";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2013;
     public static StyleReferenceModifierEnum IgnoreCSTransforms => new("ignoreCSTransforms");
-
 }
 
 public readonly record struct StyleColorEnum : IEnumValue, IEnumValueFactory<StyleColorEnum>
@@ -4453,17 +3316,12 @@ public readonly record struct StyleColorEnum : IEnumValue, IEnumValueFactory<Sty
     private readonly string? _value;
     public StyleColorEnum(string value) => _value = value;
     StyleColorEnum IEnumValueFactory<StyleColorEnum>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "auto" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "auto";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "auto";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2013;
     /// <summary>Represents "auto" in the schema</summary>
     public static StyleColorEnum Automatic => new("auto");
-
 }
 
 public readonly record struct StyleEntryModifierEnum : IEnumValue, IEnumValueFactory<StyleEntryModifierEnum>
@@ -4471,18 +3329,12 @@ public readonly record struct StyleEntryModifierEnum : IEnumValue, IEnumValueFac
     private readonly string? _value;
     public StyleEntryModifierEnum(string value) => _value = value;
     StyleEntryModifierEnum IEnumValueFactory<StyleEntryModifierEnum>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "allowNoFillOverride" => true,
-        "allowNoLineOverride" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "allowNoFillOverride" or "allowNoLineOverride";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "allowNoFillOverride";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2013;
     public static StyleEntryModifierEnum AllowNoFillOverride => new("allowNoFillOverride");
     public static StyleEntryModifierEnum AllowNoLineOverride => new("allowNoLineOverride");
-
 }
 
 public readonly record struct MarkerStyle : IEnumValue, IEnumValueFactory<MarkerStyle>
@@ -4490,19 +3342,7 @@ public readonly record struct MarkerStyle : IEnumValue, IEnumValueFactory<Marker
     private readonly string? _value;
     public MarkerStyle(string value) => _value = value;
     MarkerStyle IEnumValueFactory<MarkerStyle>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "circle" => true,
-        "dash" => true,
-        "diamond" => true,
-        "dot" => true,
-        "plus" => true,
-        "square" => true,
-        "star" => true,
-        "triangle" => true,
-        "x" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "circle" or "dash" or "diamond" or "dot" or "plus" or "square" or "star" or "triangle" or "x";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "circle";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2013;
@@ -4515,7 +3355,6 @@ public readonly record struct MarkerStyle : IEnumValue, IEnumValueFactory<Marker
     public static MarkerStyle Star => new("star");
     public static MarkerStyle Triangle => new("triangle");
     public static MarkerStyle X => new("x");
-
 }
 
 public readonly record struct Boolean : IEnumValue, IEnumValueFactory<Boolean>
@@ -4523,20 +3362,13 @@ public readonly record struct Boolean : IEnumValue, IEnumValueFactory<Boolean>
     private readonly string? _value;
     public Boolean(string value) => _value = value;
     Boolean IEnumValueFactory<Boolean>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "false" => true,
-        "true" => true,
-        "ninch" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "false" or "true" or "ninch";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "false";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2013;
     public static Boolean False => new("false");
     public static Boolean True => new("true");
     public static Boolean Ninch => new("ninch");
-
 }
 
 public readonly record struct TickMarkNinch : IEnumValue, IEnumValueFactory<TickMarkNinch>
@@ -4544,15 +3376,7 @@ public readonly record struct TickMarkNinch : IEnumValue, IEnumValueFactory<Tick
     private readonly string? _value;
     public TickMarkNinch(string value) => _value = value;
     TickMarkNinch IEnumValueFactory<TickMarkNinch>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "cross" => true,
-        "inside" => true,
-        "none" => true,
-        "outside" => true,
-        "ninch" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "cross" or "inside" or "none" or "outside" or "ninch";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "cross";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2013;
@@ -4561,7 +3385,6 @@ public readonly record struct TickMarkNinch : IEnumValue, IEnumValueFactory<Tick
     public static TickMarkNinch None => new("none");
     public static TickMarkNinch Outside => new("outside");
     public static TickMarkNinch Ninch => new("ninch");
-
 }
 
 public readonly record struct TickLabelPositionNinch : IEnumValue, IEnumValueFactory<TickLabelPositionNinch>
@@ -4569,15 +3392,7 @@ public readonly record struct TickLabelPositionNinch : IEnumValue, IEnumValueFac
     private readonly string? _value;
     public TickLabelPositionNinch(string value) => _value = value;
     TickLabelPositionNinch IEnumValueFactory<TickLabelPositionNinch>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "high" => true,
-        "low" => true,
-        "nextToAxis" => true,
-        "none" => true,
-        "ninch" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "high" or "low" or "nextToAxis" or "none" or "ninch";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "high";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2013;
@@ -4586,7 +3401,6 @@ public readonly record struct TickLabelPositionNinch : IEnumValue, IEnumValueFac
     public static TickLabelPositionNinch NextToAxis => new("nextToAxis");
     public static TickLabelPositionNinch None => new("none");
     public static TickLabelPositionNinch Ninch => new("ninch");
-
 }
 
 public readonly record struct DataLabelsPosition : IEnumValue, IEnumValueFactory<DataLabelsPosition>
@@ -4594,15 +3408,7 @@ public readonly record struct DataLabelsPosition : IEnumValue, IEnumValueFactory
     private readonly string? _value;
     public DataLabelsPosition(string value) => _value = value;
     DataLabelsPosition IEnumValueFactory<DataLabelsPosition>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "center" => true,
-        "insideEnd" => true,
-        "insideBase" => true,
-        "outsideEnd" => true,
-        "ninch" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "center" or "insideEnd" or "insideBase" or "outsideEnd" or "ninch";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "center";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2013;
@@ -4611,7 +3417,6 @@ public readonly record struct DataLabelsPosition : IEnumValue, IEnumValueFactory
     public static DataLabelsPosition InsideBase => new("insideBase");
     public static DataLabelsPosition OutsideEnd => new("outsideEnd");
     public static DataLabelsPosition Ninch => new("ninch");
-
 }
 
 public readonly record struct LegendPosition : IEnumValue, IEnumValueFactory<LegendPosition>
@@ -4619,15 +3424,7 @@ public readonly record struct LegendPosition : IEnumValue, IEnumValueFactory<Leg
     private readonly string? _value;
     public LegendPosition(string value) => _value = value;
     LegendPosition IEnumValueFactory<LegendPosition>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "right" => true,
-        "top" => true,
-        "left" => true,
-        "bottom" => true,
-        "ninch" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "right" or "top" or "left" or "bottom" or "ninch";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "right";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2013;
@@ -4636,7 +3433,6 @@ public readonly record struct LegendPosition : IEnumValue, IEnumValueFactory<Leg
     public static LegendPosition Left => new("left");
     public static LegendPosition Bottom => new("bottom");
     public static LegendPosition Ninch => new("ninch");
-
 }
 
 public readonly record struct TitlePosition : IEnumValue, IEnumValueFactory<TitlePosition>
@@ -4644,14 +3440,7 @@ public readonly record struct TitlePosition : IEnumValue, IEnumValueFactory<Titl
     private readonly string? _value;
     public TitlePosition(string value) => _value = value;
     TitlePosition IEnumValueFactory<TitlePosition>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "above" => true,
-        "overlay" => true,
-        "off" => true,
-        "ninch" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "above" or "overlay" or "off" or "ninch";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "above";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2013;
@@ -4659,5 +3448,4 @@ public readonly record struct TitlePosition : IEnumValue, IEnumValueFactory<Titl
     public static TitlePosition Overlay => new("overlay");
     public static TitlePosition Off => new("off");
     public static TitlePosition Ninch => new("ninch");
-
 }

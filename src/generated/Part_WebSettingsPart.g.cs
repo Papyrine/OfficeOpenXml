@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the WebSettingsPart
-/// </summary>
 public partial class WebSettingsPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,37 +20,17 @@ public partial class WebSettingsPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/webSettings";
     private OfficeOpenXml.Wordprocessing.WebSettings? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the WebSettingsPart OpenXmlType
-    /// </summary>
-    internal WebSettingsPart()
-    {
-    }
+    internal WebSettingsPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Wordprocessing.WebSettings;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Wordprocessing.WebSettings; }
 
     internal override OpenXmlPartRootElement? PartRootElement => WebSettings;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Wordprocessing.WebSettings? WebSettings
     {
         get
@@ -72,14 +49,12 @@ public partial class WebSettingsPart : OpenXmlPart,
             SetDomTree(value);
         }
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "webSettings";
     }
-
 }

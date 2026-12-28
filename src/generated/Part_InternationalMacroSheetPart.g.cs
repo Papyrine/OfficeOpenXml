@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the InternationalMacroSheetPart
-/// </summary>
 public partial class InternationalMacroSheetPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<CustomPropertyPart>,
@@ -26,62 +23,30 @@ public partial class InternationalMacroSheetPart : OpenXmlPart,
     internal const string ContentTypeConstant = "application/vnd.ms-excel.intlmacrosheet+xml";
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/xlIntlMacrosheet";
 
-    /// <summary>
-    /// Creates an instance of the InternationalMacroSheetPart OpenXmlType
-    /// </summary>
-    internal InternationalMacroSheetPart()
-    {
-    }
+    internal InternationalMacroSheetPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the CustomPropertyParts of the InternationalMacroSheetPart
-    /// </summary>
     public IEnumerable<CustomPropertyPart> CustomPropertyParts => GetPartsOfType<CustomPropertyPart>();
 
-    /// <summary>
-    /// Gets the DrawingsPart of the InternationalMacroSheetPart
-    /// </summary>
     public DrawingsPart? DrawingsPart => GetSubPartOfType<DrawingsPart>();
 
-    /// <summary>
-    /// Gets the EmbeddedObjectParts of the InternationalMacroSheetPart
-    /// </summary>
     public IEnumerable<EmbeddedObjectPart> EmbeddedObjectParts => GetPartsOfType<EmbeddedObjectPart>();
 
-    /// <summary>
-    /// Gets the EmbeddedPackageParts of the InternationalMacroSheetPart
-    /// </summary>
     public IEnumerable<EmbeddedPackagePart> EmbeddedPackageParts => GetPartsOfType<EmbeddedPackagePart>();
 
-    /// <summary>
-    /// Gets the ImageParts of the InternationalMacroSheetPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets the SpreadsheetPrinterSettingsParts of the InternationalMacroSheetPart
-    /// </summary>
     public IEnumerable<SpreadsheetPrinterSettingsPart> SpreadsheetPrinterSettingsParts => GetPartsOfType<SpreadsheetPrinterSettingsPart>();
 
-    /// <summary>
-    /// Gets the VmlDrawingParts of the InternationalMacroSheetPart
-    /// </summary>
     public IEnumerable<VmlDrawingPart> VmlDrawingParts => GetPartsOfType<VmlDrawingPart>();
 
-    /// <summary>
-    /// Gets the WorksheetCommentsPart of the InternationalMacroSheetPart
-    /// </summary>
     public WorksheetCommentsPart? WorksheetCommentsPart => GetSubPartOfType<WorksheetCommentsPart>();
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -101,5 +66,4 @@ public partial class InternationalMacroSheetPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

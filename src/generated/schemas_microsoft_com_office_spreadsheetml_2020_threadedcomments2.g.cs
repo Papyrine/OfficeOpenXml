@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
@@ -15,21 +17,24 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2021.Excel.ThreadedComments2;
 
+file static class Ns
+{
+    public const string x = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    public const string xltc2 = "http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2";
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xltc2:checksum.</para>
+/// <para>The xltc2:checksum element.</para>
 /// </summary>
 public partial class XsdunsignedInt : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2", "checksum"), new("http://www.w3.org/2001/XMLSchema", "unsignedInt"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xltc2, "checksum"), new(Ns.xsd, "unsignedInt"));
 
-    public XsdunsignedInt()
-    {
-    }
+    public XsdunsignedInt() { }
 
-    public XsdunsignedInt(string text) : base(text)
-    {
-    }
+    public XsdunsignedInt(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -44,60 +49,39 @@ public partial class XsdunsignedInt : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Office2021;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<XsdunsignedInt>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xltc2:hyperlink.</para>
+/// <para>The xltc2:hyperlink element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.Excel.ThreadedComments2.ExtensionList" /> <c>&lt;xltc2:extLst></c></item>
+///   <item><see cref="Office2021.Excel.ThreadedComments2.ExtensionList" /> <c>&lt;xltc2:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class CommentHyperlink : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2", "hyperlink"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2", "CT_CommentHyperlink"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xltc2, "hyperlink"), new(Ns.xltc2, "CT_CommentHyperlink"));
 
-    public CommentHyperlink()
-    {
-    }
+    public CommentHyperlink() { }
 
-    public CommentHyperlink(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CommentHyperlink(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CommentHyperlink(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CommentHyperlink(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CommentHyperlink(string outerXml) : base(outerXml)
-    {
-    }
+    public CommentHyperlink(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public UInt32Value? StartIndex
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? StartIndex { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public UInt32Value? Length
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Length { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? Url
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Url { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -105,56 +89,40 @@ public partial class CommentHyperlink : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
-        builder.AddElement<CommentHyperlink>()
-            .AddAttribute("startIndex", _ => _.StartIndex, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("length", _ => _.Length, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("url", _ => _.Url, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-        };
+        builder.AddAttribute<UInt32Value>("startIndex", nameof(StartIndex), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("length", nameof(Length), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("url", nameof(Url), RequiredValidator.Instance);
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <summary>Represents xltc2:extLst. xmlns:xltc2 = http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents xltc2:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentHyperlink>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xltc2:extLst.</para>
+/// <para>The xltc2:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
+///   <item><see cref="Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/threadedcomments2", "extLst"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xltc2, "extLst"), new(Ns.x, "CT_ExtensionList"));
 
-    public ExtensionList()
-    {
-    }
+    public ExtensionList() { }
 
-    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public ExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -162,18 +130,11 @@ public partial class ExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(OfficeOpenXml.Spreadsheet.Extension.ElementType, static () => new OfficeOpenXml.Spreadsheet.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionList>(deep);
 }

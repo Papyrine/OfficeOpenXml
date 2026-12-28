@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the ChartDrawingPart
-/// </summary>
 public partial class ChartDrawingPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<ImagePart>
@@ -24,52 +21,23 @@ public partial class ChartDrawingPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chartUserShapes";
     private OfficeOpenXml.Drawing.Charts.UserShapes? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the ChartDrawingPart OpenXmlType
-    /// </summary>
-    internal ChartDrawingPart()
-    {
-    }
+    internal ChartDrawingPart() { }
 
-    /// <summary>
-    /// Gets the ChartPart of the ChartDrawingPart
-    /// </summary>
     public ChartPart? ChartPart => GetSubPartOfType<ChartPart>();
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the ExtendedChartPart of the ChartDrawingPart
-    /// </summary>
     public ExtendedChartPart? ExtendedChartPart => GetSubPartOfType<ExtendedChartPart>();
 
-    /// <summary>
-    /// Gets the ImageParts of the ChartDrawingPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Drawing.Charts.UserShapes;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Drawing.Charts.UserShapes; }
 
     internal override OpenXmlPartRootElement? PartRootElement => UserShapes;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Drawing.Charts.UserShapes? UserShapes
     {
         get
@@ -88,10 +56,9 @@ public partial class ChartDrawingPart : OpenXmlPart,
             SetDomTree(value);
         }
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -106,5 +73,4 @@ public partial class ChartDrawingPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

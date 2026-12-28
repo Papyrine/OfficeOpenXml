@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Packaging;
@@ -15,9 +17,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Drawing.Diagram12;
 
+file static class Ns
+{
+    public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    public const string dgm1612 = "http://schemas.microsoft.com/office/drawing/2016/12/diagram";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm1612:spPr.</para>
+/// <para>The dgm1612:spPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -41,30 +49,18 @@ namespace OfficeOpenXml.Office2019.Drawing.Diagram12;
 /// </remarks>
 public partial class ShapeProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2016/12/diagram", "spPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm1612, "spPr"), new(Ns.a, "CT_ShapeProperties"));
 
-    public ShapeProperties()
-    {
-    }
+    public ShapeProperties() { }
 
-    public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ShapeProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public ShapeProperties(string outerXml) : base(outerXml) { }
 
     /// <summary>Represents bwMode in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -86,60 +82,40 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.ShapePropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ShapePropertiesExtensionList());
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
         builder.AddChild(OfficeOpenXml.Drawing.Transform2D.ElementType, static () => new OfficeOpenXml.Drawing.Transform2D());
-        builder.AddElement<ShapeProperties>()
-            .AddAttribute("bwMode", _ => _.BlackWhiteMode, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.CustomGeometry.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetGeometry.ElementType, 1, 1)
-                }
-            },
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.NoFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SolidFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GradientFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.BlipFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PatternFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GroupFill.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Drawing.Outline.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectList.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectDag.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Drawing.Scene3DType.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Shape3DType.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ShapePropertiesExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>("bwMode", nameof(BlackWhiteMode), new StringValidator() { IsToken = (true) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.CustomGeometry.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetGeometry.ElementType)])]),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.NoFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SolidFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GradientFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.BlipFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PatternFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GroupFill.ElementType)])]),
+            Particle.Element(OfficeOpenXml.Drawing.Outline.ElementType, 0, 1),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.EffectList.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.EffectDag.ElementType)])]),
+            Particle.Element(OfficeOpenXml.Drawing.Scene3DType.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Shape3DType.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ShapePropertiesExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>2D Transform for Individual Objects. Represents a:xfrm. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Transform2D? Transform2D
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D;
-        set => SetElement(value, OfficeOpenXml.Drawing.Transform2D.ElementType);
-    }
+    /// <summary>2D Transform for Individual Objects. Represents a:xfrm</summary>
+    public OfficeOpenXml.Drawing.Transform2D? Transform2D { get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D; set => SetElement(value, OfficeOpenXml.Drawing.Transform2D.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm1612:lstStyle.</para>
+/// <para>The dgm1612:lstStyle element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -159,23 +135,15 @@ public partial class ShapeProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class TextListStyleType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2016/12/diagram", "lstStyle"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextListStyle"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm1612, "lstStyle"), new(Ns.a, "CT_TextListStyle"));
 
-    public TextListStyleType()
-    {
-    }
+    public TextListStyleType() { }
 
-    public TextListStyleType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TextListStyleType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TextListStyleType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TextListStyleType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TextListStyleType(string outerXml) : base(outerXml)
-    {
-    }
+    public TextListStyleType(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -193,99 +161,52 @@ public partial class TextListStyleType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Level7ParagraphProperties.ElementType, static () => new OfficeOpenXml.Drawing.Level7ParagraphProperties());
         builder.AddChild(OfficeOpenXml.Drawing.Level8ParagraphProperties.ElementType, static () => new OfficeOpenXml.Drawing.Level8ParagraphProperties());
         builder.AddChild(OfficeOpenXml.Drawing.Level9ParagraphProperties.ElementType, static () => new OfficeOpenXml.Drawing.Level9ParagraphProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.DefaultParagraphProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Level1ParagraphProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Level2ParagraphProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Level3ParagraphProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Level4ParagraphProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Level5ParagraphProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Level6ParagraphProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Level7ParagraphProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Level8ParagraphProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Level9ParagraphProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.DefaultParagraphProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Level1ParagraphProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Level2ParagraphProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Level3ParagraphProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Level4ParagraphProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Level5ParagraphProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Level6ParagraphProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Level7ParagraphProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Level8ParagraphProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Level9ParagraphProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents a:defPPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.DefaultParagraphProperties? DefaultParagraphProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.DefaultParagraphProperties.ElementType) as OfficeOpenXml.Drawing.DefaultParagraphProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.DefaultParagraphProperties.ElementType);
-    }
+    /// <summary>Represents a:defPPr</summary>
+    public OfficeOpenXml.Drawing.DefaultParagraphProperties? DefaultParagraphProperties { get => GetElement(OfficeOpenXml.Drawing.DefaultParagraphProperties.ElementType) as OfficeOpenXml.Drawing.DefaultParagraphProperties; set => SetElement(value, OfficeOpenXml.Drawing.DefaultParagraphProperties.ElementType); }
 
-    /// <summary>Represents a:lvl1pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Level1ParagraphProperties? Level1ParagraphProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Level1ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level1ParagraphProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.Level1ParagraphProperties.ElementType);
-    }
+    /// <summary>Represents a:lvl1pPr</summary>
+    public OfficeOpenXml.Drawing.Level1ParagraphProperties? Level1ParagraphProperties { get => GetElement(OfficeOpenXml.Drawing.Level1ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level1ParagraphProperties; set => SetElement(value, OfficeOpenXml.Drawing.Level1ParagraphProperties.ElementType); }
 
-    /// <summary>Represents a:lvl2pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Level2ParagraphProperties? Level2ParagraphProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Level2ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level2ParagraphProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.Level2ParagraphProperties.ElementType);
-    }
+    /// <summary>Represents a:lvl2pPr</summary>
+    public OfficeOpenXml.Drawing.Level2ParagraphProperties? Level2ParagraphProperties { get => GetElement(OfficeOpenXml.Drawing.Level2ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level2ParagraphProperties; set => SetElement(value, OfficeOpenXml.Drawing.Level2ParagraphProperties.ElementType); }
 
-    /// <summary>Represents a:lvl3pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Level3ParagraphProperties? Level3ParagraphProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Level3ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level3ParagraphProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.Level3ParagraphProperties.ElementType);
-    }
+    /// <summary>Represents a:lvl3pPr</summary>
+    public OfficeOpenXml.Drawing.Level3ParagraphProperties? Level3ParagraphProperties { get => GetElement(OfficeOpenXml.Drawing.Level3ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level3ParagraphProperties; set => SetElement(value, OfficeOpenXml.Drawing.Level3ParagraphProperties.ElementType); }
 
-    /// <summary>Represents a:lvl4pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Level4ParagraphProperties? Level4ParagraphProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Level4ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level4ParagraphProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.Level4ParagraphProperties.ElementType);
-    }
+    /// <summary>Represents a:lvl4pPr</summary>
+    public OfficeOpenXml.Drawing.Level4ParagraphProperties? Level4ParagraphProperties { get => GetElement(OfficeOpenXml.Drawing.Level4ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level4ParagraphProperties; set => SetElement(value, OfficeOpenXml.Drawing.Level4ParagraphProperties.ElementType); }
 
-    /// <summary>Represents a:lvl5pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Level5ParagraphProperties? Level5ParagraphProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Level5ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level5ParagraphProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.Level5ParagraphProperties.ElementType);
-    }
+    /// <summary>Represents a:lvl5pPr</summary>
+    public OfficeOpenXml.Drawing.Level5ParagraphProperties? Level5ParagraphProperties { get => GetElement(OfficeOpenXml.Drawing.Level5ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level5ParagraphProperties; set => SetElement(value, OfficeOpenXml.Drawing.Level5ParagraphProperties.ElementType); }
 
-    /// <summary>Represents a:lvl6pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Level6ParagraphProperties? Level6ParagraphProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Level6ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level6ParagraphProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.Level6ParagraphProperties.ElementType);
-    }
+    /// <summary>Represents a:lvl6pPr</summary>
+    public OfficeOpenXml.Drawing.Level6ParagraphProperties? Level6ParagraphProperties { get => GetElement(OfficeOpenXml.Drawing.Level6ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level6ParagraphProperties; set => SetElement(value, OfficeOpenXml.Drawing.Level6ParagraphProperties.ElementType); }
 
-    /// <summary>Represents a:lvl7pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Level7ParagraphProperties? Level7ParagraphProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Level7ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level7ParagraphProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.Level7ParagraphProperties.ElementType);
-    }
+    /// <summary>Represents a:lvl7pPr</summary>
+    public OfficeOpenXml.Drawing.Level7ParagraphProperties? Level7ParagraphProperties { get => GetElement(OfficeOpenXml.Drawing.Level7ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level7ParagraphProperties; set => SetElement(value, OfficeOpenXml.Drawing.Level7ParagraphProperties.ElementType); }
 
-    /// <summary>Represents a:lvl8pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Level8ParagraphProperties? Level8ParagraphProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Level8ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level8ParagraphProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.Level8ParagraphProperties.ElementType);
-    }
+    /// <summary>Represents a:lvl8pPr</summary>
+    public OfficeOpenXml.Drawing.Level8ParagraphProperties? Level8ParagraphProperties { get => GetElement(OfficeOpenXml.Drawing.Level8ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level8ParagraphProperties; set => SetElement(value, OfficeOpenXml.Drawing.Level8ParagraphProperties.ElementType); }
 
-    /// <summary>Represents a:lvl9pPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Level9ParagraphProperties? Level9ParagraphProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Level9ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level9ParagraphProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.Level9ParagraphProperties.ElementType);
-    }
+    /// <summary>Represents a:lvl9pPr</summary>
+    public OfficeOpenXml.Drawing.Level9ParagraphProperties? Level9ParagraphProperties { get => GetElement(OfficeOpenXml.Drawing.Level9ParagraphProperties.ElementType) as OfficeOpenXml.Drawing.Level9ParagraphProperties; set => SetElement(value, OfficeOpenXml.Drawing.Level9ParagraphProperties.ElementType); }
 
-    /// <summary>Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.ExtensionList? ExtensionList
-    {
-        get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType);
-    }
+    /// <summary>Represents a:extLst</summary>
+    public OfficeOpenXml.Drawing.ExtensionList? ExtensionList { get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList; set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextListStyleType>(deep);
 }

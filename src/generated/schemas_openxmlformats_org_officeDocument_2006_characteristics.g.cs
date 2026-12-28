@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,9 +16,14 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.AdditionalCharacteristics;
 
+file static class Ns
+{
+    public const string ac = "http://schemas.openxmlformats.org/officeDocument/2006/characteristics";
+}
+
 /// <summary>
 /// <para>Set of Additional Characteristics.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ac:additionalCharacteristics.</para>
+/// <para>The ac:additionalCharacteristics element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -26,87 +33,58 @@ namespace OfficeOpenXml.AdditionalCharacteristics;
 /// </remarks>
 public partial class AdditionalCharacteristicsInfo : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "additionalCharacteristics"), new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "CT_AdditionalCharacteristics"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ac, "additionalCharacteristics"), new(Ns.ac, "CT_AdditionalCharacteristics"));
 
-    public AdditionalCharacteristicsInfo()
-    {
-    }
+    public AdditionalCharacteristicsInfo() { }
 
-    public AdditionalCharacteristicsInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public AdditionalCharacteristicsInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public AdditionalCharacteristicsInfo(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public AdditionalCharacteristicsInfo(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public AdditionalCharacteristicsInfo(string outerXml) : base(outerXml)
-    {
-    }
+    public AdditionalCharacteristicsInfo(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Characteristic.ElementType, static () => new Characteristic());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Characteristic.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Characteristic.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AdditionalCharacteristicsInfo>(deep);
 }
 
 /// <summary>
 /// <para>Single Characteristic.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ac:characteristic.</para>
+/// <para>The ac:characteristic element.</para>
 /// </summary>
 public partial class Characteristic : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "characteristic"), new("http://schemas.openxmlformats.org/officeDocument/2006/characteristics", "CT_Characteristic"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ac, "characteristic"), new(Ns.ac, "CT_Characteristic"));
 
     /// <summary>Name of Characteristic</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Relationship of Value to Name</summary>
-    public EnumValue<RelationValues>? Relation
-    {
-        get => GetAttribute<EnumValue<RelationValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RelationValues>? Relation { get => GetAttribute<EnumValue<RelationValues>>(); set => SetAttribute(value); }
 
     /// <summary>Characteristic Value</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Characteristic Grammar</summary>
-    public StringValue? Vocabulary
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Vocabulary { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Characteristic>()
-            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("relation", _ => _.Relation, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("vocabulary", _ => _.Vocabulary, _ => _.AddValidator(new StringValidator() { IsUri = (true) }));
+        builder.AddAttribute<StringValue>("name", nameof(Name), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<RelationValues>>("relation", nameof(Relation), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("val", nameof(Val), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("vocabulary", nameof(Vocabulary), new StringValidator() { IsUri = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Characteristic>(deep);
 }
 
@@ -116,15 +94,7 @@ public readonly record struct RelationValues : IEnumValue, IEnumValueFactory<Rel
     private readonly string? _value;
     public RelationValues(string value) => _value = value;
     RelationValues IEnumValueFactory<RelationValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "ge" => true,
-        "le" => true,
-        "gt" => true,
-        "lt" => true,
-        "eq" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "ge" or "le" or "gt" or "lt" or "eq";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "ge";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -138,5 +108,4 @@ public readonly record struct RelationValues : IEnumValue, IEnumValueFactory<Rel
     public static RelationValues LessThan => new("lt");
     /// <summary>Represents "eq" in the schema</summary>
     public static RelationValues EqualTo => new("eq");
-
 }

@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,34 +16,33 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2010.Drawing.LegacyCompatibility;
 
+file static class Ns
+{
+    public const string com14 = "http://schemas.microsoft.com/office/drawing/2010/compatibility";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is com14:compatSp.</para>
+/// <para>The com14:compatSp element.</para>
 /// </summary>
 public partial class CompatibilityShape : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2010/compatibility", "compatSp"), new("http://schemas.microsoft.com/office/drawing/2010/compatibility", "CT_CompatShape"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.com14, "compatSp"), new(Ns.com14, "CT_CompatShape"));
 
     /// <summary>Only available in Office 2010 and later. Represents spid in the schema</summary>
-    public StringValue? ShapeId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ShapeId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2010;
-        builder.AddElement<CompatibilityShape>()
-            .AddAttribute("spid", _ => _.ShapeId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+        builder.AddAttribute<StringValue>("spid", nameof(ShapeId), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CompatibilityShape>(deep);
 }

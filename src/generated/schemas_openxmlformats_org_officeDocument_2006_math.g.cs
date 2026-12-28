@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Wordprocessing;
@@ -15,114 +17,99 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Math;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:scr.</summary>
+file static class Ns
+{
+    public const string m = "http://schemas.openxmlformats.org/officeDocument/2006/math";
+}
+
+/// <summary>The m:scr element.</summary>
 public partial class Script : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "scr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Script"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "scr"), new(Ns.m, "CT_Script"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EnumValue<ScriptValues>? Val
-    {
-        get => GetAttribute<EnumValue<ScriptValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public EnumValue<ScriptValues>? Val { get => GetAttribute<EnumValue<ScriptValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Script>()
-            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<EnumValue<ScriptValues>>("m:val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Script>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:sty.</summary>
+/// <summary>The m:sty element.</summary>
 public partial class Style : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sty"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Style"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "sty"), new(Ns.m, "CT_Style"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EnumValue<StyleValues>? Val
-    {
-        get => GetAttribute<EnumValue<StyleValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public EnumValue<StyleValues>? Val { get => GetAttribute<EnumValue<StyleValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Style>()
-            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<EnumValue<StyleValues>>("m:val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Style>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:r.</summary>
+/// <summary>The m:r element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.RunProperties" /> <c>&lt;m:rPr></c></item>
+///   <item><see cref="Math.RunProperties" /> <c>&lt;m:rPr></c></item>
 ///   <item><see cref="Text" /> <c>&lt;m:t></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Break" /> <c>&lt;w:br></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Drawing" /> <c>&lt;w:drawing></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.NoBreakHyphen" /> <c>&lt;w:noBreakHyphen></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SoftHyphen" /> <c>&lt;w:softHyphen></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DayShort" /> <c>&lt;w:dayShort></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MonthShort" /> <c>&lt;w:monthShort></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.YearShort" /> <c>&lt;w:yearShort></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DayLong" /> <c>&lt;w:dayLong></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MonthLong" /> <c>&lt;w:monthLong></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.YearLong" /> <c>&lt;w:yearLong></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.AnnotationReferenceMark" /> <c>&lt;w:annotationRef></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.FootnoteReferenceMark" /> <c>&lt;w:footnoteRef></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.EndnoteReferenceMark" /> <c>&lt;w:endnoteRef></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SeparatorMark" /> <c>&lt;w:separator></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ContinuationSeparatorMark" /> <c>&lt;w:continuationSeparator></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PageNumber" /> <c>&lt;w:pgNum></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CarriageReturn" /> <c>&lt;w:cr></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.TabChar" /> <c>&lt;w:tab></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.LastRenderedPageBreak" /> <c>&lt;w:lastRenderedPageBreak></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.FieldChar" /> <c>&lt;w:fldChar></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.FootnoteReference" /> <c>&lt;w:footnoteReference></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.EndnoteReference" /> <c>&lt;w:endnoteReference></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentReference" /> <c>&lt;w:commentReference></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.EmbeddedObject" /> <c>&lt;w:object></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PositionalTab" /> <c>&lt;w:ptab></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Picture" /> <c>&lt;w:pict></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.RunProperties" /> <c>&lt;w:rPr></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Ruby" /> <c>&lt;w:ruby></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SymbolChar" /> <c>&lt;w:sym></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Text" /> <c>&lt;w:t></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedText" /> <c>&lt;w:delText></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.FieldCode" /> <c>&lt;w:instrText></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedFieldCode" /> <c>&lt;w:delInstrText></c></item>
+///   <item><see cref="Wordprocessing.Break" /> <c>&lt;w:br></c></item>
+///   <item><see cref="Wordprocessing.Drawing" /> <c>&lt;w:drawing></c></item>
+///   <item><see cref="Wordprocessing.NoBreakHyphen" /> <c>&lt;w:noBreakHyphen></c></item>
+///   <item><see cref="Wordprocessing.SoftHyphen" /> <c>&lt;w:softHyphen></c></item>
+///   <item><see cref="Wordprocessing.DayShort" /> <c>&lt;w:dayShort></c></item>
+///   <item><see cref="Wordprocessing.MonthShort" /> <c>&lt;w:monthShort></c></item>
+///   <item><see cref="Wordprocessing.YearShort" /> <c>&lt;w:yearShort></c></item>
+///   <item><see cref="Wordprocessing.DayLong" /> <c>&lt;w:dayLong></c></item>
+///   <item><see cref="Wordprocessing.MonthLong" /> <c>&lt;w:monthLong></c></item>
+///   <item><see cref="Wordprocessing.YearLong" /> <c>&lt;w:yearLong></c></item>
+///   <item><see cref="Wordprocessing.AnnotationReferenceMark" /> <c>&lt;w:annotationRef></c></item>
+///   <item><see cref="Wordprocessing.FootnoteReferenceMark" /> <c>&lt;w:footnoteRef></c></item>
+///   <item><see cref="Wordprocessing.EndnoteReferenceMark" /> <c>&lt;w:endnoteRef></c></item>
+///   <item><see cref="Wordprocessing.SeparatorMark" /> <c>&lt;w:separator></c></item>
+///   <item><see cref="Wordprocessing.ContinuationSeparatorMark" /> <c>&lt;w:continuationSeparator></c></item>
+///   <item><see cref="Wordprocessing.PageNumber" /> <c>&lt;w:pgNum></c></item>
+///   <item><see cref="Wordprocessing.CarriageReturn" /> <c>&lt;w:cr></c></item>
+///   <item><see cref="Wordprocessing.TabChar" /> <c>&lt;w:tab></c></item>
+///   <item><see cref="Wordprocessing.LastRenderedPageBreak" /> <c>&lt;w:lastRenderedPageBreak></c></item>
+///   <item><see cref="Wordprocessing.FieldChar" /> <c>&lt;w:fldChar></c></item>
+///   <item><see cref="Wordprocessing.FootnoteReference" /> <c>&lt;w:footnoteReference></c></item>
+///   <item><see cref="Wordprocessing.EndnoteReference" /> <c>&lt;w:endnoteReference></c></item>
+///   <item><see cref="Wordprocessing.CommentReference" /> <c>&lt;w:commentReference></c></item>
+///   <item><see cref="Wordprocessing.EmbeddedObject" /> <c>&lt;w:object></c></item>
+///   <item><see cref="Wordprocessing.PositionalTab" /> <c>&lt;w:ptab></c></item>
+///   <item><see cref="Wordprocessing.Picture" /> <c>&lt;w:pict></c></item>
+///   <item><see cref="Wordprocessing.RunProperties" /> <c>&lt;w:rPr></c></item>
+///   <item><see cref="Wordprocessing.Ruby" /> <c>&lt;w:ruby></c></item>
+///   <item><see cref="Wordprocessing.SymbolChar" /> <c>&lt;w:sym></c></item>
+///   <item><see cref="Wordprocessing.Text" /> <c>&lt;w:t></c></item>
+///   <item><see cref="Wordprocessing.DeletedText" /> <c>&lt;w:delText></c></item>
+///   <item><see cref="Wordprocessing.FieldCode" /> <c>&lt;w:instrText></c></item>
+///   <item><see cref="Wordprocessing.DeletedFieldCode" /> <c>&lt;w:delInstrText></c></item>
 /// </list>
 /// </remarks>
 public partial class Run : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "r"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_R"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "r"), new(Ns.m, "CT_R"));
 
-    public Run()
-    {
-    }
+    public Run() { }
 
-    public Run(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Run(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Run(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Run(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Run(string outerXml) : base(outerXml)
-    {
-    }
+    public Run(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -163,106 +150,77 @@ public partial class Run : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Wordprocessing.DeletedText.ElementType, static () => new OfficeOpenXml.Wordprocessing.DeletedText());
         builder.AddChild(OfficeOpenXml.Wordprocessing.FieldCode.ElementType, static () => new OfficeOpenXml.Wordprocessing.FieldCode());
         builder.AddChild(OfficeOpenXml.Wordprocessing.DeletedFieldCode.ElementType, static () => new OfficeOpenXml.Wordprocessing.DeletedFieldCode());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Math.RunProperties.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Wordprocessing.RunProperties.ElementType, 0, 1)
-                }
-            },
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.Break.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.Text.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedText.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.FieldCode.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedFieldCode.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.NoBreakHyphen.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.SoftHyphen.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.DayShort.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.MonthShort.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.YearShort.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.DayLong.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.MonthLong.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.YearLong.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.AnnotationReferenceMark.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.FootnoteReferenceMark.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.EndnoteReferenceMark.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.SeparatorMark.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.ContinuationSeparatorMark.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.SymbolChar.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.PageNumber.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.CarriageReturn.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.TabChar.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.EmbeddedObject.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.Picture.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.FieldChar.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.Ruby.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.FootnoteReference.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.EndnoteReference.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.CommentReference.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.Drawing.ElementType, 1, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.PositionalTab.ElementType, 0, 1),
-                        new ElementParticle(OfficeOpenXml.Wordprocessing.LastRenderedPageBreak.ElementType, 0, 1)
-                    }
-                },
-                new ElementParticle(Text.ElementType, 0, 1)
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Math.RunProperties.ElementType, 0, 1),
+            Particle.Group(0, 1, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Wordprocessing.RunProperties.ElementType, 0, 1)])]),
+            Particle.Choice(0, 0, [
+                Particle.Group([
+                    Particle.Choice([
+                        Particle.Element(OfficeOpenXml.Wordprocessing.Break.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.Text.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.DeletedText.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.FieldCode.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.DeletedFieldCode.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.NoBreakHyphen.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.SoftHyphen.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.DayShort.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.MonthShort.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.YearShort.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.DayLong.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.MonthLong.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.YearLong.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.AnnotationReferenceMark.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.FootnoteReferenceMark.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.EndnoteReferenceMark.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.SeparatorMark.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.ContinuationSeparatorMark.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.SymbolChar.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.PageNumber.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.CarriageReturn.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.TabChar.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.EmbeddedObject.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.Picture.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.FieldChar.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.Ruby.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.FootnoteReference.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.EndnoteReference.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.CommentReference.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.Drawing.ElementType),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.PositionalTab.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Wordprocessing.LastRenderedPageBreak.ElementType, 0, 1)])]),
+                Particle.Element(Text.ElementType, 0, 1)])]);
     }
 
-    /// <summary>Represents m:rPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public OfficeOpenXml.Math.RunProperties? MathRunProperties
-    {
-        get => GetElement(OfficeOpenXml.Math.RunProperties.ElementType) as OfficeOpenXml.Math.RunProperties;
-        set => SetElement(value, OfficeOpenXml.Math.RunProperties.ElementType);
-    }
+    /// <summary>Represents m:rPr</summary>
+    public OfficeOpenXml.Math.RunProperties? MathRunProperties { get => GetElement(OfficeOpenXml.Math.RunProperties.ElementType) as OfficeOpenXml.Math.RunProperties; set => SetElement(value, OfficeOpenXml.Math.RunProperties.ElementType); }
 
-    /// <summary>Represents w:rPr. xmlns:w = http://schemas.openxmlformats.org/wordprocessingml/2006/main</summary>
-    public OfficeOpenXml.Wordprocessing.RunProperties? RunProperties
-    {
-        get => GetElement(OfficeOpenXml.Wordprocessing.RunProperties.ElementType) as OfficeOpenXml.Wordprocessing.RunProperties;
-        set => SetElement(value, OfficeOpenXml.Wordprocessing.RunProperties.ElementType);
-    }
+    /// <summary>Represents w:rPr</summary>
+    public OfficeOpenXml.Wordprocessing.RunProperties? RunProperties { get => GetElement(OfficeOpenXml.Wordprocessing.RunProperties.ElementType) as OfficeOpenXml.Wordprocessing.RunProperties; set => SetElement(value, OfficeOpenXml.Wordprocessing.RunProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Run>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:acc.</summary>
+/// <summary>The m:acc element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.AccentProperties" /> <c>&lt;m:accPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.AccentProperties" /> <c>&lt;m:accPr></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
 /// </list>
 /// </remarks>
 public partial class Accent : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "acc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Acc"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "acc"), new(Ns.m, "CT_Acc"));
 
-    public Accent()
-    {
-    }
+    public Accent() { }
 
-    public Accent(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Accent(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Accent(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Accent(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Accent(string outerXml) : base(outerXml)
-    {
-    }
+    public Accent(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -270,58 +228,39 @@ public partial class Accent : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(AccentProperties.ElementType, static () => new AccentProperties());
         builder.AddChild(Base.ElementType, static () => new Base());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(AccentProperties.ElementType, 0, 1),
-            new ElementParticle(Base.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(AccentProperties.ElementType, 0, 1),
+            Particle.Element(Base.ElementType)]);
     }
 
-    /// <summary>Represents m:accPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public AccentProperties? AccentProperties
-    {
-        get => GetElement(AccentProperties.ElementType) as AccentProperties;
-        set => SetElement(value, AccentProperties.ElementType);
-    }
+    /// <summary>Represents m:accPr</summary>
+    public AccentProperties? AccentProperties { get => GetElement(AccentProperties.ElementType) as AccentProperties; set => SetElement(value, AccentProperties.ElementType); }
 
-    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Accent>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:bar.</summary>
+/// <summary>The m:bar element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.BarProperties" /> <c>&lt;m:barPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.BarProperties" /> <c>&lt;m:barPr></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
 /// </list>
 /// </remarks>
 public partial class Bar : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "bar"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Bar"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "bar"), new(Ns.m, "CT_Bar"));
 
-    public Bar()
-    {
-    }
+    public Bar() { }
 
-    public Bar(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Bar(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Bar(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Bar(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Bar(string outerXml) : base(outerXml)
-    {
-    }
+    public Bar(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -329,61 +268,42 @@ public partial class Bar : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(BarProperties.ElementType, static () => new BarProperties());
         builder.AddChild(Base.ElementType, static () => new Base());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(BarProperties.ElementType, 0, 1),
-            new ElementParticle(Base.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(BarProperties.ElementType, 0, 1),
+            Particle.Element(Base.ElementType)]);
     }
 
-    /// <summary>Represents m:barPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public BarProperties? BarProperties
-    {
-        get => GetElement(BarProperties.ElementType) as BarProperties;
-        set => SetElement(value, BarProperties.ElementType);
-    }
+    /// <summary>Represents m:barPr</summary>
+    public BarProperties? BarProperties { get => GetElement(BarProperties.ElementType) as BarProperties; set => SetElement(value, BarProperties.ElementType); }
 
-    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Bar>(deep);
 }
 
 /// <summary>
 /// <para>Box Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:box.</para>
+/// <para>The m:box element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.BoxProperties" /> <c>&lt;m:boxPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.BoxProperties" /> <c>&lt;m:boxPr></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
 /// </list>
 /// </remarks>
 public partial class Box : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "box"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Box"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "box"), new(Ns.m, "CT_Box"));
 
-    public Box()
-    {
-    }
+    public Box() { }
 
-    public Box(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Box(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Box(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Box(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Box(string outerXml) : base(outerXml)
-    {
-    }
+    public Box(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -391,61 +311,42 @@ public partial class Box : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(BoxProperties.ElementType, static () => new BoxProperties());
         builder.AddChild(Base.ElementType, static () => new Base());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(BoxProperties.ElementType, 0, 1),
-            new ElementParticle(Base.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(BoxProperties.ElementType, 0, 1),
+            Particle.Element(Base.ElementType)]);
     }
 
-    /// <summary>Represents m:boxPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public BoxProperties? BoxProperties
-    {
-        get => GetElement(BoxProperties.ElementType) as BoxProperties;
-        set => SetElement(value, BoxProperties.ElementType);
-    }
+    /// <summary>Represents m:boxPr</summary>
+    public BoxProperties? BoxProperties { get => GetElement(BoxProperties.ElementType) as BoxProperties; set => SetElement(value, BoxProperties.ElementType); }
 
-    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Box>(deep);
 }
 
 /// <summary>
 /// <para>Border-Box Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:borderBox.</para>
+/// <para>The m:borderBox element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.BorderBoxProperties" /> <c>&lt;m:borderBoxPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.BorderBoxProperties" /> <c>&lt;m:borderBoxPr></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
 /// </list>
 /// </remarks>
 public partial class BorderBox : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "borderBox"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BorderBox"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "borderBox"), new(Ns.m, "CT_BorderBox"));
 
-    public BorderBox()
-    {
-    }
+    public BorderBox() { }
 
-    public BorderBox(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BorderBox(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BorderBox(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BorderBox(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BorderBox(string outerXml) : base(outerXml)
-    {
-    }
+    public BorderBox(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -453,61 +354,42 @@ public partial class BorderBox : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(BorderBoxProperties.ElementType, static () => new BorderBoxProperties());
         builder.AddChild(Base.ElementType, static () => new Base());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(BorderBoxProperties.ElementType, 0, 1),
-            new ElementParticle(Base.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(BorderBoxProperties.ElementType, 0, 1),
+            Particle.Element(Base.ElementType)]);
     }
 
-    /// <summary>Represents m:borderBoxPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public BorderBoxProperties? BorderBoxProperties
-    {
-        get => GetElement(BorderBoxProperties.ElementType) as BorderBoxProperties;
-        set => SetElement(value, BorderBoxProperties.ElementType);
-    }
+    /// <summary>Represents m:borderBoxPr</summary>
+    public BorderBoxProperties? BorderBoxProperties { get => GetElement(BorderBoxProperties.ElementType) as BorderBoxProperties; set => SetElement(value, BorderBoxProperties.ElementType); }
 
-    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BorderBox>(deep);
 }
 
 /// <summary>
 /// <para>Delimiter Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:d.</para>
+/// <para>The m:d element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.DelimiterProperties" /> <c>&lt;m:dPr></c></item>
+///   <item><see cref="Math.DelimiterProperties" /> <c>&lt;m:dPr></c></item>
 ///   <item><see cref="Base" /> <c>&lt;m:e></c></item>
 /// </list>
 /// </remarks>
 public partial class Delimiter : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "d"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_D"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "d"), new(Ns.m, "CT_D"));
 
-    public Delimiter()
-    {
-    }
+    public Delimiter() { }
 
-    public Delimiter(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Delimiter(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Delimiter(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Delimiter(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Delimiter(string outerXml) : base(outerXml)
-    {
-    }
+    public Delimiter(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -515,54 +397,39 @@ public partial class Delimiter : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(DelimiterProperties.ElementType, static () => new DelimiterProperties());
         builder.AddChild(Base.ElementType, static () => new Base());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(DelimiterProperties.ElementType, 0, 1),
-            new ElementParticle(Base.ElementType, 1, 64)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(DelimiterProperties.ElementType, 0, 1),
+            Particle.Element(Base.ElementType, 1, 64)]);
     }
 
-    /// <summary>Represents m:dPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public DelimiterProperties? DelimiterProperties
-    {
-        get => GetElement(DelimiterProperties.ElementType) as DelimiterProperties;
-        set => SetElement(value, DelimiterProperties.ElementType);
-    }
+    /// <summary>Represents m:dPr</summary>
+    public DelimiterProperties? DelimiterProperties { get => GetElement(DelimiterProperties.ElementType) as DelimiterProperties; set => SetElement(value, DelimiterProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Delimiter>(deep);
 }
 
 /// <summary>
 /// <para>Equation-Array Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:eqArr.</para>
+/// <para>The m:eqArr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.EquationArrayProperties" /> <c>&lt;m:eqArrPr></c></item>
+///   <item><see cref="Math.EquationArrayProperties" /> <c>&lt;m:eqArrPr></c></item>
 ///   <item><see cref="Base" /> <c>&lt;m:e></c></item>
 /// </list>
 /// </remarks>
 public partial class EquationArray : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "eqArr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_EqArr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "eqArr"), new(Ns.m, "CT_EqArr"));
 
-    public EquationArray()
-    {
-    }
+    public EquationArray() { }
 
-    public EquationArray(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public EquationArray(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public EquationArray(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public EquationArray(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public EquationArray(string outerXml) : base(outerXml)
-    {
-    }
+    public EquationArray(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -570,55 +437,40 @@ public partial class EquationArray : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(EquationArrayProperties.ElementType, static () => new EquationArrayProperties());
         builder.AddChild(Base.ElementType, static () => new Base());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(EquationArrayProperties.ElementType, 0, 1),
-            new ElementParticle(Base.ElementType, 1, 64)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(EquationArrayProperties.ElementType, 0, 1),
+            Particle.Element(Base.ElementType, 1, 64)]);
     }
 
-    /// <summary>Represents m:eqArrPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EquationArrayProperties? EquationArrayProperties
-    {
-        get => GetElement(EquationArrayProperties.ElementType) as EquationArrayProperties;
-        set => SetElement(value, EquationArrayProperties.ElementType);
-    }
+    /// <summary>Represents m:eqArrPr</summary>
+    public EquationArrayProperties? EquationArrayProperties { get => GetElement(EquationArrayProperties.ElementType) as EquationArrayProperties; set => SetElement(value, EquationArrayProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EquationArray>(deep);
 }
 
 /// <summary>
 /// <para>Fraction Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:f.</para>
+/// <para>The m:f element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.FractionProperties" /> <c>&lt;m:fPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Numerator" /> <c>&lt;m:num></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Denominator" /> <c>&lt;m:den></c></item>
+///   <item><see cref="Math.FractionProperties" /> <c>&lt;m:fPr></c></item>
+///   <item><see cref="Math.Numerator" /> <c>&lt;m:num></c></item>
+///   <item><see cref="Math.Denominator" /> <c>&lt;m:den></c></item>
 /// </list>
 /// </remarks>
 public partial class Fraction : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "f"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_F"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "f"), new(Ns.m, "CT_F"));
 
-    public Fraction()
-    {
-    }
+    public Fraction() { }
 
-    public Fraction(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Fraction(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Fraction(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Fraction(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Fraction(string outerXml) : base(outerXml)
-    {
-    }
+    public Fraction(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -627,70 +479,47 @@ public partial class Fraction : OpenXmlCompositeElement
         builder.AddChild(FractionProperties.ElementType, static () => new FractionProperties());
         builder.AddChild(Numerator.ElementType, static () => new Numerator());
         builder.AddChild(Denominator.ElementType, static () => new Denominator());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(FractionProperties.ElementType, 0, 1),
-            new ElementParticle(Numerator.ElementType, 1, 1),
-            new ElementParticle(Denominator.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(FractionProperties.ElementType, 0, 1),
+            Particle.Element(Numerator.ElementType),
+            Particle.Element(Denominator.ElementType)]);
     }
 
-    /// <summary>Represents m:fPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public FractionProperties? FractionProperties
-    {
-        get => GetElement(FractionProperties.ElementType) as FractionProperties;
-        set => SetElement(value, FractionProperties.ElementType);
-    }
+    /// <summary>Represents m:fPr</summary>
+    public FractionProperties? FractionProperties { get => GetElement(FractionProperties.ElementType) as FractionProperties; set => SetElement(value, FractionProperties.ElementType); }
 
-    /// <summary>Represents m:num. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Numerator? Numerator
-    {
-        get => GetElement(Numerator.ElementType) as Numerator;
-        set => SetElement(value, Numerator.ElementType);
-    }
+    /// <summary>Represents m:num</summary>
+    public Numerator? Numerator { get => GetElement(Numerator.ElementType) as Numerator; set => SetElement(value, Numerator.ElementType); }
 
-    /// <summary>Represents m:den. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Denominator? Denominator
-    {
-        get => GetElement(Denominator.ElementType) as Denominator;
-        set => SetElement(value, Denominator.ElementType);
-    }
+    /// <summary>Represents m:den</summary>
+    public Denominator? Denominator { get => GetElement(Denominator.ElementType) as Denominator; set => SetElement(value, Denominator.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Fraction>(deep);
 }
 
 /// <summary>
 /// <para>Function Apply Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:func.</para>
+/// <para>The m:func element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.FunctionProperties" /> <c>&lt;m:funcPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.FunctionName" /> <c>&lt;m:fName></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.FunctionProperties" /> <c>&lt;m:funcPr></c></item>
+///   <item><see cref="Math.FunctionName" /> <c>&lt;m:fName></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
 /// </list>
 /// </remarks>
 public partial class MathFunction : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "func"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Func"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "func"), new(Ns.m, "CT_Func"));
 
-    public MathFunction()
-    {
-    }
+    public MathFunction() { }
 
-    public MathFunction(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MathFunction(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MathFunction(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MathFunction(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MathFunction(string outerXml) : base(outerXml)
-    {
-    }
+    public MathFunction(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -699,69 +528,46 @@ public partial class MathFunction : OpenXmlCompositeElement
         builder.AddChild(FunctionProperties.ElementType, static () => new FunctionProperties());
         builder.AddChild(FunctionName.ElementType, static () => new FunctionName());
         builder.AddChild(Base.ElementType, static () => new Base());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(FunctionProperties.ElementType, 0, 1),
-            new ElementParticle(FunctionName.ElementType, 1, 1),
-            new ElementParticle(Base.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(FunctionProperties.ElementType, 0, 1),
+            Particle.Element(FunctionName.ElementType),
+            Particle.Element(Base.ElementType)]);
     }
 
-    /// <summary>Represents m:funcPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public FunctionProperties? FunctionProperties
-    {
-        get => GetElement(FunctionProperties.ElementType) as FunctionProperties;
-        set => SetElement(value, FunctionProperties.ElementType);
-    }
+    /// <summary>Represents m:funcPr</summary>
+    public FunctionProperties? FunctionProperties { get => GetElement(FunctionProperties.ElementType) as FunctionProperties; set => SetElement(value, FunctionProperties.ElementType); }
 
-    /// <summary>Represents m:fName. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public FunctionName? FunctionName
-    {
-        get => GetElement(FunctionName.ElementType) as FunctionName;
-        set => SetElement(value, FunctionName.ElementType);
-    }
+    /// <summary>Represents m:fName</summary>
+    public FunctionName? FunctionName { get => GetElement(FunctionName.ElementType) as FunctionName; set => SetElement(value, FunctionName.ElementType); }
 
-    /// <summary>Base (Argument). Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Base (Argument). Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MathFunction>(deep);
 }
 
 /// <summary>
 /// <para>Group-Character Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:groupChr.</para>
+/// <para>The m:groupChr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.GroupCharProperties" /> <c>&lt;m:groupChrPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.GroupCharProperties" /> <c>&lt;m:groupChrPr></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
 /// </list>
 /// </remarks>
 public partial class GroupChar : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "groupChr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_GroupChr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "groupChr"), new(Ns.m, "CT_GroupChr"));
 
-    public GroupChar()
-    {
-    }
+    public GroupChar() { }
 
-    public GroupChar(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public GroupChar(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public GroupChar(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public GroupChar(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public GroupChar(string outerXml) : base(outerXml)
-    {
-    }
+    public GroupChar(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -769,62 +575,43 @@ public partial class GroupChar : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(GroupCharProperties.ElementType, static () => new GroupCharProperties());
         builder.AddChild(Base.ElementType, static () => new Base());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(GroupCharProperties.ElementType, 0, 1),
-            new ElementParticle(Base.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(GroupCharProperties.ElementType, 0, 1),
+            Particle.Element(Base.ElementType)]);
     }
 
-    /// <summary>Represents m:groupChrPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public GroupCharProperties? GroupCharProperties
-    {
-        get => GetElement(GroupCharProperties.ElementType) as GroupCharProperties;
-        set => SetElement(value, GroupCharProperties.ElementType);
-    }
+    /// <summary>Represents m:groupChrPr</summary>
+    public GroupCharProperties? GroupCharProperties { get => GetElement(GroupCharProperties.ElementType) as GroupCharProperties; set => SetElement(value, GroupCharProperties.ElementType); }
 
-    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<GroupChar>(deep);
 }
 
 /// <summary>
 /// <para>Lower-Limit Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:limLow.</para>
+/// <para>The m:limLow element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.LimitLowerProperties" /> <c>&lt;m:limLowPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Limit" /> <c>&lt;m:lim></c></item>
+///   <item><see cref="Math.LimitLowerProperties" /> <c>&lt;m:limLowPr></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.Limit" /> <c>&lt;m:lim></c></item>
 /// </list>
 /// </remarks>
 public partial class LimitLower : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limLow"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLow"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "limLow"), new(Ns.m, "CT_LimLow"));
 
-    public LimitLower()
-    {
-    }
+    public LimitLower() { }
 
-    public LimitLower(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LimitLower(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LimitLower(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LimitLower(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LimitLower(string outerXml) : base(outerXml)
-    {
-    }
+    public LimitLower(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -833,70 +620,47 @@ public partial class LimitLower : OpenXmlCompositeElement
         builder.AddChild(LimitLowerProperties.ElementType, static () => new LimitLowerProperties());
         builder.AddChild(Base.ElementType, static () => new Base());
         builder.AddChild(Limit.ElementType, static () => new Limit());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LimitLowerProperties.ElementType, 0, 1),
-            new ElementParticle(Base.ElementType, 1, 1),
-            new ElementParticle(Limit.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LimitLowerProperties.ElementType, 0, 1),
+            Particle.Element(Base.ElementType),
+            Particle.Element(Limit.ElementType)]);
     }
 
-    /// <summary>Represents m:limLowPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public LimitLowerProperties? LimitLowerProperties
-    {
-        get => GetElement(LimitLowerProperties.ElementType) as LimitLowerProperties;
-        set => SetElement(value, LimitLowerProperties.ElementType);
-    }
+    /// <summary>Represents m:limLowPr</summary>
+    public LimitLowerProperties? LimitLowerProperties { get => GetElement(LimitLowerProperties.ElementType) as LimitLowerProperties; set => SetElement(value, LimitLowerProperties.ElementType); }
 
-    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <summary>Represents m:lim. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Limit? Limit
-    {
-        get => GetElement(Limit.ElementType) as Limit;
-        set => SetElement(value, Limit.ElementType);
-    }
+    /// <summary>Represents m:lim</summary>
+    public Limit? Limit { get => GetElement(Limit.ElementType) as Limit; set => SetElement(value, Limit.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LimitLower>(deep);
 }
 
 /// <summary>
 /// <para>Upper-Limit Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:limUpp.</para>
+/// <para>The m:limUpp element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.LimitUpperProperties" /> <c>&lt;m:limUppPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Limit" /> <c>&lt;m:lim></c></item>
+///   <item><see cref="Math.LimitUpperProperties" /> <c>&lt;m:limUppPr></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.Limit" /> <c>&lt;m:lim></c></item>
 /// </list>
 /// </remarks>
 public partial class LimitUpper : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limUpp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimUpp"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "limUpp"), new(Ns.m, "CT_LimUpp"));
 
-    public LimitUpper()
-    {
-    }
+    public LimitUpper() { }
 
-    public LimitUpper(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LimitUpper(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LimitUpper(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LimitUpper(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LimitUpper(string outerXml) : base(outerXml)
-    {
-    }
+    public LimitUpper(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -905,69 +669,46 @@ public partial class LimitUpper : OpenXmlCompositeElement
         builder.AddChild(LimitUpperProperties.ElementType, static () => new LimitUpperProperties());
         builder.AddChild(Base.ElementType, static () => new Base());
         builder.AddChild(Limit.ElementType, static () => new Limit());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LimitUpperProperties.ElementType, 0, 1),
-            new ElementParticle(Base.ElementType, 1, 1),
-            new ElementParticle(Limit.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LimitUpperProperties.ElementType, 0, 1),
+            Particle.Element(Base.ElementType),
+            Particle.Element(Limit.ElementType)]);
     }
 
-    /// <summary>Represents m:limUppPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public LimitUpperProperties? LimitUpperProperties
-    {
-        get => GetElement(LimitUpperProperties.ElementType) as LimitUpperProperties;
-        set => SetElement(value, LimitUpperProperties.ElementType);
-    }
+    /// <summary>Represents m:limUppPr</summary>
+    public LimitUpperProperties? LimitUpperProperties { get => GetElement(LimitUpperProperties.ElementType) as LimitUpperProperties; set => SetElement(value, LimitUpperProperties.ElementType); }
 
-    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <summary>Limit (Upper). Represents m:lim. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Limit? Limit
-    {
-        get => GetElement(Limit.ElementType) as Limit;
-        set => SetElement(value, Limit.ElementType);
-    }
+    /// <summary>Limit (Upper). Represents m:lim</summary>
+    public Limit? Limit { get => GetElement(Limit.ElementType) as Limit; set => SetElement(value, Limit.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LimitUpper>(deep);
 }
 
 /// <summary>
 /// <para>Matrix Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:m.</para>
+/// <para>The m:m element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.MatrixProperties" /> <c>&lt;m:mPr></c></item>
+///   <item><see cref="Math.MatrixProperties" /> <c>&lt;m:mPr></c></item>
 ///   <item><see cref="MatrixRow" /> <c>&lt;m:mr></c></item>
 /// </list>
 /// </remarks>
 public partial class Matrix : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "m"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_M"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "m"), new(Ns.m, "CT_M"));
 
-    public Matrix()
-    {
-    }
+    public Matrix() { }
 
-    public Matrix(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Matrix(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Matrix(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Matrix(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Matrix(string outerXml) : base(outerXml)
-    {
-    }
+    public Matrix(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -975,56 +716,41 @@ public partial class Matrix : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(MatrixProperties.ElementType, static () => new MatrixProperties());
         builder.AddChild(MatrixRow.ElementType, static () => new MatrixRow());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(MatrixProperties.ElementType, 0, 1),
-            new ElementParticle(MatrixRow.ElementType, 1, 256)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(MatrixProperties.ElementType, 0, 1),
+            Particle.Element(MatrixRow.ElementType, 1, 256)]);
     }
 
-    /// <summary>Represents m:mPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public MatrixProperties? MatrixProperties
-    {
-        get => GetElement(MatrixProperties.ElementType) as MatrixProperties;
-        set => SetElement(value, MatrixProperties.ElementType);
-    }
+    /// <summary>Represents m:mPr</summary>
+    public MatrixProperties? MatrixProperties { get => GetElement(MatrixProperties.ElementType) as MatrixProperties; set => SetElement(value, MatrixProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Matrix>(deep);
 }
 
 /// <summary>
 /// <para>n-ary Operator Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:nary.</para>
+/// <para>The m:nary element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.NaryProperties" /> <c>&lt;m:naryPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubArgument" /> <c>&lt;m:sub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SuperArgument" /> <c>&lt;m:sup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.NaryProperties" /> <c>&lt;m:naryPr></c></item>
+///   <item><see cref="Math.SubArgument" /> <c>&lt;m:sub></c></item>
+///   <item><see cref="Math.SuperArgument" /> <c>&lt;m:sup></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
 /// </list>
 /// </remarks>
 public partial class Nary : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "nary"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Nary"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "nary"), new(Ns.m, "CT_Nary"));
 
-    public Nary()
-    {
-    }
+    public Nary() { }
 
-    public Nary(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Nary(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Nary(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Nary(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Nary(string outerXml) : base(outerXml)
-    {
-    }
+    public Nary(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1034,77 +760,50 @@ public partial class Nary : OpenXmlCompositeElement
         builder.AddChild(SubArgument.ElementType, static () => new SubArgument());
         builder.AddChild(SuperArgument.ElementType, static () => new SuperArgument());
         builder.AddChild(Base.ElementType, static () => new Base());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(NaryProperties.ElementType, 0, 1),
-            new ElementParticle(SubArgument.ElementType, 1, 1),
-            new ElementParticle(SuperArgument.ElementType, 1, 1),
-            new ElementParticle(Base.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(NaryProperties.ElementType, 0, 1),
+            Particle.Element(SubArgument.ElementType),
+            Particle.Element(SuperArgument.ElementType),
+            Particle.Element(Base.ElementType)]);
     }
 
-    /// <summary>Represents m:naryPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public NaryProperties? NaryProperties
-    {
-        get => GetElement(NaryProperties.ElementType) as NaryProperties;
-        set => SetElement(value, NaryProperties.ElementType);
-    }
+    /// <summary>Represents m:naryPr</summary>
+    public NaryProperties? NaryProperties { get => GetElement(NaryProperties.ElementType) as NaryProperties; set => SetElement(value, NaryProperties.ElementType); }
 
-    /// <summary>Represents m:sub. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public SubArgument? SubArgument
-    {
-        get => GetElement(SubArgument.ElementType) as SubArgument;
-        set => SetElement(value, SubArgument.ElementType);
-    }
+    /// <summary>Represents m:sub</summary>
+    public SubArgument? SubArgument { get => GetElement(SubArgument.ElementType) as SubArgument; set => SetElement(value, SubArgument.ElementType); }
 
-    /// <summary>Represents m:sup. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public SuperArgument? SuperArgument
-    {
-        get => GetElement(SuperArgument.ElementType) as SuperArgument;
-        set => SetElement(value, SuperArgument.ElementType);
-    }
+    /// <summary>Represents m:sup</summary>
+    public SuperArgument? SuperArgument { get => GetElement(SuperArgument.ElementType) as SuperArgument; set => SetElement(value, SuperArgument.ElementType); }
 
-    /// <summary>Base (Argument). Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Base (Argument). Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Nary>(deep);
 }
 
 /// <summary>
 /// <para>Phantom Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:phant.</para>
+/// <para>The m:phant element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PhantomProperties" /> <c>&lt;m:phantPr></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.PhantomProperties" /> <c>&lt;m:phantPr></c></item>
 /// </list>
 /// </remarks>
 public partial class Phantom : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "phant"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Phant"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "phant"), new(Ns.m, "CT_Phant"));
 
-    public Phantom()
-    {
-    }
+    public Phantom() { }
 
-    public Phantom(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Phantom(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Phantom(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Phantom(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Phantom(string outerXml) : base(outerXml)
-    {
-    }
+    public Phantom(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1112,62 +811,43 @@ public partial class Phantom : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(Base.ElementType, static () => new Base());
         builder.AddChild(PhantomProperties.ElementType, static () => new PhantomProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(PhantomProperties.ElementType, 0, 1),
-            new ElementParticle(Base.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(PhantomProperties.ElementType, 0, 1),
+            Particle.Element(Base.ElementType)]);
     }
 
-    /// <summary>Represents m:phantPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public PhantomProperties? PhantomProperties
-    {
-        get => GetElement(PhantomProperties.ElementType) as PhantomProperties;
-        set => SetElement(value, PhantomProperties.ElementType);
-    }
+    /// <summary>Represents m:phantPr</summary>
+    public PhantomProperties? PhantomProperties { get => GetElement(PhantomProperties.ElementType) as PhantomProperties; set => SetElement(value, PhantomProperties.ElementType); }
 
-    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Phantom>(deep);
 }
 
 /// <summary>
 /// <para>Radical Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:rad.</para>
+/// <para>The m:rad element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Degree" /> <c>&lt;m:deg></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
-///   <item><see cref="OfficeOpenXml.Math.RadicalProperties" /> <c>&lt;m:radPr></c></item>
+///   <item><see cref="Math.Degree" /> <c>&lt;m:deg></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.RadicalProperties" /> <c>&lt;m:radPr></c></item>
 /// </list>
 /// </remarks>
 public partial class Radical : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rad"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Rad"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "rad"), new(Ns.m, "CT_Rad"));
 
-    public Radical()
-    {
-    }
+    public Radical() { }
 
-    public Radical(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Radical(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Radical(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Radical(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Radical(string outerXml) : base(outerXml)
-    {
-    }
+    public Radical(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1176,71 +856,48 @@ public partial class Radical : OpenXmlCompositeElement
         builder.AddChild(Degree.ElementType, static () => new Degree());
         builder.AddChild(Base.ElementType, static () => new Base());
         builder.AddChild(RadicalProperties.ElementType, static () => new RadicalProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RadicalProperties.ElementType, 0, 1),
-            new ElementParticle(Degree.ElementType, 1, 1),
-            new ElementParticle(Base.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RadicalProperties.ElementType, 0, 1),
+            Particle.Element(Degree.ElementType),
+            Particle.Element(Base.ElementType)]);
     }
 
-    /// <summary>Represents m:radPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public RadicalProperties? RadicalProperties
-    {
-        get => GetElement(RadicalProperties.ElementType) as RadicalProperties;
-        set => SetElement(value, RadicalProperties.ElementType);
-    }
+    /// <summary>Represents m:radPr</summary>
+    public RadicalProperties? RadicalProperties { get => GetElement(RadicalProperties.ElementType) as RadicalProperties; set => SetElement(value, RadicalProperties.ElementType); }
 
-    /// <summary>Represents m:deg. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Degree? Degree
-    {
-        get => GetElement(Degree.ElementType) as Degree;
-        set => SetElement(value, Degree.ElementType);
-    }
+    /// <summary>Represents m:deg</summary>
+    public Degree? Degree { get => GetElement(Degree.ElementType) as Degree; set => SetElement(value, Degree.ElementType); }
 
-    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Radical>(deep);
 }
 
 /// <summary>
 /// <para>Pre-Sub-Superscript Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:sPre.</para>
+/// <para>The m:sPre element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.SubArgument" /> <c>&lt;m:sub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SuperArgument" /> <c>&lt;m:sup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PreSubSuperProperties" /> <c>&lt;m:sPrePr></c></item>
+///   <item><see cref="Math.SubArgument" /> <c>&lt;m:sub></c></item>
+///   <item><see cref="Math.SuperArgument" /> <c>&lt;m:sup></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.PreSubSuperProperties" /> <c>&lt;m:sPrePr></c></item>
 /// </list>
 /// </remarks>
 public partial class PreSubSuper : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sPre"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SPre"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "sPre"), new(Ns.m, "CT_SPre"));
 
-    public PreSubSuper()
-    {
-    }
+    public PreSubSuper() { }
 
-    public PreSubSuper(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PreSubSuper(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PreSubSuper(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PreSubSuper(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PreSubSuper(string outerXml) : base(outerXml)
-    {
-    }
+    public PreSubSuper(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1250,78 +907,51 @@ public partial class PreSubSuper : OpenXmlCompositeElement
         builder.AddChild(SuperArgument.ElementType, static () => new SuperArgument());
         builder.AddChild(Base.ElementType, static () => new Base());
         builder.AddChild(PreSubSuperProperties.ElementType, static () => new PreSubSuperProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(PreSubSuperProperties.ElementType, 0, 1),
-            new ElementParticle(SubArgument.ElementType, 1, 1),
-            new ElementParticle(SuperArgument.ElementType, 1, 1),
-            new ElementParticle(Base.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(PreSubSuperProperties.ElementType, 0, 1),
+            Particle.Element(SubArgument.ElementType),
+            Particle.Element(SuperArgument.ElementType),
+            Particle.Element(Base.ElementType)]);
     }
 
-    /// <summary>Represents m:sPrePr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public PreSubSuperProperties? PreSubSuperProperties
-    {
-        get => GetElement(PreSubSuperProperties.ElementType) as PreSubSuperProperties;
-        set => SetElement(value, PreSubSuperProperties.ElementType);
-    }
+    /// <summary>Represents m:sPrePr</summary>
+    public PreSubSuperProperties? PreSubSuperProperties { get => GetElement(PreSubSuperProperties.ElementType) as PreSubSuperProperties; set => SetElement(value, PreSubSuperProperties.ElementType); }
 
-    /// <summary>Subscript (Pre-Sub-Superscript). Represents m:sub. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public SubArgument? SubArgument
-    {
-        get => GetElement(SubArgument.ElementType) as SubArgument;
-        set => SetElement(value, SubArgument.ElementType);
-    }
+    /// <summary>Subscript (Pre-Sub-Superscript). Represents m:sub</summary>
+    public SubArgument? SubArgument { get => GetElement(SubArgument.ElementType) as SubArgument; set => SetElement(value, SubArgument.ElementType); }
 
-    /// <summary>Superscript(Pre-Sub-Superscript function). Represents m:sup. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public SuperArgument? SuperArgument
-    {
-        get => GetElement(SuperArgument.ElementType) as SuperArgument;
-        set => SetElement(value, SuperArgument.ElementType);
-    }
+    /// <summary>Superscript(Pre-Sub-Superscript function). Represents m:sup</summary>
+    public SuperArgument? SuperArgument { get => GetElement(SuperArgument.ElementType) as SuperArgument; set => SetElement(value, SuperArgument.ElementType); }
 
-    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PreSubSuper>(deep);
 }
 
 /// <summary>
 /// <para>Subscript Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:sSub.</para>
+/// <para>The m:sSub element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubArgument" /> <c>&lt;m:sub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubscriptProperties" /> <c>&lt;m:sSubPr></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.SubArgument" /> <c>&lt;m:sub></c></item>
+///   <item><see cref="Math.SubscriptProperties" /> <c>&lt;m:sSubPr></c></item>
 /// </list>
 /// </remarks>
 public partial class Subscript : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSub"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSub"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "sSub"), new(Ns.m, "CT_SSub"));
 
-    public Subscript()
-    {
-    }
+    public Subscript() { }
 
-    public Subscript(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Subscript(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Subscript(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Subscript(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Subscript(string outerXml) : base(outerXml)
-    {
-    }
+    public Subscript(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1330,71 +960,48 @@ public partial class Subscript : OpenXmlCompositeElement
         builder.AddChild(Base.ElementType, static () => new Base());
         builder.AddChild(SubArgument.ElementType, static () => new SubArgument());
         builder.AddChild(SubscriptProperties.ElementType, static () => new SubscriptProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(SubscriptProperties.ElementType, 0, 1),
-            new ElementParticle(Base.ElementType, 1, 1),
-            new ElementParticle(SubArgument.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SubscriptProperties.ElementType, 0, 1),
+            Particle.Element(Base.ElementType),
+            Particle.Element(SubArgument.ElementType)]);
     }
 
-    /// <summary>Represents m:sSubPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public SubscriptProperties? SubscriptProperties
-    {
-        get => GetElement(SubscriptProperties.ElementType) as SubscriptProperties;
-        set => SetElement(value, SubscriptProperties.ElementType);
-    }
+    /// <summary>Represents m:sSubPr</summary>
+    public SubscriptProperties? SubscriptProperties { get => GetElement(SubscriptProperties.ElementType) as SubscriptProperties; set => SetElement(value, SubscriptProperties.ElementType); }
 
-    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <summary>Subscript (Subscript function). Represents m:sub. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public SubArgument? SubArgument
-    {
-        get => GetElement(SubArgument.ElementType) as SubArgument;
-        set => SetElement(value, SubArgument.ElementType);
-    }
+    /// <summary>Subscript (Subscript function). Represents m:sub</summary>
+    public SubArgument? SubArgument { get => GetElement(SubArgument.ElementType) as SubArgument; set => SetElement(value, SubArgument.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Subscript>(deep);
 }
 
 /// <summary>
 /// <para>Sub-Superscript Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:sSubSup.</para>
+/// <para>The m:sSubSup element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubArgument" /> <c>&lt;m:sub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SuperArgument" /> <c>&lt;m:sup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SubSuperscriptProperties" /> <c>&lt;m:sSubSupPr></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.SubArgument" /> <c>&lt;m:sub></c></item>
+///   <item><see cref="Math.SuperArgument" /> <c>&lt;m:sup></c></item>
+///   <item><see cref="Math.SubSuperscriptProperties" /> <c>&lt;m:sSubSupPr></c></item>
 /// </list>
 /// </remarks>
 public partial class SubSuperscript : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSubSup"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSubSup"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "sSubSup"), new(Ns.m, "CT_SSubSup"));
 
-    public SubSuperscript()
-    {
-    }
+    public SubSuperscript() { }
 
-    public SubSuperscript(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SubSuperscript(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SubSuperscript(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SubSuperscript(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SubSuperscript(string outerXml) : base(outerXml)
-    {
-    }
+    public SubSuperscript(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1404,78 +1011,51 @@ public partial class SubSuperscript : OpenXmlCompositeElement
         builder.AddChild(SubArgument.ElementType, static () => new SubArgument());
         builder.AddChild(SuperArgument.ElementType, static () => new SuperArgument());
         builder.AddChild(SubSuperscriptProperties.ElementType, static () => new SubSuperscriptProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(SubSuperscriptProperties.ElementType, 0, 1),
-            new ElementParticle(Base.ElementType, 1, 1),
-            new ElementParticle(SubArgument.ElementType, 1, 1),
-            new ElementParticle(SuperArgument.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SubSuperscriptProperties.ElementType, 0, 1),
+            Particle.Element(Base.ElementType),
+            Particle.Element(SubArgument.ElementType),
+            Particle.Element(SuperArgument.ElementType)]);
     }
 
-    /// <summary>Represents m:sSubSupPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public SubSuperscriptProperties? SubSuperscriptProperties
-    {
-        get => GetElement(SubSuperscriptProperties.ElementType) as SubSuperscriptProperties;
-        set => SetElement(value, SubSuperscriptProperties.ElementType);
-    }
+    /// <summary>Represents m:sSubSupPr</summary>
+    public SubSuperscriptProperties? SubSuperscriptProperties { get => GetElement(SubSuperscriptProperties.ElementType) as SubSuperscriptProperties; set => SetElement(value, SubSuperscriptProperties.ElementType); }
 
-    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <summary>Subscript (Sub-Superscript). Represents m:sub. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public SubArgument? SubArgument
-    {
-        get => GetElement(SubArgument.ElementType) as SubArgument;
-        set => SetElement(value, SubArgument.ElementType);
-    }
+    /// <summary>Subscript (Sub-Superscript). Represents m:sub</summary>
+    public SubArgument? SubArgument { get => GetElement(SubArgument.ElementType) as SubArgument; set => SetElement(value, SubArgument.ElementType); }
 
-    /// <summary>Superscript (Sub-Superscript function). Represents m:sup. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public SuperArgument? SuperArgument
-    {
-        get => GetElement(SuperArgument.ElementType) as SuperArgument;
-        set => SetElement(value, SuperArgument.ElementType);
-    }
+    /// <summary>Superscript (Sub-Superscript function). Represents m:sup</summary>
+    public SuperArgument? SuperArgument { get => GetElement(SuperArgument.ElementType) as SuperArgument; set => SetElement(value, SuperArgument.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SubSuperscript>(deep);
 }
 
 /// <summary>
 /// <para>Superscript Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:sSup.</para>
+/// <para>The m:sSup element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Base" /> <c>&lt;m:e></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SuperArgument" /> <c>&lt;m:sup></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SuperscriptProperties" /> <c>&lt;m:sSupPr></c></item>
+///   <item><see cref="Math.Base" /> <c>&lt;m:e></c></item>
+///   <item><see cref="Math.SuperArgument" /> <c>&lt;m:sup></c></item>
+///   <item><see cref="Math.SuperscriptProperties" /> <c>&lt;m:sSupPr></c></item>
 /// </list>
 /// </remarks>
 public partial class Superscript : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSup"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSup"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "sSup"), new(Ns.m, "CT_SSup"));
 
-    public Superscript()
-    {
-    }
+    public Superscript() { }
 
-    public Superscript(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Superscript(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Superscript(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Superscript(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Superscript(string outerXml) : base(outerXml)
-    {
-    }
+    public Superscript(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1484,98 +1064,75 @@ public partial class Superscript : OpenXmlCompositeElement
         builder.AddChild(Base.ElementType, static () => new Base());
         builder.AddChild(SuperArgument.ElementType, static () => new SuperArgument());
         builder.AddChild(SuperscriptProperties.ElementType, static () => new SuperscriptProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(SuperscriptProperties.ElementType, 0, 1),
-            new ElementParticle(Base.ElementType, 1, 1),
-            new ElementParticle(SuperArgument.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SuperscriptProperties.ElementType, 0, 1),
+            Particle.Element(Base.ElementType),
+            Particle.Element(SuperArgument.ElementType)]);
     }
 
-    /// <summary>Represents m:sSupPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public SuperscriptProperties? SuperscriptProperties
-    {
-        get => GetElement(SuperscriptProperties.ElementType) as SuperscriptProperties;
-        set => SetElement(value, SuperscriptProperties.ElementType);
-    }
+    /// <summary>Represents m:sSupPr</summary>
+    public SuperscriptProperties? SuperscriptProperties { get => GetElement(SuperscriptProperties.ElementType) as SuperscriptProperties; set => SetElement(value, SuperscriptProperties.ElementType); }
 
-    /// <summary>Represents m:e. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Base? Base
-    {
-        get => GetElement(Base.ElementType) as Base;
-        set => SetElement(value, Base.ElementType);
-    }
+    /// <summary>Represents m:e</summary>
+    public Base? Base { get => GetElement(Base.ElementType) as Base; set => SetElement(value, Base.ElementType); }
 
-    /// <summary>Superscript (Superscript function). Represents m:sup. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public SuperArgument? SuperArgument
-    {
-        get => GetElement(SuperArgument.ElementType) as SuperArgument;
-        set => SetElement(value, SuperArgument.ElementType);
-    }
+    /// <summary>Superscript (Superscript function). Represents m:sup</summary>
+    public SuperArgument? SuperArgument { get => GetElement(SuperArgument.ElementType) as SuperArgument; set => SetElement(value, SuperArgument.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Superscript>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:oMathPara.</summary>
+/// <summary>The m:oMathPara element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ParagraphProperties" /> <c>&lt;m:oMathParaPr></c></item>
+///   <item><see cref="Math.ParagraphProperties" /> <c>&lt;m:oMathParaPr></c></item>
 ///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Run" /> <c>&lt;w:r></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="Wordprocessing.Run" /> <c>&lt;w:r></c></item>
+///   <item><see cref="Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
 /// </list>
 /// </remarks>
 public partial class Paragraph : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "oMathPara"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathPara"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "oMathPara"), new(Ns.m, "CT_OMathPara"));
 
-    public Paragraph()
-    {
-    }
+    public Paragraph() { }
 
-    public Paragraph(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Paragraph(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Paragraph(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Paragraph(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Paragraph(string outerXml) : base(outerXml)
-    {
-    }
+    public Paragraph(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1615,114 +1172,69 @@ public partial class Paragraph : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart());
         builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart());
         builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ParagraphProperties.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
-            {
-                new ElementParticle(OfficeMath.ElementType, 1, 0),
-                new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                            {
-                                new ElementParticle(Run.ElementType, 1, 1)
-                            }
-                        },
-                        new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                {
-                                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                    {
-                                        new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
-                                        new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
-                                        new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
-                                    }
-                                },
-                                new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                {
-                                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                    {
-                                        new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                        {
-                                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                            {
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
-                                            }
-                                        },
-                                        new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                        {
-                                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                            {
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
-                                                new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
-                                            }
-                                        },
-                                        new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                        new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                        new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                        new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                    }
-                                },
-                                new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
-                                new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
-                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
-                                new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
-                                new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-                                new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                                {
-                                    new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                                    {
-                                        new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                        new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                    }
-                                }
-                            }
-                        },
-                        new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                            {
-                                new ElementParticle(OfficeOpenXml.Wordprocessing.Run.ElementType, 1, 1)
-                            }
-                        }
-                    }
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ParagraphProperties.ElementType, 0, 1),
+            Particle.Choice(1, 0, [
+                Particle.Element(OfficeMath.ElementType, 1, 0),
+                Particle.Group([
+                    Particle.Choice([
+                        Particle.Group([
+                            Particle.Choice([
+                                Particle.Element(Run.ElementType)])]),
+                        Particle.Group([
+                            Particle.Choice([
+                                Particle.Group(0, 0, [
+                                    Particle.Choice([
+                                        Particle.Element(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
+                                        Particle.Element(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
+                                        Particle.Element(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)])]),
+                                Particle.Group(0, 0, [
+                                    Particle.Choice([
+                                        Particle.Group(0, 0, [
+                                            Particle.Choice([
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType)])]),
+                                        Particle.Group(0, 0, [
+                                            Particle.Choice([
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType),
+                                                Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType)])]),
+                                        Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                        Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                        Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                        Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                                Particle.Element(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
+                                Particle.Element(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
+                                Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType),
+                                Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType),
+                                Particle.Element(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+                                Particle.Group(0, 1, version: FileFormatVersions.Office2010, [
+                                    Particle.Sequence([
+                                        Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                        Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])])]),
+                        Particle.Group([
+                            Particle.Choice([
+                                Particle.Element(OfficeOpenXml.Wordprocessing.Run.ElementType)])])])])])]);
     }
 
-    /// <summary>Represents m:oMathParaPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ParagraphProperties? ParagraphProperties
-    {
-        get => GetElement(ParagraphProperties.ElementType) as ParagraphProperties;
-        set => SetElement(value, ParagraphProperties.ElementType);
-    }
+    /// <summary>Represents m:oMathParaPr</summary>
+    public ParagraphProperties? ParagraphProperties { get => GetElement(ParagraphProperties.ElementType) as ParagraphProperties; set => SetElement(value, ParagraphProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Paragraph>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:oMath.</summary>
+/// <summary>The m:oMath element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -1748,61 +1260,53 @@ public partial class Paragraph : OpenXmlCompositeElement
 ///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
 ///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
 ///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
+///   <item><see cref="Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
 /// </list>
 /// </remarks>
 public partial class OfficeMath : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "oMath"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMath"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "oMath"), new(Ns.m, "CT_OMath"));
 
-    public OfficeMath()
-    {
-    }
+    public OfficeMath() { }
 
-    public OfficeMath(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public OfficeMath(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public OfficeMath(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public OfficeMath(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public OfficeMath(string outerXml) : base(outerXml)
-    {
-    }
+    public OfficeMath(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1864,228 +1368,153 @@ public partial class OfficeMath : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart());
         builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart());
         builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(Accent.ElementType, 1, 1),
-                            new ElementParticle(Bar.ElementType, 1, 1),
-                            new ElementParticle(Box.ElementType, 1, 1),
-                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                            new ElementParticle(Fraction.ElementType, 1, 1),
-                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(Matrix.ElementType, 1, 1),
-                            new ElementParticle(Nary.ElementType, 1, 1),
-                            new ElementParticle(Phantom.ElementType, 1, 1),
-                            new ElementParticle(Radical.ElementType, 1, 1),
-                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(Subscript.ElementType, 1, 1),
-                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(Superscript.ElementType, 1, 1),
-                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(Run.ElementType, 1, 1)
-                                }
-                            }
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType, 1, 1),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType, 1, 1)
-                                }
-                            },
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, 1, 1),
-                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                    {
-                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                        {
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
-                                                        }
-                                                    },
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    },
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    }
-                                                }
-                                            },
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(Accent.ElementType, 1, 1),
-                                                            new ElementParticle(Bar.ElementType, 1, 1),
-                                                            new ElementParticle(Box.ElementType, 1, 1),
-                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(Nary.ElementType, 1, 1),
-                                                            new ElementParticle(Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(Radical.ElementType, 1, 1),
-                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(Superscript.ElementType, 1, 1),
-                                                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(Run.ElementType, 1, 1)
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(Accent.ElementType),
+                            Particle.Element(Bar.ElementType),
+                            Particle.Element(Box.ElementType),
+                            Particle.Element(BorderBox.ElementType),
+                            Particle.Element(Delimiter.ElementType),
+                            Particle.Element(EquationArray.ElementType),
+                            Particle.Element(Fraction.ElementType),
+                            Particle.Element(MathFunction.ElementType),
+                            Particle.Element(GroupChar.ElementType),
+                            Particle.Element(LimitLower.ElementType),
+                            Particle.Element(LimitUpper.ElementType),
+                            Particle.Element(Matrix.ElementType),
+                            Particle.Element(Nary.ElementType),
+                            Particle.Element(Phantom.ElementType),
+                            Particle.Element(Radical.ElementType),
+                            Particle.Element(PreSubSuper.ElementType),
+                            Particle.Element(Subscript.ElementType),
+                            Particle.Element(SubSuperscript.ElementType),
+                            Particle.Element(Superscript.ElementType),
+                            Particle.Group([
+                                Particle.Choice([
+                                    Particle.Element(Run.ElementType)])])])]),
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
+                                    Particle.Group(0, 0, [
+                                        Particle.Choice([
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)])]),
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType)])]),
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType)])]),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+                                                    Particle.Group(0, 1, version: FileFormatVersions.Office2010, [
+                                                        Particle.Sequence([
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])])]),
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Element(Paragraph.ElementType),
+                                                    Particle.Element(OfficeMath.ElementType),
+                                                    Particle.Group([
+                                                        Particle.Choice([
+                                                            Particle.Element(Accent.ElementType),
+                                                            Particle.Element(Bar.ElementType),
+                                                            Particle.Element(Box.ElementType),
+                                                            Particle.Element(BorderBox.ElementType),
+                                                            Particle.Element(Delimiter.ElementType),
+                                                            Particle.Element(EquationArray.ElementType),
+                                                            Particle.Element(Fraction.ElementType),
+                                                            Particle.Element(MathFunction.ElementType),
+                                                            Particle.Element(GroupChar.ElementType),
+                                                            Particle.Element(LimitLower.ElementType),
+                                                            Particle.Element(LimitUpper.ElementType),
+                                                            Particle.Element(Matrix.ElementType),
+                                                            Particle.Element(Nary.ElementType),
+                                                            Particle.Element(Phantom.ElementType),
+                                                            Particle.Element(Radical.ElementType),
+                                                            Particle.Element(PreSubSuper.ElementType),
+                                                            Particle.Element(Subscript.ElementType),
+                                                            Particle.Element(SubSuperscript.ElementType),
+                                                            Particle.Element(Superscript.ElementType),
+                                                            Particle.Group([
+                                                                Particle.Choice([
+                                                                    Particle.Element(Run.ElementType)])])])])])])])])])])])])])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeMath>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:mathPr.</summary>
+/// <summary>The m:mathPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.BreakBinary" /> <c>&lt;m:brkBin></c></item>
-///   <item><see cref="OfficeOpenXml.Math.BreakBinarySubtraction" /> <c>&lt;m:brkBinSub></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MathFont" /> <c>&lt;m:mathFont></c></item>
+///   <item><see cref="Math.BreakBinary" /> <c>&lt;m:brkBin></c></item>
+///   <item><see cref="Math.BreakBinarySubtraction" /> <c>&lt;m:brkBinSub></c></item>
+///   <item><see cref="Math.MathFont" /> <c>&lt;m:mathFont></c></item>
 ///   <item><see cref="IntegralLimitLocation" /> <c>&lt;m:intLim></c></item>
 ///   <item><see cref="NaryLimitLocation" /> <c>&lt;m:naryLim></c></item>
-///   <item><see cref="OfficeOpenXml.Math.DefaultJustification" /> <c>&lt;m:defJc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SmallFraction" /> <c>&lt;m:smallFrac></c></item>
-///   <item><see cref="OfficeOpenXml.Math.DisplayDefaults" /> <c>&lt;m:dispDef></c></item>
+///   <item><see cref="Math.DefaultJustification" /> <c>&lt;m:defJc></c></item>
+///   <item><see cref="Math.SmallFraction" /> <c>&lt;m:smallFrac></c></item>
+///   <item><see cref="Math.DisplayDefaults" /> <c>&lt;m:dispDef></c></item>
 ///   <item><see cref="WrapRight" /> <c>&lt;m:wrapRight></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LeftMargin" /> <c>&lt;m:lMargin></c></item>
-///   <item><see cref="OfficeOpenXml.Math.RightMargin" /> <c>&lt;m:rMargin></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PreSpacing" /> <c>&lt;m:preSp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.PostSpacing" /> <c>&lt;m:postSp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.InterSpacing" /> <c>&lt;m:interSp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.IntraSpacing" /> <c>&lt;m:intraSp></c></item>
+///   <item><see cref="Math.LeftMargin" /> <c>&lt;m:lMargin></c></item>
+///   <item><see cref="Math.RightMargin" /> <c>&lt;m:rMargin></c></item>
+///   <item><see cref="Math.PreSpacing" /> <c>&lt;m:preSp></c></item>
+///   <item><see cref="Math.PostSpacing" /> <c>&lt;m:postSp></c></item>
+///   <item><see cref="Math.InterSpacing" /> <c>&lt;m:interSp></c></item>
+///   <item><see cref="Math.IntraSpacing" /> <c>&lt;m:intraSp></c></item>
 ///   <item><see cref="WrapIndent" /> <c>&lt;m:wrapIndent></c></item>
 /// </list>
 /// </remarks>
 public partial class MathProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mathPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MathPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "mathPr"), new(Ns.m, "CT_MathPr"));
 
-    public MathProperties()
-    {
-    }
+    public MathProperties() { }
 
-    public MathProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MathProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MathProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MathProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MathProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public MathProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2107,122 +1536,69 @@ public partial class MathProperties : OpenXmlCompositeElement
         builder.AddChild(InterSpacing.ElementType, static () => new InterSpacing());
         builder.AddChild(IntraSpacing.ElementType, static () => new IntraSpacing());
         builder.AddChild(WrapIndent.ElementType, static () => new WrapIndent());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(MathFont.ElementType, 0, 1),
-            new ElementParticle(BreakBinary.ElementType, 0, 1),
-            new ElementParticle(BreakBinarySubtraction.ElementType, 0, 1),
-            new ElementParticle(SmallFraction.ElementType, 0, 1),
-            new ElementParticle(DisplayDefaults.ElementType, 0, 1),
-            new ElementParticle(LeftMargin.ElementType, 0, 1),
-            new ElementParticle(RightMargin.ElementType, 0, 1),
-            new ElementParticle(DefaultJustification.ElementType, 0, 1),
-            new ElementParticle(PreSpacing.ElementType, 0, 1),
-            new ElementParticle(PostSpacing.ElementType, 0, 1),
-            new ElementParticle(InterSpacing.ElementType, 0, 1),
-            new ElementParticle(IntraSpacing.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
-            {
-                new ElementParticle(WrapIndent.ElementType, 1, 1),
-                new ElementParticle(WrapRight.ElementType, 1, 1)
-            },
-            new ElementParticle(IntegralLimitLocation.ElementType, 0, 1),
-            new ElementParticle(NaryLimitLocation.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(MathFont.ElementType, 0, 1),
+            Particle.Element(BreakBinary.ElementType, 0, 1),
+            Particle.Element(BreakBinarySubtraction.ElementType, 0, 1),
+            Particle.Element(SmallFraction.ElementType, 0, 1),
+            Particle.Element(DisplayDefaults.ElementType, 0, 1),
+            Particle.Element(LeftMargin.ElementType, 0, 1),
+            Particle.Element(RightMargin.ElementType, 0, 1),
+            Particle.Element(DefaultJustification.ElementType, 0, 1),
+            Particle.Element(PreSpacing.ElementType, 0, 1),
+            Particle.Element(PostSpacing.ElementType, 0, 1),
+            Particle.Element(InterSpacing.ElementType, 0, 1),
+            Particle.Element(IntraSpacing.ElementType, 0, 1),
+            Particle.Choice(0, 1, [
+                Particle.Element(WrapIndent.ElementType),
+                Particle.Element(WrapRight.ElementType)]),
+            Particle.Element(IntegralLimitLocation.ElementType, 0, 1),
+            Particle.Element(NaryLimitLocation.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:mathFont. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public MathFont? MathFont
-    {
-        get => GetElement(MathFont.ElementType) as MathFont;
-        set => SetElement(value, MathFont.ElementType);
-    }
+    /// <summary>Represents m:mathFont</summary>
+    public MathFont? MathFont { get => GetElement(MathFont.ElementType) as MathFont; set => SetElement(value, MathFont.ElementType); }
 
-    /// <summary>Represents m:brkBin. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public BreakBinary? BreakBinary
-    {
-        get => GetElement(BreakBinary.ElementType) as BreakBinary;
-        set => SetElement(value, BreakBinary.ElementType);
-    }
+    /// <summary>Represents m:brkBin</summary>
+    public BreakBinary? BreakBinary { get => GetElement(BreakBinary.ElementType) as BreakBinary; set => SetElement(value, BreakBinary.ElementType); }
 
-    /// <summary>Represents m:brkBinSub. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public BreakBinarySubtraction? BreakBinarySubtraction
-    {
-        get => GetElement(BreakBinarySubtraction.ElementType) as BreakBinarySubtraction;
-        set => SetElement(value, BreakBinarySubtraction.ElementType);
-    }
+    /// <summary>Represents m:brkBinSub</summary>
+    public BreakBinarySubtraction? BreakBinarySubtraction { get => GetElement(BreakBinarySubtraction.ElementType) as BreakBinarySubtraction; set => SetElement(value, BreakBinarySubtraction.ElementType); }
 
-    /// <summary>Represents m:smallFrac. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public SmallFraction? SmallFraction
-    {
-        get => GetElement(SmallFraction.ElementType) as SmallFraction;
-        set => SetElement(value, SmallFraction.ElementType);
-    }
+    /// <summary>Represents m:smallFrac</summary>
+    public SmallFraction? SmallFraction { get => GetElement(SmallFraction.ElementType) as SmallFraction; set => SetElement(value, SmallFraction.ElementType); }
 
-    /// <summary>Represents m:dispDef. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public DisplayDefaults? DisplayDefaults
-    {
-        get => GetElement(DisplayDefaults.ElementType) as DisplayDefaults;
-        set => SetElement(value, DisplayDefaults.ElementType);
-    }
+    /// <summary>Represents m:dispDef</summary>
+    public DisplayDefaults? DisplayDefaults { get => GetElement(DisplayDefaults.ElementType) as DisplayDefaults; set => SetElement(value, DisplayDefaults.ElementType); }
 
-    /// <summary>Represents m:lMargin. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public LeftMargin? LeftMargin
-    {
-        get => GetElement(LeftMargin.ElementType) as LeftMargin;
-        set => SetElement(value, LeftMargin.ElementType);
-    }
+    /// <summary>Represents m:lMargin</summary>
+    public LeftMargin? LeftMargin { get => GetElement(LeftMargin.ElementType) as LeftMargin; set => SetElement(value, LeftMargin.ElementType); }
 
-    /// <summary>Represents m:rMargin. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public RightMargin? RightMargin
-    {
-        get => GetElement(RightMargin.ElementType) as RightMargin;
-        set => SetElement(value, RightMargin.ElementType);
-    }
+    /// <summary>Represents m:rMargin</summary>
+    public RightMargin? RightMargin { get => GetElement(RightMargin.ElementType) as RightMargin; set => SetElement(value, RightMargin.ElementType); }
 
-    /// <summary>Represents m:defJc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public DefaultJustification? DefaultJustification
-    {
-        get => GetElement(DefaultJustification.ElementType) as DefaultJustification;
-        set => SetElement(value, DefaultJustification.ElementType);
-    }
+    /// <summary>Represents m:defJc</summary>
+    public DefaultJustification? DefaultJustification { get => GetElement(DefaultJustification.ElementType) as DefaultJustification; set => SetElement(value, DefaultJustification.ElementType); }
 
-    /// <summary>Represents m:preSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public PreSpacing? PreSpacing
-    {
-        get => GetElement(PreSpacing.ElementType) as PreSpacing;
-        set => SetElement(value, PreSpacing.ElementType);
-    }
+    /// <summary>Represents m:preSp</summary>
+    public PreSpacing? PreSpacing { get => GetElement(PreSpacing.ElementType) as PreSpacing; set => SetElement(value, PreSpacing.ElementType); }
 
-    /// <summary>Represents m:postSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public PostSpacing? PostSpacing
-    {
-        get => GetElement(PostSpacing.ElementType) as PostSpacing;
-        set => SetElement(value, PostSpacing.ElementType);
-    }
+    /// <summary>Represents m:postSp</summary>
+    public PostSpacing? PostSpacing { get => GetElement(PostSpacing.ElementType) as PostSpacing; set => SetElement(value, PostSpacing.ElementType); }
 
-    /// <summary>Represents m:interSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public InterSpacing? InterSpacing
-    {
-        get => GetElement(InterSpacing.ElementType) as InterSpacing;
-        set => SetElement(value, InterSpacing.ElementType);
-    }
+    /// <summary>Represents m:interSp</summary>
+    public InterSpacing? InterSpacing { get => GetElement(InterSpacing.ElementType) as InterSpacing; set => SetElement(value, InterSpacing.ElementType); }
 
-    /// <summary>Represents m:intraSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public IntraSpacing? IntraSpacing
-    {
-        get => GetElement(IntraSpacing.ElementType) as IntraSpacing;
-        set => SetElement(value, IntraSpacing.ElementType);
-    }
+    /// <summary>Represents m:intraSp</summary>
+    public IntraSpacing? IntraSpacing { get => GetElement(IntraSpacing.ElementType) as IntraSpacing; set => SetElement(value, IntraSpacing.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MathProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:lit.</summary>
+/// <summary>The m:lit element.</summary>
 public partial class Literal : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "lit"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "lit"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2230,14 +1606,13 @@ public partial class Literal : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Literal>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:nor.</summary>
+/// <summary>The m:nor element.</summary>
 public partial class NormalText : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "nor"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "nor"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2245,17 +1620,16 @@ public partial class NormalText : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NormalText>(deep);
 }
 
 /// <summary>
 /// <para>Align.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:aln.</para>
+/// <para>The m:aln element.</para>
 /// </summary>
 public partial class Alignment : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "aln"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "aln"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2263,14 +1637,13 @@ public partial class Alignment : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Alignment>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:opEmu.</summary>
+/// <summary>The m:opEmu element.</summary>
 public partial class OperatorEmulator : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "opEmu"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "opEmu"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2278,14 +1651,13 @@ public partial class OperatorEmulator : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OperatorEmulator>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:noBreak.</summary>
+/// <summary>The m:noBreak element.</summary>
 public partial class NoBreak : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "noBreak"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "noBreak"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2293,14 +1665,13 @@ public partial class NoBreak : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NoBreak>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:diff.</summary>
+/// <summary>The m:diff element.</summary>
 public partial class Differential : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "diff"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "diff"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2308,17 +1679,16 @@ public partial class Differential : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Differential>(deep);
 }
 
 /// <summary>
 /// <para>Hide Top Edge.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:hideTop.</para>
+/// <para>The m:hideTop element.</para>
 /// </summary>
 public partial class HideTop : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "hideTop"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "hideTop"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2326,17 +1696,16 @@ public partial class HideTop : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HideTop>(deep);
 }
 
 /// <summary>
 /// <para>Hide Bottom Edge.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:hideBot.</para>
+/// <para>The m:hideBot element.</para>
 /// </summary>
 public partial class HideBottom : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "hideBot"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "hideBot"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2344,17 +1713,16 @@ public partial class HideBottom : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HideBottom>(deep);
 }
 
 /// <summary>
 /// <para>Hide Left Edge.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:hideLeft.</para>
+/// <para>The m:hideLeft element.</para>
 /// </summary>
 public partial class HideLeft : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "hideLeft"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "hideLeft"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2362,17 +1730,16 @@ public partial class HideLeft : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HideLeft>(deep);
 }
 
 /// <summary>
 /// <para>Hide Right Edge.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:hideRight.</para>
+/// <para>The m:hideRight element.</para>
 /// </summary>
 public partial class HideRight : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "hideRight"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "hideRight"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2380,17 +1747,16 @@ public partial class HideRight : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HideRight>(deep);
 }
 
 /// <summary>
 /// <para>Border Box Strikethrough Horizontal.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:strikeH.</para>
+/// <para>The m:strikeH element.</para>
 /// </summary>
 public partial class StrikeHorizontal : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "strikeH"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "strikeH"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2398,17 +1764,16 @@ public partial class StrikeHorizontal : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StrikeHorizontal>(deep);
 }
 
 /// <summary>
 /// <para>Border Box Strikethrough Vertical.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:strikeV.</para>
+/// <para>The m:strikeV element.</para>
 /// </summary>
 public partial class StrikeVertical : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "strikeV"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "strikeV"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2416,17 +1781,16 @@ public partial class StrikeVertical : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StrikeVertical>(deep);
 }
 
 /// <summary>
 /// <para>Border Box Strikethrough Bottom-Left to Top-Right.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:strikeBLTR.</para>
+/// <para>The m:strikeBLTR element.</para>
 /// </summary>
 public partial class StrikeBottomLeftToTopRight : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "strikeBLTR"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "strikeBLTR"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2434,17 +1798,16 @@ public partial class StrikeBottomLeftToTopRight : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StrikeBottomLeftToTopRight>(deep);
 }
 
 /// <summary>
 /// <para>Border Box Strikethrough Top-Left to Bottom-Right.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:strikeTLBR.</para>
+/// <para>The m:strikeTLBR element.</para>
 /// </summary>
 public partial class StrikeTopLeftToBottomRight : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "strikeTLBR"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "strikeTLBR"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2452,17 +1815,16 @@ public partial class StrikeTopLeftToBottomRight : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StrikeTopLeftToBottomRight>(deep);
 }
 
 /// <summary>
 /// <para>Delimiter Grow.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:grow.</para>
+/// <para>The m:grow element.</para>
 /// </summary>
 public partial class GrowOperators : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "grow"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "grow"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2470,17 +1832,16 @@ public partial class GrowOperators : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<GrowOperators>(deep);
 }
 
 /// <summary>
 /// <para>Maximum Distribution.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:maxDist.</para>
+/// <para>The m:maxDist element.</para>
 /// </summary>
 public partial class MaxDistribution : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "maxDist"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "maxDist"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2488,14 +1849,13 @@ public partial class MaxDistribution : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MaxDistribution>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:objDist.</summary>
+/// <summary>The m:objDist element.</summary>
 public partial class ObjectDistribution : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "objDist"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "objDist"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2503,17 +1863,16 @@ public partial class ObjectDistribution : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ObjectDistribution>(deep);
 }
 
 /// <summary>
 /// <para>Hide Placeholders (Matrix).</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:plcHide.</para>
+/// <para>The m:plcHide element.</para>
 /// </summary>
 public partial class HidePlaceholder : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "plcHide"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "plcHide"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2521,17 +1880,16 @@ public partial class HidePlaceholder : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HidePlaceholder>(deep);
 }
 
 /// <summary>
 /// <para>Hide Subscript (n-ary).</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:subHide.</para>
+/// <para>The m:subHide element.</para>
 /// </summary>
 public partial class HideSubArgument : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "subHide"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "subHide"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2539,17 +1897,16 @@ public partial class HideSubArgument : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HideSubArgument>(deep);
 }
 
 /// <summary>
 /// <para>Hide Superscript (n-ary).</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:supHide.</para>
+/// <para>The m:supHide element.</para>
 /// </summary>
 public partial class HideSuperArgument : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "supHide"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "supHide"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2557,14 +1914,13 @@ public partial class HideSuperArgument : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HideSuperArgument>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:show.</summary>
+/// <summary>The m:show element.</summary>
 public partial class ShowPhantom : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "show"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "show"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2572,17 +1928,16 @@ public partial class ShowPhantom : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShowPhantom>(deep);
 }
 
 /// <summary>
 /// <para>Phantom Zero Width.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:zeroWid.</para>
+/// <para>The m:zeroWid element.</para>
 /// </summary>
 public partial class ZeroWidth : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "zeroWid"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "zeroWid"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2590,17 +1945,16 @@ public partial class ZeroWidth : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ZeroWidth>(deep);
 }
 
 /// <summary>
 /// <para>Phantom Zero Ascent.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:zeroAsc.</para>
+/// <para>The m:zeroAsc element.</para>
 /// </summary>
 public partial class ZeroAscent : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "zeroAsc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "zeroAsc"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2608,17 +1962,16 @@ public partial class ZeroAscent : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ZeroAscent>(deep);
 }
 
 /// <summary>
 /// <para>Phantom Zero Descent.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:zeroDesc.</para>
+/// <para>The m:zeroDesc element.</para>
 /// </summary>
 public partial class ZeroDescent : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "zeroDesc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "zeroDesc"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2626,17 +1979,16 @@ public partial class ZeroDescent : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ZeroDescent>(deep);
 }
 
 /// <summary>
 /// <para>Transparent (Phantom).</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:transp.</para>
+/// <para>The m:transp element.</para>
 /// </summary>
 public partial class Transparent : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "transp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "transp"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2644,14 +1996,13 @@ public partial class Transparent : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Transparent>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:degHide.</summary>
+/// <summary>The m:degHide element.</summary>
 public partial class HideDegree : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "degHide"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "degHide"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2659,14 +2010,13 @@ public partial class HideDegree : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HideDegree>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:alnScr.</summary>
+/// <summary>The m:alnScr element.</summary>
 public partial class AlignScripts : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "alnScr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "alnScr"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2674,14 +2024,13 @@ public partial class AlignScripts : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AlignScripts>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:smallFrac.</summary>
+/// <summary>The m:smallFrac element.</summary>
 public partial class SmallFraction : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "smallFrac"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "smallFrac"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2689,17 +2038,16 @@ public partial class SmallFraction : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SmallFraction>(deep);
 }
 
 /// <summary>
 /// <para>Use Display Math Defaults.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:dispDef.</para>
+/// <para>The m:dispDef element.</para>
 /// </summary>
 public partial class DisplayDefaults : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "dispDef"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "dispDef"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2707,14 +2055,13 @@ public partial class DisplayDefaults : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DisplayDefaults>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:wrapRight.</summary>
+/// <summary>The m:wrapRight element.</summary>
 public partial class WrapRight : OnOffType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "wrapRight"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "wrapRight"), new(Ns.m, "CT_OnOff"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2722,67 +2069,51 @@ public partial class WrapRight : OnOffType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WrapRight>(deep);
 }
 
 public abstract partial class OnOffType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.m, "CT_OnOff"));
 
-    /// <summary>value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EnumValue<BooleanValues>? Val
-    {
-        get => GetAttribute<EnumValue<BooleanValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>value. Represents m:val in the schema</summary>
+    public EnumValue<BooleanValues>? Val { get => GetAttribute<EnumValue<BooleanValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<OnOffType>()
-            .AddAttribute("m:val", _ => _.Val);
+        builder.AddAttribute<EnumValue<BooleanValues>>("m:val", nameof(Val));
     }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:brk.</summary>
+/// <summary>The m:brk element.</summary>
 public partial class Break : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "brk"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_ManualBreak"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "brk"), new(Ns.m, "CT_ManualBreak"));
 
-    /// <summary>Index of Operator to Align To. Represents m:alnAt in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public IntegerValue? AlignAt
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Index of Operator to Align To. Represents m:alnAt in the schema</summary>
+    public IntegerValue? AlignAt { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Index of Operator to Align To. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public IntegerValue? Val
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Index of Operator to Align To. Represents m:val in the schema</summary>
+    public IntegerValue? Val { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Break>()
-            .AddAttribute("m:alnAt", _ => _.AlignAt, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (255L) }))
-            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (255L) }));
+        builder.AddAttribute<IntegerValue>("m:alnAt", nameof(AlignAt), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (255L) });
+        builder.AddAttribute<IntegerValue>("m:val", nameof(Val), new NumberValidator() { MinInclusive = (1L), MaxInclusive = (255L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Break>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:rPr.</summary>
+/// <summary>The m:rPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="Break" /> <c>&lt;m:brk></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Literal" /> <c>&lt;m:lit></c></item>
+///   <item><see cref="Math.Literal" /> <c>&lt;m:lit></c></item>
 ///   <item><see cref="NormalText" /> <c>&lt;m:nor></c></item>
 ///   <item><see cref="Alignment" /> <c>&lt;m:aln></c></item>
 ///   <item><see cref="Script" /> <c>&lt;m:scr></c></item>
@@ -2791,23 +2122,15 @@ public partial class Break : OpenXmlLeafElement
 /// </remarks>
 public partial class RunProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_RPR"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "rPr"), new(Ns.m, "CT_RPR"));
 
-    public RunProperties()
-    {
-    }
+    public RunProperties() { }
 
-    public RunProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RunProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RunProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RunProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RunProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public RunProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2819,84 +2142,59 @@ public partial class RunProperties : OpenXmlCompositeElement
         builder.AddChild(Alignment.ElementType, static () => new Alignment());
         builder.AddChild(Script.ElementType, static () => new Script());
         builder.AddChild(Style.ElementType, static () => new Style());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Literal.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-            {
-                new ElementParticle(NormalText.ElementType, 0, 1),
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                        {
-                            new ElementParticle(Script.ElementType, 0, 1),
-                            new ElementParticle(Style.ElementType, 0, 1)
-                        }
-                    }
-                }
-            },
-            new ElementParticle(Break.ElementType, 0, 1),
-            new ElementParticle(Alignment.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Literal.ElementType, 0, 1),
+            Particle.Choice([
+                Particle.Element(NormalText.ElementType, 0, 1),
+                Particle.Sequence([
+                    Particle.Group([
+                        Particle.Sequence([
+                            Particle.Element(Script.ElementType, 0, 1),
+                            Particle.Element(Style.ElementType, 0, 1)])])])]),
+            Particle.Element(Break.ElementType, 0, 1),
+            Particle.Element(Alignment.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:lit. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Literal? Literal
-    {
-        get => GetElement(Literal.ElementType) as Literal;
-        set => SetElement(value, Literal.ElementType);
-    }
+    /// <summary>Represents m:lit</summary>
+    public Literal? Literal { get => GetElement(Literal.ElementType) as Literal; set => SetElement(value, Literal.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RunProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:t.</summary>
+/// <summary>The m:t element.</summary>
 public partial class Text : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "t"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Text"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "t"), new(Ns.m, "CT_Text"));
 
-    public Text()
-    {
-    }
+    public Text() { }
 
-    public Text(string text) : base(text)
-    {
-    }
+    public Text(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
         return new StringValue { InnerText = text };
     }
 
-    /// <summary>Represents xml:space in the schema: xmlns:xml=http://www.w3.org/XML/1998/namespace</summary>
-    public EnumValue<OfficeOpenXml.SpaceProcessingModeValues>? Space
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.SpaceProcessingModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents xml:space in the schema</summary>
+    public EnumValue<OfficeOpenXml.SpaceProcessingModeValues>? Space { get => GetAttribute<EnumValue<OfficeOpenXml.SpaceProcessingModeValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Text>()
-            .AddAttribute("xml:space", _ => _.Space);
+        builder.AddAttribute<EnumValue<OfficeOpenXml.SpaceProcessingModeValues>>("xml:space", nameof(Space));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Text>(deep);
 }
 
 /// <summary>
 /// <para>Accent Character.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:chr.</para>
+/// <para>The m:chr element.</para>
 /// </summary>
 public partial class AccentChar : CharType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "chr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "chr"), new(Ns.m, "CT_Char"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2904,17 +2202,16 @@ public partial class AccentChar : CharType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AccentChar>(deep);
 }
 
 /// <summary>
 /// <para>Delimiter Beginning Character.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:begChr.</para>
+/// <para>The m:begChr element.</para>
 /// </summary>
 public partial class BeginChar : CharType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "begChr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "begChr"), new(Ns.m, "CT_Char"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2922,17 +2219,16 @@ public partial class BeginChar : CharType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BeginChar>(deep);
 }
 
 /// <summary>
 /// <para>Delimiter Separator Character.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:sepChr.</para>
+/// <para>The m:sepChr element.</para>
 /// </summary>
 public partial class SeparatorChar : CharType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sepChr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "sepChr"), new(Ns.m, "CT_Char"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2940,17 +2236,16 @@ public partial class SeparatorChar : CharType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SeparatorChar>(deep);
 }
 
 /// <summary>
 /// <para>Delimiter Ending Character.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:endChr.</para>
+/// <para>The m:endChr element.</para>
 /// </summary>
 public partial class EndChar : CharType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "endChr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "endChr"), new(Ns.m, "CT_Char"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2958,63 +2253,49 @@ public partial class EndChar : CharType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EndChar>(deep);
 }
 
 public abstract partial class CharType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Char"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.m, "CT_Char"));
 
-    /// <summary>value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>value. Represents m:val in the schema</summary>
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<CharType>()
-            .AddAttribute("m:val", _ => _.Val, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { MaxLength = (1L) });
-            });
+        builder.AddAttribute<StringValue>("m:val", nameof(Val), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { MaxLength = (1L) });
+        });
     }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:ctrlPr.</summary>
+/// <summary>The m:ctrlPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedMathControl" /> <c>&lt;w:del></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedMathControl" /> <c>&lt;w:ins></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromMathControl" /> <c>&lt;w:moveFrom></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToMathControl" /> <c>&lt;w:moveTo></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.RunProperties" /> <c>&lt;w:rPr></c></item>
+///   <item><see cref="Wordprocessing.DeletedMathControl" /> <c>&lt;w:del></c></item>
+///   <item><see cref="Wordprocessing.InsertedMathControl" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="Wordprocessing.MoveFromMathControl" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="Wordprocessing.MoveToMathControl" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="Wordprocessing.RunProperties" /> <c>&lt;w:rPr></c></item>
 /// </list>
 /// </remarks>
 public partial class ControlProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "ctrlPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_CtrlPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "ctrlPr"), new(Ns.m, "CT_CtrlPr"));
 
-    public ControlProperties()
-    {
-    }
+    public ControlProperties() { }
 
-    public ControlProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ControlProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ControlProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ControlProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ControlProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public ControlProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3025,71 +2306,44 @@ public partial class ControlProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Wordprocessing.MoveFromMathControl.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveFromMathControl());
         builder.AddChild(OfficeOpenXml.Wordprocessing.MoveToMathControl.ElementType, static () => new OfficeOpenXml.Wordprocessing.MoveToMathControl());
         builder.AddChild(OfficeOpenXml.Wordprocessing.RunProperties.ElementType, static () => new OfficeOpenXml.Wordprocessing.RunProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                        {
-                            new ElementParticle(OfficeOpenXml.Wordprocessing.RunProperties.ElementType, 0, 1)
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedMathControl.ElementType, 1, 1)
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedMathControl.ElementType, 1, 1)
-                        }
-                    },
-                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromMathControl.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToMathControl.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Group([
+                        Particle.Sequence([
+                            Particle.Element(OfficeOpenXml.Wordprocessing.RunProperties.ElementType, 0, 1)])]),
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(OfficeOpenXml.Wordprocessing.InsertedMathControl.ElementType)])]),
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(OfficeOpenXml.Wordprocessing.DeletedMathControl.ElementType)])]),
+                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromMathControl.ElementType),
+                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToMathControl.ElementType)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ControlProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:accPr.</summary>
+/// <summary>The m:accPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.AccentChar" /> <c>&lt;m:chr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.AccentChar" /> <c>&lt;m:chr></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 /// </list>
 /// </remarks>
 public partial class AccentProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "accPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_AccPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "accPr"), new(Ns.m, "CT_AccPr"));
 
-    public AccentProperties()
-    {
-    }
+    public AccentProperties() { }
 
-    public AccentProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public AccentProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public AccentProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public AccentProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public AccentProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public AccentProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3097,32 +2351,21 @@ public partial class AccentProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(AccentChar.ElementType, static () => new AccentChar());
         builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(AccentChar.ElementType, 0, 1),
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(AccentChar.ElementType, 0, 1),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:chr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public AccentChar? AccentChar
-    {
-        get => GetElement(AccentChar.ElementType) as AccentChar;
-        set => SetElement(value, AccentChar.ElementType);
-    }
+    /// <summary>Represents m:chr</summary>
+    public AccentChar? AccentChar { get => GetElement(AccentChar.ElementType) as AccentChar; set => SetElement(value, AccentChar.ElementType); }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AccentProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:e.</summary>
+/// <summary>The m:e element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -3141,7 +2384,7 @@ public partial class AccentProperties : OpenXmlCompositeElement
 ///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
 ///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
 ///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
+///   <item><see cref="Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
 ///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
 ///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
 ///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
@@ -3150,250 +2393,175 @@ public partial class AccentProperties : OpenXmlCompositeElement
 ///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
 ///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
 ///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
+///   <item><see cref="Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
 /// </list>
 /// </remarks>
 public partial class Base : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "e"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "e"), new(Ns.m, "CT_OMathArg"));
 
-    public Base()
-    {
-    }
+    public Base() { }
 
-    public Base(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Base(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Base(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Base(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Base(string outerXml) : base(outerXml)
-    {
-    }
+    public Base(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(Accent.ElementType, 1, 1),
-                            new ElementParticle(Bar.ElementType, 1, 1),
-                            new ElementParticle(Box.ElementType, 1, 1),
-                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                            new ElementParticle(Fraction.ElementType, 1, 1),
-                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(Matrix.ElementType, 1, 1),
-                            new ElementParticle(Nary.ElementType, 1, 1),
-                            new ElementParticle(Phantom.ElementType, 1, 1),
-                            new ElementParticle(Radical.ElementType, 1, 1),
-                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(Subscript.ElementType, 1, 1),
-                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(Superscript.ElementType, 1, 1),
-                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(Run.ElementType, 1, 1)
-                                }
-                            }
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType, 1, 1),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType, 1, 1)
-                                }
-                            },
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, 1, 1),
-                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                    {
-                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                        {
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
-                                                        }
-                                                    },
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    },
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    }
-                                                }
-                                            },
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(Accent.ElementType, 1, 1),
-                                                            new ElementParticle(Bar.ElementType, 1, 1),
-                                                            new ElementParticle(Box.ElementType, 1, 1),
-                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(Nary.ElementType, 1, 1),
-                                                            new ElementParticle(Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(Radical.ElementType, 1, 1),
-                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(Superscript.ElementType, 1, 1),
-                                                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(Run.ElementType, 1, 1)
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ArgumentProperties.ElementType, 0, 1),
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(Accent.ElementType),
+                            Particle.Element(Bar.ElementType),
+                            Particle.Element(Box.ElementType),
+                            Particle.Element(BorderBox.ElementType),
+                            Particle.Element(Delimiter.ElementType),
+                            Particle.Element(EquationArray.ElementType),
+                            Particle.Element(Fraction.ElementType),
+                            Particle.Element(MathFunction.ElementType),
+                            Particle.Element(GroupChar.ElementType),
+                            Particle.Element(LimitLower.ElementType),
+                            Particle.Element(LimitUpper.ElementType),
+                            Particle.Element(Matrix.ElementType),
+                            Particle.Element(Nary.ElementType),
+                            Particle.Element(Phantom.ElementType),
+                            Particle.Element(Radical.ElementType),
+                            Particle.Element(PreSubSuper.ElementType),
+                            Particle.Element(Subscript.ElementType),
+                            Particle.Element(SubSuperscript.ElementType),
+                            Particle.Element(Superscript.ElementType),
+                            Particle.Group([
+                                Particle.Choice([
+                                    Particle.Element(Run.ElementType)])])])]),
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
+                                    Particle.Group(0, 0, [
+                                        Particle.Choice([
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)])]),
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType)])]),
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType)])]),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+                                                    Particle.Group(0, 1, version: FileFormatVersions.Office2010, [
+                                                        Particle.Sequence([
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])])]),
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Element(Paragraph.ElementType),
+                                                    Particle.Element(OfficeMath.ElementType),
+                                                    Particle.Group([
+                                                        Particle.Choice([
+                                                            Particle.Element(Accent.ElementType),
+                                                            Particle.Element(Bar.ElementType),
+                                                            Particle.Element(Box.ElementType),
+                                                            Particle.Element(BorderBox.ElementType),
+                                                            Particle.Element(Delimiter.ElementType),
+                                                            Particle.Element(EquationArray.ElementType),
+                                                            Particle.Element(Fraction.ElementType),
+                                                            Particle.Element(MathFunction.ElementType),
+                                                            Particle.Element(GroupChar.ElementType),
+                                                            Particle.Element(LimitLower.ElementType),
+                                                            Particle.Element(LimitUpper.ElementType),
+                                                            Particle.Element(Matrix.ElementType),
+                                                            Particle.Element(Nary.ElementType),
+                                                            Particle.Element(Phantom.ElementType),
+                                                            Particle.Element(Radical.ElementType),
+                                                            Particle.Element(PreSubSuper.ElementType),
+                                                            Particle.Element(Subscript.ElementType),
+                                                            Particle.Element(SubSuperscript.ElementType),
+                                                            Particle.Element(Superscript.ElementType),
+                                                            Particle.Group([
+                                                                Particle.Choice([
+                                                                    Particle.Element(Run.ElementType)])])])])])])])])])])])])])]),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Base>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:num.</summary>
+/// <summary>The m:num element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -3412,7 +2580,7 @@ public partial class Base : OfficeMathArgumentType
 ///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
 ///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
 ///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
+///   <item><see cref="Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
 ///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
 ///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
 ///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
@@ -3421,250 +2589,175 @@ public partial class Base : OfficeMathArgumentType
 ///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
 ///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
 ///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
+///   <item><see cref="Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
 /// </list>
 /// </remarks>
 public partial class Numerator : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "num"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "num"), new(Ns.m, "CT_OMathArg"));
 
-    public Numerator()
-    {
-    }
+    public Numerator() { }
 
-    public Numerator(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Numerator(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Numerator(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Numerator(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Numerator(string outerXml) : base(outerXml)
-    {
-    }
+    public Numerator(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(Accent.ElementType, 1, 1),
-                            new ElementParticle(Bar.ElementType, 1, 1),
-                            new ElementParticle(Box.ElementType, 1, 1),
-                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                            new ElementParticle(Fraction.ElementType, 1, 1),
-                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(Matrix.ElementType, 1, 1),
-                            new ElementParticle(Nary.ElementType, 1, 1),
-                            new ElementParticle(Phantom.ElementType, 1, 1),
-                            new ElementParticle(Radical.ElementType, 1, 1),
-                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(Subscript.ElementType, 1, 1),
-                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(Superscript.ElementType, 1, 1),
-                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(Run.ElementType, 1, 1)
-                                }
-                            }
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType, 1, 1),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType, 1, 1)
-                                }
-                            },
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, 1, 1),
-                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                    {
-                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                        {
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
-                                                        }
-                                                    },
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    },
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    }
-                                                }
-                                            },
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(Accent.ElementType, 1, 1),
-                                                            new ElementParticle(Bar.ElementType, 1, 1),
-                                                            new ElementParticle(Box.ElementType, 1, 1),
-                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(Nary.ElementType, 1, 1),
-                                                            new ElementParticle(Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(Radical.ElementType, 1, 1),
-                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(Superscript.ElementType, 1, 1),
-                                                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(Run.ElementType, 1, 1)
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ArgumentProperties.ElementType, 0, 1),
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(Accent.ElementType),
+                            Particle.Element(Bar.ElementType),
+                            Particle.Element(Box.ElementType),
+                            Particle.Element(BorderBox.ElementType),
+                            Particle.Element(Delimiter.ElementType),
+                            Particle.Element(EquationArray.ElementType),
+                            Particle.Element(Fraction.ElementType),
+                            Particle.Element(MathFunction.ElementType),
+                            Particle.Element(GroupChar.ElementType),
+                            Particle.Element(LimitLower.ElementType),
+                            Particle.Element(LimitUpper.ElementType),
+                            Particle.Element(Matrix.ElementType),
+                            Particle.Element(Nary.ElementType),
+                            Particle.Element(Phantom.ElementType),
+                            Particle.Element(Radical.ElementType),
+                            Particle.Element(PreSubSuper.ElementType),
+                            Particle.Element(Subscript.ElementType),
+                            Particle.Element(SubSuperscript.ElementType),
+                            Particle.Element(Superscript.ElementType),
+                            Particle.Group([
+                                Particle.Choice([
+                                    Particle.Element(Run.ElementType)])])])]),
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
+                                    Particle.Group(0, 0, [
+                                        Particle.Choice([
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)])]),
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType)])]),
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType)])]),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+                                                    Particle.Group(0, 1, version: FileFormatVersions.Office2010, [
+                                                        Particle.Sequence([
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])])]),
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Element(Paragraph.ElementType),
+                                                    Particle.Element(OfficeMath.ElementType),
+                                                    Particle.Group([
+                                                        Particle.Choice([
+                                                            Particle.Element(Accent.ElementType),
+                                                            Particle.Element(Bar.ElementType),
+                                                            Particle.Element(Box.ElementType),
+                                                            Particle.Element(BorderBox.ElementType),
+                                                            Particle.Element(Delimiter.ElementType),
+                                                            Particle.Element(EquationArray.ElementType),
+                                                            Particle.Element(Fraction.ElementType),
+                                                            Particle.Element(MathFunction.ElementType),
+                                                            Particle.Element(GroupChar.ElementType),
+                                                            Particle.Element(LimitLower.ElementType),
+                                                            Particle.Element(LimitUpper.ElementType),
+                                                            Particle.Element(Matrix.ElementType),
+                                                            Particle.Element(Nary.ElementType),
+                                                            Particle.Element(Phantom.ElementType),
+                                                            Particle.Element(Radical.ElementType),
+                                                            Particle.Element(PreSubSuper.ElementType),
+                                                            Particle.Element(Subscript.ElementType),
+                                                            Particle.Element(SubSuperscript.ElementType),
+                                                            Particle.Element(Superscript.ElementType),
+                                                            Particle.Group([
+                                                                Particle.Choice([
+                                                                    Particle.Element(Run.ElementType)])])])])])])])])])])])])])]),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Numerator>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:den.</summary>
+/// <summary>The m:den element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -3683,7 +2776,7 @@ public partial class Numerator : OfficeMathArgumentType
 ///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
 ///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
 ///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
+///   <item><see cref="Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
 ///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
 ///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
 ///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
@@ -3692,250 +2785,175 @@ public partial class Numerator : OfficeMathArgumentType
 ///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
 ///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
 ///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
+///   <item><see cref="Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
 /// </list>
 /// </remarks>
 public partial class Denominator : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "den"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "den"), new(Ns.m, "CT_OMathArg"));
 
-    public Denominator()
-    {
-    }
+    public Denominator() { }
 
-    public Denominator(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Denominator(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Denominator(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Denominator(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Denominator(string outerXml) : base(outerXml)
-    {
-    }
+    public Denominator(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(Accent.ElementType, 1, 1),
-                            new ElementParticle(Bar.ElementType, 1, 1),
-                            new ElementParticle(Box.ElementType, 1, 1),
-                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                            new ElementParticle(Fraction.ElementType, 1, 1),
-                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(Matrix.ElementType, 1, 1),
-                            new ElementParticle(Nary.ElementType, 1, 1),
-                            new ElementParticle(Phantom.ElementType, 1, 1),
-                            new ElementParticle(Radical.ElementType, 1, 1),
-                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(Subscript.ElementType, 1, 1),
-                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(Superscript.ElementType, 1, 1),
-                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(Run.ElementType, 1, 1)
-                                }
-                            }
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType, 1, 1),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType, 1, 1)
-                                }
-                            },
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, 1, 1),
-                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                    {
-                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                        {
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
-                                                        }
-                                                    },
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    },
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    }
-                                                }
-                                            },
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(Accent.ElementType, 1, 1),
-                                                            new ElementParticle(Bar.ElementType, 1, 1),
-                                                            new ElementParticle(Box.ElementType, 1, 1),
-                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(Nary.ElementType, 1, 1),
-                                                            new ElementParticle(Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(Radical.ElementType, 1, 1),
-                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(Superscript.ElementType, 1, 1),
-                                                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(Run.ElementType, 1, 1)
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ArgumentProperties.ElementType, 0, 1),
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(Accent.ElementType),
+                            Particle.Element(Bar.ElementType),
+                            Particle.Element(Box.ElementType),
+                            Particle.Element(BorderBox.ElementType),
+                            Particle.Element(Delimiter.ElementType),
+                            Particle.Element(EquationArray.ElementType),
+                            Particle.Element(Fraction.ElementType),
+                            Particle.Element(MathFunction.ElementType),
+                            Particle.Element(GroupChar.ElementType),
+                            Particle.Element(LimitLower.ElementType),
+                            Particle.Element(LimitUpper.ElementType),
+                            Particle.Element(Matrix.ElementType),
+                            Particle.Element(Nary.ElementType),
+                            Particle.Element(Phantom.ElementType),
+                            Particle.Element(Radical.ElementType),
+                            Particle.Element(PreSubSuper.ElementType),
+                            Particle.Element(Subscript.ElementType),
+                            Particle.Element(SubSuperscript.ElementType),
+                            Particle.Element(Superscript.ElementType),
+                            Particle.Group([
+                                Particle.Choice([
+                                    Particle.Element(Run.ElementType)])])])]),
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
+                                    Particle.Group(0, 0, [
+                                        Particle.Choice([
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)])]),
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType)])]),
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType)])]),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+                                                    Particle.Group(0, 1, version: FileFormatVersions.Office2010, [
+                                                        Particle.Sequence([
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])])]),
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Element(Paragraph.ElementType),
+                                                    Particle.Element(OfficeMath.ElementType),
+                                                    Particle.Group([
+                                                        Particle.Choice([
+                                                            Particle.Element(Accent.ElementType),
+                                                            Particle.Element(Bar.ElementType),
+                                                            Particle.Element(Box.ElementType),
+                                                            Particle.Element(BorderBox.ElementType),
+                                                            Particle.Element(Delimiter.ElementType),
+                                                            Particle.Element(EquationArray.ElementType),
+                                                            Particle.Element(Fraction.ElementType),
+                                                            Particle.Element(MathFunction.ElementType),
+                                                            Particle.Element(GroupChar.ElementType),
+                                                            Particle.Element(LimitLower.ElementType),
+                                                            Particle.Element(LimitUpper.ElementType),
+                                                            Particle.Element(Matrix.ElementType),
+                                                            Particle.Element(Nary.ElementType),
+                                                            Particle.Element(Phantom.ElementType),
+                                                            Particle.Element(Radical.ElementType),
+                                                            Particle.Element(PreSubSuper.ElementType),
+                                                            Particle.Element(Subscript.ElementType),
+                                                            Particle.Element(SubSuperscript.ElementType),
+                                                            Particle.Element(Superscript.ElementType),
+                                                            Particle.Group([
+                                                                Particle.Choice([
+                                                                    Particle.Element(Run.ElementType)])])])])])])])])])])])])])]),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Denominator>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:fName.</summary>
+/// <summary>The m:fName element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -3954,7 +2972,7 @@ public partial class Denominator : OfficeMathArgumentType
 ///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
 ///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
 ///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
+///   <item><see cref="Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
 ///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
 ///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
 ///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
@@ -3963,252 +2981,177 @@ public partial class Denominator : OfficeMathArgumentType
 ///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
 ///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
 ///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
+///   <item><see cref="Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
 /// </list>
 /// </remarks>
 public partial class FunctionName : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "fName"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "fName"), new(Ns.m, "CT_OMathArg"));
 
-    public FunctionName()
-    {
-    }
+    public FunctionName() { }
 
-    public FunctionName(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public FunctionName(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public FunctionName(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public FunctionName(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public FunctionName(string outerXml) : base(outerXml)
-    {
-    }
+    public FunctionName(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(Accent.ElementType, 1, 1),
-                            new ElementParticle(Bar.ElementType, 1, 1),
-                            new ElementParticle(Box.ElementType, 1, 1),
-                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                            new ElementParticle(Fraction.ElementType, 1, 1),
-                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(Matrix.ElementType, 1, 1),
-                            new ElementParticle(Nary.ElementType, 1, 1),
-                            new ElementParticle(Phantom.ElementType, 1, 1),
-                            new ElementParticle(Radical.ElementType, 1, 1),
-                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(Subscript.ElementType, 1, 1),
-                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(Superscript.ElementType, 1, 1),
-                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(Run.ElementType, 1, 1)
-                                }
-                            }
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType, 1, 1),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType, 1, 1)
-                                }
-                            },
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, 1, 1),
-                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                    {
-                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                        {
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
-                                                        }
-                                                    },
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    },
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    }
-                                                }
-                                            },
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(Accent.ElementType, 1, 1),
-                                                            new ElementParticle(Bar.ElementType, 1, 1),
-                                                            new ElementParticle(Box.ElementType, 1, 1),
-                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(Nary.ElementType, 1, 1),
-                                                            new ElementParticle(Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(Radical.ElementType, 1, 1),
-                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(Superscript.ElementType, 1, 1),
-                                                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(Run.ElementType, 1, 1)
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ArgumentProperties.ElementType, 0, 1),
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(Accent.ElementType),
+                            Particle.Element(Bar.ElementType),
+                            Particle.Element(Box.ElementType),
+                            Particle.Element(BorderBox.ElementType),
+                            Particle.Element(Delimiter.ElementType),
+                            Particle.Element(EquationArray.ElementType),
+                            Particle.Element(Fraction.ElementType),
+                            Particle.Element(MathFunction.ElementType),
+                            Particle.Element(GroupChar.ElementType),
+                            Particle.Element(LimitLower.ElementType),
+                            Particle.Element(LimitUpper.ElementType),
+                            Particle.Element(Matrix.ElementType),
+                            Particle.Element(Nary.ElementType),
+                            Particle.Element(Phantom.ElementType),
+                            Particle.Element(Radical.ElementType),
+                            Particle.Element(PreSubSuper.ElementType),
+                            Particle.Element(Subscript.ElementType),
+                            Particle.Element(SubSuperscript.ElementType),
+                            Particle.Element(Superscript.ElementType),
+                            Particle.Group([
+                                Particle.Choice([
+                                    Particle.Element(Run.ElementType)])])])]),
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
+                                    Particle.Group(0, 0, [
+                                        Particle.Choice([
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)])]),
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType)])]),
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType)])]),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+                                                    Particle.Group(0, 1, version: FileFormatVersions.Office2010, [
+                                                        Particle.Sequence([
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])])]),
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Element(Paragraph.ElementType),
+                                                    Particle.Element(OfficeMath.ElementType),
+                                                    Particle.Group([
+                                                        Particle.Choice([
+                                                            Particle.Element(Accent.ElementType),
+                                                            Particle.Element(Bar.ElementType),
+                                                            Particle.Element(Box.ElementType),
+                                                            Particle.Element(BorderBox.ElementType),
+                                                            Particle.Element(Delimiter.ElementType),
+                                                            Particle.Element(EquationArray.ElementType),
+                                                            Particle.Element(Fraction.ElementType),
+                                                            Particle.Element(MathFunction.ElementType),
+                                                            Particle.Element(GroupChar.ElementType),
+                                                            Particle.Element(LimitLower.ElementType),
+                                                            Particle.Element(LimitUpper.ElementType),
+                                                            Particle.Element(Matrix.ElementType),
+                                                            Particle.Element(Nary.ElementType),
+                                                            Particle.Element(Phantom.ElementType),
+                                                            Particle.Element(Radical.ElementType),
+                                                            Particle.Element(PreSubSuper.ElementType),
+                                                            Particle.Element(Subscript.ElementType),
+                                                            Particle.Element(SubSuperscript.ElementType),
+                                                            Particle.Element(Superscript.ElementType),
+                                                            Particle.Group([
+                                                                Particle.Choice([
+                                                                    Particle.Element(Run.ElementType)])])])])])])])])])])])])])]),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FunctionName>(deep);
 }
 
 /// <summary>
 /// <para>Limit (Lower).</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:lim.</para>
+/// <para>The m:lim element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -4228,7 +3171,7 @@ public partial class FunctionName : OfficeMathArgumentType
 ///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
 ///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
 ///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
+///   <item><see cref="Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
 ///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
 ///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
 ///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
@@ -4237,252 +3180,177 @@ public partial class FunctionName : OfficeMathArgumentType
 ///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
 ///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
 ///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
+///   <item><see cref="Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
 /// </list>
 /// </remarks>
 public partial class Limit : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "lim"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "lim"), new(Ns.m, "CT_OMathArg"));
 
-    public Limit()
-    {
-    }
+    public Limit() { }
 
-    public Limit(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Limit(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Limit(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Limit(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Limit(string outerXml) : base(outerXml)
-    {
-    }
+    public Limit(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(Accent.ElementType, 1, 1),
-                            new ElementParticle(Bar.ElementType, 1, 1),
-                            new ElementParticle(Box.ElementType, 1, 1),
-                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                            new ElementParticle(Fraction.ElementType, 1, 1),
-                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(Matrix.ElementType, 1, 1),
-                            new ElementParticle(Nary.ElementType, 1, 1),
-                            new ElementParticle(Phantom.ElementType, 1, 1),
-                            new ElementParticle(Radical.ElementType, 1, 1),
-                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(Subscript.ElementType, 1, 1),
-                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(Superscript.ElementType, 1, 1),
-                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(Run.ElementType, 1, 1)
-                                }
-                            }
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType, 1, 1),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType, 1, 1)
-                                }
-                            },
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, 1, 1),
-                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                    {
-                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                        {
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
-                                                        }
-                                                    },
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    },
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    }
-                                                }
-                                            },
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(Accent.ElementType, 1, 1),
-                                                            new ElementParticle(Bar.ElementType, 1, 1),
-                                                            new ElementParticle(Box.ElementType, 1, 1),
-                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(Nary.ElementType, 1, 1),
-                                                            new ElementParticle(Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(Radical.ElementType, 1, 1),
-                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(Superscript.ElementType, 1, 1),
-                                                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(Run.ElementType, 1, 1)
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ArgumentProperties.ElementType, 0, 1),
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(Accent.ElementType),
+                            Particle.Element(Bar.ElementType),
+                            Particle.Element(Box.ElementType),
+                            Particle.Element(BorderBox.ElementType),
+                            Particle.Element(Delimiter.ElementType),
+                            Particle.Element(EquationArray.ElementType),
+                            Particle.Element(Fraction.ElementType),
+                            Particle.Element(MathFunction.ElementType),
+                            Particle.Element(GroupChar.ElementType),
+                            Particle.Element(LimitLower.ElementType),
+                            Particle.Element(LimitUpper.ElementType),
+                            Particle.Element(Matrix.ElementType),
+                            Particle.Element(Nary.ElementType),
+                            Particle.Element(Phantom.ElementType),
+                            Particle.Element(Radical.ElementType),
+                            Particle.Element(PreSubSuper.ElementType),
+                            Particle.Element(Subscript.ElementType),
+                            Particle.Element(SubSuperscript.ElementType),
+                            Particle.Element(Superscript.ElementType),
+                            Particle.Group([
+                                Particle.Choice([
+                                    Particle.Element(Run.ElementType)])])])]),
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
+                                    Particle.Group(0, 0, [
+                                        Particle.Choice([
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)])]),
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType)])]),
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType)])]),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+                                                    Particle.Group(0, 1, version: FileFormatVersions.Office2010, [
+                                                        Particle.Sequence([
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])])]),
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Element(Paragraph.ElementType),
+                                                    Particle.Element(OfficeMath.ElementType),
+                                                    Particle.Group([
+                                                        Particle.Choice([
+                                                            Particle.Element(Accent.ElementType),
+                                                            Particle.Element(Bar.ElementType),
+                                                            Particle.Element(Box.ElementType),
+                                                            Particle.Element(BorderBox.ElementType),
+                                                            Particle.Element(Delimiter.ElementType),
+                                                            Particle.Element(EquationArray.ElementType),
+                                                            Particle.Element(Fraction.ElementType),
+                                                            Particle.Element(MathFunction.ElementType),
+                                                            Particle.Element(GroupChar.ElementType),
+                                                            Particle.Element(LimitLower.ElementType),
+                                                            Particle.Element(LimitUpper.ElementType),
+                                                            Particle.Element(Matrix.ElementType),
+                                                            Particle.Element(Nary.ElementType),
+                                                            Particle.Element(Phantom.ElementType),
+                                                            Particle.Element(Radical.ElementType),
+                                                            Particle.Element(PreSubSuper.ElementType),
+                                                            Particle.Element(Subscript.ElementType),
+                                                            Particle.Element(SubSuperscript.ElementType),
+                                                            Particle.Element(Superscript.ElementType),
+                                                            Particle.Group([
+                                                                Particle.Choice([
+                                                                    Particle.Element(Run.ElementType)])])])])])])])])])])])])])]),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Limit>(deep);
 }
 
 /// <summary>
 /// <para>Lower limit (n-ary) .</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:sub.</para>
+/// <para>The m:sub element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -4502,7 +3370,7 @@ public partial class Limit : OfficeMathArgumentType
 ///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
 ///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
 ///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
+///   <item><see cref="Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
 ///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
 ///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
 ///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
@@ -4511,252 +3379,177 @@ public partial class Limit : OfficeMathArgumentType
 ///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
 ///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
 ///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
+///   <item><see cref="Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
 /// </list>
 /// </remarks>
 public partial class SubArgument : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sub"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "sub"), new(Ns.m, "CT_OMathArg"));
 
-    public SubArgument()
-    {
-    }
+    public SubArgument() { }
 
-    public SubArgument(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SubArgument(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SubArgument(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SubArgument(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SubArgument(string outerXml) : base(outerXml)
-    {
-    }
+    public SubArgument(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(Accent.ElementType, 1, 1),
-                            new ElementParticle(Bar.ElementType, 1, 1),
-                            new ElementParticle(Box.ElementType, 1, 1),
-                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                            new ElementParticle(Fraction.ElementType, 1, 1),
-                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(Matrix.ElementType, 1, 1),
-                            new ElementParticle(Nary.ElementType, 1, 1),
-                            new ElementParticle(Phantom.ElementType, 1, 1),
-                            new ElementParticle(Radical.ElementType, 1, 1),
-                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(Subscript.ElementType, 1, 1),
-                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(Superscript.ElementType, 1, 1),
-                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(Run.ElementType, 1, 1)
-                                }
-                            }
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType, 1, 1),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType, 1, 1)
-                                }
-                            },
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, 1, 1),
-                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                    {
-                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                        {
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
-                                                        }
-                                                    },
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    },
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    }
-                                                }
-                                            },
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(Accent.ElementType, 1, 1),
-                                                            new ElementParticle(Bar.ElementType, 1, 1),
-                                                            new ElementParticle(Box.ElementType, 1, 1),
-                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(Nary.ElementType, 1, 1),
-                                                            new ElementParticle(Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(Radical.ElementType, 1, 1),
-                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(Superscript.ElementType, 1, 1),
-                                                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(Run.ElementType, 1, 1)
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ArgumentProperties.ElementType, 0, 1),
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(Accent.ElementType),
+                            Particle.Element(Bar.ElementType),
+                            Particle.Element(Box.ElementType),
+                            Particle.Element(BorderBox.ElementType),
+                            Particle.Element(Delimiter.ElementType),
+                            Particle.Element(EquationArray.ElementType),
+                            Particle.Element(Fraction.ElementType),
+                            Particle.Element(MathFunction.ElementType),
+                            Particle.Element(GroupChar.ElementType),
+                            Particle.Element(LimitLower.ElementType),
+                            Particle.Element(LimitUpper.ElementType),
+                            Particle.Element(Matrix.ElementType),
+                            Particle.Element(Nary.ElementType),
+                            Particle.Element(Phantom.ElementType),
+                            Particle.Element(Radical.ElementType),
+                            Particle.Element(PreSubSuper.ElementType),
+                            Particle.Element(Subscript.ElementType),
+                            Particle.Element(SubSuperscript.ElementType),
+                            Particle.Element(Superscript.ElementType),
+                            Particle.Group([
+                                Particle.Choice([
+                                    Particle.Element(Run.ElementType)])])])]),
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
+                                    Particle.Group(0, 0, [
+                                        Particle.Choice([
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)])]),
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType)])]),
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType)])]),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+                                                    Particle.Group(0, 1, version: FileFormatVersions.Office2010, [
+                                                        Particle.Sequence([
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])])]),
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Element(Paragraph.ElementType),
+                                                    Particle.Element(OfficeMath.ElementType),
+                                                    Particle.Group([
+                                                        Particle.Choice([
+                                                            Particle.Element(Accent.ElementType),
+                                                            Particle.Element(Bar.ElementType),
+                                                            Particle.Element(Box.ElementType),
+                                                            Particle.Element(BorderBox.ElementType),
+                                                            Particle.Element(Delimiter.ElementType),
+                                                            Particle.Element(EquationArray.ElementType),
+                                                            Particle.Element(Fraction.ElementType),
+                                                            Particle.Element(MathFunction.ElementType),
+                                                            Particle.Element(GroupChar.ElementType),
+                                                            Particle.Element(LimitLower.ElementType),
+                                                            Particle.Element(LimitUpper.ElementType),
+                                                            Particle.Element(Matrix.ElementType),
+                                                            Particle.Element(Nary.ElementType),
+                                                            Particle.Element(Phantom.ElementType),
+                                                            Particle.Element(Radical.ElementType),
+                                                            Particle.Element(PreSubSuper.ElementType),
+                                                            Particle.Element(Subscript.ElementType),
+                                                            Particle.Element(SubSuperscript.ElementType),
+                                                            Particle.Element(Superscript.ElementType),
+                                                            Particle.Group([
+                                                                Particle.Choice([
+                                                                    Particle.Element(Run.ElementType)])])])])])])])])])])])])])]),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SubArgument>(deep);
 }
 
 /// <summary>
 /// <para>Upper limit (n-ary).</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:sup.</para>
+/// <para>The m:sup element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -4776,7 +3569,7 @@ public partial class SubArgument : OfficeMathArgumentType
 ///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
 ///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
 ///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
+///   <item><see cref="Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
 ///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
 ///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
 ///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
@@ -4785,250 +3578,175 @@ public partial class SubArgument : OfficeMathArgumentType
 ///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
 ///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
 ///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
+///   <item><see cref="Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
 /// </list>
 /// </remarks>
 public partial class SuperArgument : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sup"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "sup"), new(Ns.m, "CT_OMathArg"));
 
-    public SuperArgument()
-    {
-    }
+    public SuperArgument() { }
 
-    public SuperArgument(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SuperArgument(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SuperArgument(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SuperArgument(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SuperArgument(string outerXml) : base(outerXml)
-    {
-    }
+    public SuperArgument(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(Accent.ElementType, 1, 1),
-                            new ElementParticle(Bar.ElementType, 1, 1),
-                            new ElementParticle(Box.ElementType, 1, 1),
-                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                            new ElementParticle(Fraction.ElementType, 1, 1),
-                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(Matrix.ElementType, 1, 1),
-                            new ElementParticle(Nary.ElementType, 1, 1),
-                            new ElementParticle(Phantom.ElementType, 1, 1),
-                            new ElementParticle(Radical.ElementType, 1, 1),
-                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(Subscript.ElementType, 1, 1),
-                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(Superscript.ElementType, 1, 1),
-                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(Run.ElementType, 1, 1)
-                                }
-                            }
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType, 1, 1),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType, 1, 1)
-                                }
-                            },
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, 1, 1),
-                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                    {
-                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                        {
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
-                                                        }
-                                                    },
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    },
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    }
-                                                }
-                                            },
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(Accent.ElementType, 1, 1),
-                                                            new ElementParticle(Bar.ElementType, 1, 1),
-                                                            new ElementParticle(Box.ElementType, 1, 1),
-                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(Nary.ElementType, 1, 1),
-                                                            new ElementParticle(Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(Radical.ElementType, 1, 1),
-                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(Superscript.ElementType, 1, 1),
-                                                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(Run.ElementType, 1, 1)
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ArgumentProperties.ElementType, 0, 1),
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(Accent.ElementType),
+                            Particle.Element(Bar.ElementType),
+                            Particle.Element(Box.ElementType),
+                            Particle.Element(BorderBox.ElementType),
+                            Particle.Element(Delimiter.ElementType),
+                            Particle.Element(EquationArray.ElementType),
+                            Particle.Element(Fraction.ElementType),
+                            Particle.Element(MathFunction.ElementType),
+                            Particle.Element(GroupChar.ElementType),
+                            Particle.Element(LimitLower.ElementType),
+                            Particle.Element(LimitUpper.ElementType),
+                            Particle.Element(Matrix.ElementType),
+                            Particle.Element(Nary.ElementType),
+                            Particle.Element(Phantom.ElementType),
+                            Particle.Element(Radical.ElementType),
+                            Particle.Element(PreSubSuper.ElementType),
+                            Particle.Element(Subscript.ElementType),
+                            Particle.Element(SubSuperscript.ElementType),
+                            Particle.Element(Superscript.ElementType),
+                            Particle.Group([
+                                Particle.Choice([
+                                    Particle.Element(Run.ElementType)])])])]),
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
+                                    Particle.Group(0, 0, [
+                                        Particle.Choice([
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)])]),
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType)])]),
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType)])]),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+                                                    Particle.Group(0, 1, version: FileFormatVersions.Office2010, [
+                                                        Particle.Sequence([
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])])]),
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Element(Paragraph.ElementType),
+                                                    Particle.Element(OfficeMath.ElementType),
+                                                    Particle.Group([
+                                                        Particle.Choice([
+                                                            Particle.Element(Accent.ElementType),
+                                                            Particle.Element(Bar.ElementType),
+                                                            Particle.Element(Box.ElementType),
+                                                            Particle.Element(BorderBox.ElementType),
+                                                            Particle.Element(Delimiter.ElementType),
+                                                            Particle.Element(EquationArray.ElementType),
+                                                            Particle.Element(Fraction.ElementType),
+                                                            Particle.Element(MathFunction.ElementType),
+                                                            Particle.Element(GroupChar.ElementType),
+                                                            Particle.Element(LimitLower.ElementType),
+                                                            Particle.Element(LimitUpper.ElementType),
+                                                            Particle.Element(Matrix.ElementType),
+                                                            Particle.Element(Nary.ElementType),
+                                                            Particle.Element(Phantom.ElementType),
+                                                            Particle.Element(Radical.ElementType),
+                                                            Particle.Element(PreSubSuper.ElementType),
+                                                            Particle.Element(Subscript.ElementType),
+                                                            Particle.Element(SubSuperscript.ElementType),
+                                                            Particle.Element(Superscript.ElementType),
+                                                            Particle.Group([
+                                                                Particle.Choice([
+                                                                    Particle.Element(Run.ElementType)])])])])])])])])])])])])])]),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SuperArgument>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:deg.</summary>
+/// <summary>The m:deg element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -5047,7 +3765,7 @@ public partial class SuperArgument : OfficeMathArgumentType
 ///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
 ///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
 ///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
+///   <item><see cref="Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
 ///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
 ///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
 ///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
@@ -5056,246 +3774,171 @@ public partial class SuperArgument : OfficeMathArgumentType
 ///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
 ///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
 ///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
+///   <item><see cref="Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
 /// </list>
 /// </remarks>
 public partial class Degree : OfficeMathArgumentType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "deg"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "deg"), new(Ns.m, "CT_OMathArg"));
 
-    public Degree()
-    {
-    }
+    public Degree() { }
 
-    public Degree(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Degree(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Degree(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Degree(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Degree(string outerXml) : base(outerXml)
-    {
-    }
+    public Degree(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ArgumentProperties.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new ElementParticle(Accent.ElementType, 1, 1),
-                            new ElementParticle(Bar.ElementType, 1, 1),
-                            new ElementParticle(Box.ElementType, 1, 1),
-                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                            new ElementParticle(Fraction.ElementType, 1, 1),
-                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                            new ElementParticle(Matrix.ElementType, 1, 1),
-                            new ElementParticle(Nary.ElementType, 1, 1),
-                            new ElementParticle(Phantom.ElementType, 1, 1),
-                            new ElementParticle(Radical.ElementType, 1, 1),
-                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                            new ElementParticle(Subscript.ElementType, 1, 1),
-                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                            new ElementParticle(Superscript.ElementType, 1, 1),
-                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(Run.ElementType, 1, 1)
-                                }
-                            }
-                        }
-                    },
-                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                    {
-                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                        {
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType, 1, 1),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType, 1, 1)
-                                }
-                            },
-                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                            {
-                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                {
-                                    new ElementParticle(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, 1, 1),
-                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                    {
-                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                        {
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
-                                                            new ElementParticle(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)
-                                                        }
-                                                    },
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType, 1, 1),
-                                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType, 1, 1)
-                                                                }
-                                                            },
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    },
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2010)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                                                        {
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-                                                            new ElementParticle(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-                                                        }
-                                                    }
-                                                }
-                                            },
-                                            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-                                            {
-                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                {
-                                                    new ElementParticle(Paragraph.ElementType, 1, 1),
-                                                    new ElementParticle(OfficeMath.ElementType, 1, 1),
-                                                    new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                    {
-                                                        new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                        {
-                                                            new ElementParticle(Accent.ElementType, 1, 1),
-                                                            new ElementParticle(Bar.ElementType, 1, 1),
-                                                            new ElementParticle(Box.ElementType, 1, 1),
-                                                            new ElementParticle(BorderBox.ElementType, 1, 1),
-                                                            new ElementParticle(Delimiter.ElementType, 1, 1),
-                                                            new ElementParticle(EquationArray.ElementType, 1, 1),
-                                                            new ElementParticle(Fraction.ElementType, 1, 1),
-                                                            new ElementParticle(MathFunction.ElementType, 1, 1),
-                                                            new ElementParticle(GroupChar.ElementType, 1, 1),
-                                                            new ElementParticle(LimitLower.ElementType, 1, 1),
-                                                            new ElementParticle(LimitUpper.ElementType, 1, 1),
-                                                            new ElementParticle(Matrix.ElementType, 1, 1),
-                                                            new ElementParticle(Nary.ElementType, 1, 1),
-                                                            new ElementParticle(Phantom.ElementType, 1, 1),
-                                                            new ElementParticle(Radical.ElementType, 1, 1),
-                                                            new ElementParticle(PreSubSuper.ElementType, 1, 1),
-                                                            new ElementParticle(Subscript.ElementType, 1, 1),
-                                                            new ElementParticle(SubSuperscript.ElementType, 1, 1),
-                                                            new ElementParticle(Superscript.ElementType, 1, 1),
-                                                            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-                                                            {
-                                                                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                                                                {
-                                                                    new ElementParticle(Run.ElementType, 1, 1)
-                                                                }
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ArgumentProperties.ElementType, 0, 1),
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Element(Accent.ElementType),
+                            Particle.Element(Bar.ElementType),
+                            Particle.Element(Box.ElementType),
+                            Particle.Element(BorderBox.ElementType),
+                            Particle.Element(Delimiter.ElementType),
+                            Particle.Element(EquationArray.ElementType),
+                            Particle.Element(Fraction.ElementType),
+                            Particle.Element(MathFunction.ElementType),
+                            Particle.Element(GroupChar.ElementType),
+                            Particle.Element(LimitLower.ElementType),
+                            Particle.Element(LimitUpper.ElementType),
+                            Particle.Element(Matrix.ElementType),
+                            Particle.Element(Nary.ElementType),
+                            Particle.Element(Phantom.ElementType),
+                            Particle.Element(Radical.ElementType),
+                            Particle.Element(PreSubSuper.ElementType),
+                            Particle.Element(Subscript.ElementType),
+                            Particle.Element(SubSuperscript.ElementType),
+                            Particle.Element(Superscript.ElementType),
+                            Particle.Group([
+                                Particle.Choice([
+                                    Particle.Element(Run.ElementType)])])])]),
+                    Particle.Group([
+                        Particle.Choice([
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlRun.ElementType),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, 0, 0),
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
+                                    Particle.Group(0, 0, [
+                                        Particle.Choice([
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.ProofError.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermStart.ElementType, 0, 1),
+                                                            Particle.Element(OfficeOpenXml.Wordprocessing.PermEnd.ElementType, 0, 1)])]),
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.BookmarkEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CommentRangeEnd.ElementType)])]),
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart.ElementType),
+                                                                    Particle.Element(OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd.ElementType)])]),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.InsertedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.DeletedRun.ElementType, 0, 1),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveFromRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.MoveToRun.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Wordprocessing.ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+                                                    Particle.Group(0, 1, version: FileFormatVersions.Office2010, [
+                                                        Particle.Sequence([
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])])]),
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Element(Paragraph.ElementType),
+                                                    Particle.Element(OfficeMath.ElementType),
+                                                    Particle.Group([
+                                                        Particle.Choice([
+                                                            Particle.Element(Accent.ElementType),
+                                                            Particle.Element(Bar.ElementType),
+                                                            Particle.Element(Box.ElementType),
+                                                            Particle.Element(BorderBox.ElementType),
+                                                            Particle.Element(Delimiter.ElementType),
+                                                            Particle.Element(EquationArray.ElementType),
+                                                            Particle.Element(Fraction.ElementType),
+                                                            Particle.Element(MathFunction.ElementType),
+                                                            Particle.Element(GroupChar.ElementType),
+                                                            Particle.Element(LimitLower.ElementType),
+                                                            Particle.Element(LimitUpper.ElementType),
+                                                            Particle.Element(Matrix.ElementType),
+                                                            Particle.Element(Nary.ElementType),
+                                                            Particle.Element(Phantom.ElementType),
+                                                            Particle.Element(Radical.ElementType),
+                                                            Particle.Element(PreSubSuper.ElementType),
+                                                            Particle.Element(Subscript.ElementType),
+                                                            Particle.Element(SubSuperscript.ElementType),
+                                                            Particle.Element(Superscript.ElementType),
+                                                            Particle.Group([
+                                                                Particle.Choice([
+                                                                    Particle.Element(Run.ElementType)])])])])])])])])])])])])])]),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Degree>(deep);
 }
 
@@ -5317,7 +3960,7 @@ public partial class Degree : OfficeMathArgumentType
 ///   <item><see cref="Matrix" /> <c>&lt;m:m></c></item>
 ///   <item><see cref="Nary" /> <c>&lt;m:nary></c></item>
 ///   <item><see cref="OfficeMath" /> <c>&lt;m:oMath></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
+///   <item><see cref="Math.ArgumentProperties" /> <c>&lt;m:argPr></c></item>
 ///   <item><see cref="Paragraph" /> <c>&lt;m:oMathPara></c></item>
 ///   <item><see cref="Phantom" /> <c>&lt;m:phant></c></item>
 ///   <item><see cref="Run" /> <c>&lt;m:r></c></item>
@@ -5326,61 +3969,53 @@ public partial class Degree : OfficeMathArgumentType
 ///   <item><see cref="Subscript" /> <c>&lt;m:sSub></c></item>
 ///   <item><see cref="SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
 ///   <item><see cref="Superscript" /> <c>&lt;m:sSup></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="Wordprocessing.ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlRun" /> <c>&lt;w:customXml></c></item>
+///   <item><see cref="Wordprocessing.Hyperlink" /> <c>&lt;w:hyperlink></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="Wordprocessing.PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="Wordprocessing.PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="Wordprocessing.ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="Wordprocessing.InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="Wordprocessing.DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="Wordprocessing.MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="Wordprocessing.MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="Wordprocessing.CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
 /// </list>
 /// </remarks>
 public abstract partial class OfficeMathArgumentType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArg"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.m, "CT_OMathArg"));
 
-    protected OfficeMathArgumentType()
-    {
-    }
+    protected OfficeMathArgumentType() { }
 
-    protected OfficeMathArgumentType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    protected OfficeMathArgumentType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    protected OfficeMathArgumentType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    protected OfficeMathArgumentType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    protected OfficeMathArgumentType(string outerXml) : base(outerXml)
-    {
-    }
+    protected OfficeMathArgumentType(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5445,21 +4080,17 @@ public abstract partial class OfficeMathArgumentType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart());
     }
 
-    /// <summary>Represents m:argPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ArgumentProperties? ArgumentProperties
-    {
-        get => GetElement(ArgumentProperties.ElementType) as ArgumentProperties;
-        set => SetElement(value, ArgumentProperties.ElementType);
-    }
+    /// <summary>Represents m:argPr</summary>
+    public ArgumentProperties? ArgumentProperties { get => GetElement(ArgumentProperties.ElementType) as ArgumentProperties; set => SetElement(value, ArgumentProperties.ElementType); }
 }
 
 /// <summary>
 /// <para>Position (Bar).</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:pos.</para>
+/// <para>The m:pos element.</para>
 /// </summary>
 public partial class Position : TopBottomType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "pos"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TopBot"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "pos"), new(Ns.m, "CT_TopBot"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5467,14 +4098,13 @@ public partial class Position : TopBottomType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Position>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:vertJc.</summary>
+/// <summary>The m:vertJc element.</summary>
 public partial class VerticalJustification : TopBottomType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "vertJc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TopBot"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "vertJc"), new(Ns.m, "CT_TopBot"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5482,56 +4112,42 @@ public partial class VerticalJustification : TopBottomType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VerticalJustification>(deep);
 }
 
 public abstract partial class TopBottomType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TopBot"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.m, "CT_TopBot"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EnumValue<VerticalJustificationValues>? Val
-    {
-        get => GetAttribute<EnumValue<VerticalJustificationValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public EnumValue<VerticalJustificationValues>? Val { get => GetAttribute<EnumValue<VerticalJustificationValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<TopBottomType>()
-            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<EnumValue<VerticalJustificationValues>>("m:val", nameof(Val), RequiredValidator.Instance);
     }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:barPr.</summary>
+/// <summary>The m:barPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Position" /> <c>&lt;m:pos></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.Position" /> <c>&lt;m:pos></c></item>
 /// </list>
 /// </remarks>
 public partial class BarProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "barPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BarPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "barPr"), new(Ns.m, "CT_BarPr"));
 
-    public BarProperties()
-    {
-    }
+    public BarProperties() { }
 
-    public BarProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BarProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BarProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BarProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BarProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public BarProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5539,62 +4155,43 @@ public partial class BarProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
         builder.AddChild(Position.ElementType, static () => new Position());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Position.ElementType, 0, 1),
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Position.ElementType, 0, 1),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:pos. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Position? Position
-    {
-        get => GetElement(Position.ElementType) as Position;
-        set => SetElement(value, Position.ElementType);
-    }
+    /// <summary>Represents m:pos</summary>
+    public Position? Position { get => GetElement(Position.ElementType) as Position; set => SetElement(value, Position.ElementType); }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BarProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:boxPr.</summary>
+/// <summary>The m:boxPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Break" /> <c>&lt;m:brk></c></item>
-///   <item><see cref="OfficeOpenXml.Math.OperatorEmulator" /> <c>&lt;m:opEmu></c></item>
-///   <item><see cref="OfficeOpenXml.Math.NoBreak" /> <c>&lt;m:noBreak></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Differential" /> <c>&lt;m:diff></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Alignment" /> <c>&lt;m:aln></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.Break" /> <c>&lt;m:brk></c></item>
+///   <item><see cref="Math.OperatorEmulator" /> <c>&lt;m:opEmu></c></item>
+///   <item><see cref="Math.NoBreak" /> <c>&lt;m:noBreak></c></item>
+///   <item><see cref="Math.Differential" /> <c>&lt;m:diff></c></item>
+///   <item><see cref="Math.Alignment" /> <c>&lt;m:aln></c></item>
 /// </list>
 /// </remarks>
 public partial class BoxProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "boxPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BoxPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "boxPr"), new(Ns.m, "CT_BoxPr"));
 
-    public BoxProperties()
-    {
-    }
+    public BoxProperties() { }
 
-    public BoxProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BoxProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BoxProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BoxProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BoxProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public BoxProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5606,97 +4203,62 @@ public partial class BoxProperties : OpenXmlCompositeElement
         builder.AddChild(NoBreak.ElementType, static () => new NoBreak());
         builder.AddChild(Differential.ElementType, static () => new Differential());
         builder.AddChild(Alignment.ElementType, static () => new Alignment());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OperatorEmulator.ElementType, 0, 1),
-            new ElementParticle(NoBreak.ElementType, 0, 1),
-            new ElementParticle(Differential.ElementType, 0, 1),
-            new ElementParticle(Break.ElementType, 0, 1),
-            new ElementParticle(Alignment.ElementType, 0, 1),
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OperatorEmulator.ElementType, 0, 1),
+            Particle.Element(NoBreak.ElementType, 0, 1),
+            Particle.Element(Differential.ElementType, 0, 1),
+            Particle.Element(Break.ElementType, 0, 1),
+            Particle.Element(Alignment.ElementType, 0, 1),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:opEmu. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public OperatorEmulator? OperatorEmulator
-    {
-        get => GetElement(OperatorEmulator.ElementType) as OperatorEmulator;
-        set => SetElement(value, OperatorEmulator.ElementType);
-    }
+    /// <summary>Represents m:opEmu</summary>
+    public OperatorEmulator? OperatorEmulator { get => GetElement(OperatorEmulator.ElementType) as OperatorEmulator; set => SetElement(value, OperatorEmulator.ElementType); }
 
-    /// <summary>Represents m:noBreak. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public NoBreak? NoBreak
-    {
-        get => GetElement(NoBreak.ElementType) as NoBreak;
-        set => SetElement(value, NoBreak.ElementType);
-    }
+    /// <summary>Represents m:noBreak</summary>
+    public NoBreak? NoBreak { get => GetElement(NoBreak.ElementType) as NoBreak; set => SetElement(value, NoBreak.ElementType); }
 
-    /// <summary>Represents m:diff. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Differential? Differential
-    {
-        get => GetElement(Differential.ElementType) as Differential;
-        set => SetElement(value, Differential.ElementType);
-    }
+    /// <summary>Represents m:diff</summary>
+    public Differential? Differential { get => GetElement(Differential.ElementType) as Differential; set => SetElement(value, Differential.ElementType); }
 
-    /// <summary>Represents m:brk. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Break? Break
-    {
-        get => GetElement(Break.ElementType) as Break;
-        set => SetElement(value, Break.ElementType);
-    }
+    /// <summary>Represents m:brk</summary>
+    public Break? Break { get => GetElement(Break.ElementType) as Break; set => SetElement(value, Break.ElementType); }
 
-    /// <summary>Represents m:aln. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Alignment? Alignment
-    {
-        get => GetElement(Alignment.ElementType) as Alignment;
-        set => SetElement(value, Alignment.ElementType);
-    }
+    /// <summary>Represents m:aln</summary>
+    public Alignment? Alignment { get => GetElement(Alignment.ElementType) as Alignment; set => SetElement(value, Alignment.ElementType); }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BoxProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:borderBoxPr.</summary>
+/// <summary>The m:borderBoxPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.HideTop" /> <c>&lt;m:hideTop></c></item>
-///   <item><see cref="OfficeOpenXml.Math.HideBottom" /> <c>&lt;m:hideBot></c></item>
-///   <item><see cref="OfficeOpenXml.Math.HideLeft" /> <c>&lt;m:hideLeft></c></item>
-///   <item><see cref="OfficeOpenXml.Math.HideRight" /> <c>&lt;m:hideRight></c></item>
-///   <item><see cref="OfficeOpenXml.Math.StrikeHorizontal" /> <c>&lt;m:strikeH></c></item>
-///   <item><see cref="OfficeOpenXml.Math.StrikeVertical" /> <c>&lt;m:strikeV></c></item>
-///   <item><see cref="OfficeOpenXml.Math.StrikeBottomLeftToTopRight" /> <c>&lt;m:strikeBLTR></c></item>
-///   <item><see cref="OfficeOpenXml.Math.StrikeTopLeftToBottomRight" /> <c>&lt;m:strikeTLBR></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.HideTop" /> <c>&lt;m:hideTop></c></item>
+///   <item><see cref="Math.HideBottom" /> <c>&lt;m:hideBot></c></item>
+///   <item><see cref="Math.HideLeft" /> <c>&lt;m:hideLeft></c></item>
+///   <item><see cref="Math.HideRight" /> <c>&lt;m:hideRight></c></item>
+///   <item><see cref="Math.StrikeHorizontal" /> <c>&lt;m:strikeH></c></item>
+///   <item><see cref="Math.StrikeVertical" /> <c>&lt;m:strikeV></c></item>
+///   <item><see cref="Math.StrikeBottomLeftToTopRight" /> <c>&lt;m:strikeBLTR></c></item>
+///   <item><see cref="Math.StrikeTopLeftToBottomRight" /> <c>&lt;m:strikeTLBR></c></item>
 /// </list>
 /// </remarks>
 public partial class BorderBoxProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "borderBoxPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BorderBoxPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "borderBoxPr"), new(Ns.m, "CT_BorderBoxPr"));
 
-    public BorderBoxProperties()
-    {
-    }
+    public BorderBoxProperties() { }
 
-    public BorderBoxProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BorderBoxProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BorderBoxProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BorderBoxProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BorderBoxProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public BorderBoxProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5711,145 +4273,92 @@ public partial class BorderBoxProperties : OpenXmlCompositeElement
         builder.AddChild(StrikeVertical.ElementType, static () => new StrikeVertical());
         builder.AddChild(StrikeBottomLeftToTopRight.ElementType, static () => new StrikeBottomLeftToTopRight());
         builder.AddChild(StrikeTopLeftToBottomRight.ElementType, static () => new StrikeTopLeftToBottomRight());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(HideTop.ElementType, 0, 1),
-            new ElementParticle(HideBottom.ElementType, 0, 1),
-            new ElementParticle(HideLeft.ElementType, 0, 1),
-            new ElementParticle(HideRight.ElementType, 0, 1),
-            new ElementParticle(StrikeHorizontal.ElementType, 0, 1),
-            new ElementParticle(StrikeVertical.ElementType, 0, 1),
-            new ElementParticle(StrikeBottomLeftToTopRight.ElementType, 0, 1),
-            new ElementParticle(StrikeTopLeftToBottomRight.ElementType, 0, 1),
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(HideTop.ElementType, 0, 1),
+            Particle.Element(HideBottom.ElementType, 0, 1),
+            Particle.Element(HideLeft.ElementType, 0, 1),
+            Particle.Element(HideRight.ElementType, 0, 1),
+            Particle.Element(StrikeHorizontal.ElementType, 0, 1),
+            Particle.Element(StrikeVertical.ElementType, 0, 1),
+            Particle.Element(StrikeBottomLeftToTopRight.ElementType, 0, 1),
+            Particle.Element(StrikeTopLeftToBottomRight.ElementType, 0, 1),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:hideTop. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public HideTop? HideTop
-    {
-        get => GetElement(HideTop.ElementType) as HideTop;
-        set => SetElement(value, HideTop.ElementType);
-    }
+    /// <summary>Represents m:hideTop</summary>
+    public HideTop? HideTop { get => GetElement(HideTop.ElementType) as HideTop; set => SetElement(value, HideTop.ElementType); }
 
-    /// <summary>Represents m:hideBot. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public HideBottom? HideBottom
-    {
-        get => GetElement(HideBottom.ElementType) as HideBottom;
-        set => SetElement(value, HideBottom.ElementType);
-    }
+    /// <summary>Represents m:hideBot</summary>
+    public HideBottom? HideBottom { get => GetElement(HideBottom.ElementType) as HideBottom; set => SetElement(value, HideBottom.ElementType); }
 
-    /// <summary>Represents m:hideLeft. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public HideLeft? HideLeft
-    {
-        get => GetElement(HideLeft.ElementType) as HideLeft;
-        set => SetElement(value, HideLeft.ElementType);
-    }
+    /// <summary>Represents m:hideLeft</summary>
+    public HideLeft? HideLeft { get => GetElement(HideLeft.ElementType) as HideLeft; set => SetElement(value, HideLeft.ElementType); }
 
-    /// <summary>Represents m:hideRight. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public HideRight? HideRight
-    {
-        get => GetElement(HideRight.ElementType) as HideRight;
-        set => SetElement(value, HideRight.ElementType);
-    }
+    /// <summary>Represents m:hideRight</summary>
+    public HideRight? HideRight { get => GetElement(HideRight.ElementType) as HideRight; set => SetElement(value, HideRight.ElementType); }
 
-    /// <summary>Represents m:strikeH. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public StrikeHorizontal? StrikeHorizontal
-    {
-        get => GetElement(StrikeHorizontal.ElementType) as StrikeHorizontal;
-        set => SetElement(value, StrikeHorizontal.ElementType);
-    }
+    /// <summary>Represents m:strikeH</summary>
+    public StrikeHorizontal? StrikeHorizontal { get => GetElement(StrikeHorizontal.ElementType) as StrikeHorizontal; set => SetElement(value, StrikeHorizontal.ElementType); }
 
-    /// <summary>Represents m:strikeV. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public StrikeVertical? StrikeVertical
-    {
-        get => GetElement(StrikeVertical.ElementType) as StrikeVertical;
-        set => SetElement(value, StrikeVertical.ElementType);
-    }
+    /// <summary>Represents m:strikeV</summary>
+    public StrikeVertical? StrikeVertical { get => GetElement(StrikeVertical.ElementType) as StrikeVertical; set => SetElement(value, StrikeVertical.ElementType); }
 
-    /// <summary>Represents m:strikeBLTR. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public StrikeBottomLeftToTopRight? StrikeBottomLeftToTopRight
-    {
-        get => GetElement(StrikeBottomLeftToTopRight.ElementType) as StrikeBottomLeftToTopRight;
-        set => SetElement(value, StrikeBottomLeftToTopRight.ElementType);
-    }
+    /// <summary>Represents m:strikeBLTR</summary>
+    public StrikeBottomLeftToTopRight? StrikeBottomLeftToTopRight { get => GetElement(StrikeBottomLeftToTopRight.ElementType) as StrikeBottomLeftToTopRight; set => SetElement(value, StrikeBottomLeftToTopRight.ElementType); }
 
-    /// <summary>Represents m:strikeTLBR. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public StrikeTopLeftToBottomRight? StrikeTopLeftToBottomRight
-    {
-        get => GetElement(StrikeTopLeftToBottomRight.ElementType) as StrikeTopLeftToBottomRight;
-        set => SetElement(value, StrikeTopLeftToBottomRight.ElementType);
-    }
+    /// <summary>Represents m:strikeTLBR</summary>
+    public StrikeTopLeftToBottomRight? StrikeTopLeftToBottomRight { get => GetElement(StrikeTopLeftToBottomRight.ElementType) as StrikeTopLeftToBottomRight; set => SetElement(value, StrikeTopLeftToBottomRight.ElementType); }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BorderBoxProperties>(deep);
 }
 
 /// <summary>
 /// <para>Shape (Delimiters).</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:shp.</para>
+/// <para>The m:shp element.</para>
 /// </summary>
 public partial class Shape : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "shp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Shp"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "shp"), new(Ns.m, "CT_Shp"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EnumValue<ShapeDelimiterValues>? Val
-    {
-        get => GetAttribute<EnumValue<ShapeDelimiterValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public EnumValue<ShapeDelimiterValues>? Val { get => GetAttribute<EnumValue<ShapeDelimiterValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Shape>()
-            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<EnumValue<ShapeDelimiterValues>>("m:val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shape>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:dPr.</summary>
+/// <summary>The m:dPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.BeginChar" /> <c>&lt;m:begChr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.SeparatorChar" /> <c>&lt;m:sepChr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.EndChar" /> <c>&lt;m:endChr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.GrowOperators" /> <c>&lt;m:grow></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Shape" /> <c>&lt;m:shp></c></item>
+///   <item><see cref="Math.BeginChar" /> <c>&lt;m:begChr></c></item>
+///   <item><see cref="Math.SeparatorChar" /> <c>&lt;m:sepChr></c></item>
+///   <item><see cref="Math.EndChar" /> <c>&lt;m:endChr></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.GrowOperators" /> <c>&lt;m:grow></c></item>
+///   <item><see cref="Math.Shape" /> <c>&lt;m:shp></c></item>
 /// </list>
 /// </remarks>
 public partial class DelimiterProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "dPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_DPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "dPr"), new(Ns.m, "CT_DPr"));
 
-    public DelimiterProperties()
-    {
-    }
+    public DelimiterProperties() { }
 
-    public DelimiterProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DelimiterProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DelimiterProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DelimiterProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DelimiterProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public DelimiterProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5861,94 +4370,61 @@ public partial class DelimiterProperties : OpenXmlCompositeElement
         builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
         builder.AddChild(GrowOperators.ElementType, static () => new GrowOperators());
         builder.AddChild(Shape.ElementType, static () => new Shape());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(BeginChar.ElementType, 0, 1),
-            new ElementParticle(SeparatorChar.ElementType, 0, 1),
-            new ElementParticle(EndChar.ElementType, 0, 1),
-            new ElementParticle(GrowOperators.ElementType, 0, 1),
-            new ElementParticle(Shape.ElementType, 0, 1),
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(BeginChar.ElementType, 0, 1),
+            Particle.Element(SeparatorChar.ElementType, 0, 1),
+            Particle.Element(EndChar.ElementType, 0, 1),
+            Particle.Element(GrowOperators.ElementType, 0, 1),
+            Particle.Element(Shape.ElementType, 0, 1),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:begChr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public BeginChar? BeginChar
-    {
-        get => GetElement(BeginChar.ElementType) as BeginChar;
-        set => SetElement(value, BeginChar.ElementType);
-    }
+    /// <summary>Represents m:begChr</summary>
+    public BeginChar? BeginChar { get => GetElement(BeginChar.ElementType) as BeginChar; set => SetElement(value, BeginChar.ElementType); }
 
-    /// <summary>Represents m:sepChr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public SeparatorChar? SeparatorChar
-    {
-        get => GetElement(SeparatorChar.ElementType) as SeparatorChar;
-        set => SetElement(value, SeparatorChar.ElementType);
-    }
+    /// <summary>Represents m:sepChr</summary>
+    public SeparatorChar? SeparatorChar { get => GetElement(SeparatorChar.ElementType) as SeparatorChar; set => SetElement(value, SeparatorChar.ElementType); }
 
-    /// <summary>Represents m:endChr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EndChar? EndChar
-    {
-        get => GetElement(EndChar.ElementType) as EndChar;
-        set => SetElement(value, EndChar.ElementType);
-    }
+    /// <summary>Represents m:endChr</summary>
+    public EndChar? EndChar { get => GetElement(EndChar.ElementType) as EndChar; set => SetElement(value, EndChar.ElementType); }
 
-    /// <summary>Represents m:grow. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public GrowOperators? GrowOperators
-    {
-        get => GetElement(GrowOperators.ElementType) as GrowOperators;
-        set => SetElement(value, GrowOperators.ElementType);
-    }
+    /// <summary>Represents m:grow</summary>
+    public GrowOperators? GrowOperators { get => GetElement(GrowOperators.ElementType) as GrowOperators; set => SetElement(value, GrowOperators.ElementType); }
 
-    /// <summary>Represents m:shp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Shape? Shape
-    {
-        get => GetElement(Shape.ElementType) as Shape;
-        set => SetElement(value, Shape.ElementType);
-    }
+    /// <summary>Represents m:shp</summary>
+    public Shape? Shape { get => GetElement(Shape.ElementType) as Shape; set => SetElement(value, Shape.ElementType); }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DelimiterProperties>(deep);
 }
 
 /// <summary>
 /// <para>Equation Array Base Justification.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:baseJc.</para>
+/// <para>The m:baseJc element.</para>
 /// </summary>
 public partial class BaseJustification : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "baseJc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_YAlign"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "baseJc"), new(Ns.m, "CT_YAlign"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EnumValue<VerticalAlignmentValues>? Val
-    {
-        get => GetAttribute<EnumValue<VerticalAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public EnumValue<VerticalAlignmentValues>? Val { get => GetAttribute<EnumValue<VerticalAlignmentValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<BaseJustification>()
-            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<EnumValue<VerticalAlignmentValues>>("m:val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BaseJustification>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:rSpRule.</summary>
+/// <summary>The m:rSpRule element.</summary>
 public partial class RowSpacingRule : SpacingRuleType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rSpRule"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SpacingRule"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "rSpRule"), new(Ns.m, "CT_SpacingRule"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5956,17 +4432,16 @@ public partial class RowSpacingRule : SpacingRuleType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RowSpacingRule>(deep);
 }
 
 /// <summary>
 /// <para>Matrix Column Gap Rule.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:cGpRule.</para>
+/// <para>The m:cGpRule element.</para>
 /// </summary>
 public partial class ColumnGapRule : SpacingRuleType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "cGpRule"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SpacingRule"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "cGpRule"), new(Ns.m, "CT_SpacingRule"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5974,40 +4449,34 @@ public partial class ColumnGapRule : SpacingRuleType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnGapRule>(deep);
 }
 
 public abstract partial class SpacingRuleType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SpacingRule"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.m, "CT_SpacingRule"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public IntegerValue? Val
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public IntegerValue? Val { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<SpacingRuleType>()
-            .AddAttribute("m:val", _ => _.Val, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (4L) });
-            });
+        builder.AddAttribute<IntegerValue>("m:val", nameof(Val), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (4L) });
+        });
     }
 }
 
 /// <summary>
 /// <para>Row Spacing (Equation Array).</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:rSp.</para>
+/// <para>The m:rSp element.</para>
 /// </summary>
 public partial class RowSpacing : UnsignedShortType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rSp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_UnSignedShort"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "rSp"), new(Ns.m, "CT_UnSignedShort"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6015,17 +4484,16 @@ public partial class RowSpacing : UnsignedShortType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RowSpacing>(deep);
 }
 
 /// <summary>
 /// <para>Matrix Column Gap.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:cGp.</para>
+/// <para>The m:cGp element.</para>
 /// </summary>
 public partial class ColumnGap : UnsignedShortType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "cGp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_UnSignedShort"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "cGp"), new(Ns.m, "CT_UnSignedShort"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6033,60 +4501,46 @@ public partial class ColumnGap : UnsignedShortType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnGap>(deep);
 }
 
 public abstract partial class UnsignedShortType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_UnSignedShort"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.m, "CT_UnSignedShort"));
 
-    /// <summary>Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public UInt16Value? Val
-    {
-        get => GetAttribute<UInt16Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents m:val in the schema</summary>
+    public UInt16Value? Val { get => GetAttribute<UInt16Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<UnsignedShortType>()
-            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<UInt16Value>("m:val", nameof(Val), RequiredValidator.Instance);
     }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:eqArrPr.</summary>
+/// <summary>The m:eqArrPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MaxDistribution" /> <c>&lt;m:maxDist></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ObjectDistribution" /> <c>&lt;m:objDist></c></item>
-///   <item><see cref="OfficeOpenXml.Math.RowSpacingRule" /> <c>&lt;m:rSpRule></c></item>
-///   <item><see cref="OfficeOpenXml.Math.RowSpacing" /> <c>&lt;m:rSp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.BaseJustification" /> <c>&lt;m:baseJc></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.MaxDistribution" /> <c>&lt;m:maxDist></c></item>
+///   <item><see cref="Math.ObjectDistribution" /> <c>&lt;m:objDist></c></item>
+///   <item><see cref="Math.RowSpacingRule" /> <c>&lt;m:rSpRule></c></item>
+///   <item><see cref="Math.RowSpacing" /> <c>&lt;m:rSp></c></item>
+///   <item><see cref="Math.BaseJustification" /> <c>&lt;m:baseJc></c></item>
 /// </list>
 /// </remarks>
 public partial class EquationArrayProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "eqArrPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_EqArrPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "eqArrPr"), new(Ns.m, "CT_EqArrPr"));
 
-    public EquationArrayProperties()
-    {
-    }
+    public EquationArrayProperties() { }
 
-    public EquationArrayProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public EquationArrayProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public EquationArrayProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public EquationArrayProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public EquationArrayProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public EquationArrayProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6098,114 +4552,73 @@ public partial class EquationArrayProperties : OpenXmlCompositeElement
         builder.AddChild(RowSpacingRule.ElementType, static () => new RowSpacingRule());
         builder.AddChild(RowSpacing.ElementType, static () => new RowSpacing());
         builder.AddChild(BaseJustification.ElementType, static () => new BaseJustification());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(BaseJustification.ElementType, 0, 1),
-            new ElementParticle(MaxDistribution.ElementType, 0, 1),
-            new ElementParticle(ObjectDistribution.ElementType, 0, 1),
-            new ElementParticle(RowSpacingRule.ElementType, 0, 1),
-            new ElementParticle(RowSpacing.ElementType, 0, 1),
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(BaseJustification.ElementType, 0, 1),
+            Particle.Element(MaxDistribution.ElementType, 0, 1),
+            Particle.Element(ObjectDistribution.ElementType, 0, 1),
+            Particle.Element(RowSpacingRule.ElementType, 0, 1),
+            Particle.Element(RowSpacing.ElementType, 0, 1),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:baseJc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public BaseJustification? BaseJustification
-    {
-        get => GetElement(BaseJustification.ElementType) as BaseJustification;
-        set => SetElement(value, BaseJustification.ElementType);
-    }
+    /// <summary>Represents m:baseJc</summary>
+    public BaseJustification? BaseJustification { get => GetElement(BaseJustification.ElementType) as BaseJustification; set => SetElement(value, BaseJustification.ElementType); }
 
-    /// <summary>Represents m:maxDist. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public MaxDistribution? MaxDistribution
-    {
-        get => GetElement(MaxDistribution.ElementType) as MaxDistribution;
-        set => SetElement(value, MaxDistribution.ElementType);
-    }
+    /// <summary>Represents m:maxDist</summary>
+    public MaxDistribution? MaxDistribution { get => GetElement(MaxDistribution.ElementType) as MaxDistribution; set => SetElement(value, MaxDistribution.ElementType); }
 
-    /// <summary>Represents m:objDist. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ObjectDistribution? ObjectDistribution
-    {
-        get => GetElement(ObjectDistribution.ElementType) as ObjectDistribution;
-        set => SetElement(value, ObjectDistribution.ElementType);
-    }
+    /// <summary>Represents m:objDist</summary>
+    public ObjectDistribution? ObjectDistribution { get => GetElement(ObjectDistribution.ElementType) as ObjectDistribution; set => SetElement(value, ObjectDistribution.ElementType); }
 
-    /// <summary>Represents m:rSpRule. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public RowSpacingRule? RowSpacingRule
-    {
-        get => GetElement(RowSpacingRule.ElementType) as RowSpacingRule;
-        set => SetElement(value, RowSpacingRule.ElementType);
-    }
+    /// <summary>Represents m:rSpRule</summary>
+    public RowSpacingRule? RowSpacingRule { get => GetElement(RowSpacingRule.ElementType) as RowSpacingRule; set => SetElement(value, RowSpacingRule.ElementType); }
 
-    /// <summary>Represents m:rSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public RowSpacing? RowSpacing
-    {
-        get => GetElement(RowSpacing.ElementType) as RowSpacing;
-        set => SetElement(value, RowSpacing.ElementType);
-    }
+    /// <summary>Represents m:rSp</summary>
+    public RowSpacing? RowSpacing { get => GetElement(RowSpacing.ElementType) as RowSpacing; set => SetElement(value, RowSpacing.ElementType); }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EquationArrayProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:type.</summary>
+/// <summary>The m:type element.</summary>
 public partial class FractionType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "type"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_FType"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "type"), new(Ns.m, "CT_FType"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EnumValue<FractionTypeValues>? Val
-    {
-        get => GetAttribute<EnumValue<FractionTypeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public EnumValue<FractionTypeValues>? Val { get => GetAttribute<EnumValue<FractionTypeValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<FractionType>()
-            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<EnumValue<FractionTypeValues>>("m:val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FractionType>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:fPr.</summary>
+/// <summary>The m:fPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.FractionType" /> <c>&lt;m:type></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.FractionType" /> <c>&lt;m:type></c></item>
 /// </list>
 /// </remarks>
 public partial class FractionProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "fPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_FPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "fPr"), new(Ns.m, "CT_FPr"));
 
-    public FractionProperties()
-    {
-    }
+    public FractionProperties() { }
 
-    public FractionProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public FractionProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public FractionProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public FractionProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public FractionProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public FractionProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6213,112 +4626,78 @@ public partial class FractionProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
         builder.AddChild(FractionType.ElementType, static () => new FractionType());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(FractionType.ElementType, 0, 1),
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(FractionType.ElementType, 0, 1),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:type. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public FractionType? FractionType
-    {
-        get => GetElement(FractionType.ElementType) as FractionType;
-        set => SetElement(value, FractionType.ElementType);
-    }
+    /// <summary>Represents m:type</summary>
+    public FractionType? FractionType { get => GetElement(FractionType.ElementType) as FractionType; set => SetElement(value, FractionType.ElementType); }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FractionProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:funcPr.</summary>
+/// <summary>The m:funcPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 /// </list>
 /// </remarks>
 public partial class FunctionProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "funcPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_FuncPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "funcPr"), new(Ns.m, "CT_FuncPr"));
 
-    public FunctionProperties()
-    {
-    }
+    public FunctionProperties() { }
 
-    public FunctionProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public FunctionProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public FunctionProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public FunctionProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public FunctionProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public FunctionProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FunctionProperties>(deep);
 }
 
 /// <summary>
 /// <para>Group-Character Properties.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:groupChrPr.</para>
+/// <para>The m:groupChrPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.AccentChar" /> <c>&lt;m:chr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Position" /> <c>&lt;m:pos></c></item>
-///   <item><see cref="OfficeOpenXml.Math.VerticalJustification" /> <c>&lt;m:vertJc></c></item>
+///   <item><see cref="Math.AccentChar" /> <c>&lt;m:chr></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.Position" /> <c>&lt;m:pos></c></item>
+///   <item><see cref="Math.VerticalJustification" /> <c>&lt;m:vertJc></c></item>
 /// </list>
 /// </remarks>
 public partial class GroupCharProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "groupChrPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_GroupChrPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "groupChrPr"), new(Ns.m, "CT_GroupChrPr"));
 
-    public GroupCharProperties()
-    {
-    }
+    public GroupCharProperties() { }
 
-    public GroupCharProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public GroupCharProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public GroupCharProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public GroupCharProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public GroupCharProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public GroupCharProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6328,224 +4707,155 @@ public partial class GroupCharProperties : OpenXmlCompositeElement
         builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
         builder.AddChild(Position.ElementType, static () => new Position());
         builder.AddChild(VerticalJustification.ElementType, static () => new VerticalJustification());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(AccentChar.ElementType, 0, 1),
-            new ElementParticle(Position.ElementType, 0, 1),
-            new ElementParticle(VerticalJustification.ElementType, 0, 1),
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(AccentChar.ElementType, 0, 1),
+            Particle.Element(Position.ElementType, 0, 1),
+            Particle.Element(VerticalJustification.ElementType, 0, 1),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Group Character (Grouping Character). Represents m:chr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public AccentChar? AccentChar
-    {
-        get => GetElement(AccentChar.ElementType) as AccentChar;
-        set => SetElement(value, AccentChar.ElementType);
-    }
+    /// <summary>Group Character (Grouping Character). Represents m:chr</summary>
+    public AccentChar? AccentChar { get => GetElement(AccentChar.ElementType) as AccentChar; set => SetElement(value, AccentChar.ElementType); }
 
-    /// <summary>Position (Group Character). Represents m:pos. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Position? Position
-    {
-        get => GetElement(Position.ElementType) as Position;
-        set => SetElement(value, Position.ElementType);
-    }
+    /// <summary>Position (Group Character). Represents m:pos</summary>
+    public Position? Position { get => GetElement(Position.ElementType) as Position; set => SetElement(value, Position.ElementType); }
 
-    /// <summary>Represents m:vertJc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public VerticalJustification? VerticalJustification
-    {
-        get => GetElement(VerticalJustification.ElementType) as VerticalJustification;
-        set => SetElement(value, VerticalJustification.ElementType);
-    }
+    /// <summary>Represents m:vertJc</summary>
+    public VerticalJustification? VerticalJustification { get => GetElement(VerticalJustification.ElementType) as VerticalJustification; set => SetElement(value, VerticalJustification.ElementType); }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<GroupCharProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:limLowPr.</summary>
+/// <summary>The m:limLowPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 /// </list>
 /// </remarks>
 public partial class LimitLowerProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limLowPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLowPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "limLowPr"), new(Ns.m, "CT_LimLowPr"));
 
-    public LimitLowerProperties()
-    {
-    }
+    public LimitLowerProperties() { }
 
-    public LimitLowerProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LimitLowerProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LimitLowerProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LimitLowerProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LimitLowerProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public LimitLowerProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LimitLowerProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:limUppPr.</summary>
+/// <summary>The m:limUppPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 /// </list>
 /// </remarks>
 public partial class LimitUpperProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limUppPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimUppPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "limUppPr"), new(Ns.m, "CT_LimUppPr"));
 
-    public LimitUpperProperties()
-    {
-    }
+    public LimitUpperProperties() { }
 
-    public LimitUpperProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LimitUpperProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LimitUpperProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LimitUpperProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LimitUpperProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public LimitUpperProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LimitUpperProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:count.</summary>
+/// <summary>The m:count element.</summary>
 public partial class MatrixColumnCount : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "count"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Integer64"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "count"), new(Ns.m, "CT_Integer64"));
 
-    /// <summary>Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public IntegerValue? Val
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents m:val in the schema</summary>
+    public IntegerValue? Val { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<MatrixColumnCount>()
-            .AddAttribute("m:val", _ => _.Val, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (64L) });
-            });
+        builder.AddAttribute<IntegerValue>("m:val", nameof(Val), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (1L), MaxInclusive = (64L) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MatrixColumnCount>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:mcJc.</summary>
+/// <summary>The m:mcJc element.</summary>
 public partial class MatrixColumnJustification : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mcJc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_XAlign"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "mcJc"), new(Ns.m, "CT_XAlign"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EnumValue<HorizontalAlignmentValues>? Val
-    {
-        get => GetAttribute<EnumValue<HorizontalAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public EnumValue<HorizontalAlignmentValues>? Val { get => GetAttribute<EnumValue<HorizontalAlignmentValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<MatrixColumnJustification>()
-            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<EnumValue<HorizontalAlignmentValues>>("m:val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MatrixColumnJustification>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:mcPr.</summary>
+/// <summary>The m:mcPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.MatrixColumnCount" /> <c>&lt;m:count></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MatrixColumnJustification" /> <c>&lt;m:mcJc></c></item>
+///   <item><see cref="Math.MatrixColumnCount" /> <c>&lt;m:count></c></item>
+///   <item><see cref="Math.MatrixColumnJustification" /> <c>&lt;m:mcJc></c></item>
 /// </list>
 /// </remarks>
 public partial class MatrixColumnProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mcPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MCPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "mcPr"), new(Ns.m, "CT_MCPr"));
 
-    public MatrixColumnProperties()
-    {
-    }
+    public MatrixColumnProperties() { }
 
-    public MatrixColumnProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MatrixColumnProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MatrixColumnProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MatrixColumnProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MatrixColumnProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public MatrixColumnProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6553,87 +4863,61 @@ public partial class MatrixColumnProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(MatrixColumnCount.ElementType, static () => new MatrixColumnCount());
         builder.AddChild(MatrixColumnJustification.ElementType, static () => new MatrixColumnJustification());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(MatrixColumnCount.ElementType, 0, 1),
-            new ElementParticle(MatrixColumnJustification.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(MatrixColumnCount.ElementType, 0, 1),
+            Particle.Element(MatrixColumnJustification.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:count. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public MatrixColumnCount? MatrixColumnCount
-    {
-        get => GetElement(MatrixColumnCount.ElementType) as MatrixColumnCount;
-        set => SetElement(value, MatrixColumnCount.ElementType);
-    }
+    /// <summary>Represents m:count</summary>
+    public MatrixColumnCount? MatrixColumnCount { get => GetElement(MatrixColumnCount.ElementType) as MatrixColumnCount; set => SetElement(value, MatrixColumnCount.ElementType); }
 
-    /// <summary>Represents m:mcJc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public MatrixColumnJustification? MatrixColumnJustification
-    {
-        get => GetElement(MatrixColumnJustification.ElementType) as MatrixColumnJustification;
-        set => SetElement(value, MatrixColumnJustification.ElementType);
-    }
+    /// <summary>Represents m:mcJc</summary>
+    public MatrixColumnJustification? MatrixColumnJustification { get => GetElement(MatrixColumnJustification.ElementType) as MatrixColumnJustification; set => SetElement(value, MatrixColumnJustification.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MatrixColumnProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:mc.</summary>
+/// <summary>The m:mc element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.MatrixColumnProperties" /> <c>&lt;m:mcPr></c></item>
+///   <item><see cref="Math.MatrixColumnProperties" /> <c>&lt;m:mcPr></c></item>
 /// </list>
 /// </remarks>
 public partial class MatrixColumn : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MC"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "mc"), new(Ns.m, "CT_MC"));
 
-    public MatrixColumn()
-    {
-    }
+    public MatrixColumn() { }
 
-    public MatrixColumn(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MatrixColumn(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MatrixColumn(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MatrixColumn(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MatrixColumn(string outerXml) : base(outerXml)
-    {
-    }
+    public MatrixColumn(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(MatrixColumnProperties.ElementType, static () => new MatrixColumnProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(MatrixColumnProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(MatrixColumnProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:mcPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public MatrixColumnProperties? MatrixColumnProperties
-    {
-        get => GetElement(MatrixColumnProperties.ElementType) as MatrixColumnProperties;
-        set => SetElement(value, MatrixColumnProperties.ElementType);
-    }
+    /// <summary>Represents m:mcPr</summary>
+    public MatrixColumnProperties? MatrixColumnProperties { get => GetElement(MatrixColumnProperties.ElementType) as MatrixColumnProperties; set => SetElement(value, MatrixColumnProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MatrixColumn>(deep);
 }
 
 /// <summary>
 /// <para>Matrix Column Spacing.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:cSp.</para>
+/// <para>The m:cSp element.</para>
 /// </summary>
 public partial class ColumnSpacing : TwipsMeasureType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "cSp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "cSp"), new(Ns.m, "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6641,14 +4925,13 @@ public partial class ColumnSpacing : TwipsMeasureType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnSpacing>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:lMargin.</summary>
+/// <summary>The m:lMargin element.</summary>
 public partial class LeftMargin : TwipsMeasureType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "lMargin"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "lMargin"), new(Ns.m, "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6656,14 +4939,13 @@ public partial class LeftMargin : TwipsMeasureType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LeftMargin>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:rMargin.</summary>
+/// <summary>The m:rMargin element.</summary>
 public partial class RightMargin : TwipsMeasureType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "rMargin"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "rMargin"), new(Ns.m, "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6671,17 +4953,16 @@ public partial class RightMargin : TwipsMeasureType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RightMargin>(deep);
 }
 
 /// <summary>
 /// <para>Pre-Equation Spacing.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:preSp.</para>
+/// <para>The m:preSp element.</para>
 /// </summary>
 public partial class PreSpacing : TwipsMeasureType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "preSp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "preSp"), new(Ns.m, "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6689,17 +4970,16 @@ public partial class PreSpacing : TwipsMeasureType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PreSpacing>(deep);
 }
 
 /// <summary>
 /// <para>Post-Equation Spacing.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:postSp.</para>
+/// <para>The m:postSp element.</para>
 /// </summary>
 public partial class PostSpacing : TwipsMeasureType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "postSp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "postSp"), new(Ns.m, "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6707,17 +4987,16 @@ public partial class PostSpacing : TwipsMeasureType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PostSpacing>(deep);
 }
 
 /// <summary>
 /// <para>Inter-Equation Spacing.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:interSp.</para>
+/// <para>The m:interSp element.</para>
 /// </summary>
 public partial class InterSpacing : TwipsMeasureType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "interSp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "interSp"), new(Ns.m, "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6725,17 +5004,16 @@ public partial class InterSpacing : TwipsMeasureType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<InterSpacing>(deep);
 }
 
 /// <summary>
 /// <para>Intra-Equation Spacing.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:intraSp.</para>
+/// <para>The m:intraSp element.</para>
 /// </summary>
 public partial class IntraSpacing : TwipsMeasureType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "intraSp"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "intraSp"), new(Ns.m, "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6743,14 +5021,13 @@ public partial class IntraSpacing : TwipsMeasureType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<IntraSpacing>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:wrapIndent.</summary>
+/// <summary>The m:wrapIndent element.</summary>
 public partial class WrapIndent : TwipsMeasureType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "wrapIndent"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "wrapIndent"), new(Ns.m, "CT_TwipsMeasure"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6758,34 +5035,28 @@ public partial class WrapIndent : TwipsMeasureType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WrapIndent>(deep);
 }
 
 public abstract partial class TwipsMeasureType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_TwipsMeasure"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.m, "CT_TwipsMeasure"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public UInt32Value? Val
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public UInt32Value? Val { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<TwipsMeasureType>()
-            .AddAttribute("m:val", _ => _.Val, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MaxInclusive = (31680L) });
-            });
+        builder.AddAttribute<UInt32Value>("m:val", nameof(Val), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MaxInclusive = (31680L) });
+        });
     }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:mcs.</summary>
+/// <summary>The m:mcs element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -6794,73 +5065,54 @@ public abstract partial class TwipsMeasureType : OpenXmlLeafElement
 /// </remarks>
 public partial class MatrixColumns : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mcs"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MCS"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "mcs"), new(Ns.m, "CT_MCS"));
 
-    public MatrixColumns()
-    {
-    }
+    public MatrixColumns() { }
 
-    public MatrixColumns(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MatrixColumns(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MatrixColumns(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MatrixColumns(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MatrixColumns(string outerXml) : base(outerXml)
-    {
-    }
+    public MatrixColumns(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(MatrixColumn.ElementType, static () => new MatrixColumn());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(MatrixColumn.ElementType, 1, 64)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(MatrixColumn.ElementType, 1, 64)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MatrixColumns>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:mPr.</summary>
+/// <summary>The m:mPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.MatrixColumns" /> <c>&lt;m:mcs></c></item>
-///   <item><see cref="OfficeOpenXml.Math.HidePlaceholder" /> <c>&lt;m:plcHide></c></item>
-///   <item><see cref="OfficeOpenXml.Math.RowSpacingRule" /> <c>&lt;m:rSpRule></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ColumnGapRule" /> <c>&lt;m:cGpRule></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ColumnSpacing" /> <c>&lt;m:cSp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.RowSpacing" /> <c>&lt;m:rSp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ColumnGap" /> <c>&lt;m:cGp></c></item>
-///   <item><see cref="OfficeOpenXml.Math.BaseJustification" /> <c>&lt;m:baseJc></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.MatrixColumns" /> <c>&lt;m:mcs></c></item>
+///   <item><see cref="Math.HidePlaceholder" /> <c>&lt;m:plcHide></c></item>
+///   <item><see cref="Math.RowSpacingRule" /> <c>&lt;m:rSpRule></c></item>
+///   <item><see cref="Math.ColumnGapRule" /> <c>&lt;m:cGpRule></c></item>
+///   <item><see cref="Math.ColumnSpacing" /> <c>&lt;m:cSp></c></item>
+///   <item><see cref="Math.RowSpacing" /> <c>&lt;m:rSp></c></item>
+///   <item><see cref="Math.ColumnGap" /> <c>&lt;m:cGp></c></item>
+///   <item><see cref="Math.BaseJustification" /> <c>&lt;m:baseJc></c></item>
 /// </list>
 /// </remarks>
 public partial class MatrixProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "mPr"), new(Ns.m, "CT_MPr"));
 
-    public MatrixProperties()
-    {
-    }
+    public MatrixProperties() { }
 
-    public MatrixProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MatrixProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MatrixProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MatrixProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MatrixProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public MatrixProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6875,88 +5127,49 @@ public partial class MatrixProperties : OpenXmlCompositeElement
         builder.AddChild(RowSpacing.ElementType, static () => new RowSpacing());
         builder.AddChild(ColumnGap.ElementType, static () => new ColumnGap());
         builder.AddChild(BaseJustification.ElementType, static () => new BaseJustification());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(BaseJustification.ElementType, 0, 1),
-            new ElementParticle(HidePlaceholder.ElementType, 0, 1),
-            new ElementParticle(RowSpacingRule.ElementType, 0, 1),
-            new ElementParticle(ColumnGapRule.ElementType, 0, 1),
-            new ElementParticle(RowSpacing.ElementType, 0, 1),
-            new ElementParticle(ColumnSpacing.ElementType, 0, 1),
-            new ElementParticle(ColumnGap.ElementType, 0, 1),
-            new ElementParticle(MatrixColumns.ElementType, 0, 1),
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(BaseJustification.ElementType, 0, 1),
+            Particle.Element(HidePlaceholder.ElementType, 0, 1),
+            Particle.Element(RowSpacingRule.ElementType, 0, 1),
+            Particle.Element(ColumnGapRule.ElementType, 0, 1),
+            Particle.Element(RowSpacing.ElementType, 0, 1),
+            Particle.Element(ColumnSpacing.ElementType, 0, 1),
+            Particle.Element(ColumnGap.ElementType, 0, 1),
+            Particle.Element(MatrixColumns.ElementType, 0, 1),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Matrix Base Justification. Represents m:baseJc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public BaseJustification? BaseJustification
-    {
-        get => GetElement(BaseJustification.ElementType) as BaseJustification;
-        set => SetElement(value, BaseJustification.ElementType);
-    }
+    /// <summary>Matrix Base Justification. Represents m:baseJc</summary>
+    public BaseJustification? BaseJustification { get => GetElement(BaseJustification.ElementType) as BaseJustification; set => SetElement(value, BaseJustification.ElementType); }
 
-    /// <summary>Represents m:plcHide. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public HidePlaceholder? HidePlaceholder
-    {
-        get => GetElement(HidePlaceholder.ElementType) as HidePlaceholder;
-        set => SetElement(value, HidePlaceholder.ElementType);
-    }
+    /// <summary>Represents m:plcHide</summary>
+    public HidePlaceholder? HidePlaceholder { get => GetElement(HidePlaceholder.ElementType) as HidePlaceholder; set => SetElement(value, HidePlaceholder.ElementType); }
 
-    /// <summary>Represents m:rSpRule. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public RowSpacingRule? RowSpacingRule
-    {
-        get => GetElement(RowSpacingRule.ElementType) as RowSpacingRule;
-        set => SetElement(value, RowSpacingRule.ElementType);
-    }
+    /// <summary>Represents m:rSpRule</summary>
+    public RowSpacingRule? RowSpacingRule { get => GetElement(RowSpacingRule.ElementType) as RowSpacingRule; set => SetElement(value, RowSpacingRule.ElementType); }
 
-    /// <summary>Represents m:cGpRule. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ColumnGapRule? ColumnGapRule
-    {
-        get => GetElement(ColumnGapRule.ElementType) as ColumnGapRule;
-        set => SetElement(value, ColumnGapRule.ElementType);
-    }
+    /// <summary>Represents m:cGpRule</summary>
+    public ColumnGapRule? ColumnGapRule { get => GetElement(ColumnGapRule.ElementType) as ColumnGapRule; set => SetElement(value, ColumnGapRule.ElementType); }
 
-    /// <summary>Row Spacing (Matrix). Represents m:rSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public RowSpacing? RowSpacing
-    {
-        get => GetElement(RowSpacing.ElementType) as RowSpacing;
-        set => SetElement(value, RowSpacing.ElementType);
-    }
+    /// <summary>Row Spacing (Matrix). Represents m:rSp</summary>
+    public RowSpacing? RowSpacing { get => GetElement(RowSpacing.ElementType) as RowSpacing; set => SetElement(value, RowSpacing.ElementType); }
 
-    /// <summary>Represents m:cSp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ColumnSpacing? ColumnSpacing
-    {
-        get => GetElement(ColumnSpacing.ElementType) as ColumnSpacing;
-        set => SetElement(value, ColumnSpacing.ElementType);
-    }
+    /// <summary>Represents m:cSp</summary>
+    public ColumnSpacing? ColumnSpacing { get => GetElement(ColumnSpacing.ElementType) as ColumnSpacing; set => SetElement(value, ColumnSpacing.ElementType); }
 
-    /// <summary>Represents m:cGp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ColumnGap? ColumnGap
-    {
-        get => GetElement(ColumnGap.ElementType) as ColumnGap;
-        set => SetElement(value, ColumnGap.ElementType);
-    }
+    /// <summary>Represents m:cGp</summary>
+    public ColumnGap? ColumnGap { get => GetElement(ColumnGap.ElementType) as ColumnGap; set => SetElement(value, ColumnGap.ElementType); }
 
-    /// <summary>Represents m:mcs. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public MatrixColumns? MatrixColumns
-    {
-        get => GetElement(MatrixColumns.ElementType) as MatrixColumns;
-        set => SetElement(value, MatrixColumns.ElementType);
-    }
+    /// <summary>Represents m:mcs</summary>
+    public MatrixColumns? MatrixColumns { get => GetElement(MatrixColumns.ElementType) as MatrixColumns; set => SetElement(value, MatrixColumns.ElementType); }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MatrixProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:mr.</summary>
+/// <summary>The m:mr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -6965,46 +5178,35 @@ public partial class MatrixProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class MatrixRow : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_MR"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "mr"), new(Ns.m, "CT_MR"));
 
-    public MatrixRow()
-    {
-    }
+    public MatrixRow() { }
 
-    public MatrixRow(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MatrixRow(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MatrixRow(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MatrixRow(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MatrixRow(string outerXml) : base(outerXml)
-    {
-    }
+    public MatrixRow(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Base.ElementType, static () => new Base());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Base.ElementType, 1, 64)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Base.ElementType, 1, 64)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MatrixRow>(deep);
 }
 
 /// <summary>
 /// <para>n-ary Limit Location.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:limLoc.</para>
+/// <para>The m:limLoc element.</para>
 /// </summary>
 public partial class LimitLocation : LimitLocationType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "limLoc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLoc"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "limLoc"), new(Ns.m, "CT_LimLoc"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7012,17 +5214,16 @@ public partial class LimitLocation : LimitLocationType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LimitLocation>(deep);
 }
 
 /// <summary>
 /// <para>Integral Limit Locations.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:intLim.</para>
+/// <para>The m:intLim element.</para>
 /// </summary>
 public partial class IntegralLimitLocation : LimitLocationType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "intLim"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLoc"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "intLim"), new(Ns.m, "CT_LimLoc"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7030,17 +5231,16 @@ public partial class IntegralLimitLocation : LimitLocationType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<IntegralLimitLocation>(deep);
 }
 
 /// <summary>
 /// <para>n-ary Limit Location.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:naryLim.</para>
+/// <para>The m:naryLim element.</para>
 /// </summary>
 public partial class NaryLimitLocation : LimitLocationType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "naryLim"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLoc"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "naryLim"), new(Ns.m, "CT_LimLoc"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7048,63 +5248,49 @@ public partial class NaryLimitLocation : LimitLocationType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NaryLimitLocation>(deep);
 }
 
 public abstract partial class LimitLocationType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_LimLoc"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.m, "CT_LimLoc"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EnumValue<LimitLocationValues>? Val
-    {
-        get => GetAttribute<EnumValue<LimitLocationValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public EnumValue<LimitLocationValues>? Val { get => GetAttribute<EnumValue<LimitLocationValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<LimitLocationType>()
-            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<EnumValue<LimitLocationValues>>("m:val", nameof(Val), RequiredValidator.Instance);
     }
 }
 
 /// <summary>
 /// <para>n-ary Properties.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:naryPr.</para>
+/// <para>The m:naryPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.AccentChar" /> <c>&lt;m:chr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.LimitLocation" /> <c>&lt;m:limLoc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.GrowOperators" /> <c>&lt;m:grow></c></item>
-///   <item><see cref="OfficeOpenXml.Math.HideSubArgument" /> <c>&lt;m:subHide></c></item>
-///   <item><see cref="OfficeOpenXml.Math.HideSuperArgument" /> <c>&lt;m:supHide></c></item>
+///   <item><see cref="Math.AccentChar" /> <c>&lt;m:chr></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.LimitLocation" /> <c>&lt;m:limLoc></c></item>
+///   <item><see cref="Math.GrowOperators" /> <c>&lt;m:grow></c></item>
+///   <item><see cref="Math.HideSubArgument" /> <c>&lt;m:subHide></c></item>
+///   <item><see cref="Math.HideSuperArgument" /> <c>&lt;m:supHide></c></item>
 /// </list>
 /// </remarks>
 public partial class NaryProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "naryPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_NaryPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "naryPr"), new(Ns.m, "CT_NaryPr"));
 
-    public NaryProperties()
-    {
-    }
+    public NaryProperties() { }
 
-    public NaryProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public NaryProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public NaryProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public NaryProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public NaryProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public NaryProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7116,94 +5302,59 @@ public partial class NaryProperties : OpenXmlCompositeElement
         builder.AddChild(GrowOperators.ElementType, static () => new GrowOperators());
         builder.AddChild(HideSubArgument.ElementType, static () => new HideSubArgument());
         builder.AddChild(HideSuperArgument.ElementType, static () => new HideSuperArgument());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(AccentChar.ElementType, 0, 1),
-            new ElementParticle(LimitLocation.ElementType, 0, 1),
-            new ElementParticle(GrowOperators.ElementType, 0, 1),
-            new ElementParticle(HideSubArgument.ElementType, 0, 1),
-            new ElementParticle(HideSuperArgument.ElementType, 0, 1),
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(AccentChar.ElementType, 0, 1),
+            Particle.Element(LimitLocation.ElementType, 0, 1),
+            Particle.Element(GrowOperators.ElementType, 0, 1),
+            Particle.Element(HideSubArgument.ElementType, 0, 1),
+            Particle.Element(HideSuperArgument.ElementType, 0, 1),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>n-ary Operator Character. Represents m:chr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public AccentChar? AccentChar
-    {
-        get => GetElement(AccentChar.ElementType) as AccentChar;
-        set => SetElement(value, AccentChar.ElementType);
-    }
+    /// <summary>n-ary Operator Character. Represents m:chr</summary>
+    public AccentChar? AccentChar { get => GetElement(AccentChar.ElementType) as AccentChar; set => SetElement(value, AccentChar.ElementType); }
 
-    /// <summary>Represents m:limLoc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public LimitLocation? LimitLocation
-    {
-        get => GetElement(LimitLocation.ElementType) as LimitLocation;
-        set => SetElement(value, LimitLocation.ElementType);
-    }
+    /// <summary>Represents m:limLoc</summary>
+    public LimitLocation? LimitLocation { get => GetElement(LimitLocation.ElementType) as LimitLocation; set => SetElement(value, LimitLocation.ElementType); }
 
-    /// <summary>n-ary Grow. Represents m:grow. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public GrowOperators? GrowOperators
-    {
-        get => GetElement(GrowOperators.ElementType) as GrowOperators;
-        set => SetElement(value, GrowOperators.ElementType);
-    }
+    /// <summary>n-ary Grow. Represents m:grow</summary>
+    public GrowOperators? GrowOperators { get => GetElement(GrowOperators.ElementType) as GrowOperators; set => SetElement(value, GrowOperators.ElementType); }
 
-    /// <summary>Represents m:subHide. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public HideSubArgument? HideSubArgument
-    {
-        get => GetElement(HideSubArgument.ElementType) as HideSubArgument;
-        set => SetElement(value, HideSubArgument.ElementType);
-    }
+    /// <summary>Represents m:subHide</summary>
+    public HideSubArgument? HideSubArgument { get => GetElement(HideSubArgument.ElementType) as HideSubArgument; set => SetElement(value, HideSubArgument.ElementType); }
 
-    /// <summary>Represents m:supHide. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public HideSuperArgument? HideSuperArgument
-    {
-        get => GetElement(HideSuperArgument.ElementType) as HideSuperArgument;
-        set => SetElement(value, HideSuperArgument.ElementType);
-    }
+    /// <summary>Represents m:supHide</summary>
+    public HideSuperArgument? HideSuperArgument { get => GetElement(HideSuperArgument.ElementType) as HideSuperArgument; set => SetElement(value, HideSuperArgument.ElementType); }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NaryProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:phantPr.</summary>
+/// <summary>The m:phantPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ShowPhantom" /> <c>&lt;m:show></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ZeroWidth" /> <c>&lt;m:zeroWid></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ZeroAscent" /> <c>&lt;m:zeroAsc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.ZeroDescent" /> <c>&lt;m:zeroDesc></c></item>
-///   <item><see cref="OfficeOpenXml.Math.Transparent" /> <c>&lt;m:transp></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.ShowPhantom" /> <c>&lt;m:show></c></item>
+///   <item><see cref="Math.ZeroWidth" /> <c>&lt;m:zeroWid></c></item>
+///   <item><see cref="Math.ZeroAscent" /> <c>&lt;m:zeroAsc></c></item>
+///   <item><see cref="Math.ZeroDescent" /> <c>&lt;m:zeroDesc></c></item>
+///   <item><see cref="Math.Transparent" /> <c>&lt;m:transp></c></item>
 /// </list>
 /// </remarks>
 public partial class PhantomProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "phantPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_PhantPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "phantPr"), new(Ns.m, "CT_PhantPr"));
 
-    public PhantomProperties()
-    {
-    }
+    public PhantomProperties() { }
 
-    public PhantomProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PhantomProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PhantomProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PhantomProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PhantomProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public PhantomProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7215,90 +5366,55 @@ public partial class PhantomProperties : OpenXmlCompositeElement
         builder.AddChild(ZeroAscent.ElementType, static () => new ZeroAscent());
         builder.AddChild(ZeroDescent.ElementType, static () => new ZeroDescent());
         builder.AddChild(Transparent.ElementType, static () => new Transparent());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ShowPhantom.ElementType, 0, 1),
-            new ElementParticle(ZeroWidth.ElementType, 0, 1),
-            new ElementParticle(ZeroAscent.ElementType, 0, 1),
-            new ElementParticle(ZeroDescent.ElementType, 0, 1),
-            new ElementParticle(Transparent.ElementType, 0, 1),
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ShowPhantom.ElementType, 0, 1),
+            Particle.Element(ZeroWidth.ElementType, 0, 1),
+            Particle.Element(ZeroAscent.ElementType, 0, 1),
+            Particle.Element(ZeroDescent.ElementType, 0, 1),
+            Particle.Element(Transparent.ElementType, 0, 1),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:show. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ShowPhantom? ShowPhantom
-    {
-        get => GetElement(ShowPhantom.ElementType) as ShowPhantom;
-        set => SetElement(value, ShowPhantom.ElementType);
-    }
+    /// <summary>Represents m:show</summary>
+    public ShowPhantom? ShowPhantom { get => GetElement(ShowPhantom.ElementType) as ShowPhantom; set => SetElement(value, ShowPhantom.ElementType); }
 
-    /// <summary>Represents m:zeroWid. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ZeroWidth? ZeroWidth
-    {
-        get => GetElement(ZeroWidth.ElementType) as ZeroWidth;
-        set => SetElement(value, ZeroWidth.ElementType);
-    }
+    /// <summary>Represents m:zeroWid</summary>
+    public ZeroWidth? ZeroWidth { get => GetElement(ZeroWidth.ElementType) as ZeroWidth; set => SetElement(value, ZeroWidth.ElementType); }
 
-    /// <summary>Represents m:zeroAsc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ZeroAscent? ZeroAscent
-    {
-        get => GetElement(ZeroAscent.ElementType) as ZeroAscent;
-        set => SetElement(value, ZeroAscent.ElementType);
-    }
+    /// <summary>Represents m:zeroAsc</summary>
+    public ZeroAscent? ZeroAscent { get => GetElement(ZeroAscent.ElementType) as ZeroAscent; set => SetElement(value, ZeroAscent.ElementType); }
 
-    /// <summary>Represents m:zeroDesc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ZeroDescent? ZeroDescent
-    {
-        get => GetElement(ZeroDescent.ElementType) as ZeroDescent;
-        set => SetElement(value, ZeroDescent.ElementType);
-    }
+    /// <summary>Represents m:zeroDesc</summary>
+    public ZeroDescent? ZeroDescent { get => GetElement(ZeroDescent.ElementType) as ZeroDescent; set => SetElement(value, ZeroDescent.ElementType); }
 
-    /// <summary>Represents m:transp. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Transparent? Transparent
-    {
-        get => GetElement(Transparent.ElementType) as Transparent;
-        set => SetElement(value, Transparent.ElementType);
-    }
+    /// <summary>Represents m:transp</summary>
+    public Transparent? Transparent { get => GetElement(Transparent.ElementType) as Transparent; set => SetElement(value, Transparent.ElementType); }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PhantomProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:radPr.</summary>
+/// <summary>The m:radPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.HideDegree" /> <c>&lt;m:degHide></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.HideDegree" /> <c>&lt;m:degHide></c></item>
 /// </list>
 /// </remarks>
 public partial class RadicalProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "radPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_RadPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "radPr"), new(Ns.m, "CT_RadPr"));
 
-    public RadicalProperties()
-    {
-    }
+    public RadicalProperties() { }
 
-    public RadicalProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RadicalProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RadicalProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RadicalProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RadicalProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public RadicalProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7306,159 +5422,110 @@ public partial class RadicalProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
         builder.AddChild(HideDegree.ElementType, static () => new HideDegree());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(HideDegree.ElementType, 0, 1),
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(HideDegree.ElementType, 0, 1),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:degHide. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public HideDegree? HideDegree
-    {
-        get => GetElement(HideDegree.ElementType) as HideDegree;
-        set => SetElement(value, HideDegree.ElementType);
-    }
+    /// <summary>Represents m:degHide</summary>
+    public HideDegree? HideDegree { get => GetElement(HideDegree.ElementType) as HideDegree; set => SetElement(value, HideDegree.ElementType); }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RadicalProperties>(deep);
 }
 
 /// <summary>
 /// <para>Pre-Sub-Superscript Properties.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:sPrePr.</para>
+/// <para>The m:sPrePr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 /// </list>
 /// </remarks>
 public partial class PreSubSuperProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sPrePr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SPrePr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "sPrePr"), new(Ns.m, "CT_SPrePr"));
 
-    public PreSubSuperProperties()
-    {
-    }
+    public PreSubSuperProperties() { }
 
-    public PreSubSuperProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PreSubSuperProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PreSubSuperProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PreSubSuperProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PreSubSuperProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public PreSubSuperProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PreSubSuperProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:sSubPr.</summary>
+/// <summary>The m:sSubPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 /// </list>
 /// </remarks>
 public partial class SubscriptProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSubPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSubPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "sSubPr"), new(Ns.m, "CT_SSubPr"));
 
-    public SubscriptProperties()
-    {
-    }
+    public SubscriptProperties() { }
 
-    public SubscriptProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SubscriptProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SubscriptProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SubscriptProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SubscriptProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public SubscriptProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SubscriptProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:sSubSupPr.</summary>
+/// <summary>The m:sSubSupPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
-///   <item><see cref="OfficeOpenXml.Math.AlignScripts" /> <c>&lt;m:alnScr></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.AlignScripts" /> <c>&lt;m:alnScr></c></item>
 /// </list>
 /// </remarks>
 public partial class SubSuperscriptProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSubSupPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSubSupPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "sSubSupPr"), new(Ns.m, "CT_SSubSupPr"));
 
-    public SubSuperscriptProperties()
-    {
-    }
+    public SubSuperscriptProperties() { }
 
-    public SubSuperscriptProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SubSuperscriptProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SubSuperscriptProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SubSuperscriptProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SubSuperscriptProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public SubSuperscriptProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7466,161 +5533,114 @@ public partial class SubSuperscriptProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
         builder.AddChild(AlignScripts.ElementType, static () => new AlignScripts());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(AlignScripts.ElementType, 0, 1),
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(AlignScripts.ElementType, 0, 1),
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:alnScr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public AlignScripts? AlignScripts
-    {
-        get => GetElement(AlignScripts.ElementType) as AlignScripts;
-        set => SetElement(value, AlignScripts.ElementType);
-    }
+    /// <summary>Represents m:alnScr</summary>
+    public AlignScripts? AlignScripts { get => GetElement(AlignScripts.ElementType) as AlignScripts; set => SetElement(value, AlignScripts.ElementType); }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SubSuperscriptProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:sSupPr.</summary>
+/// <summary>The m:sSupPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
+///   <item><see cref="Math.ControlProperties" /> <c>&lt;m:ctrlPr></c></item>
 /// </list>
 /// </remarks>
 public partial class SuperscriptProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "sSupPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_SSupPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "sSupPr"), new(Ns.m, "CT_SSupPr"));
 
-    public SuperscriptProperties()
-    {
-    }
+    public SuperscriptProperties() { }
 
-    public SuperscriptProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SuperscriptProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SuperscriptProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SuperscriptProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SuperscriptProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public SuperscriptProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ControlProperties.ElementType, static () => new ControlProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ControlProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ControlProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:ctrlPr. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ControlProperties? ControlProperties
-    {
-        get => GetElement(ControlProperties.ElementType) as ControlProperties;
-        set => SetElement(value, ControlProperties.ElementType);
-    }
+    /// <summary>Represents m:ctrlPr</summary>
+    public ControlProperties? ControlProperties { get => GetElement(ControlProperties.ElementType) as ControlProperties; set => SetElement(value, ControlProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SuperscriptProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:argSz.</summary>
+/// <summary>The m:argSz element.</summary>
 public partial class ArgumentSize : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "argSz"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_Integer2"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "argSz"), new(Ns.m, "CT_Integer2"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public IntegerValue? Val
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public IntegerValue? Val { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<ArgumentSize>()
-            .AddAttribute("m:val", _ => _.Val, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (-2L), MaxInclusive = (2L) });
-            });
+        builder.AddAttribute<IntegerValue>("m:val", nameof(Val), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (-2L), MaxInclusive = (2L) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArgumentSize>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:argPr.</summary>
+/// <summary>The m:argPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.ArgumentSize" /> <c>&lt;m:argSz></c></item>
+///   <item><see cref="Math.ArgumentSize" /> <c>&lt;m:argSz></c></item>
 /// </list>
 /// </remarks>
 public partial class ArgumentProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "argPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathArgPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "argPr"), new(Ns.m, "CT_OMathArgPr"));
 
-    public ArgumentProperties()
-    {
-    }
+    public ArgumentProperties() { }
 
-    public ArgumentProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ArgumentProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ArgumentProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ArgumentProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ArgumentProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public ArgumentProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ArgumentSize.ElementType, static () => new ArgumentSize());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ArgumentSize.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ArgumentSize.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:argSz. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public ArgumentSize? ArgumentSize
-    {
-        get => GetElement(ArgumentSize.ElementType) as ArgumentSize;
-        set => SetElement(value, ArgumentSize.ElementType);
-    }
+    /// <summary>Represents m:argSz</summary>
+    public ArgumentSize? ArgumentSize { get => GetElement(ArgumentSize.ElementType) as ArgumentSize; set => SetElement(value, ArgumentSize.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ArgumentProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:jc.</summary>
+/// <summary>The m:jc element.</summary>
 public partial class Justification : OfficeMathJustificationType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "jc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathJc"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "jc"), new(Ns.m, "CT_OMathJc"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7628,14 +5648,13 @@ public partial class Justification : OfficeMathJustificationType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Justification>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:defJc.</summary>
+/// <summary>The m:defJc element.</summary>
 public partial class DefaultJustification : OfficeMathJustificationType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "defJc"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathJc"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "defJc"), new(Ns.m, "CT_OMathJc"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7643,161 +5662,122 @@ public partial class DefaultJustification : OfficeMathJustificationType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DefaultJustification>(deep);
 }
 
 public abstract partial class OfficeMathJustificationType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathJc"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.m, "CT_OMathJc"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EnumValue<JustificationValues>? Val
-    {
-        get => GetAttribute<EnumValue<JustificationValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public EnumValue<JustificationValues>? Val { get => GetAttribute<EnumValue<JustificationValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<OfficeMathJustificationType>()
-            .AddAttribute("m:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<EnumValue<JustificationValues>>("m:val", nameof(Val), RequiredValidator.Instance);
     }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:mathFont.</summary>
+/// <summary>The m:mathFont element.</summary>
 public partial class MathFont : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "mathFont"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_FontFace"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "mathFont"), new(Ns.m, "CT_FontFace"));
 
-    /// <summary>Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents m:val in the schema</summary>
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<MathFont>()
-            .AddAttribute("m:val", _ => _.Val, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { MaxLength = (31L) });
-            });
+        builder.AddAttribute<StringValue>("m:val", nameof(Val), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { MaxLength = (31L) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MathFont>(deep);
 }
 
 /// <summary>
 /// <para>Break on Binary Operators.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:brkBin.</para>
+/// <para>The m:brkBin element.</para>
 /// </summary>
 public partial class BreakBinary : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "brkBin"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BreakBin"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "brkBin"), new(Ns.m, "CT_BreakBin"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EnumValue<BreakBinaryOperatorValues>? Val
-    {
-        get => GetAttribute<EnumValue<BreakBinaryOperatorValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public EnumValue<BreakBinaryOperatorValues>? Val { get => GetAttribute<EnumValue<BreakBinaryOperatorValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<BreakBinary>()
-            .AddAttribute("m:val", _ => _.Val);
+        builder.AddAttribute<EnumValue<BreakBinaryOperatorValues>>("m:val", nameof(Val));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BreakBinary>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is m:brkBinSub.</summary>
+/// <summary>The m:brkBinSub element.</summary>
 public partial class BreakBinarySubtraction : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "brkBinSub"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_BreakBinSub"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "brkBinSub"), new(Ns.m, "CT_BreakBinSub"));
 
-    /// <summary>Value. Represents m:val in the schema: xmlns:m=http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public EnumValue<BreakBinarySubtractionValues>? Val
-    {
-        get => GetAttribute<EnumValue<BreakBinarySubtractionValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Value. Represents m:val in the schema</summary>
+    public EnumValue<BreakBinarySubtractionValues>? Val { get => GetAttribute<EnumValue<BreakBinarySubtractionValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<BreakBinarySubtraction>()
-            .AddAttribute("m:val", _ => _.Val, _ =>
-            {
-                _.AddValidator(new RequiredValidator() { Version = (FileFormatVersions.Office2007) });
-                _.AddValidator(new RequiredValidator() { IsRequired = (false), InitialVersion = (FileFormatVersions.Office2010) });
-            });
+        builder.AddAttribute<EnumValue<BreakBinarySubtractionValues>>("m:val", nameof(Val), _ =>
+        {
+            _.AddValidator(new RequiredValidator() { Version = (FileFormatVersions.Office2007) });
+            _.AddValidator(new RequiredValidator() { IsRequired = (false), InitialVersion = (FileFormatVersions.Office2010) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BreakBinarySubtraction>(deep);
 }
 
 /// <summary>
 /// <para>Office Math Paragraph Properties.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is m:oMathParaPr.</para>
+/// <para>The m:oMathParaPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Math.Justification" /> <c>&lt;m:jc></c></item>
+///   <item><see cref="Math.Justification" /> <c>&lt;m:jc></c></item>
 /// </list>
 /// </remarks>
 public partial class ParagraphProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/math", "oMathParaPr"), new("http://schemas.openxmlformats.org/officeDocument/2006/math", "CT_OMathParaPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.m, "oMathParaPr"), new(Ns.m, "CT_OMathParaPr"));
 
-    public ParagraphProperties()
-    {
-    }
+    public ParagraphProperties() { }
 
-    public ParagraphProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ParagraphProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ParagraphProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ParagraphProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ParagraphProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public ParagraphProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Justification.ElementType, static () => new Justification());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Justification.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Justification.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents m:jc. xmlns:m = http://schemas.openxmlformats.org/officeDocument/2006/math</summary>
-    public Justification? Justification
-    {
-        get => GetElement(Justification.ElementType) as Justification;
-        set => SetElement(value, Justification.ElementType);
-    }
+    /// <summary>Represents m:jc</summary>
+    public Justification? Justification { get => GetElement(Justification.ElementType) as Justification; set => SetElement(value, Justification.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ParagraphProperties>(deep);
 }
 
@@ -7806,13 +5786,7 @@ public readonly record struct HorizontalAlignmentValues : IEnumValue, IEnumValue
     private readonly string? _value;
     public HorizontalAlignmentValues(string value) => _value = value;
     HorizontalAlignmentValues IEnumValueFactory<HorizontalAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "left" => true,
-        "center" => true,
-        "right" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "left" or "center" or "right";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "left";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7820,7 +5794,6 @@ public readonly record struct HorizontalAlignmentValues : IEnumValue, IEnumValue
     public static HorizontalAlignmentValues Left => new("left");
     public static HorizontalAlignmentValues Center => new("center");
     public static HorizontalAlignmentValues Right => new("right");
-
 }
 
 public readonly record struct ShapeDelimiterValues : IEnumValue, IEnumValueFactory<ShapeDelimiterValues>
@@ -7828,19 +5801,13 @@ public readonly record struct ShapeDelimiterValues : IEnumValue, IEnumValueFacto
     private readonly string? _value;
     public ShapeDelimiterValues(string value) => _value = value;
     ShapeDelimiterValues IEnumValueFactory<ShapeDelimiterValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "centered" => true,
-        "match" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "centered" or "match";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "centered";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     /// <summary>Centered (Delimiters)</summary>
     public static ShapeDelimiterValues Centered => new("centered");
     public static ShapeDelimiterValues Match => new("match");
-
 }
 
 public readonly record struct FractionTypeValues : IEnumValue, IEnumValueFactory<FractionTypeValues>
@@ -7848,14 +5815,7 @@ public readonly record struct FractionTypeValues : IEnumValue, IEnumValueFactory
     private readonly string? _value;
     public FractionTypeValues(string value) => _value = value;
     FractionTypeValues IEnumValueFactory<FractionTypeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "bar" => true,
-        "skw" => true,
-        "lin" => true,
-        "noBar" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "bar" or "skw" or "lin" or "noBar";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "bar";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7867,7 +5827,6 @@ public readonly record struct FractionTypeValues : IEnumValue, IEnumValueFactory
     public static FractionTypeValues Linear => new("lin");
     /// <summary>No-Bar Fraction (Stack)</summary>
     public static FractionTypeValues NoBar => new("noBar");
-
 }
 
 public readonly record struct LimitLocationValues : IEnumValue, IEnumValueFactory<LimitLocationValues>
@@ -7875,12 +5834,7 @@ public readonly record struct LimitLocationValues : IEnumValue, IEnumValueFactor
     private readonly string? _value;
     public LimitLocationValues(string value) => _value = value;
     LimitLocationValues IEnumValueFactory<LimitLocationValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "undOvr" => true,
-        "subSup" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "undOvr" or "subSup";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "undOvr";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7888,7 +5842,6 @@ public readonly record struct LimitLocationValues : IEnumValue, IEnumValueFactor
     public static LimitLocationValues UnderOver => new("undOvr");
     /// <summary>Subscript-Superscript location. Represents "subSup" in the schema</summary>
     public static LimitLocationValues SubscriptSuperscript => new("subSup");
-
 }
 
 public readonly record struct VerticalJustificationValues : IEnumValue, IEnumValueFactory<VerticalJustificationValues>
@@ -7896,19 +5849,13 @@ public readonly record struct VerticalJustificationValues : IEnumValue, IEnumVal
     private readonly string? _value;
     public VerticalJustificationValues(string value) => _value = value;
     VerticalJustificationValues IEnumValueFactory<VerticalJustificationValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "top" => true,
-        "bot" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "top" or "bot";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "top";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static VerticalJustificationValues Top => new("top");
     /// <summary>Bottom Alignment. Represents "bot" in the schema</summary>
     public static VerticalJustificationValues Bottom => new("bot");
-
 }
 
 public readonly record struct ScriptValues : IEnumValue, IEnumValueFactory<ScriptValues>
@@ -7916,16 +5863,7 @@ public readonly record struct ScriptValues : IEnumValue, IEnumValueFactory<Scrip
     private readonly string? _value;
     public ScriptValues(string value) => _value = value;
     ScriptValues IEnumValueFactory<ScriptValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "roman" => true,
-        "script" => true,
-        "fraktur" => true,
-        "double-struck" => true,
-        "sans-serif" => true,
-        "monospace" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "roman" or "script" or "fraktur" or "double-struck" or "sans-serif" or "monospace";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "roman";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7937,7 +5875,6 @@ public readonly record struct ScriptValues : IEnumValue, IEnumValueFactory<Scrip
     /// <summary>Represents "sans-serif" in the schema</summary>
     public static ScriptValues SansSerif => new("sans-serif");
     public static ScriptValues Monospace => new("monospace");
-
 }
 
 public readonly record struct StyleValues : IEnumValue, IEnumValueFactory<StyleValues>
@@ -7945,14 +5882,7 @@ public readonly record struct StyleValues : IEnumValue, IEnumValueFactory<StyleV
     private readonly string? _value;
     public StyleValues(string value) => _value = value;
     StyleValues IEnumValueFactory<StyleValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "p" => true,
-        "b" => true,
-        "i" => true,
-        "bi" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "p" or "b" or "i" or "bi";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "p";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7964,7 +5894,6 @@ public readonly record struct StyleValues : IEnumValue, IEnumValueFactory<StyleV
     public static StyleValues Italic => new("i");
     /// <summary>Represents "bi" in the schema</summary>
     public static StyleValues BoldItalic => new("bi");
-
 }
 
 public readonly record struct JustificationValues : IEnumValue, IEnumValueFactory<JustificationValues>
@@ -7972,14 +5901,7 @@ public readonly record struct JustificationValues : IEnumValue, IEnumValueFactor
     private readonly string? _value;
     public JustificationValues(string value) => _value = value;
     JustificationValues IEnumValueFactory<JustificationValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "left" => true,
-        "right" => true,
-        "center" => true,
-        "centerGroup" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "left" or "right" or "center" or "centerGroup";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "left";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7990,7 +5912,6 @@ public readonly record struct JustificationValues : IEnumValue, IEnumValueFactor
     public static JustificationValues Center => new("center");
     /// <summary>Centered as Group (Equations)</summary>
     public static JustificationValues CenterGroup => new("centerGroup");
-
 }
 
 public readonly record struct BreakBinaryOperatorValues : IEnumValue, IEnumValueFactory<BreakBinaryOperatorValues>
@@ -7998,20 +5919,13 @@ public readonly record struct BreakBinaryOperatorValues : IEnumValue, IEnumValue
     private readonly string? _value;
     public BreakBinaryOperatorValues(string value) => _value = value;
     BreakBinaryOperatorValues IEnumValueFactory<BreakBinaryOperatorValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "before" => true,
-        "after" => true,
-        "repeat" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "before" or "after" or "repeat";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "before";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static BreakBinaryOperatorValues Before => new("before");
     public static BreakBinaryOperatorValues After => new("after");
     public static BreakBinaryOperatorValues Repeat => new("repeat");
-
 }
 
 public readonly record struct BreakBinarySubtractionValues : IEnumValue, IEnumValueFactory<BreakBinarySubtractionValues>
@@ -8019,13 +5933,7 @@ public readonly record struct BreakBinarySubtractionValues : IEnumValue, IEnumVa
     private readonly string? _value;
     public BreakBinarySubtractionValues(string value) => _value = value;
     BreakBinarySubtractionValues IEnumValueFactory<BreakBinarySubtractionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "--" => true,
-        "-+" => true,
-        "+-" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "--" or "-+" or "+-";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "--";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -8035,7 +5943,6 @@ public readonly record struct BreakBinarySubtractionValues : IEnumValue, IEnumVa
     public static BreakBinarySubtractionValues MinusPlus => new("-+");
     /// <summary>Represents "+-" in the schema</summary>
     public static BreakBinarySubtractionValues PlusMinus => new("+-");
-
 }
 
 public readonly record struct VerticalAlignmentValues : IEnumValue, IEnumValueFactory<VerticalAlignmentValues>
@@ -8043,14 +5950,7 @@ public readonly record struct VerticalAlignmentValues : IEnumValue, IEnumValueFa
     private readonly string? _value;
     public VerticalAlignmentValues(string value) => _value = value;
     VerticalAlignmentValues IEnumValueFactory<VerticalAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "top" => true,
-        "center" => true,
-        "bottom" => true,
-        "bot" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "top" or "center" or "bottom" or "bot";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "top";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -8060,7 +5960,6 @@ public readonly record struct VerticalAlignmentValues : IEnumValue, IEnumValueFa
     public static VerticalAlignmentValues Bottom => new("bottom");
     /// <summary>Bottom Alignment</summary>
     public static VerticalAlignmentValues Bot => new("bot");
-
 }
 
 public readonly record struct BooleanValues : IEnumValue, IEnumValueFactory<BooleanValues>
@@ -8068,16 +5967,7 @@ public readonly record struct BooleanValues : IEnumValue, IEnumValueFactory<Bool
     private readonly string? _value;
     public BooleanValues(string value) => _value = value;
     BooleanValues IEnumValueFactory<BooleanValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "true" => true,
-        "false" => true,
-        "on" => true,
-        "off" => true,
-        "0" => true,
-        "1" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "true" or "false" or "on" or "off" or "0" or "1";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "true";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -8089,5 +5979,4 @@ public readonly record struct BooleanValues : IEnumValue, IEnumValueFactory<Bool
     public static BooleanValues Zero => new("0");
     /// <summary>Represents "1" in the schema</summary>
     public static BooleanValues One => new("1");
-
 }

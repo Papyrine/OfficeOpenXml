@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,138 +16,73 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.MetaAttributes;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ma:DummyContentTypeElement.</summary>
+file static class Ns
+{
+    public const string ma = "http://schemas.microsoft.com/office/2006/metadata/properties/metaAttributes";
+}
+
+/// <summary>The ma:DummyContentTypeElement element.</summary>
 public partial class Dummy : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/metadata/properties/metaAttributes", "DummyContentTypeElement"), new("http://schemas.microsoft.com/office/2006/metadata/properties/metaAttributes", "CT_Dummy"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ma, "DummyContentTypeElement"), new(Ns.ma, "CT_Dummy"));
 
-    public StringValue? Decimals
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Decimals { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Default
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Default { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? DisplayName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? DisplayName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? FieldsID
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FieldsID { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Format
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Format { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Hidden
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Hidden { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public Int32Value? Index
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Index { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    public StringValue? InternalName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? InternalName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public Int32Value? LCID
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? LCID { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    public StringValue? List
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? List { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Percentage
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Percentage { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ReadOnly
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ReadOnly { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? RequiredMultiChoice
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? RequiredMultiChoice { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public EnumValue<TrueOnlyValues>? Root
-    {
-        get => GetAttribute<EnumValue<TrueOnlyValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<TrueOnlyValues>? Root { get => GetAttribute<EnumValue<TrueOnlyValues>>(); set => SetAttribute(value); }
 
-    public StringValue? ShowField
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ShowField { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Web
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Web { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Dummy>()
-            .AddAttribute("decimals", _ => _.Decimals)
-            .AddAttribute("default", _ => _.Default)
-            .AddAttribute("description", _ => _.Description)
-            .AddAttribute("displayName", _ => _.DisplayName)
-            .AddAttribute("fieldsID", _ => _.FieldsID)
-            .AddAttribute("format", _ => _.Format)
-            .AddAttribute("hidden", _ => _.Hidden)
-            .AddAttribute("index", _ => _.Index, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L) }))
-            .AddAttribute("internalName", _ => _.InternalName)
-            .AddAttribute("LCID", _ => _.LCID)
-            .AddAttribute("list", _ => _.List)
-            .AddAttribute("percentage", _ => _.Percentage)
-            .AddAttribute("readOnly", _ => _.ReadOnly)
-            .AddAttribute("requiredMultiChoice", _ => _.RequiredMultiChoice)
-            .AddAttribute("root", _ => _.Root)
-            .AddAttribute("showField", _ => _.ShowField)
-            .AddAttribute("web", _ => _.Web, _ => _.AddValidator(new StringValidator() { Pattern = ("[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}") }));
+        builder.AddAttribute<StringValue>("decimals", nameof(Decimals));
+        builder.AddAttribute<StringValue>("default", nameof(Default));
+        builder.AddAttribute<StringValue>("description", nameof(Description));
+        builder.AddAttribute<StringValue>("displayName", nameof(DisplayName));
+        builder.AddAttribute<StringValue>("fieldsID", nameof(FieldsID));
+        builder.AddAttribute<StringValue>("format", nameof(Format));
+        builder.AddAttribute<StringValue>("hidden", nameof(Hidden));
+        builder.AddAttribute<Int32Value>("index", nameof(Index), new NumberValidator() { MinInclusive = (0L) });
+        builder.AddAttribute<StringValue>("internalName", nameof(InternalName));
+        builder.AddAttribute<Int32Value>("LCID", nameof(LCID));
+        builder.AddAttribute<StringValue>("list", nameof(List));
+        builder.AddAttribute<StringValue>("percentage", nameof(Percentage));
+        builder.AddAttribute<StringValue>("readOnly", nameof(ReadOnly));
+        builder.AddAttribute<StringValue>("requiredMultiChoice", nameof(RequiredMultiChoice));
+        builder.AddAttribute<EnumValue<TrueOnlyValues>>("root", nameof(Root));
+        builder.AddAttribute<StringValue>("showField", nameof(ShowField));
+        builder.AddAttribute<StringValue>("web", nameof(Web), new StringValidator() { Pattern = ("[0-9a-fA-F]{8}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{4}\\-[0-9a-fA-F]{12}") });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Dummy>(deep);
 }
 
@@ -154,14 +91,9 @@ public readonly record struct TrueOnlyValues : IEnumValue, IEnumValueFactory<Tru
     private readonly string? _value;
     public TrueOnlyValues(string value) => _value = value;
     TrueOnlyValues IEnumValueFactory<TrueOnlyValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "true" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "true";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "true";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static TrueOnlyValues True => new("true");
-
 }

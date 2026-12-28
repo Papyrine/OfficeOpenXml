@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,9 +16,14 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Excel.CalcFeatures;
 
+file static class Ns
+{
+    public const string xcalcf = "http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xcalcf:calcFeatures.</para>
+/// <para>The xcalcf:calcFeatures element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -26,23 +33,15 @@ namespace OfficeOpenXml.Office2019.Excel.CalcFeatures;
 /// </remarks>
 public partial class CalcFeatures : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "calcFeatures"), new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "CT_CalcFeatures"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xcalcf, "calcFeatures"), new(Ns.xcalcf, "CT_CalcFeatures"));
 
-    public CalcFeatures()
-    {
-    }
+    public CalcFeatures() { }
 
-    public CalcFeatures(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CalcFeatures(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CalcFeatures(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CalcFeatures(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CalcFeatures(string outerXml) : base(outerXml)
-    {
-    }
+    public CalcFeatures(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -50,40 +49,31 @@ public partial class CalcFeatures : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(CalcFeature.ElementType, static () => new CalcFeature());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(CalcFeature.ElementType, 1, 0, version: FileFormatVersions.Office2019)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(CalcFeature.ElementType, 1, 0, version: FileFormatVersions.Office2019)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CalcFeatures>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xcalcf:feature.</para>
+/// <para>The xcalcf:feature element.</para>
 /// </summary>
 public partial class CalcFeature : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "feature"), new("http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures", "CT_CalcFeature"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xcalcf, "feature"), new(Ns.xcalcf, "CT_CalcFeature"));
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddElement<CalcFeature>()
-            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("name", nameof(Name), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CalcFeature>(deep);
 }

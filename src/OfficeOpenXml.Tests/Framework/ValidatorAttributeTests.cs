@@ -49,40 +49,37 @@ public class ValidatorAttributeTests
     {
         public StringValue? Val { get; set; }
 
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.AddElement<NoValidatorsElement>()
-            .AddAttribute("val", _ => _.Val);
+        internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.AddAttribute<StringValue>("val", nameof(Val));
     }
 
     class ContainsRequiredValidator : BaseElement
     {
         public StringValue? Val { get; set; }
 
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.AddElement<NoValidatorsElement>()
-            .AddAttribute("val", _ => _.Val, a =>
-            {
-                a.AddValidator(new RequiredValidator());
-            });
+        internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.AddAttribute<StringValue>("val", nameof(Val), a =>
+        {
+            a.AddValidator(new RequiredValidator());
+        });
     }
 
     class JustUnionValidator : BaseElement
     {
         public StringValue? Val { get; set; }
 
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.AddElement<NoValidatorsElement>()
-            .AddAttribute("val", _ => _.Val, a =>
+        internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.AddAttribute<StringValue>("val", nameof(Val), a =>
+        {
+            a.AddUnion(aa =>
             {
-                a.AddUnion(aa =>
+                aa.AddValidator(new StringValidator
                 {
-                    aa.AddValidator(new StringValidator
-                    {
-                        IsId = true
-                    });
-                    aa.AddValidator(new StringValidator
-                    {
-                        IsNcName = true
-                    });
+                    IsId = true
+                });
+                aa.AddValidator(new StringValidator
+                {
+                    IsNcName = true
                 });
             });
+        });
     }
 
     class BaseElement : OpenXmlElement

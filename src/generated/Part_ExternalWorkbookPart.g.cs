@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the ExternalWorkbookPart
-/// </summary>
 public partial class ExternalWorkbookPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,19 +20,11 @@ public partial class ExternalWorkbookPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/externalLink";
     private OfficeOpenXml.Spreadsheet.ExternalLink? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the ExternalWorkbookPart OpenXmlType
-    /// </summary>
-    internal ExternalWorkbookPart()
-    {
-    }
+    internal ExternalWorkbookPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Spreadsheet.ExternalLink? ExternalLink
     {
         get
@@ -55,32 +44,18 @@ public partial class ExternalWorkbookPart : OpenXmlPart,
         }
     }
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Spreadsheet.ExternalLink;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Spreadsheet.ExternalLink; }
 
     internal override OpenXmlPartRootElement? PartRootElement => ExternalLink;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "externalReference";
         string ITargetFeature.Path => "externalReferences";
     }
-
 }

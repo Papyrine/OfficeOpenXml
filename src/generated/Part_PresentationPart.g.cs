@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the PresentationPart
-/// </summary>
 public partial class PresentationPart : OpenXmlPart,
     ISupportedRelationship<CustomXmlPart>,
     ISupportedRelationship<FontPart>
@@ -23,61 +20,25 @@ public partial class PresentationPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument";
     private OfficeOpenXml.Presentation.Presentation? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the PresentationPart OpenXmlType
-    /// </summary>
-    internal PresentationPart()
-    {
-    }
+    internal PresentationPart() { }
 
-    /// <summary>
-    /// Gets the CommentAuthorsPart of the PresentationPart
-    /// </summary>
     public CommentAuthorsPart? CommentAuthorsPart => GetSubPartOfType<CommentAuthorsPart>();
 
-    /// <summary>
-    /// Gets the CustomXmlParts of the PresentationPart
-    /// </summary>
     public IEnumerable<CustomXmlPart> CustomXmlParts => GetPartsOfType<CustomXmlPart>();
 
-    /// <summary>
-    /// Gets the FontParts of the PresentationPart
-    /// </summary>
     public IEnumerable<FontPart> FontParts => GetPartsOfType<FontPart>();
 
-    /// <summary>
-    /// Gets the HandoutMasterPart of the PresentationPart
-    /// </summary>
     public HandoutMasterPart? HandoutMasterPart => GetSubPartOfType<HandoutMasterPart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Presentation.Presentation; }
 
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Presentation.Presentation;
-        }
-    }
-
-    /// <summary>
-    /// Gets the LegacyDiagramTextInfoPart of the PresentationPart
-    /// </summary>
     public LegacyDiagramTextInfoPart? LegacyDiagramTextInfoPart => GetSubPartOfType<LegacyDiagramTextInfoPart>();
 
-    /// <summary>
-    /// Gets the NotesMasterPart of the PresentationPart
-    /// </summary>
     public NotesMasterPart? NotesMasterPart => GetSubPartOfType<NotesMasterPart>();
 
     internal override OpenXmlPartRootElement? PartRootElement => Presentation;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Presentation.Presentation? Presentation
     {
         get
@@ -97,62 +58,30 @@ public partial class PresentationPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the PresentationPropertiesPart of the PresentationPart
-    /// </summary>
     public PresentationPropertiesPart? PresentationPropertiesPart => GetSubPartOfType<PresentationPropertiesPart>();
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets the SlideMasterParts of the PresentationPart
-    /// </summary>
     public IEnumerable<SlideMasterPart> SlideMasterParts => GetPartsOfType<SlideMasterPart>();
 
-    /// <summary>
-    /// Gets the SlideParts of the PresentationPart
-    /// </summary>
     public IEnumerable<SlidePart> SlideParts => GetPartsOfType<SlidePart>();
 
-    /// <summary>
-    /// Gets the TableStylesPart of the PresentationPart
-    /// </summary>
     public TableStylesPart? TableStylesPart => GetSubPartOfType<TableStylesPart>();
 
-    /// <summary>
-    /// Gets the ThemePart of the PresentationPart
-    /// </summary>
     public ThemePart? ThemePart => GetSubPartOfType<ThemePart>();
 
-    /// <summary>
-    /// Gets the UserDefinedTagsPart of the PresentationPart
-    /// </summary>
     public UserDefinedTagsPart? UserDefinedTagsPart => GetSubPartOfType<UserDefinedTagsPart>();
 
-    /// <summary>
-    /// Gets the VbaProjectPart of the PresentationPart
-    /// </summary>
     public VbaProjectPart? VbaProjectPart => GetSubPartOfType<VbaProjectPart>();
 
-    /// <summary>
-    /// Gets the ViewPropertiesPart of the PresentationPart
-    /// </summary>
     public ViewPropertiesPart? ViewPropertiesPart => GetSubPartOfType<ViewPropertiesPart>();
 
-    /// <summary>
-    /// Gets the authorsPart of the PresentationPart
-    /// </summary>
     public PowerPointAuthorsPart? authorsPart => GetSubPartOfType<PowerPointAuthorsPart>();
 
-    /// <summary>
-    /// Gets the commentParts of the PresentationPart
-    /// </summary>
     public IEnumerable<PowerPointCommentPart> commentParts => GetPartsOfType<PowerPointCommentPart>();
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -180,5 +109,4 @@ public partial class PresentationPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

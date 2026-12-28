@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the SlideCommentsPart
-/// </summary>
 public partial class SlideCommentsPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,16 +20,9 @@ public partial class SlideCommentsPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments";
     private OfficeOpenXml.Presentation.CommentList? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the SlideCommentsPart OpenXmlType
-    /// </summary>
-    internal SlideCommentsPart()
-    {
-    }
+    internal SlideCommentsPart() { }
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Presentation.CommentList? CommentList
     {
         get
@@ -52,35 +42,20 @@ public partial class SlideCommentsPart : OpenXmlPart,
         }
     }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Presentation.CommentList;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Presentation.CommentList; }
 
     internal override OpenXmlPartRootElement? PartRootElement => CommentList;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "comment";
         string ITargetFeature.Path => "../comments";
     }
-
 }

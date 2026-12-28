@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,9 +16,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo;
 
+file static class Ns
+{
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
+    public const string xxpvi = "http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxpvi:cacheVersionInfo.</para>
+/// <para>The xxpvi:cacheVersionInfo element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -27,23 +35,15 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo;
 /// </remarks>
 public partial class CacheVersionInfo : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo", "cacheVersionInfo"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo", "CT_CacheVersionInfo"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxpvi, "cacheVersionInfo"), new(Ns.xxpvi, "CT_CacheVersionInfo"));
 
-    public CacheVersionInfo()
-    {
-    }
+    public CacheVersionInfo() { }
 
-    public CacheVersionInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CacheVersionInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CacheVersionInfo(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CacheVersionInfo(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CacheVersionInfo(string outerXml) : base(outerXml)
-    {
-    }
+    public CacheVersionInfo(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -52,20 +52,17 @@ public partial class CacheVersionInfo : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(RequiredFeatureXsdstring.ElementType, static () => new RequiredFeatureXsdstring());
         builder.AddChild(LastRefreshFeatureXsdstring.ElementType, static () => new LastRefreshFeatureXsdstring());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RequiredFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(LastRefreshFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RequiredFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
+            Particle.Element(LastRefreshFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CacheVersionInfo>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxpvi:pivotVersionInfo.</para>
+/// <para>The xxpvi:pivotVersionInfo element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -76,23 +73,15 @@ public partial class CacheVersionInfo : OpenXmlCompositeElement
 /// </remarks>
 public partial class PivotVersionInfo : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo", "pivotVersionInfo"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo", "CT_PivotVersionInfo"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxpvi, "pivotVersionInfo"), new(Ns.xxpvi, "CT_PivotVersionInfo"));
 
-    public PivotVersionInfo()
-    {
-    }
+    public PivotVersionInfo() { }
 
-    public PivotVersionInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PivotVersionInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PivotVersionInfo(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PivotVersionInfo(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PivotVersionInfo(string outerXml) : base(outerXml)
-    {
-    }
+    public PivotVersionInfo(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -101,32 +90,25 @@ public partial class PivotVersionInfo : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(RequiredFeatureXsdstring.ElementType, static () => new RequiredFeatureXsdstring());
         builder.AddChild(LastUpdateFeatureXsdstring.ElementType, static () => new LastUpdateFeatureXsdstring());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RequiredFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(LastUpdateFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RequiredFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
+            Particle.Element(LastUpdateFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PivotVersionInfo>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxpvi:requiredFeature.</para>
+/// <para>The xxpvi:requiredFeature element.</para>
 /// </summary>
 public partial class RequiredFeatureXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo", "requiredFeature"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxpvi, "requiredFeature"), new(Ns.xsd, "string"));
 
-    public RequiredFeatureXsdstring()
-    {
-    }
+    public RequiredFeatureXsdstring() { }
 
-    public RequiredFeatureXsdstring(string text) : base(text)
-    {
-    }
+    public RequiredFeatureXsdstring(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -140,25 +122,20 @@ public partial class RequiredFeatureXsdstring : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Microsoft365;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RequiredFeatureXsdstring>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxpvi:lastRefreshFeature.</para>
+/// <para>The xxpvi:lastRefreshFeature element.</para>
 /// </summary>
 public partial class LastRefreshFeatureXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo", "lastRefreshFeature"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxpvi, "lastRefreshFeature"), new(Ns.xsd, "string"));
 
-    public LastRefreshFeatureXsdstring()
-    {
-    }
+    public LastRefreshFeatureXsdstring() { }
 
-    public LastRefreshFeatureXsdstring(string text) : base(text)
-    {
-    }
+    public LastRefreshFeatureXsdstring(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -172,25 +149,20 @@ public partial class LastRefreshFeatureXsdstring : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Microsoft365;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LastRefreshFeatureXsdstring>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxpvi:lastUpdateFeature.</para>
+/// <para>The xxpvi:lastUpdateFeature element.</para>
 /// </summary>
 public partial class LastUpdateFeatureXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo", "lastUpdateFeature"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxpvi, "lastUpdateFeature"), new(Ns.xsd, "string"));
 
-    public LastUpdateFeatureXsdstring()
-    {
-    }
+    public LastUpdateFeatureXsdstring() { }
 
-    public LastUpdateFeatureXsdstring(string text) : base(text)
-    {
-    }
+    public LastUpdateFeatureXsdstring(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -204,6 +176,5 @@ public partial class LastUpdateFeatureXsdstring : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Microsoft365;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LastUpdateFeatureXsdstring>(deep);
 }

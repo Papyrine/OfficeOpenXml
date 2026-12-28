@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,31 +16,30 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Presentation;
 
+file static class Ns
+{
+    public const string p184 = "http://schemas.microsoft.com/office/powerpoint/2018/4/main";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p184:classification.</para>
+/// <para>The p184:classification element.</para>
 /// </summary>
 public partial class ClassificationOutcome : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2018/4/main", "classification"), new("http://schemas.microsoft.com/office/powerpoint/2018/4/main", "CT_ClassificationOutcome"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p184, "classification"), new(Ns.p184, "CT_ClassificationOutcome"));
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public EnumValue<ClassificationOutcomeType>? Val
-    {
-        get => GetAttribute<EnumValue<ClassificationOutcomeType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ClassificationOutcomeType>? Val { get => GetAttribute<EnumValue<ClassificationOutcomeType>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddElement<ClassificationOutcome>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<ClassificationOutcomeType>>("val", nameof(Val), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ClassificationOutcome>(deep);
 }
 
@@ -47,14 +48,7 @@ public readonly record struct ClassificationOutcomeType : IEnumValue, IEnumValue
     private readonly string? _value;
     public ClassificationOutcomeType(string value) => _value = value;
     ClassificationOutcomeType IEnumValueFactory<ClassificationOutcomeType>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "hdr" => true,
-        "ftr" => true,
-        "watermark" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "hdr" or "ftr" or "watermark";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2019;
@@ -62,5 +56,4 @@ public readonly record struct ClassificationOutcomeType : IEnumValue, IEnumValue
     public static ClassificationOutcomeType Hdr => new("hdr");
     public static ClassificationOutcomeType Ftr => new("ftr");
     public static ClassificationOutcomeType Watermark => new("watermark");
-
 }

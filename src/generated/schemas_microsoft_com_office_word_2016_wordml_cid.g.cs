@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,9 +16,14 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Word.Cid;
 
+file static class Ns
+{
+    public const string w16cid = "http://schemas.microsoft.com/office/word/2016/wordml/cid";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w16cid:commentsIds.</para>
+/// <para>The w16cid:commentsIds element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -26,23 +33,15 @@ namespace OfficeOpenXml.Office2019.Word.Cid;
 /// </remarks>
 public partial class CommentsIds : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "commentsIds"), new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "CT_CommentsIds"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w16cid, "commentsIds"), new(Ns.w16cid, "CT_CommentsIds"));
 
-    public CommentsIds()
-    {
-    }
+    public CommentsIds() { }
 
-    public CommentsIds(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CommentsIds(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CommentsIds(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CommentsIds(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CommentsIds(string outerXml) : base(outerXml)
-    {
-    }
+    public CommentsIds(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -50,89 +49,64 @@ public partial class CommentsIds : OpenXmlPartRootElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(CommentId.ElementType, static () => new CommentId());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(CommentId.ElementType, 0, 0, version: FileFormatVersions.Office2019)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(CommentId.ElementType, 0, 0, version: FileFormatVersions.Office2019)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentsIds>(deep);
 
-    internal CommentsIds(WordprocessingCommentsIdsPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal CommentsIds(WordprocessingCommentsIdsPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the WordprocessingCommentsIdsPart
-    /// </summary>
+    /// <summary>Loads the DOM from the WordprocessingCommentsIdsPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(WordprocessingCommentsIdsPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the WordprocessingCommentsIdsPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the WordprocessingCommentsIdsPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(WordprocessingCommentsIdsPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the WordprocessingCommentsIdsPart associated with this element.
-    /// </summary>
-    public WordprocessingCommentsIdsPart? WordprocessingCommentsIdsPart
-    {
-        get => OpenXmlPart as WordprocessingCommentsIdsPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the WordprocessingCommentsIdsPart associated with this element.</summary>
+    public WordprocessingCommentsIdsPart? WordprocessingCommentsIdsPart { get => OpenXmlPart as WordprocessingCommentsIdsPart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w16cid:commentId.</para>
+/// <para>The w16cid:commentId element.</para>
 /// </summary>
 public partial class CommentId : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "commentId"), new("http://schemas.microsoft.com/office/word/2016/wordml/cid", "CT_CommentId"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w16cid, "commentId"), new(Ns.w16cid, "CT_CommentId"));
 
-    /// <summary>Only available in Office 2019 and later. Represents w16cid:paraId in the schema: xmlns:w16cid=http://schemas.microsoft.com/office/word/2016/wordml/cid</summary>
-    public HexBinaryValue? ParaId
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2019 and later. Represents w16cid:paraId in the schema</summary>
+    public HexBinaryValue? ParaId { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
-    /// <summary>Only available in Office 2019 and later. Represents w16cid:durableId in the schema: xmlns:w16cid=http://schemas.microsoft.com/office/word/2016/wordml/cid</summary>
-    public HexBinaryValue? DurableId
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2019 and later. Represents w16cid:durableId in the schema</summary>
+    public HexBinaryValue? DurableId { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddElement<CommentId>()
-            .AddAttribute("w16cid:paraId", _ => _.ParaId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2019));
-                _.AddValidator(new StringValidator() { Length = (4L) });
-            })
-            .AddAttribute("w16cid:durableId", _ => _.DurableId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2019));
-                _.AddValidator(new StringValidator() { Length = (4L) });
-            });
+        builder.AddAttribute<HexBinaryValue>("w16cid:paraId", nameof(ParaId), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2019));
+            _.AddValidator(new StringValidator() { Length = (4L) });
+        });
+        builder.AddAttribute<HexBinaryValue>("w16cid:durableId", nameof(DurableId), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2019));
+            _.AddValidator(new StringValidator() { Length = (4L) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentId>(deep);
 }

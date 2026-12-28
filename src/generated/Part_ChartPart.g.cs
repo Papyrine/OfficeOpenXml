@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the ChartPart
-/// </summary>
 public partial class ChartPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<EmbeddedPackagePart>,
@@ -25,26 +22,13 @@ public partial class ChartPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/chart";
     private OfficeOpenXml.Drawing.Charts.ChartSpace? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the ChartPart OpenXmlType
-    /// </summary>
-    internal ChartPart()
-    {
-    }
+    internal ChartPart() { }
 
-    /// <summary>
-    /// Gets the ChartColorStyleParts of the ChartPart
-    /// </summary>
     public IEnumerable<ChartColorStylePart> ChartColorStyleParts => GetPartsOfType<ChartColorStylePart>();
 
-    /// <summary>
-    /// Gets the ChartDrawingPart of the ChartPart
-    /// </summary>
     public ChartDrawingPart? ChartDrawingPart => GetSubPartOfType<ChartDrawingPart>();
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Drawing.Charts.ChartSpace? ChartSpace
     {
         get
@@ -64,50 +48,24 @@ public partial class ChartPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the ChartStyleParts of the ChartPart
-    /// </summary>
     public IEnumerable<ChartStylePart> ChartStyleParts => GetPartsOfType<ChartStylePart>();
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the EmbeddedPackagePart of the ChartPart
-    /// </summary>
     public EmbeddedPackagePart? EmbeddedPackagePart => GetSubPartOfType<EmbeddedPackagePart>();
 
-    /// <summary>
-    /// Gets the ImageParts of the ChartPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Drawing.Charts.ChartSpace;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Drawing.Charts.ChartSpace; }
 
     internal override OpenXmlPartRootElement? PartRootElement => ChartSpace;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets the ThemeOverridePart of the ChartPart
-    /// </summary>
     public ThemeOverridePart? ThemeOverridePart => GetSubPartOfType<ThemeOverridePart>();
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -125,5 +83,4 @@ public partial class ChartPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

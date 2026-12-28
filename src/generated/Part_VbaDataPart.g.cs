@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the VbaDataPart
-/// </summary>
 public partial class VbaDataPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,37 +20,17 @@ public partial class VbaDataPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/wordVbaData";
     private OfficeOpenXml.Office.Word.VbaSuppData? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the VbaDataPart OpenXmlType
-    /// </summary>
-    internal VbaDataPart()
-    {
-    }
+    internal VbaDataPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office.Word.VbaSuppData;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office.Word.VbaSuppData; }
 
     internal override OpenXmlPartRootElement? PartRootElement => VbaSuppData;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office.Word.VbaSuppData? VbaSuppData
     {
         get
@@ -72,14 +49,12 @@ public partial class VbaDataPart : OpenXmlPart,
             SetDomTree(value);
         }
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "vbaData";
     }
-
 }

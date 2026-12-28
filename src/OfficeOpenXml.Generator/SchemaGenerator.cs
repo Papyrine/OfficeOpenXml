@@ -20,6 +20,10 @@ public static class SchemaGenerator
 
         writer.WriteFileHeader();
 
+        // The header turns off all warnings. With this one, a cref that doesn't find its class fails a Release build
+        writer.WriteLine("#pragma warning restore CS1574");
+        writer.WriteLine();
+
         if (writer.GetDataModelSyntax(openXml, namespaces))
         {
             context.AddSource(GetPath(namespaces.TargetNamespace) + ".g.cs", sw.ToString());

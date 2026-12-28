@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the SlicersPart
-/// </summary>
 public partial class SlicersPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,37 +20,17 @@ public partial class SlicersPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2007/relationships/slicer";
     private OfficeOpenXml.Office2010.Excel.Slicers? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the SlicersPart OpenXmlType
-    /// </summary>
-    internal SlicersPart()
-    {
-    }
+    internal SlicersPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2010.Excel.Slicers;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2010.Excel.Slicers; }
 
     internal override OpenXmlPartRootElement? PartRootElement => Slicers;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2010.Excel.Slicers? Slicers
     {
         get
@@ -77,15 +54,13 @@ public partial class SlicersPart : OpenXmlPart,
     {
         return version.AtLeast(FileFormatVersions.Office2010);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "slicer";
         string ITargetFeature.Path => "../slicers";
     }
-
 }

@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,34 +16,33 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Drawing.LegacyCompatibility;
 
+file static class Ns
+{
+    public const string comp = "http://schemas.openxmlformats.org/drawingml/2006/compatibility";
+}
+
 /// <summary>
 /// <para>Legacy Drawing Object.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is comp:legacyDrawing.</para>
+/// <para>The comp:legacyDrawing element.</para>
 /// </summary>
 public partial class LegacyDrawing : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/compatibility", "legacyDrawing"), new("http://schemas.openxmlformats.org/drawingml/2006/compatibility", "CT_Compat"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.comp, "legacyDrawing"), new(Ns.comp, "CT_Compat"));
 
     /// <summary>Represents spid in the schema</summary>
-    public StringValue? ShapeId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ShapeId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<LegacyDrawing>()
-            .AddAttribute("spid", _ => _.ShapeId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+        builder.AddAttribute<StringValue>("spid", nameof(ShapeId), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("comp:spid"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LegacyDrawing>(deep);
 }

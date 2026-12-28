@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the FooterPart
-/// </summary>
 public partial class FooterPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<AlternativeFormatImportPart>,
@@ -28,74 +25,33 @@ public partial class FooterPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer";
     private OfficeOpenXml.Wordprocessing.Footer? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the FooterPart OpenXmlType
-    /// </summary>
-    internal FooterPart()
-    {
-    }
+    internal FooterPart() { }
 
-    /// <summary>
-    /// Gets the AlternativeFormatImportParts of the FooterPart
-    /// </summary>
     public IEnumerable<AlternativeFormatImportPart> AlternativeFormatImportParts => GetPartsOfType<AlternativeFormatImportPart>();
 
-    /// <summary>
-    /// Gets the ChartParts of the FooterPart
-    /// </summary>
     public IEnumerable<ChartPart> ChartParts => GetPartsOfType<ChartPart>();
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the DiagramColorsParts of the FooterPart
-    /// </summary>
     public IEnumerable<DiagramColorsPart> DiagramColorsParts => GetPartsOfType<DiagramColorsPart>();
 
-    /// <summary>
-    /// Gets the DiagramDataParts of the FooterPart
-    /// </summary>
     public IEnumerable<DiagramDataPart> DiagramDataParts => GetPartsOfType<DiagramDataPart>();
 
-    /// <summary>
-    /// Gets the DiagramLayoutDefinitionParts of the FooterPart
-    /// </summary>
     public IEnumerable<DiagramLayoutDefinitionPart> DiagramLayoutDefinitionParts => GetPartsOfType<DiagramLayoutDefinitionPart>();
 
-    /// <summary>
-    /// Gets the DiagramPersistLayoutParts of the FooterPart
-    /// </summary>
     public IEnumerable<DiagramPersistLayoutPart> DiagramPersistLayoutParts => GetPartsOfType<DiagramPersistLayoutPart>();
 
-    /// <summary>
-    /// Gets the DiagramStyleParts of the FooterPart
-    /// </summary>
     public IEnumerable<DiagramStylePart> DiagramStyleParts => GetPartsOfType<DiagramStylePart>();
 
-    /// <summary>
-    /// Gets the EmbeddedControlPersistenceParts of the FooterPart
-    /// </summary>
     public IEnumerable<EmbeddedControlPersistencePart> EmbeddedControlPersistenceParts => GetPartsOfType<EmbeddedControlPersistencePart>();
 
-    /// <summary>
-    /// Gets the EmbeddedObjectParts of the FooterPart
-    /// </summary>
     public IEnumerable<EmbeddedObjectPart> EmbeddedObjectParts => GetPartsOfType<EmbeddedObjectPart>();
 
-    /// <summary>
-    /// Gets the EmbeddedPackageParts of the FooterPart
-    /// </summary>
     public IEnumerable<EmbeddedPackagePart> EmbeddedPackageParts => GetPartsOfType<EmbeddedPackagePart>();
 
-    /// <summary>
-    /// Gets the ExtendedChartParts of the FooterPart
-    /// </summary>
     public IEnumerable<ExtendedChartPart> ExtendedChartParts => GetPartsOfType<ExtendedChartPart>();
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Wordprocessing.Footer? Footer
     {
         get
@@ -115,37 +71,17 @@ public partial class FooterPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the ImageParts of the FooterPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Wordprocessing.Footer; }
 
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Wordprocessing.Footer;
-        }
-    }
-
-    /// <summary>
-    /// Gets the Model3DReferenceRelationshipParts of the FooterPart
-    /// </summary>
     public IEnumerable<Model3DReferenceRelationshipPart> Model3DReferenceRelationshipParts => GetPartsOfType<Model3DReferenceRelationshipPart>();
 
     internal override OpenXmlPartRootElement? PartRootElement => Footer;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Adds a VideoReferenceRelationship to the FooterPart
-    /// </summary>
+    /// <summary>Adds a VideoReferenceRelationship to the FooterPart</summary>
     /// <param name="mediaDataPart">The part type of the VideoReferenceRelationship</param>
     /// <return>The newly added part</return>
     public VideoReferenceRelationship AddVideoReferenceRelationship(MediaDataPart mediaDataPart)
@@ -153,9 +89,7 @@ public partial class FooterPart : OpenXmlPart,
         return AddDataPartReferenceRelationship<VideoReferenceRelationship>(mediaDataPart);
     }
 
-    /// <summary>
-    /// Adds a VideoReferenceRelationship to the FooterPart
-    /// </summary>
+    /// <summary>Adds a VideoReferenceRelationship to the FooterPart</summary>
     /// <param name="mediaDataPart">The part type of the VideoReferenceRelationship</param>
     /// <param name="id">The relationship id</param>
     /// <return>The newly added part</return>
@@ -163,10 +97,9 @@ public partial class FooterPart : OpenXmlPart,
     {
         return AddDataPartReferenceRelationship<VideoReferenceRelationship>(mediaDataPart, id);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature, IKnownDataPartFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -191,5 +124,4 @@ public partial class FooterPart : OpenXmlPart,
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
         bool IKnownDataPartFeature.IsKnown(string relationshipId) => relationshipId is VideoReferenceRelationship.RelationshipTypeConst;
     }
-
 }

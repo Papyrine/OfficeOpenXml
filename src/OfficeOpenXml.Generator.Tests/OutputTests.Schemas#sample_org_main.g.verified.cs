@@ -7,6 +7,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using Sample.Extra;
@@ -16,59 +18,45 @@ using System.IO.Packaging;
 
 namespace Sample.Main;
 
+file static class Ns
+{
+    public const string s = "http://sample.org/main";
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
+}
+
 /// <summary>
 /// <para>Sample document.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is s:document.</para>
+/// <para>The s:document element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="Sample.Main.Annotation" /> <c>&lt;s:annotation></c></item>
+///   <item><see cref="Main.Annotation" /> <c>&lt;s:annotation></c></item>
 ///   <item><see cref="Note" /> <c>&lt;s:note></c></item>
-///   <item><see cref="Sample.Main.Settings" /> <c>&lt;s:settings></c></item>
-///   <item><see cref="Sample.Extra.Effect" /> <c>&lt;s14:effect></c></item>
-///   <item><see cref="Sample.Main.Text" /> <c>&lt;s:text></c></item>
+///   <item><see cref="Main.Settings" /> <c>&lt;s:settings></c></item>
+///   <item><see cref="Extra.Effect" /> <c>&lt;s14:effect></c></item>
+///   <item><see cref="Main.Text" /> <c>&lt;s:text></c></item>
 /// </list>
 /// </remarks>
 public partial class Document : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://sample.org/main", "document"), new("http://sample.org/main", "CT_Document"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.s, "document"), new(Ns.s, "CT_Document"));
 
-    public Document()
-    {
-    }
+    public Document() { }
 
-    public Document(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Document(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Document(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Document(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Document(string outerXml) : base(outerXml)
-    {
-    }
+    public Document(string outerXml) : base(outerXml) { }
 
-    /// <summary>Represents s:version in the schema: xmlns:s=http://sample.org/main</summary>
-    public StringValue? Version
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents s:version in the schema</summary>
+    public StringValue? Version { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Alignment. Only available in Office 2010 and later</summary>
-    public EnumValue<AlignValues>? Align
-    {
-        get => GetAttribute<EnumValue<AlignValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<AlignValues>? Align { get => GetAttribute<EnumValue<AlignValues>>(); set => SetAttribute(value); }
 
-    public StringValue? Settings
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Settings { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -79,172 +67,116 @@ public partial class Document : OpenXmlPartRootElement
         builder.AddChild(Sample.Main.Settings.ElementType, static () => new Sample.Main.Settings());
         builder.AddChild(Sample.Extra.Effect.ElementType, static () => new Sample.Extra.Effect());
         builder.AddChild(Text.ElementType, static () => new Text());
-        builder.AddElement<Document>()
-            .AddAttribute("s:version", _ => _.Version, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { MaxLength = (10L) });
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\d+"), InitialVersion = (FileFormatVersions.Office2013) });
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2016));
-                _.AddValidator<ListValue<Int32Value>>(new NumberValidator() { Version = (FileFormatVersions.Office2016) });
-            })
-            .AddAttribute("align", _ => _.Align, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<EnumValue<AlignValues>>(EnumValidator.Instance);
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                });
-            })
-            .AddAttribute("settings", _ => _.Settings);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("s:version", nameof(Version), _ =>
         {
-            new ElementParticle(Text.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { MaxLength = (10L) });
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\d+"), InitialVersion = (FileFormatVersions.Office2013) });
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2016));
+            _.AddValidator<ListValue<Int32Value>>(new NumberValidator() { Version = (FileFormatVersions.Office2016) });
+        });
+        builder.AddAttribute<EnumValue<AlignValues>>("align", nameof(Align), _ =>
+        {
+            _.AddUnion(union =>
             {
-                new ElementParticle(Sample.Extra.Effect.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(Sample.Main.Settings.ElementType, 1, 1),
-                new ElementParticle(Note.ElementType, 1, 1),
-                new ElementParticle(Sample.Main.Annotation.ElementType, 1, 1),
-                new AnyParticle(XsdAny.Other, 1, 1)
-            }
-        };
+                union.AddValidator<EnumValue<AlignValues>>(EnumValidator.Instance);
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+            });
+        });
+        builder.AddAttribute<StringValue>("settings", nameof(Settings));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Text.ElementType, 0, 1),
+            Particle.Choice([
+                Particle.Element(Sample.Extra.Effect.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(Sample.Main.Settings.ElementType),
+                Particle.Element(Note.ElementType),
+                Particle.Element(Sample.Main.Annotation.ElementType),
+                Particle.Any(XsdAny.Other)])]);
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("s:version"), 0, 10) { Application = ApplicationType.Word });
     }
 
-    /// <summary>Represents s:text. xmlns:s = http://sample.org/main</summary>
-    public Text? Text
-    {
-        get => GetElement(Text.ElementType) as Text;
-        set => SetElement(value, Text.ElementType);
-    }
+    /// <summary>Represents s:text</summary>
+    public Text? Text { get => GetElement(Text.ElementType) as Text; set => SetElement(value, Text.ElementType); }
 
-    /// <summary>Text effect. Only available in Office 2010 and later. Represents s14:effect. xmlns:s14 = urn:sample-org:extra</summary>
-    public Sample.Extra.Effect? Effect
-    {
-        get => GetElement(Sample.Extra.Effect.ElementType) as Sample.Extra.Effect;
-        set => SetElement(value, Sample.Extra.Effect.ElementType);
-    }
+    /// <summary>Text effect. Only available in Office 2010 and later. Represents s14:effect</summary>
+    public Sample.Extra.Effect? Effect { get => GetElement(Sample.Extra.Effect.ElementType) as Sample.Extra.Effect; set => SetElement(value, Sample.Extra.Effect.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Document>(deep);
 
-    internal Document(MainDocumentPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal Document(MainDocumentPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the MainDocumentPart
-    /// </summary>
+    /// <summary>Loads the DOM from the MainDocumentPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(MainDocumentPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the MainDocumentPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the MainDocumentPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(MainDocumentPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the MainDocumentPart associated with this element.
-    /// </summary>
-    public MainDocumentPart? MainDocumentPart
-    {
-        get => OpenXmlPart as MainDocumentPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the MainDocumentPart associated with this element.</summary>
+    public MainDocumentPart? MainDocumentPart { get => OpenXmlPart as MainDocumentPart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>Sample slide.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is s:slide.</para>
+/// <para>The s:slide element.</para>
 /// </summary>
 public partial class Slide : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://sample.org/main", "slide"), new("http://sample.org/main", "CT_Slide"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.s, "slide"), new(Ns.s, "CT_Slide"));
 
-    public UInt32Value? Id
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Id { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
-    /// <summary>Slide Name. Represents s:name in the schema: xmlns:s=http://sample.org/main</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Slide Name. Represents s:name in the schema</summary>
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents rot in the schema</summary>
-    public Int32Value? Rotation
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Rotation { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    public BooleanValue? SourceLinked
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? SourceLinked { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Slide>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("s:name", _ => _.Name)
-            .AddAttribute("rot", _ => _.Rotation)
-            .AddAttribute("sourceLinked", _ => _.SourceLinked);
+        builder.AddAttribute<UInt32Value>("id", nameof(Id), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("s:name", nameof(Name));
+        builder.AddAttribute<Int32Value>("rot", nameof(Rotation));
+        builder.AddAttribute<BooleanValue>("sourceLinked", nameof(SourceLinked));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Slide>(deep);
 
-    internal Slide(SlidePart ownerPart) : base(ownerPart)
-    {
-    }
+    internal Slide(SlidePart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the SlidePart
-    /// </summary>
+    /// <summary>Loads the DOM from the SlidePart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(SlidePart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the SlidePart.
-    /// </summary>
+    /// <summary>Saves the DOM into the SlidePart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(SlidePart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the SlidePart associated with this element.
-    /// </summary>
-    public SlidePart? SlidePart
-    {
-        get => OpenXmlPart as SlidePart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the SlidePart associated with this element.</summary>
+    public SlidePart? SlidePart { get => OpenXmlPart as SlidePart; internal set => OpenXmlPart = value; }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is s:settings.</summary>
+/// <summary>The s:settings element.</summary>
 public partial class Settings : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://sample.org/main", "settings"), new("http://sample.org/main", "CT_Settings"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.s, "settings"), new(Ns.s, "CT_Settings"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -252,17 +184,16 @@ public partial class Settings : OpenXmlPartRootElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Settings>(deep);
 }
 
 /// <summary>
 /// <para>Sample note.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is s:note.</para>
+/// <para>The s:note element.</para>
 /// </summary>
 public partial class Note : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://sample.org/main", "note"), new("http://sample.org/main", "CT_Note"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.s, "note"), new(Ns.s, "CT_Note"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -270,17 +201,16 @@ public partial class Note : OpenXmlLeafElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Note>(deep);
 }
 
 /// <summary>
 /// <para>Has the name of a method of OpenXmlElement.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is s:annotation.</para>
+/// <para>The s:annotation element.</para>
 /// </summary>
 public partial class Annotation : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://sample.org/main", "annotation"), new("http://sample.org/main", "CT_Annotation"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.s, "annotation"), new(Ns.s, "CT_Annotation"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -288,14 +218,13 @@ public partial class Annotation : OpenXmlLeafElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Annotation>(deep);
 }
 
 /// <summary>Sample base class.</summary>
 public abstract partial class ShapeType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://sample.org/main", "CT_Shape"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.s, "CT_Shape"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -305,19 +234,15 @@ public abstract partial class ShapeType : OpenXmlLeafElement
 
 /// <summary>
 /// <para>Sample text.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is s:text.</para>
+/// <para>The s:text element.</para>
 /// </summary>
 public partial class Text : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://sample.org/main", "text"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.s, "text"), new(Ns.xsd, "string"));
 
-    public Text()
-    {
-    }
+    public Text() { }
 
-    public Text(string text) : base(text)
-    {
-    }
+    public Text(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -330,7 +255,6 @@ public partial class Text : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Text>(deep);
 }
 
@@ -339,15 +263,7 @@ public readonly record struct AlignValues : IEnumValue, IEnumValueFactory<AlignV
     private readonly string? _value;
     public AlignValues(string value) => _value = value;
     AlignValues IEnumValueFactory<AlignValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "far-left" => true,
-        "start" => true,
-        "ctr" => true,
-        "end" => true,
-        "b" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "far-left" or "start" or "ctr" or "end" or "b";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "far-left";
     FileFormatVersions IEnumValue.Version => InternalValue switch
@@ -364,7 +280,6 @@ public readonly record struct AlignValues : IEnumValue, IEnumValueFactory<AlignV
     public static AlignValues End => new("end");
     /// <summary>Represents "b" in the schema</summary>
     public static AlignValues Bottom => new("b");
-
 }
 
 /// <summary>How the document opens</summary>
@@ -373,14 +288,9 @@ public readonly record struct ModeValues : IEnumValue, IEnumValueFactory<ModeVal
     private readonly string? _value;
     public ModeValues(string value) => _value = value;
     ModeValues IEnumValueFactory<ModeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "edit" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "edit";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "edit";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static ModeValues Edit => new("edit");
-
 }

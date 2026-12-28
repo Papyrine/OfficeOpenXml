@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Packaging;
@@ -15,84 +17,54 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Drawing.Animation;
 
+file static class Ns
+{
+    public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    public const string aanim = "http://schemas.microsoft.com/office/drawing/2018/animation";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is aanim:animPr.</para>
+/// <para>The aanim:animPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Animation.OfficeArtExtensionList" /> <c>&lt;aanim:extLst></c></item>
+///   <item><see cref="Office2019.Drawing.Animation.OfficeArtExtensionList" /> <c>&lt;aanim:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class AnimationProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/animation", "animPr"), new("http://schemas.microsoft.com/office/drawing/2018/animation", "CT_AnimationProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.aanim, "animPr"), new(Ns.aanim, "CT_AnimationProperties"));
 
-    public AnimationProperties()
-    {
-    }
+    public AnimationProperties() { }
 
-    public AnimationProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public AnimationProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public AnimationProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public AnimationProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public AnimationProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public AnimationProperties(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? Length
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Length { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? Count
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Count { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public BooleanValue? Auto
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Auto { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? Offset
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Offset { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? St
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? St { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? End
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? End { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -100,41 +72,33 @@ public partial class AnimationProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
-        builder.AddElement<AnimationProperties>()
-            .AddAttribute("name", _ => _.Name)
-            .AddAttribute("length", _ => _.Length, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("count", _ => _.Count, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<UInt32Value>(NumberValidator.Instance);
-                    union.AddValidator<EnumValue<Indefinite>>(EnumValidator.Instance);
-                });
-            })
-            .AddAttribute("auto", _ => _.Auto)
-            .AddAttribute("offset", _ => _.Offset)
-            .AddAttribute("st", _ => _.St)
-            .AddAttribute("end", _ => _.End);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("name", nameof(Name));
+        builder.AddAttribute<StringValue>("length", nameof(Length), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("count", nameof(Count), _ =>
         {
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
-        };
+            _.AddUnion(union =>
+            {
+                union.AddValidator<UInt32Value>(NumberValidator.Instance);
+                union.AddValidator<EnumValue<Indefinite>>(EnumValidator.Instance);
+            });
+        });
+        builder.AddAttribute<BooleanValue>("auto", nameof(Auto));
+        builder.AddAttribute<StringValue>("offset", nameof(Offset));
+        builder.AddAttribute<StringValue>("st", nameof(St));
+        builder.AddAttribute<StringValue>("end", nameof(End));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2019)]);
     }
 
-    /// <summary>Represents aanim:extLst. xmlns:aanim = http://schemas.microsoft.com/office/drawing/2018/animation</summary>
-    public OfficeArtExtensionList? OfficeArtExtensionList
-    {
-        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
-        set => SetElement(value, OfficeArtExtensionList.ElementType);
-    }
+    /// <summary>Represents aanim:extLst</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList { get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList; set => SetElement(value, OfficeArtExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AnimationProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is aanim:extLst.</para>
+/// <para>The aanim:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -144,23 +108,15 @@ public partial class AnimationProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/animation", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.aanim, "extLst"), new(Ns.a, "CT_OfficeArtExtensionList"));
 
-    public OfficeArtExtensionList()
-    {
-    }
+    public OfficeArtExtensionList() { }
 
-    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public OfficeArtExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -168,19 +124,12 @@ public partial class OfficeArtExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group([
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeArtExtensionList>(deep);
 }
 
@@ -189,15 +138,10 @@ public readonly record struct Indefinite : IEnumValue, IEnumValueFactory<Indefin
     private readonly string? _value;
     public Indefinite(string value) => _value = value;
     Indefinite IEnumValueFactory<Indefinite>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "indefinite" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "indefinite";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "indefinite";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2019;
     /// <summary>Represents "indefinite" in the schema</summary>
     public static Indefinite IndefiniteValue => new("indefinite");
-
 }

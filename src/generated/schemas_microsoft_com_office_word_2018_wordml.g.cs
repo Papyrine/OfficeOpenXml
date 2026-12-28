@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,54 +16,43 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2021.Word.ExtensionList;
 
+file static class Ns
+{
+    public const string w16cur = "http://schemas.microsoft.com/office/word/2018/wordml";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w16cur:ext.</para>
+/// <para>The w16cur:ext element.</para>
 /// </summary>
 public partial class Extension : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2018/wordml", "ext"), new("http://schemas.microsoft.com/office/word/2018/wordml", "CT_Extension"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w16cur, "ext"), new(Ns.w16cur, "CT_Extension"));
 
-    public Extension()
-    {
-    }
+    public Extension() { }
 
-    public Extension(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Extension(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Extension(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Extension(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Extension(string outerXml) : base(outerXml)
-    {
-    }
+    public Extension(string outerXml) : base(outerXml) { }
 
-    /// <summary>Only available in Office 2021 and later. Represents w16cur:uri in the schema: xmlns:w16cur=http://schemas.microsoft.com/office/word/2018/wordml</summary>
-    public StringValue? Uri
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2021 and later. Represents w16cur:uri in the schema</summary>
+    public StringValue? Uri { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddElement<Extension>()
-            .AddAttribute("w16cur:uri", _ => _.Uri, _ =>
-            {
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2021));
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("w16cur:uri", nameof(Uri), _ =>
         {
-            new AnyParticle(1, 1)
-        };
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2021));
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.Particle = Particle.Sequence([
+            Particle.Any()]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Extension>(deep);
 }

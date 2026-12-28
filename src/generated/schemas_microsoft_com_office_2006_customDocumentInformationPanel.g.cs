@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,34 +16,32 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.CustomDocumentInformationPanel;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is cdip:customPropertyEditors.</summary>
+file static class Ns
+{
+    public const string cdip = "http://schemas.microsoft.com/office/2006/customDocumentInformationPanel";
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
+}
+
+/// <summary>The cdip:customPropertyEditors element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="CustomPropertyEditor" /> <c>&lt;cdip:customPropertyEditor></c></item>
-///   <item><see cref="OfficeOpenXml.Office.CustomDocumentInformationPanel.DefaultPropertyEditorNamespace" /> <c>&lt;cdip:defaultPropertyEditorNamespace></c></item>
-///   <item><see cref="OfficeOpenXml.Office.CustomDocumentInformationPanel.ShowOnOpen" /> <c>&lt;cdip:showOnOpen></c></item>
+///   <item><see cref="Office.CustomDocumentInformationPanel.DefaultPropertyEditorNamespace" /> <c>&lt;cdip:defaultPropertyEditorNamespace></c></item>
+///   <item><see cref="Office.CustomDocumentInformationPanel.ShowOnOpen" /> <c>&lt;cdip:showOnOpen></c></item>
 /// </list>
 /// </remarks>
 public partial class CustomPropertyEditors : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/customDocumentInformationPanel", "customPropertyEditors"), new("http://schemas.microsoft.com/office/2006/customDocumentInformationPanel", "CT_CustomPropertyEditors"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cdip, "customPropertyEditors"), new(Ns.cdip, "CT_CustomPropertyEditors"));
 
-    public CustomPropertyEditors()
-    {
-    }
+    public CustomPropertyEditors() { }
 
-    public CustomPropertyEditors(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CustomPropertyEditors(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CustomPropertyEditors(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CustomPropertyEditors(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CustomPropertyEditors(string outerXml) : base(outerXml)
-    {
-    }
+    public CustomPropertyEditors(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -50,44 +50,29 @@ public partial class CustomPropertyEditors : OpenXmlCompositeElement
         builder.AddChild(CustomPropertyEditor.ElementType, static () => new CustomPropertyEditor());
         builder.AddChild(DefaultPropertyEditorNamespace.ElementType, static () => new DefaultPropertyEditorNamespace());
         builder.AddChild(ShowOnOpen.ElementType, static () => new ShowOnOpen());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ShowOnOpen.ElementType, 1, 1),
-            new ElementParticle(DefaultPropertyEditorNamespace.ElementType, 1, 1),
-            new ElementParticle(CustomPropertyEditor.ElementType, 1, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ShowOnOpen.ElementType),
+            Particle.Element(DefaultPropertyEditorNamespace.ElementType),
+            Particle.Element(CustomPropertyEditor.ElementType, 1, 0)]);
     }
 
-    /// <summary>Represents cdip:showOnOpen. xmlns:cdip = http://schemas.microsoft.com/office/2006/customDocumentInformationPanel</summary>
-    public ShowOnOpen? ShowOnOpen
-    {
-        get => GetElement(ShowOnOpen.ElementType) as ShowOnOpen;
-        set => SetElement(value, ShowOnOpen.ElementType);
-    }
+    /// <summary>Represents cdip:showOnOpen</summary>
+    public ShowOnOpen? ShowOnOpen { get => GetElement(ShowOnOpen.ElementType) as ShowOnOpen; set => SetElement(value, ShowOnOpen.ElementType); }
 
-    /// <summary>Represents cdip:defaultPropertyEditorNamespace. xmlns:cdip = http://schemas.microsoft.com/office/2006/customDocumentInformationPanel</summary>
-    public DefaultPropertyEditorNamespace? DefaultPropertyEditorNamespace
-    {
-        get => GetElement(DefaultPropertyEditorNamespace.ElementType) as DefaultPropertyEditorNamespace;
-        set => SetElement(value, DefaultPropertyEditorNamespace.ElementType);
-    }
+    /// <summary>Represents cdip:defaultPropertyEditorNamespace</summary>
+    public DefaultPropertyEditorNamespace? DefaultPropertyEditorNamespace { get => GetElement(DefaultPropertyEditorNamespace.ElementType) as DefaultPropertyEditorNamespace; set => SetElement(value, DefaultPropertyEditorNamespace.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomPropertyEditors>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is cdip:XMLNamespace.</summary>
+/// <summary>The cdip:XMLNamespace element.</summary>
 public partial class PropertyEditorNamespace : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/customDocumentInformationPanel", "XMLNamespace"), new("http://www.w3.org/2001/XMLSchema", "anyURI"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cdip, "XMLNamespace"), new(Ns.xsd, "anyURI"));
 
-    public PropertyEditorNamespace()
-    {
-    }
+    public PropertyEditorNamespace() { }
 
-    public PropertyEditorNamespace(string text) : base(text)
-    {
-    }
+    public PropertyEditorNamespace(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -101,22 +86,17 @@ public partial class PropertyEditorNamespace : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PropertyEditorNamespace>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is cdip:defaultPropertyEditorNamespace.</summary>
+/// <summary>The cdip:defaultPropertyEditorNamespace element.</summary>
 public partial class DefaultPropertyEditorNamespace : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/customDocumentInformationPanel", "defaultPropertyEditorNamespace"), new("http://www.w3.org/2001/XMLSchema", "anyURI"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cdip, "defaultPropertyEditorNamespace"), new(Ns.xsd, "anyURI"));
 
-    public DefaultPropertyEditorNamespace()
-    {
-    }
+    public DefaultPropertyEditorNamespace() { }
 
-    public DefaultPropertyEditorNamespace(string text) : base(text)
-    {
-    }
+    public DefaultPropertyEditorNamespace(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -130,22 +110,17 @@ public partial class DefaultPropertyEditorNamespace : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DefaultPropertyEditorNamespace>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is cdip:XSNLocation.</summary>
+/// <summary>The cdip:XSNLocation element.</summary>
 public partial class XsnFileLocation : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/customDocumentInformationPanel", "XSNLocation"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cdip, "XSNLocation"), new(Ns.xsd, "string"));
 
-    public XsnFileLocation()
-    {
-    }
+    public XsnFileLocation() { }
 
-    public XsnFileLocation(string text) : base(text)
-    {
-    }
+    public XsnFileLocation(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -158,22 +133,17 @@ public partial class XsnFileLocation : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<XsnFileLocation>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is cdip:showOnOpen.</summary>
+/// <summary>The cdip:showOnOpen element.</summary>
 public partial class ShowOnOpen : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/customDocumentInformationPanel", "showOnOpen"), new("http://www.w3.org/2001/XMLSchema", "boolean"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cdip, "showOnOpen"), new(Ns.xsd, "boolean"));
 
-    public ShowOnOpen()
-    {
-    }
+    public ShowOnOpen() { }
 
-    public ShowOnOpen(string text) : base(text)
-    {
-    }
+    public ShowOnOpen(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -187,37 +157,28 @@ public partial class ShowOnOpen : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShowOnOpen>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is cdip:customPropertyEditor.</summary>
+/// <summary>The cdip:customPropertyEditor element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.CustomDocumentInformationPanel.PropertyEditorNamespace" /> <c>&lt;cdip:XMLNamespace></c></item>
-///   <item><see cref="OfficeOpenXml.Office.CustomDocumentInformationPanel.XsnFileLocation" /> <c>&lt;cdip:XSNLocation></c></item>
+///   <item><see cref="Office.CustomDocumentInformationPanel.PropertyEditorNamespace" /> <c>&lt;cdip:XMLNamespace></c></item>
+///   <item><see cref="Office.CustomDocumentInformationPanel.XsnFileLocation" /> <c>&lt;cdip:XSNLocation></c></item>
 /// </list>
 /// </remarks>
 public partial class CustomPropertyEditor : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/customDocumentInformationPanel", "customPropertyEditor"), new("http://schemas.microsoft.com/office/2006/customDocumentInformationPanel", "CT_CustomPropertyEditor"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.cdip, "customPropertyEditor"), new(Ns.cdip, "CT_CustomPropertyEditor"));
 
-    public CustomPropertyEditor()
-    {
-    }
+    public CustomPropertyEditor() { }
 
-    public CustomPropertyEditor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CustomPropertyEditor(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CustomPropertyEditor(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CustomPropertyEditor(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CustomPropertyEditor(string outerXml) : base(outerXml)
-    {
-    }
+    public CustomPropertyEditor(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -225,27 +186,16 @@ public partial class CustomPropertyEditor : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(PropertyEditorNamespace.ElementType, static () => new PropertyEditorNamespace());
         builder.AddChild(XsnFileLocation.ElementType, static () => new XsnFileLocation());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(PropertyEditorNamespace.ElementType, 1, 1),
-            new ElementParticle(XsnFileLocation.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(PropertyEditorNamespace.ElementType),
+            Particle.Element(XsnFileLocation.ElementType)]);
     }
 
-    /// <summary>Represents cdip:XMLNamespace. xmlns:cdip = http://schemas.microsoft.com/office/2006/customDocumentInformationPanel</summary>
-    public PropertyEditorNamespace? PropertyEditorNamespace
-    {
-        get => GetElement(PropertyEditorNamespace.ElementType) as PropertyEditorNamespace;
-        set => SetElement(value, PropertyEditorNamespace.ElementType);
-    }
+    /// <summary>Represents cdip:XMLNamespace</summary>
+    public PropertyEditorNamespace? PropertyEditorNamespace { get => GetElement(PropertyEditorNamespace.ElementType) as PropertyEditorNamespace; set => SetElement(value, PropertyEditorNamespace.ElementType); }
 
-    /// <summary>Represents cdip:XSNLocation. xmlns:cdip = http://schemas.microsoft.com/office/2006/customDocumentInformationPanel</summary>
-    public XsnFileLocation? XsnFileLocation
-    {
-        get => GetElement(XsnFileLocation.ElementType) as XsnFileLocation;
-        set => SetElement(value, XsnFileLocation.ElementType);
-    }
+    /// <summary>Represents cdip:XSNLocation</summary>
+    public XsnFileLocation? XsnFileLocation { get => GetElement(XsnFileLocation.ElementType) as XsnFileLocation; set => SetElement(value, XsnFileLocation.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomPropertyEditor>(deep);
 }

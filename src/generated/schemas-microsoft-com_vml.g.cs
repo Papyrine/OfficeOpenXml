@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Vml.Office;
@@ -19,144 +21,87 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Vml;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:path.</summary>
+file static class Ns
+{
+    public const string v = "urn:schemas-microsoft-com:vml";
+}
+
+/// <summary>The v:path element.</summary>
 public partial class Path : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "path"), new("urn:schemas-microsoft-com:vml", "CT_Path"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "path"), new(Ns.v, "CT_Path"));
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Path Definition. Represents v in the schema</summary>
-    public StringValue? Value
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Value { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Limo Stretch Point</summary>
-    public StringValue? Limo
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Limo { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Text Box Bounding Box. Represents textboxrect in the schema</summary>
-    public StringValue? TextboxRectangle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? TextboxRectangle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Fill Toggle. Represents fillok in the schema</summary>
-    public TrueFalseValue? AllowFill
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? AllowFill { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Stroke Toggle. Represents strokeok in the schema</summary>
-    public TrueFalseValue? AllowStroke
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? AllowStroke { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shadow Toggle. Represents shadowok in the schema</summary>
-    public TrueFalseValue? AllowShading
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? AllowShading { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Arrowhead Display Toggle. Represents arrowok in the schema</summary>
-    public TrueFalseValue? ShowArrowhead
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? ShowArrowhead { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Gradient Shape Toggle. Represents gradientshapeok in the schema</summary>
-    public TrueFalseValue? AllowGradientShape
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? AllowGradientShape { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Text Path Toggle. Represents textpathok in the schema</summary>
-    public TrueFalseValue? AllowTextPath
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? AllowTextPath { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Inset Stroke From Path Flag. Represents insetpenok in the schema</summary>
-    public TrueFalseValue? AllowInsetPen
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? AllowInsetPen { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:connecttype in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ConnectValues>? ConnectionPointType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:connecttype in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.ConnectValues>? ConnectionPointType { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:connectlocs in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? ConnectionPoints
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:connectlocs in the schema</summary>
+    public StringValue? ConnectionPoints { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Connection Point Connect Angles. Represents o:connectangles in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? ConnectAngles
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Connection Point Connect Angles. Represents o:connectangles in the schema</summary>
+    public StringValue? ConnectAngles { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Extrusion Toggle. Represents o:extrusionok in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowExtrusion
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Extrusion Toggle. Represents o:extrusionok in the schema</summary>
+    public TrueFalseValue? AllowExtrusion { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Path>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("v", _ => _.Value)
-            .AddAttribute("limo", _ => _.Limo)
-            .AddAttribute("textboxrect", _ => _.TextboxRectangle)
-            .AddAttribute("fillok", _ => _.AllowFill)
-            .AddAttribute("strokeok", _ => _.AllowStroke)
-            .AddAttribute("shadowok", _ => _.AllowShading)
-            .AddAttribute("arrowok", _ => _.ShowArrowhead)
-            .AddAttribute("gradientshapeok", _ => _.AllowGradientShape)
-            .AddAttribute("textpathok", _ => _.AllowTextPath)
-            .AddAttribute("insetpenok", _ => _.AllowInsetPen)
-            .AddAttribute("o:connecttype", _ => _.ConnectionPointType)
-            .AddAttribute("o:connectlocs", _ => _.ConnectionPoints)
-            .AddAttribute("o:connectangles", _ => _.ConnectAngles)
-            .AddAttribute("o:extrusionok", _ => _.AllowExtrusion);
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("v", nameof(Value));
+        builder.AddAttribute<StringValue>("limo", nameof(Limo));
+        builder.AddAttribute<StringValue>("textboxrect", nameof(TextboxRectangle));
+        builder.AddAttribute<TrueFalseValue>("fillok", nameof(AllowFill));
+        builder.AddAttribute<TrueFalseValue>("strokeok", nameof(AllowStroke));
+        builder.AddAttribute<TrueFalseValue>("shadowok", nameof(AllowShading));
+        builder.AddAttribute<TrueFalseValue>("arrowok", nameof(ShowArrowhead));
+        builder.AddAttribute<TrueFalseValue>("gradientshapeok", nameof(AllowGradientShape));
+        builder.AddAttribute<TrueFalseValue>("textpathok", nameof(AllowTextPath));
+        builder.AddAttribute<TrueFalseValue>("insetpenok", nameof(AllowInsetPen));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectValues>>("o:connecttype", nameof(ConnectionPointType));
+        builder.AddAttribute<StringValue>("o:connectlocs", nameof(ConnectionPoints));
+        builder.AddAttribute<StringValue>("o:connectangles", nameof(ConnectAngles));
+        builder.AddAttribute<TrueFalseValue>("o:extrusionok", nameof(AllowExtrusion));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Path>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:formulas.</summary>
+/// <summary>The v:formulas element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -165,40 +110,29 @@ public partial class Path : OpenXmlLeafElement
 /// </remarks>
 public partial class Formulas : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "formulas"), new("urn:schemas-microsoft-com:vml", "CT_Formulas"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "formulas"), new(Ns.v, "CT_Formulas"));
 
-    public Formulas()
-    {
-    }
+    public Formulas() { }
 
-    public Formulas(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Formulas(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Formulas(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Formulas(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Formulas(string outerXml) : base(outerXml)
-    {
-    }
+    public Formulas(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Formula.ElementType, static () => new Formula());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Formula.ElementType, 0, 128)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Formula.ElementType, 0, 128)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Formulas>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:handles.</summary>
+/// <summary>The v:handles element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -207,284 +141,158 @@ public partial class Formulas : OpenXmlCompositeElement
 /// </remarks>
 public partial class ShapeHandles : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "handles"), new("urn:schemas-microsoft-com:vml", "CT_Handles"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "handles"), new(Ns.v, "CT_Handles"));
 
-    public ShapeHandles()
-    {
-    }
+    public ShapeHandles() { }
 
-    public ShapeHandles(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ShapeHandles(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ShapeHandles(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ShapeHandles(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ShapeHandles(string outerXml) : base(outerXml)
-    {
-    }
+    public ShapeHandles(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ShapeHandle.ElementType, static () => new ShapeHandle());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ShapeHandle.ElementType, 0, 4)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ShapeHandle.ElementType, 0, 4)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeHandles>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:fill.</summary>
+/// <summary>The v:fill element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.FillExtendedProperties" /> <c>&lt;o:fill></c></item>
+///   <item><see cref="Vml.Office.FillExtendedProperties" /> <c>&lt;o:fill></c></item>
 /// </list>
 /// </remarks>
 public partial class Fill : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "fill"), new("urn:schemas-microsoft-com:vml", "CT_Fill"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "fill"), new(Ns.v, "CT_Fill"));
 
-    public Fill()
-    {
-    }
+    public Fill() { }
 
-    public Fill(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Fill(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Fill(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Fill(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Fill(string outerXml) : base(outerXml)
-    {
-    }
+    public Fill(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Fill Type</summary>
-    public EnumValue<FillTypeValues>? Type
-    {
-        get => GetAttribute<EnumValue<FillTypeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<FillTypeValues>? Type { get => GetAttribute<EnumValue<FillTypeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Fill Toggle</summary>
-    public TrueFalseValue? On
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? On { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Primary Color</summary>
-    public StringValue? Color
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Color { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Primary Color Opacity</summary>
-    public StringValue? Opacity
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Opacity { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Secondary Color</summary>
-    public StringValue? Color2
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Color2 { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Fill Image Source. Represents src in the schema</summary>
-    public StringValue? Source
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Source { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Hyperlink Target. Represents o:href in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? Href
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Hyperlink Target. Represents o:href in the schema</summary>
+    public StringValue? Href { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Alternate Image Reference Location. Represents o:althref in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? AlternateImageReference
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Alternate Image Reference Location. Represents o:althref in the schema</summary>
+    public StringValue? AlternateImageReference { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Fill Image Size</summary>
-    public StringValue? Size
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Size { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Fill Image Origin</summary>
-    public StringValue? Origin
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Origin { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Fill Image Position</summary>
-    public StringValue? Position
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Position { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Aspect Ratio</summary>
-    public EnumValue<ImageAspectValues>? Aspect
-    {
-        get => GetAttribute<EnumValue<ImageAspectValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ImageAspectValues>? Aspect { get => GetAttribute<EnumValue<ImageAspectValues>>(); set => SetAttribute(value); }
 
     /// <summary>Intermediate Colors</summary>
-    public StringValue? Colors
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Colors { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Gradient Angle</summary>
-    public DecimalValue? Angle
-    {
-        get => GetAttribute<DecimalValue>();
-        set => SetAttribute(value);
-    }
+    public DecimalValue? Angle { get => GetAttribute<DecimalValue>(); set => SetAttribute(value); }
 
     /// <summary>Align Image With Shape. Represents alignshape in the schema</summary>
-    public TrueFalseValue? AlignShape
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? AlignShape { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Gradient Center</summary>
-    public StringValue? Focus
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Focus { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Radial Gradient Size. Represents focussize in the schema</summary>
-    public StringValue? FocusSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FocusSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Radial Gradient Center. Represents focusposition in the schema</summary>
-    public StringValue? FocusPosition
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FocusPosition { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Gradient Fill Method</summary>
-    public EnumValue<FillMethodValues>? Method
-    {
-        get => GetAttribute<EnumValue<FillMethodValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<FillMethodValues>? Method { get => GetAttribute<EnumValue<FillMethodValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:detectmouseclick in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? DetectMouseClick
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:detectmouseclick in the schema</summary>
+    public TrueFalseValue? DetectMouseClick { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:title in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:title in the schema</summary>
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Secondary Color Opacity. Represents o:opacity2 in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? Opacity2
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Secondary Color Opacity. Represents o:opacity2 in the schema</summary>
+    public StringValue? Opacity2 { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Recolor Fill as Picture</summary>
-    public TrueFalseValue? Recolor
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Recolor { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Rotate Fill with Shape</summary>
-    public TrueFalseValue? Rotate
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Rotate { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relationship to Part. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? RelationshipId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relationship to Part. Represents r:id in the schema</summary>
+    public StringValue? RelationshipId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Vml.Office.FillExtendedProperties.ElementType, static () => new OfficeOpenXml.Vml.Office.FillExtendedProperties());
-        builder.AddElement<Fill>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("type", _ => _.Type)
-            .AddAttribute("on", _ => _.On)
-            .AddAttribute("color", _ => _.Color)
-            .AddAttribute("opacity", _ => _.Opacity)
-            .AddAttribute("color2", _ => _.Color2)
-            .AddAttribute("src", _ => _.Source)
-            .AddAttribute("o:href", _ => _.Href)
-            .AddAttribute("o:althref", _ => _.AlternateImageReference)
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("origin", _ => _.Origin)
-            .AddAttribute("position", _ => _.Position)
-            .AddAttribute("aspect", _ => _.Aspect)
-            .AddAttribute("colors", _ => _.Colors)
-            .AddAttribute("angle", _ => _.Angle)
-            .AddAttribute("alignshape", _ => _.AlignShape)
-            .AddAttribute("focus", _ => _.Focus)
-            .AddAttribute("focussize", _ => _.FocusSize)
-            .AddAttribute("focusposition", _ => _.FocusPosition)
-            .AddAttribute("method", _ => _.Method)
-            .AddAttribute("o:detectmouseclick", _ => _.DetectMouseClick)
-            .AddAttribute("o:title", _ => _.Title)
-            .AddAttribute("o:opacity2", _ => _.Opacity2)
-            .AddAttribute("recolor", _ => _.Recolor)
-            .AddAttribute("rotate", _ => _.Rotate)
-            .AddAttribute("r:id", _ => _.RelationshipId);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Vml.Office.FillExtendedProperties.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<EnumValue<FillTypeValues>>("type", nameof(Type));
+        builder.AddAttribute<TrueFalseValue>("on", nameof(On));
+        builder.AddAttribute<StringValue>("color", nameof(Color));
+        builder.AddAttribute<StringValue>("opacity", nameof(Opacity));
+        builder.AddAttribute<StringValue>("color2", nameof(Color2));
+        builder.AddAttribute<StringValue>("src", nameof(Source));
+        builder.AddAttribute<StringValue>("o:href", nameof(Href));
+        builder.AddAttribute<StringValue>("o:althref", nameof(AlternateImageReference));
+        builder.AddAttribute<StringValue>("size", nameof(Size));
+        builder.AddAttribute<StringValue>("origin", nameof(Origin));
+        builder.AddAttribute<StringValue>("position", nameof(Position));
+        builder.AddAttribute<EnumValue<ImageAspectValues>>("aspect", nameof(Aspect));
+        builder.AddAttribute<StringValue>("colors", nameof(Colors));
+        builder.AddAttribute<DecimalValue>("angle", nameof(Angle));
+        builder.AddAttribute<TrueFalseValue>("alignshape", nameof(AlignShape));
+        builder.AddAttribute<StringValue>("focus", nameof(Focus));
+        builder.AddAttribute<StringValue>("focussize", nameof(FocusSize));
+        builder.AddAttribute<StringValue>("focusposition", nameof(FocusPosition));
+        builder.AddAttribute<EnumValue<FillMethodValues>>("method", nameof(Method));
+        builder.AddAttribute<TrueFalseValue>("o:detectmouseclick", nameof(DetectMouseClick));
+        builder.AddAttribute<StringValue>("o:title", nameof(Title));
+        builder.AddAttribute<StringValue>("o:opacity2", nameof(Opacity2));
+        builder.AddAttribute<TrueFalseValue>("recolor", nameof(Recolor));
+        builder.AddAttribute<TrueFalseValue>("rotate", nameof(Rotate));
+        builder.AddAttribute<StringValue>("r:id", nameof(RelationshipId));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Vml.Office.FillExtendedProperties.ElementType, 0, 1)]);
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("r:id"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"));
         builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("v:focus"), @"-?(\d{1,2}|100)%"));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName(":id"), false, null));
@@ -494,243 +302,118 @@ public partial class Fill : OpenXmlCompositeElement
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")));
     }
 
-    /// <summary>Represents o:fill. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
-    public OfficeOpenXml.Vml.Office.FillExtendedProperties? FillExtendedProperties
-    {
-        get => GetElement(OfficeOpenXml.Vml.Office.FillExtendedProperties.ElementType) as OfficeOpenXml.Vml.Office.FillExtendedProperties;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.FillExtendedProperties.ElementType);
-    }
+    /// <summary>Represents o:fill</summary>
+    public OfficeOpenXml.Vml.Office.FillExtendedProperties? FillExtendedProperties { get => GetElement(OfficeOpenXml.Vml.Office.FillExtendedProperties.ElementType) as OfficeOpenXml.Vml.Office.FillExtendedProperties; set => SetElement(value, OfficeOpenXml.Vml.Office.FillExtendedProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Fill>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:stroke.</summary>
+/// <summary>The v:stroke element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.LeftStroke" /> <c>&lt;o:left></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.TopStroke" /> <c>&lt;o:top></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.RightStroke" /> <c>&lt;o:right></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.BottomStroke" /> <c>&lt;o:bottom></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.ColumnStroke" /> <c>&lt;o:column></c></item>
+///   <item><see cref="Vml.Office.LeftStroke" /> <c>&lt;o:left></c></item>
+///   <item><see cref="Vml.Office.TopStroke" /> <c>&lt;o:top></c></item>
+///   <item><see cref="Vml.Office.RightStroke" /> <c>&lt;o:right></c></item>
+///   <item><see cref="Vml.Office.BottomStroke" /> <c>&lt;o:bottom></c></item>
+///   <item><see cref="Vml.Office.ColumnStroke" /> <c>&lt;o:column></c></item>
 /// </list>
 /// </remarks>
 public partial class Stroke : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "stroke"), new("urn:schemas-microsoft-com:vml", "CT_Stroke"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "stroke"), new(Ns.v, "CT_Stroke"));
 
-    public Stroke()
-    {
-    }
+    public Stroke() { }
 
-    public Stroke(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Stroke(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Stroke(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Stroke(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Stroke(string outerXml) : base(outerXml)
-    {
-    }
+    public Stroke(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Stroke Toggle</summary>
-    public TrueFalseValue? On
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? On { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Stroke Weight</summary>
-    public StringValue? Weight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Weight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Stroke Color</summary>
-    public StringValue? Color
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Color { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Stroke Opacity</summary>
-    public StringValue? Opacity
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Opacity { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Stroke Line Style. Represents linestyle in the schema</summary>
-    public EnumValue<StrokeLineStyleValues>? LineStyle
-    {
-        get => GetAttribute<EnumValue<StrokeLineStyleValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<StrokeLineStyleValues>? LineStyle { get => GetAttribute<EnumValue<StrokeLineStyleValues>>(); set => SetAttribute(value); }
 
     /// <summary>Miter Joint Limit</summary>
-    public StringValue? Miterlimit
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Miterlimit { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Line End Join Style. Represents joinstyle in the schema</summary>
-    public EnumValue<StrokeJoinStyleValues>? JoinStyle
-    {
-        get => GetAttribute<EnumValue<StrokeJoinStyleValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<StrokeJoinStyleValues>? JoinStyle { get => GetAttribute<EnumValue<StrokeJoinStyleValues>>(); set => SetAttribute(value); }
 
     /// <summary>Line End Cap. Represents endcap in the schema</summary>
-    public EnumValue<StrokeEndCapValues>? EndCap
-    {
-        get => GetAttribute<EnumValue<StrokeEndCapValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<StrokeEndCapValues>? EndCap { get => GetAttribute<EnumValue<StrokeEndCapValues>>(); set => SetAttribute(value); }
 
     /// <summary>Stroke Dash Pattern. Represents dashstyle in the schema</summary>
-    public StringValue? DashStyle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? DashStyle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Stroke Image Style. Represents filltype in the schema</summary>
-    public EnumValue<StrokeFillTypeValues>? FillType
-    {
-        get => GetAttribute<EnumValue<StrokeFillTypeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<StrokeFillTypeValues>? FillType { get => GetAttribute<EnumValue<StrokeFillTypeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Stroke Image Location. Represents src in the schema</summary>
-    public StringValue? Source
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Source { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Stroke Image Aspect Ratio. Represents imageaspect in the schema</summary>
-    public EnumValue<ImageAspectValues>? ImageAspect
-    {
-        get => GetAttribute<EnumValue<ImageAspectValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ImageAspectValues>? ImageAspect { get => GetAttribute<EnumValue<ImageAspectValues>>(); set => SetAttribute(value); }
 
     /// <summary>Stroke Image Size. Represents imagesize in the schema</summary>
-    public StringValue? ImageSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ImageSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Stoke Image Alignment. Represents imagealignshape in the schema</summary>
-    public TrueFalseValue? ImageAlignShape
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? ImageAlignShape { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Stroke Alternate Pattern Color</summary>
-    public StringValue? Color2
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Color2 { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Line Start Arrowhead. Represents startarrow in the schema</summary>
-    public EnumValue<StrokeArrowValues>? StartArrow
-    {
-        get => GetAttribute<EnumValue<StrokeArrowValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<StrokeArrowValues>? StartArrow { get => GetAttribute<EnumValue<StrokeArrowValues>>(); set => SetAttribute(value); }
 
     /// <summary>Line Start Arrowhead Width. Represents startarrowwidth in the schema</summary>
-    public EnumValue<StrokeArrowWidthValues>? StartArrowWidth
-    {
-        get => GetAttribute<EnumValue<StrokeArrowWidthValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<StrokeArrowWidthValues>? StartArrowWidth { get => GetAttribute<EnumValue<StrokeArrowWidthValues>>(); set => SetAttribute(value); }
 
     /// <summary>Line Start Arrowhead Length. Represents startarrowlength in the schema</summary>
-    public EnumValue<StrokeArrowLengthValues>? StartArrowLength
-    {
-        get => GetAttribute<EnumValue<StrokeArrowLengthValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<StrokeArrowLengthValues>? StartArrowLength { get => GetAttribute<EnumValue<StrokeArrowLengthValues>>(); set => SetAttribute(value); }
 
     /// <summary>Line End Arrowhead. Represents endarrow in the schema</summary>
-    public EnumValue<StrokeArrowValues>? EndArrow
-    {
-        get => GetAttribute<EnumValue<StrokeArrowValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<StrokeArrowValues>? EndArrow { get => GetAttribute<EnumValue<StrokeArrowValues>>(); set => SetAttribute(value); }
 
     /// <summary>Line End Arrowhead Width. Represents endarrowwidth in the schema</summary>
-    public EnumValue<StrokeArrowWidthValues>? EndArrowWidth
-    {
-        get => GetAttribute<EnumValue<StrokeArrowWidthValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<StrokeArrowWidthValues>? EndArrowWidth { get => GetAttribute<EnumValue<StrokeArrowWidthValues>>(); set => SetAttribute(value); }
 
     /// <summary>Line End Arrowhead Length. Represents endarrowlength in the schema</summary>
-    public EnumValue<StrokeArrowLengthValues>? EndArrowLength
-    {
-        get => GetAttribute<EnumValue<StrokeArrowLengthValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<StrokeArrowLengthValues>? EndArrowLength { get => GetAttribute<EnumValue<StrokeArrowLengthValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Original Image Reference. Represents o:href in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? Href
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Original Image Reference. Represents o:href in the schema</summary>
+    public StringValue? Href { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:althref in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? AlternateImageReference
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:althref in the schema</summary>
+    public StringValue? AlternateImageReference { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Stroke Title. Represents o:title in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Stroke Title. Represents o:title in the schema</summary>
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ForceDash
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema</summary>
+    public TrueFalseValue? ForceDash { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relationship. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? RelationshipId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relationship. Represents r:id in the schema</summary>
+    public StringValue? RelationshipId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Inset Border From Path</summary>
-    public TrueFalseValue? Insetpen
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Insetpen { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -741,43 +424,40 @@ public partial class Stroke : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Vml.Office.RightStroke.ElementType, static () => new OfficeOpenXml.Vml.Office.RightStroke());
         builder.AddChild(OfficeOpenXml.Vml.Office.BottomStroke.ElementType, static () => new OfficeOpenXml.Vml.Office.BottomStroke());
         builder.AddChild(OfficeOpenXml.Vml.Office.ColumnStroke.ElementType, static () => new OfficeOpenXml.Vml.Office.ColumnStroke());
-        builder.AddElement<Stroke>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("on", _ => _.On)
-            .AddAttribute("weight", _ => _.Weight)
-            .AddAttribute("color", _ => _.Color)
-            .AddAttribute("opacity", _ => _.Opacity)
-            .AddAttribute("linestyle", _ => _.LineStyle)
-            .AddAttribute("miterlimit", _ => _.Miterlimit)
-            .AddAttribute("joinstyle", _ => _.JoinStyle)
-            .AddAttribute("endcap", _ => _.EndCap)
-            .AddAttribute("dashstyle", _ => _.DashStyle)
-            .AddAttribute("filltype", _ => _.FillType)
-            .AddAttribute("src", _ => _.Source)
-            .AddAttribute("imageaspect", _ => _.ImageAspect)
-            .AddAttribute("imagesize", _ => _.ImageSize)
-            .AddAttribute("imagealignshape", _ => _.ImageAlignShape)
-            .AddAttribute("color2", _ => _.Color2)
-            .AddAttribute("startarrow", _ => _.StartArrow)
-            .AddAttribute("startarrowwidth", _ => _.StartArrowWidth)
-            .AddAttribute("startarrowlength", _ => _.StartArrowLength)
-            .AddAttribute("endarrow", _ => _.EndArrow)
-            .AddAttribute("endarrowwidth", _ => _.EndArrowWidth)
-            .AddAttribute("endarrowlength", _ => _.EndArrowLength)
-            .AddAttribute("o:href", _ => _.Href)
-            .AddAttribute("o:althref", _ => _.AlternateImageReference)
-            .AddAttribute("o:title", _ => _.Title)
-            .AddAttribute("o:forcedash", _ => _.ForceDash)
-            .AddAttribute("r:id", _ => _.RelationshipId)
-            .AddAttribute("insetpen", _ => _.Insetpen);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Vml.Office.LeftStroke.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.TopStroke.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.RightStroke.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.BottomStroke.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.ColumnStroke.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<TrueFalseValue>("on", nameof(On));
+        builder.AddAttribute<StringValue>("weight", nameof(Weight));
+        builder.AddAttribute<StringValue>("color", nameof(Color));
+        builder.AddAttribute<StringValue>("opacity", nameof(Opacity));
+        builder.AddAttribute<EnumValue<StrokeLineStyleValues>>("linestyle", nameof(LineStyle));
+        builder.AddAttribute<StringValue>("miterlimit", nameof(Miterlimit));
+        builder.AddAttribute<EnumValue<StrokeJoinStyleValues>>("joinstyle", nameof(JoinStyle));
+        builder.AddAttribute<EnumValue<StrokeEndCapValues>>("endcap", nameof(EndCap));
+        builder.AddAttribute<StringValue>("dashstyle", nameof(DashStyle));
+        builder.AddAttribute<EnumValue<StrokeFillTypeValues>>("filltype", nameof(FillType));
+        builder.AddAttribute<StringValue>("src", nameof(Source));
+        builder.AddAttribute<EnumValue<ImageAspectValues>>("imageaspect", nameof(ImageAspect));
+        builder.AddAttribute<StringValue>("imagesize", nameof(ImageSize));
+        builder.AddAttribute<TrueFalseValue>("imagealignshape", nameof(ImageAlignShape));
+        builder.AddAttribute<StringValue>("color2", nameof(Color2));
+        builder.AddAttribute<EnumValue<StrokeArrowValues>>("startarrow", nameof(StartArrow));
+        builder.AddAttribute<EnumValue<StrokeArrowWidthValues>>("startarrowwidth", nameof(StartArrowWidth));
+        builder.AddAttribute<EnumValue<StrokeArrowLengthValues>>("startarrowlength", nameof(StartArrowLength));
+        builder.AddAttribute<EnumValue<StrokeArrowValues>>("endarrow", nameof(EndArrow));
+        builder.AddAttribute<EnumValue<StrokeArrowWidthValues>>("endarrowwidth", nameof(EndArrowWidth));
+        builder.AddAttribute<EnumValue<StrokeArrowLengthValues>>("endarrowlength", nameof(EndArrowLength));
+        builder.AddAttribute<StringValue>("o:href", nameof(Href));
+        builder.AddAttribute<StringValue>("o:althref", nameof(AlternateImageReference));
+        builder.AddAttribute<StringValue>("o:title", nameof(Title));
+        builder.AddAttribute<TrueFalseValue>("o:forcedash", nameof(ForceDash));
+        builder.AddAttribute<StringValue>("r:id", nameof(RelationshipId));
+        builder.AddAttribute<TrueFalseValue>("insetpen", nameof(Insetpen));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Vml.Office.LeftStroke.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Vml.Office.TopStroke.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Vml.Office.RightStroke.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Vml.Office.BottomStroke.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Vml.Office.ColumnStroke.ElementType, 0, 1)]);
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("r:id"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName(":id"), false, null));
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:miterlimit"), double.NegativeInfinity, true, 32767, true));
@@ -785,151 +465,84 @@ public partial class Stroke : OpenXmlCompositeElement
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")));
     }
 
-    /// <summary>Represents o:left. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
-    public OfficeOpenXml.Vml.Office.LeftStroke? LeftStroke
-    {
-        get => GetElement(OfficeOpenXml.Vml.Office.LeftStroke.ElementType) as OfficeOpenXml.Vml.Office.LeftStroke;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.LeftStroke.ElementType);
-    }
+    /// <summary>Represents o:left</summary>
+    public OfficeOpenXml.Vml.Office.LeftStroke? LeftStroke { get => GetElement(OfficeOpenXml.Vml.Office.LeftStroke.ElementType) as OfficeOpenXml.Vml.Office.LeftStroke; set => SetElement(value, OfficeOpenXml.Vml.Office.LeftStroke.ElementType); }
 
-    /// <summary>Represents o:top. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
-    public OfficeOpenXml.Vml.Office.TopStroke? TopStroke
-    {
-        get => GetElement(OfficeOpenXml.Vml.Office.TopStroke.ElementType) as OfficeOpenXml.Vml.Office.TopStroke;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.TopStroke.ElementType);
-    }
+    /// <summary>Represents o:top</summary>
+    public OfficeOpenXml.Vml.Office.TopStroke? TopStroke { get => GetElement(OfficeOpenXml.Vml.Office.TopStroke.ElementType) as OfficeOpenXml.Vml.Office.TopStroke; set => SetElement(value, OfficeOpenXml.Vml.Office.TopStroke.ElementType); }
 
-    /// <summary>Represents o:right. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
-    public OfficeOpenXml.Vml.Office.RightStroke? RightStroke
-    {
-        get => GetElement(OfficeOpenXml.Vml.Office.RightStroke.ElementType) as OfficeOpenXml.Vml.Office.RightStroke;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.RightStroke.ElementType);
-    }
+    /// <summary>Represents o:right</summary>
+    public OfficeOpenXml.Vml.Office.RightStroke? RightStroke { get => GetElement(OfficeOpenXml.Vml.Office.RightStroke.ElementType) as OfficeOpenXml.Vml.Office.RightStroke; set => SetElement(value, OfficeOpenXml.Vml.Office.RightStroke.ElementType); }
 
-    /// <summary>Represents o:bottom. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
-    public OfficeOpenXml.Vml.Office.BottomStroke? BottomStroke
-    {
-        get => GetElement(OfficeOpenXml.Vml.Office.BottomStroke.ElementType) as OfficeOpenXml.Vml.Office.BottomStroke;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.BottomStroke.ElementType);
-    }
+    /// <summary>Represents o:bottom</summary>
+    public OfficeOpenXml.Vml.Office.BottomStroke? BottomStroke { get => GetElement(OfficeOpenXml.Vml.Office.BottomStroke.ElementType) as OfficeOpenXml.Vml.Office.BottomStroke; set => SetElement(value, OfficeOpenXml.Vml.Office.BottomStroke.ElementType); }
 
-    /// <summary>Represents o:column. xmlns:o = urn:schemas-microsoft-com:office:office</summary>
-    public OfficeOpenXml.Vml.Office.ColumnStroke? ColumnStroke
-    {
-        get => GetElement(OfficeOpenXml.Vml.Office.ColumnStroke.ElementType) as OfficeOpenXml.Vml.Office.ColumnStroke;
-        set => SetElement(value, OfficeOpenXml.Vml.Office.ColumnStroke.ElementType);
-    }
+    /// <summary>Represents o:column</summary>
+    public OfficeOpenXml.Vml.Office.ColumnStroke? ColumnStroke { get => GetElement(OfficeOpenXml.Vml.Office.ColumnStroke.ElementType) as OfficeOpenXml.Vml.Office.ColumnStroke; set => SetElement(value, OfficeOpenXml.Vml.Office.ColumnStroke.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Stroke>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:shadow.</summary>
+/// <summary>The v:shadow element.</summary>
 public partial class Shadow : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "shadow"), new("urn:schemas-microsoft-com:vml", "CT_Shadow"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "shadow"), new(Ns.v, "CT_Shadow"));
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shadow Toggle</summary>
-    public TrueFalseValue? On
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? On { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shadow Type</summary>
-    public EnumValue<ShadowValues>? Type
-    {
-        get => GetAttribute<EnumValue<ShadowValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ShadowValues>? Type { get => GetAttribute<EnumValue<ShadowValues>>(); set => SetAttribute(value); }
 
     /// <summary>Shadow Transparency</summary>
-    public TrueFalseValue? Obscured
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Obscured { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shadow Primary Color</summary>
-    public StringValue? Color
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Color { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shadow Opacity</summary>
-    public StringValue? Opacity
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Opacity { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shadow Primary Offset</summary>
-    public StringValue? Offset
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Offset { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shadow Secondary Color</summary>
-    public StringValue? Color2
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Color2 { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shadow Secondary Offset</summary>
-    public StringValue? Offset2
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Offset2 { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shadow Origin</summary>
-    public StringValue? Origin
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Origin { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shadow Perspective Matrix</summary>
-    public StringValue? Matrix
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Matrix { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Shadow>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("on", _ => _.On)
-            .AddAttribute("type", _ => _.Type)
-            .AddAttribute("obscured", _ => _.Obscured)
-            .AddAttribute("color", _ => _.Color)
-            .AddAttribute("opacity", _ => _.Opacity)
-            .AddAttribute("offset", _ => _.Offset)
-            .AddAttribute("color2", _ => _.Color2)
-            .AddAttribute("offset2", _ => _.Offset2)
-            .AddAttribute("origin", _ => _.Origin)
-            .AddAttribute("matrix", _ => _.Matrix);
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<TrueFalseValue>("on", nameof(On));
+        builder.AddAttribute<EnumValue<ShadowValues>>("type", nameof(Type));
+        builder.AddAttribute<TrueFalseValue>("obscured", nameof(Obscured));
+        builder.AddAttribute<StringValue>("color", nameof(Color));
+        builder.AddAttribute<StringValue>("opacity", nameof(Opacity));
+        builder.AddAttribute<StringValue>("offset", nameof(Offset));
+        builder.AddAttribute<StringValue>("color2", nameof(Color2));
+        builder.AddAttribute<StringValue>("offset2", nameof(Offset2));
+        builder.AddAttribute<StringValue>("origin", nameof(Origin));
+        builder.AddAttribute<StringValue>("matrix", nameof(Matrix));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shadow>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:textbox.</summary>
+/// <summary>The v:textbox element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -938,317 +551,178 @@ public partial class Shadow : OpenXmlLeafElement
 /// </remarks>
 public partial class TextBox : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "textbox"), new("urn:schemas-microsoft-com:vml", "CT_Textbox"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "textbox"), new(Ns.v, "CT_Textbox"));
 
-    public TextBox()
-    {
-    }
+    public TextBox() { }
 
-    public TextBox(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TextBox(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TextBox(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TextBox(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TextBox(string outerXml) : base(outerXml)
-    {
-    }
+    public TextBox(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Styling Properties</summary>
-    public StringValue? Style
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Style { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Text Box Inset</summary>
-    public StringValue? Inset
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Inset { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Text Box Single-Click Selection Toggle. Represents o:singleclick in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? SingleClick
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Text Box Single-Click Selection Toggle. Represents o:singleclick in the schema</summary>
+    public TrueFalseValue? SingleClick { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Wordprocessing.TextBoxContent.ElementType, static () => new OfficeOpenXml.Wordprocessing.TextBoxContent());
-        builder.AddElement<TextBox>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("inset", _ => _.Inset)
-            .AddAttribute("o:singleclick", _ => _.SingleClick);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Wordprocessing.TextBoxContent.ElementType, 0, 1),
-            new AnyParticle(XsdAny.Local, 1, 1)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("inset", nameof(Inset));
+        builder.AddAttribute<TrueFalseValue>("o:singleclick", nameof(SingleClick));
+        builder.Particle = Particle.Choice([
+            Particle.Element(OfficeOpenXml.Wordprocessing.TextBoxContent.ElementType, 0, 1),
+            Particle.Any(XsdAny.Local)]);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextBox>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:textpath.</summary>
+/// <summary>The v:textpath element.</summary>
 public partial class TextPath : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "textpath"), new("urn:schemas-microsoft-com:vml", "CT_TextPath"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "textpath"), new(Ns.v, "CT_TextPath"));
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Styling Properties</summary>
-    public StringValue? Style
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Style { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Text Path Toggle</summary>
-    public TrueFalseValue? On
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? On { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Fit Toggle. Represents fitshape in the schema</summary>
-    public TrueFalseValue? FitShape
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? FitShape { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Path Fit Toggle. Represents fitpath in the schema</summary>
-    public TrueFalseValue? FitPath
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? FitPath { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Text Path Trim Toggle</summary>
-    public TrueFalseValue? Trim
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Trim { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Text X-Scaling. Represents xscale in the schema</summary>
-    public TrueFalseValue? XScale
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? XScale { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Text Path Text</summary>
-    public StringValue? String
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? String { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<TextPath>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("on", _ => _.On)
-            .AddAttribute("fitshape", _ => _.FitShape)
-            .AddAttribute("fitpath", _ => _.FitPath)
-            .AddAttribute("trim", _ => _.Trim)
-            .AddAttribute("xscale", _ => _.XScale)
-            .AddAttribute("string", _ => _.String);
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("style", nameof(Style));
+        builder.AddAttribute<TrueFalseValue>("on", nameof(On));
+        builder.AddAttribute<TrueFalseValue>("fitshape", nameof(FitShape));
+        builder.AddAttribute<TrueFalseValue>("fitpath", nameof(FitPath));
+        builder.AddAttribute<TrueFalseValue>("trim", nameof(Trim));
+        builder.AddAttribute<TrueFalseValue>("xscale", nameof(XScale));
+        builder.AddAttribute<StringValue>("string", nameof(String));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextPath>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:imagedata.</summary>
+/// <summary>The v:imagedata element.</summary>
 public partial class ImageData : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "imagedata"), new("urn:schemas-microsoft-com:vml", "CT_ImageData"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "imagedata"), new(Ns.v, "CT_ImageData"));
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Transparency Color. Represents chromakey in the schema</summary>
-    public StringValue? ChromAKey
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ChromAKey { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Left Crop. Represents cropleft in the schema</summary>
-    public StringValue? CropLeft
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CropLeft { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Top Crop. Represents croptop in the schema</summary>
-    public StringValue? CropTop
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CropTop { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Right Crop. Represents cropright in the schema</summary>
-    public StringValue? CropRight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CropRight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Bottom Crop. Represents cropbottom in the schema</summary>
-    public StringValue? CropBottom
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CropBottom { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Intensity</summary>
-    public StringValue? Gain
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Gain { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Brightness. Represents blacklevel in the schema</summary>
-    public StringValue? BlackLevel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? BlackLevel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Gamma Correction</summary>
-    public StringValue? Gamma
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Gamma { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Grayscale Toggle</summary>
-    public TrueFalseValue? Grayscale
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Grayscale { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Bilevel Toggle. Represents bilevel in the schema</summary>
-    public TrueFalseValue? BiLevel
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? BiLevel { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Embossed Color. Represents embosscolor in the schema</summary>
-    public StringValue? EmbossColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? EmbossColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Black Recoloring Color. Represents recolortarget in the schema</summary>
-    public StringValue? RecolorTarget
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? RecolorTarget { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Image Data Title. Represents o:title in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Image Data Title. Represents o:title in the schema</summary>
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:detectmouseclick in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? DetectMouseClick
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:detectmouseclick in the schema</summary>
+    public TrueFalseValue? DetectMouseClick { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relationship to Part. Represents o:relid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? RelId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relationship to Part. Represents o:relid in the schema</summary>
+    public StringValue? RelId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Explicit Relationship to Image Data. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? RelationshipId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Explicit Relationship to Image Data. Represents r:id in the schema</summary>
+    public StringValue? RelationshipId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Explicit Relationship to Alternate Image Data. Represents r:pict in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Picture
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Explicit Relationship to Alternate Image Data. Represents r:pict in the schema</summary>
+    public StringValue? Picture { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Explicit Relationship to Hyperlink Target. Represents r:href in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? RelHref
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Explicit Relationship to Hyperlink Target. Represents r:href in the schema</summary>
+    public StringValue? RelHref { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<ImageData>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("chromakey", _ => _.ChromAKey)
-            .AddAttribute("cropleft", _ => _.CropLeft)
-            .AddAttribute("croptop", _ => _.CropTop)
-            .AddAttribute("cropright", _ => _.CropRight)
-            .AddAttribute("cropbottom", _ => _.CropBottom)
-            .AddAttribute("gain", _ => _.Gain)
-            .AddAttribute("blacklevel", _ => _.BlackLevel)
-            .AddAttribute("gamma", _ => _.Gamma)
-            .AddAttribute("grayscale", _ => _.Grayscale)
-            .AddAttribute("bilevel", _ => _.BiLevel)
-            .AddAttribute("embosscolor", _ => _.EmbossColor)
-            .AddAttribute("recolortarget", _ => _.RecolorTarget)
-            .AddAttribute("o:title", _ => _.Title)
-            .AddAttribute("o:detectmouseclick", _ => _.DetectMouseClick)
-            .AddAttribute("o:relid", _ => _.RelId)
-            .AddAttribute("r:id", _ => _.RelationshipId)
-            .AddAttribute("r:pict", _ => _.Picture)
-            .AddAttribute("r:href", _ => _.RelHref);
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("chromakey", nameof(ChromAKey));
+        builder.AddAttribute<StringValue>("cropleft", nameof(CropLeft));
+        builder.AddAttribute<StringValue>("croptop", nameof(CropTop));
+        builder.AddAttribute<StringValue>("cropright", nameof(CropRight));
+        builder.AddAttribute<StringValue>("cropbottom", nameof(CropBottom));
+        builder.AddAttribute<StringValue>("gain", nameof(Gain));
+        builder.AddAttribute<StringValue>("blacklevel", nameof(BlackLevel));
+        builder.AddAttribute<StringValue>("gamma", nameof(Gamma));
+        builder.AddAttribute<TrueFalseValue>("grayscale", nameof(Grayscale));
+        builder.AddAttribute<TrueFalseValue>("bilevel", nameof(BiLevel));
+        builder.AddAttribute<StringValue>("embosscolor", nameof(EmbossColor));
+        builder.AddAttribute<StringValue>("recolortarget", nameof(RecolorTarget));
+        builder.AddAttribute<StringValue>("o:title", nameof(Title));
+        builder.AddAttribute<TrueFalseValue>("o:detectmouseclick", nameof(DetectMouseClick));
+        builder.AddAttribute<StringValue>("o:relid", nameof(RelId));
+        builder.AddAttribute<StringValue>("r:id", nameof(RelationshipId));
+        builder.AddAttribute<StringValue>("r:pict", nameof(Picture));
+        builder.AddAttribute<StringValue>("r:href", nameof(RelHref));
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("v:href"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"));
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("r:id"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"));
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("v:pict"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"));
@@ -1259,26 +733,25 @@ public partial class ImageData : OpenXmlLeafElement
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:href")));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ImageData>(deep);
 }
 
 /// <summary>
 /// <para>Shape Definition.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is v:shape.</para>
+/// <para>The v:shape element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Ink" /> <c>&lt;o:ink></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Presentation.InkAnnotationFlag" /> <c>&lt;pvml:iscomment></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
+///   <item><see cref="Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
+///   <item><see cref="Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
+///   <item><see cref="Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
+///   <item><see cref="Vml.Office.Ink" /> <c>&lt;o:ink></c></item>
+///   <item><see cref="Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
+///   <item><see cref="Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
+///   <item><see cref="Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
+///   <item><see cref="Vml.Presentation.InkAnnotationFlag" /> <c>&lt;pvml:iscomment></c></item>
+///   <item><see cref="Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
 ///   <item><see cref="Fill" /> <c>&lt;v:fill></c></item>
 ///   <item><see cref="Formulas" /> <c>&lt;v:formulas></c></item>
 ///   <item><see cref="ShapeHandles" /> <c>&lt;v:handles></c></item>
@@ -1288,426 +761,194 @@ public partial class ImageData : OpenXmlLeafElement
 ///   <item><see cref="Stroke" /> <c>&lt;v:stroke></c></item>
 ///   <item><see cref="TextPath" /> <c>&lt;v:textpath></c></item>
 ///   <item><see cref="TextBox" /> <c>&lt;v:textbox></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
+///   <item><see cref="Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
+///   <item><see cref="Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
+///   <item><see cref="Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
+///   <item><see cref="Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
+///   <item><see cref="Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
+///   <item><see cref="Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
+///   <item><see cref="Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
 /// </list>
 /// </remarks>
 public partial class Shape : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "shape"), new("urn:schemas-microsoft-com:vml", "CT_Shape"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "shape"), new(Ns.v, "CT_Shape"));
 
-    public Shape()
-    {
-    }
+    public Shape() { }
 
-    public Shape(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Shape(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Shape(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Shape(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Shape(string outerXml) : base(outerXml)
-    {
-    }
+    public Shape(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Styling Properties</summary>
-    public StringValue? Style
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Style { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Target</summary>
-    public StringValue? Href
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Href { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Display Target</summary>
-    public StringValue? Target
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Target { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>CSS Reference</summary>
-    public StringValue? Class
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Class { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Title</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Alternate Text. Represents alt in the schema</summary>
-    public StringValue? Alternate
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Alternate { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Size. Represents coordsize in the schema</summary>
-    public StringValue? CoordinateSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Origin. Represents coordorigin in the schema</summary>
-    public StringValue? CoordinateOrigin
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateOrigin { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Bounding Polygon. Represents wrapcoords in the schema</summary>
-    public StringValue? WrapCoordinates
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? WrapCoordinates { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Print Toggle</summary>
-    public TrueFalseValue? Print
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Print { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? OptionalString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spid in the schema</summary>
+    public StringValue? OptionalString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Handle Toggle. Represents o:oned in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Oned
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Handle Toggle. Represents o:oned in the schema</summary>
+    public TrueFalseValue? Oned { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:regroupid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? RegroupId
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:regroupid in the schema</summary>
+    public IntegerValue? RegroupId { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? DoubleClickNotify
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema</summary>
+    public TrueFalseValue? DoubleClickNotify { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Button Behavior Toggle. Represents o:button in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Button
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Button Behavior Toggle. Represents o:button in the schema</summary>
+    public TrueFalseValue? Button { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserHidden
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema</summary>
+    public TrueFalseValue? UserHidden { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Graphical Bullet. Represents o:bullet in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Bullet
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Graphical Bullet. Represents o:bullet in the schema</summary>
+    public TrueFalseValue? Bullet { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Horizontal
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema</summary>
+    public TrueFalseValue? Horizontal { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalStandard
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema</summary>
+    public TrueFalseValue? HorizontalStandard { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalNoShade
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema</summary>
+    public TrueFalseValue? HorizontalNoShade { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public SingleValue? HorizontalPercentage
-    {
-        get => GetAttribute<SingleValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema</summary>
+    public SingleValue? HorizontalPercentage { get => GetAttribute<SingleValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowInCell
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema</summary>
+    public TrueFalseValue? AllowInCell { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowOverlap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema</summary>
+    public TrueFalseValue? AllowOverlap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserDrawn
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema</summary>
+    public TrueFalseValue? UserDrawn { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bordertopcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderTopColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bordertopcolor in the schema</summary>
+    public StringValue? BorderTopColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderleftcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderLeftColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderleftcolor in the schema</summary>
+    public StringValue? BorderLeftColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderbottomcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderBottomColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderbottomcolor in the schema</summary>
+    public StringValue? BorderBottomColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderrightcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderRightColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderrightcolor in the schema</summary>
+    public StringValue? BorderRightColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayout
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema</summary>
+    public IntegerValue? DiagramLayout { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramNodeKind
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema</summary>
+    public IntegerValue? DiagramNodeKind { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayoutMostRecentUsed
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema</summary>
+    public IntegerValue? DiagramLayoutMostRecentUsed { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Text Inset Mode. Represents o:insetmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Text Inset Mode. Represents o:insetmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>(); set => SetAttribute(value); }
 
     /// <summary>Shape Fill Toggle</summary>
-    public TrueFalseValue? Filled
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Filled { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents fillcolor in the schema</summary>
-    public StringValue? FillColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FillColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Toggle</summary>
-    public TrueFalseValue? Stroked
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Stroked { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Color. Represents strokecolor in the schema</summary>
-    public StringValue? StrokeColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Weight. Represents strokeweight in the schema</summary>
-    public StringValue? StrokeWeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeWeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Inset Border From Path. Represents insetpen in the schema</summary>
-    public TrueFalseValue? InsetPen
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? InsetPen { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spt in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Int32Value? OptionalNumber
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spt in the schema</summary>
+    public Int32Value? OptionalNumber { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Connector Type. Represents o:connectortype in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Connector Type. Represents o:connectortype in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwpure in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwpure in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwnormal in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwnormal in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ForceDash
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema</summary>
+    public TrueFalseValue? ForceDash { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? OleIcon
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema</summary>
+    public TrueFalseValue? OleIcon { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Toggle. Represents o:ole in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseBlankValue? Ole
-    {
-        get => GetAttribute<TrueFalseBlankValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Toggle. Represents o:ole in the schema</summary>
+    public TrueFalseBlankValue? Ole { get => GetAttribute<TrueFalseBlankValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? PreferRelative
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema</summary>
+    public TrueFalseValue? PreferRelative { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ClipToWrap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema</summary>
+    public TrueFalseValue? ClipToWrap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clipping Toggle. Represents o:clip in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Clip
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clipping Toggle. Represents o:clip in the schema</summary>
+    public TrueFalseValue? Clip { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Type Reference</summary>
-    public StringValue? Type
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Type { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Adjustment Parameters. Represents adj in the schema</summary>
-    public StringValue? Adjustment
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Adjustment { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents path in the schema</summary>
-    public StringValue? EdgePath
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? EdgePath { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:gfxdata in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Base64BinaryValue? EncodedPackage
-    {
-        get => GetAttribute<Base64BinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:gfxdata in the schema</summary>
+    public Base64BinaryValue? EncodedPackage { get => GetAttribute<Base64BinaryValue>(); set => SetAttribute(value); }
 
     /// <summary>Storage for Alternate Math Content. Represents equationxml in the schema</summary>
-    public StringValue? EquationXml
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? EquationXml { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1738,121 +979,113 @@ public partial class Shape : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.RightBorder());
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TextWrap());
         builder.AddChild(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, static () => new OfficeOpenXml.Vml.Spreadsheet.ClientData());
-        builder.AddElement<Shape>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("href", _ => _.Href)
-            .AddAttribute("target", _ => _.Target)
-            .AddAttribute("class", _ => _.Class)
-            .AddAttribute("title", _ => _.Title)
-            .AddAttribute("alt", _ => _.Alternate)
-            .AddAttribute("coordsize", _ => _.CoordinateSize)
-            .AddAttribute("coordorigin", _ => _.CoordinateOrigin)
-            .AddAttribute("wrapcoords", _ => _.WrapCoordinates)
-            .AddAttribute("print", _ => _.Print)
-            .AddAttribute("o:spid", _ => _.OptionalString)
-            .AddAttribute("o:oned", _ => _.Oned)
-            .AddAttribute("o:regroupid", _ => _.RegroupId)
-            .AddAttribute("o:doubleclicknotify", _ => _.DoubleClickNotify)
-            .AddAttribute("o:button", _ => _.Button)
-            .AddAttribute("o:userhidden", _ => _.UserHidden)
-            .AddAttribute("o:bullet", _ => _.Bullet)
-            .AddAttribute("o:hr", _ => _.Horizontal)
-            .AddAttribute("o:hrstd", _ => _.HorizontalStandard)
-            .AddAttribute("o:hrnoshade", _ => _.HorizontalNoShade)
-            .AddAttribute("o:hrpct", _ => _.HorizontalPercentage)
-            .AddAttribute("o:hralign", _ => _.HorizontalAlignment)
-            .AddAttribute("o:allowincell", _ => _.AllowInCell)
-            .AddAttribute("o:allowoverlap", _ => _.AllowOverlap)
-            .AddAttribute("o:userdrawn", _ => _.UserDrawn)
-            .AddAttribute("o:bordertopcolor", _ => _.BorderTopColor)
-            .AddAttribute("o:borderleftcolor", _ => _.BorderLeftColor)
-            .AddAttribute("o:borderbottomcolor", _ => _.BorderBottomColor)
-            .AddAttribute("o:borderrightcolor", _ => _.BorderRightColor)
-            .AddAttribute("o:dgmlayout", _ => _.DiagramLayout)
-            .AddAttribute("o:dgmnodekind", _ => _.DiagramNodeKind)
-            .AddAttribute("o:dgmlayoutmru", _ => _.DiagramLayoutMostRecentUsed)
-            .AddAttribute("o:insetmode", _ => _.InsetMode)
-            .AddAttribute("filled", _ => _.Filled)
-            .AddAttribute("fillcolor", _ => _.FillColor)
-            .AddAttribute("stroked", _ => _.Stroked)
-            .AddAttribute("strokecolor", _ => _.StrokeColor)
-            .AddAttribute("strokeweight", _ => _.StrokeWeight)
-            .AddAttribute("insetpen", _ => _.InsetPen)
-            .AddAttribute("o:spt", _ => _.OptionalNumber, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) }))
-            .AddAttribute("o:connectortype", _ => _.ConnectorType)
-            .AddAttribute("o:bwmode", _ => _.BlackWhiteMode)
-            .AddAttribute("o:bwpure", _ => _.PureBlackWhiteMode)
-            .AddAttribute("o:bwnormal", _ => _.NormalBlackWhiteMode)
-            .AddAttribute("o:forcedash", _ => _.ForceDash)
-            .AddAttribute("o:oleicon", _ => _.OleIcon)
-            .AddAttribute("o:ole", _ => _.Ole)
-            .AddAttribute("o:preferrelative", _ => _.PreferRelative)
-            .AddAttribute("o:cliptowrap", _ => _.ClipToWrap)
-            .AddAttribute("o:clip", _ => _.Clip)
-            .AddAttribute("type", _ => _.Type)
-            .AddAttribute("adj", _ => _.Adjustment)
-            .AddAttribute("path", _ => _.EdgePath)
-            .AddAttribute("o:gfxdata", _ => _.EncodedPackage)
-            .AddAttribute("equationxml", _ => _.EquationXml);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(Path.ElementType, 1, 1),
-                    new ElementParticle(Formulas.ElementType, 1, 1),
-                    new ElementParticle(ShapeHandles.ElementType, 1, 1),
-                    new ElementParticle(Fill.ElementType, 1, 1),
-                    new ElementParticle(Stroke.ElementType, 1, 1),
-                    new ElementParticle(Shadow.ElementType, 1, 1),
-                    new ElementParticle(TextBox.ElementType, 1, 1),
-                    new ElementParticle(TextPath.ElementType, 1, 1),
-                    new ElementParticle(ImageData.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Skew.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Extrusion.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Callout.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Lock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.ClipPath.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.SignatureLine.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Vml.Office.Ink.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Presentation.InkAnnotationFlag.ElementType, 1, 1)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("href", nameof(Href));
+        builder.AddAttribute<StringValue>("target", nameof(Target));
+        builder.AddAttribute<StringValue>("class", nameof(Class));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.AddAttribute<StringValue>("alt", nameof(Alternate));
+        builder.AddAttribute<StringValue>("coordsize", nameof(CoordinateSize));
+        builder.AddAttribute<StringValue>("coordorigin", nameof(CoordinateOrigin));
+        builder.AddAttribute<StringValue>("wrapcoords", nameof(WrapCoordinates));
+        builder.AddAttribute<TrueFalseValue>("print", nameof(Print));
+        builder.AddAttribute<StringValue>("o:spid", nameof(OptionalString));
+        builder.AddAttribute<TrueFalseValue>("o:oned", nameof(Oned));
+        builder.AddAttribute<IntegerValue>("o:regroupid", nameof(RegroupId));
+        builder.AddAttribute<TrueFalseValue>("o:doubleclicknotify", nameof(DoubleClickNotify));
+        builder.AddAttribute<TrueFalseValue>("o:button", nameof(Button));
+        builder.AddAttribute<TrueFalseValue>("o:userhidden", nameof(UserHidden));
+        builder.AddAttribute<TrueFalseValue>("o:bullet", nameof(Bullet));
+        builder.AddAttribute<TrueFalseValue>("o:hr", nameof(Horizontal));
+        builder.AddAttribute<TrueFalseValue>("o:hrstd", nameof(HorizontalStandard));
+        builder.AddAttribute<TrueFalseValue>("o:hrnoshade", nameof(HorizontalNoShade));
+        builder.AddAttribute<SingleValue>("o:hrpct", nameof(HorizontalPercentage));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>("o:hralign", nameof(HorizontalAlignment));
+        builder.AddAttribute<TrueFalseValue>("o:allowincell", nameof(AllowInCell));
+        builder.AddAttribute<TrueFalseValue>("o:allowoverlap", nameof(AllowOverlap));
+        builder.AddAttribute<TrueFalseValue>("o:userdrawn", nameof(UserDrawn));
+        builder.AddAttribute<StringValue>("o:bordertopcolor", nameof(BorderTopColor));
+        builder.AddAttribute<StringValue>("o:borderleftcolor", nameof(BorderLeftColor));
+        builder.AddAttribute<StringValue>("o:borderbottomcolor", nameof(BorderBottomColor));
+        builder.AddAttribute<StringValue>("o:borderrightcolor", nameof(BorderRightColor));
+        builder.AddAttribute<IntegerValue>("o:dgmlayout", nameof(DiagramLayout));
+        builder.AddAttribute<IntegerValue>("o:dgmnodekind", nameof(DiagramNodeKind));
+        builder.AddAttribute<IntegerValue>("o:dgmlayoutmru", nameof(DiagramLayoutMostRecentUsed));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>("o:insetmode", nameof(InsetMode));
+        builder.AddAttribute<TrueFalseValue>("filled", nameof(Filled));
+        builder.AddAttribute<StringValue>("fillcolor", nameof(FillColor));
+        builder.AddAttribute<TrueFalseValue>("stroked", nameof(Stroked));
+        builder.AddAttribute<StringValue>("strokecolor", nameof(StrokeColor));
+        builder.AddAttribute<StringValue>("strokeweight", nameof(StrokeWeight));
+        builder.AddAttribute<TrueFalseValue>("insetpen", nameof(InsetPen));
+        builder.AddAttribute<Int32Value>("o:spt", nameof(OptionalNumber), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>("o:connectortype", nameof(ConnectorType));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwmode", nameof(BlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwpure", nameof(PureBlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwnormal", nameof(NormalBlackWhiteMode));
+        builder.AddAttribute<TrueFalseValue>("o:forcedash", nameof(ForceDash));
+        builder.AddAttribute<TrueFalseValue>("o:oleicon", nameof(OleIcon));
+        builder.AddAttribute<TrueFalseBlankValue>("o:ole", nameof(Ole));
+        builder.AddAttribute<TrueFalseValue>("o:preferrelative", nameof(PreferRelative));
+        builder.AddAttribute<TrueFalseValue>("o:cliptowrap", nameof(ClipToWrap));
+        builder.AddAttribute<TrueFalseValue>("o:clip", nameof(Clip));
+        builder.AddAttribute<StringValue>("type", nameof(Type));
+        builder.AddAttribute<StringValue>("adj", nameof(Adjustment));
+        builder.AddAttribute<StringValue>("path", nameof(EdgePath));
+        builder.AddAttribute<Base64BinaryValue>("o:gfxdata", nameof(EncodedPackage));
+        builder.AddAttribute<StringValue>("equationxml", nameof(EquationXml));
+        builder.Particle = Particle.Choice(1, 0, [
+            Particle.Group([
+                Particle.Choice([
+                    Particle.Element(Path.ElementType),
+                    Particle.Element(Formulas.ElementType),
+                    Particle.Element(ShapeHandles.ElementType),
+                    Particle.Element(Fill.ElementType),
+                    Particle.Element(Stroke.ElementType),
+                    Particle.Element(Shadow.ElementType),
+                    Particle.Element(TextBox.ElementType),
+                    Particle.Element(TextPath.ElementType),
+                    Particle.Element(ImageData.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Skew.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Extrusion.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Callout.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Lock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.ClipPath.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.SignatureLine.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
+                    Particle.Element(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)])]),
+            Particle.Element(OfficeOpenXml.Vml.Office.Ink.ElementType),
+            Particle.Element(OfficeOpenXml.Vml.Presentation.InkAnnotationFlag.ElementType)]);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayout"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayoutmru"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shape>(deep);
 }
 
 /// <summary>
 /// <para>Shape Template.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is v:shapetype.</para>
+/// <para>The v:shapetype element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Complex" /> <c>&lt;o:complex></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
+///   <item><see cref="Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
+///   <item><see cref="Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
+///   <item><see cref="Vml.Office.Complex" /> <c>&lt;o:complex></c></item>
+///   <item><see cref="Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
+///   <item><see cref="Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
+///   <item><see cref="Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
+///   <item><see cref="Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
+///   <item><see cref="Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
 ///   <item><see cref="Fill" /> <c>&lt;v:fill></c></item>
 ///   <item><see cref="Formulas" /> <c>&lt;v:formulas></c></item>
 ///   <item><see cref="ShapeHandles" /> <c>&lt;v:handles></c></item>
@@ -1862,412 +1095,188 @@ public partial class Shape : OpenXmlCompositeElement
 ///   <item><see cref="Stroke" /> <c>&lt;v:stroke></c></item>
 ///   <item><see cref="TextPath" /> <c>&lt;v:textpath></c></item>
 ///   <item><see cref="TextBox" /> <c>&lt;v:textbox></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
+///   <item><see cref="Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
+///   <item><see cref="Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
+///   <item><see cref="Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
+///   <item><see cref="Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
+///   <item><see cref="Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
+///   <item><see cref="Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
+///   <item><see cref="Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
 /// </list>
 /// </remarks>
 public partial class Shapetype : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "shapetype"), new("urn:schemas-microsoft-com:vml", "CT_Shapetype"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "shapetype"), new(Ns.v, "CT_Shapetype"));
 
-    public Shapetype()
-    {
-    }
+    public Shapetype() { }
 
-    public Shapetype(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Shapetype(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Shapetype(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Shapetype(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Shapetype(string outerXml) : base(outerXml)
-    {
-    }
+    public Shapetype(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Styling Properties</summary>
-    public StringValue? Style
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Style { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Target</summary>
-    public StringValue? Href
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Href { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Display Target</summary>
-    public StringValue? Target
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Target { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>CSS Reference</summary>
-    public StringValue? Class
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Class { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Title</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Alternate Text. Represents alt in the schema</summary>
-    public StringValue? Alternate
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Alternate { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Size. Represents coordsize in the schema</summary>
-    public StringValue? CoordinateSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Origin. Represents coordorigin in the schema</summary>
-    public StringValue? CoordinateOrigin
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateOrigin { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Bounding Polygon. Represents wrapcoords in the schema</summary>
-    public StringValue? WrapCoordinates
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? WrapCoordinates { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Print Toggle</summary>
-    public TrueFalseValue? Print
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Print { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? OptionalString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spid in the schema</summary>
+    public StringValue? OptionalString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Handle Toggle. Represents o:oned in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Oned
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Handle Toggle. Represents o:oned in the schema</summary>
+    public TrueFalseValue? Oned { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:regroupid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? RegroupId
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:regroupid in the schema</summary>
+    public IntegerValue? RegroupId { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? DoubleClickNotify
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema</summary>
+    public TrueFalseValue? DoubleClickNotify { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Button Behavior Toggle. Represents o:button in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Button
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Button Behavior Toggle. Represents o:button in the schema</summary>
+    public TrueFalseValue? Button { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserHidden
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema</summary>
+    public TrueFalseValue? UserHidden { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Graphical Bullet. Represents o:bullet in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Bullet
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Graphical Bullet. Represents o:bullet in the schema</summary>
+    public TrueFalseValue? Bullet { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Horizontal
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema</summary>
+    public TrueFalseValue? Horizontal { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalStandard
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema</summary>
+    public TrueFalseValue? HorizontalStandard { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalNoShade
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema</summary>
+    public TrueFalseValue? HorizontalNoShade { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public SingleValue? HorizontalPercentage
-    {
-        get => GetAttribute<SingleValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema</summary>
+    public SingleValue? HorizontalPercentage { get => GetAttribute<SingleValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowInCell
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema</summary>
+    public TrueFalseValue? AllowInCell { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowOverlap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema</summary>
+    public TrueFalseValue? AllowOverlap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserDrawn
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema</summary>
+    public TrueFalseValue? UserDrawn { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bordertopcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderTopColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bordertopcolor in the schema</summary>
+    public StringValue? BorderTopColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderleftcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderLeftColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderleftcolor in the schema</summary>
+    public StringValue? BorderLeftColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderbottomcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderBottomColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderbottomcolor in the schema</summary>
+    public StringValue? BorderBottomColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderrightcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderRightColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderrightcolor in the schema</summary>
+    public StringValue? BorderRightColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayout
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema</summary>
+    public IntegerValue? DiagramLayout { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramNodeKind
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema</summary>
+    public IntegerValue? DiagramNodeKind { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayoutMostRecentUsed
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema</summary>
+    public IntegerValue? DiagramLayoutMostRecentUsed { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Text Inset Mode. Represents o:insetmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Text Inset Mode. Represents o:insetmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>(); set => SetAttribute(value); }
 
     /// <summary>Shape Fill Toggle</summary>
-    public TrueFalseValue? Filled
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Filled { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents fillcolor in the schema</summary>
-    public StringValue? FillColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FillColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Toggle</summary>
-    public TrueFalseValue? Stroked
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Stroked { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Color. Represents strokecolor in the schema</summary>
-    public StringValue? StrokeColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Weight. Represents strokeweight in the schema</summary>
-    public StringValue? StrokeWeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeWeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Inset Border From Path. Represents insetpen in the schema</summary>
-    public TrueFalseValue? InsetPen
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? InsetPen { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spt in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Int32Value? OptionalNumber
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spt in the schema</summary>
+    public Int32Value? OptionalNumber { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Connector Type. Represents o:connectortype in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Connector Type. Represents o:connectortype in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwpure in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwpure in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwnormal in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwnormal in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ForceDash
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema</summary>
+    public TrueFalseValue? ForceDash { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? OleIcon
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema</summary>
+    public TrueFalseValue? OleIcon { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Toggle. Represents o:ole in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseBlankValue? Ole
-    {
-        get => GetAttribute<TrueFalseBlankValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Toggle. Represents o:ole in the schema</summary>
+    public TrueFalseBlankValue? Ole { get => GetAttribute<TrueFalseBlankValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? PreferRelative
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema</summary>
+    public TrueFalseValue? PreferRelative { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ClipToWrap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema</summary>
+    public TrueFalseValue? ClipToWrap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clipping Toggle. Represents o:clip in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Clip
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clipping Toggle. Represents o:clip in the schema</summary>
+    public TrueFalseValue? Clip { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Adjustment Parameters. Represents adj in the schema</summary>
-    public StringValue? Adjustment
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Adjustment { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents path in the schema</summary>
-    public StringValue? EdgePath
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? EdgePath { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Master Element Toggle. Represents o:master in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? Master
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Master Element Toggle. Represents o:master in the schema</summary>
+    public StringValue? Master { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2297,113 +1306,105 @@ public partial class Shapetype : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.RightBorder());
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TextWrap());
         builder.AddChild(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, static () => new OfficeOpenXml.Vml.Spreadsheet.ClientData());
-        builder.AddElement<Shapetype>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("href", _ => _.Href)
-            .AddAttribute("target", _ => _.Target)
-            .AddAttribute("class", _ => _.Class)
-            .AddAttribute("title", _ => _.Title)
-            .AddAttribute("alt", _ => _.Alternate)
-            .AddAttribute("coordsize", _ => _.CoordinateSize)
-            .AddAttribute("coordorigin", _ => _.CoordinateOrigin)
-            .AddAttribute("wrapcoords", _ => _.WrapCoordinates)
-            .AddAttribute("print", _ => _.Print)
-            .AddAttribute("o:spid", _ => _.OptionalString)
-            .AddAttribute("o:oned", _ => _.Oned)
-            .AddAttribute("o:regroupid", _ => _.RegroupId)
-            .AddAttribute("o:doubleclicknotify", _ => _.DoubleClickNotify)
-            .AddAttribute("o:button", _ => _.Button)
-            .AddAttribute("o:userhidden", _ => _.UserHidden)
-            .AddAttribute("o:bullet", _ => _.Bullet)
-            .AddAttribute("o:hr", _ => _.Horizontal)
-            .AddAttribute("o:hrstd", _ => _.HorizontalStandard)
-            .AddAttribute("o:hrnoshade", _ => _.HorizontalNoShade)
-            .AddAttribute("o:hrpct", _ => _.HorizontalPercentage)
-            .AddAttribute("o:hralign", _ => _.HorizontalAlignment)
-            .AddAttribute("o:allowincell", _ => _.AllowInCell)
-            .AddAttribute("o:allowoverlap", _ => _.AllowOverlap)
-            .AddAttribute("o:userdrawn", _ => _.UserDrawn)
-            .AddAttribute("o:bordertopcolor", _ => _.BorderTopColor)
-            .AddAttribute("o:borderleftcolor", _ => _.BorderLeftColor)
-            .AddAttribute("o:borderbottomcolor", _ => _.BorderBottomColor)
-            .AddAttribute("o:borderrightcolor", _ => _.BorderRightColor)
-            .AddAttribute("o:dgmlayout", _ => _.DiagramLayout)
-            .AddAttribute("o:dgmnodekind", _ => _.DiagramNodeKind)
-            .AddAttribute("o:dgmlayoutmru", _ => _.DiagramLayoutMostRecentUsed)
-            .AddAttribute("o:insetmode", _ => _.InsetMode)
-            .AddAttribute("filled", _ => _.Filled)
-            .AddAttribute("fillcolor", _ => _.FillColor)
-            .AddAttribute("stroked", _ => _.Stroked)
-            .AddAttribute("strokecolor", _ => _.StrokeColor)
-            .AddAttribute("strokeweight", _ => _.StrokeWeight)
-            .AddAttribute("insetpen", _ => _.InsetPen)
-            .AddAttribute("o:spt", _ => _.OptionalNumber, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) }))
-            .AddAttribute("o:connectortype", _ => _.ConnectorType)
-            .AddAttribute("o:bwmode", _ => _.BlackWhiteMode)
-            .AddAttribute("o:bwpure", _ => _.PureBlackWhiteMode)
-            .AddAttribute("o:bwnormal", _ => _.NormalBlackWhiteMode)
-            .AddAttribute("o:forcedash", _ => _.ForceDash)
-            .AddAttribute("o:oleicon", _ => _.OleIcon)
-            .AddAttribute("o:ole", _ => _.Ole)
-            .AddAttribute("o:preferrelative", _ => _.PreferRelative)
-            .AddAttribute("o:cliptowrap", _ => _.ClipToWrap)
-            .AddAttribute("o:clip", _ => _.Clip)
-            .AddAttribute("adj", _ => _.Adjustment)
-            .AddAttribute("path", _ => _.EdgePath)
-            .AddAttribute("o:master", _ => _.Master);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(Path.ElementType, 1, 1),
-                    new ElementParticle(Formulas.ElementType, 1, 1),
-                    new ElementParticle(ShapeHandles.ElementType, 1, 1),
-                    new ElementParticle(Fill.ElementType, 1, 1),
-                    new ElementParticle(Stroke.ElementType, 1, 1),
-                    new ElementParticle(Shadow.ElementType, 1, 1),
-                    new ElementParticle(TextBox.ElementType, 1, 1),
-                    new ElementParticle(TextPath.ElementType, 1, 1),
-                    new ElementParticle(ImageData.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Skew.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Extrusion.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Callout.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Lock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.ClipPath.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.SignatureLine.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Vml.Office.Complex.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("href", nameof(Href));
+        builder.AddAttribute<StringValue>("target", nameof(Target));
+        builder.AddAttribute<StringValue>("class", nameof(Class));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.AddAttribute<StringValue>("alt", nameof(Alternate));
+        builder.AddAttribute<StringValue>("coordsize", nameof(CoordinateSize));
+        builder.AddAttribute<StringValue>("coordorigin", nameof(CoordinateOrigin));
+        builder.AddAttribute<StringValue>("wrapcoords", nameof(WrapCoordinates));
+        builder.AddAttribute<TrueFalseValue>("print", nameof(Print));
+        builder.AddAttribute<StringValue>("o:spid", nameof(OptionalString));
+        builder.AddAttribute<TrueFalseValue>("o:oned", nameof(Oned));
+        builder.AddAttribute<IntegerValue>("o:regroupid", nameof(RegroupId));
+        builder.AddAttribute<TrueFalseValue>("o:doubleclicknotify", nameof(DoubleClickNotify));
+        builder.AddAttribute<TrueFalseValue>("o:button", nameof(Button));
+        builder.AddAttribute<TrueFalseValue>("o:userhidden", nameof(UserHidden));
+        builder.AddAttribute<TrueFalseValue>("o:bullet", nameof(Bullet));
+        builder.AddAttribute<TrueFalseValue>("o:hr", nameof(Horizontal));
+        builder.AddAttribute<TrueFalseValue>("o:hrstd", nameof(HorizontalStandard));
+        builder.AddAttribute<TrueFalseValue>("o:hrnoshade", nameof(HorizontalNoShade));
+        builder.AddAttribute<SingleValue>("o:hrpct", nameof(HorizontalPercentage));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>("o:hralign", nameof(HorizontalAlignment));
+        builder.AddAttribute<TrueFalseValue>("o:allowincell", nameof(AllowInCell));
+        builder.AddAttribute<TrueFalseValue>("o:allowoverlap", nameof(AllowOverlap));
+        builder.AddAttribute<TrueFalseValue>("o:userdrawn", nameof(UserDrawn));
+        builder.AddAttribute<StringValue>("o:bordertopcolor", nameof(BorderTopColor));
+        builder.AddAttribute<StringValue>("o:borderleftcolor", nameof(BorderLeftColor));
+        builder.AddAttribute<StringValue>("o:borderbottomcolor", nameof(BorderBottomColor));
+        builder.AddAttribute<StringValue>("o:borderrightcolor", nameof(BorderRightColor));
+        builder.AddAttribute<IntegerValue>("o:dgmlayout", nameof(DiagramLayout));
+        builder.AddAttribute<IntegerValue>("o:dgmnodekind", nameof(DiagramNodeKind));
+        builder.AddAttribute<IntegerValue>("o:dgmlayoutmru", nameof(DiagramLayoutMostRecentUsed));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>("o:insetmode", nameof(InsetMode));
+        builder.AddAttribute<TrueFalseValue>("filled", nameof(Filled));
+        builder.AddAttribute<StringValue>("fillcolor", nameof(FillColor));
+        builder.AddAttribute<TrueFalseValue>("stroked", nameof(Stroked));
+        builder.AddAttribute<StringValue>("strokecolor", nameof(StrokeColor));
+        builder.AddAttribute<StringValue>("strokeweight", nameof(StrokeWeight));
+        builder.AddAttribute<TrueFalseValue>("insetpen", nameof(InsetPen));
+        builder.AddAttribute<Int32Value>("o:spt", nameof(OptionalNumber), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>("o:connectortype", nameof(ConnectorType));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwmode", nameof(BlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwpure", nameof(PureBlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwnormal", nameof(NormalBlackWhiteMode));
+        builder.AddAttribute<TrueFalseValue>("o:forcedash", nameof(ForceDash));
+        builder.AddAttribute<TrueFalseValue>("o:oleicon", nameof(OleIcon));
+        builder.AddAttribute<TrueFalseBlankValue>("o:ole", nameof(Ole));
+        builder.AddAttribute<TrueFalseValue>("o:preferrelative", nameof(PreferRelative));
+        builder.AddAttribute<TrueFalseValue>("o:cliptowrap", nameof(ClipToWrap));
+        builder.AddAttribute<TrueFalseValue>("o:clip", nameof(Clip));
+        builder.AddAttribute<StringValue>("adj", nameof(Adjustment));
+        builder.AddAttribute<StringValue>("path", nameof(EdgePath));
+        builder.AddAttribute<StringValue>("o:master", nameof(Master));
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(Path.ElementType),
+                    Particle.Element(Formulas.ElementType),
+                    Particle.Element(ShapeHandles.ElementType),
+                    Particle.Element(Fill.ElementType),
+                    Particle.Element(Stroke.ElementType),
+                    Particle.Element(Shadow.ElementType),
+                    Particle.Element(TextBox.ElementType),
+                    Particle.Element(TextPath.ElementType),
+                    Particle.Element(ImageData.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Skew.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Extrusion.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Callout.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Lock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.ClipPath.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.SignatureLine.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
+                    Particle.Element(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)])]),
+            Particle.Element(OfficeOpenXml.Vml.Office.Complex.ElementType, 0, 1)]);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayout"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayoutmru"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shapetype>(deep);
 }
 
 /// <summary>
 /// <para>Shape Group.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is v:group.</para>
+/// <para>The v:group element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Diagram" /> <c>&lt;o:diagram></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
+///   <item><see cref="Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
+///   <item><see cref="Vml.Office.Diagram" /> <c>&lt;o:diagram></c></item>
+///   <item><see cref="Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
 ///   <item><see cref="Arc" /> <c>&lt;v:arc></c></item>
 ///   <item><see cref="Curve" /> <c>&lt;v:curve></c></item>
 ///   <item><see cref="Group" /> <c>&lt;v:group></c></item>
@@ -2415,268 +1416,124 @@ public partial class Shapetype : OpenXmlCompositeElement
 ///   <item><see cref="RoundRectangle" /> <c>&lt;v:roundrect></c></item>
 ///   <item><see cref="Shape" /> <c>&lt;v:shape></c></item>
 ///   <item><see cref="Shapetype" /> <c>&lt;v:shapetype></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
+///   <item><see cref="Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
+///   <item><see cref="Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
+///   <item><see cref="Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
 /// </list>
 /// </remarks>
 public partial class Group : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "group"), new("urn:schemas-microsoft-com:vml", "CT_Group"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "group"), new(Ns.v, "CT_Group"));
 
-    public Group()
-    {
-    }
+    public Group() { }
 
-    public Group(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Group(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Group(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Group(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Group(string outerXml) : base(outerXml)
-    {
-    }
+    public Group(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Styling Properties</summary>
-    public StringValue? Style
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Style { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Target</summary>
-    public StringValue? Href
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Href { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Display Target</summary>
-    public StringValue? Target
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Target { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>CSS Reference</summary>
-    public StringValue? Class
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Class { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Title</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Alternate Text. Represents alt in the schema</summary>
-    public StringValue? Alternate
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Alternate { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Size. Represents coordsize in the schema</summary>
-    public StringValue? CoordinateSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Origin. Represents coordorigin in the schema</summary>
-    public StringValue? CoordinateOrigin
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateOrigin { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Bounding Polygon. Represents wrapcoords in the schema</summary>
-    public StringValue? WrapCoordinates
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? WrapCoordinates { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Print Toggle</summary>
-    public TrueFalseValue? Print
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Print { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? OptionalString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spid in the schema</summary>
+    public StringValue? OptionalString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:oned in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Oned
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:oned in the schema</summary>
+    public TrueFalseValue? Oned { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:regroupid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? RegroupId
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:regroupid in the schema</summary>
+    public IntegerValue? RegroupId { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:doubleclicknotify in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? DoubleClickNotify
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:doubleclicknotify in the schema</summary>
+    public TrueFalseValue? DoubleClickNotify { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:button in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Button
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:button in the schema</summary>
+    public TrueFalseValue? Button { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:userhidden in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserHidden
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:userhidden in the schema</summary>
+    public TrueFalseValue? UserHidden { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bullet in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Bullet
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bullet in the schema</summary>
+    public TrueFalseValue? Bullet { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:hr in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Horizontal
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:hr in the schema</summary>
+    public TrueFalseValue? Horizontal { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:hrstd in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalStandard
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:hrstd in the schema</summary>
+    public TrueFalseValue? HorizontalStandard { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:hrnoshade in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalNoShade
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:hrnoshade in the schema</summary>
+    public TrueFalseValue? HorizontalNoShade { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:hrpct in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public SingleValue? HorizontalPercentage
-    {
-        get => GetAttribute<SingleValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:hrpct in the schema</summary>
+    public SingleValue? HorizontalPercentage { get => GetAttribute<SingleValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:hralign in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:hralign in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:allowincell in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowInCell
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:allowincell in the schema</summary>
+    public TrueFalseValue? AllowInCell { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:allowoverlap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowOverlap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:allowoverlap in the schema</summary>
+    public TrueFalseValue? AllowOverlap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:userdrawn in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserDrawn
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:userdrawn in the schema</summary>
+    public TrueFalseValue? UserDrawn { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:dgmlayout in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayout
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:dgmlayout in the schema</summary>
+    public IntegerValue? DiagramLayout { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:dgmnodekind in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramNodeKind
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:dgmnodekind in the schema</summary>
+    public IntegerValue? DiagramNodeKind { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:dgmlayoutmru in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayoutMostRecentUsed
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:dgmlayoutmru in the schema</summary>
+    public IntegerValue? DiagramLayoutMostRecentUsed { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:insetmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:insetmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Encoded Package. Represents o:gfxdata in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Base64BinaryValue? Gfxdata
-    {
-        get => GetAttribute<Base64BinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Encoded Package. Represents o:gfxdata in the schema</summary>
+    public Base64BinaryValue? Gfxdata { get => GetAttribute<Base64BinaryValue>(); set => SetAttribute(value); }
 
     /// <summary>Group Diagram Type. Represents editas in the schema</summary>
-    public EnumValue<EditAsValues>? EditAs
-    {
-        get => GetAttribute<EnumValue<EditAsValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<EditAsValues>? EditAs { get => GetAttribute<EnumValue<EditAsValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:tableproperties in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? TableProperties
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:tableproperties in the schema</summary>
+    public StringValue? TableProperties { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Table Row Height Limits. Represents o:tablelimits in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? TableLimits
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Table Row Height Limits. Represents o:tablelimits in the schema</summary>
+    public StringValue? TableLimits { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2699,195 +1556,147 @@ public partial class Group : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.AnchorLock());
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TextWrap());
         builder.AddChild(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, static () => new OfficeOpenXml.Vml.Spreadsheet.ClientData());
-        builder.AddElement<Group>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("href", _ => _.Href)
-            .AddAttribute("target", _ => _.Target)
-            .AddAttribute("class", _ => _.Class)
-            .AddAttribute("title", _ => _.Title)
-            .AddAttribute("alt", _ => _.Alternate)
-            .AddAttribute("coordsize", _ => _.CoordinateSize)
-            .AddAttribute("coordorigin", _ => _.CoordinateOrigin)
-            .AddAttribute("wrapcoords", _ => _.WrapCoordinates)
-            .AddAttribute("print", _ => _.Print)
-            .AddAttribute("o:spid", _ => _.OptionalString)
-            .AddAttribute("o:oned", _ => _.Oned)
-            .AddAttribute("o:regroupid", _ => _.RegroupId)
-            .AddAttribute("o:doubleclicknotify", _ => _.DoubleClickNotify)
-            .AddAttribute("o:button", _ => _.Button)
-            .AddAttribute("o:userhidden", _ => _.UserHidden)
-            .AddAttribute("o:bullet", _ => _.Bullet)
-            .AddAttribute("o:hr", _ => _.Horizontal)
-            .AddAttribute("o:hrstd", _ => _.HorizontalStandard)
-            .AddAttribute("o:hrnoshade", _ => _.HorizontalNoShade)
-            .AddAttribute("o:hrpct", _ => _.HorizontalPercentage)
-            .AddAttribute("o:hralign", _ => _.HorizontalAlignment)
-            .AddAttribute("o:allowincell", _ => _.AllowInCell)
-            .AddAttribute("o:allowoverlap", _ => _.AllowOverlap)
-            .AddAttribute("o:userdrawn", _ => _.UserDrawn)
-            .AddAttribute("o:dgmlayout", _ => _.DiagramLayout)
-            .AddAttribute("o:dgmnodekind", _ => _.DiagramNodeKind)
-            .AddAttribute("o:dgmlayoutmru", _ => _.DiagramLayoutMostRecentUsed)
-            .AddAttribute("o:insetmode", _ => _.InsetMode)
-            .AddAttribute("o:gfxdata", _ => _.Gfxdata)
-            .AddAttribute("editas", _ => _.EditAs)
-            .AddAttribute("o:tableproperties", _ => _.TableProperties)
-            .AddAttribute("o:tablelimits", _ => _.TableLimits);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
-        {
-            new ElementParticle(Group.ElementType, 1, 1),
-            new ElementParticle(Shape.ElementType, 1, 1),
-            new ElementParticle(Shapetype.ElementType, 1, 1),
-            new ElementParticle(Arc.ElementType, 1, 1),
-            new ElementParticle(Curve.ElementType, 1, 1),
-            new ElementParticle(ImageFile.ElementType, 1, 1),
-            new ElementParticle(Line.ElementType, 1, 1),
-            new ElementParticle(Oval.ElementType, 1, 1),
-            new ElementParticle(PolyLine.ElementType, 1, 1),
-            new ElementParticle(Rectangle.ElementType, 1, 1),
-            new ElementParticle(RoundRectangle.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.Diagram.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.Lock.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Office.ClipPath.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("href", nameof(Href));
+        builder.AddAttribute<StringValue>("target", nameof(Target));
+        builder.AddAttribute<StringValue>("class", nameof(Class));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.AddAttribute<StringValue>("alt", nameof(Alternate));
+        builder.AddAttribute<StringValue>("coordsize", nameof(CoordinateSize));
+        builder.AddAttribute<StringValue>("coordorigin", nameof(CoordinateOrigin));
+        builder.AddAttribute<StringValue>("wrapcoords", nameof(WrapCoordinates));
+        builder.AddAttribute<TrueFalseValue>("print", nameof(Print));
+        builder.AddAttribute<StringValue>("o:spid", nameof(OptionalString));
+        builder.AddAttribute<TrueFalseValue>("o:oned", nameof(Oned));
+        builder.AddAttribute<IntegerValue>("o:regroupid", nameof(RegroupId));
+        builder.AddAttribute<TrueFalseValue>("o:doubleclicknotify", nameof(DoubleClickNotify));
+        builder.AddAttribute<TrueFalseValue>("o:button", nameof(Button));
+        builder.AddAttribute<TrueFalseValue>("o:userhidden", nameof(UserHidden));
+        builder.AddAttribute<TrueFalseValue>("o:bullet", nameof(Bullet));
+        builder.AddAttribute<TrueFalseValue>("o:hr", nameof(Horizontal));
+        builder.AddAttribute<TrueFalseValue>("o:hrstd", nameof(HorizontalStandard));
+        builder.AddAttribute<TrueFalseValue>("o:hrnoshade", nameof(HorizontalNoShade));
+        builder.AddAttribute<SingleValue>("o:hrpct", nameof(HorizontalPercentage));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>("o:hralign", nameof(HorizontalAlignment));
+        builder.AddAttribute<TrueFalseValue>("o:allowincell", nameof(AllowInCell));
+        builder.AddAttribute<TrueFalseValue>("o:allowoverlap", nameof(AllowOverlap));
+        builder.AddAttribute<TrueFalseValue>("o:userdrawn", nameof(UserDrawn));
+        builder.AddAttribute<IntegerValue>("o:dgmlayout", nameof(DiagramLayout));
+        builder.AddAttribute<IntegerValue>("o:dgmnodekind", nameof(DiagramNodeKind));
+        builder.AddAttribute<IntegerValue>("o:dgmlayoutmru", nameof(DiagramLayoutMostRecentUsed));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>("o:insetmode", nameof(InsetMode));
+        builder.AddAttribute<Base64BinaryValue>("o:gfxdata", nameof(Gfxdata));
+        builder.AddAttribute<EnumValue<EditAsValues>>("editas", nameof(EditAs));
+        builder.AddAttribute<StringValue>("o:tableproperties", nameof(TableProperties));
+        builder.AddAttribute<StringValue>("o:tablelimits", nameof(TableLimits));
+        builder.Particle = Particle.Choice(1, 0, [
+            Particle.Element(Group.ElementType),
+            Particle.Element(Shape.ElementType),
+            Particle.Element(Shapetype.ElementType),
+            Particle.Element(Arc.ElementType),
+            Particle.Element(Curve.ElementType),
+            Particle.Element(ImageFile.ElementType),
+            Particle.Element(Line.ElementType),
+            Particle.Element(Oval.ElementType),
+            Particle.Element(PolyLine.ElementType),
+            Particle.Element(Rectangle.ElementType),
+            Particle.Element(RoundRectangle.ElementType),
+            Particle.Element(OfficeOpenXml.Vml.Office.Diagram.ElementType),
+            Particle.Element(OfficeOpenXml.Vml.Office.Lock.ElementType),
+            Particle.Element(OfficeOpenXml.Vml.Office.ClipPath.ElementType),
+            Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType),
+            Particle.Element(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType),
+            Particle.Element(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1)]);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:tableproperties"), true, new string[] { "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayout"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayoutmru"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Group>(deep);
 }
 
 /// <summary>
 /// <para>Document Background.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is v:background.</para>
+/// <para>The v:background element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Fill" /> <c>&lt;v:fill></c></item>
+///   <item><see cref="Vml.Fill" /> <c>&lt;v:fill></c></item>
 /// </list>
 /// </remarks>
 public partial class Background : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "background"), new("urn:schemas-microsoft-com:vml", "CT_Background"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "background"), new(Ns.v, "CT_Background"));
 
-    public Background()
-    {
-    }
+    public Background() { }
 
-    public Background(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Background(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Background(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Background(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Background(string outerXml) : base(outerXml)
-    {
-    }
+    public Background(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Fill Toggle. Represents fill in the schema</summary>
-    public TrueFalseValue? Filled
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Filled { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Fill Color</summary>
-    public StringValue? Fillcolor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Fillcolor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwpure in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwpure in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwnormal in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwnormal in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:targetscreensize in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ScreenSizeValues>? TargetScreenSize
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ScreenSizeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:targetscreensize in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.ScreenSizeValues>? TargetScreenSize { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ScreenSizeValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Fill.ElementType, static () => new Fill());
-        builder.AddElement<Background>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsToken = (true), MaxLength = (255L) }))
-            .AddAttribute("fill", _ => _.Filled)
-            .AddAttribute("fillcolor", _ => _.Fillcolor)
-            .AddAttribute("o:bwmode", _ => _.BlackWhiteMode)
-            .AddAttribute("o:bwpure", _ => _.PureBlackWhiteMode)
-            .AddAttribute("o:bwnormal", _ => _.NormalBlackWhiteMode)
-            .AddAttribute("o:targetscreensize", _ => _.TargetScreenSize);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Fill.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsToken = (true), MaxLength = (255L) });
+        builder.AddAttribute<TrueFalseValue>("fill", nameof(Filled));
+        builder.AddAttribute<StringValue>("fillcolor", nameof(Fillcolor));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwmode", nameof(BlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwpure", nameof(PureBlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwnormal", nameof(NormalBlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.ScreenSizeValues>>("o:targetscreensize", nameof(TargetScreenSize));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Fill.ElementType, 0, 1)]);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
     }
 
-    /// <summary>Represents v:fill. xmlns:v = urn:schemas-microsoft-com:vml</summary>
-    public Fill? Fill
-    {
-        get => GetElement(Fill.ElementType) as Fill;
-        set => SetElement(value, Fill.ElementType);
-    }
+    /// <summary>Represents v:fill</summary>
+    public Fill? Fill { get => GetElement(Fill.ElementType) as Fill; set => SetElement(value, Fill.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Background>(deep);
 }
 
 /// <summary>
 /// <para>Arc Segment.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is v:arc.</para>
+/// <para>The v:arc element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
+///   <item><see cref="Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
+///   <item><see cref="Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
+///   <item><see cref="Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
+///   <item><see cref="Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
+///   <item><see cref="Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
+///   <item><see cref="Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
+///   <item><see cref="Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
 ///   <item><see cref="Fill" /> <c>&lt;v:fill></c></item>
 ///   <item><see cref="Formulas" /> <c>&lt;v:formulas></c></item>
 ///   <item><see cref="ShapeHandles" /> <c>&lt;v:handles></c></item>
@@ -2897,405 +1706,185 @@ public partial class Background : OpenXmlCompositeElement
 ///   <item><see cref="Stroke" /> <c>&lt;v:stroke></c></item>
 ///   <item><see cref="TextPath" /> <c>&lt;v:textpath></c></item>
 ///   <item><see cref="TextBox" /> <c>&lt;v:textbox></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
+///   <item><see cref="Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
+///   <item><see cref="Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
+///   <item><see cref="Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
+///   <item><see cref="Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
+///   <item><see cref="Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
+///   <item><see cref="Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
+///   <item><see cref="Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
 /// </list>
 /// </remarks>
 public partial class Arc : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "arc"), new("urn:schemas-microsoft-com:vml", "CT_Arc"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "arc"), new(Ns.v, "CT_Arc"));
 
-    public Arc()
-    {
-    }
+    public Arc() { }
 
-    public Arc(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Arc(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Arc(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Arc(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Arc(string outerXml) : base(outerXml)
-    {
-    }
+    public Arc(string outerXml) : base(outerXml) { }
 
-    /// <summary>Represents o:spid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? OptionalString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spid in the schema</summary>
+    public StringValue? OptionalString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Handle Toggle. Represents o:oned in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Oned
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Handle Toggle. Represents o:oned in the schema</summary>
+    public TrueFalseValue? Oned { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:regroupid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? RegroupId
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:regroupid in the schema</summary>
+    public IntegerValue? RegroupId { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? DoubleClickNotify
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema</summary>
+    public TrueFalseValue? DoubleClickNotify { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Button Behavior Toggle. Represents o:button in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Button
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Button Behavior Toggle. Represents o:button in the schema</summary>
+    public TrueFalseValue? Button { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserHidden
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema</summary>
+    public TrueFalseValue? UserHidden { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Graphical Bullet. Represents o:bullet in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Bullet
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Graphical Bullet. Represents o:bullet in the schema</summary>
+    public TrueFalseValue? Bullet { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Horizontal
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema</summary>
+    public TrueFalseValue? Horizontal { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalStandard
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema</summary>
+    public TrueFalseValue? HorizontalStandard { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalNoShade
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema</summary>
+    public TrueFalseValue? HorizontalNoShade { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public SingleValue? HorizontalPercentage
-    {
-        get => GetAttribute<SingleValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema</summary>
+    public SingleValue? HorizontalPercentage { get => GetAttribute<SingleValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowInCell
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema</summary>
+    public TrueFalseValue? AllowInCell { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowOverlap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema</summary>
+    public TrueFalseValue? AllowOverlap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserDrawn
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema</summary>
+    public TrueFalseValue? UserDrawn { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bordertopcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderTopColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bordertopcolor in the schema</summary>
+    public StringValue? BorderTopColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderleftcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderLeftColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderleftcolor in the schema</summary>
+    public StringValue? BorderLeftColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderbottomcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderBottomColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderbottomcolor in the schema</summary>
+    public StringValue? BorderBottomColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderrightcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderRightColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderrightcolor in the schema</summary>
+    public StringValue? BorderRightColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayout
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema</summary>
+    public IntegerValue? DiagramLayout { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramNodeKind
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema</summary>
+    public IntegerValue? DiagramNodeKind { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayoutMostRecentUsed
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema</summary>
+    public IntegerValue? DiagramLayoutMostRecentUsed { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Text Inset Mode. Represents o:insetmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Text Inset Mode. Represents o:insetmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>(); set => SetAttribute(value); }
 
     /// <summary>Shape Fill Toggle</summary>
-    public TrueFalseValue? Filled
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Filled { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents fillcolor in the schema</summary>
-    public StringValue? FillColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FillColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Toggle</summary>
-    public TrueFalseValue? Stroked
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Stroked { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Color. Represents strokecolor in the schema</summary>
-    public StringValue? StrokeColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Weight. Represents strokeweight in the schema</summary>
-    public StringValue? StrokeWeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeWeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Inset Border From Path. Represents insetpen in the schema</summary>
-    public TrueFalseValue? InsetPen
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? InsetPen { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spt in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Int32Value? OptionalNumber
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spt in the schema</summary>
+    public Int32Value? OptionalNumber { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Connector Type. Represents o:connectortype in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Connector Type. Represents o:connectortype in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwpure in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwpure in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwnormal in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwnormal in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ForceDash
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema</summary>
+    public TrueFalseValue? ForceDash { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? OleIcon
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema</summary>
+    public TrueFalseValue? OleIcon { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Toggle. Represents o:ole in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseBlankValue? Ole
-    {
-        get => GetAttribute<TrueFalseBlankValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Toggle. Represents o:ole in the schema</summary>
+    public TrueFalseBlankValue? Ole { get => GetAttribute<TrueFalseBlankValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? PreferRelative
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema</summary>
+    public TrueFalseValue? PreferRelative { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ClipToWrap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema</summary>
+    public TrueFalseValue? ClipToWrap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clipping Toggle. Represents o:clip in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Clip
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clipping Toggle. Represents o:clip in the schema</summary>
+    public TrueFalseValue? Clip { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Encoded Package. Represents o:gfxdata in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Base64BinaryValue? Gfxdata
-    {
-        get => GetAttribute<Base64BinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Encoded Package. Represents o:gfxdata in the schema</summary>
+    public Base64BinaryValue? Gfxdata { get => GetAttribute<Base64BinaryValue>(); set => SetAttribute(value); }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Styling Properties</summary>
-    public StringValue? Style
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Style { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Target</summary>
-    public StringValue? Href
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Href { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Display Target</summary>
-    public StringValue? Target
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Target { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Title</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Alternate Text. Represents alt in the schema</summary>
-    public StringValue? Alternate
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Alternate { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Size. Represents coordsize in the schema</summary>
-    public StringValue? CoordinateSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Origin. Represents coordorigin in the schema</summary>
-    public StringValue? CoordinateOrigin
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateOrigin { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Bounding Polygon</summary>
-    public StringValue? Wrapcoords
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Wrapcoords { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Print Toggle</summary>
-    public TrueFalseValue? Print
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Print { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Starting Angle. Represents startangle in the schema</summary>
-    public DecimalValue? StartAngle
-    {
-        get => GetAttribute<DecimalValue>();
-        set => SetAttribute(value);
-    }
+    public DecimalValue? StartAngle { get => GetAttribute<DecimalValue>(); set => SetAttribute(value); }
 
     /// <summary>Ending Angle. Represents endangle in the schema</summary>
-    public DecimalValue? EndAngle
-    {
-        get => GetAttribute<DecimalValue>();
-        set => SetAttribute(value);
-    }
+    public DecimalValue? EndAngle { get => GetAttribute<DecimalValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3324,92 +1913,85 @@ public partial class Arc : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.RightBorder());
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TextWrap());
         builder.AddChild(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, static () => new OfficeOpenXml.Vml.Spreadsheet.ClientData());
-        builder.AddElement<Arc>()
-            .AddAttribute("o:spid", _ => _.OptionalString)
-            .AddAttribute("o:oned", _ => _.Oned)
-            .AddAttribute("o:regroupid", _ => _.RegroupId)
-            .AddAttribute("o:doubleclicknotify", _ => _.DoubleClickNotify)
-            .AddAttribute("o:button", _ => _.Button)
-            .AddAttribute("o:userhidden", _ => _.UserHidden)
-            .AddAttribute("o:bullet", _ => _.Bullet)
-            .AddAttribute("o:hr", _ => _.Horizontal)
-            .AddAttribute("o:hrstd", _ => _.HorizontalStandard)
-            .AddAttribute("o:hrnoshade", _ => _.HorizontalNoShade)
-            .AddAttribute("o:hrpct", _ => _.HorizontalPercentage)
-            .AddAttribute("o:hralign", _ => _.HorizontalAlignment)
-            .AddAttribute("o:allowincell", _ => _.AllowInCell)
-            .AddAttribute("o:allowoverlap", _ => _.AllowOverlap)
-            .AddAttribute("o:userdrawn", _ => _.UserDrawn)
-            .AddAttribute("o:bordertopcolor", _ => _.BorderTopColor)
-            .AddAttribute("o:borderleftcolor", _ => _.BorderLeftColor)
-            .AddAttribute("o:borderbottomcolor", _ => _.BorderBottomColor)
-            .AddAttribute("o:borderrightcolor", _ => _.BorderRightColor)
-            .AddAttribute("o:dgmlayout", _ => _.DiagramLayout)
-            .AddAttribute("o:dgmnodekind", _ => _.DiagramNodeKind)
-            .AddAttribute("o:dgmlayoutmru", _ => _.DiagramLayoutMostRecentUsed)
-            .AddAttribute("o:insetmode", _ => _.InsetMode)
-            .AddAttribute("filled", _ => _.Filled)
-            .AddAttribute("fillcolor", _ => _.FillColor)
-            .AddAttribute("stroked", _ => _.Stroked)
-            .AddAttribute("strokecolor", _ => _.StrokeColor)
-            .AddAttribute("strokeweight", _ => _.StrokeWeight)
-            .AddAttribute("insetpen", _ => _.InsetPen)
-            .AddAttribute("o:spt", _ => _.OptionalNumber, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) }))
-            .AddAttribute("o:connectortype", _ => _.ConnectorType)
-            .AddAttribute("o:bwmode", _ => _.BlackWhiteMode)
-            .AddAttribute("o:bwpure", _ => _.PureBlackWhiteMode)
-            .AddAttribute("o:bwnormal", _ => _.NormalBlackWhiteMode)
-            .AddAttribute("o:forcedash", _ => _.ForceDash)
-            .AddAttribute("o:oleicon", _ => _.OleIcon)
-            .AddAttribute("o:ole", _ => _.Ole)
-            .AddAttribute("o:preferrelative", _ => _.PreferRelative)
-            .AddAttribute("o:cliptowrap", _ => _.ClipToWrap)
-            .AddAttribute("o:clip", _ => _.Clip)
-            .AddAttribute("o:gfxdata", _ => _.Gfxdata)
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsToken = (true), MaxLength = (255L) }))
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("href", _ => _.Href)
-            .AddAttribute("target", _ => _.Target)
-            .AddAttribute("title", _ => _.Title)
-            .AddAttribute("alt", _ => _.Alternate)
-            .AddAttribute("coordsize", _ => _.CoordinateSize)
-            .AddAttribute("coordorigin", _ => _.CoordinateOrigin)
-            .AddAttribute("wrapcoords", _ => _.Wrapcoords)
-            .AddAttribute("print", _ => _.Print)
-            .AddAttribute("startangle", _ => _.StartAngle)
-            .AddAttribute("endangle", _ => _.EndAngle);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(Path.ElementType, 1, 1),
-                    new ElementParticle(Formulas.ElementType, 1, 1),
-                    new ElementParticle(ShapeHandles.ElementType, 1, 1),
-                    new ElementParticle(Fill.ElementType, 1, 1),
-                    new ElementParticle(Stroke.ElementType, 1, 1),
-                    new ElementParticle(Shadow.ElementType, 1, 1),
-                    new ElementParticle(TextBox.ElementType, 1, 1),
-                    new ElementParticle(TextPath.ElementType, 1, 1),
-                    new ElementParticle(ImageData.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Skew.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Extrusion.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Callout.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Lock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.ClipPath.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.SignatureLine.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("o:spid", nameof(OptionalString));
+        builder.AddAttribute<TrueFalseValue>("o:oned", nameof(Oned));
+        builder.AddAttribute<IntegerValue>("o:regroupid", nameof(RegroupId));
+        builder.AddAttribute<TrueFalseValue>("o:doubleclicknotify", nameof(DoubleClickNotify));
+        builder.AddAttribute<TrueFalseValue>("o:button", nameof(Button));
+        builder.AddAttribute<TrueFalseValue>("o:userhidden", nameof(UserHidden));
+        builder.AddAttribute<TrueFalseValue>("o:bullet", nameof(Bullet));
+        builder.AddAttribute<TrueFalseValue>("o:hr", nameof(Horizontal));
+        builder.AddAttribute<TrueFalseValue>("o:hrstd", nameof(HorizontalStandard));
+        builder.AddAttribute<TrueFalseValue>("o:hrnoshade", nameof(HorizontalNoShade));
+        builder.AddAttribute<SingleValue>("o:hrpct", nameof(HorizontalPercentage));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>("o:hralign", nameof(HorizontalAlignment));
+        builder.AddAttribute<TrueFalseValue>("o:allowincell", nameof(AllowInCell));
+        builder.AddAttribute<TrueFalseValue>("o:allowoverlap", nameof(AllowOverlap));
+        builder.AddAttribute<TrueFalseValue>("o:userdrawn", nameof(UserDrawn));
+        builder.AddAttribute<StringValue>("o:bordertopcolor", nameof(BorderTopColor));
+        builder.AddAttribute<StringValue>("o:borderleftcolor", nameof(BorderLeftColor));
+        builder.AddAttribute<StringValue>("o:borderbottomcolor", nameof(BorderBottomColor));
+        builder.AddAttribute<StringValue>("o:borderrightcolor", nameof(BorderRightColor));
+        builder.AddAttribute<IntegerValue>("o:dgmlayout", nameof(DiagramLayout));
+        builder.AddAttribute<IntegerValue>("o:dgmnodekind", nameof(DiagramNodeKind));
+        builder.AddAttribute<IntegerValue>("o:dgmlayoutmru", nameof(DiagramLayoutMostRecentUsed));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>("o:insetmode", nameof(InsetMode));
+        builder.AddAttribute<TrueFalseValue>("filled", nameof(Filled));
+        builder.AddAttribute<StringValue>("fillcolor", nameof(FillColor));
+        builder.AddAttribute<TrueFalseValue>("stroked", nameof(Stroked));
+        builder.AddAttribute<StringValue>("strokecolor", nameof(StrokeColor));
+        builder.AddAttribute<StringValue>("strokeweight", nameof(StrokeWeight));
+        builder.AddAttribute<TrueFalseValue>("insetpen", nameof(InsetPen));
+        builder.AddAttribute<Int32Value>("o:spt", nameof(OptionalNumber), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>("o:connectortype", nameof(ConnectorType));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwmode", nameof(BlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwpure", nameof(PureBlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwnormal", nameof(NormalBlackWhiteMode));
+        builder.AddAttribute<TrueFalseValue>("o:forcedash", nameof(ForceDash));
+        builder.AddAttribute<TrueFalseValue>("o:oleicon", nameof(OleIcon));
+        builder.AddAttribute<TrueFalseBlankValue>("o:ole", nameof(Ole));
+        builder.AddAttribute<TrueFalseValue>("o:preferrelative", nameof(PreferRelative));
+        builder.AddAttribute<TrueFalseValue>("o:cliptowrap", nameof(ClipToWrap));
+        builder.AddAttribute<TrueFalseValue>("o:clip", nameof(Clip));
+        builder.AddAttribute<Base64BinaryValue>("o:gfxdata", nameof(Gfxdata));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsToken = (true), MaxLength = (255L) });
+        builder.AddAttribute<StringValue>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("href", nameof(Href));
+        builder.AddAttribute<StringValue>("target", nameof(Target));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.AddAttribute<StringValue>("alt", nameof(Alternate));
+        builder.AddAttribute<StringValue>("coordsize", nameof(CoordinateSize));
+        builder.AddAttribute<StringValue>("coordorigin", nameof(CoordinateOrigin));
+        builder.AddAttribute<StringValue>("wrapcoords", nameof(Wrapcoords));
+        builder.AddAttribute<TrueFalseValue>("print", nameof(Print));
+        builder.AddAttribute<DecimalValue>("startangle", nameof(StartAngle));
+        builder.AddAttribute<DecimalValue>("endangle", nameof(EndAngle));
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(Path.ElementType),
+                    Particle.Element(Formulas.ElementType),
+                    Particle.Element(ShapeHandles.ElementType),
+                    Particle.Element(Fill.ElementType),
+                    Particle.Element(Stroke.ElementType),
+                    Particle.Element(Shadow.ElementType),
+                    Particle.Element(TextBox.ElementType),
+                    Particle.Element(TextPath.ElementType),
+                    Particle.Element(ImageData.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Skew.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Extrusion.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Callout.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Lock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.ClipPath.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.SignatureLine.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
+                    Particle.Element(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)])])]);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayout"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayoutmru"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("v:hrpct"), 0, true, 1000, true));
@@ -3418,24 +2000,23 @@ public partial class Arc : OpenXmlCompositeElement
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Arc>(deep);
 }
 
 /// <summary>
 /// <para>Bezier Curve.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is v:curve.</para>
+/// <para>The v:curve element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
+///   <item><see cref="Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
+///   <item><see cref="Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
+///   <item><see cref="Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
+///   <item><see cref="Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
+///   <item><see cref="Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
+///   <item><see cref="Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
+///   <item><see cref="Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
 ///   <item><see cref="Fill" /> <c>&lt;v:fill></c></item>
 ///   <item><see cref="Formulas" /> <c>&lt;v:formulas></c></item>
 ///   <item><see cref="ShapeHandles" /> <c>&lt;v:handles></c></item>
@@ -3445,426 +2026,194 @@ public partial class Arc : OpenXmlCompositeElement
 ///   <item><see cref="Stroke" /> <c>&lt;v:stroke></c></item>
 ///   <item><see cref="TextPath" /> <c>&lt;v:textpath></c></item>
 ///   <item><see cref="TextBox" /> <c>&lt;v:textbox></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
+///   <item><see cref="Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
+///   <item><see cref="Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
+///   <item><see cref="Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
+///   <item><see cref="Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
+///   <item><see cref="Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
+///   <item><see cref="Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
+///   <item><see cref="Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
 /// </list>
 /// </remarks>
 public partial class Curve : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "curve"), new("urn:schemas-microsoft-com:vml", "CT_Curve"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "curve"), new(Ns.v, "CT_Curve"));
 
-    public Curve()
-    {
-    }
+    public Curve() { }
 
-    public Curve(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Curve(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Curve(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Curve(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Curve(string outerXml) : base(outerXml)
-    {
-    }
+    public Curve(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Styling Properties</summary>
-    public StringValue? Style
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Style { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Target</summary>
-    public StringValue? Href
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Href { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Display Target</summary>
-    public StringValue? Target
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Target { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>CSS Reference</summary>
-    public StringValue? Class
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Class { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Title</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Alternate Text. Represents alt in the schema</summary>
-    public StringValue? Alternate
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Alternate { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Size. Represents coordsize in the schema</summary>
-    public StringValue? CoordinateSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Origin. Represents coordorigin in the schema</summary>
-    public StringValue? CoordinateOrigin
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateOrigin { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Bounding Polygon. Represents wrapcoords in the schema</summary>
-    public StringValue? WrapCoordinates
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? WrapCoordinates { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Print Toggle</summary>
-    public TrueFalseValue? Print
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Print { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? OptionalString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spid in the schema</summary>
+    public StringValue? OptionalString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Handle Toggle. Represents o:oned in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Oned
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Handle Toggle. Represents o:oned in the schema</summary>
+    public TrueFalseValue? Oned { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:regroupid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? RegroupId
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:regroupid in the schema</summary>
+    public IntegerValue? RegroupId { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? DoubleClickNotify
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema</summary>
+    public TrueFalseValue? DoubleClickNotify { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Button Behavior Toggle. Represents o:button in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Button
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Button Behavior Toggle. Represents o:button in the schema</summary>
+    public TrueFalseValue? Button { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserHidden
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema</summary>
+    public TrueFalseValue? UserHidden { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Graphical Bullet. Represents o:bullet in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Bullet
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Graphical Bullet. Represents o:bullet in the schema</summary>
+    public TrueFalseValue? Bullet { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Horizontal
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema</summary>
+    public TrueFalseValue? Horizontal { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalStandard
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema</summary>
+    public TrueFalseValue? HorizontalStandard { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalNoShade
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema</summary>
+    public TrueFalseValue? HorizontalNoShade { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public SingleValue? HorizontalPercentage
-    {
-        get => GetAttribute<SingleValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema</summary>
+    public SingleValue? HorizontalPercentage { get => GetAttribute<SingleValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowInCell
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema</summary>
+    public TrueFalseValue? AllowInCell { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowOverlap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema</summary>
+    public TrueFalseValue? AllowOverlap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserDrawn
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema</summary>
+    public TrueFalseValue? UserDrawn { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bordertopcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderTopColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bordertopcolor in the schema</summary>
+    public StringValue? BorderTopColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderleftcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderLeftColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderleftcolor in the schema</summary>
+    public StringValue? BorderLeftColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderbottomcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderBottomColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderbottomcolor in the schema</summary>
+    public StringValue? BorderBottomColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderrightcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderRightColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderrightcolor in the schema</summary>
+    public StringValue? BorderRightColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayout
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema</summary>
+    public IntegerValue? DiagramLayout { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramNodeKind
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema</summary>
+    public IntegerValue? DiagramNodeKind { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayoutMostRecentUsed
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema</summary>
+    public IntegerValue? DiagramLayoutMostRecentUsed { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Text Inset Mode. Represents o:insetmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Text Inset Mode. Represents o:insetmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>(); set => SetAttribute(value); }
 
     /// <summary>Shape Fill Toggle</summary>
-    public TrueFalseValue? Filled
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Filled { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents fillcolor in the schema</summary>
-    public StringValue? FillColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FillColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Toggle</summary>
-    public TrueFalseValue? Stroked
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Stroked { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Color. Represents strokecolor in the schema</summary>
-    public StringValue? StrokeColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Weight. Represents strokeweight in the schema</summary>
-    public StringValue? StrokeWeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeWeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Inset Border From Path. Represents insetpen in the schema</summary>
-    public TrueFalseValue? InsetPen
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? InsetPen { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spt in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Int32Value? OptionalNumber
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spt in the schema</summary>
+    public Int32Value? OptionalNumber { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Connector Type. Represents o:connectortype in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Connector Type. Represents o:connectortype in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwpure in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwpure in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwnormal in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwnormal in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ForceDash
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema</summary>
+    public TrueFalseValue? ForceDash { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? OleIcon
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema</summary>
+    public TrueFalseValue? OleIcon { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Toggle. Represents o:ole in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseBlankValue? Ole
-    {
-        get => GetAttribute<TrueFalseBlankValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Toggle. Represents o:ole in the schema</summary>
+    public TrueFalseBlankValue? Ole { get => GetAttribute<TrueFalseBlankValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? PreferRelative
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema</summary>
+    public TrueFalseValue? PreferRelative { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ClipToWrap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema</summary>
+    public TrueFalseValue? ClipToWrap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clipping Toggle. Represents o:clip in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Clip
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clipping Toggle. Represents o:clip in the schema</summary>
+    public TrueFalseValue? Clip { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Encoded Package. Represents o:gfxdata in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Base64BinaryValue? Gfxdata
-    {
-        get => GetAttribute<Base64BinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Encoded Package. Represents o:gfxdata in the schema</summary>
+    public Base64BinaryValue? Gfxdata { get => GetAttribute<Base64BinaryValue>(); set => SetAttribute(value); }
 
     /// <summary>Curve Starting Point</summary>
-    public StringValue? From
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? From { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>First Curve Control Point</summary>
-    public StringValue? Control1
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Control1 { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Second Curve Control Point</summary>
-    public StringValue? Control2
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Control2 { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Curve Ending Point</summary>
-    public StringValue? To
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? To { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3893,116 +2242,108 @@ public partial class Curve : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.RightBorder());
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TextWrap());
         builder.AddChild(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, static () => new OfficeOpenXml.Vml.Spreadsheet.ClientData());
-        builder.AddElement<Curve>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("href", _ => _.Href)
-            .AddAttribute("target", _ => _.Target)
-            .AddAttribute("class", _ => _.Class)
-            .AddAttribute("title", _ => _.Title)
-            .AddAttribute("alt", _ => _.Alternate)
-            .AddAttribute("coordsize", _ => _.CoordinateSize)
-            .AddAttribute("coordorigin", _ => _.CoordinateOrigin)
-            .AddAttribute("wrapcoords", _ => _.WrapCoordinates)
-            .AddAttribute("print", _ => _.Print)
-            .AddAttribute("o:spid", _ => _.OptionalString)
-            .AddAttribute("o:oned", _ => _.Oned)
-            .AddAttribute("o:regroupid", _ => _.RegroupId)
-            .AddAttribute("o:doubleclicknotify", _ => _.DoubleClickNotify)
-            .AddAttribute("o:button", _ => _.Button)
-            .AddAttribute("o:userhidden", _ => _.UserHidden)
-            .AddAttribute("o:bullet", _ => _.Bullet)
-            .AddAttribute("o:hr", _ => _.Horizontal)
-            .AddAttribute("o:hrstd", _ => _.HorizontalStandard)
-            .AddAttribute("o:hrnoshade", _ => _.HorizontalNoShade)
-            .AddAttribute("o:hrpct", _ => _.HorizontalPercentage)
-            .AddAttribute("o:hralign", _ => _.HorizontalAlignment)
-            .AddAttribute("o:allowincell", _ => _.AllowInCell)
-            .AddAttribute("o:allowoverlap", _ => _.AllowOverlap)
-            .AddAttribute("o:userdrawn", _ => _.UserDrawn)
-            .AddAttribute("o:bordertopcolor", _ => _.BorderTopColor)
-            .AddAttribute("o:borderleftcolor", _ => _.BorderLeftColor)
-            .AddAttribute("o:borderbottomcolor", _ => _.BorderBottomColor)
-            .AddAttribute("o:borderrightcolor", _ => _.BorderRightColor)
-            .AddAttribute("o:dgmlayout", _ => _.DiagramLayout)
-            .AddAttribute("o:dgmnodekind", _ => _.DiagramNodeKind)
-            .AddAttribute("o:dgmlayoutmru", _ => _.DiagramLayoutMostRecentUsed)
-            .AddAttribute("o:insetmode", _ => _.InsetMode)
-            .AddAttribute("filled", _ => _.Filled)
-            .AddAttribute("fillcolor", _ => _.FillColor)
-            .AddAttribute("stroked", _ => _.Stroked)
-            .AddAttribute("strokecolor", _ => _.StrokeColor)
-            .AddAttribute("strokeweight", _ => _.StrokeWeight)
-            .AddAttribute("insetpen", _ => _.InsetPen)
-            .AddAttribute("o:spt", _ => _.OptionalNumber, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) }))
-            .AddAttribute("o:connectortype", _ => _.ConnectorType)
-            .AddAttribute("o:bwmode", _ => _.BlackWhiteMode)
-            .AddAttribute("o:bwpure", _ => _.PureBlackWhiteMode)
-            .AddAttribute("o:bwnormal", _ => _.NormalBlackWhiteMode)
-            .AddAttribute("o:forcedash", _ => _.ForceDash)
-            .AddAttribute("o:oleicon", _ => _.OleIcon)
-            .AddAttribute("o:ole", _ => _.Ole)
-            .AddAttribute("o:preferrelative", _ => _.PreferRelative)
-            .AddAttribute("o:cliptowrap", _ => _.ClipToWrap)
-            .AddAttribute("o:clip", _ => _.Clip)
-            .AddAttribute("o:gfxdata", _ => _.Gfxdata)
-            .AddAttribute("from", _ => _.From)
-            .AddAttribute("control1", _ => _.Control1)
-            .AddAttribute("control2", _ => _.Control2)
-            .AddAttribute("to", _ => _.To);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(Path.ElementType, 1, 1),
-                    new ElementParticle(Formulas.ElementType, 1, 1),
-                    new ElementParticle(ShapeHandles.ElementType, 1, 1),
-                    new ElementParticle(Fill.ElementType, 1, 1),
-                    new ElementParticle(Stroke.ElementType, 1, 1),
-                    new ElementParticle(Shadow.ElementType, 1, 1),
-                    new ElementParticle(TextBox.ElementType, 1, 1),
-                    new ElementParticle(TextPath.ElementType, 1, 1),
-                    new ElementParticle(ImageData.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Skew.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Extrusion.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Callout.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Lock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.ClipPath.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.SignatureLine.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("href", nameof(Href));
+        builder.AddAttribute<StringValue>("target", nameof(Target));
+        builder.AddAttribute<StringValue>("class", nameof(Class));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.AddAttribute<StringValue>("alt", nameof(Alternate));
+        builder.AddAttribute<StringValue>("coordsize", nameof(CoordinateSize));
+        builder.AddAttribute<StringValue>("coordorigin", nameof(CoordinateOrigin));
+        builder.AddAttribute<StringValue>("wrapcoords", nameof(WrapCoordinates));
+        builder.AddAttribute<TrueFalseValue>("print", nameof(Print));
+        builder.AddAttribute<StringValue>("o:spid", nameof(OptionalString));
+        builder.AddAttribute<TrueFalseValue>("o:oned", nameof(Oned));
+        builder.AddAttribute<IntegerValue>("o:regroupid", nameof(RegroupId));
+        builder.AddAttribute<TrueFalseValue>("o:doubleclicknotify", nameof(DoubleClickNotify));
+        builder.AddAttribute<TrueFalseValue>("o:button", nameof(Button));
+        builder.AddAttribute<TrueFalseValue>("o:userhidden", nameof(UserHidden));
+        builder.AddAttribute<TrueFalseValue>("o:bullet", nameof(Bullet));
+        builder.AddAttribute<TrueFalseValue>("o:hr", nameof(Horizontal));
+        builder.AddAttribute<TrueFalseValue>("o:hrstd", nameof(HorizontalStandard));
+        builder.AddAttribute<TrueFalseValue>("o:hrnoshade", nameof(HorizontalNoShade));
+        builder.AddAttribute<SingleValue>("o:hrpct", nameof(HorizontalPercentage));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>("o:hralign", nameof(HorizontalAlignment));
+        builder.AddAttribute<TrueFalseValue>("o:allowincell", nameof(AllowInCell));
+        builder.AddAttribute<TrueFalseValue>("o:allowoverlap", nameof(AllowOverlap));
+        builder.AddAttribute<TrueFalseValue>("o:userdrawn", nameof(UserDrawn));
+        builder.AddAttribute<StringValue>("o:bordertopcolor", nameof(BorderTopColor));
+        builder.AddAttribute<StringValue>("o:borderleftcolor", nameof(BorderLeftColor));
+        builder.AddAttribute<StringValue>("o:borderbottomcolor", nameof(BorderBottomColor));
+        builder.AddAttribute<StringValue>("o:borderrightcolor", nameof(BorderRightColor));
+        builder.AddAttribute<IntegerValue>("o:dgmlayout", nameof(DiagramLayout));
+        builder.AddAttribute<IntegerValue>("o:dgmnodekind", nameof(DiagramNodeKind));
+        builder.AddAttribute<IntegerValue>("o:dgmlayoutmru", nameof(DiagramLayoutMostRecentUsed));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>("o:insetmode", nameof(InsetMode));
+        builder.AddAttribute<TrueFalseValue>("filled", nameof(Filled));
+        builder.AddAttribute<StringValue>("fillcolor", nameof(FillColor));
+        builder.AddAttribute<TrueFalseValue>("stroked", nameof(Stroked));
+        builder.AddAttribute<StringValue>("strokecolor", nameof(StrokeColor));
+        builder.AddAttribute<StringValue>("strokeweight", nameof(StrokeWeight));
+        builder.AddAttribute<TrueFalseValue>("insetpen", nameof(InsetPen));
+        builder.AddAttribute<Int32Value>("o:spt", nameof(OptionalNumber), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>("o:connectortype", nameof(ConnectorType));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwmode", nameof(BlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwpure", nameof(PureBlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwnormal", nameof(NormalBlackWhiteMode));
+        builder.AddAttribute<TrueFalseValue>("o:forcedash", nameof(ForceDash));
+        builder.AddAttribute<TrueFalseValue>("o:oleicon", nameof(OleIcon));
+        builder.AddAttribute<TrueFalseBlankValue>("o:ole", nameof(Ole));
+        builder.AddAttribute<TrueFalseValue>("o:preferrelative", nameof(PreferRelative));
+        builder.AddAttribute<TrueFalseValue>("o:cliptowrap", nameof(ClipToWrap));
+        builder.AddAttribute<TrueFalseValue>("o:clip", nameof(Clip));
+        builder.AddAttribute<Base64BinaryValue>("o:gfxdata", nameof(Gfxdata));
+        builder.AddAttribute<StringValue>("from", nameof(From));
+        builder.AddAttribute<StringValue>("control1", nameof(Control1));
+        builder.AddAttribute<StringValue>("control2", nameof(Control2));
+        builder.AddAttribute<StringValue>("to", nameof(To));
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(Path.ElementType),
+                    Particle.Element(Formulas.ElementType),
+                    Particle.Element(ShapeHandles.ElementType),
+                    Particle.Element(Fill.ElementType),
+                    Particle.Element(Stroke.ElementType),
+                    Particle.Element(Shadow.ElementType),
+                    Particle.Element(TextBox.ElementType),
+                    Particle.Element(TextPath.ElementType),
+                    Particle.Element(ImageData.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Skew.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Extrusion.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Callout.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Lock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.ClipPath.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.SignatureLine.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
+                    Particle.Element(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)])])]);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayout"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayoutmru"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:spt"), true, new string[] { "0" }));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Curve>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:image.</summary>
+/// <summary>The v:image element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
+///   <item><see cref="Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
+///   <item><see cref="Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
+///   <item><see cref="Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
+///   <item><see cref="Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
+///   <item><see cref="Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
+///   <item><see cref="Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
+///   <item><see cref="Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
 ///   <item><see cref="Fill" /> <c>&lt;v:fill></c></item>
 ///   <item><see cref="Formulas" /> <c>&lt;v:formulas></c></item>
 ///   <item><see cref="ShapeHandles" /> <c>&lt;v:handles></c></item>
@@ -4012,455 +2353,203 @@ public partial class Curve : OpenXmlCompositeElement
 ///   <item><see cref="Stroke" /> <c>&lt;v:stroke></c></item>
 ///   <item><see cref="TextPath" /> <c>&lt;v:textpath></c></item>
 ///   <item><see cref="TextBox" /> <c>&lt;v:textbox></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
+///   <item><see cref="Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
+///   <item><see cref="Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
+///   <item><see cref="Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
+///   <item><see cref="Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
+///   <item><see cref="Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
+///   <item><see cref="Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
+///   <item><see cref="Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
 /// </list>
 /// </remarks>
 public partial class ImageFile : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "image"), new("urn:schemas-microsoft-com:vml", "CT_Image"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "image"), new(Ns.v, "CT_Image"));
 
-    public ImageFile()
-    {
-    }
+    public ImageFile() { }
 
-    public ImageFile(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ImageFile(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ImageFile(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ImageFile(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ImageFile(string outerXml) : base(outerXml)
-    {
-    }
+    public ImageFile(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Style
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Style { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Href
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Href { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Target
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Target { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Class
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Class { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents alt in the schema</summary>
-    public StringValue? Alternate
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Alternate { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents coordsize in the schema</summary>
-    public StringValue? CoordinateSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents wrapcoords in the schema</summary>
-    public StringValue? WrapCoordinates
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? WrapCoordinates { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public TrueFalseValue? Print
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Print { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? OptionalString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spid in the schema</summary>
+    public StringValue? OptionalString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Handle Toggle. Represents o:oned in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Oned
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Handle Toggle. Represents o:oned in the schema</summary>
+    public TrueFalseValue? Oned { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:regroupid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? RegroupId
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:regroupid in the schema</summary>
+    public IntegerValue? RegroupId { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? DoubleClickNotify
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema</summary>
+    public TrueFalseValue? DoubleClickNotify { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Button Behavior Toggle. Represents o:button in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Button
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Button Behavior Toggle. Represents o:button in the schema</summary>
+    public TrueFalseValue? Button { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserHidden
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema</summary>
+    public TrueFalseValue? UserHidden { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Graphical Bullet. Represents o:bullet in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Bullet
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Graphical Bullet. Represents o:bullet in the schema</summary>
+    public TrueFalseValue? Bullet { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Horizontal
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema</summary>
+    public TrueFalseValue? Horizontal { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalStandard
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema</summary>
+    public TrueFalseValue? HorizontalStandard { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalNoShade
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema</summary>
+    public TrueFalseValue? HorizontalNoShade { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public SingleValue? HorizontalPercentage
-    {
-        get => GetAttribute<SingleValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema</summary>
+    public SingleValue? HorizontalPercentage { get => GetAttribute<SingleValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowInCell
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema</summary>
+    public TrueFalseValue? AllowInCell { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowOverlap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema</summary>
+    public TrueFalseValue? AllowOverlap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserDrawn
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema</summary>
+    public TrueFalseValue? UserDrawn { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bordertopcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderTopColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bordertopcolor in the schema</summary>
+    public StringValue? BorderTopColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderleftcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderLeftColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderleftcolor in the schema</summary>
+    public StringValue? BorderLeftColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderbottomcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderBottomColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderbottomcolor in the schema</summary>
+    public StringValue? BorderBottomColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderrightcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderRightColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderrightcolor in the schema</summary>
+    public StringValue? BorderRightColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayout
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema</summary>
+    public IntegerValue? DiagramLayout { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramNodeKind
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema</summary>
+    public IntegerValue? DiagramNodeKind { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayoutMostRecentUsed
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema</summary>
+    public IntegerValue? DiagramLayoutMostRecentUsed { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Text Inset Mode. Represents o:insetmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Text Inset Mode. Represents o:insetmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>(); set => SetAttribute(value); }
 
     /// <summary>Shape Fill Toggle</summary>
-    public TrueFalseValue? Filled
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Filled { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents fillcolor in the schema</summary>
-    public StringValue? FillColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FillColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Toggle</summary>
-    public TrueFalseValue? Stroked
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Stroked { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Color. Represents strokecolor in the schema</summary>
-    public StringValue? StrokeColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Weight. Represents strokeweight in the schema</summary>
-    public StringValue? StrokeWeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeWeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Inset Border From Path. Represents insetpen in the schema</summary>
-    public TrueFalseValue? InsetPen
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? InsetPen { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spt in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Int32Value? OptionalNumber
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spt in the schema</summary>
+    public Int32Value? OptionalNumber { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Connector Type. Represents o:connectortype in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Connector Type. Represents o:connectortype in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwpure in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwpure in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwnormal in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwnormal in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ForceDash
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema</summary>
+    public TrueFalseValue? ForceDash { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? OleIcon
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema</summary>
+    public TrueFalseValue? OleIcon { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Toggle. Represents o:ole in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseBlankValue? Ole
-    {
-        get => GetAttribute<TrueFalseBlankValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Toggle. Represents o:ole in the schema</summary>
+    public TrueFalseBlankValue? Ole { get => GetAttribute<TrueFalseBlankValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? PreferRelative
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema</summary>
+    public TrueFalseValue? PreferRelative { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ClipToWrap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema</summary>
+    public TrueFalseValue? ClipToWrap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clipping Toggle. Represents o:clip in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Clip
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clipping Toggle. Represents o:clip in the schema</summary>
+    public TrueFalseValue? Clip { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Source. Represents src in the schema</summary>
-    public StringValue? Source
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Source { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Left Crop. Represents cropleft in the schema</summary>
-    public StringValue? CropLeft
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CropLeft { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Top Crop. Represents croptop in the schema</summary>
-    public StringValue? CropTop
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CropTop { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Right Crop. Represents cropright in the schema</summary>
-    public StringValue? CropRight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CropRight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Bottom Crop. Represents cropbottom in the schema</summary>
-    public StringValue? CropBottom
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CropBottom { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Intensity</summary>
-    public StringValue? Gain
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Gain { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Brightness. Represents blacklevel in the schema</summary>
-    public StringValue? BlackLevel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? BlackLevel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Gamma Correction</summary>
-    public StringValue? Gamma
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Gamma { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Grayscale Toggle. Represents grayscale in the schema</summary>
-    public TrueFalseValue? GrayScale
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? GrayScale { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Bilevel Toggle. Represents bilevel in the schema</summary>
-    public TrueFalseValue? BiLevel
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? BiLevel { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Encoded Package. Represents o:gfxdata in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Base64BinaryValue? Gfxdata
-    {
-        get => GetAttribute<Base64BinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Encoded Package. Represents o:gfxdata in the schema</summary>
+    public Base64BinaryValue? Gfxdata { get => GetAttribute<Base64BinaryValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4489,121 +2578,113 @@ public partial class ImageFile : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.RightBorder());
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TextWrap());
         builder.AddChild(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, static () => new OfficeOpenXml.Vml.Spreadsheet.ClientData());
-        builder.AddElement<ImageFile>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("href", _ => _.Href)
-            .AddAttribute("target", _ => _.Target)
-            .AddAttribute("class", _ => _.Class)
-            .AddAttribute("title", _ => _.Title)
-            .AddAttribute("alt", _ => _.Alternate)
-            .AddAttribute("coordsize", _ => _.CoordinateSize)
-            .AddAttribute("wrapcoords", _ => _.WrapCoordinates)
-            .AddAttribute("print", _ => _.Print)
-            .AddAttribute("o:spid", _ => _.OptionalString)
-            .AddAttribute("o:oned", _ => _.Oned)
-            .AddAttribute("o:regroupid", _ => _.RegroupId)
-            .AddAttribute("o:doubleclicknotify", _ => _.DoubleClickNotify)
-            .AddAttribute("o:button", _ => _.Button)
-            .AddAttribute("o:userhidden", _ => _.UserHidden)
-            .AddAttribute("o:bullet", _ => _.Bullet)
-            .AddAttribute("o:hr", _ => _.Horizontal)
-            .AddAttribute("o:hrstd", _ => _.HorizontalStandard)
-            .AddAttribute("o:hrnoshade", _ => _.HorizontalNoShade)
-            .AddAttribute("o:hrpct", _ => _.HorizontalPercentage)
-            .AddAttribute("o:hralign", _ => _.HorizontalAlignment)
-            .AddAttribute("o:allowincell", _ => _.AllowInCell)
-            .AddAttribute("o:allowoverlap", _ => _.AllowOverlap)
-            .AddAttribute("o:userdrawn", _ => _.UserDrawn)
-            .AddAttribute("o:bordertopcolor", _ => _.BorderTopColor)
-            .AddAttribute("o:borderleftcolor", _ => _.BorderLeftColor)
-            .AddAttribute("o:borderbottomcolor", _ => _.BorderBottomColor)
-            .AddAttribute("o:borderrightcolor", _ => _.BorderRightColor)
-            .AddAttribute("o:dgmlayout", _ => _.DiagramLayout)
-            .AddAttribute("o:dgmnodekind", _ => _.DiagramNodeKind)
-            .AddAttribute("o:dgmlayoutmru", _ => _.DiagramLayoutMostRecentUsed)
-            .AddAttribute("o:insetmode", _ => _.InsetMode)
-            .AddAttribute("filled", _ => _.Filled)
-            .AddAttribute("fillcolor", _ => _.FillColor)
-            .AddAttribute("stroked", _ => _.Stroked)
-            .AddAttribute("strokecolor", _ => _.StrokeColor)
-            .AddAttribute("strokeweight", _ => _.StrokeWeight)
-            .AddAttribute("insetpen", _ => _.InsetPen)
-            .AddAttribute("o:spt", _ => _.OptionalNumber, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) }))
-            .AddAttribute("o:connectortype", _ => _.ConnectorType)
-            .AddAttribute("o:bwmode", _ => _.BlackWhiteMode)
-            .AddAttribute("o:bwpure", _ => _.PureBlackWhiteMode)
-            .AddAttribute("o:bwnormal", _ => _.NormalBlackWhiteMode)
-            .AddAttribute("o:forcedash", _ => _.ForceDash)
-            .AddAttribute("o:oleicon", _ => _.OleIcon)
-            .AddAttribute("o:ole", _ => _.Ole)
-            .AddAttribute("o:preferrelative", _ => _.PreferRelative)
-            .AddAttribute("o:cliptowrap", _ => _.ClipToWrap)
-            .AddAttribute("o:clip", _ => _.Clip)
-            .AddAttribute("src", _ => _.Source)
-            .AddAttribute("cropleft", _ => _.CropLeft)
-            .AddAttribute("croptop", _ => _.CropTop)
-            .AddAttribute("cropright", _ => _.CropRight)
-            .AddAttribute("cropbottom", _ => _.CropBottom)
-            .AddAttribute("gain", _ => _.Gain)
-            .AddAttribute("blacklevel", _ => _.BlackLevel)
-            .AddAttribute("gamma", _ => _.Gamma)
-            .AddAttribute("grayscale", _ => _.GrayScale)
-            .AddAttribute("bilevel", _ => _.BiLevel)
-            .AddAttribute("o:gfxdata", _ => _.Gfxdata);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(Path.ElementType, 1, 1),
-                    new ElementParticle(Formulas.ElementType, 1, 1),
-                    new ElementParticle(ShapeHandles.ElementType, 1, 1),
-                    new ElementParticle(Fill.ElementType, 1, 1),
-                    new ElementParticle(Stroke.ElementType, 1, 1),
-                    new ElementParticle(Shadow.ElementType, 1, 1),
-                    new ElementParticle(TextBox.ElementType, 1, 1),
-                    new ElementParticle(TextPath.ElementType, 1, 1),
-                    new ElementParticle(ImageData.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Skew.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Extrusion.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Callout.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Lock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.ClipPath.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.SignatureLine.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("href", nameof(Href));
+        builder.AddAttribute<StringValue>("target", nameof(Target));
+        builder.AddAttribute<StringValue>("class", nameof(Class));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.AddAttribute<StringValue>("alt", nameof(Alternate));
+        builder.AddAttribute<StringValue>("coordsize", nameof(CoordinateSize));
+        builder.AddAttribute<StringValue>("wrapcoords", nameof(WrapCoordinates));
+        builder.AddAttribute<TrueFalseValue>("print", nameof(Print));
+        builder.AddAttribute<StringValue>("o:spid", nameof(OptionalString));
+        builder.AddAttribute<TrueFalseValue>("o:oned", nameof(Oned));
+        builder.AddAttribute<IntegerValue>("o:regroupid", nameof(RegroupId));
+        builder.AddAttribute<TrueFalseValue>("o:doubleclicknotify", nameof(DoubleClickNotify));
+        builder.AddAttribute<TrueFalseValue>("o:button", nameof(Button));
+        builder.AddAttribute<TrueFalseValue>("o:userhidden", nameof(UserHidden));
+        builder.AddAttribute<TrueFalseValue>("o:bullet", nameof(Bullet));
+        builder.AddAttribute<TrueFalseValue>("o:hr", nameof(Horizontal));
+        builder.AddAttribute<TrueFalseValue>("o:hrstd", nameof(HorizontalStandard));
+        builder.AddAttribute<TrueFalseValue>("o:hrnoshade", nameof(HorizontalNoShade));
+        builder.AddAttribute<SingleValue>("o:hrpct", nameof(HorizontalPercentage));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>("o:hralign", nameof(HorizontalAlignment));
+        builder.AddAttribute<TrueFalseValue>("o:allowincell", nameof(AllowInCell));
+        builder.AddAttribute<TrueFalseValue>("o:allowoverlap", nameof(AllowOverlap));
+        builder.AddAttribute<TrueFalseValue>("o:userdrawn", nameof(UserDrawn));
+        builder.AddAttribute<StringValue>("o:bordertopcolor", nameof(BorderTopColor));
+        builder.AddAttribute<StringValue>("o:borderleftcolor", nameof(BorderLeftColor));
+        builder.AddAttribute<StringValue>("o:borderbottomcolor", nameof(BorderBottomColor));
+        builder.AddAttribute<StringValue>("o:borderrightcolor", nameof(BorderRightColor));
+        builder.AddAttribute<IntegerValue>("o:dgmlayout", nameof(DiagramLayout));
+        builder.AddAttribute<IntegerValue>("o:dgmnodekind", nameof(DiagramNodeKind));
+        builder.AddAttribute<IntegerValue>("o:dgmlayoutmru", nameof(DiagramLayoutMostRecentUsed));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>("o:insetmode", nameof(InsetMode));
+        builder.AddAttribute<TrueFalseValue>("filled", nameof(Filled));
+        builder.AddAttribute<StringValue>("fillcolor", nameof(FillColor));
+        builder.AddAttribute<TrueFalseValue>("stroked", nameof(Stroked));
+        builder.AddAttribute<StringValue>("strokecolor", nameof(StrokeColor));
+        builder.AddAttribute<StringValue>("strokeweight", nameof(StrokeWeight));
+        builder.AddAttribute<TrueFalseValue>("insetpen", nameof(InsetPen));
+        builder.AddAttribute<Int32Value>("o:spt", nameof(OptionalNumber), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>("o:connectortype", nameof(ConnectorType));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwmode", nameof(BlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwpure", nameof(PureBlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwnormal", nameof(NormalBlackWhiteMode));
+        builder.AddAttribute<TrueFalseValue>("o:forcedash", nameof(ForceDash));
+        builder.AddAttribute<TrueFalseValue>("o:oleicon", nameof(OleIcon));
+        builder.AddAttribute<TrueFalseBlankValue>("o:ole", nameof(Ole));
+        builder.AddAttribute<TrueFalseValue>("o:preferrelative", nameof(PreferRelative));
+        builder.AddAttribute<TrueFalseValue>("o:cliptowrap", nameof(ClipToWrap));
+        builder.AddAttribute<TrueFalseValue>("o:clip", nameof(Clip));
+        builder.AddAttribute<StringValue>("src", nameof(Source));
+        builder.AddAttribute<StringValue>("cropleft", nameof(CropLeft));
+        builder.AddAttribute<StringValue>("croptop", nameof(CropTop));
+        builder.AddAttribute<StringValue>("cropright", nameof(CropRight));
+        builder.AddAttribute<StringValue>("cropbottom", nameof(CropBottom));
+        builder.AddAttribute<StringValue>("gain", nameof(Gain));
+        builder.AddAttribute<StringValue>("blacklevel", nameof(BlackLevel));
+        builder.AddAttribute<StringValue>("gamma", nameof(Gamma));
+        builder.AddAttribute<TrueFalseValue>("grayscale", nameof(GrayScale));
+        builder.AddAttribute<TrueFalseValue>("bilevel", nameof(BiLevel));
+        builder.AddAttribute<Base64BinaryValue>("o:gfxdata", nameof(Gfxdata));
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(Path.ElementType),
+                    Particle.Element(Formulas.ElementType),
+                    Particle.Element(ShapeHandles.ElementType),
+                    Particle.Element(Fill.ElementType),
+                    Particle.Element(Stroke.ElementType),
+                    Particle.Element(Shadow.ElementType),
+                    Particle.Element(TextBox.ElementType),
+                    Particle.Element(TextPath.ElementType),
+                    Particle.Element(ImageData.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Skew.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Extrusion.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Callout.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Lock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.ClipPath.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.SignatureLine.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
+                    Particle.Element(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)])])]);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayout"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayoutmru"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName(":id"), true, null));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:spt"), true, new string[] { "75" }));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ImageFile>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:line.</summary>
+/// <summary>The v:line element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
+///   <item><see cref="Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
+///   <item><see cref="Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
+///   <item><see cref="Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
+///   <item><see cref="Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
+///   <item><see cref="Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
+///   <item><see cref="Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
+///   <item><see cref="Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
 ///   <item><see cref="Fill" /> <c>&lt;v:fill></c></item>
 ///   <item><see cref="Formulas" /> <c>&lt;v:formulas></c></item>
 ///   <item><see cref="ShapeHandles" /> <c>&lt;v:handles></c></item>
@@ -4613,412 +2694,188 @@ public partial class ImageFile : OpenXmlCompositeElement
 ///   <item><see cref="Stroke" /> <c>&lt;v:stroke></c></item>
 ///   <item><see cref="TextPath" /> <c>&lt;v:textpath></c></item>
 ///   <item><see cref="TextBox" /> <c>&lt;v:textbox></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
+///   <item><see cref="Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
+///   <item><see cref="Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
+///   <item><see cref="Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
+///   <item><see cref="Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
+///   <item><see cref="Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
+///   <item><see cref="Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
+///   <item><see cref="Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
 /// </list>
 /// </remarks>
 public partial class Line : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "line"), new("urn:schemas-microsoft-com:vml", "CT_Line"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "line"), new(Ns.v, "CT_Line"));
 
-    public Line()
-    {
-    }
+    public Line() { }
 
-    public Line(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Line(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Line(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Line(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Line(string outerXml) : base(outerXml)
-    {
-    }
+    public Line(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Styling Properties</summary>
-    public StringValue? Style
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Style { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Target</summary>
-    public StringValue? Href
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Href { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Display Target</summary>
-    public StringValue? Target
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Target { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>CSS Reference</summary>
-    public StringValue? Class
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Class { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Title</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Alternate Text. Represents alt in the schema</summary>
-    public StringValue? Alternate
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Alternate { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Size. Represents coordsize in the schema</summary>
-    public StringValue? CoordinateSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Origin. Represents coordorigin in the schema</summary>
-    public StringValue? CoordinateOrigin
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateOrigin { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Bounding Polygon. Represents wrapcoords in the schema</summary>
-    public StringValue? WrapCoordinates
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? WrapCoordinates { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Print Toggle</summary>
-    public TrueFalseValue? Print
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Print { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? OptionalString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spid in the schema</summary>
+    public StringValue? OptionalString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Handle Toggle. Represents o:oned in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Oned
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Handle Toggle. Represents o:oned in the schema</summary>
+    public TrueFalseValue? Oned { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:regroupid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? RegroupId
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:regroupid in the schema</summary>
+    public IntegerValue? RegroupId { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? DoubleClickNotify
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema</summary>
+    public TrueFalseValue? DoubleClickNotify { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Button Behavior Toggle. Represents o:button in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Button
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Button Behavior Toggle. Represents o:button in the schema</summary>
+    public TrueFalseValue? Button { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserHidden
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema</summary>
+    public TrueFalseValue? UserHidden { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Graphical Bullet. Represents o:bullet in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Bullet
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Graphical Bullet. Represents o:bullet in the schema</summary>
+    public TrueFalseValue? Bullet { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Horizontal
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema</summary>
+    public TrueFalseValue? Horizontal { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalStandard
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema</summary>
+    public TrueFalseValue? HorizontalStandard { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalNoShade
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema</summary>
+    public TrueFalseValue? HorizontalNoShade { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public SingleValue? HorizontalPercentage
-    {
-        get => GetAttribute<SingleValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema</summary>
+    public SingleValue? HorizontalPercentage { get => GetAttribute<SingleValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowInCell
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema</summary>
+    public TrueFalseValue? AllowInCell { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowOverlap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema</summary>
+    public TrueFalseValue? AllowOverlap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserDrawn
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema</summary>
+    public TrueFalseValue? UserDrawn { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bordertopcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderTopColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bordertopcolor in the schema</summary>
+    public StringValue? BorderTopColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderleftcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderLeftColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderleftcolor in the schema</summary>
+    public StringValue? BorderLeftColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderbottomcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderBottomColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderbottomcolor in the schema</summary>
+    public StringValue? BorderBottomColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderrightcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderRightColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderrightcolor in the schema</summary>
+    public StringValue? BorderRightColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayout
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema</summary>
+    public IntegerValue? DiagramLayout { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramNodeKind
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema</summary>
+    public IntegerValue? DiagramNodeKind { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayoutMostRecentUsed
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema</summary>
+    public IntegerValue? DiagramLayoutMostRecentUsed { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Text Inset Mode. Represents o:insetmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Text Inset Mode. Represents o:insetmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>(); set => SetAttribute(value); }
 
     /// <summary>Shape Fill Toggle</summary>
-    public TrueFalseValue? Filled
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Filled { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents fillcolor in the schema</summary>
-    public StringValue? FillColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FillColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Toggle</summary>
-    public TrueFalseValue? Stroked
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Stroked { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Color. Represents strokecolor in the schema</summary>
-    public StringValue? StrokeColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Weight. Represents strokeweight in the schema</summary>
-    public StringValue? StrokeWeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeWeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Inset Border From Path. Represents insetpen in the schema</summary>
-    public TrueFalseValue? InsetPen
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? InsetPen { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spt in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Int32Value? OptionalNumber
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spt in the schema</summary>
+    public Int32Value? OptionalNumber { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Connector Type. Represents o:connectortype in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Connector Type. Represents o:connectortype in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwpure in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwpure in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwnormal in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwnormal in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ForceDash
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema</summary>
+    public TrueFalseValue? ForceDash { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? OleIcon
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema</summary>
+    public TrueFalseValue? OleIcon { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Toggle. Represents o:ole in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseBlankValue? Ole
-    {
-        get => GetAttribute<TrueFalseBlankValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Toggle. Represents o:ole in the schema</summary>
+    public TrueFalseBlankValue? Ole { get => GetAttribute<TrueFalseBlankValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? PreferRelative
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema</summary>
+    public TrueFalseValue? PreferRelative { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ClipToWrap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema</summary>
+    public TrueFalseValue? ClipToWrap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clipping Toggle. Represents o:clip in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Clip
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clipping Toggle. Represents o:clip in the schema</summary>
+    public TrueFalseValue? Clip { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Encoded Package. Represents o:gfxdata in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Base64BinaryValue? Gfxdata
-    {
-        get => GetAttribute<Base64BinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Encoded Package. Represents o:gfxdata in the schema</summary>
+    public Base64BinaryValue? Gfxdata { get => GetAttribute<Base64BinaryValue>(); set => SetAttribute(value); }
 
     /// <summary>Line Start</summary>
-    public StringValue? From
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? From { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Line End Point</summary>
-    public StringValue? To
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? To { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5047,112 +2904,104 @@ public partial class Line : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.RightBorder());
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TextWrap());
         builder.AddChild(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, static () => new OfficeOpenXml.Vml.Spreadsheet.ClientData());
-        builder.AddElement<Line>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("href", _ => _.Href)
-            .AddAttribute("target", _ => _.Target)
-            .AddAttribute("class", _ => _.Class)
-            .AddAttribute("title", _ => _.Title)
-            .AddAttribute("alt", _ => _.Alternate)
-            .AddAttribute("coordsize", _ => _.CoordinateSize)
-            .AddAttribute("coordorigin", _ => _.CoordinateOrigin)
-            .AddAttribute("wrapcoords", _ => _.WrapCoordinates)
-            .AddAttribute("print", _ => _.Print)
-            .AddAttribute("o:spid", _ => _.OptionalString)
-            .AddAttribute("o:oned", _ => _.Oned)
-            .AddAttribute("o:regroupid", _ => _.RegroupId)
-            .AddAttribute("o:doubleclicknotify", _ => _.DoubleClickNotify)
-            .AddAttribute("o:button", _ => _.Button)
-            .AddAttribute("o:userhidden", _ => _.UserHidden)
-            .AddAttribute("o:bullet", _ => _.Bullet)
-            .AddAttribute("o:hr", _ => _.Horizontal)
-            .AddAttribute("o:hrstd", _ => _.HorizontalStandard)
-            .AddAttribute("o:hrnoshade", _ => _.HorizontalNoShade)
-            .AddAttribute("o:hrpct", _ => _.HorizontalPercentage)
-            .AddAttribute("o:hralign", _ => _.HorizontalAlignment)
-            .AddAttribute("o:allowincell", _ => _.AllowInCell)
-            .AddAttribute("o:allowoverlap", _ => _.AllowOverlap)
-            .AddAttribute("o:userdrawn", _ => _.UserDrawn)
-            .AddAttribute("o:bordertopcolor", _ => _.BorderTopColor)
-            .AddAttribute("o:borderleftcolor", _ => _.BorderLeftColor)
-            .AddAttribute("o:borderbottomcolor", _ => _.BorderBottomColor)
-            .AddAttribute("o:borderrightcolor", _ => _.BorderRightColor)
-            .AddAttribute("o:dgmlayout", _ => _.DiagramLayout)
-            .AddAttribute("o:dgmnodekind", _ => _.DiagramNodeKind)
-            .AddAttribute("o:dgmlayoutmru", _ => _.DiagramLayoutMostRecentUsed)
-            .AddAttribute("o:insetmode", _ => _.InsetMode)
-            .AddAttribute("filled", _ => _.Filled)
-            .AddAttribute("fillcolor", _ => _.FillColor)
-            .AddAttribute("stroked", _ => _.Stroked)
-            .AddAttribute("strokecolor", _ => _.StrokeColor)
-            .AddAttribute("strokeweight", _ => _.StrokeWeight)
-            .AddAttribute("insetpen", _ => _.InsetPen)
-            .AddAttribute("o:spt", _ => _.OptionalNumber, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) }))
-            .AddAttribute("o:connectortype", _ => _.ConnectorType)
-            .AddAttribute("o:bwmode", _ => _.BlackWhiteMode)
-            .AddAttribute("o:bwpure", _ => _.PureBlackWhiteMode)
-            .AddAttribute("o:bwnormal", _ => _.NormalBlackWhiteMode)
-            .AddAttribute("o:forcedash", _ => _.ForceDash)
-            .AddAttribute("o:oleicon", _ => _.OleIcon)
-            .AddAttribute("o:ole", _ => _.Ole)
-            .AddAttribute("o:preferrelative", _ => _.PreferRelative)
-            .AddAttribute("o:cliptowrap", _ => _.ClipToWrap)
-            .AddAttribute("o:clip", _ => _.Clip)
-            .AddAttribute("o:gfxdata", _ => _.Gfxdata)
-            .AddAttribute("from", _ => _.From)
-            .AddAttribute("to", _ => _.To);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(Path.ElementType, 1, 1),
-                    new ElementParticle(Formulas.ElementType, 1, 1),
-                    new ElementParticle(ShapeHandles.ElementType, 1, 1),
-                    new ElementParticle(Fill.ElementType, 1, 1),
-                    new ElementParticle(Stroke.ElementType, 1, 1),
-                    new ElementParticle(Shadow.ElementType, 1, 1),
-                    new ElementParticle(TextBox.ElementType, 1, 1),
-                    new ElementParticle(TextPath.ElementType, 1, 1),
-                    new ElementParticle(ImageData.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Skew.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Extrusion.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Callout.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Lock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.ClipPath.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.SignatureLine.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("href", nameof(Href));
+        builder.AddAttribute<StringValue>("target", nameof(Target));
+        builder.AddAttribute<StringValue>("class", nameof(Class));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.AddAttribute<StringValue>("alt", nameof(Alternate));
+        builder.AddAttribute<StringValue>("coordsize", nameof(CoordinateSize));
+        builder.AddAttribute<StringValue>("coordorigin", nameof(CoordinateOrigin));
+        builder.AddAttribute<StringValue>("wrapcoords", nameof(WrapCoordinates));
+        builder.AddAttribute<TrueFalseValue>("print", nameof(Print));
+        builder.AddAttribute<StringValue>("o:spid", nameof(OptionalString));
+        builder.AddAttribute<TrueFalseValue>("o:oned", nameof(Oned));
+        builder.AddAttribute<IntegerValue>("o:regroupid", nameof(RegroupId));
+        builder.AddAttribute<TrueFalseValue>("o:doubleclicknotify", nameof(DoubleClickNotify));
+        builder.AddAttribute<TrueFalseValue>("o:button", nameof(Button));
+        builder.AddAttribute<TrueFalseValue>("o:userhidden", nameof(UserHidden));
+        builder.AddAttribute<TrueFalseValue>("o:bullet", nameof(Bullet));
+        builder.AddAttribute<TrueFalseValue>("o:hr", nameof(Horizontal));
+        builder.AddAttribute<TrueFalseValue>("o:hrstd", nameof(HorizontalStandard));
+        builder.AddAttribute<TrueFalseValue>("o:hrnoshade", nameof(HorizontalNoShade));
+        builder.AddAttribute<SingleValue>("o:hrpct", nameof(HorizontalPercentage));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>("o:hralign", nameof(HorizontalAlignment));
+        builder.AddAttribute<TrueFalseValue>("o:allowincell", nameof(AllowInCell));
+        builder.AddAttribute<TrueFalseValue>("o:allowoverlap", nameof(AllowOverlap));
+        builder.AddAttribute<TrueFalseValue>("o:userdrawn", nameof(UserDrawn));
+        builder.AddAttribute<StringValue>("o:bordertopcolor", nameof(BorderTopColor));
+        builder.AddAttribute<StringValue>("o:borderleftcolor", nameof(BorderLeftColor));
+        builder.AddAttribute<StringValue>("o:borderbottomcolor", nameof(BorderBottomColor));
+        builder.AddAttribute<StringValue>("o:borderrightcolor", nameof(BorderRightColor));
+        builder.AddAttribute<IntegerValue>("o:dgmlayout", nameof(DiagramLayout));
+        builder.AddAttribute<IntegerValue>("o:dgmnodekind", nameof(DiagramNodeKind));
+        builder.AddAttribute<IntegerValue>("o:dgmlayoutmru", nameof(DiagramLayoutMostRecentUsed));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>("o:insetmode", nameof(InsetMode));
+        builder.AddAttribute<TrueFalseValue>("filled", nameof(Filled));
+        builder.AddAttribute<StringValue>("fillcolor", nameof(FillColor));
+        builder.AddAttribute<TrueFalseValue>("stroked", nameof(Stroked));
+        builder.AddAttribute<StringValue>("strokecolor", nameof(StrokeColor));
+        builder.AddAttribute<StringValue>("strokeweight", nameof(StrokeWeight));
+        builder.AddAttribute<TrueFalseValue>("insetpen", nameof(InsetPen));
+        builder.AddAttribute<Int32Value>("o:spt", nameof(OptionalNumber), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>("o:connectortype", nameof(ConnectorType));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwmode", nameof(BlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwpure", nameof(PureBlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwnormal", nameof(NormalBlackWhiteMode));
+        builder.AddAttribute<TrueFalseValue>("o:forcedash", nameof(ForceDash));
+        builder.AddAttribute<TrueFalseValue>("o:oleicon", nameof(OleIcon));
+        builder.AddAttribute<TrueFalseBlankValue>("o:ole", nameof(Ole));
+        builder.AddAttribute<TrueFalseValue>("o:preferrelative", nameof(PreferRelative));
+        builder.AddAttribute<TrueFalseValue>("o:cliptowrap", nameof(ClipToWrap));
+        builder.AddAttribute<TrueFalseValue>("o:clip", nameof(Clip));
+        builder.AddAttribute<Base64BinaryValue>("o:gfxdata", nameof(Gfxdata));
+        builder.AddAttribute<StringValue>("from", nameof(From));
+        builder.AddAttribute<StringValue>("to", nameof(To));
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(Path.ElementType),
+                    Particle.Element(Formulas.ElementType),
+                    Particle.Element(ShapeHandles.ElementType),
+                    Particle.Element(Fill.ElementType),
+                    Particle.Element(Stroke.ElementType),
+                    Particle.Element(Shadow.ElementType),
+                    Particle.Element(TextBox.ElementType),
+                    Particle.Element(TextPath.ElementType),
+                    Particle.Element(ImageData.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Skew.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Extrusion.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Callout.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Lock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.ClipPath.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.SignatureLine.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
+                    Particle.Element(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)])])]);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayout"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:spt"), true, new string[] { "20" }));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Line>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:oval.</summary>
+/// <summary>The v:oval element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
+///   <item><see cref="Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
+///   <item><see cref="Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
+///   <item><see cref="Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
+///   <item><see cref="Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
+///   <item><see cref="Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
+///   <item><see cref="Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
+///   <item><see cref="Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
 ///   <item><see cref="Fill" /> <c>&lt;v:fill></c></item>
 ///   <item><see cref="Formulas" /> <c>&lt;v:formulas></c></item>
 ///   <item><see cref="ShapeHandles" /> <c>&lt;v:handles></c></item>
@@ -5162,398 +3011,182 @@ public partial class Line : OpenXmlCompositeElement
 ///   <item><see cref="Stroke" /> <c>&lt;v:stroke></c></item>
 ///   <item><see cref="TextPath" /> <c>&lt;v:textpath></c></item>
 ///   <item><see cref="TextBox" /> <c>&lt;v:textbox></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
+///   <item><see cref="Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
+///   <item><see cref="Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
+///   <item><see cref="Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
+///   <item><see cref="Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
+///   <item><see cref="Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
+///   <item><see cref="Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
+///   <item><see cref="Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
 /// </list>
 /// </remarks>
 public partial class Oval : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "oval"), new("urn:schemas-microsoft-com:vml", "CT_Oval"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "oval"), new(Ns.v, "CT_Oval"));
 
-    public Oval()
-    {
-    }
+    public Oval() { }
 
-    public Oval(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Oval(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Oval(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Oval(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Oval(string outerXml) : base(outerXml)
-    {
-    }
+    public Oval(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Styling Properties</summary>
-    public StringValue? Style
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Style { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Target</summary>
-    public StringValue? Href
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Href { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Display Target</summary>
-    public StringValue? Target
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Target { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>CSS Reference</summary>
-    public StringValue? Class
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Class { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Title</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Alternate Text. Represents alt in the schema</summary>
-    public StringValue? Alternate
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Alternate { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Size. Represents coordsize in the schema</summary>
-    public StringValue? CoordinateSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Origin. Represents coordorigin in the schema</summary>
-    public StringValue? CoordinateOrigin
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateOrigin { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Bounding Polygon. Represents wrapcoords in the schema</summary>
-    public StringValue? WrapCoordinates
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? WrapCoordinates { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Print Toggle</summary>
-    public TrueFalseValue? Print
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Print { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? OptionalString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spid in the schema</summary>
+    public StringValue? OptionalString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Handle Toggle. Represents o:oned in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Oned
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Handle Toggle. Represents o:oned in the schema</summary>
+    public TrueFalseValue? Oned { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:regroupid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? RegroupId
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:regroupid in the schema</summary>
+    public IntegerValue? RegroupId { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? DoubleClickNotify
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema</summary>
+    public TrueFalseValue? DoubleClickNotify { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Button Behavior Toggle. Represents o:button in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Button
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Button Behavior Toggle. Represents o:button in the schema</summary>
+    public TrueFalseValue? Button { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserHidden
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema</summary>
+    public TrueFalseValue? UserHidden { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Graphical Bullet. Represents o:bullet in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Bullet
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Graphical Bullet. Represents o:bullet in the schema</summary>
+    public TrueFalseValue? Bullet { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Horizontal
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema</summary>
+    public TrueFalseValue? Horizontal { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalStandard
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema</summary>
+    public TrueFalseValue? HorizontalStandard { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalNoShade
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema</summary>
+    public TrueFalseValue? HorizontalNoShade { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public SingleValue? HorizontalPercentage
-    {
-        get => GetAttribute<SingleValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema</summary>
+    public SingleValue? HorizontalPercentage { get => GetAttribute<SingleValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowInCell
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema</summary>
+    public TrueFalseValue? AllowInCell { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowOverlap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema</summary>
+    public TrueFalseValue? AllowOverlap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserDrawn
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema</summary>
+    public TrueFalseValue? UserDrawn { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bordertopcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderTopColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bordertopcolor in the schema</summary>
+    public StringValue? BorderTopColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderleftcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderLeftColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderleftcolor in the schema</summary>
+    public StringValue? BorderLeftColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderbottomcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderBottomColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderbottomcolor in the schema</summary>
+    public StringValue? BorderBottomColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderrightcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderRightColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderrightcolor in the schema</summary>
+    public StringValue? BorderRightColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayout
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema</summary>
+    public IntegerValue? DiagramLayout { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramNodeKind
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema</summary>
+    public IntegerValue? DiagramNodeKind { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayoutMostRecentUsed
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema</summary>
+    public IntegerValue? DiagramLayoutMostRecentUsed { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Text Inset Mode. Represents o:insetmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Text Inset Mode. Represents o:insetmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>(); set => SetAttribute(value); }
 
     /// <summary>Shape Fill Toggle</summary>
-    public TrueFalseValue? Filled
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Filled { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents fillcolor in the schema</summary>
-    public StringValue? FillColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FillColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Toggle</summary>
-    public TrueFalseValue? Stroked
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Stroked { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Color. Represents strokecolor in the schema</summary>
-    public StringValue? StrokeColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Weight. Represents strokeweight in the schema</summary>
-    public StringValue? StrokeWeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeWeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Inset Border From Path. Represents insetpen in the schema</summary>
-    public TrueFalseValue? InsetPen
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? InsetPen { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spt in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Int32Value? OptionalNumber
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spt in the schema</summary>
+    public Int32Value? OptionalNumber { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Connector Type. Represents o:connectortype in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Connector Type. Represents o:connectortype in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwpure in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwpure in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwnormal in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwnormal in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ForceDash
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema</summary>
+    public TrueFalseValue? ForceDash { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? OleIcon
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema</summary>
+    public TrueFalseValue? OleIcon { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Toggle. Represents o:ole in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseBlankValue? Ole
-    {
-        get => GetAttribute<TrueFalseBlankValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Toggle. Represents o:ole in the schema</summary>
+    public TrueFalseBlankValue? Ole { get => GetAttribute<TrueFalseBlankValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? PreferRelative
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema</summary>
+    public TrueFalseValue? PreferRelative { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ClipToWrap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema</summary>
+    public TrueFalseValue? ClipToWrap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clipping Toggle. Represents o:clip in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Clip
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clipping Toggle. Represents o:clip in the schema</summary>
+    public TrueFalseValue? Clip { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Encoded Package. Represents o:gfxdata in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Base64BinaryValue? Gfxdata
-    {
-        get => GetAttribute<Base64BinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Encoded Package. Represents o:gfxdata in the schema</summary>
+    public Base64BinaryValue? Gfxdata { get => GetAttribute<Base64BinaryValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5582,116 +3215,108 @@ public partial class Oval : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.RightBorder());
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TextWrap());
         builder.AddChild(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, static () => new OfficeOpenXml.Vml.Spreadsheet.ClientData());
-        builder.AddElement<Oval>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("href", _ => _.Href)
-            .AddAttribute("target", _ => _.Target)
-            .AddAttribute("class", _ => _.Class)
-            .AddAttribute("title", _ => _.Title)
-            .AddAttribute("alt", _ => _.Alternate)
-            .AddAttribute("coordsize", _ => _.CoordinateSize)
-            .AddAttribute("coordorigin", _ => _.CoordinateOrigin)
-            .AddAttribute("wrapcoords", _ => _.WrapCoordinates)
-            .AddAttribute("print", _ => _.Print)
-            .AddAttribute("o:spid", _ => _.OptionalString)
-            .AddAttribute("o:oned", _ => _.Oned)
-            .AddAttribute("o:regroupid", _ => _.RegroupId)
-            .AddAttribute("o:doubleclicknotify", _ => _.DoubleClickNotify)
-            .AddAttribute("o:button", _ => _.Button)
-            .AddAttribute("o:userhidden", _ => _.UserHidden)
-            .AddAttribute("o:bullet", _ => _.Bullet)
-            .AddAttribute("o:hr", _ => _.Horizontal)
-            .AddAttribute("o:hrstd", _ => _.HorizontalStandard)
-            .AddAttribute("o:hrnoshade", _ => _.HorizontalNoShade)
-            .AddAttribute("o:hrpct", _ => _.HorizontalPercentage)
-            .AddAttribute("o:hralign", _ => _.HorizontalAlignment)
-            .AddAttribute("o:allowincell", _ => _.AllowInCell)
-            .AddAttribute("o:allowoverlap", _ => _.AllowOverlap)
-            .AddAttribute("o:userdrawn", _ => _.UserDrawn)
-            .AddAttribute("o:bordertopcolor", _ => _.BorderTopColor)
-            .AddAttribute("o:borderleftcolor", _ => _.BorderLeftColor)
-            .AddAttribute("o:borderbottomcolor", _ => _.BorderBottomColor)
-            .AddAttribute("o:borderrightcolor", _ => _.BorderRightColor)
-            .AddAttribute("o:dgmlayout", _ => _.DiagramLayout)
-            .AddAttribute("o:dgmnodekind", _ => _.DiagramNodeKind)
-            .AddAttribute("o:dgmlayoutmru", _ => _.DiagramLayoutMostRecentUsed)
-            .AddAttribute("o:insetmode", _ => _.InsetMode)
-            .AddAttribute("filled", _ => _.Filled)
-            .AddAttribute("fillcolor", _ => _.FillColor)
-            .AddAttribute("stroked", _ => _.Stroked)
-            .AddAttribute("strokecolor", _ => _.StrokeColor)
-            .AddAttribute("strokeweight", _ => _.StrokeWeight)
-            .AddAttribute("insetpen", _ => _.InsetPen)
-            .AddAttribute("o:spt", _ => _.OptionalNumber, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) }))
-            .AddAttribute("o:connectortype", _ => _.ConnectorType)
-            .AddAttribute("o:bwmode", _ => _.BlackWhiteMode)
-            .AddAttribute("o:bwpure", _ => _.PureBlackWhiteMode)
-            .AddAttribute("o:bwnormal", _ => _.NormalBlackWhiteMode)
-            .AddAttribute("o:forcedash", _ => _.ForceDash)
-            .AddAttribute("o:oleicon", _ => _.OleIcon)
-            .AddAttribute("o:ole", _ => _.Ole)
-            .AddAttribute("o:preferrelative", _ => _.PreferRelative)
-            .AddAttribute("o:cliptowrap", _ => _.ClipToWrap)
-            .AddAttribute("o:clip", _ => _.Clip)
-            .AddAttribute("o:gfxdata", _ => _.Gfxdata);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(Path.ElementType, 1, 1),
-                    new ElementParticle(Formulas.ElementType, 1, 1),
-                    new ElementParticle(ShapeHandles.ElementType, 1, 1),
-                    new ElementParticle(Fill.ElementType, 1, 1),
-                    new ElementParticle(Stroke.ElementType, 1, 1),
-                    new ElementParticle(Shadow.ElementType, 1, 1),
-                    new ElementParticle(TextBox.ElementType, 1, 1),
-                    new ElementParticle(TextPath.ElementType, 1, 1),
-                    new ElementParticle(ImageData.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Skew.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Extrusion.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Callout.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Lock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.ClipPath.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.SignatureLine.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("href", nameof(Href));
+        builder.AddAttribute<StringValue>("target", nameof(Target));
+        builder.AddAttribute<StringValue>("class", nameof(Class));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.AddAttribute<StringValue>("alt", nameof(Alternate));
+        builder.AddAttribute<StringValue>("coordsize", nameof(CoordinateSize));
+        builder.AddAttribute<StringValue>("coordorigin", nameof(CoordinateOrigin));
+        builder.AddAttribute<StringValue>("wrapcoords", nameof(WrapCoordinates));
+        builder.AddAttribute<TrueFalseValue>("print", nameof(Print));
+        builder.AddAttribute<StringValue>("o:spid", nameof(OptionalString));
+        builder.AddAttribute<TrueFalseValue>("o:oned", nameof(Oned));
+        builder.AddAttribute<IntegerValue>("o:regroupid", nameof(RegroupId));
+        builder.AddAttribute<TrueFalseValue>("o:doubleclicknotify", nameof(DoubleClickNotify));
+        builder.AddAttribute<TrueFalseValue>("o:button", nameof(Button));
+        builder.AddAttribute<TrueFalseValue>("o:userhidden", nameof(UserHidden));
+        builder.AddAttribute<TrueFalseValue>("o:bullet", nameof(Bullet));
+        builder.AddAttribute<TrueFalseValue>("o:hr", nameof(Horizontal));
+        builder.AddAttribute<TrueFalseValue>("o:hrstd", nameof(HorizontalStandard));
+        builder.AddAttribute<TrueFalseValue>("o:hrnoshade", nameof(HorizontalNoShade));
+        builder.AddAttribute<SingleValue>("o:hrpct", nameof(HorizontalPercentage));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>("o:hralign", nameof(HorizontalAlignment));
+        builder.AddAttribute<TrueFalseValue>("o:allowincell", nameof(AllowInCell));
+        builder.AddAttribute<TrueFalseValue>("o:allowoverlap", nameof(AllowOverlap));
+        builder.AddAttribute<TrueFalseValue>("o:userdrawn", nameof(UserDrawn));
+        builder.AddAttribute<StringValue>("o:bordertopcolor", nameof(BorderTopColor));
+        builder.AddAttribute<StringValue>("o:borderleftcolor", nameof(BorderLeftColor));
+        builder.AddAttribute<StringValue>("o:borderbottomcolor", nameof(BorderBottomColor));
+        builder.AddAttribute<StringValue>("o:borderrightcolor", nameof(BorderRightColor));
+        builder.AddAttribute<IntegerValue>("o:dgmlayout", nameof(DiagramLayout));
+        builder.AddAttribute<IntegerValue>("o:dgmnodekind", nameof(DiagramNodeKind));
+        builder.AddAttribute<IntegerValue>("o:dgmlayoutmru", nameof(DiagramLayoutMostRecentUsed));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>("o:insetmode", nameof(InsetMode));
+        builder.AddAttribute<TrueFalseValue>("filled", nameof(Filled));
+        builder.AddAttribute<StringValue>("fillcolor", nameof(FillColor));
+        builder.AddAttribute<TrueFalseValue>("stroked", nameof(Stroked));
+        builder.AddAttribute<StringValue>("strokecolor", nameof(StrokeColor));
+        builder.AddAttribute<StringValue>("strokeweight", nameof(StrokeWeight));
+        builder.AddAttribute<TrueFalseValue>("insetpen", nameof(InsetPen));
+        builder.AddAttribute<Int32Value>("o:spt", nameof(OptionalNumber), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>("o:connectortype", nameof(ConnectorType));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwmode", nameof(BlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwpure", nameof(PureBlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwnormal", nameof(NormalBlackWhiteMode));
+        builder.AddAttribute<TrueFalseValue>("o:forcedash", nameof(ForceDash));
+        builder.AddAttribute<TrueFalseValue>("o:oleicon", nameof(OleIcon));
+        builder.AddAttribute<TrueFalseBlankValue>("o:ole", nameof(Ole));
+        builder.AddAttribute<TrueFalseValue>("o:preferrelative", nameof(PreferRelative));
+        builder.AddAttribute<TrueFalseValue>("o:cliptowrap", nameof(ClipToWrap));
+        builder.AddAttribute<TrueFalseValue>("o:clip", nameof(Clip));
+        builder.AddAttribute<Base64BinaryValue>("o:gfxdata", nameof(Gfxdata));
+        builder.Particle = Particle.Choice(1, 0, [
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(Path.ElementType),
+                    Particle.Element(Formulas.ElementType),
+                    Particle.Element(ShapeHandles.ElementType),
+                    Particle.Element(Fill.ElementType),
+                    Particle.Element(Stroke.ElementType),
+                    Particle.Element(Shadow.ElementType),
+                    Particle.Element(TextBox.ElementType),
+                    Particle.Element(TextPath.ElementType),
+                    Particle.Element(ImageData.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Skew.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Extrusion.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Callout.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Lock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.ClipPath.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.SignatureLine.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
+                    Particle.Element(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)])])]);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayout"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayoutmru"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:spt"), true, new string[] { "3" }));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Oval>(deep);
 }
 
 /// <summary>
 /// <para>Multiple Path Line.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is v:polyline.</para>
+/// <para>The v:polyline element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Ink" /> <c>&lt;o:ink></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
+///   <item><see cref="Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
+///   <item><see cref="Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
+///   <item><see cref="Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
+///   <item><see cref="Vml.Office.Ink" /> <c>&lt;o:ink></c></item>
+///   <item><see cref="Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
+///   <item><see cref="Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
+///   <item><see cref="Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
+///   <item><see cref="Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
 ///   <item><see cref="Fill" /> <c>&lt;v:fill></c></item>
 ///   <item><see cref="Formulas" /> <c>&lt;v:formulas></c></item>
 ///   <item><see cref="ShapeHandles" /> <c>&lt;v:handles></c></item>
@@ -5701,405 +3326,185 @@ public partial class Oval : OpenXmlCompositeElement
 ///   <item><see cref="Stroke" /> <c>&lt;v:stroke></c></item>
 ///   <item><see cref="TextPath" /> <c>&lt;v:textpath></c></item>
 ///   <item><see cref="TextBox" /> <c>&lt;v:textbox></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
+///   <item><see cref="Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
+///   <item><see cref="Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
+///   <item><see cref="Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
+///   <item><see cref="Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
+///   <item><see cref="Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
+///   <item><see cref="Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
+///   <item><see cref="Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
 /// </list>
 /// </remarks>
 public partial class PolyLine : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "polyline"), new("urn:schemas-microsoft-com:vml", "CT_PolyLine"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "polyline"), new(Ns.v, "CT_PolyLine"));
 
-    public PolyLine()
-    {
-    }
+    public PolyLine() { }
 
-    public PolyLine(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PolyLine(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PolyLine(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PolyLine(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PolyLine(string outerXml) : base(outerXml)
-    {
-    }
+    public PolyLine(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Styling Properties</summary>
-    public StringValue? Style
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Style { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Target</summary>
-    public StringValue? Href
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Href { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Display Target</summary>
-    public StringValue? Target
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Target { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>CSS Reference</summary>
-    public StringValue? Class
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Class { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Title</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Alternate Text. Represents alt in the schema</summary>
-    public StringValue? Alternate
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Alternate { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Size. Represents coordsize in the schema</summary>
-    public StringValue? CoordinateSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Origin. Represents coordorigin in the schema</summary>
-    public StringValue? CoordinateOrigin
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateOrigin { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Bounding Polygon. Represents wrapcoords in the schema</summary>
-    public StringValue? WrapCoordinates
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? WrapCoordinates { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Print Toggle</summary>
-    public TrueFalseValue? Print
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Print { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? OptionalString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spid in the schema</summary>
+    public StringValue? OptionalString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Handle Toggle. Represents o:oned in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Oned
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Handle Toggle. Represents o:oned in the schema</summary>
+    public TrueFalseValue? Oned { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:regroupid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? RegroupId
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:regroupid in the schema</summary>
+    public IntegerValue? RegroupId { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? DoubleClickNotify
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema</summary>
+    public TrueFalseValue? DoubleClickNotify { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Button Behavior Toggle. Represents o:button in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Button
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Button Behavior Toggle. Represents o:button in the schema</summary>
+    public TrueFalseValue? Button { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserHidden
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema</summary>
+    public TrueFalseValue? UserHidden { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Graphical Bullet. Represents o:bullet in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Bullet
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Graphical Bullet. Represents o:bullet in the schema</summary>
+    public TrueFalseValue? Bullet { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Horizontal
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema</summary>
+    public TrueFalseValue? Horizontal { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalStandard
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema</summary>
+    public TrueFalseValue? HorizontalStandard { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalNoShade
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema</summary>
+    public TrueFalseValue? HorizontalNoShade { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public SingleValue? HorizontalPercentage
-    {
-        get => GetAttribute<SingleValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema</summary>
+    public SingleValue? HorizontalPercentage { get => GetAttribute<SingleValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowInCell
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema</summary>
+    public TrueFalseValue? AllowInCell { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowOverlap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema</summary>
+    public TrueFalseValue? AllowOverlap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserDrawn
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema</summary>
+    public TrueFalseValue? UserDrawn { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bordertopcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderTopColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bordertopcolor in the schema</summary>
+    public StringValue? BorderTopColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderleftcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderLeftColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderleftcolor in the schema</summary>
+    public StringValue? BorderLeftColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderbottomcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderBottomColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderbottomcolor in the schema</summary>
+    public StringValue? BorderBottomColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderrightcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderRightColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderrightcolor in the schema</summary>
+    public StringValue? BorderRightColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayout
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema</summary>
+    public IntegerValue? DiagramLayout { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramNodeKind
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema</summary>
+    public IntegerValue? DiagramNodeKind { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayoutMostRecentUsed
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema</summary>
+    public IntegerValue? DiagramLayoutMostRecentUsed { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Text Inset Mode. Represents o:insetmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Text Inset Mode. Represents o:insetmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>(); set => SetAttribute(value); }
 
     /// <summary>Shape Fill Toggle</summary>
-    public TrueFalseValue? Filled
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Filled { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents fillcolor in the schema</summary>
-    public StringValue? FillColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FillColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Toggle</summary>
-    public TrueFalseValue? Stroked
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Stroked { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Color. Represents strokecolor in the schema</summary>
-    public StringValue? StrokeColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Weight. Represents strokeweight in the schema</summary>
-    public StringValue? StrokeWeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeWeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Inset Border From Path. Represents insetpen in the schema</summary>
-    public TrueFalseValue? InsetPen
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? InsetPen { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spt in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Int32Value? OptionalNumber
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spt in the schema</summary>
+    public Int32Value? OptionalNumber { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Connector Type. Represents o:connectortype in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Connector Type. Represents o:connectortype in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwpure in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwpure in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwnormal in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwnormal in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ForceDash
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema</summary>
+    public TrueFalseValue? ForceDash { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? OleIcon
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema</summary>
+    public TrueFalseValue? OleIcon { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Toggle. Represents o:ole in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseBlankValue? Ole
-    {
-        get => GetAttribute<TrueFalseBlankValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Toggle. Represents o:ole in the schema</summary>
+    public TrueFalseBlankValue? Ole { get => GetAttribute<TrueFalseBlankValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? PreferRelative
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema</summary>
+    public TrueFalseValue? PreferRelative { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ClipToWrap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema</summary>
+    public TrueFalseValue? ClipToWrap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clipping Toggle. Represents o:clip in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Clip
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clipping Toggle. Represents o:clip in the schema</summary>
+    public TrueFalseValue? Clip { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Encoded Package. Represents o:gfxdata in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Base64BinaryValue? Gfxdata
-    {
-        get => GetAttribute<Base64BinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Encoded Package. Represents o:gfxdata in the schema</summary>
+    public Base64BinaryValue? Gfxdata { get => GetAttribute<Base64BinaryValue>(); set => SetAttribute(value); }
 
     /// <summary>Points for Compound Line</summary>
-    public StringValue? Points
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Points { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6129,113 +3534,105 @@ public partial class PolyLine : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.RightBorder());
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TextWrap());
         builder.AddChild(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, static () => new OfficeOpenXml.Vml.Spreadsheet.ClientData());
-        builder.AddElement<PolyLine>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("href", _ => _.Href)
-            .AddAttribute("target", _ => _.Target)
-            .AddAttribute("class", _ => _.Class)
-            .AddAttribute("title", _ => _.Title)
-            .AddAttribute("alt", _ => _.Alternate)
-            .AddAttribute("coordsize", _ => _.CoordinateSize)
-            .AddAttribute("coordorigin", _ => _.CoordinateOrigin)
-            .AddAttribute("wrapcoords", _ => _.WrapCoordinates)
-            .AddAttribute("print", _ => _.Print)
-            .AddAttribute("o:spid", _ => _.OptionalString)
-            .AddAttribute("o:oned", _ => _.Oned)
-            .AddAttribute("o:regroupid", _ => _.RegroupId)
-            .AddAttribute("o:doubleclicknotify", _ => _.DoubleClickNotify)
-            .AddAttribute("o:button", _ => _.Button)
-            .AddAttribute("o:userhidden", _ => _.UserHidden)
-            .AddAttribute("o:bullet", _ => _.Bullet)
-            .AddAttribute("o:hr", _ => _.Horizontal)
-            .AddAttribute("o:hrstd", _ => _.HorizontalStandard)
-            .AddAttribute("o:hrnoshade", _ => _.HorizontalNoShade)
-            .AddAttribute("o:hrpct", _ => _.HorizontalPercentage)
-            .AddAttribute("o:hralign", _ => _.HorizontalAlignment)
-            .AddAttribute("o:allowincell", _ => _.AllowInCell)
-            .AddAttribute("o:allowoverlap", _ => _.AllowOverlap)
-            .AddAttribute("o:userdrawn", _ => _.UserDrawn)
-            .AddAttribute("o:bordertopcolor", _ => _.BorderTopColor)
-            .AddAttribute("o:borderleftcolor", _ => _.BorderLeftColor)
-            .AddAttribute("o:borderbottomcolor", _ => _.BorderBottomColor)
-            .AddAttribute("o:borderrightcolor", _ => _.BorderRightColor)
-            .AddAttribute("o:dgmlayout", _ => _.DiagramLayout)
-            .AddAttribute("o:dgmnodekind", _ => _.DiagramNodeKind)
-            .AddAttribute("o:dgmlayoutmru", _ => _.DiagramLayoutMostRecentUsed)
-            .AddAttribute("o:insetmode", _ => _.InsetMode)
-            .AddAttribute("filled", _ => _.Filled)
-            .AddAttribute("fillcolor", _ => _.FillColor)
-            .AddAttribute("stroked", _ => _.Stroked)
-            .AddAttribute("strokecolor", _ => _.StrokeColor)
-            .AddAttribute("strokeweight", _ => _.StrokeWeight)
-            .AddAttribute("insetpen", _ => _.InsetPen)
-            .AddAttribute("o:spt", _ => _.OptionalNumber, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) }))
-            .AddAttribute("o:connectortype", _ => _.ConnectorType)
-            .AddAttribute("o:bwmode", _ => _.BlackWhiteMode)
-            .AddAttribute("o:bwpure", _ => _.PureBlackWhiteMode)
-            .AddAttribute("o:bwnormal", _ => _.NormalBlackWhiteMode)
-            .AddAttribute("o:forcedash", _ => _.ForceDash)
-            .AddAttribute("o:oleicon", _ => _.OleIcon)
-            .AddAttribute("o:ole", _ => _.Ole)
-            .AddAttribute("o:preferrelative", _ => _.PreferRelative)
-            .AddAttribute("o:cliptowrap", _ => _.ClipToWrap)
-            .AddAttribute("o:clip", _ => _.Clip)
-            .AddAttribute("o:gfxdata", _ => _.Gfxdata)
-            .AddAttribute("points", _ => _.Points);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(Path.ElementType, 1, 1),
-                    new ElementParticle(Formulas.ElementType, 1, 1),
-                    new ElementParticle(ShapeHandles.ElementType, 1, 1),
-                    new ElementParticle(Fill.ElementType, 1, 1),
-                    new ElementParticle(Stroke.ElementType, 1, 1),
-                    new ElementParticle(Shadow.ElementType, 1, 1),
-                    new ElementParticle(TextBox.ElementType, 1, 1),
-                    new ElementParticle(TextPath.ElementType, 1, 1),
-                    new ElementParticle(ImageData.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Skew.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Extrusion.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Callout.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Lock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.ClipPath.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.SignatureLine.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Vml.Office.Ink.ElementType, 1, 1)
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("href", nameof(Href));
+        builder.AddAttribute<StringValue>("target", nameof(Target));
+        builder.AddAttribute<StringValue>("class", nameof(Class));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.AddAttribute<StringValue>("alt", nameof(Alternate));
+        builder.AddAttribute<StringValue>("coordsize", nameof(CoordinateSize));
+        builder.AddAttribute<StringValue>("coordorigin", nameof(CoordinateOrigin));
+        builder.AddAttribute<StringValue>("wrapcoords", nameof(WrapCoordinates));
+        builder.AddAttribute<TrueFalseValue>("print", nameof(Print));
+        builder.AddAttribute<StringValue>("o:spid", nameof(OptionalString));
+        builder.AddAttribute<TrueFalseValue>("o:oned", nameof(Oned));
+        builder.AddAttribute<IntegerValue>("o:regroupid", nameof(RegroupId));
+        builder.AddAttribute<TrueFalseValue>("o:doubleclicknotify", nameof(DoubleClickNotify));
+        builder.AddAttribute<TrueFalseValue>("o:button", nameof(Button));
+        builder.AddAttribute<TrueFalseValue>("o:userhidden", nameof(UserHidden));
+        builder.AddAttribute<TrueFalseValue>("o:bullet", nameof(Bullet));
+        builder.AddAttribute<TrueFalseValue>("o:hr", nameof(Horizontal));
+        builder.AddAttribute<TrueFalseValue>("o:hrstd", nameof(HorizontalStandard));
+        builder.AddAttribute<TrueFalseValue>("o:hrnoshade", nameof(HorizontalNoShade));
+        builder.AddAttribute<SingleValue>("o:hrpct", nameof(HorizontalPercentage));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>("o:hralign", nameof(HorizontalAlignment));
+        builder.AddAttribute<TrueFalseValue>("o:allowincell", nameof(AllowInCell));
+        builder.AddAttribute<TrueFalseValue>("o:allowoverlap", nameof(AllowOverlap));
+        builder.AddAttribute<TrueFalseValue>("o:userdrawn", nameof(UserDrawn));
+        builder.AddAttribute<StringValue>("o:bordertopcolor", nameof(BorderTopColor));
+        builder.AddAttribute<StringValue>("o:borderleftcolor", nameof(BorderLeftColor));
+        builder.AddAttribute<StringValue>("o:borderbottomcolor", nameof(BorderBottomColor));
+        builder.AddAttribute<StringValue>("o:borderrightcolor", nameof(BorderRightColor));
+        builder.AddAttribute<IntegerValue>("o:dgmlayout", nameof(DiagramLayout));
+        builder.AddAttribute<IntegerValue>("o:dgmnodekind", nameof(DiagramNodeKind));
+        builder.AddAttribute<IntegerValue>("o:dgmlayoutmru", nameof(DiagramLayoutMostRecentUsed));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>("o:insetmode", nameof(InsetMode));
+        builder.AddAttribute<TrueFalseValue>("filled", nameof(Filled));
+        builder.AddAttribute<StringValue>("fillcolor", nameof(FillColor));
+        builder.AddAttribute<TrueFalseValue>("stroked", nameof(Stroked));
+        builder.AddAttribute<StringValue>("strokecolor", nameof(StrokeColor));
+        builder.AddAttribute<StringValue>("strokeweight", nameof(StrokeWeight));
+        builder.AddAttribute<TrueFalseValue>("insetpen", nameof(InsetPen));
+        builder.AddAttribute<Int32Value>("o:spt", nameof(OptionalNumber), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>("o:connectortype", nameof(ConnectorType));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwmode", nameof(BlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwpure", nameof(PureBlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwnormal", nameof(NormalBlackWhiteMode));
+        builder.AddAttribute<TrueFalseValue>("o:forcedash", nameof(ForceDash));
+        builder.AddAttribute<TrueFalseValue>("o:oleicon", nameof(OleIcon));
+        builder.AddAttribute<TrueFalseBlankValue>("o:ole", nameof(Ole));
+        builder.AddAttribute<TrueFalseValue>("o:preferrelative", nameof(PreferRelative));
+        builder.AddAttribute<TrueFalseValue>("o:cliptowrap", nameof(ClipToWrap));
+        builder.AddAttribute<TrueFalseValue>("o:clip", nameof(Clip));
+        builder.AddAttribute<Base64BinaryValue>("o:gfxdata", nameof(Gfxdata));
+        builder.AddAttribute<StringValue>("points", nameof(Points));
+        builder.Particle = Particle.Choice(0, 0, [
+            Particle.Group([
+                Particle.Choice([
+                    Particle.Element(Path.ElementType),
+                    Particle.Element(Formulas.ElementType),
+                    Particle.Element(ShapeHandles.ElementType),
+                    Particle.Element(Fill.ElementType),
+                    Particle.Element(Stroke.ElementType),
+                    Particle.Element(Shadow.ElementType),
+                    Particle.Element(TextBox.ElementType),
+                    Particle.Element(TextPath.ElementType),
+                    Particle.Element(ImageData.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Skew.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Extrusion.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Callout.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Lock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.ClipPath.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.SignatureLine.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
+                    Particle.Element(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)])]),
+            Particle.Element(OfficeOpenXml.Vml.Office.Ink.ElementType)]);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayout"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayoutmru"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:spt"), true, new string[] { "0" }));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PolyLine>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:rect.</summary>
+/// <summary>The v:rect element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
+///   <item><see cref="Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
+///   <item><see cref="Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
+///   <item><see cref="Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
+///   <item><see cref="Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
+///   <item><see cref="Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
+///   <item><see cref="Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
+///   <item><see cref="Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
 ///   <item><see cref="Fill" /> <c>&lt;v:fill></c></item>
 ///   <item><see cref="Formulas" /> <c>&lt;v:formulas></c></item>
 ///   <item><see cref="ShapeHandles" /> <c>&lt;v:handles></c></item>
@@ -6245,398 +3642,182 @@ public partial class PolyLine : OpenXmlCompositeElement
 ///   <item><see cref="Stroke" /> <c>&lt;v:stroke></c></item>
 ///   <item><see cref="TextPath" /> <c>&lt;v:textpath></c></item>
 ///   <item><see cref="TextBox" /> <c>&lt;v:textbox></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
+///   <item><see cref="Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
+///   <item><see cref="Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
+///   <item><see cref="Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
+///   <item><see cref="Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
+///   <item><see cref="Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
+///   <item><see cref="Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
+///   <item><see cref="Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
 /// </list>
 /// </remarks>
 public partial class Rectangle : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "rect"), new("urn:schemas-microsoft-com:vml", "CT_Rect"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "rect"), new(Ns.v, "CT_Rect"));
 
-    public Rectangle()
-    {
-    }
+    public Rectangle() { }
 
-    public Rectangle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Rectangle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Rectangle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Rectangle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Rectangle(string outerXml) : base(outerXml)
-    {
-    }
+    public Rectangle(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Styling Properties</summary>
-    public StringValue? Style
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Style { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Target</summary>
-    public StringValue? Href
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Href { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Hyperlink Display Target</summary>
-    public StringValue? Target
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Target { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>CSS Reference</summary>
-    public StringValue? Class
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Class { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Title</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Alternate Text. Represents alt in the schema</summary>
-    public StringValue? Alternate
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Alternate { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Size. Represents coordsize in the schema</summary>
-    public StringValue? CoordinateSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coordinate Space Origin. Represents coordorigin in the schema</summary>
-    public StringValue? CoordinateOrigin
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateOrigin { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Bounding Polygon. Represents wrapcoords in the schema</summary>
-    public StringValue? WrapCoordinates
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? WrapCoordinates { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Print Toggle</summary>
-    public TrueFalseValue? Print
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Print { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? OptionalString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spid in the schema</summary>
+    public StringValue? OptionalString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Handle Toggle. Represents o:oned in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Oned
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Handle Toggle. Represents o:oned in the schema</summary>
+    public TrueFalseValue? Oned { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:regroupid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? RegroupId
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:regroupid in the schema</summary>
+    public IntegerValue? RegroupId { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? DoubleClickNotify
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema</summary>
+    public TrueFalseValue? DoubleClickNotify { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Button Behavior Toggle. Represents o:button in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Button
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Button Behavior Toggle. Represents o:button in the schema</summary>
+    public TrueFalseValue? Button { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserHidden
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema</summary>
+    public TrueFalseValue? UserHidden { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Graphical Bullet. Represents o:bullet in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Bullet
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Graphical Bullet. Represents o:bullet in the schema</summary>
+    public TrueFalseValue? Bullet { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Horizontal
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema</summary>
+    public TrueFalseValue? Horizontal { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalStandard
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema</summary>
+    public TrueFalseValue? HorizontalStandard { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalNoShade
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema</summary>
+    public TrueFalseValue? HorizontalNoShade { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public SingleValue? HorizontalPercentage
-    {
-        get => GetAttribute<SingleValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema</summary>
+    public SingleValue? HorizontalPercentage { get => GetAttribute<SingleValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowInCell
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema</summary>
+    public TrueFalseValue? AllowInCell { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowOverlap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema</summary>
+    public TrueFalseValue? AllowOverlap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserDrawn
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema</summary>
+    public TrueFalseValue? UserDrawn { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bordertopcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderTopColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bordertopcolor in the schema</summary>
+    public StringValue? BorderTopColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderleftcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderLeftColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderleftcolor in the schema</summary>
+    public StringValue? BorderLeftColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderbottomcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderBottomColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderbottomcolor in the schema</summary>
+    public StringValue? BorderBottomColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderrightcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderRightColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderrightcolor in the schema</summary>
+    public StringValue? BorderRightColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayout
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema</summary>
+    public IntegerValue? DiagramLayout { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramNodeKind
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema</summary>
+    public IntegerValue? DiagramNodeKind { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayoutMostRecentUsed
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema</summary>
+    public IntegerValue? DiagramLayoutMostRecentUsed { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Text Inset Mode. Represents o:insetmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Text Inset Mode. Represents o:insetmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>(); set => SetAttribute(value); }
 
     /// <summary>Shape Fill Toggle</summary>
-    public TrueFalseValue? Filled
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Filled { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents fillcolor in the schema</summary>
-    public StringValue? FillColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FillColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Toggle</summary>
-    public TrueFalseValue? Stroked
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Stroked { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Color. Represents strokecolor in the schema</summary>
-    public StringValue? StrokeColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Weight. Represents strokeweight in the schema</summary>
-    public StringValue? StrokeWeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeWeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Inset Border From Path. Represents insetpen in the schema</summary>
-    public TrueFalseValue? InsetPen
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? InsetPen { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spt in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Int32Value? OptionalNumber
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spt in the schema</summary>
+    public Int32Value? OptionalNumber { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Connector Type. Represents o:connectortype in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Connector Type. Represents o:connectortype in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwpure in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwpure in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwnormal in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwnormal in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ForceDash
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema</summary>
+    public TrueFalseValue? ForceDash { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? OleIcon
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema</summary>
+    public TrueFalseValue? OleIcon { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Toggle. Represents o:ole in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseBlankValue? Ole
-    {
-        get => GetAttribute<TrueFalseBlankValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Toggle. Represents o:ole in the schema</summary>
+    public TrueFalseBlankValue? Ole { get => GetAttribute<TrueFalseBlankValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? PreferRelative
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema</summary>
+    public TrueFalseValue? PreferRelative { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ClipToWrap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema</summary>
+    public TrueFalseValue? ClipToWrap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clipping Toggle. Represents o:clip in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Clip
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clipping Toggle. Represents o:clip in the schema</summary>
+    public TrueFalseValue? Clip { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Encoded Package. Represents o:gfxdata in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Base64BinaryValue? Gfxdata
-    {
-        get => GetAttribute<Base64BinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Encoded Package. Represents o:gfxdata in the schema</summary>
+    public Base64BinaryValue? Gfxdata { get => GetAttribute<Base64BinaryValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -6665,115 +3846,107 @@ public partial class Rectangle : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.RightBorder());
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TextWrap());
         builder.AddChild(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, static () => new OfficeOpenXml.Vml.Spreadsheet.ClientData());
-        builder.AddElement<Rectangle>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("href", _ => _.Href)
-            .AddAttribute("target", _ => _.Target)
-            .AddAttribute("class", _ => _.Class)
-            .AddAttribute("title", _ => _.Title)
-            .AddAttribute("alt", _ => _.Alternate)
-            .AddAttribute("coordsize", _ => _.CoordinateSize)
-            .AddAttribute("coordorigin", _ => _.CoordinateOrigin)
-            .AddAttribute("wrapcoords", _ => _.WrapCoordinates)
-            .AddAttribute("print", _ => _.Print)
-            .AddAttribute("o:spid", _ => _.OptionalString)
-            .AddAttribute("o:oned", _ => _.Oned)
-            .AddAttribute("o:regroupid", _ => _.RegroupId)
-            .AddAttribute("o:doubleclicknotify", _ => _.DoubleClickNotify)
-            .AddAttribute("o:button", _ => _.Button)
-            .AddAttribute("o:userhidden", _ => _.UserHidden)
-            .AddAttribute("o:bullet", _ => _.Bullet)
-            .AddAttribute("o:hr", _ => _.Horizontal)
-            .AddAttribute("o:hrstd", _ => _.HorizontalStandard)
-            .AddAttribute("o:hrnoshade", _ => _.HorizontalNoShade)
-            .AddAttribute("o:hrpct", _ => _.HorizontalPercentage)
-            .AddAttribute("o:hralign", _ => _.HorizontalAlignment)
-            .AddAttribute("o:allowincell", _ => _.AllowInCell)
-            .AddAttribute("o:allowoverlap", _ => _.AllowOverlap)
-            .AddAttribute("o:userdrawn", _ => _.UserDrawn)
-            .AddAttribute("o:bordertopcolor", _ => _.BorderTopColor)
-            .AddAttribute("o:borderleftcolor", _ => _.BorderLeftColor)
-            .AddAttribute("o:borderbottomcolor", _ => _.BorderBottomColor)
-            .AddAttribute("o:borderrightcolor", _ => _.BorderRightColor)
-            .AddAttribute("o:dgmlayout", _ => _.DiagramLayout)
-            .AddAttribute("o:dgmnodekind", _ => _.DiagramNodeKind)
-            .AddAttribute("o:dgmlayoutmru", _ => _.DiagramLayoutMostRecentUsed)
-            .AddAttribute("o:insetmode", _ => _.InsetMode)
-            .AddAttribute("filled", _ => _.Filled)
-            .AddAttribute("fillcolor", _ => _.FillColor)
-            .AddAttribute("stroked", _ => _.Stroked)
-            .AddAttribute("strokecolor", _ => _.StrokeColor)
-            .AddAttribute("strokeweight", _ => _.StrokeWeight)
-            .AddAttribute("insetpen", _ => _.InsetPen)
-            .AddAttribute("o:spt", _ => _.OptionalNumber, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) }))
-            .AddAttribute("o:connectortype", _ => _.ConnectorType)
-            .AddAttribute("o:bwmode", _ => _.BlackWhiteMode)
-            .AddAttribute("o:bwpure", _ => _.PureBlackWhiteMode)
-            .AddAttribute("o:bwnormal", _ => _.NormalBlackWhiteMode)
-            .AddAttribute("o:forcedash", _ => _.ForceDash)
-            .AddAttribute("o:oleicon", _ => _.OleIcon)
-            .AddAttribute("o:ole", _ => _.Ole)
-            .AddAttribute("o:preferrelative", _ => _.PreferRelative)
-            .AddAttribute("o:cliptowrap", _ => _.ClipToWrap)
-            .AddAttribute("o:clip", _ => _.Clip)
-            .AddAttribute("o:gfxdata", _ => _.Gfxdata);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(Path.ElementType, 1, 1),
-                    new ElementParticle(Formulas.ElementType, 1, 1),
-                    new ElementParticle(ShapeHandles.ElementType, 1, 1),
-                    new ElementParticle(Fill.ElementType, 1, 1),
-                    new ElementParticle(Stroke.ElementType, 1, 1),
-                    new ElementParticle(Shadow.ElementType, 1, 1),
-                    new ElementParticle(TextBox.ElementType, 1, 1),
-                    new ElementParticle(TextPath.ElementType, 1, 1),
-                    new ElementParticle(ImageData.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Skew.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Extrusion.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Callout.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Lock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.ClipPath.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.SignatureLine.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("href", nameof(Href));
+        builder.AddAttribute<StringValue>("target", nameof(Target));
+        builder.AddAttribute<StringValue>("class", nameof(Class));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.AddAttribute<StringValue>("alt", nameof(Alternate));
+        builder.AddAttribute<StringValue>("coordsize", nameof(CoordinateSize));
+        builder.AddAttribute<StringValue>("coordorigin", nameof(CoordinateOrigin));
+        builder.AddAttribute<StringValue>("wrapcoords", nameof(WrapCoordinates));
+        builder.AddAttribute<TrueFalseValue>("print", nameof(Print));
+        builder.AddAttribute<StringValue>("o:spid", nameof(OptionalString));
+        builder.AddAttribute<TrueFalseValue>("o:oned", nameof(Oned));
+        builder.AddAttribute<IntegerValue>("o:regroupid", nameof(RegroupId));
+        builder.AddAttribute<TrueFalseValue>("o:doubleclicknotify", nameof(DoubleClickNotify));
+        builder.AddAttribute<TrueFalseValue>("o:button", nameof(Button));
+        builder.AddAttribute<TrueFalseValue>("o:userhidden", nameof(UserHidden));
+        builder.AddAttribute<TrueFalseValue>("o:bullet", nameof(Bullet));
+        builder.AddAttribute<TrueFalseValue>("o:hr", nameof(Horizontal));
+        builder.AddAttribute<TrueFalseValue>("o:hrstd", nameof(HorizontalStandard));
+        builder.AddAttribute<TrueFalseValue>("o:hrnoshade", nameof(HorizontalNoShade));
+        builder.AddAttribute<SingleValue>("o:hrpct", nameof(HorizontalPercentage));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>("o:hralign", nameof(HorizontalAlignment));
+        builder.AddAttribute<TrueFalseValue>("o:allowincell", nameof(AllowInCell));
+        builder.AddAttribute<TrueFalseValue>("o:allowoverlap", nameof(AllowOverlap));
+        builder.AddAttribute<TrueFalseValue>("o:userdrawn", nameof(UserDrawn));
+        builder.AddAttribute<StringValue>("o:bordertopcolor", nameof(BorderTopColor));
+        builder.AddAttribute<StringValue>("o:borderleftcolor", nameof(BorderLeftColor));
+        builder.AddAttribute<StringValue>("o:borderbottomcolor", nameof(BorderBottomColor));
+        builder.AddAttribute<StringValue>("o:borderrightcolor", nameof(BorderRightColor));
+        builder.AddAttribute<IntegerValue>("o:dgmlayout", nameof(DiagramLayout));
+        builder.AddAttribute<IntegerValue>("o:dgmnodekind", nameof(DiagramNodeKind));
+        builder.AddAttribute<IntegerValue>("o:dgmlayoutmru", nameof(DiagramLayoutMostRecentUsed));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>("o:insetmode", nameof(InsetMode));
+        builder.AddAttribute<TrueFalseValue>("filled", nameof(Filled));
+        builder.AddAttribute<StringValue>("fillcolor", nameof(FillColor));
+        builder.AddAttribute<TrueFalseValue>("stroked", nameof(Stroked));
+        builder.AddAttribute<StringValue>("strokecolor", nameof(StrokeColor));
+        builder.AddAttribute<StringValue>("strokeweight", nameof(StrokeWeight));
+        builder.AddAttribute<TrueFalseValue>("insetpen", nameof(InsetPen));
+        builder.AddAttribute<Int32Value>("o:spt", nameof(OptionalNumber), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>("o:connectortype", nameof(ConnectorType));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwmode", nameof(BlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwpure", nameof(PureBlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwnormal", nameof(NormalBlackWhiteMode));
+        builder.AddAttribute<TrueFalseValue>("o:forcedash", nameof(ForceDash));
+        builder.AddAttribute<TrueFalseValue>("o:oleicon", nameof(OleIcon));
+        builder.AddAttribute<TrueFalseBlankValue>("o:ole", nameof(Ole));
+        builder.AddAttribute<TrueFalseValue>("o:preferrelative", nameof(PreferRelative));
+        builder.AddAttribute<TrueFalseValue>("o:cliptowrap", nameof(ClipToWrap));
+        builder.AddAttribute<TrueFalseValue>("o:clip", nameof(Clip));
+        builder.AddAttribute<Base64BinaryValue>("o:gfxdata", nameof(Gfxdata));
+        builder.Particle = Particle.Choice(1, 0, [
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(Path.ElementType),
+                    Particle.Element(Formulas.ElementType),
+                    Particle.Element(ShapeHandles.ElementType),
+                    Particle.Element(Fill.ElementType),
+                    Particle.Element(Stroke.ElementType),
+                    Particle.Element(Shadow.ElementType),
+                    Particle.Element(TextBox.ElementType),
+                    Particle.Element(TextPath.ElementType),
+                    Particle.Element(ImageData.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Skew.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Extrusion.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Callout.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Lock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.ClipPath.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.SignatureLine.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
+                    Particle.Element(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)])])]);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayout"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayoutmru"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:spt"), true, new string[] { "1" }));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Rectangle>(deep);
 }
 
 /// <summary>
 /// <para>Rounded Rectangle.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is v:roundrect.</para>
+/// <para>The v:roundrect element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
+///   <item><see cref="Vml.Office.Callout" /> <c>&lt;o:callout></c></item>
+///   <item><see cref="Vml.Office.ClipPath" /> <c>&lt;o:clippath></c></item>
+///   <item><see cref="Vml.Office.Extrusion" /> <c>&lt;o:extrusion></c></item>
+///   <item><see cref="Vml.Office.Lock" /> <c>&lt;o:lock></c></item>
+///   <item><see cref="Vml.Office.SignatureLine" /> <c>&lt;o:signatureline></c></item>
+///   <item><see cref="Vml.Office.Skew" /> <c>&lt;o:skew></c></item>
+///   <item><see cref="Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
 ///   <item><see cref="Fill" /> <c>&lt;v:fill></c></item>
 ///   <item><see cref="Formulas" /> <c>&lt;v:formulas></c></item>
 ///   <item><see cref="ShapeHandles" /> <c>&lt;v:handles></c></item>
@@ -6783,392 +3956,176 @@ public partial class Rectangle : OpenXmlCompositeElement
 ///   <item><see cref="Stroke" /> <c>&lt;v:stroke></c></item>
 ///   <item><see cref="TextPath" /> <c>&lt;v:textpath></c></item>
 ///   <item><see cref="TextBox" /> <c>&lt;v:textbox></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
-///   <item><see cref="OfficeOpenXml.Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
+///   <item><see cref="Vml.Wordprocessing.AnchorLock" /> <c>&lt;w10:anchorlock></c></item>
+///   <item><see cref="Vml.Wordprocessing.TopBorder" /> <c>&lt;w10:bordertop></c></item>
+///   <item><see cref="Vml.Wordprocessing.BottomBorder" /> <c>&lt;w10:borderbottom></c></item>
+///   <item><see cref="Vml.Wordprocessing.LeftBorder" /> <c>&lt;w10:borderleft></c></item>
+///   <item><see cref="Vml.Wordprocessing.RightBorder" /> <c>&lt;w10:borderright></c></item>
+///   <item><see cref="Vml.Wordprocessing.TextWrap" /> <c>&lt;w10:wrap></c></item>
+///   <item><see cref="Vml.Spreadsheet.ClientData" /> <c>&lt;xvml:ClientData></c></item>
 /// </list>
 /// </remarks>
 public partial class RoundRectangle : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "roundrect"), new("urn:schemas-microsoft-com:vml", "CT_RoundRect"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "roundrect"), new(Ns.v, "CT_RoundRect"));
 
-    public RoundRectangle()
-    {
-    }
+    public RoundRectangle() { }
 
-    public RoundRectangle(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RoundRectangle(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RoundRectangle(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RoundRectangle(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RoundRectangle(string outerXml) : base(outerXml)
-    {
-    }
+    public RoundRectangle(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Style
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Style { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Href
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Href { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Target
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Target { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Class
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Class { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents alt in the schema</summary>
-    public StringValue? Alternate
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Alternate { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents coordsize in the schema</summary>
-    public StringValue? CoordinateSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CoordinateSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents wrapcoords in the schema</summary>
-    public StringValue? WrapCoordinates
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? WrapCoordinates { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public TrueFalseValue? Print
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Print { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? OptionalString
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spid in the schema</summary>
+    public StringValue? OptionalString { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Handle Toggle. Represents o:oned in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Oned
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Handle Toggle. Represents o:oned in the schema</summary>
+    public TrueFalseValue? Oned { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:regroupid in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? RegroupId
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:regroupid in the schema</summary>
+    public IntegerValue? RegroupId { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? DoubleClickNotify
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Double-click Notification Toggle. Represents o:doubleclicknotify in the schema</summary>
+    public TrueFalseValue? DoubleClickNotify { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Button Behavior Toggle. Represents o:button in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Button
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Button Behavior Toggle. Represents o:button in the schema</summary>
+    public TrueFalseValue? Button { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserHidden
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Hide Script Anchors. Represents o:userhidden in the schema</summary>
+    public TrueFalseValue? UserHidden { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Graphical Bullet. Represents o:bullet in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Bullet
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Graphical Bullet. Represents o:bullet in the schema</summary>
+    public TrueFalseValue? Bullet { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Horizontal
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Toggle. Represents o:hr in the schema</summary>
+    public TrueFalseValue? Horizontal { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalStandard
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Standard Display Toggle. Represents o:hrstd in the schema</summary>
+    public TrueFalseValue? HorizontalStandard { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? HorizontalNoShade
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule 3D Shading Toggle. Represents o:hrnoshade in the schema</summary>
+    public TrueFalseValue? HorizontalNoShade { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public SingleValue? HorizontalPercentage
-    {
-        get => GetAttribute<SingleValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Length Percentage. Represents o:hrpct in the schema</summary>
+    public SingleValue? HorizontalPercentage { get => GetAttribute<SingleValue>(); set => SetAttribute(value); }
 
-    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Horizontal Rule Alignment. Represents o:hralign in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>? HorizontalAlignment { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowInCell
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow in Table Cell. Represents o:allowincell in the schema</summary>
+    public TrueFalseValue? AllowInCell { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? AllowOverlap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Allow Shape Overlap. Represents o:allowoverlap in the schema</summary>
+    public TrueFalseValue? AllowOverlap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? UserDrawn
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Exists In Master Slide. Represents o:userdrawn in the schema</summary>
+    public TrueFalseValue? UserDrawn { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bordertopcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderTopColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bordertopcolor in the schema</summary>
+    public StringValue? BorderTopColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderleftcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderLeftColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderleftcolor in the schema</summary>
+    public StringValue? BorderLeftColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderbottomcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderBottomColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderbottomcolor in the schema</summary>
+    public StringValue? BorderBottomColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:borderrightcolor in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public StringValue? BorderRightColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:borderrightcolor in the schema</summary>
+    public StringValue? BorderRightColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayout
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Layout Identifier. Represents o:dgmlayout in the schema</summary>
+    public IntegerValue? DiagramLayout { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramNodeKind
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Identifier. Represents o:dgmnodekind in the schema</summary>
+    public IntegerValue? DiagramNodeKind { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public IntegerValue? DiagramLayoutMostRecentUsed
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Diagram Node Recent Layout Identifier. Represents o:dgmlayoutmru in the schema</summary>
+    public IntegerValue? DiagramLayoutMostRecentUsed { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
-    /// <summary>Text Inset Mode. Represents o:insetmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Text Inset Mode. Represents o:insetmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>? InsetMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>(); set => SetAttribute(value); }
 
     /// <summary>Shape Fill Toggle</summary>
-    public TrueFalseValue? Filled
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Filled { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents fillcolor in the schema</summary>
-    public StringValue? FillColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FillColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Toggle</summary>
-    public TrueFalseValue? Stroked
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Stroked { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Color. Represents strokecolor in the schema</summary>
-    public StringValue? StrokeColor
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeColor { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Stroke Weight. Represents strokeweight in the schema</summary>
-    public StringValue? StrokeWeight
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StrokeWeight { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Inset Border From Path. Represents insetpen in the schema</summary>
-    public TrueFalseValue? InsetPen
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? InsetPen { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:spt in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Int32Value? OptionalNumber
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:spt in the schema</summary>
+    public Int32Value? OptionalNumber { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    /// <summary>Shape Connector Type. Represents o:connectortype in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Shape Connector Type. Represents o:connectortype in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>? ConnectorType { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwmode in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwmode in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwpure in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwpure in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? PureBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents o:bwnormal in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents o:bwnormal in the schema</summary>
+    public EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>? NormalBlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ForceDash
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Force Dashed Outline. Represents o:forcedash in the schema</summary>
+    public TrueFalseValue? ForceDash { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? OleIcon
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Icon Toggle. Represents o:oleicon in the schema</summary>
+    public TrueFalseValue? OleIcon { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Object Toggle. Represents o:ole in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseBlankValue? Ole
-    {
-        get => GetAttribute<TrueFalseBlankValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Object Toggle. Represents o:ole in the schema</summary>
+    public TrueFalseBlankValue? Ole { get => GetAttribute<TrueFalseBlankValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? PreferRelative
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relative Resize Toggle. Represents o:preferrelative in the schema</summary>
+    public TrueFalseValue? PreferRelative { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? ClipToWrap
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clip to Wrapping Polygon. Represents o:cliptowrap in the schema</summary>
+    public TrueFalseValue? ClipToWrap { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Clipping Toggle. Represents o:clip in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public TrueFalseValue? Clip
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Clipping Toggle. Represents o:clip in the schema</summary>
+    public TrueFalseValue? Clip { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
-    /// <summary>Encoded Package. Represents o:gfxdata in the schema: xmlns:o=urn:schemas-microsoft-com:office:office</summary>
-    public Base64BinaryValue? Gfxdata
-    {
-        get => GetAttribute<Base64BinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Encoded Package. Represents o:gfxdata in the schema</summary>
+    public Base64BinaryValue? Gfxdata { get => GetAttribute<Base64BinaryValue>(); set => SetAttribute(value); }
 
     /// <summary>Rounded Corner Arc Size. Represents arcsize in the schema</summary>
-    public StringValue? ArcSize
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ArcSize { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -7197,213 +4154,161 @@ public partial class RoundRectangle : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.RightBorder());
         builder.AddChild(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, static () => new OfficeOpenXml.Vml.Wordprocessing.TextWrap());
         builder.AddChild(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, static () => new OfficeOpenXml.Vml.Spreadsheet.ClientData());
-        builder.AddElement<RoundRectangle>()
-            .AddAttribute("id", _ => _.Id)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("href", _ => _.Href)
-            .AddAttribute("target", _ => _.Target)
-            .AddAttribute("class", _ => _.Class)
-            .AddAttribute("title", _ => _.Title)
-            .AddAttribute("alt", _ => _.Alternate)
-            .AddAttribute("coordsize", _ => _.CoordinateSize)
-            .AddAttribute("wrapcoords", _ => _.WrapCoordinates)
-            .AddAttribute("print", _ => _.Print)
-            .AddAttribute("o:spid", _ => _.OptionalString)
-            .AddAttribute("o:oned", _ => _.Oned)
-            .AddAttribute("o:regroupid", _ => _.RegroupId)
-            .AddAttribute("o:doubleclicknotify", _ => _.DoubleClickNotify)
-            .AddAttribute("o:button", _ => _.Button)
-            .AddAttribute("o:userhidden", _ => _.UserHidden)
-            .AddAttribute("o:bullet", _ => _.Bullet)
-            .AddAttribute("o:hr", _ => _.Horizontal)
-            .AddAttribute("o:hrstd", _ => _.HorizontalStandard)
-            .AddAttribute("o:hrnoshade", _ => _.HorizontalNoShade)
-            .AddAttribute("o:hrpct", _ => _.HorizontalPercentage)
-            .AddAttribute("o:hralign", _ => _.HorizontalAlignment)
-            .AddAttribute("o:allowincell", _ => _.AllowInCell)
-            .AddAttribute("o:allowoverlap", _ => _.AllowOverlap)
-            .AddAttribute("o:userdrawn", _ => _.UserDrawn)
-            .AddAttribute("o:bordertopcolor", _ => _.BorderTopColor)
-            .AddAttribute("o:borderleftcolor", _ => _.BorderLeftColor)
-            .AddAttribute("o:borderbottomcolor", _ => _.BorderBottomColor)
-            .AddAttribute("o:borderrightcolor", _ => _.BorderRightColor)
-            .AddAttribute("o:dgmlayout", _ => _.DiagramLayout)
-            .AddAttribute("o:dgmnodekind", _ => _.DiagramNodeKind)
-            .AddAttribute("o:dgmlayoutmru", _ => _.DiagramLayoutMostRecentUsed)
-            .AddAttribute("o:insetmode", _ => _.InsetMode)
-            .AddAttribute("filled", _ => _.Filled)
-            .AddAttribute("fillcolor", _ => _.FillColor)
-            .AddAttribute("stroked", _ => _.Stroked)
-            .AddAttribute("strokecolor", _ => _.StrokeColor)
-            .AddAttribute("strokeweight", _ => _.StrokeWeight)
-            .AddAttribute("insetpen", _ => _.InsetPen)
-            .AddAttribute("o:spt", _ => _.OptionalNumber, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) }))
-            .AddAttribute("o:connectortype", _ => _.ConnectorType)
-            .AddAttribute("o:bwmode", _ => _.BlackWhiteMode)
-            .AddAttribute("o:bwpure", _ => _.PureBlackWhiteMode)
-            .AddAttribute("o:bwnormal", _ => _.NormalBlackWhiteMode)
-            .AddAttribute("o:forcedash", _ => _.ForceDash)
-            .AddAttribute("o:oleicon", _ => _.OleIcon)
-            .AddAttribute("o:ole", _ => _.Ole)
-            .AddAttribute("o:preferrelative", _ => _.PreferRelative)
-            .AddAttribute("o:cliptowrap", _ => _.ClipToWrap)
-            .AddAttribute("o:clip", _ => _.Clip)
-            .AddAttribute("o:gfxdata", _ => _.Gfxdata)
-            .AddAttribute("arcsize", _ => _.ArcSize);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(Path.ElementType, 1, 1),
-                    new ElementParticle(Formulas.ElementType, 1, 1),
-                    new ElementParticle(ShapeHandles.ElementType, 1, 1),
-                    new ElementParticle(Fill.ElementType, 1, 1),
-                    new ElementParticle(Stroke.ElementType, 1, 1),
-                    new ElementParticle(Shadow.ElementType, 1, 1),
-                    new ElementParticle(TextBox.ElementType, 1, 1),
-                    new ElementParticle(TextPath.ElementType, 1, 1),
-                    new ElementParticle(ImageData.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Skew.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Extrusion.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Callout.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.Lock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.ClipPath.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Office.SignatureLine.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
-                    new ElementParticle(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)
-                }
-            }
-        };
+        builder.AddAttribute<StringValue>("id", nameof(Id));
+        builder.AddAttribute<StringValue>("style", nameof(Style));
+        builder.AddAttribute<StringValue>("href", nameof(Href));
+        builder.AddAttribute<StringValue>("target", nameof(Target));
+        builder.AddAttribute<StringValue>("class", nameof(Class));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.AddAttribute<StringValue>("alt", nameof(Alternate));
+        builder.AddAttribute<StringValue>("coordsize", nameof(CoordinateSize));
+        builder.AddAttribute<StringValue>("wrapcoords", nameof(WrapCoordinates));
+        builder.AddAttribute<TrueFalseValue>("print", nameof(Print));
+        builder.AddAttribute<StringValue>("o:spid", nameof(OptionalString));
+        builder.AddAttribute<TrueFalseValue>("o:oned", nameof(Oned));
+        builder.AddAttribute<IntegerValue>("o:regroupid", nameof(RegroupId));
+        builder.AddAttribute<TrueFalseValue>("o:doubleclicknotify", nameof(DoubleClickNotify));
+        builder.AddAttribute<TrueFalseValue>("o:button", nameof(Button));
+        builder.AddAttribute<TrueFalseValue>("o:userhidden", nameof(UserHidden));
+        builder.AddAttribute<TrueFalseValue>("o:bullet", nameof(Bullet));
+        builder.AddAttribute<TrueFalseValue>("o:hr", nameof(Horizontal));
+        builder.AddAttribute<TrueFalseValue>("o:hrstd", nameof(HorizontalStandard));
+        builder.AddAttribute<TrueFalseValue>("o:hrnoshade", nameof(HorizontalNoShade));
+        builder.AddAttribute<SingleValue>("o:hrpct", nameof(HorizontalPercentage));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.HorizontalRuleAlignmentValues>>("o:hralign", nameof(HorizontalAlignment));
+        builder.AddAttribute<TrueFalseValue>("o:allowincell", nameof(AllowInCell));
+        builder.AddAttribute<TrueFalseValue>("o:allowoverlap", nameof(AllowOverlap));
+        builder.AddAttribute<TrueFalseValue>("o:userdrawn", nameof(UserDrawn));
+        builder.AddAttribute<StringValue>("o:bordertopcolor", nameof(BorderTopColor));
+        builder.AddAttribute<StringValue>("o:borderleftcolor", nameof(BorderLeftColor));
+        builder.AddAttribute<StringValue>("o:borderbottomcolor", nameof(BorderBottomColor));
+        builder.AddAttribute<StringValue>("o:borderrightcolor", nameof(BorderRightColor));
+        builder.AddAttribute<IntegerValue>("o:dgmlayout", nameof(DiagramLayout));
+        builder.AddAttribute<IntegerValue>("o:dgmnodekind", nameof(DiagramNodeKind));
+        builder.AddAttribute<IntegerValue>("o:dgmlayoutmru", nameof(DiagramLayoutMostRecentUsed));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.InsetMarginValues>>("o:insetmode", nameof(InsetMode));
+        builder.AddAttribute<TrueFalseValue>("filled", nameof(Filled));
+        builder.AddAttribute<StringValue>("fillcolor", nameof(FillColor));
+        builder.AddAttribute<TrueFalseValue>("stroked", nameof(Stroked));
+        builder.AddAttribute<StringValue>("strokecolor", nameof(StrokeColor));
+        builder.AddAttribute<StringValue>("strokeweight", nameof(StrokeWeight));
+        builder.AddAttribute<TrueFalseValue>("insetpen", nameof(InsetPen));
+        builder.AddAttribute<Int32Value>("o:spt", nameof(OptionalNumber), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (202L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.ConnectorValues>>("o:connectortype", nameof(ConnectorType));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwmode", nameof(BlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwpure", nameof(PureBlackWhiteMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Vml.Office.BlackAndWhiteModeValues>>("o:bwnormal", nameof(NormalBlackWhiteMode));
+        builder.AddAttribute<TrueFalseValue>("o:forcedash", nameof(ForceDash));
+        builder.AddAttribute<TrueFalseValue>("o:oleicon", nameof(OleIcon));
+        builder.AddAttribute<TrueFalseBlankValue>("o:ole", nameof(Ole));
+        builder.AddAttribute<TrueFalseValue>("o:preferrelative", nameof(PreferRelative));
+        builder.AddAttribute<TrueFalseValue>("o:cliptowrap", nameof(ClipToWrap));
+        builder.AddAttribute<TrueFalseValue>("o:clip", nameof(Clip));
+        builder.AddAttribute<Base64BinaryValue>("o:gfxdata", nameof(Gfxdata));
+        builder.AddAttribute<StringValue>("arcsize", nameof(ArcSize));
+        builder.Particle = Particle.Choice(1, 0, [
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(Path.ElementType),
+                    Particle.Element(Formulas.ElementType),
+                    Particle.Element(ShapeHandles.ElementType),
+                    Particle.Element(Fill.ElementType),
+                    Particle.Element(Stroke.ElementType),
+                    Particle.Element(Shadow.ElementType),
+                    Particle.Element(TextBox.ElementType),
+                    Particle.Element(TextPath.ElementType),
+                    Particle.Element(ImageData.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Skew.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Extrusion.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Callout.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.Lock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.ClipPath.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Office.SignatureLine.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TextWrap.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.AnchorLock.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.TopBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.BottomBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.LeftBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Wordprocessing.RightBorder.ElementType),
+                    Particle.Element(OfficeOpenXml.Vml.Spreadsheet.ClientData.ElementType, 0, 1),
+                    Particle.Element(OfficeOpenXml.Vml.Presentation.TextData.ElementType, 0, 1)])])]);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayout"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:dgmlayoutmru"), true, new string[] { "0", "1", "2", "3" }));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("v:id"), true, null));
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("v:spt"), true, new string[] { "2" }));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RoundRectangle>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is v:h.</summary>
+/// <summary>The v:h element.</summary>
 public partial class ShapeHandle : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "h"), new("urn:schemas-microsoft-com:vml", "CT_H"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "h"), new(Ns.v, "CT_H"));
 
     /// <summary>Handle Position</summary>
-    public StringValue? Position
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Position { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Handle Polar Center</summary>
-    public StringValue? Polar
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Polar { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Handle Coordinate Mapping</summary>
-    public StringValue? Map
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Map { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Invert Handle's X Position. Represents invx in the schema</summary>
-    public TrueFalseBlankValue? InvertX
-    {
-        get => GetAttribute<TrueFalseBlankValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseBlankValue? InvertX { get => GetAttribute<TrueFalseBlankValue>(); set => SetAttribute(value); }
 
     /// <summary>Invert Handle's Y Position. Represents invy in the schema</summary>
-    public TrueFalseBlankValue? InvertY
-    {
-        get => GetAttribute<TrueFalseBlankValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseBlankValue? InvertY { get => GetAttribute<TrueFalseBlankValue>(); set => SetAttribute(value); }
 
     /// <summary>Handle Inversion Toggle</summary>
-    public TrueFalseBlankValue? Switch
-    {
-        get => GetAttribute<TrueFalseBlankValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseBlankValue? Switch { get => GetAttribute<TrueFalseBlankValue>(); set => SetAttribute(value); }
 
     /// <summary>Handle X Position Range. Represents xrange in the schema</summary>
-    public StringValue? XRange
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? XRange { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Handle Y Position Range. Represents yrange in the schema</summary>
-    public StringValue? YRange
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? YRange { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Handle Polar Radius Range. Represents radiusrange in the schema</summary>
-    public StringValue? RadiusRange
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? RadiusRange { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<ShapeHandle>()
-            .AddAttribute("position", _ => _.Position)
-            .AddAttribute("polar", _ => _.Polar)
-            .AddAttribute("map", _ => _.Map)
-            .AddAttribute("invx", _ => _.InvertX)
-            .AddAttribute("invy", _ => _.InvertY)
-            .AddAttribute("switch", _ => _.Switch)
-            .AddAttribute("xrange", _ => _.XRange)
-            .AddAttribute("yrange", _ => _.YRange)
-            .AddAttribute("radiusrange", _ => _.RadiusRange);
+        builder.AddAttribute<StringValue>("position", nameof(Position));
+        builder.AddAttribute<StringValue>("polar", nameof(Polar));
+        builder.AddAttribute<StringValue>("map", nameof(Map));
+        builder.AddAttribute<TrueFalseBlankValue>("invx", nameof(InvertX));
+        builder.AddAttribute<TrueFalseBlankValue>("invy", nameof(InvertY));
+        builder.AddAttribute<TrueFalseBlankValue>("switch", nameof(Switch));
+        builder.AddAttribute<StringValue>("xrange", nameof(XRange));
+        builder.AddAttribute<StringValue>("yrange", nameof(YRange));
+        builder.AddAttribute<StringValue>("radiusrange", nameof(RadiusRange));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeHandle>(deep);
 }
 
 /// <summary>
 /// <para>Single Formula.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is v:f.</para>
+/// <para>The v:f element.</para>
 /// </summary>
 public partial class Formula : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:vml", "f"), new("urn:schemas-microsoft-com:vml", "CT_F"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.v, "f"), new(Ns.v, "CT_F"));
 
     /// <summary>Represents eqn in the schema</summary>
-    public StringValue? Equation
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Equation { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Formula>()
-            .AddAttribute("eqn", _ => _.Equation);
+        builder.AddAttribute<StringValue>("eqn", nameof(Equation));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Formula>(deep);
 }
 
@@ -7413,13 +4318,7 @@ public readonly record struct ExtensionHandlingBehaviorValues : IEnumValue, IEnu
     private readonly string? _value;
     public ExtensionHandlingBehaviorValues(string value) => _value = value;
     ExtensionHandlingBehaviorValues IEnumValueFactory<ExtensionHandlingBehaviorValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "view" => true,
-        "edit" => true,
-        "backwardCompatible" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "view" or "edit" or "backwardCompatible";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "view";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7429,7 +4328,6 @@ public readonly record struct ExtensionHandlingBehaviorValues : IEnumValue, IEnu
     public static ExtensionHandlingBehaviorValues Edit => new("edit");
     /// <summary>Renderable</summary>
     public static ExtensionHandlingBehaviorValues BackwardCompatible => new("backwardCompatible");
-
 }
 
 /// <summary>Shape Fill Type</summary>
@@ -7438,16 +4336,7 @@ public readonly record struct FillTypeValues : IEnumValue, IEnumValueFactory<Fil
     private readonly string? _value;
     public FillTypeValues(string value) => _value = value;
     FillTypeValues IEnumValueFactory<FillTypeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "solid" => true,
-        "gradient" => true,
-        "gradientRadial" => true,
-        "tile" => true,
-        "pattern" => true,
-        "frame" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "solid" or "gradient" or "gradientRadial" or "tile" or "pattern" or "frame";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "solid";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7462,7 +4351,6 @@ public readonly record struct FillTypeValues : IEnumValue, IEnumValueFactory<Fil
     public static FillTypeValues Pattern => new("pattern");
     /// <summary>Stretch Image to Fit</summary>
     public static FillTypeValues Frame => new("frame");
-
 }
 
 /// <summary>Gradient Fill Computation Type</summary>
@@ -7471,15 +4359,7 @@ public readonly record struct FillMethodValues : IEnumValue, IEnumValueFactory<F
     private readonly string? _value;
     public FillMethodValues(string value) => _value = value;
     FillMethodValues IEnumValueFactory<FillMethodValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "linear" => true,
-        "sigma" => true,
-        "any" => true,
-        "linear sigma" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "linear" or "sigma" or "any" or "linear sigma";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7493,7 +4373,6 @@ public readonly record struct FillMethodValues : IEnumValue, IEnumValueFactory<F
     public static FillMethodValues Any => new("any");
     /// <summary>Linear Sigma Fill. Represents "linear sigma" in the schema</summary>
     public static FillMethodValues Linearsigma => new("linear sigma");
-
 }
 
 public readonly record struct StrokeLineStyleValues : IEnumValue, IEnumValueFactory<StrokeLineStyleValues>
@@ -7501,15 +4380,7 @@ public readonly record struct StrokeLineStyleValues : IEnumValue, IEnumValueFact
     private readonly string? _value;
     public StrokeLineStyleValues(string value) => _value = value;
     StrokeLineStyleValues IEnumValueFactory<StrokeLineStyleValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "single" => true,
-        "thinThin" => true,
-        "thinThick" => true,
-        "thickThin" => true,
-        "thickBetweenThin" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "single" or "thinThin" or "thinThick" or "thickThin" or "thickBetweenThin";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "single";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7523,7 +4394,6 @@ public readonly record struct StrokeLineStyleValues : IEnumValue, IEnumValueFact
     public static StrokeLineStyleValues ThickThin => new("thickThin");
     /// <summary>Thck Line Between Thin Lines</summary>
     public static StrokeLineStyleValues ThickBetweenThin => new("thickBetweenThin");
-
 }
 
 /// <summary>Line Join Type</summary>
@@ -7532,13 +4402,7 @@ public readonly record struct StrokeJoinStyleValues : IEnumValue, IEnumValueFact
     private readonly string? _value;
     public StrokeJoinStyleValues(string value) => _value = value;
     StrokeJoinStyleValues IEnumValueFactory<StrokeJoinStyleValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "round" => true,
-        "bevel" => true,
-        "miter" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "round" or "bevel" or "miter";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "round";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7548,7 +4412,6 @@ public readonly record struct StrokeJoinStyleValues : IEnumValue, IEnumValueFact
     public static StrokeJoinStyleValues Bevel => new("bevel");
     /// <summary>Miter Joint</summary>
     public static StrokeJoinStyleValues Miter => new("miter");
-
 }
 
 public readonly record struct StrokeEndCapValues : IEnumValue, IEnumValueFactory<StrokeEndCapValues>
@@ -7556,13 +4419,7 @@ public readonly record struct StrokeEndCapValues : IEnumValue, IEnumValueFactory
     private readonly string? _value;
     public StrokeEndCapValues(string value) => _value = value;
     StrokeEndCapValues IEnumValueFactory<StrokeEndCapValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "flat" => true,
-        "square" => true,
-        "round" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "flat" or "square" or "round";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "flat";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7572,7 +4429,6 @@ public readonly record struct StrokeEndCapValues : IEnumValue, IEnumValueFactory
     public static StrokeEndCapValues Square => new("square");
     /// <summary>Round End</summary>
     public static StrokeEndCapValues Round => new("round");
-
 }
 
 /// <summary>Stroke Arrowhead Length</summary>
@@ -7581,13 +4437,7 @@ public readonly record struct StrokeArrowLengthValues : IEnumValue, IEnumValueFa
     private readonly string? _value;
     public StrokeArrowLengthValues(string value) => _value = value;
     StrokeArrowLengthValues IEnumValueFactory<StrokeArrowLengthValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "short" => true,
-        "medium" => true,
-        "long" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "short" or "medium" or "long";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "short";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7597,7 +4447,6 @@ public readonly record struct StrokeArrowLengthValues : IEnumValue, IEnumValueFa
     public static StrokeArrowLengthValues Medium => new("medium");
     /// <summary>Long Arrowhead</summary>
     public static StrokeArrowLengthValues Long => new("long");
-
 }
 
 /// <summary>Stroke Arrowhead Width</summary>
@@ -7606,13 +4455,7 @@ public readonly record struct StrokeArrowWidthValues : IEnumValue, IEnumValueFac
     private readonly string? _value;
     public StrokeArrowWidthValues(string value) => _value = value;
     StrokeArrowWidthValues IEnumValueFactory<StrokeArrowWidthValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "narrow" => true,
-        "medium" => true,
-        "wide" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "narrow" or "medium" or "wide";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "narrow";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7622,7 +4465,6 @@ public readonly record struct StrokeArrowWidthValues : IEnumValue, IEnumValueFac
     public static StrokeArrowWidthValues Medium => new("medium");
     /// <summary>Wide Arrowhead</summary>
     public static StrokeArrowWidthValues Wide => new("wide");
-
 }
 
 /// <summary>Stroke Arrowhead Type</summary>
@@ -7631,16 +4473,7 @@ public readonly record struct StrokeArrowValues : IEnumValue, IEnumValueFactory<
     private readonly string? _value;
     public StrokeArrowValues(string value) => _value = value;
     StrokeArrowValues IEnumValueFactory<StrokeArrowValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "block" => true,
-        "classic" => true,
-        "oval" => true,
-        "diamond" => true,
-        "open" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "block" or "classic" or "oval" or "diamond" or "open";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7656,7 +4489,6 @@ public readonly record struct StrokeArrowValues : IEnumValue, IEnumValueFactory<
     public static StrokeArrowValues Diamond => new("diamond");
     /// <summary>Open Arrowhead</summary>
     public static StrokeArrowValues Open => new("open");
-
 }
 
 /// <summary>Image Scaling Behavior</summary>
@@ -7665,13 +4497,7 @@ public readonly record struct ImageAspectValues : IEnumValue, IEnumValueFactory<
     private readonly string? _value;
     public ImageAspectValues(string value) => _value = value;
     ImageAspectValues IEnumValueFactory<ImageAspectValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "ignore" => true,
-        "atMost" => true,
-        "atLeast" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "ignore" or "atMost" or "atLeast";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "ignore";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7679,7 +4505,6 @@ public readonly record struct ImageAspectValues : IEnumValue, IEnumValueFactory<
     public static ImageAspectValues Ignore => new("ignore");
     public static ImageAspectValues AtMost => new("atMost");
     public static ImageAspectValues AtLeast => new("atLeast");
-
 }
 
 /// <summary>Shape Grouping Types</summary>
@@ -7688,17 +4513,7 @@ public readonly record struct EditAsValues : IEnumValue, IEnumValueFactory<EditA
     private readonly string? _value;
     public EditAsValues(string value) => _value = value;
     EditAsValues IEnumValueFactory<EditAsValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "canvas" => true,
-        "orgchart" => true,
-        "radial" => true,
-        "cycle" => true,
-        "stacked" => true,
-        "venn" => true,
-        "bullseye" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "canvas" or "orgchart" or "radial" or "cycle" or "stacked" or "venn" or "bullseye";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "canvas";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7716,7 +4531,6 @@ public readonly record struct EditAsValues : IEnumValue, IEnumValueFactory<EditA
     public static EditAsValues Venn => new("venn");
     /// <summary>Bullseye Diagram</summary>
     public static EditAsValues Bullseye => new("bullseye");
-
 }
 
 public readonly record struct ShadowValues : IEnumValue, IEnumValueFactory<ShadowValues>
@@ -7724,16 +4538,7 @@ public readonly record struct ShadowValues : IEnumValue, IEnumValueFactory<Shado
     private readonly string? _value;
     public ShadowValues(string value) => _value = value;
     ShadowValues IEnumValueFactory<ShadowValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "single" => true,
-        "double" => true,
-        "emboss" => true,
-        "perspective" => true,
-        "shapeRelative" => true,
-        "drawingRelative" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "single" or "double" or "emboss" or "perspective" or "shapeRelative" or "drawingRelative";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "single";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7747,7 +4552,6 @@ public readonly record struct ShadowValues : IEnumValue, IEnumValueFactory<Shado
     public static ShadowValues Perspective => new("perspective");
     public static ShadowValues ShapeRelative => new("shapeRelative");
     public static ShadowValues DrawingRelative => new("drawingRelative");
-
 }
 
 public readonly record struct StrokeFillTypeValues : IEnumValue, IEnumValueFactory<StrokeFillTypeValues>
@@ -7755,14 +4559,7 @@ public readonly record struct StrokeFillTypeValues : IEnumValue, IEnumValueFacto
     private readonly string? _value;
     public StrokeFillTypeValues(string value) => _value = value;
     StrokeFillTypeValues IEnumValueFactory<StrokeFillTypeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "solid" => true,
-        "tile" => true,
-        "pattern" => true,
-        "frame" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "solid" or "tile" or "pattern" or "frame";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "solid";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7770,5 +4567,4 @@ public readonly record struct StrokeFillTypeValues : IEnumValue, IEnumValueFacto
     public static StrokeFillTypeValues Tile => new("tile");
     public static StrokeFillTypeValues Pattern => new("pattern");
     public static StrokeFillTypeValues Frame => new("frame");
-
 }

@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Office2010.Word.Drawing;
@@ -16,13 +18,19 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Drawing.Wordprocessing;
 
+file static class Ns
+{
+    public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    public const string wp = "http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing";
+}
+
 /// <summary>
 /// <para>No Text Wrapping.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:wrapNone.</para>
+/// <para>The wp:wrapNone element.</para>
 /// </summary>
 public partial class WrapNone : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "wrapNone"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "CT_WrapNone"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "wrapNone"), new(Ns.wp, "CT_WrapNone"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -30,413 +38,264 @@ public partial class WrapNone : OpenXmlLeafElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WrapNone>(deep);
 }
 
 /// <summary>
 /// <para>Square Wrapping.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:wrapSquare.</para>
+/// <para>The wp:wrapSquare element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.EffectExtent" /> <c>&lt;wp:effectExtent></c></item>
+///   <item><see cref="Drawing.Wordprocessing.EffectExtent" /> <c>&lt;wp:effectExtent></c></item>
 /// </list>
 /// </remarks>
 public partial class WrapSquare : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "wrapSquare"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "CT_WrapSquare"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "wrapSquare"), new(Ns.wp, "CT_WrapSquare"));
 
-    public WrapSquare()
-    {
-    }
+    public WrapSquare() { }
 
-    public WrapSquare(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public WrapSquare(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public WrapSquare(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public WrapSquare(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public WrapSquare(string outerXml) : base(outerXml)
-    {
-    }
+    public WrapSquare(string outerXml) : base(outerXml) { }
 
     /// <summary>Text Wrapping Location</summary>
-    public EnumValue<WrapTextValues>? WrapText
-    {
-        get => GetAttribute<EnumValue<WrapTextValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<WrapTextValues>? WrapText { get => GetAttribute<EnumValue<WrapTextValues>>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text (Top). Represents distT in the schema</summary>
-    public UInt32Value? DistanceFromTop
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromTop { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text on Bottom Edge. Represents distB in the schema</summary>
-    public UInt32Value? DistanceFromBottom
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromBottom { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text on Left Edge. Represents distL in the schema</summary>
-    public UInt32Value? DistanceFromLeft
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromLeft { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text on Right Edge. Represents distR in the schema</summary>
-    public UInt32Value? DistanceFromRight
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromRight { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(EffectExtent.ElementType, static () => new EffectExtent());
-        builder.AddElement<WrapSquare>()
-            .AddAttribute("wrapText", _ => _.WrapText, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("distT", _ => _.DistanceFromTop)
-            .AddAttribute("distB", _ => _.DistanceFromBottom)
-            .AddAttribute("distL", _ => _.DistanceFromLeft)
-            .AddAttribute("distR", _ => _.DistanceFromRight);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<EnumValue<WrapTextValues>>("wrapText", nameof(WrapText), _ =>
         {
-            new ElementParticle(EffectExtent.ElementType, 0, 1)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<UInt32Value>("distT", nameof(DistanceFromTop));
+        builder.AddAttribute<UInt32Value>("distB", nameof(DistanceFromBottom));
+        builder.AddAttribute<UInt32Value>("distL", nameof(DistanceFromLeft));
+        builder.AddAttribute<UInt32Value>("distR", nameof(DistanceFromRight));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(EffectExtent.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents wp:effectExtent. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public EffectExtent? EffectExtent
-    {
-        get => GetElement(EffectExtent.ElementType) as EffectExtent;
-        set => SetElement(value, EffectExtent.ElementType);
-    }
+    /// <summary>Represents wp:effectExtent</summary>
+    public EffectExtent? EffectExtent { get => GetElement(EffectExtent.ElementType) as EffectExtent; set => SetElement(value, EffectExtent.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WrapSquare>(deep);
 }
 
 /// <summary>
 /// <para>Tight Wrapping.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:wrapTight.</para>
+/// <para>The wp:wrapTight element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.WrapPolygon" /> <c>&lt;wp:wrapPolygon></c></item>
+///   <item><see cref="Drawing.Wordprocessing.WrapPolygon" /> <c>&lt;wp:wrapPolygon></c></item>
 /// </list>
 /// </remarks>
 public partial class WrapTight : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "wrapTight"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "CT_WrapTight"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "wrapTight"), new(Ns.wp, "CT_WrapTight"));
 
-    public WrapTight()
-    {
-    }
+    public WrapTight() { }
 
-    public WrapTight(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public WrapTight(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public WrapTight(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public WrapTight(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public WrapTight(string outerXml) : base(outerXml)
-    {
-    }
+    public WrapTight(string outerXml) : base(outerXml) { }
 
     /// <summary>Text Wrapping Location</summary>
-    public EnumValue<WrapTextValues>? WrapText
-    {
-        get => GetAttribute<EnumValue<WrapTextValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<WrapTextValues>? WrapText { get => GetAttribute<EnumValue<WrapTextValues>>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Test on Left Edge. Represents distL in the schema</summary>
-    public UInt32Value? DistanceFromLeft
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromLeft { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text on Right Edge. Represents distR in the schema</summary>
-    public UInt32Value? DistanceFromRight
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromRight { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(WrapPolygon.ElementType, static () => new WrapPolygon());
-        builder.AddElement<WrapTight>()
-            .AddAttribute("wrapText", _ => _.WrapText, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("distL", _ => _.DistanceFromLeft)
-            .AddAttribute("distR", _ => _.DistanceFromRight);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<EnumValue<WrapTextValues>>("wrapText", nameof(WrapText), _ =>
         {
-            new ElementParticle(WrapPolygon.ElementType, 1, 1)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<UInt32Value>("distL", nameof(DistanceFromLeft));
+        builder.AddAttribute<UInt32Value>("distR", nameof(DistanceFromRight));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(WrapPolygon.ElementType)]);
     }
 
-    /// <summary>Represents wp:wrapPolygon. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public WrapPolygon? WrapPolygon
-    {
-        get => GetElement(WrapPolygon.ElementType) as WrapPolygon;
-        set => SetElement(value, WrapPolygon.ElementType);
-    }
+    /// <summary>Represents wp:wrapPolygon</summary>
+    public WrapPolygon? WrapPolygon { get => GetElement(WrapPolygon.ElementType) as WrapPolygon; set => SetElement(value, WrapPolygon.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WrapTight>(deep);
 }
 
 /// <summary>
 /// <para>Through Wrapping.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:wrapThrough.</para>
+/// <para>The wp:wrapThrough element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.WrapPolygon" /> <c>&lt;wp:wrapPolygon></c></item>
+///   <item><see cref="Drawing.Wordprocessing.WrapPolygon" /> <c>&lt;wp:wrapPolygon></c></item>
 /// </list>
 /// </remarks>
 public partial class WrapThrough : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "wrapThrough"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "CT_WrapThrough"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "wrapThrough"), new(Ns.wp, "CT_WrapThrough"));
 
-    public WrapThrough()
-    {
-    }
+    public WrapThrough() { }
 
-    public WrapThrough(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public WrapThrough(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public WrapThrough(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public WrapThrough(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public WrapThrough(string outerXml) : base(outerXml)
-    {
-    }
+    public WrapThrough(string outerXml) : base(outerXml) { }
 
     /// <summary>Text Wrapping Location</summary>
-    public EnumValue<WrapTextValues>? WrapText
-    {
-        get => GetAttribute<EnumValue<WrapTextValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<WrapTextValues>? WrapText { get => GetAttribute<EnumValue<WrapTextValues>>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text on Left Edge. Represents distL in the schema</summary>
-    public UInt32Value? DistanceFromLeft
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromLeft { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text on Right Edge. Represents distR in the schema</summary>
-    public UInt32Value? DistanceFromRight
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromRight { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(WrapPolygon.ElementType, static () => new WrapPolygon());
-        builder.AddElement<WrapThrough>()
-            .AddAttribute("wrapText", _ => _.WrapText, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("distL", _ => _.DistanceFromLeft)
-            .AddAttribute("distR", _ => _.DistanceFromRight);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<EnumValue<WrapTextValues>>("wrapText", nameof(WrapText), _ =>
         {
-            new ElementParticle(WrapPolygon.ElementType, 1, 1)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<UInt32Value>("distL", nameof(DistanceFromLeft));
+        builder.AddAttribute<UInt32Value>("distR", nameof(DistanceFromRight));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(WrapPolygon.ElementType)]);
     }
 
-    /// <summary>Wrapping Polygon. Represents wp:wrapPolygon. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public WrapPolygon? WrapPolygon
-    {
-        get => GetElement(WrapPolygon.ElementType) as WrapPolygon;
-        set => SetElement(value, WrapPolygon.ElementType);
-    }
+    /// <summary>Wrapping Polygon. Represents wp:wrapPolygon</summary>
+    public WrapPolygon? WrapPolygon { get => GetElement(WrapPolygon.ElementType) as WrapPolygon; set => SetElement(value, WrapPolygon.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WrapThrough>(deep);
 }
 
 /// <summary>
 /// <para>Top and Bottom Wrapping.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:wrapTopAndBottom.</para>
+/// <para>The wp:wrapTopAndBottom element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.EffectExtent" /> <c>&lt;wp:effectExtent></c></item>
+///   <item><see cref="Drawing.Wordprocessing.EffectExtent" /> <c>&lt;wp:effectExtent></c></item>
 /// </list>
 /// </remarks>
 public partial class WrapTopBottom : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "wrapTopAndBottom"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "CT_WrapTopBottom"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "wrapTopAndBottom"), new(Ns.wp, "CT_WrapTopBottom"));
 
-    public WrapTopBottom()
-    {
-    }
+    public WrapTopBottom() { }
 
-    public WrapTopBottom(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public WrapTopBottom(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public WrapTopBottom(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public WrapTopBottom(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public WrapTopBottom(string outerXml) : base(outerXml)
-    {
-    }
+    public WrapTopBottom(string outerXml) : base(outerXml) { }
 
     /// <summary>Distance From Text on Top Edge. Represents distT in the schema</summary>
-    public UInt32Value? DistanceFromTop
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromTop { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text on Bottom Edge. Represents distB in the schema</summary>
-    public UInt32Value? DistanceFromBottom
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromBottom { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(EffectExtent.ElementType, static () => new EffectExtent());
-        builder.AddElement<WrapTopBottom>()
-            .AddAttribute("distT", _ => _.DistanceFromTop)
-            .AddAttribute("distB", _ => _.DistanceFromBottom);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(EffectExtent.ElementType, 0, 1)
-        };
+        builder.AddAttribute<UInt32Value>("distT", nameof(DistanceFromTop));
+        builder.AddAttribute<UInt32Value>("distB", nameof(DistanceFromBottom));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(EffectExtent.ElementType, 0, 1)]);
     }
 
-    /// <summary>Wrapping Boundaries. Represents wp:effectExtent. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public EffectExtent? EffectExtent
-    {
-        get => GetElement(EffectExtent.ElementType) as EffectExtent;
-        set => SetElement(value, EffectExtent.ElementType);
-    }
+    /// <summary>Wrapping Boundaries. Represents wp:effectExtent</summary>
+    public EffectExtent? EffectExtent { get => GetElement(EffectExtent.ElementType) as EffectExtent; set => SetElement(value, EffectExtent.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WrapTopBottom>(deep);
 }
 
 /// <summary>
 /// <para>Inline DrawingML Object.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:inline.</para>
+/// <para>The wp:inline element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Graphic" /> <c>&lt;a:graphic></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.DocProperties" /> <c>&lt;wp:docPr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.NonVisualGraphicFrameDrawingProperties" /> <c>&lt;wp:cNvGraphicFramePr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.Extent" /> <c>&lt;wp:extent></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.EffectExtent" /> <c>&lt;wp:effectExtent></c></item>
+///   <item><see cref="Drawing.Graphic" /> <c>&lt;a:graphic></c></item>
+///   <item><see cref="Drawing.Wordprocessing.DocProperties" /> <c>&lt;wp:docPr></c></item>
+///   <item><see cref="Drawing.Wordprocessing.NonVisualGraphicFrameDrawingProperties" /> <c>&lt;wp:cNvGraphicFramePr></c></item>
+///   <item><see cref="Drawing.Wordprocessing.Extent" /> <c>&lt;wp:extent></c></item>
+///   <item><see cref="Drawing.Wordprocessing.EffectExtent" /> <c>&lt;wp:effectExtent></c></item>
 /// </list>
 /// </remarks>
 public partial class Inline : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "inline"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "CT_Inline"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "inline"), new(Ns.wp, "CT_Inline"));
 
-    public Inline()
-    {
-    }
+    public Inline() { }
 
-    public Inline(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Inline(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Inline(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Inline(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Inline(string outerXml) : base(outerXml)
-    {
-    }
+    public Inline(string outerXml) : base(outerXml) { }
 
     /// <summary>Distance From Text on Top Edge. Represents distT in the schema</summary>
-    public UInt32Value? DistanceFromTop
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromTop { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text on Bottom Edge. Represents distB in the schema</summary>
-    public UInt32Value? DistanceFromBottom
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromBottom { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text on Left Edge. Represents distL in the schema</summary>
-    public UInt32Value? DistanceFromLeft
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromLeft { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text on Right Edge. Represents distR in the schema</summary>
-    public UInt32Value? DistanceFromRight
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromRight { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
-    /// <summary>Only available in Office 2010 and later. Represents wp14:anchorId in the schema: xmlns:wp14=http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing</summary>
-    public HexBinaryValue? AnchorId
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2010 and later. Represents wp14:anchorId in the schema</summary>
+    public HexBinaryValue? AnchorId { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
-    /// <summary>Only available in Office 2010 and later. Represents wp14:editId in the schema: xmlns:wp14=http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing</summary>
-    public HexBinaryValue? EditId
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2010 and later. Represents wp14:editId in the schema</summary>
+    public HexBinaryValue? EditId { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -447,203 +306,119 @@ public partial class Inline : OpenXmlCompositeElement
         builder.AddChild(NonVisualGraphicFrameDrawingProperties.ElementType, static () => new NonVisualGraphicFrameDrawingProperties());
         builder.AddChild(Extent.ElementType, static () => new Extent());
         builder.AddChild(EffectExtent.ElementType, static () => new EffectExtent());
-        builder.AddElement<Inline>()
-            .AddAttribute("distT", _ => _.DistanceFromTop)
-            .AddAttribute("distB", _ => _.DistanceFromBottom)
-            .AddAttribute("distL", _ => _.DistanceFromLeft)
-            .AddAttribute("distR", _ => _.DistanceFromRight)
-            .AddAttribute("wp14:anchorId", _ => _.AnchorId, _ =>
-            {
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                _.AddValidator(new StringValidator() { Length = (4L) });
-            })
-            .AddAttribute("wp14:editId", _ => _.EditId, _ =>
-            {
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                _.AddValidator(new StringValidator() { Length = (4L) });
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<UInt32Value>("distT", nameof(DistanceFromTop));
+        builder.AddAttribute<UInt32Value>("distB", nameof(DistanceFromBottom));
+        builder.AddAttribute<UInt32Value>("distL", nameof(DistanceFromLeft));
+        builder.AddAttribute<UInt32Value>("distR", nameof(DistanceFromRight));
+        builder.AddAttribute<HexBinaryValue>("wp14:anchorId", nameof(AnchorId), _ =>
         {
-            new ElementParticle(Extent.ElementType, 1, 1),
-            new ElementParticle(EffectExtent.ElementType, 0, 1),
-            new ElementParticle(DocProperties.ElementType, 1, 1),
-            new ElementParticle(NonVisualGraphicFrameDrawingProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Graphic.ElementType, 1, 1)
-        };
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            _.AddValidator(new StringValidator() { Length = (4L) });
+        });
+        builder.AddAttribute<HexBinaryValue>("wp14:editId", nameof(EditId), _ =>
+        {
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            _.AddValidator(new StringValidator() { Length = (4L) });
+        });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Extent.ElementType),
+            Particle.Element(EffectExtent.ElementType, 0, 1),
+            Particle.Element(DocProperties.ElementType),
+            Particle.Element(NonVisualGraphicFrameDrawingProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Graphic.ElementType)]);
     }
 
-    /// <summary>Drawing Object Size. Represents wp:extent. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public Extent? Extent
-    {
-        get => GetElement(Extent.ElementType) as Extent;
-        set => SetElement(value, Extent.ElementType);
-    }
+    /// <summary>Drawing Object Size. Represents wp:extent</summary>
+    public Extent? Extent { get => GetElement(Extent.ElementType) as Extent; set => SetElement(value, Extent.ElementType); }
 
-    /// <summary>Inline Wrapping Extent. Represents wp:effectExtent. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public EffectExtent? EffectExtent
-    {
-        get => GetElement(EffectExtent.ElementType) as EffectExtent;
-        set => SetElement(value, EffectExtent.ElementType);
-    }
+    /// <summary>Inline Wrapping Extent. Represents wp:effectExtent</summary>
+    public EffectExtent? EffectExtent { get => GetElement(EffectExtent.ElementType) as EffectExtent; set => SetElement(value, EffectExtent.ElementType); }
 
-    /// <summary>Represents wp:docPr. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public DocProperties? DocProperties
-    {
-        get => GetElement(DocProperties.ElementType) as DocProperties;
-        set => SetElement(value, DocProperties.ElementType);
-    }
+    /// <summary>Represents wp:docPr</summary>
+    public DocProperties? DocProperties { get => GetElement(DocProperties.ElementType) as DocProperties; set => SetElement(value, DocProperties.ElementType); }
 
-    /// <summary>Common DrawingML Non-Visual Properties. Represents wp:cNvGraphicFramePr. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public NonVisualGraphicFrameDrawingProperties? NonVisualGraphicFrameDrawingProperties
-    {
-        get => GetElement(NonVisualGraphicFrameDrawingProperties.ElementType) as NonVisualGraphicFrameDrawingProperties;
-        set => SetElement(value, NonVisualGraphicFrameDrawingProperties.ElementType);
-    }
+    /// <summary>Common DrawingML Non-Visual Properties. Represents wp:cNvGraphicFramePr</summary>
+    public NonVisualGraphicFrameDrawingProperties? NonVisualGraphicFrameDrawingProperties { get => GetElement(NonVisualGraphicFrameDrawingProperties.ElementType) as NonVisualGraphicFrameDrawingProperties; set => SetElement(value, NonVisualGraphicFrameDrawingProperties.ElementType); }
 
-    /// <summary>Represents a:graphic. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Graphic? Graphic
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Graphic.ElementType) as OfficeOpenXml.Drawing.Graphic;
-        set => SetElement(value, OfficeOpenXml.Drawing.Graphic.ElementType);
-    }
+    /// <summary>Represents a:graphic</summary>
+    public OfficeOpenXml.Drawing.Graphic? Graphic { get => GetElement(OfficeOpenXml.Drawing.Graphic.ElementType) as OfficeOpenXml.Drawing.Graphic; set => SetElement(value, OfficeOpenXml.Drawing.Graphic.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Inline>(deep);
 }
 
 /// <summary>
 /// <para>Anchor for Floating DrawingML Object.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:anchor.</para>
+/// <para>The wp:anchor element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Graphic" /> <c>&lt;a:graphic></c></item>
+///   <item><see cref="Drawing.Graphic" /> <c>&lt;a:graphic></c></item>
 ///   <item><see cref="DocProperties" /> <c>&lt;wp:docPr></c></item>
 ///   <item><see cref="NonVisualGraphicFrameDrawingProperties" /> <c>&lt;wp:cNvGraphicFramePr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.SimplePosition" /> <c>&lt;wp:simplePos></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.Extent" /> <c>&lt;wp:extent></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.EffectExtent" /> <c>&lt;wp:effectExtent></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.HorizontalPosition" /> <c>&lt;wp:positionH></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.VerticalPosition" /> <c>&lt;wp:positionV></c></item>
+///   <item><see cref="Drawing.Wordprocessing.SimplePosition" /> <c>&lt;wp:simplePos></c></item>
+///   <item><see cref="Drawing.Wordprocessing.Extent" /> <c>&lt;wp:extent></c></item>
+///   <item><see cref="Drawing.Wordprocessing.EffectExtent" /> <c>&lt;wp:effectExtent></c></item>
+///   <item><see cref="Drawing.Wordprocessing.HorizontalPosition" /> <c>&lt;wp:positionH></c></item>
+///   <item><see cref="Drawing.Wordprocessing.VerticalPosition" /> <c>&lt;wp:positionV></c></item>
 ///   <item><see cref="WrapNone" /> <c>&lt;wp:wrapNone></c></item>
 ///   <item><see cref="WrapSquare" /> <c>&lt;wp:wrapSquare></c></item>
 ///   <item><see cref="WrapThrough" /> <c>&lt;wp:wrapThrough></c></item>
 ///   <item><see cref="WrapTight" /> <c>&lt;wp:wrapTight></c></item>
 ///   <item><see cref="WrapTopBottom" /> <c>&lt;wp:wrapTopAndBottom></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.Drawing.RelativeWidth" /> <c>&lt;wp14:sizeRelH></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Word.Drawing.RelativeHeight" /> <c>&lt;wp14:sizeRelV></c></item>
+///   <item><see cref="Office2010.Word.Drawing.RelativeWidth" /> <c>&lt;wp14:sizeRelH></c></item>
+///   <item><see cref="Office2010.Word.Drawing.RelativeHeight" /> <c>&lt;wp14:sizeRelV></c></item>
 /// </list>
 /// </remarks>
 public partial class Anchor : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "anchor"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "CT_Anchor"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "anchor"), new(Ns.wp, "CT_Anchor"));
 
-    public Anchor()
-    {
-    }
+    public Anchor() { }
 
-    public Anchor(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Anchor(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Anchor(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Anchor(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Anchor(string outerXml) : base(outerXml)
-    {
-    }
+    public Anchor(string outerXml) : base(outerXml) { }
 
     /// <summary>Distance From Text on Top Edge. Represents distT in the schema</summary>
-    public UInt32Value? DistanceFromTop
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromTop { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text on Bottom Edge. Represents distB in the schema</summary>
-    public UInt32Value? DistanceFromBottom
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromBottom { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text on Left Edge. Represents distL in the schema</summary>
-    public UInt32Value? DistanceFromLeft
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromLeft { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Distance From Text on Right Edge. Represents distR in the schema</summary>
-    public UInt32Value? DistanceFromRight
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DistanceFromRight { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Page Positioning</summary>
-    public BooleanValue? SimplePos
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? SimplePos { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Relative Z-Ordering Position</summary>
-    public UInt32Value? RelativeHeight
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? RelativeHeight { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Display Behind Document Text</summary>
-    public BooleanValue? BehindDoc
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? BehindDoc { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Lock Anchor</summary>
-    public BooleanValue? Locked
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Locked { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Layout In Table Cell</summary>
-    public BooleanValue? LayoutInCell
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? LayoutInCell { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Hidden
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Hidden { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Allow Objects to Overlap</summary>
-    public BooleanValue? AllowOverlap
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? AllowOverlap { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    /// <summary>Only available in Office 2010 and later. Represents wp14:editId in the schema: xmlns:wp14=http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing</summary>
-    public HexBinaryValue? EditId
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2010 and later. Represents wp14:editId in the schema</summary>
+    public HexBinaryValue? EditId { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
-    /// <summary>Only available in Office 2010 and later. Represents wp14:anchorId in the schema: xmlns:wp14=http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing</summary>
-    public HexBinaryValue? AnchorId
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2010 and later. Represents wp14:anchorId in the schema</summary>
+    public HexBinaryValue? AnchorId { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -664,103 +439,73 @@ public partial class Anchor : OpenXmlCompositeElement
         builder.AddChild(WrapTopBottom.ElementType, static () => new WrapTopBottom());
         builder.AddChild(OfficeOpenXml.Office2010.Word.Drawing.RelativeWidth.ElementType, static () => new OfficeOpenXml.Office2010.Word.Drawing.RelativeWidth());
         builder.AddChild(OfficeOpenXml.Office2010.Word.Drawing.RelativeHeight.ElementType, static () => new OfficeOpenXml.Office2010.Word.Drawing.RelativeHeight());
-        builder.AddElement<Anchor>()
-            .AddAttribute("distT", _ => _.DistanceFromTop)
-            .AddAttribute("distB", _ => _.DistanceFromBottom)
-            .AddAttribute("distL", _ => _.DistanceFromLeft)
-            .AddAttribute("distR", _ => _.DistanceFromRight)
-            .AddAttribute("simplePos", _ => _.SimplePos)
-            .AddAttribute("relativeHeight", _ => _.RelativeHeight, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("behindDoc", _ => _.BehindDoc, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("locked", _ => _.Locked, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("layoutInCell", _ => _.LayoutInCell, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("hidden", _ => _.Hidden)
-            .AddAttribute("allowOverlap", _ => _.AllowOverlap, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("wp14:editId", _ => _.EditId, _ =>
-            {
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                _.AddValidator(new StringValidator() { Length = (4L) });
-            })
-            .AddAttribute("wp14:anchorId", _ => _.AnchorId, _ =>
-            {
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
-                _.AddValidator(new StringValidator() { Length = (4L) });
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<UInt32Value>("distT", nameof(DistanceFromTop));
+        builder.AddAttribute<UInt32Value>("distB", nameof(DistanceFromBottom));
+        builder.AddAttribute<UInt32Value>("distL", nameof(DistanceFromLeft));
+        builder.AddAttribute<UInt32Value>("distR", nameof(DistanceFromRight));
+        builder.AddAttribute<BooleanValue>("simplePos", nameof(SimplePos));
+        builder.AddAttribute<UInt32Value>("relativeHeight", nameof(RelativeHeight), RequiredValidator.Instance);
+        builder.AddAttribute<BooleanValue>("behindDoc", nameof(BehindDoc), RequiredValidator.Instance);
+        builder.AddAttribute<BooleanValue>("locked", nameof(Locked), RequiredValidator.Instance);
+        builder.AddAttribute<BooleanValue>("layoutInCell", nameof(LayoutInCell), RequiredValidator.Instance);
+        builder.AddAttribute<BooleanValue>("hidden", nameof(Hidden));
+        builder.AddAttribute<BooleanValue>("allowOverlap", nameof(AllowOverlap), RequiredValidator.Instance);
+        builder.AddAttribute<HexBinaryValue>("wp14:editId", nameof(EditId), _ =>
         {
-            new ElementParticle(SimplePosition.ElementType, 1, 1),
-            new ElementParticle(HorizontalPosition.ElementType, 1, 1),
-            new ElementParticle(VerticalPosition.ElementType, 1, 1),
-            new ElementParticle(Extent.ElementType, 1, 1),
-            new ElementParticle(EffectExtent.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                    {
-                        new ElementParticle(WrapNone.ElementType, 1, 1),
-                        new ElementParticle(WrapSquare.ElementType, 1, 1),
-                        new ElementParticle(WrapTight.ElementType, 1, 1),
-                        new ElementParticle(WrapThrough.ElementType, 1, 1),
-                        new ElementParticle(WrapTopBottom.ElementType, 1, 1)
-                    }
-                }
-            },
-            new ElementParticle(DocProperties.ElementType, 1, 1),
-            new ElementParticle(NonVisualGraphicFrameDrawingProperties.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Graphic.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Office2010.Word.Drawing.RelativeWidth.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Word.Drawing.RelativeHeight.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-        };
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            _.AddValidator(new StringValidator() { Length = (4L) });
+        });
+        builder.AddAttribute<HexBinaryValue>("wp14:anchorId", nameof(AnchorId), _ =>
+        {
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2010));
+            _.AddValidator(new StringValidator() { Length = (4L) });
+        });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SimplePosition.ElementType),
+            Particle.Element(HorizontalPosition.ElementType),
+            Particle.Element(VerticalPosition.ElementType),
+            Particle.Element(Extent.ElementType),
+            Particle.Element(EffectExtent.ElementType, 0, 1),
+            Particle.Group([
+                Particle.Sequence([
+                    Particle.Choice([
+                        Particle.Element(WrapNone.ElementType),
+                        Particle.Element(WrapSquare.ElementType),
+                        Particle.Element(WrapTight.ElementType),
+                        Particle.Element(WrapThrough.ElementType),
+                        Particle.Element(WrapTopBottom.ElementType)])])]),
+            Particle.Element(DocProperties.ElementType),
+            Particle.Element(NonVisualGraphicFrameDrawingProperties.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Graphic.ElementType),
+            Particle.Element(OfficeOpenXml.Office2010.Word.Drawing.RelativeWidth.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeOpenXml.Office2010.Word.Drawing.RelativeHeight.ElementType, 0, 1, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents wp:simplePos. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public SimplePosition? SimplePosition
-    {
-        get => GetElement(SimplePosition.ElementType) as SimplePosition;
-        set => SetElement(value, SimplePosition.ElementType);
-    }
+    /// <summary>Represents wp:simplePos</summary>
+    public SimplePosition? SimplePosition { get => GetElement(SimplePosition.ElementType) as SimplePosition; set => SetElement(value, SimplePosition.ElementType); }
 
-    /// <summary>Represents wp:positionH. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public HorizontalPosition? HorizontalPosition
-    {
-        get => GetElement(HorizontalPosition.ElementType) as HorizontalPosition;
-        set => SetElement(value, HorizontalPosition.ElementType);
-    }
+    /// <summary>Represents wp:positionH</summary>
+    public HorizontalPosition? HorizontalPosition { get => GetElement(HorizontalPosition.ElementType) as HorizontalPosition; set => SetElement(value, HorizontalPosition.ElementType); }
 
-    /// <summary>Represents wp:positionV. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public VerticalPosition? VerticalPosition
-    {
-        get => GetElement(VerticalPosition.ElementType) as VerticalPosition;
-        set => SetElement(value, VerticalPosition.ElementType);
-    }
+    /// <summary>Represents wp:positionV</summary>
+    public VerticalPosition? VerticalPosition { get => GetElement(VerticalPosition.ElementType) as VerticalPosition; set => SetElement(value, VerticalPosition.ElementType); }
 
-    /// <summary>Represents wp:extent. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public Extent? Extent
-    {
-        get => GetElement(Extent.ElementType) as Extent;
-        set => SetElement(value, Extent.ElementType);
-    }
+    /// <summary>Represents wp:extent</summary>
+    public Extent? Extent { get => GetElement(Extent.ElementType) as Extent; set => SetElement(value, Extent.ElementType); }
 
-    /// <summary>Represents wp:effectExtent. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public EffectExtent? EffectExtent
-    {
-        get => GetElement(EffectExtent.ElementType) as EffectExtent;
-        set => SetElement(value, EffectExtent.ElementType);
-    }
+    /// <summary>Represents wp:effectExtent</summary>
+    public EffectExtent? EffectExtent { get => GetElement(EffectExtent.ElementType) as EffectExtent; set => SetElement(value, EffectExtent.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Anchor>(deep);
 }
 
 /// <summary>
 /// <para>Wrapping Polygon Start.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:start.</para>
+/// <para>The wp:start element.</para>
 /// </summary>
 public partial class StartPoint : Point2DType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "start"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point2D"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "start"), new(Ns.a, "CT_Point2D"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -768,17 +513,16 @@ public partial class StartPoint : Point2DType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StartPoint>(deep);
 }
 
 /// <summary>
 /// <para>Wrapping Polygon Line End Position.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:lineTo.</para>
+/// <para>The wp:lineTo element.</para>
 /// </summary>
 public partial class LineTo : Point2DType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "lineTo"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point2D"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "lineTo"), new(Ns.a, "CT_Point2D"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -786,17 +530,16 @@ public partial class LineTo : Point2DType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineTo>(deep);
 }
 
 /// <summary>
 /// <para>Simple Positioning Coordinates.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:simplePos.</para>
+/// <para>The wp:simplePos element.</para>
 /// </summary>
 public partial class SimplePosition : Point2DType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "simplePos"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point2D"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "simplePos"), new(Ns.a, "CT_Point2D"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -804,149 +547,109 @@ public partial class SimplePosition : Point2DType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SimplePosition>(deep);
 }
 
 public abstract partial class Point2DType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point2D"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.a, "CT_Point2D"));
 
     /// <summary>X-Axis Coordinate</summary>
-    public Int64Value? X
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? X { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Y-Axis Coordinate</summary>
-    public Int64Value? Y
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? Y { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<Point2DType>()
-            .AddAttribute("x", _ => _.X, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
-            })
-            .AddAttribute("y", _ => _.Y, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
-            });
+        builder.AddAttribute<Int64Value>("x", nameof(X), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        });
+        builder.AddAttribute<Int64Value>("y", nameof(Y), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        });
     }
 }
 
 /// <summary>
 /// <para>Object Extents Including Effects.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:effectExtent.</para>
+/// <para>The wp:effectExtent element.</para>
 /// </summary>
 public partial class EffectExtent : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "effectExtent"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "CT_EffectExtent"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "effectExtent"), new(Ns.wp, "CT_EffectExtent"));
 
     /// <summary>Additional Extent on Left Edge. Represents l in the schema</summary>
-    public Int64Value? LeftEdge
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? LeftEdge { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Additional Extent on Top Edge. Represents t in the schema</summary>
-    public Int64Value? TopEdge
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? TopEdge { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Additional Extent on Right Edge. Represents r in the schema</summary>
-    public Int64Value? RightEdge
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? RightEdge { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Additional Extent on Bottom Edge. Represents b in the schema</summary>
-    public Int64Value? BottomEdge
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? BottomEdge { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<EffectExtent>()
-            .AddAttribute("l", _ => _.LeftEdge, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
-            })
-            .AddAttribute("t", _ => _.TopEdge, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
-            })
-            .AddAttribute("r", _ => _.RightEdge, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
-            })
-            .AddAttribute("b", _ => _.BottomEdge, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
-            });
+        builder.AddAttribute<Int64Value>("l", nameof(LeftEdge), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        });
+        builder.AddAttribute<Int64Value>("t", nameof(TopEdge), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        });
+        builder.AddAttribute<Int64Value>("r", nameof(RightEdge), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        });
+        builder.AddAttribute<Int64Value>("b", nameof(BottomEdge), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EffectExtent>(deep);
 }
 
 /// <summary>
 /// <para>Tight Wrapping Extents Polygon.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:wrapPolygon.</para>
+/// <para>The wp:wrapPolygon element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.StartPoint" /> <c>&lt;wp:start></c></item>
+///   <item><see cref="Drawing.Wordprocessing.StartPoint" /> <c>&lt;wp:start></c></item>
 ///   <item><see cref="LineTo" /> <c>&lt;wp:lineTo></c></item>
 /// </list>
 /// </remarks>
 public partial class WrapPolygon : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "wrapPolygon"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "CT_WrapPath"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "wrapPolygon"), new(Ns.wp, "CT_WrapPath"));
 
-    public WrapPolygon()
-    {
-    }
+    public WrapPolygon() { }
 
-    public WrapPolygon(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public WrapPolygon(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public WrapPolygon(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public WrapPolygon(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public WrapPolygon(string outerXml) : base(outerXml)
-    {
-    }
+    public WrapPolygon(string outerXml) : base(outerXml) { }
 
     /// <summary>Wrapping Points Modified</summary>
-    public BooleanValue? Edited
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Edited { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -954,64 +657,44 @@ public partial class WrapPolygon : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(StartPoint.ElementType, static () => new StartPoint());
         builder.AddChild(LineTo.ElementType, static () => new LineTo());
-        builder.AddElement<WrapPolygon>()
-            .AddAttribute("edited", _ => _.Edited);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(StartPoint.ElementType, 1, 1),
-            new ElementParticle(LineTo.ElementType, 2, 0)
-        };
+        builder.AddAttribute<BooleanValue>("edited", nameof(Edited));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(StartPoint.ElementType),
+            Particle.Element(LineTo.ElementType, 2, 0)]);
     }
 
-    /// <summary>Represents wp:start. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public StartPoint? StartPoint
-    {
-        get => GetElement(StartPoint.ElementType) as StartPoint;
-        set => SetElement(value, StartPoint.ElementType);
-    }
+    /// <summary>Represents wp:start</summary>
+    public StartPoint? StartPoint { get => GetElement(StartPoint.ElementType) as StartPoint; set => SetElement(value, StartPoint.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WrapPolygon>(deep);
 }
 
 /// <summary>
 /// <para>Horizontal Positioning.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:positionH.</para>
+/// <para>The wp:positionH element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset" /> <c>&lt;wp14:pctPosHOffset></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.HorizontalAlignment" /> <c>&lt;wp:align></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.PositionOffset" /> <c>&lt;wp:posOffset></c></item>
+///   <item><see cref="Office2010.Word.Drawing.PercentagePositionHeightOffset" /> <c>&lt;wp14:pctPosHOffset></c></item>
+///   <item><see cref="Drawing.Wordprocessing.HorizontalAlignment" /> <c>&lt;wp:align></c></item>
+///   <item><see cref="Drawing.Wordprocessing.PositionOffset" /> <c>&lt;wp:posOffset></c></item>
 /// </list>
 /// </remarks>
 public partial class HorizontalPosition : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "positionH"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "CT_PosH"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "positionH"), new(Ns.wp, "CT_PosH"));
 
-    public HorizontalPosition()
-    {
-    }
+    public HorizontalPosition() { }
 
-    public HorizontalPosition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public HorizontalPosition(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public HorizontalPosition(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public HorizontalPosition(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public HorizontalPosition(string outerXml) : base(outerXml)
-    {
-    }
+    public HorizontalPosition(string outerXml) : base(outerXml) { }
 
     /// <summary>Horizontal Position Relative Base</summary>
-    public EnumValue<HorizontalRelativePositionValues>? RelativeFrom
-    {
-        get => GetAttribute<EnumValue<HorizontalRelativePositionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<HorizontalRelativePositionValues>? RelativeFrom { get => GetAttribute<EnumValue<HorizontalRelativePositionValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1020,86 +703,56 @@ public partial class HorizontalPosition : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset.ElementType, static () => new OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset());
         builder.AddChild(HorizontalAlignment.ElementType, static () => new HorizontalAlignment());
         builder.AddChild(PositionOffset.ElementType, static () => new PositionOffset());
-        builder.AddElement<HorizontalPosition>()
-            .AddAttribute("relativeFrom", _ => _.RelativeFrom, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<EnumValue<HorizontalRelativePositionValues>>("relativeFrom", nameof(RelativeFrom), _ =>
         {
-            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-            {
-                new ElementParticle(HorizontalAlignment.ElementType, 1, 1),
-                new ElementParticle(PositionOffset.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            }
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.Particle = Particle.Sequence([
+            Particle.Choice([
+                Particle.Element(HorizontalAlignment.ElementType),
+                Particle.Element(PositionOffset.ElementType),
+                Particle.Element(OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]);
     }
 
-    /// <summary>Represents wp:align. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public HorizontalAlignment? HorizontalAlignment
-    {
-        get => GetElement(HorizontalAlignment.ElementType) as HorizontalAlignment;
-        set => SetElement(value, HorizontalAlignment.ElementType);
-    }
+    /// <summary>Represents wp:align</summary>
+    public HorizontalAlignment? HorizontalAlignment { get => GetElement(HorizontalAlignment.ElementType) as HorizontalAlignment; set => SetElement(value, HorizontalAlignment.ElementType); }
 
-    /// <summary>Absolute Position Offset. Represents wp:posOffset. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public PositionOffset? PositionOffset
-    {
-        get => GetElement(PositionOffset.ElementType) as PositionOffset;
-        set => SetElement(value, PositionOffset.ElementType);
-    }
+    /// <summary>Absolute Position Offset. Represents wp:posOffset</summary>
+    public PositionOffset? PositionOffset { get => GetElement(PositionOffset.ElementType) as PositionOffset; set => SetElement(value, PositionOffset.ElementType); }
 
-    /// <summary>Only available in Office 2010 and later. Represents wp14:pctPosHOffset. xmlns:wp14 = http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing</summary>
-    public OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset? PercentagePositionHeightOffset
-    {
-        get => GetElement(OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset.ElementType) as OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset;
-        set => SetElement(value, OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset.ElementType);
-    }
+    /// <summary>Only available in Office 2010 and later. Represents wp14:pctPosHOffset</summary>
+    public OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset? PercentagePositionHeightOffset { get => GetElement(OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset.ElementType) as OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset; set => SetElement(value, OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionHeightOffset.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HorizontalPosition>(deep);
 }
 
 /// <summary>
 /// <para>Vertical Positioning.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:positionV.</para>
+/// <para>The wp:positionV element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset" /> <c>&lt;wp14:pctPosVOffset></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.VerticalAlignment" /> <c>&lt;wp:align></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Wordprocessing.PositionOffset" /> <c>&lt;wp:posOffset></c></item>
+///   <item><see cref="Office2010.Word.Drawing.PercentagePositionVerticalOffset" /> <c>&lt;wp14:pctPosVOffset></c></item>
+///   <item><see cref="Drawing.Wordprocessing.VerticalAlignment" /> <c>&lt;wp:align></c></item>
+///   <item><see cref="Drawing.Wordprocessing.PositionOffset" /> <c>&lt;wp:posOffset></c></item>
 /// </list>
 /// </remarks>
 public partial class VerticalPosition : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "positionV"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "CT_PosV"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "positionV"), new(Ns.wp, "CT_PosV"));
 
-    public VerticalPosition()
-    {
-    }
+    public VerticalPosition() { }
 
-    public VerticalPosition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public VerticalPosition(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public VerticalPosition(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public VerticalPosition(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public VerticalPosition(string outerXml) : base(outerXml)
-    {
-    }
+    public VerticalPosition(string outerXml) : base(outerXml) { }
 
     /// <summary>Vertical Position Relative Base</summary>
-    public EnumValue<VerticalRelativePositionValues>? RelativeFrom
-    {
-        get => GetAttribute<EnumValue<VerticalRelativePositionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<VerticalRelativePositionValues>? RelativeFrom { get => GetAttribute<EnumValue<VerticalRelativePositionValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1108,156 +761,100 @@ public partial class VerticalPosition : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset.ElementType, static () => new OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset());
         builder.AddChild(VerticalAlignment.ElementType, static () => new VerticalAlignment());
         builder.AddChild(PositionOffset.ElementType, static () => new PositionOffset());
-        builder.AddElement<VerticalPosition>()
-            .AddAttribute("relativeFrom", _ => _.RelativeFrom, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<EnumValue<VerticalRelativePositionValues>>("relativeFrom", nameof(RelativeFrom), _ =>
         {
-            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-            {
-                new ElementParticle(VerticalAlignment.ElementType, 1, 1),
-                new ElementParticle(PositionOffset.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset.ElementType, 0, 1, version: FileFormatVersions.Office2010)
-            }
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.Particle = Particle.Sequence([
+            Particle.Choice([
+                Particle.Element(VerticalAlignment.ElementType),
+                Particle.Element(PositionOffset.ElementType),
+                Particle.Element(OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]);
     }
 
-    /// <summary>Represents wp:align. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public VerticalAlignment? VerticalAlignment
-    {
-        get => GetElement(VerticalAlignment.ElementType) as VerticalAlignment;
-        set => SetElement(value, VerticalAlignment.ElementType);
-    }
+    /// <summary>Represents wp:align</summary>
+    public VerticalAlignment? VerticalAlignment { get => GetElement(VerticalAlignment.ElementType) as VerticalAlignment; set => SetElement(value, VerticalAlignment.ElementType); }
 
-    /// <summary>Represents wp:posOffset. xmlns:wp = http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing</summary>
-    public PositionOffset? PositionOffset
-    {
-        get => GetElement(PositionOffset.ElementType) as PositionOffset;
-        set => SetElement(value, PositionOffset.ElementType);
-    }
+    /// <summary>Represents wp:posOffset</summary>
+    public PositionOffset? PositionOffset { get => GetElement(PositionOffset.ElementType) as PositionOffset; set => SetElement(value, PositionOffset.ElementType); }
 
-    /// <summary>Only available in Office 2010 and later. Represents wp14:pctPosVOffset. xmlns:wp14 = http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing</summary>
-    public OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset? PercentagePositionVerticalOffset
-    {
-        get => GetElement(OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset.ElementType) as OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset;
-        set => SetElement(value, OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset.ElementType);
-    }
+    /// <summary>Only available in Office 2010 and later. Represents wp14:pctPosVOffset</summary>
+    public OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset? PercentagePositionVerticalOffset { get => GetElement(OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset.ElementType) as OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset; set => SetElement(value, OfficeOpenXml.Office2010.Word.Drawing.PercentagePositionVerticalOffset.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VerticalPosition>(deep);
 }
 
 /// <summary>
 /// <para>Inline Drawing Object Extents.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:extent.</para>
+/// <para>The wp:extent element.</para>
 /// </summary>
 public partial class Extent : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "extent"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_PositiveSize2D"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "extent"), new(Ns.a, "CT_PositiveSize2D"));
 
     /// <summary>Extent Length</summary>
-    public Int64Value? Cx
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? Cx { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Extent Width</summary>
-    public Int64Value? Cy
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? Cy { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Extent>()
-            .AddAttribute("cx", _ => _.Cx, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-            })
-            .AddAttribute("cy", _ => _.Cy, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
-            });
+        builder.AddAttribute<Int64Value>("cx", nameof(Cx), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+        });
+        builder.AddAttribute<Int64Value>("cy", nameof(Cy), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Extent>(deep);
 }
 
 /// <summary>
 /// <para>Drawing Object Non-Visual Properties.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:docPr.</para>
+/// <para>The wp:docPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.HyperlinkOnClick" /> <c>&lt;a:hlinkClick></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.HyperlinkOnHover" /> <c>&lt;a:hlinkHover></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList" /> <c>&lt;a:extLst></c></item>
+///   <item><see cref="Drawing.HyperlinkOnClick" /> <c>&lt;a:hlinkClick></c></item>
+///   <item><see cref="Drawing.HyperlinkOnHover" /> <c>&lt;a:hlinkHover></c></item>
+///   <item><see cref="Drawing.NonVisualDrawingPropertiesExtensionList" /> <c>&lt;a:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class DocProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "docPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualDrawingProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "docPr"), new(Ns.a, "CT_NonVisualDrawingProps"));
 
-    public DocProperties()
-    {
-    }
+    public DocProperties() { }
 
-    public DocProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DocProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DocProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DocProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DocProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public DocProperties(string outerXml) : base(outerXml) { }
 
     /// <summary>Application defined unique identifier</summary>
-    public UInt32Value? Id
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Id { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Name compatible with Object Model (non-unique)</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Description of the drawing element. Represents descr in the schema</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Flag determining to show or hide this element</summary>
-    public BooleanValue? Hidden
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Hidden { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1266,73 +863,49 @@ public partial class DocProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnClick());
         builder.AddChild(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, static () => new OfficeOpenXml.Drawing.HyperlinkOnHover());
         builder.AddChild(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList());
-        builder.AddElement<DocProperties>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("descr", _ => _.Description)
-            .AddAttribute("hidden", _ => _.Hidden)
-            .AddAttribute("title", _ => _.Title);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<UInt32Value>("id", nameof(Id), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("name", nameof(Name), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("descr", nameof(Description));
+        builder.AddAttribute<BooleanValue>("hidden", nameof(Hidden));
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType, 0, 1)]);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("wp:id"), true, null));
     }
 
-    /// <summary>Hyperlink associated with clicking or selecting the element. Represents a:hlinkClick. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.HyperlinkOnClick? HyperlinkOnClick
-    {
-        get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnClick;
-        set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType);
-    }
+    /// <summary>Hyperlink associated with clicking or selecting the element. Represents a:hlinkClick</summary>
+    public OfficeOpenXml.Drawing.HyperlinkOnClick? HyperlinkOnClick { get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnClick; set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnClick.ElementType); }
 
-    /// <summary>Hyperlink associated with hovering over the element. Represents a:hlinkHover. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.HyperlinkOnHover? HyperlinkOnHover
-    {
-        get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnHover;
-        set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType);
-    }
+    /// <summary>Hyperlink associated with hovering over the element. Represents a:hlinkHover</summary>
+    public OfficeOpenXml.Drawing.HyperlinkOnHover? HyperlinkOnHover { get => GetElement(OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType) as OfficeOpenXml.Drawing.HyperlinkOnHover; set => SetElement(value, OfficeOpenXml.Drawing.HyperlinkOnHover.ElementType); }
 
-    /// <summary>Future extension. Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList? NonVisualDrawingPropertiesExtensionList
-    {
-        get => GetElement(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType);
-    }
+    /// <summary>Future extension. Represents a:extLst</summary>
+    public OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList? NonVisualDrawingPropertiesExtensionList { get => GetElement(OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType) as OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList; set => SetElement(value, OfficeOpenXml.Drawing.NonVisualDrawingPropertiesExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DocProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wp:cNvGraphicFramePr.</summary>
+/// <summary>The wp:cNvGraphicFramePr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.GraphicFrameLocks" /> <c>&lt;a:graphicFrameLocks></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.ExtensionList" /> <c>&lt;a:extLst></c></item>
+///   <item><see cref="Drawing.GraphicFrameLocks" /> <c>&lt;a:graphicFrameLocks></c></item>
+///   <item><see cref="Drawing.ExtensionList" /> <c>&lt;a:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class NonVisualGraphicFrameDrawingProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "cNvGraphicFramePr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_NonVisualGraphicFrameProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "cNvGraphicFramePr"), new(Ns.a, "CT_NonVisualGraphicFrameProperties"));
 
-    public NonVisualGraphicFrameDrawingProperties()
-    {
-    }
+    public NonVisualGraphicFrameDrawingProperties() { }
 
-    public NonVisualGraphicFrameDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public NonVisualGraphicFrameDrawingProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public NonVisualGraphicFrameDrawingProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public NonVisualGraphicFrameDrawingProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public NonVisualGraphicFrameDrawingProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public NonVisualGraphicFrameDrawingProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1340,46 +913,31 @@ public partial class NonVisualGraphicFrameDrawingProperties : OpenXmlCompositeEl
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Drawing.GraphicFrameLocks.ElementType, static () => new OfficeOpenXml.Drawing.GraphicFrameLocks());
         builder.AddChild(OfficeOpenXml.Drawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ExtensionList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.GraphicFrameLocks.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.GraphicFrameLocks.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents a:graphicFrameLocks. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.GraphicFrameLocks? GraphicFrameLocks
-    {
-        get => GetElement(OfficeOpenXml.Drawing.GraphicFrameLocks.ElementType) as OfficeOpenXml.Drawing.GraphicFrameLocks;
-        set => SetElement(value, OfficeOpenXml.Drawing.GraphicFrameLocks.ElementType);
-    }
+    /// <summary>Represents a:graphicFrameLocks</summary>
+    public OfficeOpenXml.Drawing.GraphicFrameLocks? GraphicFrameLocks { get => GetElement(OfficeOpenXml.Drawing.GraphicFrameLocks.ElementType) as OfficeOpenXml.Drawing.GraphicFrameLocks; set => SetElement(value, OfficeOpenXml.Drawing.GraphicFrameLocks.ElementType); }
 
-    /// <summary>Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.ExtensionList? ExtensionList
-    {
-        get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType);
-    }
+    /// <summary>Represents a:extLst</summary>
+    public OfficeOpenXml.Drawing.ExtensionList? ExtensionList { get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList; set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NonVisualGraphicFrameDrawingProperties>(deep);
 }
 
 /// <summary>
 /// <para>Relative Vertical Alignment.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:align.</para>
+/// <para>The wp:align element.</para>
 /// </summary>
 public partial class VerticalAlignment : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "align"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "ST_AlignV"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "align"), new(Ns.wp, "ST_AlignV"));
 
-    public VerticalAlignment()
-    {
-    }
+    public VerticalAlignment() { }
 
-    public VerticalAlignment(string text) : base(text)
-    {
-    }
+    public VerticalAlignment(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1394,22 +952,17 @@ public partial class VerticalAlignment : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VerticalAlignment>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wp:posOffset.</summary>
+/// <summary>The wp:posOffset element.</summary>
 public partial class PositionOffset : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "posOffset"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "ST_PositionOffset"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "posOffset"), new(Ns.wp, "ST_PositionOffset"));
 
-    public PositionOffset()
-    {
-    }
+    public PositionOffset() { }
 
-    public PositionOffset(string text) : base(text)
-    {
-    }
+    public PositionOffset(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1423,25 +976,20 @@ public partial class PositionOffset : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PositionOffset>(deep);
 }
 
 /// <summary>
 /// <para>Relative Horizontal Alignment.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp:align.</para>
+/// <para>The wp:align element.</para>
 /// </summary>
 public partial class HorizontalAlignment : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "align"), new("http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing", "ST_AlignH"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp, "align"), new(Ns.wp, "ST_AlignH"));
 
-    public HorizontalAlignment()
-    {
-    }
+    public HorizontalAlignment() { }
 
-    public HorizontalAlignment(string text) : base(text)
-    {
-    }
+    public HorizontalAlignment(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1456,7 +1004,6 @@ public partial class HorizontalAlignment : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HorizontalAlignment>(deep);
 }
 
@@ -1466,14 +1013,7 @@ public readonly record struct WrapTextValues : IEnumValue, IEnumValueFactory<Wra
     private readonly string? _value;
     public WrapTextValues(string value) => _value = value;
     WrapTextValues IEnumValueFactory<WrapTextValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "bothSides" => true,
-        "left" => true,
-        "right" => true,
-        "largest" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "bothSides" or "left" or "right" or "largest";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "bothSides";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -1484,7 +1024,6 @@ public readonly record struct WrapTextValues : IEnumValue, IEnumValueFactory<Wra
     public static WrapTextValues Right => new("right");
     /// <summary>Largest Side Only</summary>
     public static WrapTextValues Largest => new("largest");
-
 }
 
 /// <summary>Relative Horizontal Alignment Positions</summary>
@@ -1493,15 +1032,7 @@ public readonly record struct HorizontalAlignmentValues : IEnumValue, IEnumValue
     private readonly string? _value;
     public HorizontalAlignmentValues(string value) => _value = value;
     HorizontalAlignmentValues IEnumValueFactory<HorizontalAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "left" => true,
-        "right" => true,
-        "center" => true,
-        "inside" => true,
-        "outside" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "left" or "right" or "center" or "inside" or "outside";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "left";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -1513,7 +1044,6 @@ public readonly record struct HorizontalAlignmentValues : IEnumValue, IEnumValue
     public static HorizontalAlignmentValues Center => new("center");
     public static HorizontalAlignmentValues Inside => new("inside");
     public static HorizontalAlignmentValues Outside => new("outside");
-
 }
 
 /// <summary>Horizontal Relative Positioning</summary>
@@ -1522,18 +1052,7 @@ public readonly record struct HorizontalRelativePositionValues : IEnumValue, IEn
     private readonly string? _value;
     public HorizontalRelativePositionValues(string value) => _value = value;
     HorizontalRelativePositionValues IEnumValueFactory<HorizontalRelativePositionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "margin" => true,
-        "page" => true,
-        "column" => true,
-        "character" => true,
-        "leftMargin" => true,
-        "rightMargin" => true,
-        "insideMargin" => true,
-        "outsideMargin" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "margin" or "page" or "column" or "character" or "leftMargin" or "rightMargin" or "insideMargin" or "outsideMargin";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "margin";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -1547,7 +1066,6 @@ public readonly record struct HorizontalRelativePositionValues : IEnumValue, IEn
     public static HorizontalRelativePositionValues RightMargin => new("rightMargin");
     public static HorizontalRelativePositionValues InsideMargin => new("insideMargin");
     public static HorizontalRelativePositionValues OutsideMargin => new("outsideMargin");
-
 }
 
 public readonly record struct VerticalAlignmentValues : IEnumValue, IEnumValueFactory<VerticalAlignmentValues>
@@ -1555,15 +1073,7 @@ public readonly record struct VerticalAlignmentValues : IEnumValue, IEnumValueFa
     private readonly string? _value;
     public VerticalAlignmentValues(string value) => _value = value;
     VerticalAlignmentValues IEnumValueFactory<VerticalAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "top" => true,
-        "bottom" => true,
-        "center" => true,
-        "inside" => true,
-        "outside" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "top" or "bottom" or "center" or "inside" or "outside";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "top";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -1573,7 +1083,6 @@ public readonly record struct VerticalAlignmentValues : IEnumValue, IEnumValueFa
     public static VerticalAlignmentValues Center => new("center");
     public static VerticalAlignmentValues Inside => new("inside");
     public static VerticalAlignmentValues Outside => new("outside");
-
 }
 
 /// <summary>Vertical Relative Positioning</summary>
@@ -1582,18 +1091,7 @@ public readonly record struct VerticalRelativePositionValues : IEnumValue, IEnum
     private readonly string? _value;
     public VerticalRelativePositionValues(string value) => _value = value;
     VerticalRelativePositionValues IEnumValueFactory<VerticalRelativePositionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "margin" => true,
-        "page" => true,
-        "paragraph" => true,
-        "line" => true,
-        "topMargin" => true,
-        "bottomMargin" => true,
-        "insideMargin" => true,
-        "outsideMargin" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "margin" or "page" or "paragraph" or "line" or "topMargin" or "bottomMargin" or "insideMargin" or "outsideMargin";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "margin";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -1607,5 +1105,4 @@ public readonly record struct VerticalRelativePositionValues : IEnumValue, IEnum
     public static VerticalRelativePositionValues BottomMargin => new("bottomMargin");
     public static VerticalRelativePositionValues InsideMargin => new("insideMargin");
     public static VerticalRelativePositionValues OutsideMargin => new("outsideMargin");
-
 }

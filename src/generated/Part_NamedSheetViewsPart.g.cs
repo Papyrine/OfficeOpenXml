@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the NamedSheetViewsPart
-/// </summary>
 public partial class NamedSheetViewsPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,32 +20,13 @@ public partial class NamedSheetViewsPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2019/04/relationships/namedSheetView";
     private OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetViews? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the NamedSheetViewsPart OpenXmlType
-    /// </summary>
-    internal NamedSheetViewsPart()
-    {
-    }
+    internal NamedSheetViewsPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetViews; }
 
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetViews;
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2021.Excel.NamedSheetViews.NamedSheetViews? NamedSheetViews
     {
         get
@@ -70,22 +48,19 @@ public partial class NamedSheetViewsPart : OpenXmlPart,
 
     internal override OpenXmlPartRootElement? PartRootElement => NamedSheetViews;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
     internal override bool IsInVersion(FileFormatVersions version)
     {
         return version.AtLeast(FileFormatVersions.Office2021);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "namedSheetView";
         string ITargetFeature.Path => "../namedSheetViews";
     }
-
 }

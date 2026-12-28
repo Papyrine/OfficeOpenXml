@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,21 +16,23 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2010.ExcelAc;
 
+file static class Ns
+{
+    public const string x = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    public const string x12ac = "http://schemas.microsoft.com/office/spreadsheetml/2011/1/ac";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is x12ac:list.</para>
+/// <para>The x12ac:list element.</para>
 /// </summary>
 public partial class List : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2011/1/ac", "list"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Xstring"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.x12ac, "list"), new(Ns.x, "ST_Xstring"));
 
-    public List()
-    {
-    }
+    public List() { }
 
-    public List(string text) : base(text)
-    {
-    }
+    public List(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -42,6 +46,5 @@ public partial class List : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Office2013;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<List>(deep);
 }

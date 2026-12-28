@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the MainDocumentPart
-/// </summary>
 public partial class MainDocumentPart : OpenXmlPart,
     ISupportedRelationship<AlternativeFormatImportPart>,
     ISupportedRelationship<CustomXmlPart>,
@@ -28,61 +25,27 @@ public partial class MainDocumentPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument";
     private OfficeOpenXml.Wordprocessing.Document? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the MainDocumentPart OpenXmlType
-    /// </summary>
-    internal MainDocumentPart()
-    {
-    }
+    internal MainDocumentPart() { }
 
-    /// <summary>
-    /// Gets the AlternativeFormatImportParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<AlternativeFormatImportPart> AlternativeFormatImportParts => GetPartsOfType<AlternativeFormatImportPart>();
 
-    /// <summary>
-    /// Gets the ChartParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<ChartPart> ChartParts => GetPartsOfType<ChartPart>();
 
-    /// <summary>
-    /// Gets the CustomXmlParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<CustomXmlPart> CustomXmlParts => GetPartsOfType<CustomXmlPart>();
 
-    /// <summary>
-    /// Gets the CustomizationPart of the MainDocumentPart
-    /// </summary>
     public CustomizationPart? CustomizationPart => GetSubPartOfType<CustomizationPart>();
 
-    /// <summary>
-    /// Gets the DiagramColorsParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<DiagramColorsPart> DiagramColorsParts => GetPartsOfType<DiagramColorsPart>();
 
-    /// <summary>
-    /// Gets the DiagramDataParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<DiagramDataPart> DiagramDataParts => GetPartsOfType<DiagramDataPart>();
 
-    /// <summary>
-    /// Gets the DiagramLayoutDefinitionParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<DiagramLayoutDefinitionPart> DiagramLayoutDefinitionParts => GetPartsOfType<DiagramLayoutDefinitionPart>();
 
-    /// <summary>
-    /// Gets the DiagramPersistLayoutParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<DiagramPersistLayoutPart> DiagramPersistLayoutParts => GetPartsOfType<DiagramPersistLayoutPart>();
 
-    /// <summary>
-    /// Gets the DiagramStyleParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<DiagramStylePart> DiagramStyleParts => GetPartsOfType<DiagramStylePart>();
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Wordprocessing.Document? Document
     {
         get
@@ -102,162 +65,67 @@ public partial class MainDocumentPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the DocumentSettingsPart of the MainDocumentPart
-    /// </summary>
     public DocumentSettingsPart? DocumentSettingsPart => GetSubPartOfType<DocumentSettingsPart>();
 
-    /// <summary>
-    /// Gets the DocumentTasksPart of the MainDocumentPart
-    /// </summary>
     public DocumentTasksPart? DocumentTasksPart => GetSubPartOfType<DocumentTasksPart>();
 
-    /// <summary>
-    /// Gets the EmbeddedControlPersistenceParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<EmbeddedControlPersistencePart> EmbeddedControlPersistenceParts => GetPartsOfType<EmbeddedControlPersistencePart>();
 
-    /// <summary>
-    /// Gets the EmbeddedObjectParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<EmbeddedObjectPart> EmbeddedObjectParts => GetPartsOfType<EmbeddedObjectPart>();
 
-    /// <summary>
-    /// Gets the EmbeddedPackageParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<EmbeddedPackagePart> EmbeddedPackageParts => GetPartsOfType<EmbeddedPackagePart>();
 
-    /// <summary>
-    /// Gets the EndnotesPart of the MainDocumentPart
-    /// </summary>
     public EndnotesPart? EndnotesPart => GetSubPartOfType<EndnotesPart>();
 
-    /// <summary>
-    /// Gets the ExtendedChartParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<ExtendedChartPart> ExtendedChartParts => GetPartsOfType<ExtendedChartPart>();
 
-    /// <summary>
-    /// Gets the FontTablePart of the MainDocumentPart
-    /// </summary>
     public FontTablePart? FontTablePart => GetSubPartOfType<FontTablePart>();
 
-    /// <summary>
-    /// Gets the FooterParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<FooterPart> FooterParts => GetPartsOfType<FooterPart>();
 
-    /// <summary>
-    /// Gets the FootnotesPart of the MainDocumentPart
-    /// </summary>
     public FootnotesPart? FootnotesPart => GetSubPartOfType<FootnotesPart>();
 
-    /// <summary>
-    /// Gets the GlossaryDocumentPart of the MainDocumentPart
-    /// </summary>
     public GlossaryDocumentPart? GlossaryDocumentPart => GetSubPartOfType<GlossaryDocumentPart>();
 
-    /// <summary>
-    /// Gets the HeaderParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<HeaderPart> HeaderParts => GetPartsOfType<HeaderPart>();
 
-    /// <summary>
-    /// Gets the ImageParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Wordprocessing.Document; }
 
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Wordprocessing.Document;
-        }
-    }
-
-    /// <summary>
-    /// Gets the Model3DReferenceRelationshipParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<Model3DReferenceRelationshipPart> Model3DReferenceRelationshipParts => GetPartsOfType<Model3DReferenceRelationshipPart>();
 
-    /// <summary>
-    /// Gets the NumberingDefinitionsPart of the MainDocumentPart
-    /// </summary>
     public NumberingDefinitionsPart? NumberingDefinitionsPart => GetSubPartOfType<NumberingDefinitionsPart>();
 
     internal override OpenXmlPartRootElement? PartRootElement => Document;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets the StyleDefinitionsPart of the MainDocumentPart
-    /// </summary>
     public StyleDefinitionsPart? StyleDefinitionsPart => GetSubPartOfType<StyleDefinitionsPart>();
 
-    /// <summary>
-    /// Gets the StylesWithEffectsPart of the MainDocumentPart
-    /// </summary>
     public StylesWithEffectsPart? StylesWithEffectsPart => GetSubPartOfType<StylesWithEffectsPart>();
 
-    /// <summary>
-    /// Gets the ThemePart of the MainDocumentPart
-    /// </summary>
     public ThemePart? ThemePart => GetSubPartOfType<ThemePart>();
 
-    /// <summary>
-    /// Gets the ThumbnailPart of the MainDocumentPart
-    /// </summary>
     public ThumbnailPart? ThumbnailPart => GetSubPartOfType<ThumbnailPart>();
 
-    /// <summary>
-    /// Gets the VbaProjectPart of the MainDocumentPart
-    /// </summary>
     public VbaProjectPart? VbaProjectPart => GetSubPartOfType<VbaProjectPart>();
 
-    /// <summary>
-    /// Gets the WebSettingsPart of the MainDocumentPart
-    /// </summary>
     public WebSettingsPart? WebSettingsPart => GetSubPartOfType<WebSettingsPart>();
 
-    /// <summary>
-    /// Gets the WordCommentsExtensiblePart of the MainDocumentPart
-    /// </summary>
     public WordCommentsExtensiblePart? WordCommentsExtensiblePart => GetSubPartOfType<WordCommentsExtensiblePart>();
 
-    /// <summary>
-    /// Gets the WordprocessingCommentsExPart of the MainDocumentPart
-    /// </summary>
     public WordprocessingCommentsExPart? WordprocessingCommentsExPart => GetSubPartOfType<WordprocessingCommentsExPart>();
 
-    /// <summary>
-    /// Gets the WordprocessingCommentsIdsPart of the MainDocumentPart
-    /// </summary>
     public WordprocessingCommentsIdsPart? WordprocessingCommentsIdsPart => GetSubPartOfType<WordprocessingCommentsIdsPart>();
 
-    /// <summary>
-    /// Gets the WordprocessingCommentsPart of the MainDocumentPart
-    /// </summary>
     public WordprocessingCommentsPart? WordprocessingCommentsPart => GetSubPartOfType<WordprocessingCommentsPart>();
 
-    /// <summary>
-    /// Gets the WordprocessingPeoplePart of the MainDocumentPart
-    /// </summary>
     public WordprocessingPeoplePart? WordprocessingPeoplePart => GetSubPartOfType<WordprocessingPeoplePart>();
 
-    /// <summary>
-    /// Gets the WordprocessingPrinterSettingsParts of the MainDocumentPart
-    /// </summary>
     public IEnumerable<WordprocessingPrinterSettingsPart> WordprocessingPrinterSettingsParts => GetPartsOfType<WordprocessingPrinterSettingsPart>();
 
-    /// <summary>
-    /// Adds a VideoReferenceRelationship to the MainDocumentPart
-    /// </summary>
+    /// <summary>Adds a VideoReferenceRelationship to the MainDocumentPart</summary>
     /// <param name="mediaDataPart">The part type of the VideoReferenceRelationship</param>
     /// <return>The newly added part</return>
     public VideoReferenceRelationship AddVideoReferenceRelationship(MediaDataPart mediaDataPart)
@@ -265,9 +133,7 @@ public partial class MainDocumentPart : OpenXmlPart,
         return AddDataPartReferenceRelationship<VideoReferenceRelationship>(mediaDataPart);
     }
 
-    /// <summary>
-    /// Adds a VideoReferenceRelationship to the MainDocumentPart
-    /// </summary>
+    /// <summary>Adds a VideoReferenceRelationship to the MainDocumentPart</summary>
     /// <param name="mediaDataPart">The part type of the VideoReferenceRelationship</param>
     /// <param name="id">The relationship id</param>
     /// <return>The newly added part</return>
@@ -275,10 +141,9 @@ public partial class MainDocumentPart : OpenXmlPart,
     {
         return AddDataPartReferenceRelationship<VideoReferenceRelationship>(mediaDataPart, id);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature, IKnownDataPartFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -327,5 +192,4 @@ public partial class MainDocumentPart : OpenXmlPart,
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
         bool IKnownDataPartFeature.IsKnown(string relationshipId) => relationshipId is VideoReferenceRelationship.RelationshipTypeConst;
     }
-
 }

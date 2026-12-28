@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,38 +16,33 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Drawing.SVG;
 
+file static class Ns
+{
+    public const string asvg = "http://schemas.microsoft.com/office/drawing/2016/SVG/main";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is asvg:svgBlip.</para>
+/// <para>The asvg:svgBlip element.</para>
 /// </summary>
 public partial class SVGBlip : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2016/SVG/main", "svgBlip"), new("http://schemas.microsoft.com/office/drawing/2016/SVG/main", "CT_SVGBlip"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.asvg, "svgBlip"), new(Ns.asvg, "CT_SVGBlip"));
 
-    /// <summary>Embedded Picture Reference. Represents r:embed in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Embed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Picture Reference. Represents r:embed in the schema</summary>
+    public StringValue? Embed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Linked Picture Reference. Represents r:link in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Link
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Linked Picture Reference. Represents r:link in the schema</summary>
+    public StringValue? Link { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddElement<SVGBlip>()
-            .AddAttribute("r:embed", _ => _.Embed)
-            .AddAttribute("r:link", _ => _.Link);
+        builder.AddAttribute<StringValue>("r:embed", nameof(Embed));
+        builder.AddAttribute<StringValue>("r:link", nameof(Link));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SVGBlip>(deep);
 }

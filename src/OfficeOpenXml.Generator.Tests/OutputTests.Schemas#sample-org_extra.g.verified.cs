@@ -7,6 +7,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -15,14 +17,19 @@ using System.IO.Packaging;
 
 namespace Sample.Extra;
 
+file static class Ns
+{
+    public const string s14 = "urn:sample-org:extra";
+}
+
 /// <summary>
 /// <para>Sample effect.</para>
 /// <para>This class is available in Office 2010 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is s14:effect.</para>
+/// <para>The s14:effect element.</para>
 /// </summary>
 public partial class Effect : ShapeType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:sample-org:extra", "effect"), new("urn:sample-org:extra", "CT_Effect"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.s14, "effect"), new(Ns.s14, "CT_Effect"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -31,6 +38,5 @@ public partial class Effect : ShapeType
         builder.Availability = FileFormatVersions.Office2010;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Effect>(deep);
 }

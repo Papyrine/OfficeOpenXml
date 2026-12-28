@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the FeaturePropertyBagsPart
-/// </summary>
 public partial class FeaturePropertyBagsPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,19 +20,11 @@ public partial class FeaturePropertyBagsPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2022/11/relationships/FeaturePropertyBag";
     private OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FeaturePropertyBags? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the FeaturePropertyBagsPart OpenXmlType
-    /// </summary>
-    internal FeaturePropertyBagsPart()
-    {
-    }
+    internal FeaturePropertyBagsPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FeaturePropertyBags? FeaturePropertyBags
     {
         get
@@ -55,37 +44,23 @@ public partial class FeaturePropertyBagsPart : OpenXmlPart,
         }
     }
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FeaturePropertyBags;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office.Y2022.FeaturePropertyBag.FeaturePropertyBags; }
 
     internal override OpenXmlPartRootElement? PartRootElement => FeaturePropertyBags;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
     internal override bool IsInVersion(FileFormatVersions version)
     {
         return version.AtLeast(FileFormatVersions.Microsoft365);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "featurePropertyBag";
         string ITargetFeature.Path => "featurePropertyBag";
     }
-
 }

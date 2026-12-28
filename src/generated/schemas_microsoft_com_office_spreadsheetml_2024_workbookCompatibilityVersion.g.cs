@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,38 +16,33 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2024.WorkbookCompatibilityVersion;
 
+file static class Ns
+{
+    public const string xlwcv = "http://schemas.microsoft.com/office/spreadsheetml/2024/workbookCompatibilityVersion";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlwcv:version.</para>
+/// <para>The xlwcv:version element.</para>
 /// </summary>
 public partial class Version : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2024/workbookCompatibilityVersion", "version"), new("http://schemas.microsoft.com/office/spreadsheetml/2024/workbookCompatibilityVersion", "CT_Version"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlwcv, "version"), new(Ns.xlwcv, "CT_Version"));
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public UInt32Value? WarnBelowVersion
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? WarnBelowVersion { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public UInt32Value? SetVersion
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? SetVersion { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddElement<Version>()
-            .AddAttribute("warnBelowVersion", _ => _.WarnBelowVersion)
-            .AddAttribute("setVersion", _ => _.SetVersion);
+        builder.AddAttribute<UInt32Value>("warnBelowVersion", nameof(WarnBelowVersion));
+        builder.AddAttribute<UInt32Value>("setVersion", nameof(SetVersion));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Version>(deep);
 }

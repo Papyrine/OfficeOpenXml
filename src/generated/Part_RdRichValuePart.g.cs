@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the RdRichValuePart
-/// </summary>
 public partial class RdRichValuePart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,37 +20,17 @@ public partial class RdRichValuePart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2017/06/relationships/rdRichValue";
     private OfficeOpenXml.Office2019.Excel.RichData.RichValueData? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the RdRichValuePart OpenXmlType
-    /// </summary>
-    internal RdRichValuePart()
-    {
-    }
+    internal RdRichValuePart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2019.Excel.RichData.RichValueData;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2019.Excel.RichData.RichValueData; }
 
     internal override OpenXmlPartRootElement? PartRootElement => RichValueData;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2019.Excel.RichData.RichValueData? RichValueData
     {
         get
@@ -77,15 +54,13 @@ public partial class RdRichValuePart : OpenXmlPart,
     {
         return version.AtLeast(FileFormatVersions.Office2019);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "rdrichvalue";
         string ITargetFeature.Path => "richData";
     }
-
 }

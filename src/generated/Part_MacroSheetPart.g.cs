@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the MacroSheetPart
-/// </summary>
 public partial class MacroSheetPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<CustomPropertyPart>,
@@ -27,57 +24,23 @@ public partial class MacroSheetPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/xlMacrosheet";
     private OfficeOpenXml.Office.Excel.Macrosheet? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the MacroSheetPart OpenXmlType
-    /// </summary>
-    internal MacroSheetPart()
-    {
-    }
+    internal MacroSheetPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the CustomPropertyParts of the MacroSheetPart
-    /// </summary>
     public IEnumerable<CustomPropertyPart> CustomPropertyParts => GetPartsOfType<CustomPropertyPart>();
 
-    /// <summary>
-    /// Gets the DrawingsPart of the MacroSheetPart
-    /// </summary>
     public DrawingsPart? DrawingsPart => GetSubPartOfType<DrawingsPart>();
 
-    /// <summary>
-    /// Gets the EmbeddedObjectParts of the MacroSheetPart
-    /// </summary>
     public IEnumerable<EmbeddedObjectPart> EmbeddedObjectParts => GetPartsOfType<EmbeddedObjectPart>();
 
-    /// <summary>
-    /// Gets the EmbeddedPackageParts of the MacroSheetPart
-    /// </summary>
     public IEnumerable<EmbeddedPackagePart> EmbeddedPackageParts => GetPartsOfType<EmbeddedPackagePart>();
 
-    /// <summary>
-    /// Gets the ImageParts of the MacroSheetPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office.Excel.Macrosheet; }
 
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office.Excel.Macrosheet;
-        }
-    }
-
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office.Excel.Macrosheet? Macrosheet
     {
         get
@@ -99,27 +62,16 @@ public partial class MacroSheetPart : OpenXmlPart,
 
     internal override OpenXmlPartRootElement? PartRootElement => Macrosheet;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets the SpreadsheetPrinterSettingsParts of the MacroSheetPart
-    /// </summary>
     public IEnumerable<SpreadsheetPrinterSettingsPart> SpreadsheetPrinterSettingsParts => GetPartsOfType<SpreadsheetPrinterSettingsPart>();
 
-    /// <summary>
-    /// Gets the VmlDrawingParts of the MacroSheetPart
-    /// </summary>
     public IEnumerable<VmlDrawingPart> VmlDrawingParts => GetPartsOfType<VmlDrawingPart>();
 
-    /// <summary>
-    /// Gets the WorksheetCommentsPart of the MacroSheetPart
-    /// </summary>
     public WorksheetCommentsPart? WorksheetCommentsPart => GetSubPartOfType<WorksheetCommentsPart>();
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -139,5 +91,4 @@ public partial class MacroSheetPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

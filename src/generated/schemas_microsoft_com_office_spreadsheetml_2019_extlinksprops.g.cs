@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,30 +16,29 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2021.Excel.ExternalLinks;
 
+file static class Ns
+{
+    public const string xxlnp = "http://schemas.microsoft.com/office/spreadsheetml/2019/extlinksprops";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxlnp:externalLinksPr.</para>
+/// <para>The xxlnp:externalLinksPr element.</para>
 /// </summary>
 public partial class ExternalLinksPr : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2019/extlinksprops", "externalLinksPr"), new("http://schemas.microsoft.com/office/spreadsheetml/2019/extlinksprops", "CT_ExternalLinksPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxlnp, "externalLinksPr"), new(Ns.xxlnp, "CT_ExternalLinksPr"));
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public BooleanValue? AutoRefresh
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? AutoRefresh { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddElement<ExternalLinksPr>()
-            .AddAttribute("autoRefresh", _ => _.AutoRefresh);
+        builder.AddAttribute<BooleanValue>("autoRefresh", nameof(AutoRefresh));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExternalLinksPr>(deep);
 }

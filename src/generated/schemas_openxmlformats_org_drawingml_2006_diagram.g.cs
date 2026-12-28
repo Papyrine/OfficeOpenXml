@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Office2019.Drawing.Diagram11;
@@ -16,9 +18,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Drawing.Diagrams;
 
+file static class Ns
+{
+    public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    public const string dgm = "http://schemas.openxmlformats.org/drawingml/2006/diagram";
+}
+
 /// <summary>
 /// <para>Color Transform Definitions.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:colorsDef.</para>
+/// <para>The dgm:colorsDef element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -32,36 +40,20 @@ namespace OfficeOpenXml.Drawing.Diagrams;
 /// </remarks>
 public partial class ColorsDefinition : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "colorsDef"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ColorTransform"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "colorsDef"), new(Ns.dgm, "CT_ColorTransform"));
 
-    public ColorsDefinition()
-    {
-    }
+    public ColorsDefinition() { }
 
-    public ColorsDefinition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ColorsDefinition(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ColorsDefinition(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ColorsDefinition(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ColorsDefinition(string outerXml) : base(outerXml)
-    {
-    }
+    public ColorsDefinition(string outerXml) : base(outerXml) { }
 
-    public StringValue? UniqueId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? UniqueId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Minimum Version. Represents minVer in the schema</summary>
-    public StringValue? MinVersion
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MinVersion { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -72,58 +64,42 @@ public partial class ColorsDefinition : OpenXmlPartRootElement
         builder.AddChild(ColorTransformDescription.ElementType, static () => new ColorTransformDescription());
         builder.AddChild(ColorDefinitionTitle.ElementType, static () => new ColorDefinitionTitle());
         builder.AddChild(ColorTransformStyleLabel.ElementType, static () => new ColorTransformStyleLabel());
-        builder.AddElement<ColorsDefinition>()
-            .AddAttribute("uniqueId", _ => _.UniqueId)
-            .AddAttribute("minVer", _ => _.MinVersion);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ColorDefinitionTitle.ElementType, 0, 0),
-            new ElementParticle(ColorTransformDescription.ElementType, 0, 0),
-            new ElementParticle(ColorTransformCategories.ElementType, 0, 1),
-            new ElementParticle(ColorTransformStyleLabel.ElementType, 0, 0),
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("uniqueId", nameof(UniqueId));
+        builder.AddAttribute<StringValue>("minVer", nameof(MinVersion));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ColorDefinitionTitle.ElementType, 0, 0),
+            Particle.Element(ColorTransformDescription.ElementType, 0, 0),
+            Particle.Element(ColorTransformCategories.ElementType, 0, 1),
+            Particle.Element(ColorTransformStyleLabel.ElementType, 0, 0),
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("dgm:minVer"), true, new string[] { "12.0" }));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorsDefinition>(deep);
 
-    internal ColorsDefinition(DiagramColorsPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal ColorsDefinition(DiagramColorsPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the DiagramColorsPart
-    /// </summary>
+    /// <summary>Loads the DOM from the DiagramColorsPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(DiagramColorsPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the DiagramColorsPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the DiagramColorsPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(DiagramColorsPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the DiagramColorsPart associated with this element.
-    /// </summary>
-    public DiagramColorsPart? DiagramColorsPart
-    {
-        get => OpenXmlPart as DiagramColorsPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the DiagramColorsPart associated with this element.</summary>
+    public DiagramColorsPart? DiagramColorsPart { get => OpenXmlPart as DiagramColorsPart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>Color Transform Header.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:colorsDefHdr.</para>
+/// <para>The dgm:colorsDefHdr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -136,43 +112,23 @@ public partial class ColorsDefinition : OpenXmlPartRootElement
 /// </remarks>
 public partial class ColorsDefinitionHeader : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "colorsDefHdr"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ColorTransformHeader"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "colorsDefHdr"), new(Ns.dgm, "CT_ColorTransformHeader"));
 
-    public ColorsDefinitionHeader()
-    {
-    }
+    public ColorsDefinitionHeader() { }
 
-    public ColorsDefinitionHeader(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ColorsDefinitionHeader(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ColorsDefinitionHeader(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ColorsDefinitionHeader(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ColorsDefinitionHeader(string outerXml) : base(outerXml)
-    {
-    }
+    public ColorsDefinitionHeader(string outerXml) : base(outerXml) { }
 
-    public StringValue? UniqueId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? UniqueId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Minimum Version. Represents minVer in the schema</summary>
-    public StringValue? MinVersion
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MinVersion { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents resId in the schema</summary>
-    public Int32Value? ResourceId
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? ResourceId { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -182,26 +138,22 @@ public partial class ColorsDefinitionHeader : OpenXmlCompositeElement
         builder.AddChild(ColorTransformCategories.ElementType, static () => new ColorTransformCategories());
         builder.AddChild(ColorTransformDescription.ElementType, static () => new ColorTransformDescription());
         builder.AddChild(ColorDefinitionTitle.ElementType, static () => new ColorDefinitionTitle());
-        builder.AddElement<ColorsDefinitionHeader>()
-            .AddAttribute("uniqueId", _ => _.UniqueId, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("minVer", _ => _.MinVersion)
-            .AddAttribute("resId", _ => _.ResourceId);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ColorDefinitionTitle.ElementType, 1, 0),
-            new ElementParticle(ColorTransformDescription.ElementType, 1, 0),
-            new ElementParticle(ColorTransformCategories.ElementType, 0, 1),
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("uniqueId", nameof(UniqueId), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("minVer", nameof(MinVersion));
+        builder.AddAttribute<Int32Value>("resId", nameof(ResourceId));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ColorDefinitionTitle.ElementType, 1, 0),
+            Particle.Element(ColorTransformDescription.ElementType, 1, 0),
+            Particle.Element(ColorTransformCategories.ElementType, 0, 1),
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorsDefinitionHeader>(deep);
 }
 
 /// <summary>
 /// <para>Color Transform Header List.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:colorsDefHdrLst.</para>
+/// <para>The dgm:colorsDefHdrLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -211,72 +163,53 @@ public partial class ColorsDefinitionHeader : OpenXmlCompositeElement
 /// </remarks>
 public partial class ColorsDefinitionHeaderList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "colorsDefHdrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ColorTransformHeaderLst"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "colorsDefHdrLst"), new(Ns.dgm, "CT_ColorTransformHeaderLst"));
 
-    public ColorsDefinitionHeaderList()
-    {
-    }
+    public ColorsDefinitionHeaderList() { }
 
-    public ColorsDefinitionHeaderList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ColorsDefinitionHeaderList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ColorsDefinitionHeaderList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ColorsDefinitionHeaderList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ColorsDefinitionHeaderList(string outerXml) : base(outerXml)
-    {
-    }
+    public ColorsDefinitionHeaderList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ColorsDefinitionHeader.ElementType, static () => new ColorsDefinitionHeader());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ColorsDefinitionHeader.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ColorsDefinitionHeader.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorsDefinitionHeaderList>(deep);
 }
 
 /// <summary>
 /// <para>Data Model.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:dataModel.</para>
+/// <para>The dgm:dataModel element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Background" /> <c>&lt;dgm:bg></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Whole" /> <c>&lt;dgm:whole></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ConnectionList" /> <c>&lt;dgm:cxnLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PointList" /> <c>&lt;dgm:ptLst></c></item>
+///   <item><see cref="Drawing.Diagrams.Background" /> <c>&lt;dgm:bg></c></item>
+///   <item><see cref="Drawing.Diagrams.DataModelExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Drawing.Diagrams.Whole" /> <c>&lt;dgm:whole></c></item>
+///   <item><see cref="Drawing.Diagrams.ConnectionList" /> <c>&lt;dgm:cxnLst></c></item>
+///   <item><see cref="Drawing.Diagrams.PointList" /> <c>&lt;dgm:ptLst></c></item>
 /// </list>
 /// </remarks>
 public partial class DataModelRoot : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "dataModel"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DataModelRoot"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "dataModel"), new(Ns.dgm, "CT_DataModelRoot"));
 
-    public DataModelRoot()
-    {
-    }
+    public DataModelRoot() { }
 
-    public DataModelRoot(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DataModelRoot(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataModelRoot(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DataModelRoot(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataModelRoot(string outerXml) : base(outerXml)
-    {
-    }
+    public DataModelRoot(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -287,87 +220,52 @@ public partial class DataModelRoot : OpenXmlPartRootElement
         builder.AddChild(Whole.ElementType, static () => new Whole());
         builder.AddChild(ConnectionList.ElementType, static () => new ConnectionList());
         builder.AddChild(PointList.ElementType, static () => new PointList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(PointList.ElementType, 1, 1),
-            new ElementParticle(ConnectionList.ElementType, 0, 1),
-            new ElementParticle(Background.ElementType, 0, 1),
-            new ElementParticle(Whole.ElementType, 0, 1),
-            new ElementParticle(DataModelExtensionList.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(PointList.ElementType),
+            Particle.Element(ConnectionList.ElementType, 0, 1),
+            Particle.Element(Background.ElementType, 0, 1),
+            Particle.Element(Whole.ElementType, 0, 1),
+            Particle.Element(DataModelExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents dgm:ptLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public PointList? PointList
-    {
-        get => GetElement(PointList.ElementType) as PointList;
-        set => SetElement(value, PointList.ElementType);
-    }
+    /// <summary>Represents dgm:ptLst</summary>
+    public PointList? PointList { get => GetElement(PointList.ElementType) as PointList; set => SetElement(value, PointList.ElementType); }
 
-    /// <summary>Represents dgm:cxnLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public ConnectionList? ConnectionList
-    {
-        get => GetElement(ConnectionList.ElementType) as ConnectionList;
-        set => SetElement(value, ConnectionList.ElementType);
-    }
+    /// <summary>Represents dgm:cxnLst</summary>
+    public ConnectionList? ConnectionList { get => GetElement(ConnectionList.ElementType) as ConnectionList; set => SetElement(value, ConnectionList.ElementType); }
 
-    /// <summary>Represents dgm:bg. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public Background? Background
-    {
-        get => GetElement(Background.ElementType) as Background;
-        set => SetElement(value, Background.ElementType);
-    }
+    /// <summary>Represents dgm:bg</summary>
+    public Background? Background { get => GetElement(Background.ElementType) as Background; set => SetElement(value, Background.ElementType); }
 
-    /// <summary>Represents dgm:whole. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public Whole? Whole
-    {
-        get => GetElement(Whole.ElementType) as Whole;
-        set => SetElement(value, Whole.ElementType);
-    }
+    /// <summary>Represents dgm:whole</summary>
+    public Whole? Whole { get => GetElement(Whole.ElementType) as Whole; set => SetElement(value, Whole.ElementType); }
 
-    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public DataModelExtensionList? DataModelExtensionList
-    {
-        get => GetElement(DataModelExtensionList.ElementType) as DataModelExtensionList;
-        set => SetElement(value, DataModelExtensionList.ElementType);
-    }
+    /// <summary>Represents dgm:extLst</summary>
+    public DataModelExtensionList? DataModelExtensionList { get => GetElement(DataModelExtensionList.ElementType) as DataModelExtensionList; set => SetElement(value, DataModelExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataModelRoot>(deep);
 
-    internal DataModelRoot(DiagramDataPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal DataModelRoot(DiagramDataPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the DiagramDataPart
-    /// </summary>
+    /// <summary>Loads the DOM from the DiagramDataPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(DiagramDataPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the DiagramDataPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the DiagramDataPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(DiagramDataPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the DiagramDataPart associated with this element.
-    /// </summary>
-    public DiagramDataPart? DiagramDataPart
-    {
-        get => OpenXmlPart as DiagramDataPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the DiagramDataPart associated with this element.</summary>
+    public DiagramDataPart? DiagramDataPart { get => OpenXmlPart as DiagramDataPart; internal set => OpenXmlPart = value; }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:layoutDef.</summary>
+/// <summary>The dgm:layoutDef element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -383,43 +281,23 @@ public partial class DataModelRoot : OpenXmlPartRootElement
 /// </remarks>
 public partial class LayoutDefinition : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "layoutDef"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "layoutDef"), new(Ns.dgm, "CT_DiagramDefinition"));
 
-    public LayoutDefinition()
-    {
-    }
+    public LayoutDefinition() { }
 
-    public LayoutDefinition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LayoutDefinition(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LayoutDefinition(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LayoutDefinition(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LayoutDefinition(string outerXml) : base(outerXml)
-    {
-    }
+    public LayoutDefinition(string outerXml) : base(outerXml) { }
 
-    public StringValue? UniqueId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? UniqueId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents minVer in the schema</summary>
-    public StringValue? MinVersion
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MinVersion { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents defStyle in the schema</summary>
-    public StringValue? DefaultStyle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? DefaultStyle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -433,59 +311,43 @@ public partial class LayoutDefinition : OpenXmlPartRootElement
         builder.AddChild(SampleData.ElementType, static () => new SampleData());
         builder.AddChild(StyleData.ElementType, static () => new StyleData());
         builder.AddChild(ColorData.ElementType, static () => new ColorData());
-        builder.AddElement<LayoutDefinition>()
-            .AddAttribute("uniqueId", _ => _.UniqueId)
-            .AddAttribute("minVer", _ => _.MinVersion)
-            .AddAttribute("defStyle", _ => _.DefaultStyle);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Title.ElementType, 0, 0),
-            new ElementParticle(Description.ElementType, 0, 0),
-            new ElementParticle(CategoryList.ElementType, 0, 1),
-            new ElementParticle(SampleData.ElementType, 0, 1),
-            new ElementParticle(StyleData.ElementType, 0, 1),
-            new ElementParticle(ColorData.ElementType, 0, 1),
-            new ElementParticle(LayoutNode.ElementType, 1, 1),
-            new ElementParticle(DiagramDefinitionExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("uniqueId", nameof(UniqueId));
+        builder.AddAttribute<StringValue>("minVer", nameof(MinVersion));
+        builder.AddAttribute<StringValue>("defStyle", nameof(DefaultStyle));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Title.ElementType, 0, 0),
+            Particle.Element(Description.ElementType, 0, 0),
+            Particle.Element(CategoryList.ElementType, 0, 1),
+            Particle.Element(SampleData.ElementType, 0, 1),
+            Particle.Element(StyleData.ElementType, 0, 1),
+            Particle.Element(ColorData.ElementType, 0, 1),
+            Particle.Element(LayoutNode.ElementType),
+            Particle.Element(DiagramDefinitionExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LayoutDefinition>(deep);
 
-    internal LayoutDefinition(DiagramLayoutDefinitionPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal LayoutDefinition(DiagramLayoutDefinitionPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the DiagramLayoutDefinitionPart
-    /// </summary>
+    /// <summary>Loads the DOM from the DiagramLayoutDefinitionPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(DiagramLayoutDefinitionPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the DiagramLayoutDefinitionPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the DiagramLayoutDefinitionPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(DiagramLayoutDefinitionPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the DiagramLayoutDefinitionPart associated with this element.
-    /// </summary>
-    public DiagramLayoutDefinitionPart? DiagramLayoutDefinitionPart
-    {
-        get => OpenXmlPart as DiagramLayoutDefinitionPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the DiagramLayoutDefinitionPart associated with this element.</summary>
+    public DiagramLayoutDefinitionPart? DiagramLayoutDefinitionPart { get => OpenXmlPart as DiagramLayoutDefinitionPart; internal set => OpenXmlPart = value; }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:layoutDefHdr.</summary>
+/// <summary>The dgm:layoutDefHdr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -497,51 +359,27 @@ public partial class LayoutDefinition : OpenXmlPartRootElement
 /// </remarks>
 public partial class LayoutDefinitionHeader : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "layoutDefHdr"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinitionHeader"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "layoutDefHdr"), new(Ns.dgm, "CT_DiagramDefinitionHeader"));
 
-    public LayoutDefinitionHeader()
-    {
-    }
+    public LayoutDefinitionHeader() { }
 
-    public LayoutDefinitionHeader(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LayoutDefinitionHeader(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LayoutDefinitionHeader(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LayoutDefinitionHeader(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LayoutDefinitionHeader(string outerXml) : base(outerXml)
-    {
-    }
+    public LayoutDefinitionHeader(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Identifier</summary>
-    public StringValue? UniqueId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? UniqueId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Minimum Version. Represents minVer in the schema</summary>
-    public StringValue? MinVersion
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MinVersion { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents defStyle in the schema</summary>
-    public StringValue? DefaultStyle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? DefaultStyle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Resource Identifier. Represents resId in the schema</summary>
-    public Int32Value? ResourceId
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? ResourceId { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -551,27 +389,23 @@ public partial class LayoutDefinitionHeader : OpenXmlCompositeElement
         builder.AddChild(CategoryList.ElementType, static () => new CategoryList());
         builder.AddChild(Description.ElementType, static () => new Description());
         builder.AddChild(Title.ElementType, static () => new Title());
-        builder.AddElement<LayoutDefinitionHeader>()
-            .AddAttribute("uniqueId", _ => _.UniqueId, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("minVer", _ => _.MinVersion)
-            .AddAttribute("defStyle", _ => _.DefaultStyle)
-            .AddAttribute("resId", _ => _.ResourceId);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Title.ElementType, 1, 0),
-            new ElementParticle(Description.ElementType, 1, 0),
-            new ElementParticle(CategoryList.ElementType, 0, 1),
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("uniqueId", nameof(UniqueId), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("minVer", nameof(MinVersion));
+        builder.AddAttribute<StringValue>("defStyle", nameof(DefaultStyle));
+        builder.AddAttribute<Int32Value>("resId", nameof(ResourceId));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Title.ElementType, 1, 0),
+            Particle.Element(Description.ElementType, 1, 0),
+            Particle.Element(CategoryList.ElementType, 0, 1),
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LayoutDefinitionHeader>(deep);
 }
 
 /// <summary>
 /// <para>Diagram Layout Header List.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:layoutDefHdrLst.</para>
+/// <para>The dgm:layoutDefHdrLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -581,84 +415,56 @@ public partial class LayoutDefinitionHeader : OpenXmlCompositeElement
 /// </remarks>
 public partial class LayoutDefinitionHeaderList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "layoutDefHdrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinitionHeaderLst"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "layoutDefHdrLst"), new(Ns.dgm, "CT_DiagramDefinitionHeaderLst"));
 
-    public LayoutDefinitionHeaderList()
-    {
-    }
+    public LayoutDefinitionHeaderList() { }
 
-    public LayoutDefinitionHeaderList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LayoutDefinitionHeaderList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LayoutDefinitionHeaderList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LayoutDefinitionHeaderList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LayoutDefinitionHeaderList(string outerXml) : base(outerXml)
-    {
-    }
+    public LayoutDefinitionHeaderList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(LayoutDefinitionHeader.ElementType, static () => new LayoutDefinitionHeader());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LayoutDefinitionHeader.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LayoutDefinitionHeader.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LayoutDefinitionHeaderList>(deep);
 }
 
 /// <summary>
 /// <para>Explicit Relationships to Diagram Parts.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:relIds.</para>
+/// <para>The dgm:relIds element.</para>
 /// </summary>
 public partial class RelationshipIds : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "relIds"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_RelIds"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "relIds"), new(Ns.dgm, "CT_RelIds"));
 
-    /// <summary>Explicit Relationship to Diagram Data Part. Represents r:dm in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? DataPart
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Explicit Relationship to Diagram Data Part. Represents r:dm in the schema</summary>
+    public StringValue? DataPart { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Explicit Relationship to Diagram Layout Definition Part. Represents r:lo in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? LayoutPart
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Explicit Relationship to Diagram Layout Definition Part. Represents r:lo in the schema</summary>
+    public StringValue? LayoutPart { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Explicit Relationship to Style Definition Part. Represents r:qs in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? StylePart
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Explicit Relationship to Style Definition Part. Represents r:qs in the schema</summary>
+    public StringValue? StylePart { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Explicit Relationship to Diagram Colors Part. Represents r:cs in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? ColorPart
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Explicit Relationship to Diagram Colors Part. Represents r:cs in the schema</summary>
+    public StringValue? ColorPart { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<RelationshipIds>()
-            .AddAttribute("r:dm", _ => _.DataPart, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("r:lo", _ => _.LayoutPart, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("r:qs", _ => _.StylePart, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("r:cs", _ => _.ColorPart, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("r:dm", nameof(DataPart), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("r:lo", nameof(LayoutPart), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("r:qs", nameof(StylePart), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("r:cs", nameof(ColorPart), RequiredValidator.Instance);
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("dgm:cs"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramColors"));
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("dgm:dm"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramData"));
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("dgm:lo"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramLayout"));
@@ -666,11 +472,10 @@ public partial class RelationshipIds : OpenXmlLeafElement
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:dm")));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RelationshipIds>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:styleDef.</summary>
+/// <summary>The dgm:styleDef element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -684,37 +489,21 @@ public partial class RelationshipIds : OpenXmlLeafElement
 /// </remarks>
 public partial class StyleDefinition : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleDef"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_StyleDefinition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "styleDef"), new(Ns.dgm, "CT_StyleDefinition"));
 
-    public StyleDefinition()
-    {
-    }
+    public StyleDefinition() { }
 
-    public StyleDefinition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public StyleDefinition(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public StyleDefinition(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public StyleDefinition(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public StyleDefinition(string outerXml) : base(outerXml)
-    {
-    }
+    public StyleDefinition(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Style ID</summary>
-    public StringValue? UniqueId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? UniqueId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Minimum Version. Represents minVer in the schema</summary>
-    public StringValue? MinVersion
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MinVersion { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -726,56 +515,40 @@ public partial class StyleDefinition : OpenXmlPartRootElement
         builder.AddChild(StyleLabelDescription.ElementType, static () => new StyleLabelDescription());
         builder.AddChild(StyleDefinitionTitle.ElementType, static () => new StyleDefinitionTitle());
         builder.AddChild(StyleLabel.ElementType, static () => new StyleLabel());
-        builder.AddElement<StyleDefinition>()
-            .AddAttribute("uniqueId", _ => _.UniqueId)
-            .AddAttribute("minVer", _ => _.MinVersion);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(StyleDefinitionTitle.ElementType, 0, 0),
-            new ElementParticle(StyleLabelDescription.ElementType, 0, 0),
-            new ElementParticle(StyleDisplayCategories.ElementType, 0, 1),
-            new ElementParticle(Scene3D.ElementType, 0, 1),
-            new ElementParticle(StyleLabel.ElementType, 1, 0),
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("uniqueId", nameof(UniqueId));
+        builder.AddAttribute<StringValue>("minVer", nameof(MinVersion));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(StyleDefinitionTitle.ElementType, 0, 0),
+            Particle.Element(StyleLabelDescription.ElementType, 0, 0),
+            Particle.Element(StyleDisplayCategories.ElementType, 0, 1),
+            Particle.Element(Scene3D.ElementType, 0, 1),
+            Particle.Element(StyleLabel.ElementType, 1, 0),
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleDefinition>(deep);
 
-    internal StyleDefinition(DiagramStylePart ownerPart) : base(ownerPart)
-    {
-    }
+    internal StyleDefinition(DiagramStylePart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the DiagramStylePart
-    /// </summary>
+    /// <summary>Loads the DOM from the DiagramStylePart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(DiagramStylePart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the DiagramStylePart.
-    /// </summary>
+    /// <summary>Saves the DOM into the DiagramStylePart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(DiagramStylePart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the DiagramStylePart associated with this element.
-    /// </summary>
-    public DiagramStylePart? DiagramStylePart
-    {
-        get => OpenXmlPart as DiagramStylePart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the DiagramStylePart associated with this element.</summary>
+    public DiagramStylePart? DiagramStylePart { get => OpenXmlPart as DiagramStylePart; internal set => OpenXmlPart = value; }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:styleDefHdr.</summary>
+/// <summary>The dgm:styleDefHdr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -787,44 +560,24 @@ public partial class StyleDefinition : OpenXmlPartRootElement
 /// </remarks>
 public partial class StyleDefinitionHeader : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleDefHdr"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_StyleDefinitionHeader"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "styleDefHdr"), new(Ns.dgm, "CT_StyleDefinitionHeader"));
 
-    public StyleDefinitionHeader()
-    {
-    }
+    public StyleDefinitionHeader() { }
 
-    public StyleDefinitionHeader(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public StyleDefinitionHeader(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public StyleDefinitionHeader(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public StyleDefinitionHeader(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public StyleDefinitionHeader(string outerXml) : base(outerXml)
-    {
-    }
+    public StyleDefinitionHeader(string outerXml) : base(outerXml) { }
 
     /// <summary>Unique Style ID</summary>
-    public StringValue? UniqueId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? UniqueId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Minimum Version. Represents minVer in the schema</summary>
-    public StringValue? MinVersion
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MinVersion { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents resId in the schema</summary>
-    public Int32Value? ResourceId
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? ResourceId { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -834,26 +587,22 @@ public partial class StyleDefinitionHeader : OpenXmlCompositeElement
         builder.AddChild(StyleDisplayCategories.ElementType, static () => new StyleDisplayCategories());
         builder.AddChild(StyleLabelDescription.ElementType, static () => new StyleLabelDescription());
         builder.AddChild(StyleDefinitionTitle.ElementType, static () => new StyleDefinitionTitle());
-        builder.AddElement<StyleDefinitionHeader>()
-            .AddAttribute("uniqueId", _ => _.UniqueId, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("minVer", _ => _.MinVersion)
-            .AddAttribute("resId", _ => _.ResourceId);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(StyleDefinitionTitle.ElementType, 1, 0),
-            new ElementParticle(StyleLabelDescription.ElementType, 1, 0),
-            new ElementParticle(StyleDisplayCategories.ElementType, 0, 1),
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("uniqueId", nameof(UniqueId), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("minVer", nameof(MinVersion));
+        builder.AddAttribute<Int32Value>("resId", nameof(ResourceId));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(StyleDefinitionTitle.ElementType, 1, 0),
+            Particle.Element(StyleLabelDescription.ElementType, 1, 0),
+            Particle.Element(StyleDisplayCategories.ElementType, 0, 1),
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleDefinitionHeader>(deep);
 }
 
 /// <summary>
 /// <para>List of Style Definition Headers.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:styleDefHdrLst.</para>
+/// <para>The dgm:styleDefHdrLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -863,461 +612,334 @@ public partial class StyleDefinitionHeader : OpenXmlCompositeElement
 /// </remarks>
 public partial class StyleDefinitionHeaderList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleDefHdrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_StyleDefinitionHeaderLst"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "styleDefHdrLst"), new(Ns.dgm, "CT_StyleDefinitionHeaderLst"));
 
-    public StyleDefinitionHeaderList()
-    {
-    }
+    public StyleDefinitionHeaderList() { }
 
-    public StyleDefinitionHeaderList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public StyleDefinitionHeaderList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public StyleDefinitionHeaderList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public StyleDefinitionHeaderList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public StyleDefinitionHeaderList(string outerXml) : base(outerXml)
-    {
-    }
+    public StyleDefinitionHeaderList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(StyleDefinitionHeader.ElementType, static () => new StyleDefinitionHeader());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(StyleDefinitionHeader.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(StyleDefinitionHeader.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleDefinitionHeaderList>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:cat.</summary>
+/// <summary>The dgm:cat element.</summary>
 public partial class ColorTransformCategory : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cat"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTCategory"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "cat"), new(Ns.dgm, "CT_CTCategory"));
 
     /// <summary>Category Type</summary>
-    public StringValue? Type
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Type { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents pri in the schema</summary>
-    public UInt32Value? Priority
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Priority { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<ColorTransformCategory>()
-            .AddAttribute("type", _ => _.Type, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("pri", _ => _.Priority, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("type", nameof(Type), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsUri = (true) });
+        });
+        builder.AddAttribute<UInt32Value>("pri", nameof(Priority), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorTransformCategory>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:fillClrLst.</summary>
+/// <summary>The dgm:fillClrLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
+///   <item><see cref="Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
+///   <item><see cref="Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
+///   <item><see cref="Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
+///   <item><see cref="Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
 /// </list>
 /// </remarks>
 public partial class FillColorList : ColorsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "fillClrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "fillClrLst"), new(Ns.dgm, "CT_Colors"));
 
-    public FillColorList()
-    {
-    }
+    public FillColorList() { }
 
-    public FillColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public FillColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public FillColorList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public FillColorList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public FillColorList(string outerXml) : base(outerXml)
-    {
-    }
+    public FillColorList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HslColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SystemColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SchemeColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetColor.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HslColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SystemColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SchemeColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetColor.ElementType)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FillColorList>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:linClrLst.</summary>
+/// <summary>The dgm:linClrLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
+///   <item><see cref="Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
+///   <item><see cref="Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
+///   <item><see cref="Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
+///   <item><see cref="Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
 /// </list>
 /// </remarks>
 public partial class LineColorList : ColorsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "linClrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "linClrLst"), new(Ns.dgm, "CT_Colors"));
 
-    public LineColorList()
-    {
-    }
+    public LineColorList() { }
 
-    public LineColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LineColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LineColorList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LineColorList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LineColorList(string outerXml) : base(outerXml)
-    {
-    }
+    public LineColorList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HslColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SystemColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SchemeColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetColor.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HslColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SystemColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SchemeColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetColor.ElementType)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineColorList>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:effectClrLst.</summary>
+/// <summary>The dgm:effectClrLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
+///   <item><see cref="Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
+///   <item><see cref="Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
+///   <item><see cref="Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
+///   <item><see cref="Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
 /// </list>
 /// </remarks>
 public partial class EffectColorList : ColorsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "effectClrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "effectClrLst"), new(Ns.dgm, "CT_Colors"));
 
-    public EffectColorList()
-    {
-    }
+    public EffectColorList() { }
 
-    public EffectColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public EffectColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public EffectColorList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public EffectColorList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public EffectColorList(string outerXml) : base(outerXml)
-    {
-    }
+    public EffectColorList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HslColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SystemColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SchemeColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetColor.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HslColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SystemColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SchemeColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetColor.ElementType)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EffectColorList>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:txLinClrLst.</summary>
+/// <summary>The dgm:txLinClrLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
+///   <item><see cref="Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
+///   <item><see cref="Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
+///   <item><see cref="Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
+///   <item><see cref="Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
 /// </list>
 /// </remarks>
 public partial class TextLineColorList : ColorsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "txLinClrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "txLinClrLst"), new(Ns.dgm, "CT_Colors"));
 
-    public TextLineColorList()
-    {
-    }
+    public TextLineColorList() { }
 
-    public TextLineColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TextLineColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TextLineColorList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TextLineColorList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TextLineColorList(string outerXml) : base(outerXml)
-    {
-    }
+    public TextLineColorList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HslColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SystemColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SchemeColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetColor.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HslColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SystemColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SchemeColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetColor.ElementType)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextLineColorList>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:txFillClrLst.</summary>
+/// <summary>The dgm:txFillClrLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
+///   <item><see cref="Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
+///   <item><see cref="Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
+///   <item><see cref="Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
+///   <item><see cref="Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
 /// </list>
 /// </remarks>
 public partial class TextFillColorList : ColorsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "txFillClrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "txFillClrLst"), new(Ns.dgm, "CT_Colors"));
 
-    public TextFillColorList()
-    {
-    }
+    public TextFillColorList() { }
 
-    public TextFillColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TextFillColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TextFillColorList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TextFillColorList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TextFillColorList(string outerXml) : base(outerXml)
-    {
-    }
+    public TextFillColorList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HslColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SystemColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SchemeColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetColor.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HslColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SystemColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SchemeColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetColor.ElementType)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextFillColorList>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:txEffectClrLst.</summary>
+/// <summary>The dgm:txEffectClrLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
+///   <item><see cref="Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
+///   <item><see cref="Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
+///   <item><see cref="Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
+///   <item><see cref="Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
 /// </list>
 /// </remarks>
 public partial class TextEffectColorList : ColorsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "txEffectClrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "txEffectClrLst"), new(Ns.dgm, "CT_Colors"));
 
-    public TextEffectColorList()
-    {
-    }
+    public TextEffectColorList() { }
 
-    public TextEffectColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TextEffectColorList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TextEffectColorList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TextEffectColorList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TextEffectColorList(string outerXml) : base(outerXml)
-    {
-    }
+    public TextEffectColorList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 0)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.HslColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SystemColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SchemeColor.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetColor.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.RgbColorModelHex.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.HslColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SystemColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SchemeColor.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetColor.ElementType)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextEffectColorList>(deep);
 }
 
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
+///   <item><see cref="Drawing.HslColor" /> <c>&lt;a:hslClr></c></item>
+///   <item><see cref="Drawing.PresetColor" /> <c>&lt;a:prstClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelHex" /> <c>&lt;a:srgbClr></c></item>
+///   <item><see cref="Drawing.RgbColorModelPercentage" /> <c>&lt;a:scrgbClr></c></item>
+///   <item><see cref="Drawing.SchemeColor" /> <c>&lt;a:schemeClr></c></item>
+///   <item><see cref="Drawing.SystemColor" /> <c>&lt;a:sysClr></c></item>
 /// </list>
 /// </remarks>
 public abstract partial class ColorsType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Colors"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.dgm, "CT_Colors"));
 
-    protected ColorsType()
-    {
-    }
+    protected ColorsType() { }
 
-    protected ColorsType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    protected ColorsType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    protected ColorsType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    protected ColorsType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    protected ColorsType(string outerXml) : base(outerXml)
-    {
-    }
+    protected ColorsType(string outerXml) : base(outerXml) { }
 
     /// <summary>Color Application Method Type. Represents meth in the schema</summary>
-    public EnumValue<ColorApplicationMethodValues>? Method
-    {
-        get => GetAttribute<EnumValue<ColorApplicationMethodValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ColorApplicationMethodValues>? Method { get => GetAttribute<EnumValue<ColorApplicationMethodValues>>(); set => SetAttribute(value); }
 
     /// <summary>Represents hueDir in the schema</summary>
-    public EnumValue<HueDirectionValues>? HueDirection
-    {
-        get => GetAttribute<EnumValue<HueDirectionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<HueDirectionValues>? HueDirection { get => GetAttribute<EnumValue<HueDirectionValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1328,133 +950,97 @@ public abstract partial class ColorsType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.RgbColorModelPercentage.ElementType, static () => new OfficeOpenXml.Drawing.RgbColorModelPercentage());
         builder.AddChild(OfficeOpenXml.Drawing.SchemeColor.ElementType, static () => new OfficeOpenXml.Drawing.SchemeColor());
         builder.AddChild(OfficeOpenXml.Drawing.SystemColor.ElementType, static () => new OfficeOpenXml.Drawing.SystemColor());
-        builder.AddElement<ColorsType>()
-            .AddAttribute("meth", _ => _.Method, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("hueDir", _ => _.HueDirection, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<ColorApplicationMethodValues>>("meth", nameof(Method), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<HueDirectionValues>>("hueDir", nameof(HueDirection), new StringValidator() { IsToken = (true) });
     }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:extLst.</summary>
+/// <summary>The dgm:extLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Extension" /> <c>&lt;a:ext></c></item>
+///   <item><see cref="Drawing.Extension" /> <c>&lt;a:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "extLst"), new(Ns.a, "CT_OfficeArtExtensionList"));
 
-    public ExtensionList()
-    {
-    }
+    public ExtensionList() { }
 
-    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public ExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group([
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionList>(deep);
 }
 
 /// <summary>
 /// <para>Title.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:title.</para>
+/// <para>The dgm:title element.</para>
 /// </summary>
 public partial class ColorDefinitionTitle : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "title"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTName"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "title"), new(Ns.dgm, "CT_CTName"));
 
     /// <summary>Represents lang in the schema</summary>
-    public StringValue? Language
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Language { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Description Value</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<ColorDefinitionTitle>()
-            .AddAttribute("lang", _ => _.Language)
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("lang", nameof(Language));
+        builder.AddAttribute<StringValue>("val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorDefinitionTitle>(deep);
 }
 
 /// <summary>
 /// <para>Description.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:desc.</para>
+/// <para>The dgm:desc element.</para>
 /// </summary>
 public partial class ColorTransformDescription : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "desc"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTDescription"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "desc"), new(Ns.dgm, "CT_CTDescription"));
 
     /// <summary>Represents lang in the schema</summary>
-    public StringValue? Language
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Language { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Description Value</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<ColorTransformDescription>()
-            .AddAttribute("lang", _ => _.Language)
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("lang", nameof(Language));
+        builder.AddAttribute<StringValue>("val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorTransformDescription>(deep);
 }
 
 /// <summary>
 /// <para>Color Transform Category List.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:catLst.</para>
+/// <para>The dgm:catLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -1464,80 +1050,57 @@ public partial class ColorTransformDescription : OpenXmlLeafElement
 /// </remarks>
 public partial class ColorTransformCategories : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "catLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTCategories"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "catLst"), new(Ns.dgm, "CT_CTCategories"));
 
-    public ColorTransformCategories()
-    {
-    }
+    public ColorTransformCategories() { }
 
-    public ColorTransformCategories(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ColorTransformCategories(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ColorTransformCategories(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ColorTransformCategories(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ColorTransformCategories(string outerXml) : base(outerXml)
-    {
-    }
+    public ColorTransformCategories(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ColorTransformCategory.ElementType, static () => new ColorTransformCategory());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 0, 0)
-        {
-            new ElementParticle(ColorTransformCategory.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence(0, 0, [
+            Particle.Element(ColorTransformCategory.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorTransformCategories>(deep);
 }
 
 /// <summary>
 /// <para>Style Label.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:styleLbl.</para>
+/// <para>The dgm:styleLbl element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.FillColorList" /> <c>&lt;dgm:fillClrLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.LineColorList" /> <c>&lt;dgm:linClrLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.EffectColorList" /> <c>&lt;dgm:effectClrLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.TextLineColorList" /> <c>&lt;dgm:txLinClrLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.TextFillColorList" /> <c>&lt;dgm:txFillClrLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.TextEffectColorList" /> <c>&lt;dgm:txEffectClrLst></c></item>
+///   <item><see cref="Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Drawing.Diagrams.FillColorList" /> <c>&lt;dgm:fillClrLst></c></item>
+///   <item><see cref="Drawing.Diagrams.LineColorList" /> <c>&lt;dgm:linClrLst></c></item>
+///   <item><see cref="Drawing.Diagrams.EffectColorList" /> <c>&lt;dgm:effectClrLst></c></item>
+///   <item><see cref="Drawing.Diagrams.TextLineColorList" /> <c>&lt;dgm:txLinClrLst></c></item>
+///   <item><see cref="Drawing.Diagrams.TextFillColorList" /> <c>&lt;dgm:txFillClrLst></c></item>
+///   <item><see cref="Drawing.Diagrams.TextEffectColorList" /> <c>&lt;dgm:txEffectClrLst></c></item>
 /// </list>
 /// </remarks>
 public partial class ColorTransformStyleLabel : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleLbl"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CTStyleLabel"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "styleLbl"), new(Ns.dgm, "CT_CTStyleLabel"));
 
-    public ColorTransformStyleLabel()
-    {
-    }
+    public ColorTransformStyleLabel() { }
 
-    public ColorTransformStyleLabel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ColorTransformStyleLabel(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ColorTransformStyleLabel(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ColorTransformStyleLabel(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ColorTransformStyleLabel(string outerXml) : base(outerXml)
-    {
-    }
+    public ColorTransformStyleLabel(string outerXml) : base(outerXml) { }
 
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1550,123 +1113,71 @@ public partial class ColorTransformStyleLabel : OpenXmlCompositeElement
         builder.AddChild(TextLineColorList.ElementType, static () => new TextLineColorList());
         builder.AddChild(TextFillColorList.ElementType, static () => new TextFillColorList());
         builder.AddChild(TextEffectColorList.ElementType, static () => new TextEffectColorList());
-        builder.AddElement<ColorTransformStyleLabel>()
-            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(FillColorList.ElementType, 0, 1),
-            new ElementParticle(LineColorList.ElementType, 0, 1),
-            new ElementParticle(EffectColorList.ElementType, 0, 1),
-            new ElementParticle(TextLineColorList.ElementType, 0, 1),
-            new ElementParticle(TextFillColorList.ElementType, 0, 1),
-            new ElementParticle(TextEffectColorList.ElementType, 0, 1),
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("name", nameof(Name), RequiredValidator.Instance);
+        builder.Particle = Particle.Sequence([
+            Particle.Element(FillColorList.ElementType, 0, 1),
+            Particle.Element(LineColorList.ElementType, 0, 1),
+            Particle.Element(EffectColorList.ElementType, 0, 1),
+            Particle.Element(TextLineColorList.ElementType, 0, 1),
+            Particle.Element(TextFillColorList.ElementType, 0, 1),
+            Particle.Element(TextEffectColorList.ElementType, 0, 1),
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents dgm:fillClrLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public FillColorList? FillColorList
-    {
-        get => GetElement(FillColorList.ElementType) as FillColorList;
-        set => SetElement(value, FillColorList.ElementType);
-    }
+    /// <summary>Represents dgm:fillClrLst</summary>
+    public FillColorList? FillColorList { get => GetElement(FillColorList.ElementType) as FillColorList; set => SetElement(value, FillColorList.ElementType); }
 
-    /// <summary>Represents dgm:linClrLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public LineColorList? LineColorList
-    {
-        get => GetElement(LineColorList.ElementType) as LineColorList;
-        set => SetElement(value, LineColorList.ElementType);
-    }
+    /// <summary>Represents dgm:linClrLst</summary>
+    public LineColorList? LineColorList { get => GetElement(LineColorList.ElementType) as LineColorList; set => SetElement(value, LineColorList.ElementType); }
 
-    /// <summary>Represents dgm:effectClrLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public EffectColorList? EffectColorList
-    {
-        get => GetElement(EffectColorList.ElementType) as EffectColorList;
-        set => SetElement(value, EffectColorList.ElementType);
-    }
+    /// <summary>Represents dgm:effectClrLst</summary>
+    public EffectColorList? EffectColorList { get => GetElement(EffectColorList.ElementType) as EffectColorList; set => SetElement(value, EffectColorList.ElementType); }
 
-    /// <summary>Represents dgm:txLinClrLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public TextLineColorList? TextLineColorList
-    {
-        get => GetElement(TextLineColorList.ElementType) as TextLineColorList;
-        set => SetElement(value, TextLineColorList.ElementType);
-    }
+    /// <summary>Represents dgm:txLinClrLst</summary>
+    public TextLineColorList? TextLineColorList { get => GetElement(TextLineColorList.ElementType) as TextLineColorList; set => SetElement(value, TextLineColorList.ElementType); }
 
-    /// <summary>Represents dgm:txFillClrLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public TextFillColorList? TextFillColorList
-    {
-        get => GetElement(TextFillColorList.ElementType) as TextFillColorList;
-        set => SetElement(value, TextFillColorList.ElementType);
-    }
+    /// <summary>Represents dgm:txFillClrLst</summary>
+    public TextFillColorList? TextFillColorList { get => GetElement(TextFillColorList.ElementType) as TextFillColorList; set => SetElement(value, TextFillColorList.ElementType); }
 
-    /// <summary>Represents dgm:txEffectClrLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public TextEffectColorList? TextEffectColorList
-    {
-        get => GetElement(TextEffectColorList.ElementType) as TextEffectColorList;
-        set => SetElement(value, TextEffectColorList.ElementType);
-    }
+    /// <summary>Represents dgm:txEffectClrLst</summary>
+    public TextEffectColorList? TextEffectColorList { get => GetElement(TextEffectColorList.ElementType) as TextEffectColorList; set => SetElement(value, TextEffectColorList.ElementType); }
 
-    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents dgm:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorTransformStyleLabel>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:pt.</summary>
+/// <summary>The dgm:pt element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PtExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ShapeProperties" /> <c>&lt;dgm:spPr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.TextBody" /> <c>&lt;dgm:t></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PropertySet" /> <c>&lt;dgm:prSet></c></item>
+///   <item><see cref="Drawing.Diagrams.PtExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Drawing.Diagrams.ShapeProperties" /> <c>&lt;dgm:spPr></c></item>
+///   <item><see cref="Drawing.Diagrams.TextBody" /> <c>&lt;dgm:t></c></item>
+///   <item><see cref="Drawing.Diagrams.PropertySet" /> <c>&lt;dgm:prSet></c></item>
 /// </list>
 /// </remarks>
 public partial class Point : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "pt"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Pt"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "pt"), new(Ns.dgm, "CT_Pt"));
 
-    public Point()
-    {
-    }
+    public Point() { }
 
-    public Point(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Point(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Point(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Point(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Point(string outerXml) : base(outerXml)
-    {
-    }
+    public Point(string outerXml) : base(outerXml) { }
 
     /// <summary>Model Identifier</summary>
-    public StringValue? ModelId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ModelId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Point Type</summary>
-    public EnumValue<PointValues>? Type
-    {
-        get => GetAttribute<EnumValue<PointValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<PointValues>? Type { get => GetAttribute<EnumValue<PointValues>>(); set => SetAttribute(value); }
 
     /// <summary>Connection Identifier. Represents cxnId in the schema</summary>
-    public StringValue? ConnectionId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ConnectionId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1676,518 +1187,332 @@ public partial class Point : OpenXmlCompositeElement
         builder.AddChild(ShapeProperties.ElementType, static () => new ShapeProperties());
         builder.AddChild(TextBody.ElementType, static () => new TextBody());
         builder.AddChild(PropertySet.ElementType, static () => new PropertySet());
-        builder.AddElement<Point>()
-            .AddAttribute("modelId", _ => _.ModelId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                    union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                });
-            })
-            .AddAttribute("type", _ => _.Type, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("cxnId", _ => _.ConnectionId, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                    union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                });
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("modelId", nameof(ModelId), _ =>
         {
-            new ElementParticle(PropertySet.ElementType, 0, 1),
-            new ElementParticle(ShapeProperties.ElementType, 0, 1),
-            new ElementParticle(TextBody.ElementType, 0, 1),
-            new ElementParticle(PtExtensionList.ElementType, 0, 1)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddUnion(union =>
+            {
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+                union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            });
+        });
+        builder.AddAttribute<EnumValue<PointValues>>("type", nameof(Type), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<StringValue>("cxnId", nameof(ConnectionId), _ =>
+        {
+            _.AddUnion(union =>
+            {
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+                union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            });
+        });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(PropertySet.ElementType, 0, 1),
+            Particle.Element(ShapeProperties.ElementType, 0, 1),
+            Particle.Element(TextBody.ElementType, 0, 1),
+            Particle.Element(PtExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents dgm:prSet. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public PropertySet? PropertySet
-    {
-        get => GetElement(PropertySet.ElementType) as PropertySet;
-        set => SetElement(value, PropertySet.ElementType);
-    }
+    /// <summary>Represents dgm:prSet</summary>
+    public PropertySet? PropertySet { get => GetElement(PropertySet.ElementType) as PropertySet; set => SetElement(value, PropertySet.ElementType); }
 
-    /// <summary>Represents dgm:spPr. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public ShapeProperties? ShapeProperties
-    {
-        get => GetElement(ShapeProperties.ElementType) as ShapeProperties;
-        set => SetElement(value, ShapeProperties.ElementType);
-    }
+    /// <summary>Represents dgm:spPr</summary>
+    public ShapeProperties? ShapeProperties { get => GetElement(ShapeProperties.ElementType) as ShapeProperties; set => SetElement(value, ShapeProperties.ElementType); }
 
-    /// <summary>Represents dgm:t. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public TextBody? TextBody
-    {
-        get => GetElement(TextBody.ElementType) as TextBody;
-        set => SetElement(value, TextBody.ElementType);
-    }
+    /// <summary>Represents dgm:t</summary>
+    public TextBody? TextBody { get => GetElement(TextBody.ElementType) as TextBody; set => SetElement(value, TextBody.ElementType); }
 
-    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public PtExtensionList? PtExtensionList
-    {
-        get => GetElement(PtExtensionList.ElementType) as PtExtensionList;
-        set => SetElement(value, PtExtensionList.ElementType);
-    }
+    /// <summary>Represents dgm:extLst</summary>
+    public PtExtensionList? PtExtensionList { get => GetElement(PtExtensionList.ElementType) as PtExtensionList; set => SetElement(value, PtExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Point>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:cxn.</summary>
+/// <summary>The dgm:cxn element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Connection : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cxn"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Cxn"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "cxn"), new(Ns.dgm, "CT_Cxn"));
 
-    public Connection()
-    {
-    }
+    public Connection() { }
 
-    public Connection(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Connection(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Connection(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Connection(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Connection(string outerXml) : base(outerXml)
-    {
-    }
+    public Connection(string outerXml) : base(outerXml) { }
 
     /// <summary>Model Identifier</summary>
-    public StringValue? ModelId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ModelId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Point Type</summary>
-    public EnumValue<ConnectionValues>? Type
-    {
-        get => GetAttribute<EnumValue<ConnectionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ConnectionValues>? Type { get => GetAttribute<EnumValue<ConnectionValues>>(); set => SetAttribute(value); }
 
     /// <summary>Source Identifier. Represents srcId in the schema</summary>
-    public StringValue? SourceId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SourceId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Destination Identifier. Represents destId in the schema</summary>
-    public StringValue? DestinationId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? DestinationId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents srcOrd in the schema</summary>
-    public UInt32Value? SourcePosition
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? SourcePosition { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents destOrd in the schema</summary>
-    public UInt32Value? DestinationPosition
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DestinationPosition { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Parent Transition Identifier. Represents parTransId in the schema</summary>
-    public StringValue? ParentTransitionId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ParentTransitionId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Sibling Transition Identifier. Represents sibTransId in the schema</summary>
-    public StringValue? SiblingTransitionId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SiblingTransitionId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Presentation Identifier. Represents presId in the schema</summary>
-    public StringValue? PresentationId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? PresentationId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
-        builder.AddElement<Connection>()
-            .AddAttribute("modelId", _ => _.ModelId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                    union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                });
-            })
-            .AddAttribute("type", _ => _.Type, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("srcId", _ => _.SourceId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                    union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                });
-            })
-            .AddAttribute("destId", _ => _.DestinationId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                    union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                });
-            })
-            .AddAttribute("srcOrd", _ => _.SourcePosition, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("destOrd", _ => _.DestinationPosition, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("parTransId", _ => _.ParentTransitionId, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                    union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                });
-            })
-            .AddAttribute("sibTransId", _ => _.SiblingTransitionId, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                    union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                });
-            })
-            .AddAttribute("presId", _ => _.PresentationId);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("modelId", nameof(ModelId), _ =>
         {
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddUnion(union =>
+            {
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+                union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            });
+        });
+        builder.AddAttribute<EnumValue<ConnectionValues>>("type", nameof(Type), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<StringValue>("srcId", nameof(SourceId), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddUnion(union =>
+            {
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+                union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            });
+        });
+        builder.AddAttribute<StringValue>("destId", nameof(DestinationId), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddUnion(union =>
+            {
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+                union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            });
+        });
+        builder.AddAttribute<UInt32Value>("srcOrd", nameof(SourcePosition), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("destOrd", nameof(DestinationPosition), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("parTransId", nameof(ParentTransitionId), _ =>
+        {
+            _.AddUnion(union =>
+            {
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+                union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            });
+        });
+        builder.AddAttribute<StringValue>("sibTransId", nameof(SiblingTransitionId), _ =>
+        {
+            _.AddUnion(union =>
+            {
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+                union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            });
+        });
+        builder.AddAttribute<StringValue>("presId", nameof(PresentationId));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:modelId"), true, builder.CreateQName("dgm:cxnLst")));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:parTransId"), true, null));
     }
 
-    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents dgm:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Connection>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:constr.</summary>
+/// <summary>The dgm:constr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Constraint : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "constr"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Constraint"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "constr"), new(Ns.dgm, "CT_Constraint"));
 
-    public Constraint()
-    {
-    }
+    public Constraint() { }
 
-    public Constraint(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Constraint(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Constraint(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Constraint(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Constraint(string outerXml) : base(outerXml)
-    {
-    }
+    public Constraint(string outerXml) : base(outerXml) { }
 
     /// <summary>Constraint Type</summary>
-    public EnumValue<ConstraintValues>? Type
-    {
-        get => GetAttribute<EnumValue<ConstraintValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ConstraintValues>? Type { get => GetAttribute<EnumValue<ConstraintValues>>(); set => SetAttribute(value); }
 
-    public EnumValue<ConstraintRelationshipValues>? For
-    {
-        get => GetAttribute<EnumValue<ConstraintRelationshipValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ConstraintRelationshipValues>? For { get => GetAttribute<EnumValue<ConstraintRelationshipValues>>(); set => SetAttribute(value); }
 
-    public StringValue? ForName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ForName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Data Point Type. Represents ptType in the schema</summary>
-    public EnumValue<ElementValues>? PointType
-    {
-        get => GetAttribute<EnumValue<ElementValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ElementValues>? PointType { get => GetAttribute<EnumValue<ElementValues>>(); set => SetAttribute(value); }
 
     /// <summary>Represents refType in the schema</summary>
-    public EnumValue<ConstraintValues>? ReferenceType
-    {
-        get => GetAttribute<EnumValue<ConstraintValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ConstraintValues>? ReferenceType { get => GetAttribute<EnumValue<ConstraintValues>>(); set => SetAttribute(value); }
 
     /// <summary>Represents refFor in the schema</summary>
-    public EnumValue<ConstraintRelationshipValues>? ReferenceFor
-    {
-        get => GetAttribute<EnumValue<ConstraintRelationshipValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ConstraintRelationshipValues>? ReferenceFor { get => GetAttribute<EnumValue<ConstraintRelationshipValues>>(); set => SetAttribute(value); }
 
     /// <summary>Represents refForName in the schema</summary>
-    public StringValue? ReferenceForName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ReferenceForName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents refPtType in the schema</summary>
-    public EnumValue<ElementValues>? ReferencePointType
-    {
-        get => GetAttribute<EnumValue<ElementValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ElementValues>? ReferencePointType { get => GetAttribute<EnumValue<ElementValues>>(); set => SetAttribute(value); }
 
     /// <summary>Represents op in the schema</summary>
-    public EnumValue<BoolOperatorValues>? Operator
-    {
-        get => GetAttribute<EnumValue<BoolOperatorValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<BoolOperatorValues>? Operator { get => GetAttribute<EnumValue<BoolOperatorValues>>(); set => SetAttribute(value); }
 
     /// <summary>Value</summary>
-    public DoubleValue? Val
-    {
-        get => GetAttribute<DoubleValue>();
-        set => SetAttribute(value);
-    }
+    public DoubleValue? Val { get => GetAttribute<DoubleValue>(); set => SetAttribute(value); }
 
     /// <summary>Factor</summary>
-    public DoubleValue? Fact
-    {
-        get => GetAttribute<DoubleValue>();
-        set => SetAttribute(value);
-    }
+    public DoubleValue? Fact { get => GetAttribute<DoubleValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
-        builder.AddElement<Constraint>()
-            .AddAttribute("type", _ => _.Type, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("for", _ => _.For, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("forName", _ => _.ForName)
-            .AddAttribute("ptType", _ => _.PointType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("refType", _ => _.ReferenceType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("refFor", _ => _.ReferenceFor, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("refForName", _ => _.ReferenceForName)
-            .AddAttribute("refPtType", _ => _.ReferencePointType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("op", _ => _.Operator, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("val", _ => _.Val)
-            .AddAttribute("fact", _ => _.Fact);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<EnumValue<ConstraintValues>>("type", nameof(Type), _ =>
         {
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<EnumValue<ConstraintRelationshipValues>>("for", nameof(For), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<StringValue>("forName", nameof(ForName));
+        builder.AddAttribute<EnumValue<ElementValues>>("ptType", nameof(PointType), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<ConstraintValues>>("refType", nameof(ReferenceType), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<ConstraintRelationshipValues>>("refFor", nameof(ReferenceFor), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<StringValue>("refForName", nameof(ReferenceForName));
+        builder.AddAttribute<EnumValue<ElementValues>>("refPtType", nameof(ReferencePointType), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<EnumValue<BoolOperatorValues>>("op", nameof(Operator), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<DoubleValue>("val", nameof(Val));
+        builder.AddAttribute<DoubleValue>("fact", nameof(Fact));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents dgm:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Constraint>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:rule.</summary>
+/// <summary>The dgm:rule element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Rule : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "rule"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_NumericRule"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "rule"), new(Ns.dgm, "CT_NumericRule"));
 
-    public Rule()
-    {
-    }
+    public Rule() { }
 
-    public Rule(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Rule(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Rule(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Rule(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Rule(string outerXml) : base(outerXml)
-    {
-    }
+    public Rule(string outerXml) : base(outerXml) { }
 
     /// <summary>Constraint Type</summary>
-    public EnumValue<ConstraintValues>? Type
-    {
-        get => GetAttribute<EnumValue<ConstraintValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ConstraintValues>? Type { get => GetAttribute<EnumValue<ConstraintValues>>(); set => SetAttribute(value); }
 
-    public EnumValue<ConstraintRelationshipValues>? For
-    {
-        get => GetAttribute<EnumValue<ConstraintRelationshipValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ConstraintRelationshipValues>? For { get => GetAttribute<EnumValue<ConstraintRelationshipValues>>(); set => SetAttribute(value); }
 
-    public StringValue? ForName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ForName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Data Point Type. Represents ptType in the schema</summary>
-    public EnumValue<ElementValues>? PointType
-    {
-        get => GetAttribute<EnumValue<ElementValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ElementValues>? PointType { get => GetAttribute<EnumValue<ElementValues>>(); set => SetAttribute(value); }
 
     /// <summary>Value</summary>
-    public DoubleValue? Val
-    {
-        get => GetAttribute<DoubleValue>();
-        set => SetAttribute(value);
-    }
+    public DoubleValue? Val { get => GetAttribute<DoubleValue>(); set => SetAttribute(value); }
 
     /// <summary>Factor</summary>
-    public DoubleValue? Fact
-    {
-        get => GetAttribute<DoubleValue>();
-        set => SetAttribute(value);
-    }
+    public DoubleValue? Fact { get => GetAttribute<DoubleValue>(); set => SetAttribute(value); }
 
     /// <summary>Max Value</summary>
-    public DoubleValue? Max
-    {
-        get => GetAttribute<DoubleValue>();
-        set => SetAttribute(value);
-    }
+    public DoubleValue? Max { get => GetAttribute<DoubleValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
-        builder.AddElement<Rule>()
-            .AddAttribute("type", _ => _.Type, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("for", _ => _.For, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("forName", _ => _.ForName)
-            .AddAttribute("ptType", _ => _.PointType, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("val", _ => _.Val)
-            .AddAttribute("fact", _ => _.Fact)
-            .AddAttribute("max", _ => _.Max);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<EnumValue<ConstraintValues>>("type", nameof(Type), _ =>
         {
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<EnumValue<ConstraintRelationshipValues>>("for", nameof(For), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<StringValue>("forName", nameof(ForName));
+        builder.AddAttribute<EnumValue<ElementValues>>("ptType", nameof(PointType), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<DoubleValue>("val", nameof(Val));
+        builder.AddAttribute<DoubleValue>("fact", nameof(Fact));
+        builder.AddAttribute<DoubleValue>("max", nameof(Max));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents dgm:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Rule>(deep);
 }
 
 /// <summary>
 /// <para>Shape Adjust.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:adj.</para>
+/// <para>The dgm:adj element.</para>
 /// </summary>
 public partial class Adjust : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "adj"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Adj"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "adj"), new(Ns.dgm, "CT_Adj"));
 
     /// <summary>Adjust Handle Index. Represents idx in the schema</summary>
-    public UInt32Value? Index
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Index { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Value</summary>
-    public DoubleValue? Val
-    {
-        get => GetAttribute<DoubleValue>();
-        set => SetAttribute(value);
-    }
+    public DoubleValue? Val { get => GetAttribute<DoubleValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Adjust>()
-            .AddAttribute("idx", _ => _.Index, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (1L) });
-            })
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<UInt32Value>("idx", nameof(Index), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (1L) });
+        });
+        builder.AddAttribute<DoubleValue>("val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Adjust>(deep);
 }
 
 /// <summary>
 /// <para>Shape Adjust List.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:adjLst.</para>
+/// <para>The dgm:adjLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -2197,117 +1522,96 @@ public partial class Adjust : OpenXmlLeafElement
 /// </remarks>
 public partial class AdjustList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "adjLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_AdjLst"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "adjLst"), new(Ns.dgm, "CT_AdjLst"));
 
-    public AdjustList()
-    {
-    }
+    public AdjustList() { }
 
-    public AdjustList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public AdjustList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public AdjustList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public AdjustList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public AdjustList(string outerXml) : base(outerXml)
-    {
-    }
+    public AdjustList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Adjust.ElementType, static () => new Adjust());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Adjust.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Adjust.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AdjustList>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:param.</summary>
+/// <summary>The dgm:param element.</summary>
 public partial class Parameter : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "param"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Parameter"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "param"), new(Ns.dgm, "CT_Parameter"));
 
     /// <summary>Parameter Type</summary>
-    public EnumValue<ParameterIdValues>? Type
-    {
-        get => GetAttribute<EnumValue<ParameterIdValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ParameterIdValues>? Type { get => GetAttribute<EnumValue<ParameterIdValues>>(); set => SetAttribute(value); }
 
     /// <summary>Value</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Parameter>()
-            .AddAttribute("type", _ => _.Type, _ =>
+        builder.AddAttribute<EnumValue<ParameterIdValues>>("type", nameof(Type), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<StringValue>("val", nameof(Val), _ =>
+        {
+            _.AddUnion(union =>
             {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("val", _ => _.Val, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<EnumValue<HorizontalAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<VerticalAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<ChildDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<ChildAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<SecondaryChildAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<LinearDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<SecondaryLinearDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<StartingElementValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<BendPointValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<ConnectorRoutingValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<ArrowheadStyleValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<ConnectorDimensionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<RotationPathValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<CenterShapeMappingValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<NodeHorizontalAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<NodeVerticalAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<FallbackDimensionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<TextDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<PyramidAccentPositionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<PyramidAccentTextMarginValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<TextBlockDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<TextAnchorHorizontalValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<TextAnchorVerticalValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<TextAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<AutoTextRotationValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<GrowDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<FlowDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<ContinueDirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<BreakpointValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OffsetValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<HierarchyAlignmentValues>>(EnumValidator.Instance);
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                    union.AddValidator<DoubleValue>(NumberValidator.Instance);
-                    union.AddValidator<BooleanValue>(NumberValidator.Instance);
-                    union.AddValidator(StringValidator.Instance);
-                    union.AddValidator<EnumValue<ConnectorPointValues>>(EnumValidator.Instance);
-                });
+                union.AddValidator<EnumValue<HorizontalAlignmentValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<VerticalAlignmentValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<ChildDirectionValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<ChildAlignmentValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<SecondaryChildAlignmentValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<LinearDirectionValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<SecondaryLinearDirectionValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<StartingElementValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<BendPointValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<ConnectorRoutingValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<ArrowheadStyleValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<ConnectorDimensionValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<RotationPathValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<CenterShapeMappingValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<NodeHorizontalAlignmentValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<NodeVerticalAlignmentValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<FallbackDimensionValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<TextDirectionValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<PyramidAccentPositionValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<PyramidAccentTextMarginValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<TextBlockDirectionValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<TextAnchorHorizontalValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<TextAnchorVerticalValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<TextAlignmentValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<AutoTextRotationValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<GrowDirectionValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<FlowDirectionValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<ContinueDirectionValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<BreakpointValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<OffsetValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<HierarchyAlignmentValues>>(EnumValidator.Instance);
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+                union.AddValidator<DoubleValue>(NumberValidator.Instance);
+                union.AddValidator<BooleanValue>(NumberValidator.Instance);
+                union.AddValidator(StringValidator.Instance);
+                union.AddValidator<EnumValue<ConnectorPointValues>>(EnumValidator.Instance);
             });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Parameter>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:alg.</summary>
+/// <summary>The dgm:alg element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -2317,37 +1621,21 @@ public partial class Parameter : OpenXmlLeafElement
 /// </remarks>
 public partial class Algorithm : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "alg"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Algorithm"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "alg"), new(Ns.dgm, "CT_Algorithm"));
 
-    public Algorithm()
-    {
-    }
+    public Algorithm() { }
 
-    public Algorithm(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Algorithm(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Algorithm(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Algorithm(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Algorithm(string outerXml) : base(outerXml)
-    {
-    }
+    public Algorithm(string outerXml) : base(outerXml) { }
 
     /// <summary>Algorithm Type</summary>
-    public EnumValue<AlgorithmValues>? Type
-    {
-        get => GetAttribute<EnumValue<AlgorithmValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<AlgorithmValues>? Type { get => GetAttribute<EnumValue<AlgorithmValues>>(); set => SetAttribute(value); }
 
     /// <summary>Revision Number. Represents rev in the schema</summary>
-    public UInt32Value? Revision
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Revision { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2355,100 +1643,60 @@ public partial class Algorithm : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddChild(Parameter.ElementType, static () => new Parameter());
-        builder.AddElement<Algorithm>()
-            .AddAttribute("type", _ => _.Type, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("rev", _ => _.Revision);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<EnumValue<AlgorithmValues>>("type", nameof(Type), _ =>
         {
-            new ElementParticle(Parameter.ElementType, 0, 0),
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<UInt32Value>("rev", nameof(Revision));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Parameter.ElementType, 0, 0),
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Algorithm>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:shape.</summary>
+/// <summary>The dgm:shape element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AdjustList" /> <c>&lt;dgm:adjLst></c></item>
+///   <item><see cref="Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Drawing.Diagrams.AdjustList" /> <c>&lt;dgm:adjLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Shape : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "shape"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Shape"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "shape"), new(Ns.dgm, "CT_Shape"));
 
-    public Shape()
-    {
-    }
+    public Shape() { }
 
-    public Shape(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Shape(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Shape(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Shape(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Shape(string outerXml) : base(outerXml)
-    {
-    }
+    public Shape(string outerXml) : base(outerXml) { }
 
     /// <summary>Represents rot in the schema</summary>
-    public DoubleValue? Rotation
-    {
-        get => GetAttribute<DoubleValue>();
-        set => SetAttribute(value);
-    }
+    public DoubleValue? Rotation { get => GetAttribute<DoubleValue>(); set => SetAttribute(value); }
 
     /// <summary>Shape Type</summary>
-    public StringValue? Type
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Type { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relationship to Image Part. Represents r:blip in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Blip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relationship to Image Part. Represents r:blip in the schema</summary>
+    public StringValue? Blip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents zOrderOff in the schema</summary>
-    public Int32Value? ZOrderOffset
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? ZOrderOffset { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents hideGeom in the schema</summary>
-    public BooleanValue? HideGeometry
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? HideGeometry { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Prevent Text Editing. Represents lkTxEntry in the schema</summary>
-    public BooleanValue? LockedText
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? LockedText { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Image Placeholder. Represents blipPhldr in the schema</summary>
-    public BooleanValue? BlipPlaceholder
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? BlipPlaceholder { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2456,147 +1704,95 @@ public partial class Shape : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddChild(AdjustList.ElementType, static () => new AdjustList());
-        builder.AddElement<Shape>()
-            .AddAttribute("rot", _ => _.Rotation)
-            .AddAttribute("type", _ => _.Type, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<EnumValue<OfficeOpenXml.Drawing.ShapeTypeValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<OutputShapeValues>>(EnumValidator.Instance);
-                });
-            })
-            .AddAttribute("r:blip", _ => _.Blip)
-            .AddAttribute("zOrderOff", _ => _.ZOrderOffset)
-            .AddAttribute("hideGeom", _ => _.HideGeometry)
-            .AddAttribute("lkTxEntry", _ => _.LockedText)
-            .AddAttribute("blipPhldr", _ => _.BlipPlaceholder);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<DoubleValue>("rot", nameof(Rotation));
+        builder.AddAttribute<StringValue>("type", nameof(Type), _ =>
         {
-            new ElementParticle(AdjustList.ElementType, 0, 1),
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+            _.AddUnion(union =>
+            {
+                union.AddValidator<EnumValue<OfficeOpenXml.Drawing.ShapeTypeValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<OutputShapeValues>>(EnumValidator.Instance);
+            });
+        });
+        builder.AddAttribute<StringValue>("r:blip", nameof(Blip));
+        builder.AddAttribute<Int32Value>("zOrderOff", nameof(ZOrderOffset));
+        builder.AddAttribute<BooleanValue>("hideGeom", nameof(HideGeometry));
+        builder.AddAttribute<BooleanValue>("lkTxEntry", nameof(LockedText));
+        builder.AddAttribute<BooleanValue>("blipPhldr", nameof(BlipPlaceholder));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(AdjustList.ElementType, 0, 1),
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
         builder.AddConstraint(new RelationshipTypeConstraint(builder.CreateQName("dgm:blip"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"));
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:blip")));
     }
 
-    /// <summary>Represents dgm:adjLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public AdjustList? AdjustList
-    {
-        get => GetElement(AdjustList.ElementType) as AdjustList;
-        set => SetElement(value, AdjustList.ElementType);
-    }
+    /// <summary>Represents dgm:adjLst</summary>
+    public AdjustList? AdjustList { get => GetElement(AdjustList.ElementType) as AdjustList; set => SetElement(value, AdjustList.ElementType); }
 
-    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents dgm:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shape>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:presOf.</summary>
+/// <summary>The dgm:presOf element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class PresentationOf : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "presOf"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_PresentationOf"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "presOf"), new(Ns.dgm, "CT_PresentationOf"));
 
-    public PresentationOf()
-    {
-    }
+    public PresentationOf() { }
 
-    public PresentationOf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PresentationOf(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PresentationOf(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PresentationOf(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PresentationOf(string outerXml) : base(outerXml)
-    {
-    }
+    public PresentationOf(string outerXml) : base(outerXml) { }
 
-    public ListValue<EnumValue<AxisValues>>? Axis
-    {
-        get => GetAttribute<ListValue<EnumValue<AxisValues>>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<EnumValue<AxisValues>>? Axis { get => GetAttribute<ListValue<EnumValue<AxisValues>>>(); set => SetAttribute(value); }
 
     /// <summary>Data Point Type. Represents ptType in the schema</summary>
-    public ListValue<EnumValue<ElementValues>>? PointType
-    {
-        get => GetAttribute<ListValue<EnumValue<ElementValues>>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<EnumValue<ElementValues>>? PointType { get => GetAttribute<ListValue<EnumValue<ElementValues>>>(); set => SetAttribute(value); }
 
     /// <summary>Hide Last Transition</summary>
-    public ListValue<BooleanValue>? HideLastTrans
-    {
-        get => GetAttribute<ListValue<BooleanValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<BooleanValue>? HideLastTrans { get => GetAttribute<ListValue<BooleanValue>>(); set => SetAttribute(value); }
 
     /// <summary>Represents st in the schema</summary>
-    public ListValue<Int32Value>? Start
-    {
-        get => GetAttribute<ListValue<Int32Value>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<Int32Value>? Start { get => GetAttribute<ListValue<Int32Value>>(); set => SetAttribute(value); }
 
     /// <summary>Represents cnt in the schema</summary>
-    public ListValue<UInt32Value>? Count
-    {
-        get => GetAttribute<ListValue<UInt32Value>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<UInt32Value>? Count { get => GetAttribute<ListValue<UInt32Value>>(); set => SetAttribute(value); }
 
-    public ListValue<Int32Value>? Step
-    {
-        get => GetAttribute<ListValue<Int32Value>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<Int32Value>? Step { get => GetAttribute<ListValue<Int32Value>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
-        builder.AddElement<PresentationOf>()
-            .AddAttribute("axis", _ => _.Axis)
-            .AddAttribute("ptType", _ => _.PointType)
-            .AddAttribute("hideLastTrans", _ => _.HideLastTrans)
-            .AddAttribute("st", _ => _.Start)
-            .AddAttribute("cnt", _ => _.Count)
-            .AddAttribute("step", _ => _.Step);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<ListValue<EnumValue<AxisValues>>>("axis", nameof(Axis));
+        builder.AddAttribute<ListValue<EnumValue<ElementValues>>>("ptType", nameof(PointType));
+        builder.AddAttribute<ListValue<BooleanValue>>("hideLastTrans", nameof(HideLastTrans));
+        builder.AddAttribute<ListValue<Int32Value>>("st", nameof(Start));
+        builder.AddAttribute<ListValue<UInt32Value>>("cnt", nameof(Count));
+        builder.AddAttribute<ListValue<Int32Value>>("step", nameof(Step));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents dgm:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PresentationOf>(deep);
 }
 
 /// <summary>
 /// <para>Constraint List.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:constrLst.</para>
+/// <para>The dgm:constrLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -2606,40 +1802,29 @@ public partial class PresentationOf : OpenXmlCompositeElement
 /// </remarks>
 public partial class Constraints : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "constrLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Constraints"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "constrLst"), new(Ns.dgm, "CT_Constraints"));
 
-    public Constraints()
-    {
-    }
+    public Constraints() { }
 
-    public Constraints(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Constraints(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Constraints(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Constraints(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Constraints(string outerXml) : base(outerXml)
-    {
-    }
+    public Constraints(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Constraint.ElementType, static () => new Constraint());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Constraint.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Constraint.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Constraints>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:ruleLst.</summary>
+/// <summary>The dgm:ruleLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -2648,186 +1833,145 @@ public partial class Constraints : OpenXmlCompositeElement
 /// </remarks>
 public partial class RuleList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "ruleLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Rules"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "ruleLst"), new(Ns.dgm, "CT_Rules"));
 
-    public RuleList()
-    {
-    }
+    public RuleList() { }
 
-    public RuleList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RuleList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RuleList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RuleList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RuleList(string outerXml) : base(outerXml)
-    {
-    }
+    public RuleList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Rule.ElementType, static () => new Rule());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Rule.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Rule.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RuleList>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:varLst.</summary>
+/// <summary>The dgm:varLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AnimationLevel" /> <c>&lt;dgm:animLvl></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne" /> <c>&lt;dgm:animOne></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.BulletEnabled" /> <c>&lt;dgm:bulletEnabled></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.MaxNumberOfChildren" /> <c>&lt;dgm:chMax></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PreferredNumberOfChildren" /> <c>&lt;dgm:chPref></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Direction" /> <c>&lt;dgm:dir></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.HierarchyBranch" /> <c>&lt;dgm:hierBranch></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.OrganizationChart" /> <c>&lt;dgm:orgChart></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ResizeHandles" /> <c>&lt;dgm:resizeHandles></c></item>
+///   <item><see cref="Drawing.Diagrams.AnimationLevel" /> <c>&lt;dgm:animLvl></c></item>
+///   <item><see cref="Drawing.Diagrams.AnimateOneByOne" /> <c>&lt;dgm:animOne></c></item>
+///   <item><see cref="Drawing.Diagrams.BulletEnabled" /> <c>&lt;dgm:bulletEnabled></c></item>
+///   <item><see cref="Drawing.Diagrams.MaxNumberOfChildren" /> <c>&lt;dgm:chMax></c></item>
+///   <item><see cref="Drawing.Diagrams.PreferredNumberOfChildren" /> <c>&lt;dgm:chPref></c></item>
+///   <item><see cref="Drawing.Diagrams.Direction" /> <c>&lt;dgm:dir></c></item>
+///   <item><see cref="Drawing.Diagrams.HierarchyBranch" /> <c>&lt;dgm:hierBranch></c></item>
+///   <item><see cref="Drawing.Diagrams.OrganizationChart" /> <c>&lt;dgm:orgChart></c></item>
+///   <item><see cref="Drawing.Diagrams.ResizeHandles" /> <c>&lt;dgm:resizeHandles></c></item>
 /// </list>
 /// </remarks>
 public partial class VariableList : LayoutVariablePropertySetType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "varLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_LayoutVariablePropertySet"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "varLst"), new(Ns.dgm, "CT_LayoutVariablePropertySet"));
 
-    public VariableList()
-    {
-    }
+    public VariableList() { }
 
-    public VariableList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public VariableList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public VariableList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public VariableList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public VariableList(string outerXml) : base(outerXml)
-    {
-    }
+    public VariableList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OrganizationChart.ElementType, 0, 1),
-            new ElementParticle(MaxNumberOfChildren.ElementType, 0, 1),
-            new ElementParticle(PreferredNumberOfChildren.ElementType, 0, 1),
-            new ElementParticle(BulletEnabled.ElementType, 0, 1),
-            new ElementParticle(Direction.ElementType, 0, 1),
-            new ElementParticle(HierarchyBranch.ElementType, 0, 1),
-            new ElementParticle(AnimateOneByOne.ElementType, 0, 1),
-            new ElementParticle(AnimationLevel.ElementType, 0, 1),
-            new ElementParticle(ResizeHandles.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OrganizationChart.ElementType, 0, 1),
+            Particle.Element(MaxNumberOfChildren.ElementType, 0, 1),
+            Particle.Element(PreferredNumberOfChildren.ElementType, 0, 1),
+            Particle.Element(BulletEnabled.ElementType, 0, 1),
+            Particle.Element(Direction.ElementType, 0, 1),
+            Particle.Element(HierarchyBranch.ElementType, 0, 1),
+            Particle.Element(AnimateOneByOne.ElementType, 0, 1),
+            Particle.Element(AnimationLevel.ElementType, 0, 1),
+            Particle.Element(ResizeHandles.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VariableList>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:presLayoutVars.</summary>
+/// <summary>The dgm:presLayoutVars element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AnimationLevel" /> <c>&lt;dgm:animLvl></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne" /> <c>&lt;dgm:animOne></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.BulletEnabled" /> <c>&lt;dgm:bulletEnabled></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.MaxNumberOfChildren" /> <c>&lt;dgm:chMax></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PreferredNumberOfChildren" /> <c>&lt;dgm:chPref></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Direction" /> <c>&lt;dgm:dir></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.HierarchyBranch" /> <c>&lt;dgm:hierBranch></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.OrganizationChart" /> <c>&lt;dgm:orgChart></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ResizeHandles" /> <c>&lt;dgm:resizeHandles></c></item>
+///   <item><see cref="Drawing.Diagrams.AnimationLevel" /> <c>&lt;dgm:animLvl></c></item>
+///   <item><see cref="Drawing.Diagrams.AnimateOneByOne" /> <c>&lt;dgm:animOne></c></item>
+///   <item><see cref="Drawing.Diagrams.BulletEnabled" /> <c>&lt;dgm:bulletEnabled></c></item>
+///   <item><see cref="Drawing.Diagrams.MaxNumberOfChildren" /> <c>&lt;dgm:chMax></c></item>
+///   <item><see cref="Drawing.Diagrams.PreferredNumberOfChildren" /> <c>&lt;dgm:chPref></c></item>
+///   <item><see cref="Drawing.Diagrams.Direction" /> <c>&lt;dgm:dir></c></item>
+///   <item><see cref="Drawing.Diagrams.HierarchyBranch" /> <c>&lt;dgm:hierBranch></c></item>
+///   <item><see cref="Drawing.Diagrams.OrganizationChart" /> <c>&lt;dgm:orgChart></c></item>
+///   <item><see cref="Drawing.Diagrams.ResizeHandles" /> <c>&lt;dgm:resizeHandles></c></item>
 /// </list>
 /// </remarks>
 public partial class PresentationLayoutVariables : LayoutVariablePropertySetType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "presLayoutVars"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_LayoutVariablePropertySet"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "presLayoutVars"), new(Ns.dgm, "CT_LayoutVariablePropertySet"));
 
-    public PresentationLayoutVariables()
-    {
-    }
+    public PresentationLayoutVariables() { }
 
-    public PresentationLayoutVariables(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PresentationLayoutVariables(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PresentationLayoutVariables(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PresentationLayoutVariables(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PresentationLayoutVariables(string outerXml) : base(outerXml)
-    {
-    }
+    public PresentationLayoutVariables(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OrganizationChart.ElementType, 0, 1),
-            new ElementParticle(MaxNumberOfChildren.ElementType, 0, 1),
-            new ElementParticle(PreferredNumberOfChildren.ElementType, 0, 1),
-            new ElementParticle(BulletEnabled.ElementType, 0, 1),
-            new ElementParticle(Direction.ElementType, 0, 1),
-            new ElementParticle(HierarchyBranch.ElementType, 0, 1),
-            new ElementParticle(AnimateOneByOne.ElementType, 0, 1),
-            new ElementParticle(AnimationLevel.ElementType, 0, 1),
-            new ElementParticle(ResizeHandles.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OrganizationChart.ElementType, 0, 1),
+            Particle.Element(MaxNumberOfChildren.ElementType, 0, 1),
+            Particle.Element(PreferredNumberOfChildren.ElementType, 0, 1),
+            Particle.Element(BulletEnabled.ElementType, 0, 1),
+            Particle.Element(Direction.ElementType, 0, 1),
+            Particle.Element(HierarchyBranch.ElementType, 0, 1),
+            Particle.Element(AnimateOneByOne.ElementType, 0, 1),
+            Particle.Element(AnimationLevel.ElementType, 0, 1),
+            Particle.Element(ResizeHandles.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PresentationLayoutVariables>(deep);
 }
 
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AnimationLevel" /> <c>&lt;dgm:animLvl></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.AnimateOneByOne" /> <c>&lt;dgm:animOne></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.BulletEnabled" /> <c>&lt;dgm:bulletEnabled></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.MaxNumberOfChildren" /> <c>&lt;dgm:chMax></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PreferredNumberOfChildren" /> <c>&lt;dgm:chPref></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Direction" /> <c>&lt;dgm:dir></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.HierarchyBranch" /> <c>&lt;dgm:hierBranch></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.OrganizationChart" /> <c>&lt;dgm:orgChart></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ResizeHandles" /> <c>&lt;dgm:resizeHandles></c></item>
+///   <item><see cref="Drawing.Diagrams.AnimationLevel" /> <c>&lt;dgm:animLvl></c></item>
+///   <item><see cref="Drawing.Diagrams.AnimateOneByOne" /> <c>&lt;dgm:animOne></c></item>
+///   <item><see cref="Drawing.Diagrams.BulletEnabled" /> <c>&lt;dgm:bulletEnabled></c></item>
+///   <item><see cref="Drawing.Diagrams.MaxNumberOfChildren" /> <c>&lt;dgm:chMax></c></item>
+///   <item><see cref="Drawing.Diagrams.PreferredNumberOfChildren" /> <c>&lt;dgm:chPref></c></item>
+///   <item><see cref="Drawing.Diagrams.Direction" /> <c>&lt;dgm:dir></c></item>
+///   <item><see cref="Drawing.Diagrams.HierarchyBranch" /> <c>&lt;dgm:hierBranch></c></item>
+///   <item><see cref="Drawing.Diagrams.OrganizationChart" /> <c>&lt;dgm:orgChart></c></item>
+///   <item><see cref="Drawing.Diagrams.ResizeHandles" /> <c>&lt;dgm:resizeHandles></c></item>
 /// </list>
 /// </remarks>
 public abstract partial class LayoutVariablePropertySetType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_LayoutVariablePropertySet"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.dgm, "CT_LayoutVariablePropertySet"));
 
-    protected LayoutVariablePropertySetType()
-    {
-    }
+    protected LayoutVariablePropertySetType() { }
 
-    protected LayoutVariablePropertySetType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    protected LayoutVariablePropertySetType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    protected LayoutVariablePropertySetType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    protected LayoutVariablePropertySetType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    protected LayoutVariablePropertySetType(string outerXml) : base(outerXml)
-    {
-    }
+    protected LayoutVariablePropertySetType(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2843,71 +1987,35 @@ public abstract partial class LayoutVariablePropertySetType : OpenXmlCompositeEl
         builder.AddChild(ResizeHandles.ElementType, static () => new ResizeHandles());
     }
 
-    /// <summary>Represents dgm:orgChart. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public OrganizationChart? OrganizationChart
-    {
-        get => GetElement(OrganizationChart.ElementType) as OrganizationChart;
-        set => SetElement(value, OrganizationChart.ElementType);
-    }
+    /// <summary>Represents dgm:orgChart</summary>
+    public OrganizationChart? OrganizationChart { get => GetElement(OrganizationChart.ElementType) as OrganizationChart; set => SetElement(value, OrganizationChart.ElementType); }
 
-    /// <summary>Represents dgm:chMax. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public MaxNumberOfChildren? MaxNumberOfChildren
-    {
-        get => GetElement(MaxNumberOfChildren.ElementType) as MaxNumberOfChildren;
-        set => SetElement(value, MaxNumberOfChildren.ElementType);
-    }
+    /// <summary>Represents dgm:chMax</summary>
+    public MaxNumberOfChildren? MaxNumberOfChildren { get => GetElement(MaxNumberOfChildren.ElementType) as MaxNumberOfChildren; set => SetElement(value, MaxNumberOfChildren.ElementType); }
 
-    /// <summary>Represents dgm:chPref. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public PreferredNumberOfChildren? PreferredNumberOfChildren
-    {
-        get => GetElement(PreferredNumberOfChildren.ElementType) as PreferredNumberOfChildren;
-        set => SetElement(value, PreferredNumberOfChildren.ElementType);
-    }
+    /// <summary>Represents dgm:chPref</summary>
+    public PreferredNumberOfChildren? PreferredNumberOfChildren { get => GetElement(PreferredNumberOfChildren.ElementType) as PreferredNumberOfChildren; set => SetElement(value, PreferredNumberOfChildren.ElementType); }
 
-    /// <summary>Represents dgm:bulletEnabled. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public BulletEnabled? BulletEnabled
-    {
-        get => GetElement(BulletEnabled.ElementType) as BulletEnabled;
-        set => SetElement(value, BulletEnabled.ElementType);
-    }
+    /// <summary>Represents dgm:bulletEnabled</summary>
+    public BulletEnabled? BulletEnabled { get => GetElement(BulletEnabled.ElementType) as BulletEnabled; set => SetElement(value, BulletEnabled.ElementType); }
 
-    /// <summary>Represents dgm:dir. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public Direction? Direction
-    {
-        get => GetElement(Direction.ElementType) as Direction;
-        set => SetElement(value, Direction.ElementType);
-    }
+    /// <summary>Represents dgm:dir</summary>
+    public Direction? Direction { get => GetElement(Direction.ElementType) as Direction; set => SetElement(value, Direction.ElementType); }
 
-    /// <summary>Represents dgm:hierBranch. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public HierarchyBranch? HierarchyBranch
-    {
-        get => GetElement(HierarchyBranch.ElementType) as HierarchyBranch;
-        set => SetElement(value, HierarchyBranch.ElementType);
-    }
+    /// <summary>Represents dgm:hierBranch</summary>
+    public HierarchyBranch? HierarchyBranch { get => GetElement(HierarchyBranch.ElementType) as HierarchyBranch; set => SetElement(value, HierarchyBranch.ElementType); }
 
-    /// <summary>Represents dgm:animOne. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public AnimateOneByOne? AnimateOneByOne
-    {
-        get => GetElement(AnimateOneByOne.ElementType) as AnimateOneByOne;
-        set => SetElement(value, AnimateOneByOne.ElementType);
-    }
+    /// <summary>Represents dgm:animOne</summary>
+    public AnimateOneByOne? AnimateOneByOne { get => GetElement(AnimateOneByOne.ElementType) as AnimateOneByOne; set => SetElement(value, AnimateOneByOne.ElementType); }
 
-    /// <summary>Represents dgm:animLvl. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public AnimationLevel? AnimationLevel
-    {
-        get => GetElement(AnimationLevel.ElementType) as AnimationLevel;
-        set => SetElement(value, AnimationLevel.ElementType);
-    }
+    /// <summary>Represents dgm:animLvl</summary>
+    public AnimationLevel? AnimationLevel { get => GetElement(AnimationLevel.ElementType) as AnimationLevel; set => SetElement(value, AnimationLevel.ElementType); }
 
-    /// <summary>Represents dgm:resizeHandles. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public ResizeHandles? ResizeHandles
-    {
-        get => GetElement(ResizeHandles.ElementType) as ResizeHandles;
-        set => SetElement(value, ResizeHandles.ElementType);
-    }
+    /// <summary>Represents dgm:resizeHandles</summary>
+    public ResizeHandles? ResizeHandles { get => GetElement(ResizeHandles.ElementType) as ResizeHandles; set => SetElement(value, ResizeHandles.ElementType); }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:forEach.</summary>
+/// <summary>The dgm:forEach element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -2924,76 +2032,36 @@ public abstract partial class LayoutVariablePropertySetType : OpenXmlCompositeEl
 /// </remarks>
 public partial class ForEach : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "forEach"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ForEach"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "forEach"), new(Ns.dgm, "CT_ForEach"));
 
-    public ForEach()
-    {
-    }
+    public ForEach() { }
 
-    public ForEach(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ForEach(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ForEach(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ForEach(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ForEach(string outerXml) : base(outerXml)
-    {
-    }
+    public ForEach(string outerXml) : base(outerXml) { }
 
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents ref in the schema</summary>
-    public StringValue? Reference
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Reference { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public ListValue<EnumValue<AxisValues>>? Axis
-    {
-        get => GetAttribute<ListValue<EnumValue<AxisValues>>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<EnumValue<AxisValues>>? Axis { get => GetAttribute<ListValue<EnumValue<AxisValues>>>(); set => SetAttribute(value); }
 
     /// <summary>Data Point Type. Represents ptType in the schema</summary>
-    public ListValue<EnumValue<ElementValues>>? PointType
-    {
-        get => GetAttribute<ListValue<EnumValue<ElementValues>>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<EnumValue<ElementValues>>? PointType { get => GetAttribute<ListValue<EnumValue<ElementValues>>>(); set => SetAttribute(value); }
 
     /// <summary>Hide Last Transition</summary>
-    public ListValue<BooleanValue>? HideLastTrans
-    {
-        get => GetAttribute<ListValue<BooleanValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<BooleanValue>? HideLastTrans { get => GetAttribute<ListValue<BooleanValue>>(); set => SetAttribute(value); }
 
     /// <summary>Represents st in the schema</summary>
-    public ListValue<Int32Value>? Start
-    {
-        get => GetAttribute<ListValue<Int32Value>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<Int32Value>? Start { get => GetAttribute<ListValue<Int32Value>>(); set => SetAttribute(value); }
 
     /// <summary>Represents cnt in the schema</summary>
-    public ListValue<UInt32Value>? Count
-    {
-        get => GetAttribute<ListValue<UInt32Value>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<UInt32Value>? Count { get => GetAttribute<ListValue<UInt32Value>>(); set => SetAttribute(value); }
 
-    public ListValue<Int32Value>? Step
-    {
-        get => GetAttribute<ListValue<Int32Value>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<Int32Value>? Step { get => GetAttribute<ListValue<Int32Value>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3008,35 +2076,31 @@ public partial class ForEach : OpenXmlCompositeElement
         builder.AddChild(PresentationOf.ElementType, static () => new PresentationOf());
         builder.AddChild(RuleList.ElementType, static () => new RuleList());
         builder.AddChild(Shape.ElementType, static () => new Shape());
-        builder.AddElement<ForEach>()
-            .AddAttribute("name", _ => _.Name)
-            .AddAttribute("ref", _ => _.Reference)
-            .AddAttribute("axis", _ => _.Axis)
-            .AddAttribute("ptType", _ => _.PointType)
-            .AddAttribute("hideLastTrans", _ => _.HideLastTrans)
-            .AddAttribute("st", _ => _.Start)
-            .AddAttribute("cnt", _ => _.Count)
-            .AddAttribute("step", _ => _.Step);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
-        {
-            new ElementParticle(Algorithm.ElementType, 0, 1),
-            new ElementParticle(Shape.ElementType, 0, 1),
-            new ElementParticle(PresentationOf.ElementType, 0, 1),
-            new ElementParticle(Constraints.ElementType, 0, 1),
-            new ElementParticle(RuleList.ElementType, 0, 1),
-            new ElementParticle(ForEach.ElementType, 1, 1),
-            new ElementParticle(LayoutNode.ElementType, 1, 1),
-            new ElementParticle(Choose.ElementType, 1, 1),
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("name", nameof(Name));
+        builder.AddAttribute<StringValue>("ref", nameof(Reference));
+        builder.AddAttribute<ListValue<EnumValue<AxisValues>>>("axis", nameof(Axis));
+        builder.AddAttribute<ListValue<EnumValue<ElementValues>>>("ptType", nameof(PointType));
+        builder.AddAttribute<ListValue<BooleanValue>>("hideLastTrans", nameof(HideLastTrans));
+        builder.AddAttribute<ListValue<Int32Value>>("st", nameof(Start));
+        builder.AddAttribute<ListValue<UInt32Value>>("cnt", nameof(Count));
+        builder.AddAttribute<ListValue<Int32Value>>("step", nameof(Step));
+        builder.Particle = Particle.Choice(0, 0, [
+            Particle.Element(Algorithm.ElementType, 0, 1),
+            Particle.Element(Shape.ElementType, 0, 1),
+            Particle.Element(PresentationOf.ElementType, 0, 1),
+            Particle.Element(Constraints.ElementType, 0, 1),
+            Particle.Element(RuleList.ElementType, 0, 1),
+            Particle.Element(ForEach.ElementType),
+            Particle.Element(LayoutNode.ElementType),
+            Particle.Element(Choose.ElementType),
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:name"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ForEach>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:layoutNode.</summary>
+/// <summary>The dgm:layoutNode element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -3054,49 +2118,25 @@ public partial class ForEach : OpenXmlCompositeElement
 /// </remarks>
 public partial class LayoutNode : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "layoutNode"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_LayoutNode"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "layoutNode"), new(Ns.dgm, "CT_LayoutNode"));
 
-    public LayoutNode()
-    {
-    }
+    public LayoutNode() { }
 
-    public LayoutNode(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LayoutNode(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LayoutNode(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LayoutNode(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LayoutNode(string outerXml) : base(outerXml)
-    {
-    }
+    public LayoutNode(string outerXml) : base(outerXml) { }
 
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents styleLbl in the schema</summary>
-    public StringValue? StyleLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StyleLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents chOrder in the schema</summary>
-    public EnumValue<ChildOrderValues>? ChildOrder
-    {
-        get => GetAttribute<EnumValue<ChildOrderValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ChildOrderValues>? ChildOrder { get => GetAttribute<EnumValue<ChildOrderValues>>(); set => SetAttribute(value); }
 
-    public StringValue? MoveWith
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MoveWith { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3112,34 +2152,30 @@ public partial class LayoutNode : OpenXmlCompositeElement
         builder.AddChild(PresentationOf.ElementType, static () => new PresentationOf());
         builder.AddChild(RuleList.ElementType, static () => new RuleList());
         builder.AddChild(Shape.ElementType, static () => new Shape());
-        builder.AddElement<LayoutNode>()
-            .AddAttribute("name", _ => _.Name)
-            .AddAttribute("styleLbl", _ => _.StyleLabel)
-            .AddAttribute("chOrder", _ => _.ChildOrder, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("moveWith", _ => _.MoveWith);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
-        {
-            new ElementParticle(Algorithm.ElementType, 0, 1),
-            new ElementParticle(Shape.ElementType, 0, 1),
-            new ElementParticle(PresentationOf.ElementType, 0, 1),
-            new ElementParticle(Constraints.ElementType, 0, 1),
-            new ElementParticle(RuleList.ElementType, 0, 1),
-            new ElementParticle(VariableList.ElementType, 0, 1),
-            new ElementParticle(ForEach.ElementType, 1, 1),
-            new ElementParticle(LayoutNode.ElementType, 1, 1),
-            new ElementParticle(Choose.ElementType, 1, 1),
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("name", nameof(Name));
+        builder.AddAttribute<StringValue>("styleLbl", nameof(StyleLabel));
+        builder.AddAttribute<EnumValue<ChildOrderValues>>("chOrder", nameof(ChildOrder), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<StringValue>("moveWith", nameof(MoveWith));
+        builder.Particle = Particle.Choice(0, 0, [
+            Particle.Element(Algorithm.ElementType, 0, 1),
+            Particle.Element(Shape.ElementType, 0, 1),
+            Particle.Element(PresentationOf.ElementType, 0, 1),
+            Particle.Element(Constraints.ElementType, 0, 1),
+            Particle.Element(RuleList.ElementType, 0, 1),
+            Particle.Element(VariableList.ElementType, 0, 1),
+            Particle.Element(ForEach.ElementType),
+            Particle.Element(LayoutNode.ElementType),
+            Particle.Element(Choose.ElementType),
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:name"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LayoutNode>(deep);
 }
 
 /// <summary>
 /// <para>Choose Element.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:choose.</para>
+/// <para>The dgm:choose element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -3150,29 +2186,17 @@ public partial class LayoutNode : OpenXmlCompositeElement
 /// </remarks>
 public partial class Choose : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "choose"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Choose"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "choose"), new(Ns.dgm, "CT_Choose"));
 
-    public Choose()
-    {
-    }
+    public Choose() { }
 
-    public Choose(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Choose(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Choose(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Choose(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Choose(string outerXml) : base(outerXml)
-    {
-    }
+    public Choose(string outerXml) : base(outerXml) { }
 
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3180,23 +2204,19 @@ public partial class Choose : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(DiagramChooseElse.ElementType, static () => new DiagramChooseElse());
         builder.AddChild(DiagramChooseIf.ElementType, static () => new DiagramChooseIf());
-        builder.AddElement<Choose>()
-            .AddAttribute("name", _ => _.Name);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(DiagramChooseIf.ElementType, 1, 0),
-            new ElementParticle(DiagramChooseElse.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("name", nameof(Name));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(DiagramChooseIf.ElementType, 1, 0),
+            Particle.Element(DiagramChooseElse.ElementType, 0, 1)]);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:name"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Choose>(deep);
 }
 
 /// <summary>
 /// <para>If.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:if.</para>
+/// <para>The dgm:if element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -3214,97 +2234,45 @@ public partial class Choose : OpenXmlCompositeElement
 /// </remarks>
 public partial class DiagramChooseIf : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "if"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_When"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "if"), new(Ns.dgm, "CT_When"));
 
-    public DiagramChooseIf()
-    {
-    }
+    public DiagramChooseIf() { }
 
-    public DiagramChooseIf(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DiagramChooseIf(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DiagramChooseIf(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DiagramChooseIf(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DiagramChooseIf(string outerXml) : base(outerXml)
-    {
-    }
+    public DiagramChooseIf(string outerXml) : base(outerXml) { }
 
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public ListValue<EnumValue<AxisValues>>? Axis
-    {
-        get => GetAttribute<ListValue<EnumValue<AxisValues>>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<EnumValue<AxisValues>>? Axis { get => GetAttribute<ListValue<EnumValue<AxisValues>>>(); set => SetAttribute(value); }
 
     /// <summary>Data Point Type. Represents ptType in the schema</summary>
-    public ListValue<EnumValue<ElementValues>>? PointType
-    {
-        get => GetAttribute<ListValue<EnumValue<ElementValues>>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<EnumValue<ElementValues>>? PointType { get => GetAttribute<ListValue<EnumValue<ElementValues>>>(); set => SetAttribute(value); }
 
     /// <summary>Hide Last Transition</summary>
-    public ListValue<BooleanValue>? HideLastTrans
-    {
-        get => GetAttribute<ListValue<BooleanValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<BooleanValue>? HideLastTrans { get => GetAttribute<ListValue<BooleanValue>>(); set => SetAttribute(value); }
 
     /// <summary>Represents st in the schema</summary>
-    public ListValue<Int32Value>? Start
-    {
-        get => GetAttribute<ListValue<Int32Value>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<Int32Value>? Start { get => GetAttribute<ListValue<Int32Value>>(); set => SetAttribute(value); }
 
     /// <summary>Represents cnt in the schema</summary>
-    public ListValue<UInt32Value>? Count
-    {
-        get => GetAttribute<ListValue<UInt32Value>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<UInt32Value>? Count { get => GetAttribute<ListValue<UInt32Value>>(); set => SetAttribute(value); }
 
-    public ListValue<Int32Value>? Step
-    {
-        get => GetAttribute<ListValue<Int32Value>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<Int32Value>? Step { get => GetAttribute<ListValue<Int32Value>>(); set => SetAttribute(value); }
 
     /// <summary>Represents func in the schema</summary>
-    public EnumValue<FunctionValues>? Function
-    {
-        get => GetAttribute<EnumValue<FunctionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<FunctionValues>? Function { get => GetAttribute<EnumValue<FunctionValues>>(); set => SetAttribute(value); }
 
     /// <summary>Represents arg in the schema</summary>
-    public StringValue? Argument
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Argument { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents op in the schema</summary>
-    public EnumValue<FunctionOperatorValues>? Operator
-    {
-        get => GetAttribute<EnumValue<FunctionOperatorValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<FunctionOperatorValues>? Operator { get => GetAttribute<EnumValue<FunctionOperatorValues>>(); set => SetAttribute(value); }
 
     /// <summary>Value</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3319,67 +2287,63 @@ public partial class DiagramChooseIf : OpenXmlCompositeElement
         builder.AddChild(PresentationOf.ElementType, static () => new PresentationOf());
         builder.AddChild(RuleList.ElementType, static () => new RuleList());
         builder.AddChild(Shape.ElementType, static () => new Shape());
-        builder.AddElement<DiagramChooseIf>()
-            .AddAttribute("name", _ => _.Name)
-            .AddAttribute("axis", _ => _.Axis)
-            .AddAttribute("ptType", _ => _.PointType)
-            .AddAttribute("hideLastTrans", _ => _.HideLastTrans)
-            .AddAttribute("st", _ => _.Start)
-            .AddAttribute("cnt", _ => _.Count)
-            .AddAttribute("step", _ => _.Step)
-            .AddAttribute("func", _ => _.Function, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("arg", _ => _.Argument, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<EnumValue<VariableValues>>(EnumValidator.Instance);
-                });
-            })
-            .AddAttribute("op", _ => _.Operator, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("val", _ => _.Val, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                    union.AddValidator<BooleanValue>(NumberValidator.Instance);
-                    union.AddValidator<EnumValue<DirectionValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<HierarchyBranchStyleValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<AnimateOneByOneValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<AnimationLevelStringValues>>(EnumValidator.Instance);
-                    union.AddValidator<EnumValue<ResizeHandlesStringValues>>(EnumValidator.Instance);
-                });
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
+        builder.AddAttribute<StringValue>("name", nameof(Name));
+        builder.AddAttribute<ListValue<EnumValue<AxisValues>>>("axis", nameof(Axis));
+        builder.AddAttribute<ListValue<EnumValue<ElementValues>>>("ptType", nameof(PointType));
+        builder.AddAttribute<ListValue<BooleanValue>>("hideLastTrans", nameof(HideLastTrans));
+        builder.AddAttribute<ListValue<Int32Value>>("st", nameof(Start));
+        builder.AddAttribute<ListValue<UInt32Value>>("cnt", nameof(Count));
+        builder.AddAttribute<ListValue<Int32Value>>("step", nameof(Step));
+        builder.AddAttribute<EnumValue<FunctionValues>>("func", nameof(Function), _ =>
         {
-            new ElementParticle(Algorithm.ElementType, 0, 1),
-            new ElementParticle(Shape.ElementType, 0, 1),
-            new ElementParticle(PresentationOf.ElementType, 0, 1),
-            new ElementParticle(Constraints.ElementType, 0, 1),
-            new ElementParticle(RuleList.ElementType, 0, 1),
-            new ElementParticle(ForEach.ElementType, 1, 1),
-            new ElementParticle(LayoutNode.ElementType, 1, 1),
-            new ElementParticle(Choose.ElementType, 1, 1),
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<StringValue>("arg", nameof(Argument), _ =>
+        {
+            _.AddUnion(union =>
+            {
+                union.AddValidator<EnumValue<VariableValues>>(EnumValidator.Instance);
+            });
+        });
+        builder.AddAttribute<EnumValue<FunctionOperatorValues>>("op", nameof(Operator), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<StringValue>("val", nameof(Val), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddUnion(union =>
+            {
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+                union.AddValidator<BooleanValue>(NumberValidator.Instance);
+                union.AddValidator<EnumValue<DirectionValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<HierarchyBranchStyleValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<AnimateOneByOneValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<AnimationLevelStringValues>>(EnumValidator.Instance);
+                union.AddValidator<EnumValue<ResizeHandlesStringValues>>(EnumValidator.Instance);
+            });
+        });
+        builder.Particle = Particle.Choice(0, 0, [
+            Particle.Element(Algorithm.ElementType, 0, 1),
+            Particle.Element(Shape.ElementType, 0, 1),
+            Particle.Element(PresentationOf.ElementType, 0, 1),
+            Particle.Element(Constraints.ElementType, 0, 1),
+            Particle.Element(RuleList.ElementType, 0, 1),
+            Particle.Element(ForEach.ElementType),
+            Particle.Element(LayoutNode.ElementType),
+            Particle.Element(Choose.ElementType),
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:name"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DiagramChooseIf>(deep);
 }
 
 /// <summary>
 /// <para>Else.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:else.</para>
+/// <para>The dgm:else element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -3397,29 +2361,17 @@ public partial class DiagramChooseIf : OpenXmlCompositeElement
 /// </remarks>
 public partial class DiagramChooseElse : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "else"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Otherwise"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "else"), new(Ns.dgm, "CT_Otherwise"));
 
-    public DiagramChooseElse()
-    {
-    }
+    public DiagramChooseElse() { }
 
-    public DiagramChooseElse(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DiagramChooseElse(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DiagramChooseElse(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DiagramChooseElse(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DiagramChooseElse(string outerXml) : base(outerXml)
-    {
-    }
+    public DiagramChooseElse(string outerXml) : base(outerXml) { }
 
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3434,57 +2386,45 @@ public partial class DiagramChooseElse : OpenXmlCompositeElement
         builder.AddChild(PresentationOf.ElementType, static () => new PresentationOf());
         builder.AddChild(RuleList.ElementType, static () => new RuleList());
         builder.AddChild(Shape.ElementType, static () => new Shape());
-        builder.AddElement<DiagramChooseElse>()
-            .AddAttribute("name", _ => _.Name);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
-        {
-            new ElementParticle(Algorithm.ElementType, 0, 1),
-            new ElementParticle(Shape.ElementType, 0, 1),
-            new ElementParticle(PresentationOf.ElementType, 0, 1),
-            new ElementParticle(Constraints.ElementType, 0, 1),
-            new ElementParticle(RuleList.ElementType, 0, 1),
-            new ElementParticle(ForEach.ElementType, 1, 1),
-            new ElementParticle(LayoutNode.ElementType, 1, 1),
-            new ElementParticle(Choose.ElementType, 1, 1),
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("name", nameof(Name));
+        builder.Particle = Particle.Choice(0, 0, [
+            Particle.Element(Algorithm.ElementType, 0, 1),
+            Particle.Element(Shape.ElementType, 0, 1),
+            Particle.Element(PresentationOf.ElementType, 0, 1),
+            Particle.Element(Constraints.ElementType, 0, 1),
+            Particle.Element(RuleList.ElementType, 0, 1),
+            Particle.Element(ForEach.ElementType),
+            Particle.Element(LayoutNode.ElementType),
+            Particle.Element(Choose.ElementType),
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("dgm:name"), true, null));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DiagramChooseElse>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:dataModel.</summary>
+/// <summary>The dgm:dataModel element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Background" /> <c>&lt;dgm:bg></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DataModelExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Whole" /> <c>&lt;dgm:whole></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ConnectionList" /> <c>&lt;dgm:cxnLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PointList" /> <c>&lt;dgm:ptLst></c></item>
+///   <item><see cref="Drawing.Diagrams.Background" /> <c>&lt;dgm:bg></c></item>
+///   <item><see cref="Drawing.Diagrams.DataModelExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Drawing.Diagrams.Whole" /> <c>&lt;dgm:whole></c></item>
+///   <item><see cref="Drawing.Diagrams.ConnectionList" /> <c>&lt;dgm:cxnLst></c></item>
+///   <item><see cref="Drawing.Diagrams.PointList" /> <c>&lt;dgm:ptLst></c></item>
 /// </list>
 /// </remarks>
 public partial class DataModel : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "dataModel"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DataModel"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "dataModel"), new(Ns.dgm, "CT_DataModel"));
 
-    public DataModel()
-    {
-    }
+    public DataModel() { }
 
-    public DataModel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DataModel(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataModel(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DataModel(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataModel(string outerXml) : base(outerXml)
-    {
-    }
+    public DataModel(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3495,156 +2435,103 @@ public partial class DataModel : OpenXmlCompositeElement
         builder.AddChild(Whole.ElementType, static () => new Whole());
         builder.AddChild(ConnectionList.ElementType, static () => new ConnectionList());
         builder.AddChild(PointList.ElementType, static () => new PointList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(PointList.ElementType, 1, 1),
-            new ElementParticle(ConnectionList.ElementType, 0, 1),
-            new ElementParticle(Background.ElementType, 0, 1),
-            new ElementParticle(Whole.ElementType, 0, 1),
-            new ElementParticle(DataModelExtensionList.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(PointList.ElementType),
+            Particle.Element(ConnectionList.ElementType, 0, 1),
+            Particle.Element(Background.ElementType, 0, 1),
+            Particle.Element(Whole.ElementType, 0, 1),
+            Particle.Element(DataModelExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents dgm:ptLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public PointList? PointList
-    {
-        get => GetElement(PointList.ElementType) as PointList;
-        set => SetElement(value, PointList.ElementType);
-    }
+    /// <summary>Represents dgm:ptLst</summary>
+    public PointList? PointList { get => GetElement(PointList.ElementType) as PointList; set => SetElement(value, PointList.ElementType); }
 
-    /// <summary>Represents dgm:cxnLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public ConnectionList? ConnectionList
-    {
-        get => GetElement(ConnectionList.ElementType) as ConnectionList;
-        set => SetElement(value, ConnectionList.ElementType);
-    }
+    /// <summary>Represents dgm:cxnLst</summary>
+    public ConnectionList? ConnectionList { get => GetElement(ConnectionList.ElementType) as ConnectionList; set => SetElement(value, ConnectionList.ElementType); }
 
-    /// <summary>Represents dgm:bg. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public Background? Background
-    {
-        get => GetElement(Background.ElementType) as Background;
-        set => SetElement(value, Background.ElementType);
-    }
+    /// <summary>Represents dgm:bg</summary>
+    public Background? Background { get => GetElement(Background.ElementType) as Background; set => SetElement(value, Background.ElementType); }
 
-    /// <summary>Represents dgm:whole. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public Whole? Whole
-    {
-        get => GetElement(Whole.ElementType) as Whole;
-        set => SetElement(value, Whole.ElementType);
-    }
+    /// <summary>Represents dgm:whole</summary>
+    public Whole? Whole { get => GetElement(Whole.ElementType) as Whole; set => SetElement(value, Whole.ElementType); }
 
-    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public DataModelExtensionList? DataModelExtensionList
-    {
-        get => GetElement(DataModelExtensionList.ElementType) as DataModelExtensionList;
-        set => SetElement(value, DataModelExtensionList.ElementType);
-    }
+    /// <summary>Represents dgm:extLst</summary>
+    public DataModelExtensionList? DataModelExtensionList { get => GetElement(DataModelExtensionList.ElementType) as DataModelExtensionList; set => SetElement(value, DataModelExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataModel>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:cat.</summary>
+/// <summary>The dgm:cat element.</summary>
 public partial class Category : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cat"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Category"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "cat"), new(Ns.dgm, "CT_Category"));
 
     /// <summary>Category Type</summary>
-    public StringValue? Type
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Type { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents pri in the schema</summary>
-    public UInt32Value? Priority
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Priority { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Category>()
-            .AddAttribute("type", _ => _.Type, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("pri", _ => _.Priority, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("type", nameof(Type), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsUri = (true) });
+        });
+        builder.AddAttribute<UInt32Value>("pri", nameof(Priority), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Category>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:title.</summary>
+/// <summary>The dgm:title element.</summary>
 public partial class Title : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "title"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Name"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "title"), new(Ns.dgm, "CT_Name"));
 
     /// <summary>Represents lang in the schema</summary>
-    public StringValue? Language
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Language { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Value</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Title>()
-            .AddAttribute("lang", _ => _.Language)
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("lang", nameof(Language));
+        builder.AddAttribute<StringValue>("val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Title>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:desc.</summary>
+/// <summary>The dgm:desc element.</summary>
 public partial class Description : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "desc"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Description"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "desc"), new(Ns.dgm, "CT_Description"));
 
     /// <summary>Represents lang in the schema</summary>
-    public StringValue? Language
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Language { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Value</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Description>()
-            .AddAttribute("lang", _ => _.Language)
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("lang", nameof(Language));
+        builder.AddAttribute<StringValue>("val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Description>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:catLst.</summary>
+/// <summary>The dgm:catLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -3653,71 +2540,52 @@ public partial class Description : OpenXmlLeafElement
 /// </remarks>
 public partial class CategoryList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "catLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Categories"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "catLst"), new(Ns.dgm, "CT_Categories"));
 
-    public CategoryList()
-    {
-    }
+    public CategoryList() { }
 
-    public CategoryList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CategoryList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CategoryList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CategoryList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CategoryList(string outerXml) : base(outerXml)
-    {
-    }
+    public CategoryList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Category.ElementType, static () => new Category());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Category.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Category.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CategoryList>(deep);
 }
 
 /// <summary>
 /// <para>Shape Style.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:style.</para>
+/// <para>The dgm:style element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.FontReference" /> <c>&lt;a:fontRef></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.LineReference" /> <c>&lt;a:lnRef></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.FillReference" /> <c>&lt;a:fillRef></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.EffectReference" /> <c>&lt;a:effectRef></c></item>
+///   <item><see cref="Drawing.FontReference" /> <c>&lt;a:fontRef></c></item>
+///   <item><see cref="Drawing.LineReference" /> <c>&lt;a:lnRef></c></item>
+///   <item><see cref="Drawing.FillReference" /> <c>&lt;a:fillRef></c></item>
+///   <item><see cref="Drawing.EffectReference" /> <c>&lt;a:effectRef></c></item>
 /// </list>
 /// </remarks>
 public partial class Style : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "style"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeStyle"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "style"), new(Ns.a, "CT_ShapeStyle"));
 
-    public Style()
-    {
-    }
+    public Style() { }
 
-    public Style(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Style(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Style(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Style(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Style(string outerXml) : base(outerXml)
-    {
-    }
+    public Style(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3727,355 +2595,264 @@ public partial class Style : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.LineReference.ElementType, static () => new OfficeOpenXml.Drawing.LineReference());
         builder.AddChild(OfficeOpenXml.Drawing.FillReference.ElementType, static () => new OfficeOpenXml.Drawing.FillReference());
         builder.AddChild(OfficeOpenXml.Drawing.EffectReference.ElementType, static () => new OfficeOpenXml.Drawing.EffectReference());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.LineReference.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.FillReference.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.EffectReference.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.FontReference.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.LineReference.ElementType),
+            Particle.Element(OfficeOpenXml.Drawing.FillReference.ElementType),
+            Particle.Element(OfficeOpenXml.Drawing.EffectReference.ElementType),
+            Particle.Element(OfficeOpenXml.Drawing.FontReference.ElementType)]);
     }
 
-    /// <summary>Represents a:lnRef. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.LineReference? LineReference
-    {
-        get => GetElement(OfficeOpenXml.Drawing.LineReference.ElementType) as OfficeOpenXml.Drawing.LineReference;
-        set => SetElement(value, OfficeOpenXml.Drawing.LineReference.ElementType);
-    }
+    /// <summary>Represents a:lnRef</summary>
+    public OfficeOpenXml.Drawing.LineReference? LineReference { get => GetElement(OfficeOpenXml.Drawing.LineReference.ElementType) as OfficeOpenXml.Drawing.LineReference; set => SetElement(value, OfficeOpenXml.Drawing.LineReference.ElementType); }
 
-    /// <summary>Represents a:fillRef. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.FillReference? FillReference
-    {
-        get => GetElement(OfficeOpenXml.Drawing.FillReference.ElementType) as OfficeOpenXml.Drawing.FillReference;
-        set => SetElement(value, OfficeOpenXml.Drawing.FillReference.ElementType);
-    }
+    /// <summary>Represents a:fillRef</summary>
+    public OfficeOpenXml.Drawing.FillReference? FillReference { get => GetElement(OfficeOpenXml.Drawing.FillReference.ElementType) as OfficeOpenXml.Drawing.FillReference; set => SetElement(value, OfficeOpenXml.Drawing.FillReference.ElementType); }
 
-    /// <summary>Represents a:effectRef. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.EffectReference? EffectReference
-    {
-        get => GetElement(OfficeOpenXml.Drawing.EffectReference.ElementType) as OfficeOpenXml.Drawing.EffectReference;
-        set => SetElement(value, OfficeOpenXml.Drawing.EffectReference.ElementType);
-    }
+    /// <summary>Represents a:effectRef</summary>
+    public OfficeOpenXml.Drawing.EffectReference? EffectReference { get => GetElement(OfficeOpenXml.Drawing.EffectReference.ElementType) as OfficeOpenXml.Drawing.EffectReference; set => SetElement(value, OfficeOpenXml.Drawing.EffectReference.ElementType); }
 
-    /// <summary>Represents a:fontRef. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.FontReference? FontReference
-    {
-        get => GetElement(OfficeOpenXml.Drawing.FontReference.ElementType) as OfficeOpenXml.Drawing.FontReference;
-        set => SetElement(value, OfficeOpenXml.Drawing.FontReference.ElementType);
-    }
+    /// <summary>Represents a:fontRef</summary>
+    public OfficeOpenXml.Drawing.FontReference? FontReference { get => GetElement(OfficeOpenXml.Drawing.FontReference.ElementType) as OfficeOpenXml.Drawing.FontReference; set => SetElement(value, OfficeOpenXml.Drawing.FontReference.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Style>(deep);
 }
 
 /// <summary>
 /// <para>Show Organization Chart User Interface.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:orgChart.</para>
+/// <para>The dgm:orgChart element.</para>
 /// </summary>
 public partial class OrganizationChart : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "orgChart"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_OrgChart"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "orgChart"), new(Ns.dgm, "CT_OrgChart"));
 
     /// <summary>Show Organization Chart User Interface Value</summary>
-    public BooleanValue? Val
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<OrganizationChart>()
-            .AddAttribute("val", _ => _.Val);
+        builder.AddAttribute<BooleanValue>("val", nameof(Val));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OrganizationChart>(deep);
 }
 
 /// <summary>
 /// <para>Maximum Children.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:chMax.</para>
+/// <para>The dgm:chMax element.</para>
 /// </summary>
 public partial class MaxNumberOfChildren : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "chMax"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ChildMax"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "chMax"), new(Ns.dgm, "CT_ChildMax"));
 
     /// <summary>Maximum Children Value</summary>
-    public Int32Value? Val
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Val { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<MaxNumberOfChildren>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-1L) }));
+        builder.AddAttribute<Int32Value>("val", nameof(Val), new NumberValidator() { MinInclusive = (-1L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MaxNumberOfChildren>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:chPref.</summary>
+/// <summary>The dgm:chPref element.</summary>
 public partial class PreferredNumberOfChildren : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "chPref"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ChildPref"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "chPref"), new(Ns.dgm, "CT_ChildPref"));
 
     /// <summary>Preferred Number of CHildren Value</summary>
-    public Int32Value? Val
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Val { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<PreferredNumberOfChildren>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-1L) }));
+        builder.AddAttribute<Int32Value>("val", nameof(Val), new NumberValidator() { MinInclusive = (-1L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PreferredNumberOfChildren>(deep);
 }
 
 /// <summary>
 /// <para>Show Insert Bullet.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:bulletEnabled.</para>
+/// <para>The dgm:bulletEnabled element.</para>
 /// </summary>
 public partial class BulletEnabled : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "bulletEnabled"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_BulletEnabled"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "bulletEnabled"), new(Ns.dgm, "CT_BulletEnabled"));
 
     /// <summary>Show Insert Bullet Value</summary>
-    public BooleanValue? Val
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<BulletEnabled>()
-            .AddAttribute("val", _ => _.Val);
+        builder.AddAttribute<BooleanValue>("val", nameof(Val));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BulletEnabled>(deep);
 }
 
 /// <summary>
 /// <para>Diagram Direction.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:dir.</para>
+/// <para>The dgm:dir element.</para>
 /// </summary>
 public partial class Direction : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "dir"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_Direction"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "dir"), new(Ns.dgm, "CT_Direction"));
 
     /// <summary>Diagram Direction Value</summary>
-    public EnumValue<DirectionValues>? Val
-    {
-        get => GetAttribute<EnumValue<DirectionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<DirectionValues>? Val { get => GetAttribute<EnumValue<DirectionValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Direction>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<DirectionValues>>("val", nameof(Val), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Direction>(deep);
 }
 
 /// <summary>
 /// <para>Organization Chart Branch Style.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:hierBranch.</para>
+/// <para>The dgm:hierBranch element.</para>
 /// </summary>
 public partial class HierarchyBranch : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "hierBranch"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_HierBranchStyle"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "hierBranch"), new(Ns.dgm, "CT_HierBranchStyle"));
 
     /// <summary>Organization Chart Branch Style Value</summary>
-    public EnumValue<HierarchyBranchStyleValues>? Val
-    {
-        get => GetAttribute<EnumValue<HierarchyBranchStyleValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<HierarchyBranchStyleValues>? Val { get => GetAttribute<EnumValue<HierarchyBranchStyleValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<HierarchyBranch>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<HierarchyBranchStyleValues>>("val", nameof(Val), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HierarchyBranch>(deep);
 }
 
 /// <summary>
 /// <para>One by One Animation String.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:animOne.</para>
+/// <para>The dgm:animOne element.</para>
 /// </summary>
 public partial class AnimateOneByOne : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "animOne"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_AnimOne"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "animOne"), new(Ns.dgm, "CT_AnimOne"));
 
     /// <summary>One By One Animation Value</summary>
-    public EnumValue<AnimateOneByOneValues>? Val
-    {
-        get => GetAttribute<EnumValue<AnimateOneByOneValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<AnimateOneByOneValues>? Val { get => GetAttribute<EnumValue<AnimateOneByOneValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<AnimateOneByOne>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<AnimateOneByOneValues>>("val", nameof(Val), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AnimateOneByOne>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:animLvl.</summary>
+/// <summary>The dgm:animLvl element.</summary>
 public partial class AnimationLevel : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "animLvl"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_AnimLvl"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "animLvl"), new(Ns.dgm, "CT_AnimLvl"));
 
     /// <summary>Level Animation Value</summary>
-    public EnumValue<AnimationLevelStringValues>? Val
-    {
-        get => GetAttribute<EnumValue<AnimationLevelStringValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<AnimationLevelStringValues>? Val { get => GetAttribute<EnumValue<AnimationLevelStringValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<AnimationLevel>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<AnimationLevelStringValues>>("val", nameof(Val), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AnimationLevel>(deep);
 }
 
 /// <summary>
 /// <para>Shape Resize Style.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:resizeHandles.</para>
+/// <para>The dgm:resizeHandles element.</para>
 /// </summary>
 public partial class ResizeHandles : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "resizeHandles"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ResizeHandles"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "resizeHandles"), new(Ns.dgm, "CT_ResizeHandles"));
 
     /// <summary>Shape Resize Style Type</summary>
-    public EnumValue<ResizeHandlesStringValues>? Val
-    {
-        get => GetAttribute<EnumValue<ResizeHandlesStringValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ResizeHandlesStringValues>? Val { get => GetAttribute<EnumValue<ResizeHandlesStringValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<ResizeHandles>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
+        builder.AddAttribute<EnumValue<ResizeHandlesStringValues>>("val", nameof(Val), new StringValidator() { IsToken = (true) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ResizeHandles>(deep);
 }
 
 /// <summary>
 /// <para>Category.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:cat.</para>
+/// <para>The dgm:cat element.</para>
 /// </summary>
 public partial class StyleDisplayCategory : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cat"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SDCategory"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "cat"), new(Ns.dgm, "CT_SDCategory"));
 
     /// <summary>Category Type</summary>
-    public StringValue? Type
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Type { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents pri in the schema</summary>
-    public UInt32Value? Priority
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Priority { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<StyleDisplayCategory>()
-            .AddAttribute("type", _ => _.Type, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsUri = (true) });
-            })
-            .AddAttribute("pri", _ => _.Priority, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("type", nameof(Type), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsUri = (true) });
+        });
+        builder.AddAttribute<UInt32Value>("pri", nameof(Priority), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleDisplayCategory>(deep);
 }
 
 /// <summary>
 /// <para>3-D Scene.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:scene3d.</para>
+/// <para>The dgm:scene3d element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Backdrop" /> <c>&lt;a:backdrop></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Camera" /> <c>&lt;a:camera></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.LightRig" /> <c>&lt;a:lightRig></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.ExtensionList" /> <c>&lt;a:extLst></c></item>
+///   <item><see cref="Drawing.Backdrop" /> <c>&lt;a:backdrop></c></item>
+///   <item><see cref="Drawing.Camera" /> <c>&lt;a:camera></c></item>
+///   <item><see cref="Drawing.LightRig" /> <c>&lt;a:lightRig></c></item>
+///   <item><see cref="Drawing.ExtensionList" /> <c>&lt;a:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Scene3D : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "scene3d"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Scene3D"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "scene3d"), new(Ns.a, "CT_Scene3D"));
 
-    public Scene3D()
-    {
-    }
+    public Scene3D() { }
 
-    public Scene3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Scene3D(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Scene3D(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Scene3D(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Scene3D(string outerXml) : base(outerXml)
-    {
-    }
+    public Scene3D(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4085,108 +2862,65 @@ public partial class Scene3D : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Camera.ElementType, static () => new OfficeOpenXml.Drawing.Camera());
         builder.AddChild(OfficeOpenXml.Drawing.LightRig.ElementType, static () => new OfficeOpenXml.Drawing.LightRig());
         builder.AddChild(OfficeOpenXml.Drawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ExtensionList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.Camera.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.LightRig.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Backdrop.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.Camera.ElementType),
+            Particle.Element(OfficeOpenXml.Drawing.LightRig.ElementType),
+            Particle.Element(OfficeOpenXml.Drawing.Backdrop.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents a:camera. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Camera? Camera
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Camera.ElementType) as OfficeOpenXml.Drawing.Camera;
-        set => SetElement(value, OfficeOpenXml.Drawing.Camera.ElementType);
-    }
+    /// <summary>Represents a:camera</summary>
+    public OfficeOpenXml.Drawing.Camera? Camera { get => GetElement(OfficeOpenXml.Drawing.Camera.ElementType) as OfficeOpenXml.Drawing.Camera; set => SetElement(value, OfficeOpenXml.Drawing.Camera.ElementType); }
 
-    /// <summary>Represents a:lightRig. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.LightRig? LightRig
-    {
-        get => GetElement(OfficeOpenXml.Drawing.LightRig.ElementType) as OfficeOpenXml.Drawing.LightRig;
-        set => SetElement(value, OfficeOpenXml.Drawing.LightRig.ElementType);
-    }
+    /// <summary>Represents a:lightRig</summary>
+    public OfficeOpenXml.Drawing.LightRig? LightRig { get => GetElement(OfficeOpenXml.Drawing.LightRig.ElementType) as OfficeOpenXml.Drawing.LightRig; set => SetElement(value, OfficeOpenXml.Drawing.LightRig.ElementType); }
 
-    /// <summary>Represents a:backdrop. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Backdrop? Backdrop
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Backdrop.ElementType) as OfficeOpenXml.Drawing.Backdrop;
-        set => SetElement(value, OfficeOpenXml.Drawing.Backdrop.ElementType);
-    }
+    /// <summary>Represents a:backdrop</summary>
+    public OfficeOpenXml.Drawing.Backdrop? Backdrop { get => GetElement(OfficeOpenXml.Drawing.Backdrop.ElementType) as OfficeOpenXml.Drawing.Backdrop; set => SetElement(value, OfficeOpenXml.Drawing.Backdrop.ElementType); }
 
-    /// <summary>Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.ExtensionList? ExtensionList
-    {
-        get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType);
-    }
+    /// <summary>Represents a:extLst</summary>
+    public OfficeOpenXml.Drawing.ExtensionList? ExtensionList { get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList; set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Scene3D>(deep);
 }
 
 /// <summary>
 /// <para>3-D Shape Properties.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:sp3d.</para>
+/// <para>The dgm:sp3d element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.BevelTop" /> <c>&lt;a:bevelT></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.BevelBottom" /> <c>&lt;a:bevelB></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.ExtrusionColor" /> <c>&lt;a:extrusionClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.ContourColor" /> <c>&lt;a:contourClr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.ExtensionList" /> <c>&lt;a:extLst></c></item>
+///   <item><see cref="Drawing.BevelTop" /> <c>&lt;a:bevelT></c></item>
+///   <item><see cref="Drawing.BevelBottom" /> <c>&lt;a:bevelB></c></item>
+///   <item><see cref="Drawing.ExtrusionColor" /> <c>&lt;a:extrusionClr></c></item>
+///   <item><see cref="Drawing.ContourColor" /> <c>&lt;a:contourClr></c></item>
+///   <item><see cref="Drawing.ExtensionList" /> <c>&lt;a:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Shape3D : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "sp3d"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Shape3D"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "sp3d"), new(Ns.a, "CT_Shape3D"));
 
-    public Shape3D()
-    {
-    }
+    public Shape3D() { }
 
-    public Shape3D(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Shape3D(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Shape3D(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Shape3D(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Shape3D(string outerXml) : base(outerXml)
-    {
-    }
+    public Shape3D(string outerXml) : base(outerXml) { }
 
     /// <summary>Shape Depth</summary>
-    public Int64Value? Z
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? Z { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents extrusionH in the schema</summary>
-    public Int64Value? ExtrusionHeight
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? ExtrusionHeight { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents contourW in the schema</summary>
-    public Int64Value? ContourWidth
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? ContourWidth { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Preset Material Type. Represents prstMaterial in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.PresetMaterialTypeValues>? PresetMaterial
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.PresetMaterialTypeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.PresetMaterialTypeValues>? PresetMaterial { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.PresetMaterialTypeValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4197,87 +2931,55 @@ public partial class Shape3D : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.ExtrusionColor.ElementType, static () => new OfficeOpenXml.Drawing.ExtrusionColor());
         builder.AddChild(OfficeOpenXml.Drawing.ContourColor.ElementType, static () => new OfficeOpenXml.Drawing.ContourColor());
         builder.AddChild(OfficeOpenXml.Drawing.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ExtensionList());
-        builder.AddElement<Shape3D>()
-            .AddAttribute("z", _ => _.Z, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) }))
-            .AddAttribute("extrusionH", _ => _.ExtrusionHeight, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) }))
-            .AddAttribute("contourW", _ => _.ContourWidth, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) }))
-            .AddAttribute("prstMaterial", _ => _.PresetMaterial, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.BevelTop.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.BevelBottom.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ExtrusionColor.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ContourColor.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<Int64Value>("z", nameof(Z), new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        builder.AddAttribute<Int64Value>("extrusionH", nameof(ExtrusionHeight), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+        builder.AddAttribute<Int64Value>("contourW", nameof(ContourWidth), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.PresetMaterialTypeValues>>("prstMaterial", nameof(PresetMaterial), new StringValidator() { IsToken = (true) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.BevelTop.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.BevelBottom.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ExtrusionColor.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ContourColor.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents a:bevelT. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.BevelTop? BevelTop
-    {
-        get => GetElement(OfficeOpenXml.Drawing.BevelTop.ElementType) as OfficeOpenXml.Drawing.BevelTop;
-        set => SetElement(value, OfficeOpenXml.Drawing.BevelTop.ElementType);
-    }
+    /// <summary>Represents a:bevelT</summary>
+    public OfficeOpenXml.Drawing.BevelTop? BevelTop { get => GetElement(OfficeOpenXml.Drawing.BevelTop.ElementType) as OfficeOpenXml.Drawing.BevelTop; set => SetElement(value, OfficeOpenXml.Drawing.BevelTop.ElementType); }
 
-    /// <summary>Represents a:bevelB. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.BevelBottom? BevelBottom
-    {
-        get => GetElement(OfficeOpenXml.Drawing.BevelBottom.ElementType) as OfficeOpenXml.Drawing.BevelBottom;
-        set => SetElement(value, OfficeOpenXml.Drawing.BevelBottom.ElementType);
-    }
+    /// <summary>Represents a:bevelB</summary>
+    public OfficeOpenXml.Drawing.BevelBottom? BevelBottom { get => GetElement(OfficeOpenXml.Drawing.BevelBottom.ElementType) as OfficeOpenXml.Drawing.BevelBottom; set => SetElement(value, OfficeOpenXml.Drawing.BevelBottom.ElementType); }
 
-    /// <summary>Represents a:extrusionClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.ExtrusionColor? ExtrusionColor
-    {
-        get => GetElement(OfficeOpenXml.Drawing.ExtrusionColor.ElementType) as OfficeOpenXml.Drawing.ExtrusionColor;
-        set => SetElement(value, OfficeOpenXml.Drawing.ExtrusionColor.ElementType);
-    }
+    /// <summary>Represents a:extrusionClr</summary>
+    public OfficeOpenXml.Drawing.ExtrusionColor? ExtrusionColor { get => GetElement(OfficeOpenXml.Drawing.ExtrusionColor.ElementType) as OfficeOpenXml.Drawing.ExtrusionColor; set => SetElement(value, OfficeOpenXml.Drawing.ExtrusionColor.ElementType); }
 
-    /// <summary>Represents a:contourClr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.ContourColor? ContourColor
-    {
-        get => GetElement(OfficeOpenXml.Drawing.ContourColor.ElementType) as OfficeOpenXml.Drawing.ContourColor;
-        set => SetElement(value, OfficeOpenXml.Drawing.ContourColor.ElementType);
-    }
+    /// <summary>Represents a:contourClr</summary>
+    public OfficeOpenXml.Drawing.ContourColor? ContourColor { get => GetElement(OfficeOpenXml.Drawing.ContourColor.ElementType) as OfficeOpenXml.Drawing.ContourColor; set => SetElement(value, OfficeOpenXml.Drawing.ContourColor.ElementType); }
 
-    /// <summary>Represents a:extLst. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.ExtensionList? ExtensionList
-    {
-        get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType);
-    }
+    /// <summary>Represents a:extLst</summary>
+    public OfficeOpenXml.Drawing.ExtensionList? ExtensionList { get => GetElement(OfficeOpenXml.Drawing.ExtensionList.ElementType) as OfficeOpenXml.Drawing.ExtensionList; set => SetElement(value, OfficeOpenXml.Drawing.ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Shape3D>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:txPr.</summary>
+/// <summary>The dgm:txPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.FlatText" /> <c>&lt;a:flatTx></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Shape3DType" /> <c>&lt;a:sp3d></c></item>
+///   <item><see cref="Drawing.FlatText" /> <c>&lt;a:flatTx></c></item>
+///   <item><see cref="Drawing.Shape3DType" /> <c>&lt;a:sp3d></c></item>
 /// </list>
 /// </remarks>
 public partial class TextProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "txPr"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_TextProps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "txPr"), new(Ns.dgm, "CT_TextProps"));
 
-    public TextProperties()
-    {
-    }
+    public TextProperties() { }
 
-    public TextProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TextProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TextProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TextProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TextProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public TextProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4285,107 +2987,72 @@ public partial class TextProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Drawing.FlatText.ElementType, static () => new OfficeOpenXml.Drawing.FlatText());
         builder.AddChild(OfficeOpenXml.Drawing.Shape3DType.ElementType, static () => new OfficeOpenXml.Drawing.Shape3DType());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.Shape3DType.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.FlatText.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.Shape3DType.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.FlatText.ElementType)])])]);
     }
 
-    /// <summary>Represents a:sp3d. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Shape3DType? Shape3DType
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Shape3DType.ElementType) as OfficeOpenXml.Drawing.Shape3DType;
-        set => SetElement(value, OfficeOpenXml.Drawing.Shape3DType.ElementType);
-    }
+    /// <summary>Represents a:sp3d</summary>
+    public OfficeOpenXml.Drawing.Shape3DType? Shape3DType { get => GetElement(OfficeOpenXml.Drawing.Shape3DType.ElementType) as OfficeOpenXml.Drawing.Shape3DType; set => SetElement(value, OfficeOpenXml.Drawing.Shape3DType.ElementType); }
 
-    /// <summary>Represents a:flatTx. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.FlatText? FlatText
-    {
-        get => GetElement(OfficeOpenXml.Drawing.FlatText.ElementType) as OfficeOpenXml.Drawing.FlatText;
-        set => SetElement(value, OfficeOpenXml.Drawing.FlatText.ElementType);
-    }
+    /// <summary>Represents a:flatTx</summary>
+    public OfficeOpenXml.Drawing.FlatText? FlatText { get => GetElement(OfficeOpenXml.Drawing.FlatText.ElementType) as OfficeOpenXml.Drawing.FlatText; set => SetElement(value, OfficeOpenXml.Drawing.FlatText.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextProperties>(deep);
 }
 
 /// <summary>
 /// <para>Title.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:title.</para>
+/// <para>The dgm:title element.</para>
 /// </summary>
 public partial class StyleDefinitionTitle : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "title"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SDName"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "title"), new(Ns.dgm, "CT_SDName"));
 
     /// <summary>Natural Language. Represents lang in the schema</summary>
-    public StringValue? Language
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Language { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Description Value</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<StyleDefinitionTitle>()
-            .AddAttribute("lang", _ => _.Language)
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("lang", nameof(Language));
+        builder.AddAttribute<StringValue>("val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleDefinitionTitle>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:desc.</summary>
+/// <summary>The dgm:desc element.</summary>
 public partial class StyleLabelDescription : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "desc"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SDDescription"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "desc"), new(Ns.dgm, "CT_SDDescription"));
 
     /// <summary>Natural Language. Represents lang in the schema</summary>
-    public StringValue? Language
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Language { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Description Value</summary>
-    public StringValue? Val
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Val { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<StyleLabelDescription>()
-            .AddAttribute("lang", _ => _.Language)
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("lang", nameof(Language));
+        builder.AddAttribute<StringValue>("val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleLabelDescription>(deep);
 }
 
 /// <summary>
 /// <para>Category List.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:catLst.</para>
+/// <para>The dgm:catLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -4395,76 +3062,53 @@ public partial class StyleLabelDescription : OpenXmlLeafElement
 /// </remarks>
 public partial class StyleDisplayCategories : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "catLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SDCategories"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "catLst"), new(Ns.dgm, "CT_SDCategories"));
 
-    public StyleDisplayCategories()
-    {
-    }
+    public StyleDisplayCategories() { }
 
-    public StyleDisplayCategories(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public StyleDisplayCategories(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public StyleDisplayCategories(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public StyleDisplayCategories(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public StyleDisplayCategories(string outerXml) : base(outerXml)
-    {
-    }
+    public StyleDisplayCategories(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(StyleDisplayCategory.ElementType, static () => new StyleDisplayCategory());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 0, 0)
-        {
-            new ElementParticle(StyleDisplayCategory.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence(0, 0, [
+            Particle.Element(StyleDisplayCategory.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleDisplayCategories>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:styleLbl.</summary>
+/// <summary>The dgm:styleLbl element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Scene3D" /> <c>&lt;dgm:scene3d></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Shape3D" /> <c>&lt;dgm:sp3d></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Style" /> <c>&lt;dgm:style></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.TextProperties" /> <c>&lt;dgm:txPr></c></item>
+///   <item><see cref="Drawing.Diagrams.ExtensionList" /> <c>&lt;dgm:extLst></c></item>
+///   <item><see cref="Drawing.Diagrams.Scene3D" /> <c>&lt;dgm:scene3d></c></item>
+///   <item><see cref="Drawing.Diagrams.Shape3D" /> <c>&lt;dgm:sp3d></c></item>
+///   <item><see cref="Drawing.Diagrams.Style" /> <c>&lt;dgm:style></c></item>
+///   <item><see cref="Drawing.Diagrams.TextProperties" /> <c>&lt;dgm:txPr></c></item>
 /// </list>
 /// </remarks>
 public partial class StyleLabel : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleLbl"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_StyleLabel"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "styleLbl"), new(Ns.dgm, "CT_StyleLabel"));
 
-    public StyleLabel()
-    {
-    }
+    public StyleLabel() { }
 
-    public StyleLabel(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public StyleLabel(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public StyleLabel(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public StyleLabel(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public StyleLabel(string outerXml) : base(outerXml)
-    {
-    }
+    public StyleLabel(string outerXml) : base(outerXml) { }
 
     /// <summary>Style Name</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4475,58 +3119,34 @@ public partial class StyleLabel : OpenXmlCompositeElement
         builder.AddChild(Shape3D.ElementType, static () => new Shape3D());
         builder.AddChild(Style.ElementType, static () => new Style());
         builder.AddChild(TextProperties.ElementType, static () => new TextProperties());
-        builder.AddElement<StyleLabel>()
-            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Scene3D.ElementType, 0, 1),
-            new ElementParticle(Shape3D.ElementType, 0, 1),
-            new ElementParticle(TextProperties.ElementType, 0, 1),
-            new ElementParticle(Style.ElementType, 0, 1),
-            new ElementParticle(ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("name", nameof(Name), RequiredValidator.Instance);
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Scene3D.ElementType, 0, 1),
+            Particle.Element(Shape3D.ElementType, 0, 1),
+            Particle.Element(TextProperties.ElementType, 0, 1),
+            Particle.Element(Style.ElementType, 0, 1),
+            Particle.Element(ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents dgm:scene3d. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public Scene3D? Scene3D
-    {
-        get => GetElement(Scene3D.ElementType) as Scene3D;
-        set => SetElement(value, Scene3D.ElementType);
-    }
+    /// <summary>Represents dgm:scene3d</summary>
+    public Scene3D? Scene3D { get => GetElement(Scene3D.ElementType) as Scene3D; set => SetElement(value, Scene3D.ElementType); }
 
-    /// <summary>Represents dgm:sp3d. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public Shape3D? Shape3D
-    {
-        get => GetElement(Shape3D.ElementType) as Shape3D;
-        set => SetElement(value, Shape3D.ElementType);
-    }
+    /// <summary>Represents dgm:sp3d</summary>
+    public Shape3D? Shape3D { get => GetElement(Shape3D.ElementType) as Shape3D; set => SetElement(value, Shape3D.ElementType); }
 
-    /// <summary>Represents dgm:txPr. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public TextProperties? TextProperties
-    {
-        get => GetElement(TextProperties.ElementType) as TextProperties;
-        set => SetElement(value, TextProperties.ElementType);
-    }
+    /// <summary>Represents dgm:txPr</summary>
+    public TextProperties? TextProperties { get => GetElement(TextProperties.ElementType) as TextProperties; set => SetElement(value, TextProperties.ElementType); }
 
-    /// <summary>Represents dgm:style. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public Style? Style
-    {
-        get => GetElement(Style.ElementType) as Style;
-        set => SetElement(value, Style.ElementType);
-    }
+    /// <summary>Represents dgm:style</summary>
+    public Style? Style { get => GetElement(Style.ElementType) as Style; set => SetElement(value, Style.ElementType); }
 
-    /// <summary>Represents dgm:extLst. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents dgm:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleLabel>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:ptLst.</summary>
+/// <summary>The dgm:ptLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -4535,40 +3155,29 @@ public partial class StyleLabel : OpenXmlCompositeElement
 /// </remarks>
 public partial class PointList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "ptLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_PtList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "ptLst"), new(Ns.dgm, "CT_PtList"));
 
-    public PointList()
-    {
-    }
+    public PointList() { }
 
-    public PointList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PointList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PointList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PointList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PointList(string outerXml) : base(outerXml)
-    {
-    }
+    public PointList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Point.ElementType, static () => new Point());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Point.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Point.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PointList>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:cxnLst.</summary>
+/// <summary>The dgm:cxnLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -4577,75 +3186,56 @@ public partial class PointList : OpenXmlCompositeElement
 /// </remarks>
 public partial class ConnectionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "cxnLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_CxnList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "cxnLst"), new(Ns.dgm, "CT_CxnList"));
 
-    public ConnectionList()
-    {
-    }
+    public ConnectionList() { }
 
-    public ConnectionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ConnectionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ConnectionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ConnectionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ConnectionList(string outerXml) : base(outerXml)
-    {
-    }
+    public ConnectionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Connection.ElementType, static () => new Connection());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Connection.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Connection.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ConnectionList>(deep);
 }
 
 /// <summary>
 /// <para>Background Formatting.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:bg.</para>
+/// <para>The dgm:bg element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.EffectDag" /> <c>&lt;a:effectDag></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.EffectList" /> <c>&lt;a:effectLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.GradientFill" /> <c>&lt;a:gradFill></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.GroupFill" /> <c>&lt;a:grpFill></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.NoFill" /> <c>&lt;a:noFill></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.PatternFill" /> <c>&lt;a:pattFill></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SolidFill" /> <c>&lt;a:solidFill></c></item>
+///   <item><see cref="Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
+///   <item><see cref="Drawing.EffectDag" /> <c>&lt;a:effectDag></c></item>
+///   <item><see cref="Drawing.EffectList" /> <c>&lt;a:effectLst></c></item>
+///   <item><see cref="Drawing.GradientFill" /> <c>&lt;a:gradFill></c></item>
+///   <item><see cref="Drawing.GroupFill" /> <c>&lt;a:grpFill></c></item>
+///   <item><see cref="Drawing.NoFill" /> <c>&lt;a:noFill></c></item>
+///   <item><see cref="Drawing.PatternFill" /> <c>&lt;a:pattFill></c></item>
+///   <item><see cref="Drawing.SolidFill" /> <c>&lt;a:solidFill></c></item>
 /// </list>
 /// </remarks>
 public partial class Background : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "bg"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_BackgroundFormatting"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "bg"), new(Ns.a, "CT_BackgroundFormatting"));
 
-    public Background()
-    {
-    }
+    public Background() { }
 
-    public Background(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Background(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Background(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Background(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Background(string outerXml) : base(outerXml)
-    {
-    }
+    public Background(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4659,66 +3249,47 @@ public partial class Background : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.NoFill.ElementType, static () => new OfficeOpenXml.Drawing.NoFill());
         builder.AddChild(OfficeOpenXml.Drawing.PatternFill.ElementType, static () => new OfficeOpenXml.Drawing.PatternFill());
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.NoFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SolidFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GradientFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.BlipFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PatternFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GroupFill.ElementType, 1, 1)
-                }
-            },
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectList.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectDag.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.NoFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SolidFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GradientFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.BlipFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PatternFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GroupFill.ElementType)])]),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.EffectList.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.EffectDag.ElementType)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Background>(deep);
 }
 
 /// <summary>
 /// <para>Whole E2O Formatting.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:whole.</para>
+/// <para>The dgm:whole element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.EffectDag" /> <c>&lt;a:effectDag></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.EffectList" /> <c>&lt;a:effectLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Outline" /> <c>&lt;a:ln></c></item>
+///   <item><see cref="Drawing.EffectDag" /> <c>&lt;a:effectDag></c></item>
+///   <item><see cref="Drawing.EffectList" /> <c>&lt;a:effectLst></c></item>
+///   <item><see cref="Drawing.Outline" /> <c>&lt;a:ln></c></item>
 /// </list>
 /// </remarks>
 public partial class Whole : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "whole"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_WholeE2oFormatting"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "whole"), new(Ns.a, "CT_WholeE2oFormatting"));
 
-    public Whole()
-    {
-    }
+    public Whole() { }
 
-    public Whole(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Whole(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Whole(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Whole(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Whole(string outerXml) : base(outerXml)
-    {
-    }
+    public Whole(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4727,296 +3298,154 @@ public partial class Whole : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.EffectDag.ElementType, static () => new OfficeOpenXml.Drawing.EffectDag());
         builder.AddChild(OfficeOpenXml.Drawing.EffectList.ElementType, static () => new OfficeOpenXml.Drawing.EffectList());
         builder.AddChild(OfficeOpenXml.Drawing.Outline.ElementType, static () => new OfficeOpenXml.Drawing.Outline());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.Outline.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectList.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectDag.ElementType, 1, 1)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.Outline.ElementType, 0, 1),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.EffectList.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.EffectDag.ElementType)])])]);
     }
 
-    /// <summary>Represents a:ln. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Outline? Outline
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Outline.ElementType) as OfficeOpenXml.Drawing.Outline;
-        set => SetElement(value, OfficeOpenXml.Drawing.Outline.ElementType);
-    }
+    /// <summary>Represents a:ln</summary>
+    public OfficeOpenXml.Drawing.Outline? Outline { get => GetElement(OfficeOpenXml.Drawing.Outline.ElementType) as OfficeOpenXml.Drawing.Outline; set => SetElement(value, OfficeOpenXml.Drawing.Outline.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Whole>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:extLst.</summary>
+/// <summary>The dgm:extLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.DataModelExtension" /> <c>&lt;a:ext></c></item>
+///   <item><see cref="Drawing.DataModelExtension" /> <c>&lt;a:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class DataModelExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_DataModelExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "extLst"), new(Ns.a, "CT_DataModelExtensionList"));
 
-    public DataModelExtensionList()
-    {
-    }
+    public DataModelExtensionList() { }
 
-    public DataModelExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DataModelExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataModelExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DataModelExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataModelExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public DataModelExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Drawing.DataModelExtension.ElementType, static () => new OfficeOpenXml.Drawing.DataModelExtension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.DataModelExtension.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.DataModelExtension.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataModelExtensionList>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:prSet.</summary>
+/// <summary>The dgm:prSet element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.Style" /> <c>&lt;dgm:style></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.PresentationLayoutVariables" /> <c>&lt;dgm:presLayoutVars></c></item>
+///   <item><see cref="Drawing.Diagrams.Style" /> <c>&lt;dgm:style></c></item>
+///   <item><see cref="Drawing.Diagrams.PresentationLayoutVariables" /> <c>&lt;dgm:presLayoutVars></c></item>
 /// </list>
 /// </remarks>
 public partial class PropertySet : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "prSet"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_ElemPropSet"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "prSet"), new(Ns.dgm, "CT_ElemPropSet"));
 
-    public PropertySet()
-    {
-    }
+    public PropertySet() { }
 
-    public PropertySet(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PropertySet(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PropertySet(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PropertySet(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PropertySet(string outerXml) : base(outerXml)
-    {
-    }
+    public PropertySet(string outerXml) : base(outerXml) { }
 
     /// <summary>Presentation Element Identifier. Represents presAssocID in the schema</summary>
-    public StringValue? PresentationElementId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? PresentationElementId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents presName in the schema</summary>
-    public StringValue? PresentationName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? PresentationName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents presStyleLbl in the schema</summary>
-    public StringValue? PresentationStyleLabel
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? PresentationStyleLabel { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents presStyleIdx in the schema</summary>
-    public Int32Value? PresentationStyleIndex
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? PresentationStyleIndex { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents presStyleCnt in the schema</summary>
-    public Int32Value? PresentationStyleCount
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? PresentationStyleCount { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Current Diagram Type. Represents loTypeId in the schema</summary>
-    public StringValue? LayoutTypeId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? LayoutTypeId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Current Diagram Category. Represents loCatId in the schema</summary>
-    public StringValue? LayoutCategoryId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? LayoutCategoryId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Current Style Type. Represents qsTypeId in the schema</summary>
-    public StringValue? QuickStyleTypeId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QuickStyleTypeId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Current Style Category. Represents qsCatId in the schema</summary>
-    public StringValue? QuickStyleCategoryId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? QuickStyleCategoryId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Color Transform Type Identifier. Represents csTypeId in the schema</summary>
-    public StringValue? ColorType
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ColorType { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Color Transform Category. Represents csCatId in the schema</summary>
-    public StringValue? ColorCategoryId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ColorCategoryId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Coherent 3D Behavior. Represents coherent3DOff in the schema</summary>
-    public BooleanValue? Coherent3D
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Coherent3D { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents phldrT in the schema</summary>
-    public StringValue? PlaceholderText
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? PlaceholderText { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents phldr in the schema</summary>
-    public BooleanValue? Placeholder
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Placeholder { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Custom Rotation. Represents custAng in the schema</summary>
-    public Int32Value? Rotation
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Rotation { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Custom Vertical Flip. Represents custFlipVert in the schema</summary>
-    public BooleanValue? VerticalFlip
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? VerticalFlip { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Custom Horizontal Flip. Represents custFlipHor in the schema</summary>
-    public BooleanValue? HorizontalFlip
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? HorizontalFlip { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents custSzX in the schema</summary>
-    public Int32Value? FixedWidthOverride
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? FixedWidthOverride { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents custSzY in the schema</summary>
-    public Int32Value? FixedHeightOverride
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? FixedHeightOverride { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents custScaleX in the schema</summary>
-    public Int32Value? WidthScale
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? WidthScale { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents custScaleY in the schema</summary>
-    public Int32Value? HeightScale
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? HeightScale { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents custT in the schema</summary>
-    public BooleanValue? TextChanged
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? TextChanged { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Custom Factor Width. Represents custLinFactX in the schema</summary>
-    public Int32Value? FactorWidth
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? FactorWidth { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Custom Factor Height. Represents custLinFactY in the schema</summary>
-    public Int32Value? FactorHeight
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? FactorHeight { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents custLinFactNeighborX in the schema</summary>
-    public Int32Value? NeighborOffsetWidth
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? NeighborOffsetWidth { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents custLinFactNeighborY in the schema</summary>
-    public Int32Value? NeighborOffsetHeight
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? NeighborOffsetHeight { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents custRadScaleRad in the schema</summary>
-    public Int32Value? RadiusScale
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? RadiusScale { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Represents custRadScaleInc in the schema</summary>
-    public Int32Value? IncludeAngleScale
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? IncludeAngleScale { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5024,114 +3453,90 @@ public partial class PropertySet : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(Style.ElementType, static () => new Style());
         builder.AddChild(PresentationLayoutVariables.ElementType, static () => new PresentationLayoutVariables());
-        builder.AddElement<PropertySet>()
-            .AddAttribute("presAssocID", _ => _.PresentationElementId, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                    union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                });
-            })
-            .AddAttribute("presName", _ => _.PresentationName)
-            .AddAttribute("presStyleLbl", _ => _.PresentationStyleLabel)
-            .AddAttribute("presStyleIdx", _ => _.PresentationStyleIndex)
-            .AddAttribute("presStyleCnt", _ => _.PresentationStyleCount)
-            .AddAttribute("loTypeId", _ => _.LayoutTypeId)
-            .AddAttribute("loCatId", _ => _.LayoutCategoryId)
-            .AddAttribute("qsTypeId", _ => _.QuickStyleTypeId)
-            .AddAttribute("qsCatId", _ => _.QuickStyleCategoryId)
-            .AddAttribute("csTypeId", _ => _.ColorType)
-            .AddAttribute("csCatId", _ => _.ColorCategoryId)
-            .AddAttribute("coherent3DOff", _ => _.Coherent3D)
-            .AddAttribute("phldrT", _ => _.PlaceholderText)
-            .AddAttribute("phldr", _ => _.Placeholder)
-            .AddAttribute("custAng", _ => _.Rotation)
-            .AddAttribute("custFlipVert", _ => _.VerticalFlip)
-            .AddAttribute("custFlipHor", _ => _.HorizontalFlip)
-            .AddAttribute("custSzX", _ => _.FixedWidthOverride)
-            .AddAttribute("custSzY", _ => _.FixedHeightOverride)
-            .AddAttribute("custScaleX", _ => _.WidthScale)
-            .AddAttribute("custScaleY", _ => _.HeightScale)
-            .AddAttribute("custT", _ => _.TextChanged)
-            .AddAttribute("custLinFactX", _ => _.FactorWidth)
-            .AddAttribute("custLinFactY", _ => _.FactorHeight)
-            .AddAttribute("custLinFactNeighborX", _ => _.NeighborOffsetWidth)
-            .AddAttribute("custLinFactNeighborY", _ => _.NeighborOffsetHeight)
-            .AddAttribute("custRadScaleRad", _ => _.RadiusScale)
-            .AddAttribute("custRadScaleInc", _ => _.IncludeAngleScale);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("presAssocID", nameof(PresentationElementId), _ =>
         {
-            new ElementParticle(PresentationLayoutVariables.ElementType, 0, 1),
-            new ElementParticle(Style.ElementType, 0, 1)
-        };
+            _.AddUnion(union =>
+            {
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+                union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            });
+        });
+        builder.AddAttribute<StringValue>("presName", nameof(PresentationName));
+        builder.AddAttribute<StringValue>("presStyleLbl", nameof(PresentationStyleLabel));
+        builder.AddAttribute<Int32Value>("presStyleIdx", nameof(PresentationStyleIndex));
+        builder.AddAttribute<Int32Value>("presStyleCnt", nameof(PresentationStyleCount));
+        builder.AddAttribute<StringValue>("loTypeId", nameof(LayoutTypeId));
+        builder.AddAttribute<StringValue>("loCatId", nameof(LayoutCategoryId));
+        builder.AddAttribute<StringValue>("qsTypeId", nameof(QuickStyleTypeId));
+        builder.AddAttribute<StringValue>("qsCatId", nameof(QuickStyleCategoryId));
+        builder.AddAttribute<StringValue>("csTypeId", nameof(ColorType));
+        builder.AddAttribute<StringValue>("csCatId", nameof(ColorCategoryId));
+        builder.AddAttribute<BooleanValue>("coherent3DOff", nameof(Coherent3D));
+        builder.AddAttribute<StringValue>("phldrT", nameof(PlaceholderText));
+        builder.AddAttribute<BooleanValue>("phldr", nameof(Placeholder));
+        builder.AddAttribute<Int32Value>("custAng", nameof(Rotation));
+        builder.AddAttribute<BooleanValue>("custFlipVert", nameof(VerticalFlip));
+        builder.AddAttribute<BooleanValue>("custFlipHor", nameof(HorizontalFlip));
+        builder.AddAttribute<Int32Value>("custSzX", nameof(FixedWidthOverride));
+        builder.AddAttribute<Int32Value>("custSzY", nameof(FixedHeightOverride));
+        builder.AddAttribute<Int32Value>("custScaleX", nameof(WidthScale));
+        builder.AddAttribute<Int32Value>("custScaleY", nameof(HeightScale));
+        builder.AddAttribute<BooleanValue>("custT", nameof(TextChanged));
+        builder.AddAttribute<Int32Value>("custLinFactX", nameof(FactorWidth));
+        builder.AddAttribute<Int32Value>("custLinFactY", nameof(FactorHeight));
+        builder.AddAttribute<Int32Value>("custLinFactNeighborX", nameof(NeighborOffsetWidth));
+        builder.AddAttribute<Int32Value>("custLinFactNeighborY", nameof(NeighborOffsetHeight));
+        builder.AddAttribute<Int32Value>("custRadScaleRad", nameof(RadiusScale));
+        builder.AddAttribute<Int32Value>("custRadScaleInc", nameof(IncludeAngleScale));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(PresentationLayoutVariables.ElementType, 0, 1),
+            Particle.Element(Style.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents dgm:presLayoutVars. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public PresentationLayoutVariables? PresentationLayoutVariables
-    {
-        get => GetElement(PresentationLayoutVariables.ElementType) as PresentationLayoutVariables;
-        set => SetElement(value, PresentationLayoutVariables.ElementType);
-    }
+    /// <summary>Represents dgm:presLayoutVars</summary>
+    public PresentationLayoutVariables? PresentationLayoutVariables { get => GetElement(PresentationLayoutVariables.ElementType) as PresentationLayoutVariables; set => SetElement(value, PresentationLayoutVariables.ElementType); }
 
-    /// <summary>Represents dgm:style. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public Style? Style
-    {
-        get => GetElement(Style.ElementType) as Style;
-        set => SetElement(value, Style.ElementType);
-    }
+    /// <summary>Represents dgm:style</summary>
+    public Style? Style { get => GetElement(Style.ElementType) as Style; set => SetElement(value, Style.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PropertySet>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:spPr.</summary>
+/// <summary>The dgm:spPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.CustomGeometry" /> <c>&lt;a:custGeom></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.EffectDag" /> <c>&lt;a:effectDag></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.EffectList" /> <c>&lt;a:effectLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.GradientFill" /> <c>&lt;a:gradFill></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.GroupFill" /> <c>&lt;a:grpFill></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Outline" /> <c>&lt;a:ln></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.NoFill" /> <c>&lt;a:noFill></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.PatternFill" /> <c>&lt;a:pattFill></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.PresetGeometry" /> <c>&lt;a:prstGeom></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Scene3DType" /> <c>&lt;a:scene3d></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Shape3DType" /> <c>&lt;a:sp3d></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.ShapePropertiesExtensionList" /> <c>&lt;a:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.SolidFill" /> <c>&lt;a:solidFill></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Transform2D" /> <c>&lt;a:xfrm></c></item>
+///   <item><see cref="Drawing.BlipFill" /> <c>&lt;a:blipFill></c></item>
+///   <item><see cref="Drawing.CustomGeometry" /> <c>&lt;a:custGeom></c></item>
+///   <item><see cref="Drawing.EffectDag" /> <c>&lt;a:effectDag></c></item>
+///   <item><see cref="Drawing.EffectList" /> <c>&lt;a:effectLst></c></item>
+///   <item><see cref="Drawing.GradientFill" /> <c>&lt;a:gradFill></c></item>
+///   <item><see cref="Drawing.GroupFill" /> <c>&lt;a:grpFill></c></item>
+///   <item><see cref="Drawing.Outline" /> <c>&lt;a:ln></c></item>
+///   <item><see cref="Drawing.NoFill" /> <c>&lt;a:noFill></c></item>
+///   <item><see cref="Drawing.PatternFill" /> <c>&lt;a:pattFill></c></item>
+///   <item><see cref="Drawing.PresetGeometry" /> <c>&lt;a:prstGeom></c></item>
+///   <item><see cref="Drawing.Scene3DType" /> <c>&lt;a:scene3d></c></item>
+///   <item><see cref="Drawing.Shape3DType" /> <c>&lt;a:sp3d></c></item>
+///   <item><see cref="Drawing.ShapePropertiesExtensionList" /> <c>&lt;a:extLst></c></item>
+///   <item><see cref="Drawing.SolidFill" /> <c>&lt;a:solidFill></c></item>
+///   <item><see cref="Drawing.Transform2D" /> <c>&lt;a:xfrm></c></item>
 /// </list>
 /// </remarks>
 public partial class ShapeProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "spPr"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_ShapeProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "spPr"), new(Ns.a, "CT_ShapeProperties"));
 
-    public ShapeProperties()
-    {
-    }
+    public ShapeProperties() { }
 
-    public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ShapeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ShapeProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ShapeProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public ShapeProperties(string outerXml) : base(outerXml) { }
 
     /// <summary>Represents bwMode in the schema</summary>
-    public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>? BlackWhiteMode { get => GetAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5152,85 +3557,57 @@ public partial class ShapeProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.ShapePropertiesExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.ShapePropertiesExtensionList());
         builder.AddChild(OfficeOpenXml.Drawing.SolidFill.ElementType, static () => new OfficeOpenXml.Drawing.SolidFill());
         builder.AddChild(OfficeOpenXml.Drawing.Transform2D.ElementType, static () => new OfficeOpenXml.Drawing.Transform2D());
-        builder.AddElement<ShapeProperties>()
-            .AddAttribute("bwMode", _ => _.BlackWhiteMode, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.CustomGeometry.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetGeometry.ElementType, 1, 1)
-                }
-            },
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.NoFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.SolidFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GradientFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.BlipFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PatternFill.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.GroupFill.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Drawing.Outline.ElementType, 0, 1),
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectList.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.EffectDag.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(OfficeOpenXml.Drawing.Scene3DType.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Shape3DType.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ShapePropertiesExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Drawing.BlackWhiteModeValues>>("bwMode", nameof(BlackWhiteMode), new StringValidator() { IsToken = (true) });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.Transform2D.ElementType, 0, 1),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.CustomGeometry.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetGeometry.ElementType)])]),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.NoFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.SolidFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GradientFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.BlipFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PatternFill.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.GroupFill.ElementType)])]),
+            Particle.Element(OfficeOpenXml.Drawing.Outline.ElementType, 0, 1),
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.EffectList.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.EffectDag.ElementType)])]),
+            Particle.Element(OfficeOpenXml.Drawing.Scene3DType.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Shape3DType.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.ShapePropertiesExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>2D Transform for Individual Objects. Represents a:xfrm. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.Transform2D? Transform2D
-    {
-        get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D;
-        set => SetElement(value, OfficeOpenXml.Drawing.Transform2D.ElementType);
-    }
+    /// <summary>2D Transform for Individual Objects. Represents a:xfrm</summary>
+    public OfficeOpenXml.Drawing.Transform2D? Transform2D { get => GetElement(OfficeOpenXml.Drawing.Transform2D.ElementType) as OfficeOpenXml.Drawing.Transform2D; set => SetElement(value, OfficeOpenXml.Drawing.Transform2D.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShapeProperties>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:t.</summary>
+/// <summary>The dgm:t element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.BodyProperties" /> <c>&lt;a:bodyPr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.ListStyle" /> <c>&lt;a:lstStyle></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Paragraph" /> <c>&lt;a:p></c></item>
+///   <item><see cref="Drawing.BodyProperties" /> <c>&lt;a:bodyPr></c></item>
+///   <item><see cref="Drawing.ListStyle" /> <c>&lt;a:lstStyle></c></item>
+///   <item><see cref="Drawing.Paragraph" /> <c>&lt;a:p></c></item>
 /// </list>
 /// </remarks>
 public partial class TextBody : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "t"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBody"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "t"), new(Ns.a, "CT_TextBody"));
 
-    public TextBody()
-    {
-    }
+    public TextBody() { }
 
-    public TextBody(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TextBody(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TextBody(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TextBody(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TextBody(string outerXml) : base(outerXml)
-    {
-    }
+    public TextBody(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5239,107 +3616,73 @@ public partial class TextBody : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.BodyProperties.ElementType, static () => new OfficeOpenXml.Drawing.BodyProperties());
         builder.AddChild(OfficeOpenXml.Drawing.ListStyle.ElementType, static () => new OfficeOpenXml.Drawing.ListStyle());
         builder.AddChild(OfficeOpenXml.Drawing.Paragraph.ElementType, static () => new OfficeOpenXml.Drawing.Paragraph());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.BodyProperties.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ListStyle.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Paragraph.ElementType, 1, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.BodyProperties.ElementType),
+            Particle.Element(OfficeOpenXml.Drawing.ListStyle.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Paragraph.ElementType, 1, 0)]);
     }
 
-    /// <summary>Represents a:bodyPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.BodyProperties? BodyProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.BodyProperties.ElementType) as OfficeOpenXml.Drawing.BodyProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.BodyProperties.ElementType);
-    }
+    /// <summary>Represents a:bodyPr</summary>
+    public OfficeOpenXml.Drawing.BodyProperties? BodyProperties { get => GetElement(OfficeOpenXml.Drawing.BodyProperties.ElementType) as OfficeOpenXml.Drawing.BodyProperties; set => SetElement(value, OfficeOpenXml.Drawing.BodyProperties.ElementType); }
 
-    /// <summary>Text List Styles. Represents a:lstStyle. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.ListStyle? ListStyle
-    {
-        get => GetElement(OfficeOpenXml.Drawing.ListStyle.ElementType) as OfficeOpenXml.Drawing.ListStyle;
-        set => SetElement(value, OfficeOpenXml.Drawing.ListStyle.ElementType);
-    }
+    /// <summary>Text List Styles. Represents a:lstStyle</summary>
+    public OfficeOpenXml.Drawing.ListStyle? ListStyle { get => GetElement(OfficeOpenXml.Drawing.ListStyle.ElementType) as OfficeOpenXml.Drawing.ListStyle; set => SetElement(value, OfficeOpenXml.Drawing.ListStyle.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextBody>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:extLst.</summary>
+/// <summary>The dgm:extLst element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.PtExtension" /> <c>&lt;a:ext></c></item>
+///   <item><see cref="Drawing.PtExtension" /> <c>&lt;a:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class PtExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_PtExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "extLst"), new(Ns.a, "CT_PtExtensionList"));
 
-    public PtExtensionList()
-    {
-    }
+    public PtExtensionList() { }
 
-    public PtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public PtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public PtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public PtExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public PtExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public PtExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Drawing.PtExtension.ElementType, static () => new OfficeOpenXml.Drawing.PtExtension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.PtExtension.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.PtExtension.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PtExtensionList>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:ext.</summary>
+/// <summary>The dgm:ext element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Diagram12.TextListStyleType" /> <c>&lt;dgm1612:lstStyle></c></item>
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Diagram11.NumberDiagramInfoList" /> <c>&lt;dgm1611:autoBuNodeInfoLst></c></item>
+///   <item><see cref="Office2019.Drawing.Diagram12.TextListStyleType" /> <c>&lt;dgm1612:lstStyle></c></item>
+///   <item><see cref="Office2019.Drawing.Diagram11.NumberDiagramInfoList" /> <c>&lt;dgm1611:autoBuNodeInfoLst></c></item>
 /// </list>
 /// </remarks>
 public partial class DiagramDefinitionExtension : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "ext"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinitionExtension"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "ext"), new(Ns.dgm, "CT_DiagramDefinitionExtension"));
 
-    public DiagramDefinitionExtension()
-    {
-    }
+    public DiagramDefinitionExtension() { }
 
-    public DiagramDefinitionExtension(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DiagramDefinitionExtension(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DiagramDefinitionExtension(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DiagramDefinitionExtension(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DiagramDefinitionExtension(string outerXml) : base(outerXml)
-    {
-    }
+    public DiagramDefinitionExtension(string outerXml) : base(outerXml) { }
 
-    public StringValue? Uri
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uri { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -5347,199 +3690,145 @@ public partial class DiagramDefinitionExtension : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Office2019.Drawing.Diagram12.TextListStyleType.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Diagram12.TextListStyleType());
         builder.AddChild(OfficeOpenXml.Office2019.Drawing.Diagram11.NumberDiagramInfoList.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Diagram11.NumberDiagramInfoList());
-        builder.AddElement<DiagramDefinitionExtension>()
-            .AddAttribute("uri", _ => _.Uri, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+        builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
         {
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Diagram11.NumberDiagramInfoList.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new ElementParticle(OfficeOpenXml.Office2019.Drawing.Diagram12.TextListStyleType.ElementType, 1, 1, version: FileFormatVersions.Office2019),
-            new AnyParticle(0, 1)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.Particle = Particle.Choice([
+            Particle.Element(OfficeOpenXml.Office2019.Drawing.Diagram11.NumberDiagramInfoList.ElementType, version: FileFormatVersions.Office2019),
+            Particle.Element(OfficeOpenXml.Office2019.Drawing.Diagram12.TextListStyleType.ElementType, version: FileFormatVersions.Office2019),
+            Particle.Any(0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DiagramDefinitionExtension>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:sampData.</summary>
+/// <summary>The dgm:sampData element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DataModel" /> <c>&lt;dgm:dataModel></c></item>
+///   <item><see cref="Drawing.Diagrams.DataModel" /> <c>&lt;dgm:dataModel></c></item>
 /// </list>
 /// </remarks>
 public partial class SampleData : SampleDataType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "sampData"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SampleData"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "sampData"), new(Ns.dgm, "CT_SampleData"));
 
-    public SampleData()
-    {
-    }
+    public SampleData() { }
 
-    public SampleData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SampleData(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SampleData(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SampleData(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SampleData(string outerXml) : base(outerXml)
-    {
-    }
+    public SampleData(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(DataModel.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(DataModel.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SampleData>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:styleData.</summary>
+/// <summary>The dgm:styleData element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DataModel" /> <c>&lt;dgm:dataModel></c></item>
+///   <item><see cref="Drawing.Diagrams.DataModel" /> <c>&lt;dgm:dataModel></c></item>
 /// </list>
 /// </remarks>
 public partial class StyleData : SampleDataType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "styleData"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SampleData"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "styleData"), new(Ns.dgm, "CT_SampleData"));
 
-    public StyleData()
-    {
-    }
+    public StyleData() { }
 
-    public StyleData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public StyleData(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public StyleData(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public StyleData(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public StyleData(string outerXml) : base(outerXml)
-    {
-    }
+    public StyleData(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(DataModel.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(DataModel.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StyleData>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is dgm:clrData.</summary>
+/// <summary>The dgm:clrData element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DataModel" /> <c>&lt;dgm:dataModel></c></item>
+///   <item><see cref="Drawing.Diagrams.DataModel" /> <c>&lt;dgm:dataModel></c></item>
 /// </list>
 /// </remarks>
 public partial class ColorData : SampleDataType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "clrData"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SampleData"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "clrData"), new(Ns.dgm, "CT_SampleData"));
 
-    public ColorData()
-    {
-    }
+    public ColorData() { }
 
-    public ColorData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ColorData(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ColorData(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ColorData(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ColorData(string outerXml) : base(outerXml)
-    {
-    }
+    public ColorData(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(DataModel.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(DataModel.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColorData>(deep);
 }
 
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.Diagrams.DataModel" /> <c>&lt;dgm:dataModel></c></item>
+///   <item><see cref="Drawing.Diagrams.DataModel" /> <c>&lt;dgm:dataModel></c></item>
 /// </list>
 /// </remarks>
 public abstract partial class SampleDataType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_SampleData"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.dgm, "CT_SampleData"));
 
-    protected SampleDataType()
-    {
-    }
+    protected SampleDataType() { }
 
-    protected SampleDataType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    protected SampleDataType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    protected SampleDataType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    protected SampleDataType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    protected SampleDataType(string outerXml) : base(outerXml)
-    {
-    }
+    protected SampleDataType(string outerXml) : base(outerXml) { }
 
     /// <summary>Represents useDef in the schema</summary>
-    public BooleanValue? UseDefault
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? UseDefault { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.AddChild(DataModel.ElementType, static () => new DataModel());
-        builder.AddElement<SampleDataType>()
-            .AddAttribute("useDef", _ => _.UseDefault);
+        builder.AddAttribute<BooleanValue>("useDef", nameof(UseDefault));
     }
 
-    /// <summary>Represents dgm:dataModel. xmlns:dgm = http://schemas.openxmlformats.org/drawingml/2006/diagram</summary>
-    public DataModel? DataModel
-    {
-        get => GetElement(DataModel.ElementType) as DataModel;
-        set => SetElement(value, DataModel.ElementType);
-    }
+    /// <summary>Represents dgm:dataModel</summary>
+    public DataModel? DataModel { get => GetElement(DataModel.ElementType) as DataModel; set => SetElement(value, DataModel.ElementType); }
 }
 
 /// <summary>
 /// <para>List of extensions to the CT_DiagramDefintions type..</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm:extLst.</para>
+/// <para>The dgm:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -5549,36 +3838,25 @@ public abstract partial class SampleDataType : OpenXmlCompositeElement
 /// </remarks>
 public partial class DiagramDefinitionExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/diagram", "CT_DiagramDefinitionExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "extLst"), new(Ns.dgm, "CT_DiagramDefinitionExtensionList"));
 
-    public DiagramDefinitionExtensionList()
-    {
-    }
+    public DiagramDefinitionExtensionList() { }
 
-    public DiagramDefinitionExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DiagramDefinitionExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DiagramDefinitionExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DiagramDefinitionExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DiagramDefinitionExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public DiagramDefinitionExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(DiagramDefinitionExtension.ElementType, static () => new DiagramDefinitionExtension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(DiagramDefinitionExtension.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(DiagramDefinitionExtension.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DiagramDefinitionExtensionList>(deep);
 }
 
@@ -5587,20 +3865,13 @@ public readonly record struct ColorApplicationMethodValues : IEnumValue, IEnumVa
     private readonly string? _value;
     public ColorApplicationMethodValues(string value) => _value = value;
     ColorApplicationMethodValues IEnumValueFactory<ColorApplicationMethodValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "span" => true,
-        "cycle" => true,
-        "repeat" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "span" or "cycle" or "repeat";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "span";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static ColorApplicationMethodValues Span => new("span");
     public static ColorApplicationMethodValues Cycle => new("cycle");
     public static ColorApplicationMethodValues Repeat => new("repeat");
-
 }
 
 public readonly record struct HueDirectionValues : IEnumValue, IEnumValueFactory<HueDirectionValues>
@@ -5608,12 +3879,7 @@ public readonly record struct HueDirectionValues : IEnumValue, IEnumValueFactory
     private readonly string? _value;
     public HueDirectionValues(string value) => _value = value;
     HueDirectionValues IEnumValueFactory<HueDirectionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "cw" => true,
-        "ccw" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "cw" or "ccw";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "cw";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -5621,7 +3887,6 @@ public readonly record struct HueDirectionValues : IEnumValue, IEnumValueFactory
     public static HueDirectionValues Clockwise => new("cw");
     /// <summary>Counterclockwise Hue Direction. Represents "ccw" in the schema</summary>
     public static HueDirectionValues Counterclockwise => new("ccw");
-
 }
 
 public readonly record struct PointValues : IEnumValue, IEnumValueFactory<PointValues>
@@ -5629,16 +3894,7 @@ public readonly record struct PointValues : IEnumValue, IEnumValueFactory<PointV
     private readonly string? _value;
     public PointValues(string value) => _value = value;
     PointValues IEnumValueFactory<PointValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "node" => true,
-        "asst" => true,
-        "doc" => true,
-        "pres" => true,
-        "parTrans" => true,
-        "sibTrans" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "node" or "asst" or "doc" or "pres" or "parTrans" or "sibTrans";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "node";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -5653,7 +3909,6 @@ public readonly record struct PointValues : IEnumValue, IEnumValueFactory<PointV
     public static PointValues ParentTransition => new("parTrans");
     /// <summary>Represents "sibTrans" in the schema</summary>
     public static PointValues SiblingTransition => new("sibTrans");
-
 }
 
 public readonly record struct ConnectionValues : IEnumValue, IEnumValueFactory<ConnectionValues>
@@ -5661,14 +3916,7 @@ public readonly record struct ConnectionValues : IEnumValue, IEnumValueFactory<C
     private readonly string? _value;
     public ConnectionValues(string value) => _value = value;
     ConnectionValues IEnumValueFactory<ConnectionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "parOf" => true,
-        "presOf" => true,
-        "presParOf" => true,
-        "unknownRelationship" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "parOf" or "presOf" or "presParOf" or "unknownRelationship";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "parOf";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -5679,7 +3927,6 @@ public readonly record struct ConnectionValues : IEnumValue, IEnumValueFactory<C
     /// <summary>Represents "presParOf" in the schema</summary>
     public static ConnectionValues PresentationParentOf => new("presParOf");
     public static ConnectionValues UnknownRelationship => new("unknownRelationship");
-
 }
 
 /// <summary>Diagram Direction Definition</summary>
@@ -5688,12 +3935,7 @@ public readonly record struct DirectionValues : IEnumValue, IEnumValueFactory<Di
     private readonly string? _value;
     public DirectionValues(string value) => _value = value;
     DirectionValues IEnumValueFactory<DirectionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "norm" => true,
-        "rev" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "norm" or "rev";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "norm";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -5701,7 +3943,6 @@ public readonly record struct DirectionValues : IEnumValue, IEnumValueFactory<Di
     public static DirectionValues Normal => new("norm");
     /// <summary>Reversed Direction. Represents "rev" in the schema</summary>
     public static DirectionValues Reversed => new("rev");
-
 }
 
 public readonly record struct HierarchyBranchStyleValues : IEnumValue, IEnumValueFactory<HierarchyBranchStyleValues>
@@ -5709,15 +3950,7 @@ public readonly record struct HierarchyBranchStyleValues : IEnumValue, IEnumValu
     private readonly string? _value;
     public HierarchyBranchStyleValues(string value) => _value = value;
     HierarchyBranchStyleValues IEnumValueFactory<HierarchyBranchStyleValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "l" => true,
-        "r" => true,
-        "hang" => true,
-        "std" => true,
-        "init" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "l" or "r" or "hang" or "std" or "init";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "l";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -5731,7 +3964,6 @@ public readonly record struct HierarchyBranchStyleValues : IEnumValue, IEnumValu
     public static HierarchyBranchStyleValues Standard => new("std");
     /// <summary>Represents "init" in the schema</summary>
     public static HierarchyBranchStyleValues Initial => new("init");
-
 }
 
 /// <summary>One by One Animation Value Definition</summary>
@@ -5740,13 +3972,7 @@ public readonly record struct AnimateOneByOneValues : IEnumValue, IEnumValueFact
     private readonly string? _value;
     public AnimateOneByOneValues(string value) => _value = value;
     AnimateOneByOneValues IEnumValueFactory<AnimateOneByOneValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "one" => true,
-        "branch" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "one" or "branch";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -5755,7 +3981,6 @@ public readonly record struct AnimateOneByOneValues : IEnumValue, IEnumValueFact
     public static AnimateOneByOneValues One => new("one");
     /// <summary>By Branch One By One</summary>
     public static AnimateOneByOneValues Branch => new("branch");
-
 }
 
 public readonly record struct AnimationLevelStringValues : IEnumValue, IEnumValueFactory<AnimationLevelStringValues>
@@ -5763,13 +3988,7 @@ public readonly record struct AnimationLevelStringValues : IEnumValue, IEnumValu
     private readonly string? _value;
     public AnimationLevelStringValues(string value) => _value = value;
     AnimationLevelStringValues IEnumValueFactory<AnimationLevelStringValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "lvl" => true,
-        "ctr" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "lvl" or "ctr";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -5779,7 +3998,6 @@ public readonly record struct AnimationLevelStringValues : IEnumValue, IEnumValu
     public static AnimationLevelStringValues Level => new("lvl");
     /// <summary>From Center Animation. Represents "ctr" in the schema</summary>
     public static AnimationLevelStringValues Center => new("ctr");
-
 }
 
 /// <summary>Resize Handle</summary>
@@ -5788,19 +4006,13 @@ public readonly record struct ResizeHandlesStringValues : IEnumValue, IEnumValue
     private readonly string? _value;
     public ResizeHandlesStringValues(string value) => _value = value;
     ResizeHandlesStringValues IEnumValueFactory<ResizeHandlesStringValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "exact" => true,
-        "rel" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "exact" or "rel";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "exact";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static ResizeHandlesStringValues Exact => new("exact");
     /// <summary>Represents "rel" in the schema</summary>
     public static ResizeHandlesStringValues Relative => new("rel");
-
 }
 
 public readonly record struct AlgorithmValues : IEnumValue, IEnumValueFactory<AlgorithmValues>
@@ -5808,20 +4020,7 @@ public readonly record struct AlgorithmValues : IEnumValue, IEnumValueFactory<Al
     private readonly string? _value;
     public AlgorithmValues(string value) => _value = value;
     AlgorithmValues IEnumValueFactory<AlgorithmValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "composite" => true,
-        "conn" => true,
-        "cycle" => true,
-        "hierChild" => true,
-        "hierRoot" => true,
-        "pyra" => true,
-        "lin" => true,
-        "sp" => true,
-        "tx" => true,
-        "snake" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "composite" or "conn" or "cycle" or "hierChild" or "hierRoot" or "pyra" or "lin" or "sp" or "tx" or "snake";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "composite";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -5844,7 +4043,6 @@ public readonly record struct AlgorithmValues : IEnumValue, IEnumValueFactory<Al
     public static AlgorithmValues Text => new("tx");
     /// <summary>Snake Algorithm</summary>
     public static AlgorithmValues Snake => new("snake");
-
 }
 
 public readonly record struct AxisValues : IEnumValue, IEnumValueFactory<AxisValues>
@@ -5852,23 +4050,7 @@ public readonly record struct AxisValues : IEnumValue, IEnumValueFactory<AxisVal
     private readonly string? _value;
     public AxisValues(string value) => _value = value;
     AxisValues IEnumValueFactory<AxisValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "self" => true,
-        "ch" => true,
-        "des" => true,
-        "desOrSelf" => true,
-        "par" => true,
-        "ancst" => true,
-        "ancstOrSelf" => true,
-        "followSib" => true,
-        "precedSib" => true,
-        "follow" => true,
-        "preced" => true,
-        "root" => true,
-        "none" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "self" or "ch" or "des" or "desOrSelf" or "par" or "ancst" or "ancstOrSelf" or "followSib" or "precedSib" or "follow" or "preced" or "root" or "none";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "self";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -5894,7 +4076,6 @@ public readonly record struct AxisValues : IEnumValue, IEnumValueFactory<AxisVal
     public static AxisValues Preceding => new("preced");
     public static AxisValues Root => new("root");
     public static AxisValues None => new("none");
-
 }
 
 /// <summary>Boolean Constraint</summary>
@@ -5903,14 +4084,7 @@ public readonly record struct BoolOperatorValues : IEnumValue, IEnumValueFactory
     private readonly string? _value;
     public BoolOperatorValues(string value) => _value = value;
     BoolOperatorValues IEnumValueFactory<BoolOperatorValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "equ" => true,
-        "gte" => true,
-        "lte" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "equ" or "gte" or "lte";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -5921,7 +4095,6 @@ public readonly record struct BoolOperatorValues : IEnumValue, IEnumValueFactory
     public static BoolOperatorValues GreaterThanOrEqualTo => new("gte");
     /// <summary>Represents "lte" in the schema</summary>
     public static BoolOperatorValues LessThanOrEqualTo => new("lte");
-
 }
 
 public readonly record struct ChildOrderValues : IEnumValue, IEnumValueFactory<ChildOrderValues>
@@ -5929,12 +4102,7 @@ public readonly record struct ChildOrderValues : IEnumValue, IEnumValueFactory<C
     private readonly string? _value;
     public ChildOrderValues(string value) => _value = value;
     ChildOrderValues IEnumValueFactory<ChildOrderValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "b" => true,
-        "t" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "b" or "t";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "b";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -5942,7 +4110,6 @@ public readonly record struct ChildOrderValues : IEnumValue, IEnumValueFactory<C
     public static ChildOrderValues Bottom => new("b");
     /// <summary>Represents "t" in the schema</summary>
     public static ChildOrderValues Top => new("t");
-
 }
 
 public readonly record struct ConstraintValues : IEnumValue, IEnumValueFactory<ConstraintValues>
@@ -5950,74 +4117,7 @@ public readonly record struct ConstraintValues : IEnumValue, IEnumValueFactory<C
     private readonly string? _value;
     public ConstraintValues(string value) => _value = value;
     ConstraintValues IEnumValueFactory<ConstraintValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "alignOff" => true,
-        "begMarg" => true,
-        "bendDist" => true,
-        "begPad" => true,
-        "b" => true,
-        "bMarg" => true,
-        "bOff" => true,
-        "ctrX" => true,
-        "ctrXOff" => true,
-        "ctrY" => true,
-        "ctrYOff" => true,
-        "connDist" => true,
-        "diam" => true,
-        "endMarg" => true,
-        "endPad" => true,
-        "h" => true,
-        "hArH" => true,
-        "hOff" => true,
-        "l" => true,
-        "lMarg" => true,
-        "lOff" => true,
-        "r" => true,
-        "rMarg" => true,
-        "rOff" => true,
-        "primFontSz" => true,
-        "pyraAcctRatio" => true,
-        "secFontSz" => true,
-        "sibSp" => true,
-        "secSibSp" => true,
-        "sp" => true,
-        "stemThick" => true,
-        "t" => true,
-        "tMarg" => true,
-        "tOff" => true,
-        "userA" => true,
-        "userB" => true,
-        "userC" => true,
-        "userD" => true,
-        "userE" => true,
-        "userF" => true,
-        "userG" => true,
-        "userH" => true,
-        "userI" => true,
-        "userJ" => true,
-        "userK" => true,
-        "userL" => true,
-        "userM" => true,
-        "userN" => true,
-        "userO" => true,
-        "userP" => true,
-        "userQ" => true,
-        "userR" => true,
-        "userS" => true,
-        "userT" => true,
-        "userU" => true,
-        "userV" => true,
-        "userW" => true,
-        "userX" => true,
-        "userY" => true,
-        "userZ" => true,
-        "w" => true,
-        "wArH" => true,
-        "wOff" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "alignOff" or "begMarg" or "bendDist" or "begPad" or "b" or "bMarg" or "bOff" or "ctrX" or "ctrXOff" or "ctrY" or "ctrYOff" or "connDist" or "diam" or "endMarg" or "endPad" or "h" or "hArH" or "hOff" or "l" or "lMarg" or "lOff" or "r" or "rMarg" or "rOff" or "primFontSz" or "pyraAcctRatio" or "secFontSz" or "sibSp" or "secSibSp" or "sp" or "stemThick" or "t" or "tMarg" or "tOff" or "userA" or "userB" or "userC" or "userD" or "userE" or "userF" or "userG" or "userH" or "userI" or "userJ" or "userK" or "userL" or "userM" or "userN" or "userO" or "userP" or "userQ" or "userR" or "userS" or "userT" or "userU" or "userV" or "userW" or "userX" or "userY" or "userZ" or "w" or "wArH" or "wOff";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6149,7 +4249,6 @@ public readonly record struct ConstraintValues : IEnumValue, IEnumValueFactory<C
     public static ConstraintValues ArrowheadWidth => new("wArH");
     /// <summary>Represents "wOff" in the schema</summary>
     public static ConstraintValues WidthOffset => new("wOff");
-
 }
 
 public readonly record struct ConstraintRelationshipValues : IEnumValue, IEnumValueFactory<ConstraintRelationshipValues>
@@ -6157,13 +4256,7 @@ public readonly record struct ConstraintRelationshipValues : IEnumValue, IEnumVa
     private readonly string? _value;
     public ConstraintRelationshipValues(string value) => _value = value;
     ConstraintRelationshipValues IEnumValueFactory<ConstraintRelationshipValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "self" => true,
-        "ch" => true,
-        "des" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "self" or "ch" or "des";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "self";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6172,7 +4265,6 @@ public readonly record struct ConstraintRelationshipValues : IEnumValue, IEnumVa
     public static ConstraintRelationshipValues Child => new("ch");
     /// <summary>Represents "des" in the schema</summary>
     public static ConstraintRelationshipValues Descendant => new("des");
-
 }
 
 public readonly record struct ElementValues : IEnumValue, IEnumValueFactory<ElementValues>
@@ -6180,20 +4272,7 @@ public readonly record struct ElementValues : IEnumValue, IEnumValueFactory<Elem
     private readonly string? _value;
     public ElementValues(string value) => _value = value;
     ElementValues IEnumValueFactory<ElementValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "all" => true,
-        "doc" => true,
-        "node" => true,
-        "norm" => true,
-        "nonNorm" => true,
-        "asst" => true,
-        "nonAsst" => true,
-        "parTrans" => true,
-        "pres" => true,
-        "sibTrans" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "all" or "doc" or "node" or "norm" or "nonNorm" or "asst" or "nonAsst" or "parTrans" or "pres" or "sibTrans";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "all";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6215,7 +4294,6 @@ public readonly record struct ElementValues : IEnumValue, IEnumValueFactory<Elem
     public static ElementValues Presentation => new("pres");
     /// <summary>Represents "sibTrans" in the schema</summary>
     public static ElementValues SiblingTransition => new("sibTrans");
-
 }
 
 /// <summary>Parameter Identifier</summary>
@@ -6224,65 +4302,7 @@ public readonly record struct ParameterIdValues : IEnumValue, IEnumValueFactory<
     private readonly string? _value;
     public ParameterIdValues(string value) => _value = value;
     ParameterIdValues IEnumValueFactory<ParameterIdValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "horzAlign" => true,
-        "vertAlign" => true,
-        "chDir" => true,
-        "chAlign" => true,
-        "secChAlign" => true,
-        "linDir" => true,
-        "secLinDir" => true,
-        "stElem" => true,
-        "bendPt" => true,
-        "connRout" => true,
-        "begSty" => true,
-        "endSty" => true,
-        "dim" => true,
-        "rotPath" => true,
-        "ctrShpMap" => true,
-        "nodeHorzAlign" => true,
-        "nodeVertAlign" => true,
-        "fallback" => true,
-        "txDir" => true,
-        "pyraAcctPos" => true,
-        "pyraAcctTxMar" => true,
-        "txBlDir" => true,
-        "txAnchorHorz" => true,
-        "txAnchorVert" => true,
-        "txAnchorHorzCh" => true,
-        "txAnchorVertCh" => true,
-        "parTxLTRAlign" => true,
-        "parTxRTLAlign" => true,
-        "shpTxLTRAlignCh" => true,
-        "shpTxRTLAlignCh" => true,
-        "autoTxRot" => true,
-        "grDir" => true,
-        "flowDir" => true,
-        "contDir" => true,
-        "bkpt" => true,
-        "off" => true,
-        "hierAlign" => true,
-        "bkPtFixedVal" => true,
-        "stBulletLvl" => true,
-        "stAng" => true,
-        "spanAng" => true,
-        "ar" => true,
-        "lnSpPar" => true,
-        "lnSpAfParP" => true,
-        "lnSpCh" => true,
-        "lnSpAfChP" => true,
-        "rtShortDist" => true,
-        "alignTx" => true,
-        "pyraLvlNode" => true,
-        "pyraAcctBkgdNode" => true,
-        "pyraAcctTxNode" => true,
-        "srcNode" => true,
-        "dstNode" => true,
-        "begPts" => true,
-        "endPts" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "horzAlign" or "vertAlign" or "chDir" or "chAlign" or "secChAlign" or "linDir" or "secLinDir" or "stElem" or "bendPt" or "connRout" or "begSty" or "endSty" or "dim" or "rotPath" or "ctrShpMap" or "nodeHorzAlign" or "nodeVertAlign" or "fallback" or "txDir" or "pyraAcctPos" or "pyraAcctTxMar" or "txBlDir" or "txAnchorHorz" or "txAnchorVert" or "txAnchorHorzCh" or "txAnchorVertCh" or "parTxLTRAlign" or "parTxRTLAlign" or "shpTxLTRAlignCh" or "shpTxRTLAlignCh" or "autoTxRot" or "grDir" or "flowDir" or "contDir" or "bkpt" or "off" or "hierAlign" or "bkPtFixedVal" or "stBulletLvl" or "stAng" or "spanAng" or "ar" or "lnSpPar" or "lnSpAfParP" or "lnSpCh" or "lnSpAfChP" or "rtShortDist" or "alignTx" or "pyraLvlNode" or "pyraAcctBkgdNode" or "pyraAcctTxNode" or "srcNode" or "dstNode" or "begPts" or "endPts";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "horzAlign";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6396,7 +4416,6 @@ public readonly record struct ParameterIdValues : IEnumValue, IEnumValueFactory<
     public static ParameterIdValues BeginningPoints => new("begPts");
     /// <summary>Represents "endPts" in the schema</summary>
     public static ParameterIdValues EndPoints => new("endPts");
-
 }
 
 public readonly record struct FunctionValues : IEnumValue, IEnumValueFactory<FunctionValues>
@@ -6404,18 +4423,7 @@ public readonly record struct FunctionValues : IEnumValue, IEnumValueFactory<Fun
     private readonly string? _value;
     public FunctionValues(string value) => _value = value;
     FunctionValues IEnumValueFactory<FunctionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "cnt" => true,
-        "pos" => true,
-        "revPos" => true,
-        "posEven" => true,
-        "posOdd" => true,
-        "var" => true,
-        "depth" => true,
-        "maxDepth" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "cnt" or "pos" or "revPos" or "posEven" or "posOdd" or "var" or "depth" or "maxDepth";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "cnt";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6433,7 +4441,6 @@ public readonly record struct FunctionValues : IEnumValue, IEnumValueFactory<Fun
     public static FunctionValues Variable => new("var");
     public static FunctionValues Depth => new("depth");
     public static FunctionValues MaxDepth => new("maxDepth");
-
 }
 
 public readonly record struct FunctionOperatorValues : IEnumValue, IEnumValueFactory<FunctionOperatorValues>
@@ -6441,16 +4448,7 @@ public readonly record struct FunctionOperatorValues : IEnumValue, IEnumValueFac
     private readonly string? _value;
     public FunctionOperatorValues(string value) => _value = value;
     FunctionOperatorValues IEnumValueFactory<FunctionOperatorValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "equ" => true,
-        "neq" => true,
-        "gt" => true,
-        "lt" => true,
-        "gte" => true,
-        "lte" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "equ" or "neq" or "gt" or "lt" or "gte" or "lte";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "equ";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6466,7 +4464,6 @@ public readonly record struct FunctionOperatorValues : IEnumValue, IEnumValueFac
     public static FunctionOperatorValues GreaterThanOrEqualTo => new("gte");
     /// <summary>Represents "lte" in the schema</summary>
     public static FunctionOperatorValues LessThanOrEqualTo => new("lte");
-
 }
 
 public readonly record struct HorizontalAlignmentValues : IEnumValue, IEnumValueFactory<HorizontalAlignmentValues>
@@ -6474,14 +4471,7 @@ public readonly record struct HorizontalAlignmentValues : IEnumValue, IEnumValue
     private readonly string? _value;
     public HorizontalAlignmentValues(string value) => _value = value;
     HorizontalAlignmentValues IEnumValueFactory<HorizontalAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "l" => true,
-        "ctr" => true,
-        "r" => true,
-        "none" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "l" or "ctr" or "r" or "none";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "l";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6492,7 +4482,6 @@ public readonly record struct HorizontalAlignmentValues : IEnumValue, IEnumValue
     /// <summary>Represents "r" in the schema</summary>
     public static HorizontalAlignmentValues Right => new("r");
     public static HorizontalAlignmentValues None => new("none");
-
 }
 
 public readonly record struct ChildDirectionValues : IEnumValue, IEnumValueFactory<ChildDirectionValues>
@@ -6500,12 +4489,7 @@ public readonly record struct ChildDirectionValues : IEnumValue, IEnumValueFacto
     private readonly string? _value;
     public ChildDirectionValues(string value) => _value = value;
     ChildDirectionValues IEnumValueFactory<ChildDirectionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "horz" => true,
-        "vert" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "horz" or "vert";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "horz";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6513,7 +4497,6 @@ public readonly record struct ChildDirectionValues : IEnumValue, IEnumValueFacto
     public static ChildDirectionValues Horizontal => new("horz");
     /// <summary>Represents "vert" in the schema</summary>
     public static ChildDirectionValues Vertical => new("vert");
-
 }
 
 public readonly record struct ChildAlignmentValues : IEnumValue, IEnumValueFactory<ChildAlignmentValues>
@@ -6521,14 +4504,7 @@ public readonly record struct ChildAlignmentValues : IEnumValue, IEnumValueFacto
     private readonly string? _value;
     public ChildAlignmentValues(string value) => _value = value;
     ChildAlignmentValues IEnumValueFactory<ChildAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "t" => true,
-        "b" => true,
-        "l" => true,
-        "r" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "t" or "b" or "l" or "r";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "t";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6540,7 +4516,6 @@ public readonly record struct ChildAlignmentValues : IEnumValue, IEnumValueFacto
     public static ChildAlignmentValues Left => new("l");
     /// <summary>Represents "r" in the schema</summary>
     public static ChildAlignmentValues Right => new("r");
-
 }
 
 public readonly record struct SecondaryChildAlignmentValues : IEnumValue, IEnumValueFactory<SecondaryChildAlignmentValues>
@@ -6548,15 +4523,7 @@ public readonly record struct SecondaryChildAlignmentValues : IEnumValue, IEnumV
     private readonly string? _value;
     public SecondaryChildAlignmentValues(string value) => _value = value;
     SecondaryChildAlignmentValues IEnumValueFactory<SecondaryChildAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "t" => true,
-        "b" => true,
-        "l" => true,
-        "r" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "t" or "b" or "l" or "r";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6569,7 +4536,6 @@ public readonly record struct SecondaryChildAlignmentValues : IEnumValue, IEnumV
     public static SecondaryChildAlignmentValues Left => new("l");
     /// <summary>Represents "r" in the schema</summary>
     public static SecondaryChildAlignmentValues Right => new("r");
-
 }
 
 public readonly record struct LinearDirectionValues : IEnumValue, IEnumValueFactory<LinearDirectionValues>
@@ -6577,14 +4543,7 @@ public readonly record struct LinearDirectionValues : IEnumValue, IEnumValueFact
     private readonly string? _value;
     public LinearDirectionValues(string value) => _value = value;
     LinearDirectionValues IEnumValueFactory<LinearDirectionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "fromL" => true,
-        "fromR" => true,
-        "fromT" => true,
-        "fromB" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "fromL" or "fromR" or "fromT" or "fromB";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "fromL";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6596,7 +4555,6 @@ public readonly record struct LinearDirectionValues : IEnumValue, IEnumValueFact
     public static LinearDirectionValues FromTop => new("fromT");
     /// <summary>Represents "fromB" in the schema</summary>
     public static LinearDirectionValues FromBottom => new("fromB");
-
 }
 
 public readonly record struct SecondaryLinearDirectionValues : IEnumValue, IEnumValueFactory<SecondaryLinearDirectionValues>
@@ -6604,15 +4562,7 @@ public readonly record struct SecondaryLinearDirectionValues : IEnumValue, IEnum
     private readonly string? _value;
     public SecondaryLinearDirectionValues(string value) => _value = value;
     SecondaryLinearDirectionValues IEnumValueFactory<SecondaryLinearDirectionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "fromL" => true,
-        "fromR" => true,
-        "fromT" => true,
-        "fromB" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "fromL" or "fromR" or "fromT" or "fromB";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6625,7 +4575,6 @@ public readonly record struct SecondaryLinearDirectionValues : IEnumValue, IEnum
     public static SecondaryLinearDirectionValues FromTop => new("fromT");
     /// <summary>Represents "fromB" in the schema</summary>
     public static SecondaryLinearDirectionValues FromBottom => new("fromB");
-
 }
 
 public readonly record struct StartingElementValues : IEnumValue, IEnumValueFactory<StartingElementValues>
@@ -6633,19 +4582,13 @@ public readonly record struct StartingElementValues : IEnumValue, IEnumValueFact
     private readonly string? _value;
     public StartingElementValues(string value) => _value = value;
     StartingElementValues IEnumValueFactory<StartingElementValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "node" => true,
-        "trans" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "node" or "trans";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "node";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static StartingElementValues Node => new("node");
     /// <summary>Represents "trans" in the schema</summary>
     public static StartingElementValues Transition => new("trans");
-
 }
 
 public readonly record struct RotationPathValues : IEnumValue, IEnumValueFactory<RotationPathValues>
@@ -6653,18 +4596,12 @@ public readonly record struct RotationPathValues : IEnumValue, IEnumValueFactory
     private readonly string? _value;
     public RotationPathValues(string value) => _value = value;
     RotationPathValues IEnumValueFactory<RotationPathValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "alongPath" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "alongPath";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static RotationPathValues None => new("none");
     public static RotationPathValues AlongPath => new("alongPath");
-
 }
 
 public readonly record struct CenterShapeMappingValues : IEnumValue, IEnumValueFactory<CenterShapeMappingValues>
@@ -6672,19 +4609,13 @@ public readonly record struct CenterShapeMappingValues : IEnumValue, IEnumValueF
     private readonly string? _value;
     public CenterShapeMappingValues(string value) => _value = value;
     CenterShapeMappingValues IEnumValueFactory<CenterShapeMappingValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "fNode" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "fNode";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static CenterShapeMappingValues None => new("none");
     /// <summary>Represents "fNode" in the schema</summary>
     public static CenterShapeMappingValues FirstNode => new("fNode");
-
 }
 
 public readonly record struct BendPointValues : IEnumValue, IEnumValueFactory<BendPointValues>
@@ -6692,13 +4623,7 @@ public readonly record struct BendPointValues : IEnumValue, IEnumValueFactory<Be
     private readonly string? _value;
     public BendPointValues(string value) => _value = value;
     BendPointValues IEnumValueFactory<BendPointValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "beg" => true,
-        "def" => true,
-        "end" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "beg" or "def" or "end";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "beg";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6707,7 +4632,6 @@ public readonly record struct BendPointValues : IEnumValue, IEnumValueFactory<Be
     /// <summary>Represents "def" in the schema</summary>
     public static BendPointValues Default => new("def");
     public static BendPointValues End => new("end");
-
 }
 
 public readonly record struct ConnectorRoutingValues : IEnumValue, IEnumValueFactory<ConnectorRoutingValues>
@@ -6715,14 +4639,7 @@ public readonly record struct ConnectorRoutingValues : IEnumValue, IEnumValueFac
     private readonly string? _value;
     public ConnectorRoutingValues(string value) => _value = value;
     ConnectorRoutingValues IEnumValueFactory<ConnectorRoutingValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "stra" => true,
-        "bend" => true,
-        "curve" => true,
-        "longCurve" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "stra" or "bend" or "curve" or "longCurve";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "stra";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6732,7 +4649,6 @@ public readonly record struct ConnectorRoutingValues : IEnumValue, IEnumValueFac
     public static ConnectorRoutingValues Bending => new("bend");
     public static ConnectorRoutingValues Curve => new("curve");
     public static ConnectorRoutingValues LongCurve => new("longCurve");
-
 }
 
 /// <summary>Arrowhead Styles</summary>
@@ -6741,13 +4657,7 @@ public readonly record struct ArrowheadStyleValues : IEnumValue, IEnumValueFacto
     private readonly string? _value;
     public ArrowheadStyleValues(string value) => _value = value;
     ArrowheadStyleValues IEnumValueFactory<ArrowheadStyleValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "auto" => true,
-        "arr" => true,
-        "noArr" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "auto" or "arr" or "noArr";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "auto";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6756,7 +4666,6 @@ public readonly record struct ArrowheadStyleValues : IEnumValue, IEnumValueFacto
     public static ArrowheadStyleValues Arrow => new("arr");
     /// <summary>No Arrowhead. Represents "noArr" in the schema</summary>
     public static ArrowheadStyleValues NoArrow => new("noArr");
-
 }
 
 public readonly record struct ConnectorDimensionValues : IEnumValue, IEnumValueFactory<ConnectorDimensionValues>
@@ -6764,13 +4673,7 @@ public readonly record struct ConnectorDimensionValues : IEnumValue, IEnumValueF
     private readonly string? _value;
     public ConnectorDimensionValues(string value) => _value = value;
     ConnectorDimensionValues IEnumValueFactory<ConnectorDimensionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "1D" => true,
-        "2D" => true,
-        "cust" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "1D" or "2D" or "cust";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "1D";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6780,7 +4683,6 @@ public readonly record struct ConnectorDimensionValues : IEnumValue, IEnumValueF
     public static ConnectorDimensionValues TwoDimension => new("2D");
     /// <summary>Represents "cust" in the schema</summary>
     public static ConnectorDimensionValues Custom => new("cust");
-
 }
 
 public readonly record struct ConnectorPointValues : IEnumValue, IEnumValueFactory<ConnectorPointValues>
@@ -6788,21 +4690,7 @@ public readonly record struct ConnectorPointValues : IEnumValue, IEnumValueFacto
     private readonly string? _value;
     public ConnectorPointValues(string value) => _value = value;
     ConnectorPointValues IEnumValueFactory<ConnectorPointValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "auto" => true,
-        "bCtr" => true,
-        "ctr" => true,
-        "midL" => true,
-        "midR" => true,
-        "tCtr" => true,
-        "bL" => true,
-        "bR" => true,
-        "tL" => true,
-        "tR" => true,
-        "radial" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "auto" or "bCtr" or "ctr" or "midL" or "midR" or "tCtr" or "bL" or "bR" or "tL" or "tR" or "radial";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "auto";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6826,7 +4714,6 @@ public readonly record struct ConnectorPointValues : IEnumValue, IEnumValueFacto
     /// <summary>Represents "tR" in the schema</summary>
     public static ConnectorPointValues TopRight => new("tR");
     public static ConnectorPointValues Radial => new("radial");
-
 }
 
 public readonly record struct NodeHorizontalAlignmentValues : IEnumValue, IEnumValueFactory<NodeHorizontalAlignmentValues>
@@ -6834,13 +4721,7 @@ public readonly record struct NodeHorizontalAlignmentValues : IEnumValue, IEnumV
     private readonly string? _value;
     public NodeHorizontalAlignmentValues(string value) => _value = value;
     NodeHorizontalAlignmentValues IEnumValueFactory<NodeHorizontalAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "l" => true,
-        "ctr" => true,
-        "r" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "l" or "ctr" or "r";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "l";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6850,7 +4731,6 @@ public readonly record struct NodeHorizontalAlignmentValues : IEnumValue, IEnumV
     public static NodeHorizontalAlignmentValues Center => new("ctr");
     /// <summary>Represents "r" in the schema</summary>
     public static NodeHorizontalAlignmentValues Right => new("r");
-
 }
 
 public readonly record struct NodeVerticalAlignmentValues : IEnumValue, IEnumValueFactory<NodeVerticalAlignmentValues>
@@ -6858,13 +4738,7 @@ public readonly record struct NodeVerticalAlignmentValues : IEnumValue, IEnumVal
     private readonly string? _value;
     public NodeVerticalAlignmentValues(string value) => _value = value;
     NodeVerticalAlignmentValues IEnumValueFactory<NodeVerticalAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "t" => true,
-        "mid" => true,
-        "b" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "t" or "mid" or "b";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "t";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6874,7 +4748,6 @@ public readonly record struct NodeVerticalAlignmentValues : IEnumValue, IEnumVal
     public static NodeVerticalAlignmentValues Middle => new("mid");
     /// <summary>Represents "b" in the schema</summary>
     public static NodeVerticalAlignmentValues Bottom => new("b");
-
 }
 
 public readonly record struct FallbackDimensionValues : IEnumValue, IEnumValueFactory<FallbackDimensionValues>
@@ -6882,12 +4755,7 @@ public readonly record struct FallbackDimensionValues : IEnumValue, IEnumValueFa
     private readonly string? _value;
     public FallbackDimensionValues(string value) => _value = value;
     FallbackDimensionValues IEnumValueFactory<FallbackDimensionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "1D" => true,
-        "2D" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "1D" or "2D";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "1D";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6895,7 +4763,6 @@ public readonly record struct FallbackDimensionValues : IEnumValue, IEnumValueFa
     public static FallbackDimensionValues OneDimension => new("1D");
     /// <summary>2 Dimensions. Represents "2D" in the schema</summary>
     public static FallbackDimensionValues TwoDimension => new("2D");
-
 }
 
 public readonly record struct TextDirectionValues : IEnumValue, IEnumValueFactory<TextDirectionValues>
@@ -6903,12 +4770,7 @@ public readonly record struct TextDirectionValues : IEnumValue, IEnumValueFactor
     private readonly string? _value;
     public TextDirectionValues(string value) => _value = value;
     TextDirectionValues IEnumValueFactory<TextDirectionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "fromT" => true,
-        "fromB" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "fromT" or "fromB";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "fromT";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6916,7 +4778,6 @@ public readonly record struct TextDirectionValues : IEnumValue, IEnumValueFactor
     public static TextDirectionValues FromTop => new("fromT");
     /// <summary>Represents "fromB" in the schema</summary>
     public static TextDirectionValues FromBottom => new("fromB");
-
 }
 
 public readonly record struct PyramidAccentPositionValues : IEnumValue, IEnumValueFactory<PyramidAccentPositionValues>
@@ -6924,12 +4785,7 @@ public readonly record struct PyramidAccentPositionValues : IEnumValue, IEnumVal
     private readonly string? _value;
     public PyramidAccentPositionValues(string value) => _value = value;
     PyramidAccentPositionValues IEnumValueFactory<PyramidAccentPositionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "bef" => true,
-        "aft" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "bef" or "aft";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "bef";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6937,7 +4793,6 @@ public readonly record struct PyramidAccentPositionValues : IEnumValue, IEnumVal
     public static PyramidAccentPositionValues Before => new("bef");
     /// <summary>Pyramid Accent After. Represents "aft" in the schema</summary>
     public static PyramidAccentPositionValues After => new("aft");
-
 }
 
 public readonly record struct PyramidAccentTextMarginValues : IEnumValue, IEnumValueFactory<PyramidAccentTextMarginValues>
@@ -6945,18 +4800,12 @@ public readonly record struct PyramidAccentTextMarginValues : IEnumValue, IEnumV
     private readonly string? _value;
     public PyramidAccentTextMarginValues(string value) => _value = value;
     PyramidAccentTextMarginValues IEnumValueFactory<PyramidAccentTextMarginValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "step" => true,
-        "stack" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "step" or "stack";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "step";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static PyramidAccentTextMarginValues Step => new("step");
     public static PyramidAccentTextMarginValues Stack => new("stack");
-
 }
 
 public readonly record struct TextBlockDirectionValues : IEnumValue, IEnumValueFactory<TextBlockDirectionValues>
@@ -6964,12 +4813,7 @@ public readonly record struct TextBlockDirectionValues : IEnumValue, IEnumValueF
     private readonly string? _value;
     public TextBlockDirectionValues(string value) => _value = value;
     TextBlockDirectionValues IEnumValueFactory<TextBlockDirectionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "horz" => true,
-        "vert" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "horz" or "vert";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "horz";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -6977,7 +4821,6 @@ public readonly record struct TextBlockDirectionValues : IEnumValue, IEnumValueF
     public static TextBlockDirectionValues Horizontal => new("horz");
     /// <summary>Vertical Direction. Represents "vert" in the schema</summary>
     public static TextBlockDirectionValues Vertical => new("vert");
-
 }
 
 public readonly record struct TextAnchorHorizontalValues : IEnumValue, IEnumValueFactory<TextAnchorHorizontalValues>
@@ -6985,19 +4828,13 @@ public readonly record struct TextAnchorHorizontalValues : IEnumValue, IEnumValu
     private readonly string? _value;
     public TextAnchorHorizontalValues(string value) => _value = value;
     TextAnchorHorizontalValues IEnumValueFactory<TextAnchorHorizontalValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "ctr" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "ctr";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static TextAnchorHorizontalValues None => new("none");
     /// <summary>Represents "ctr" in the schema</summary>
     public static TextAnchorHorizontalValues Center => new("ctr");
-
 }
 
 public readonly record struct TextAnchorVerticalValues : IEnumValue, IEnumValueFactory<TextAnchorVerticalValues>
@@ -7005,13 +4842,7 @@ public readonly record struct TextAnchorVerticalValues : IEnumValue, IEnumValueF
     private readonly string? _value;
     public TextAnchorVerticalValues(string value) => _value = value;
     TextAnchorVerticalValues IEnumValueFactory<TextAnchorVerticalValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "t" => true,
-        "mid" => true,
-        "b" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "t" or "mid" or "b";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "t";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7021,7 +4852,6 @@ public readonly record struct TextAnchorVerticalValues : IEnumValue, IEnumValueF
     public static TextAnchorVerticalValues Middle => new("mid");
     /// <summary>Represents "b" in the schema</summary>
     public static TextAnchorVerticalValues Bottom => new("b");
-
 }
 
 public readonly record struct TextAlignmentValues : IEnumValue, IEnumValueFactory<TextAlignmentValues>
@@ -7029,13 +4859,7 @@ public readonly record struct TextAlignmentValues : IEnumValue, IEnumValueFactor
     private readonly string? _value;
     public TextAlignmentValues(string value) => _value = value;
     TextAlignmentValues IEnumValueFactory<TextAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "l" => true,
-        "ctr" => true,
-        "r" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "l" or "ctr" or "r";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "l";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7045,7 +4869,6 @@ public readonly record struct TextAlignmentValues : IEnumValue, IEnumValueFactor
     public static TextAlignmentValues Center => new("ctr");
     /// <summary>Represents "r" in the schema</summary>
     public static TextAlignmentValues Right => new("r");
-
 }
 
 public readonly record struct AutoTextRotationValues : IEnumValue, IEnumValueFactory<AutoTextRotationValues>
@@ -7053,13 +4876,7 @@ public readonly record struct AutoTextRotationValues : IEnumValue, IEnumValueFac
     private readonly string? _value;
     public AutoTextRotationValues(string value) => _value = value;
     AutoTextRotationValues IEnumValueFactory<AutoTextRotationValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "upr" => true,
-        "grav" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "upr" or "grav";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7068,7 +4885,6 @@ public readonly record struct AutoTextRotationValues : IEnumValue, IEnumValueFac
     public static AutoTextRotationValues Upright => new("upr");
     /// <summary>Represents "grav" in the schema</summary>
     public static AutoTextRotationValues Gravity => new("grav");
-
 }
 
 public readonly record struct GrowDirectionValues : IEnumValue, IEnumValueFactory<GrowDirectionValues>
@@ -7076,14 +4892,7 @@ public readonly record struct GrowDirectionValues : IEnumValue, IEnumValueFactor
     private readonly string? _value;
     public GrowDirectionValues(string value) => _value = value;
     GrowDirectionValues IEnumValueFactory<GrowDirectionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "tL" => true,
-        "tR" => true,
-        "bL" => true,
-        "bR" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "tL" or "tR" or "bL" or "bR";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "tL";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7095,7 +4904,6 @@ public readonly record struct GrowDirectionValues : IEnumValue, IEnumValueFactor
     public static GrowDirectionValues BottomLeft => new("bL");
     /// <summary>Represents "bR" in the schema</summary>
     public static GrowDirectionValues BottomRight => new("bR");
-
 }
 
 public readonly record struct FlowDirectionValues : IEnumValue, IEnumValueFactory<FlowDirectionValues>
@@ -7103,19 +4911,13 @@ public readonly record struct FlowDirectionValues : IEnumValue, IEnumValueFactor
     private readonly string? _value;
     public FlowDirectionValues(string value) => _value = value;
     FlowDirectionValues IEnumValueFactory<FlowDirectionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "row" => true,
-        "col" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "row" or "col";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "row";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static FlowDirectionValues Row => new("row");
     /// <summary>Represents "col" in the schema</summary>
     public static FlowDirectionValues Column => new("col");
-
 }
 
 public readonly record struct ContinueDirectionValues : IEnumValue, IEnumValueFactory<ContinueDirectionValues>
@@ -7123,12 +4925,7 @@ public readonly record struct ContinueDirectionValues : IEnumValue, IEnumValueFa
     private readonly string? _value;
     public ContinueDirectionValues(string value) => _value = value;
     ContinueDirectionValues IEnumValueFactory<ContinueDirectionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "revDir" => true,
-        "sameDir" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "revDir" or "sameDir";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "revDir";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7136,7 +4933,6 @@ public readonly record struct ContinueDirectionValues : IEnumValue, IEnumValueFa
     public static ContinueDirectionValues ReverseDirection => new("revDir");
     /// <summary>Represents "sameDir" in the schema</summary>
     public static ContinueDirectionValues SameDirection => new("sameDir");
-
 }
 
 public readonly record struct BreakpointValues : IEnumValue, IEnumValueFactory<BreakpointValues>
@@ -7144,13 +4940,7 @@ public readonly record struct BreakpointValues : IEnumValue, IEnumValueFactory<B
     private readonly string? _value;
     public BreakpointValues(string value) => _value = value;
     BreakpointValues IEnumValueFactory<BreakpointValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "endCnv" => true,
-        "bal" => true,
-        "fixed" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "endCnv" or "bal" or "fixed";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "endCnv";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7159,7 +4949,6 @@ public readonly record struct BreakpointValues : IEnumValue, IEnumValueFactory<B
     /// <summary>Represents "bal" in the schema</summary>
     public static BreakpointValues Balanced => new("bal");
     public static BreakpointValues Fixed => new("fixed");
-
 }
 
 public readonly record struct OffsetValues : IEnumValue, IEnumValueFactory<OffsetValues>
@@ -7167,12 +4956,7 @@ public readonly record struct OffsetValues : IEnumValue, IEnumValueFactory<Offse
     private readonly string? _value;
     public OffsetValues(string value) => _value = value;
     OffsetValues IEnumValueFactory<OffsetValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "ctr" => true,
-        "off" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "ctr" or "off";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "ctr";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7180,7 +4964,6 @@ public readonly record struct OffsetValues : IEnumValue, IEnumValueFactory<Offse
     public static OffsetValues Center => new("ctr");
     /// <summary>Represents "off" in the schema</summary>
     public static OffsetValues Offset => new("off");
-
 }
 
 public readonly record struct HierarchyAlignmentValues : IEnumValue, IEnumValueFactory<HierarchyAlignmentValues>
@@ -7188,26 +4971,7 @@ public readonly record struct HierarchyAlignmentValues : IEnumValue, IEnumValueF
     private readonly string? _value;
     public HierarchyAlignmentValues(string value) => _value = value;
     HierarchyAlignmentValues IEnumValueFactory<HierarchyAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "tL" => true,
-        "tR" => true,
-        "tCtrCh" => true,
-        "tCtrDes" => true,
-        "bL" => true,
-        "bR" => true,
-        "bCtrCh" => true,
-        "bCtrDes" => true,
-        "lT" => true,
-        "lB" => true,
-        "lCtrCh" => true,
-        "lCtrDes" => true,
-        "rT" => true,
-        "rB" => true,
-        "rCtrCh" => true,
-        "rCtrDes" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "tL" or "tR" or "tCtrCh" or "tCtrDes" or "bL" or "bR" or "bCtrCh" or "bCtrDes" or "lT" or "lB" or "lCtrCh" or "lCtrDes" or "rT" or "rB" or "rCtrCh" or "rCtrDes";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "tL";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7243,7 +5007,6 @@ public readonly record struct HierarchyAlignmentValues : IEnumValue, IEnumValueF
     public static HierarchyAlignmentValues RightCenterChildren => new("rCtrCh");
     /// <summary>Represents "rCtrDes" in the schema</summary>
     public static HierarchyAlignmentValues RightCenterDescendants => new("rCtrDes");
-
 }
 
 public readonly record struct VariableValues : IEnumValue, IEnumValueFactory<VariableValues>
@@ -7251,20 +5014,7 @@ public readonly record struct VariableValues : IEnumValue, IEnumValueFactory<Var
     private readonly string? _value;
     public VariableValues(string value) => _value = value;
     VariableValues IEnumValueFactory<VariableValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "orgChart" => true,
-        "chMax" => true,
-        "chPref" => true,
-        "bulEnabled" => true,
-        "dir" => true,
-        "hierBranch" => true,
-        "animOne" => true,
-        "animLvl" => true,
-        "resizeHandles" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "orgChart" or "chMax" or "chPref" or "bulEnabled" or "dir" or "hierBranch" or "animOne" or "animLvl" or "resizeHandles";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -7287,7 +5037,6 @@ public readonly record struct VariableValues : IEnumValue, IEnumValueFactory<Var
     /// <summary>Represents "animLvl" in the schema</summary>
     public static VariableValues AnimationLevel => new("animLvl");
     public static VariableValues ResizeHandles => new("resizeHandles");
-
 }
 
 public readonly record struct OutputShapeValues : IEnumValue, IEnumValueFactory<OutputShapeValues>
@@ -7295,19 +5044,13 @@ public readonly record struct OutputShapeValues : IEnumValue, IEnumValueFactory<
     private readonly string? _value;
     public OutputShapeValues(string value) => _value = value;
     OutputShapeValues IEnumValueFactory<OutputShapeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "conn" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "conn";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static OutputShapeValues None => new("none");
     /// <summary>Represents "conn" in the schema</summary>
     public static OutputShapeValues Connection => new("conn");
-
 }
 
 public readonly record struct VerticalAlignmentValues : IEnumValue, IEnumValueFactory<VerticalAlignmentValues>
@@ -7315,17 +5058,7 @@ public readonly record struct VerticalAlignmentValues : IEnumValue, IEnumValueFa
     private readonly string? _value;
     public VerticalAlignmentValues(string value) => _value = value;
     VerticalAlignmentValues IEnumValueFactory<VerticalAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "t" => true,
-        "mid" => true,
-        "b" => true,
-        "none" => true,
-        "top" => true,
-        "center" => true,
-        "bottom" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "t" or "mid" or "b" or "none" or "top" or "center" or "bottom";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "t";
     FileFormatVersions IEnumValue.Version => InternalValue switch
@@ -7348,5 +5081,4 @@ public readonly record struct VerticalAlignmentValues : IEnumValue, IEnumValueFa
     public static VerticalAlignmentValues Middle2010 => new("center");
     /// <summary>Only available in Office 2010 and later. Represents "bottom" in the schema</summary>
     public static VerticalAlignmentValues Bottom2010 => new("bottom");
-
 }

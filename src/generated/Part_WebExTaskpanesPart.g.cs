@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the WebExTaskpanesPart
-/// </summary>
 public partial class WebExTaskpanesPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,37 +20,17 @@ public partial class WebExTaskpanesPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2011/relationships/webextensiontaskpanes";
     private OfficeOpenXml.Office2013.WebExtentionPane.Taskpanes? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the WebExTaskpanesPart OpenXmlType
-    /// </summary>
-    internal WebExTaskpanesPart()
-    {
-    }
+    internal WebExTaskpanesPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2013.WebExtentionPane.Taskpanes;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2013.WebExtentionPane.Taskpanes; }
 
     internal override OpenXmlPartRootElement? PartRootElement => Taskpanes;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2013.WebExtentionPane.Taskpanes? Taskpanes
     {
         get
@@ -73,19 +50,15 @@ public partial class WebExTaskpanesPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the WebExtensionParts of the WebExTaskpanesPart
-    /// </summary>
     public IEnumerable<WebExtensionPart> WebExtensionParts => GetPartsOfType<WebExtensionPart>();
 
     internal override bool IsInVersion(FileFormatVersions version)
     {
         return version.AtLeast(FileFormatVersions.Office2013);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -104,5 +77,4 @@ public partial class WebExTaskpanesPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

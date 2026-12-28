@@ -13,36 +13,24 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the XmlSignaturePart
-/// </summary>
 public partial class XmlSignaturePart : OpenXmlPart,
     IFixedContentTypePart
 {
     internal const string ContentTypeConstant = "application/vnd.openxmlformats-package.digital-signature-xmlsignature+xml";
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/package/2006/relationships/digital-signature/signature";
 
-    /// <summary>
-    /// Creates an instance of the XmlSignaturePart OpenXmlType
-    /// </summary>
-    internal XmlSignaturePart()
-    {
-    }
+    internal XmlSignaturePart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "sig";
         string ITargetFeature.Path => "_xmlsignatures";
     }
-
 }

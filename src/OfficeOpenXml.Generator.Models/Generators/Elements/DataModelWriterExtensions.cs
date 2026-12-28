@@ -159,12 +159,11 @@ public static class DataModelWriterExtensions
 
         var delimiter = writer.TrackDelimiter(separator: string.Empty, newLineCount: 2);
 
+        writer.WriteNamespaceConstants(services, model, ref delimiter);
+
         foreach (var type in model.Types)
         {
-            // TODO: remove them if this line:
-            //  <xsd:element name="openxmlsdk_49BECFFA_3B03_4D13_8272_D6CCB22579E3" type="xsd:unsignedInt" />
-            // is removed from O16Path_V30.xml
-            if (type.Name.QName.Name == "openxmlsdk_49BECFFA_3B03_4D13_8272_D6CCB22579E3")
+            if (IsSkipped(type))
             {
                 continue;
             }
@@ -182,6 +181,53 @@ public static class DataModelWriterExtensions
         return delimiter.Count > 0;
     }
 
+    // TODO: remove this if this line:
+    //  <xsd:element name="openxmlsdk_49BECFFA_3B03_4D13_8272_D6CCB22579E3" type="xsd:unsignedInt" />
+    // is removed from O16Path_V30.xml
+    static bool IsSkipped(SchemaType type)
+        => type.Name.QName.Name == "openxmlsdk_49BECFFA_3B03_4D13_8272_D6CCB22579E3";
+
+    // The addresses of the namespaces in the names of the file's elements, which each have two. The class is only for
+    // the file, so that every file says what its prefixes mean. The compiler copies constants to where they are used,
+    // so nothing needs the class once the library is built.
+    static void WriteNamespaceConstants(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaNamespace model, ref Delimiter delimiter)
+    {
+        var prefixes = model.Types
+            .Where(_ => !IsSkipped(_))
+            .SelectMany(_ => new[]
+            {
+                _.Name.QName.Prefix,
+                _.Name.Type.Prefix
+            })
+            .Where(_ => _.Length > 0)
+            .Distinct()
+            .Order(StringComparer.Ordinal)
+            .ToList();
+
+        if (prefixes.Count == 0)
+        {
+            return;
+        }
+
+        delimiter.AddDelimiter();
+        writer.WriteLine("file static class Ns");
+
+        using (writer.AddBlock(new()
+               {
+                   IncludeTrailingNewline = false
+               }))
+        {
+            foreach (var prefix in prefixes)
+            {
+                writer.Write("public const string ");
+                writer.Write(prefix);
+                writer.Write(" = ");
+                writer.WriteString(services.GetNamespaceInfo(prefix).Uri);
+                writer.WriteLine(';');
+            }
+        }
+    }
+
     static string GetBaseName(SchemaType type)
     {
         if (type.IsPart)
@@ -193,13 +239,13 @@ public static class DataModelWriterExtensions
     }
 
     // Without endLastLine, the last line is left open, as a block is. What separates the members then starts the next line
-    static void WriteTypeDetails(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element, bool endLastLine)
+    static void WriteTypeDetails(this IndentedTextWriter writer, SchemaType element, bool endLastLine)
     {
         // Some types don't hide a field of a base class, so their "new" gets CS0109. The start of the file turns that off
         writer.Write("internal static readonly new OpenXmlSchemaType ElementType = new(");
-        writer.WriteQName(services, element.Name.QName);
+        writer.WriteQName(element.Name.QName);
         writer.Write(", ");
-        writer.WriteQName(services, element.Name.Type);
+        writer.WriteQName(element.Name.Type);
         writer.Write(");");
 
         if (endLastLine)
@@ -253,7 +299,7 @@ public static class DataModelWriterExtensions
             // public, or protected for an abstract class
             var hasConstructors = !element.IsLeafElement || element.IsLeafText;
 
-            writer.WriteTypeDetails(services, element, endLastLine: hasConstructors);
+            writer.WriteTypeDetails(element, endLastLine: hasConstructors);
 
             if (hasConstructors)
             {
@@ -263,14 +309,7 @@ public static class DataModelWriterExtensions
                 writer.Write(element.GetAccessibility());
                 writer.Write(' ');
                 writer.Write(className);
-                writer.WriteLine("()");
-
-                using (writer.AddBlock(new()
-                       {
-                           IncludeTrailingNewline = false
-                       }))
-                {
-                }
+                writer.Write("() { }");
             }
 
             writer.WriteConstructors(services, element, ref delimiter);
@@ -312,7 +351,6 @@ public static class DataModelWriterExtensions
             if (!element.IsAbstract)
             {
                 delimiter.AddDelimiter();
-                writer.WriteInheritDoc();
                 writer.Write("public override OpenXmlElement CloneNode(bool deep) => CloneImp<");
                 writer.Write(className);
                 writer.Write(">(deep);");
@@ -330,7 +368,7 @@ public static class DataModelWriterExtensions
 
             foreach (var child in element.KnownChildren)
             {
-                var name = services.FindClassName(child, element, inCref: true);
+                var name = services.FindCrefName(child, element);
                 list.Add($"""<see cref="{name}" /> <c>&lt;{child.QName}></c>""");
             }
 
@@ -358,13 +396,12 @@ public static class DataModelWriterExtensions
             // A base class that is no element has no name to give
             if (!element.Name.QName.IsEmpty)
             {
-                summary.Add($"When the object is serialized out as xml, it's qualified name is {element.Name.QName.Prefix}:{element.Name.QName.Name}.");
+                summary.Add($"The {element.Name.QName.Prefix}:{element.Name.QName.Name} element.");
             }
 
             return new()
             {
                 Summary = summary,
-                SummaryOnOneLine = true,
                 Remarks = paragraphs,
                 TrailingNewLineTabs = false,
             };
@@ -422,6 +459,8 @@ public static class DataModelWriterExtensions
                 {
                     var className = services.FindClassName(child, containingType);
 
+                    // One lambda in each class, shared by all that have it as a child, would be less code. But the compiler
+                    // puts it in a type of its own, and loading one for every child made a first document 5% slower to create
                     writer.Write("builder.AddChild(");
                     writer.Write(className);
                     writer.Write(".ElementType, static () => new ");
@@ -430,103 +469,17 @@ public static class DataModelWriterExtensions
                 }
             }
 
-            if (attributes.Count > 0)
+            foreach (var attribute in attributes)
             {
-                var className = services.FindClassName(containingType.Name, fullyQualified: false);
-
-                writer.Write("builder.AddElement<");
-                writer.Write(className);
-                writer.Write(">()");
-
-                writer.WriteLine();
-
-                using (writer.AddIndent(new()
-                       {
-                           IncludeTrailingNewline = false
-                       }))
-                {
-                    var delimiter = writer.TrackDelimiter(separator: string.Empty, newLineCount: 1);
-
-                    foreach (var attribute in attributes)
-                    {
-                        delimiter.AddDelimiter();
-
-                        writer.Write(".AddAttribute(");
-                        writer.WriteItem(attribute.QName);
-                        writer.Write(", _ => _.");
-                        writer.Write(attribute.PropertyName);
-
-                        if (attribute.Validators is [{UnionId: null} single])
-                        {
-                            // One validator fits on the line
-                            writer.Write(", _ => ");
-                            WriteAddValidator(writer, "_", single);
-                        }
-                        else if (attribute.Validators.Count > 0)
-                        {
-                            writer.WriteLine(", _ =>");
-
-                            using (writer.AddBlock(new()
-                                   {
-                                       IncludeTrailingNewline = false
-                                   }))
-                            {
-                                var union = attribute.Validators.GroupBy(_ => _.UnionId);
-
-                                foreach (var group in union.OrderBy(static _ => _.Key))
-                                {
-                                    if (group.Key is null)
-                                    {
-                                        WriteUnion(writer, "_", group);
-                                    }
-                                    else
-                                    {
-                                        writer.WriteLine("_.AddUnion(union =>");
-                                        using (writer.AddBlock(new()
-                                               {
-                                                   IncludeTrailingNewline = false
-                                               }))
-                                        {
-                                            WriteUnion(writer, "union", group);
-                                        }
-
-                                        writer.WriteLine(");");
-                                    }
-                                }
-                            }
-                        }
-
-                        writer.Write(')');
-
-                        void WriteUnion(IndentedTextWriter writer, string name, IEnumerable<Validator> validators)
-                        {
-                            foreach (var validator in validators)
-                            {
-                                WriteAddValidator(writer, name, validator);
-                                writer.WriteLine(';');
-                            }
-                        }
-
-                        void WriteAddValidator(IndentedTextWriter writer, string name, Validator validator)
-                        {
-                            writer.Write(name);
-                            writer.Write(".AddValidator");
-
-                            if (validator.Type is not null)
-                            {
-                                writer.Write('<');
-                                writer.Write(services.ShortenTypeArgument(services.GetSimpleType(validator.Type, validator.IsList), containingType));
-                                writer.Write('>');
-                            }
-
-                            writer.Write('(');
-                            writer.WriteValidator(validator);
-                            writer.Write(')');
-                        }
-                    }
-                }
-
-                writer.WriteLine(';');
+                writer.Write("builder.AddAttribute<");
+                writer.Write(services.ShortenTypeArgument(attribute.Type, containingType));
+                writer.Write(">(");
+                writer.WriteItem(attribute.QName);
+                writer.Write(", nameof(");
+                writer.Write(attribute.PropertyName);
+                writer.Write(')');
+                writer.WriteAttributeValidators(services, containingType, attribute);
+                writer.WriteLine(");");
             }
 
             if (containingType.Particle is not null)
@@ -537,6 +490,73 @@ public static class DataModelWriterExtensions
             }
 
             StringSchematronVisitor.WriteSchematrons(writer, "builder", services.GetSchematrons(containingType.Name.QName));
+        }
+    }
+
+    static void WriteAttributeValidators(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType, SchemaAttribute attribute)
+    {
+        if (attribute.Validators.Count == 0)
+        {
+            return;
+        }
+
+        // The library has a method that takes one validator, so that doesn't need a lambda. One with a type does
+        if (attribute.Validators is [{UnionId: null, Type: null} single])
+        {
+            writer.Write(", ");
+            writer.WriteValidator(single);
+            return;
+        }
+
+        writer.WriteLine(", _ =>");
+
+        using (writer.AddBlock(new()
+               {
+                   IncludeTrailingNewline = false
+               }))
+        {
+            var union = attribute.Validators.GroupBy(_ => _.UnionId);
+
+            foreach (var group in union.OrderBy(static _ => _.Key))
+            {
+                if (group.Key is null)
+                {
+                    AddValidators("_", group);
+                }
+                else
+                {
+                    writer.WriteLine("_.AddUnion(union =>");
+                    using (writer.AddBlock(new()
+                           {
+                               IncludeTrailingNewline = false
+                           }))
+                    {
+                        AddValidators("union", group);
+                    }
+
+                    writer.WriteLine(");");
+                }
+            }
+        }
+
+        void AddValidators(string name, IEnumerable<Validator> validators)
+        {
+            foreach (var validator in validators)
+            {
+                writer.Write(name);
+                writer.Write(".AddValidator");
+
+                if (validator.Type is not null)
+                {
+                    writer.Write('<');
+                    writer.Write(services.ShortenTypeArgument(services.GetSimpleType(validator.Type, validator.IsList), containingType));
+                    writer.Write('>');
+                }
+
+                writer.Write('(');
+                writer.WriteValidator(validator);
+                writer.WriteLine(");");
+            }
         }
     }
 
@@ -563,40 +583,33 @@ public static class DataModelWriterExtensions
         writer.Write("public ");
         writer.Write(className);
         writer.Write("? ");
-        writer.WriteLine(element.PropertyName);
-
-        using (writer.AddBlock(new()
-               {
-                   IncludeTrailingNewline = false
-               }))
-        {
-            writer.Write("get => GetElement(");
-            writer.Write(className);
-            writer.Write(".ElementType) as ");
-            writer.Write(className);
-            writer.WriteLine(';');
-
-            writer.Write("set => SetElement(value, ");
-            writer.Write(className);
-            writer.WriteLine(".ElementType);");
-        }
+        writer.Write(element.PropertyName);
+        writer.Write(" { get => GetElement(");
+        writer.Write(className);
+        writer.Write(".ElementType) as ");
+        writer.Write(className);
+        writer.Write("; set => SetElement(value, ");
+        writer.Write(className);
+        writer.Write(".ElementType); }");
     }
 
-    static void WriteQName(this IndentedTextWriter writer, OpenXmlGeneratorServices services, QName qname)
+    // The namespace is one of the constants from WriteNamespaceConstants
+    static void WriteQName(this IndentedTextWriter writer, QName qname)
     {
         writer.Write("new(");
-        writer.WriteString(services.GetNamespaceInfo(qname.Prefix).Uri);
+
+        if (qname.Prefix.Length == 0)
+        {
+            writer.WriteString(string.Empty);
+        }
+        else
+        {
+            writer.Write("Ns.");
+            writer.Write(qname.Prefix);
+        }
+
         writer.Write(", ");
         writer.WriteString(qname.Name);
-        writer.Write(')');
-    }
-
-    internal static void WriteTypedName(this IndentedTextWriter writer, OpenXmlGeneratorServices services, TypedQName typed)
-    {
-        writer.Write("new(");
-        writer.WriteQName(services, typed.Type);
-        writer.Write(", ");
-        writer.WriteQName(services, typed.QName);
         writer.Write(')');
     }
 
@@ -604,7 +617,7 @@ public static class DataModelWriterExtensions
     {
         var type = services.ShortenTypeArgument(attribute.Type, parent);
 
-        writer.WriteAttributeComment(services, attribute);
+        writer.WriteAttributeComment(attribute);
 
         if (attributeStrings is not null)
         {
@@ -617,18 +630,10 @@ public static class DataModelWriterExtensions
         writer.Write("public ");
         writer.Write(type);
         writer.Write("? ");
-        writer.WriteLine(attribute.PropertyName);
-
-        using (writer.AddBlock(new()
-               {
-                   IncludeTrailingNewline = false
-               }))
-        {
-            writer.Write("get => GetAttribute<");
-            writer.Write(type);
-            writer.WriteLine(">();");
-            writer.WriteLine("set => SetAttribute(value);");
-        }
+        writer.Write(attribute.PropertyName);
+        writer.Write(" { get => GetAttribute<");
+        writer.Write(type);
+        writer.Write(">(); set => SetAttribute(value); }");
     }
 
     // Words that a comment can add to a name without saying more: "Linked to Source" for sourceLinked
@@ -653,9 +658,9 @@ public static class DataModelWriterExtensions
         "with"
     ];
 
-    // The comment of a property for a child element: its tag and namespace, which the name of the property doesn't
-    // give. The description in the data is nearly always the name of the property again, or the summary of the class
-    // of the element, so it is only written when it is neither.
+    // The comment of a property for a child element: its tag, which the name of the property doesn't give. The
+    // description in the data is nearly always the name of the property again, or the summary of the class of the
+    // element, so it is only written when it is neither.
     static void WriteElementComment(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType parent, SchemaElement element, string propertyName)
     {
         List<string> sentences = [];
@@ -675,14 +680,13 @@ public static class DataModelWriterExtensions
         }
 
         sentences.Add($"Represents {name}");
-        sentences.Add($"xmlns:{name.Prefix} = {services.GetNamespaceInfo(name.Prefix).Uri}");
 
         writer.WriteSummaryLine(string.Join(". ", sentences));
     }
 
     // The comment of a property for an attribute: only what the name of the property doesn't say, on one line because
     // there are thousands of them. Many have no comment at all.
-    static void WriteAttributeComment(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaAttribute attribute)
+    static void WriteAttributeComment(this IndentedTextWriter writer, SchemaAttribute attribute)
     {
         List<string> sentences = [];
         var name = attribute.QName;
@@ -699,19 +703,9 @@ public static class DataModelWriterExtensions
             sentences.Add($"Only available in {version.ToFormattedString()} and later");
         }
 
-        var hasPrefix = !string.IsNullOrEmpty(name.Prefix);
-
-        if (hasPrefix || !IsNamedAfter(propertyName, name.Name))
+        if (!string.IsNullOrEmpty(name.Prefix) || !IsNamedAfter(propertyName, name.Name))
         {
-            var represents = $"Represents {name} in the schema";
-
-            // Last, so that nothing follows the address
-            if (hasPrefix)
-            {
-                represents += $": xmlns:{name.Prefix}={services.GetNamespaceInfo(name.Prefix).Uri}";
-            }
-
-            sentences.Add(represents);
+            sentences.Add($"Represents {name} in the schema");
         }
 
         if (sentences.Count > 0)
@@ -913,7 +907,6 @@ public static class DataModelWriterExtensions
 
         using (writer.AddBlock(new()
                {
-                   AddNewLineBeforeClosing = true,
                    IncludeTrailingNewline = false
                }))
         {
@@ -928,21 +921,9 @@ public static class DataModelWriterExtensions
             writer.Write(som.Name);
             writer.WriteLine(">.Create(string name) => new(name);");
 
-            writer.WriteLine("bool IEnumValue.IsValid => InternalValue switch");
-
-            using (writer.AddBlock(new()
-                   {
-                       IncludeSemiColon = true
-                   }))
-            {
-                foreach (var f in som.Facets)
-                {
-                    writer.WriteString(f.Value, isConstant: true);
-                    writer.WriteLine(" => true,");
-                }
-
-                writer.WriteLine("_ => false");
-            }
+            writer.Write("bool IEnumValue.IsValid => InternalValue is ");
+            writer.WriteJoin(" or ", som.Facets.Select(_ => $"\"{_.Value}\""));
+            writer.WriteLine(';');
 
             writer.WriteLine("string IEnumValue.Value => InternalValue;");
 
@@ -1012,13 +993,7 @@ public static class DataModelWriterExtensions
         writer.Write(className);
         writer.Write('(');
         writer.Write(type.Part);
-        writer.WriteLine(" ownerPart) : base(ownerPart)");
-        using (writer.AddBlock(new()
-               {
-                   IncludeTrailingNewline = false
-               }))
-        {
-        }
+        writer.Write(" ownerPart) : base(ownerPart) { }");
 
         delimiter.AddDelimiter();
 
@@ -1072,18 +1047,10 @@ public static class DataModelWriterExtensions
         writer.Write("public ");
         writer.Write(type.Part);
         writer.Write("? ");
-        writer.WriteLine(type.Part);
-        using (writer.AddBlock(new()
-               {
-                   IncludeTrailingNewline = false
-               }))
-        {
-            writer.Write("get => OpenXmlPart as ");
-            writer.Write(type.Part);
-            writer.WriteLine(';');
-
-            writer.WriteLine("internal set => OpenXmlPart = value;");
-        }
+        writer.Write(type.Part);
+        writer.Write(" { get => OpenXmlPart as ");
+        writer.Write(type.Part);
+        writer.Write("; internal set => OpenXmlPart = value; }");
     }
 
     static void WriteConstructors(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType element, ref Delimiter delimiter)
@@ -1096,14 +1063,7 @@ public static class DataModelWriterExtensions
             writer.Write(element.GetAccessibility());
             writer.Write(' ');
             writer.Write(className);
-            writer.WriteLine("(string text) : base(text)");
-
-            using (writer.AddBlock(new()
-                   {
-                       IncludeTrailingNewline = false
-                   }))
-            {
-            }
+            writer.Write("(string text) : base(text) { }");
 
             delimiter.AddDelimiter();
             writer.WriteLine("internal override OpenXmlSimpleType InnerTextToValue(string text)");
@@ -1124,40 +1084,19 @@ public static class DataModelWriterExtensions
             writer.Write(element.GetAccessibility());
             writer.Write(' ');
             writer.Write(className);
-            writer.WriteLine("(IEnumerable<OpenXmlElement> childElements) : base(childElements)");
-
-            using (writer.AddBlock(new()
-                   {
-                       IncludeTrailingNewline = false
-                   }))
-            {
-            }
+            writer.Write("(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }");
 
             delimiter.AddDelimiter();
             writer.Write(element.GetAccessibility());
             writer.Write(' ');
             writer.Write(className);
-            writer.WriteLine("(params OpenXmlElement[] childElements) : base(childElements)");
-
-            using (writer.AddBlock(new()
-                   {
-                       IncludeTrailingNewline = false
-                   }))
-            {
-            }
+            writer.Write("(params OpenXmlElement[] childElements) : base(childElements) { }");
 
             delimiter.AddDelimiter();
             writer.Write(element.GetAccessibility());
             writer.Write(' ');
             writer.Write(className);
-            writer.WriteLine("(string outerXml) : base(outerXml)");
-
-            using (writer.AddBlock(new()
-                   {
-                       IncludeTrailingNewline = false
-                   }))
-            {
-            }
+            writer.Write("(string outerXml) : base(outerXml) { }");
         }
     }
 

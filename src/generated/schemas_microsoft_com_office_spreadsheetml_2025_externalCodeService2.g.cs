@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,38 +16,33 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2025.ExternalCodeService2;
 
+file static class Ns
+{
+    public const string xlecs2 = "http://schemas.microsoft.com/office/spreadsheetml/2025/externalCodeService2";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlecs2:externalCodeServiceImageAsInput.</para>
+/// <para>The xlecs2:externalCodeServiceImageAsInput element.</para>
 /// </summary>
 public partial class ExternalCodeServiceImageAsInput : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2025/externalCodeService2", "externalCodeServiceImageAsInput"), new("http://schemas.microsoft.com/office/spreadsheetml/2025/externalCodeService2", "CT_ExternalCodeServiceImageAsInput"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlecs2, "externalCodeServiceImageAsInput"), new(Ns.xlecs2, "CT_ExternalCodeServiceImageAsInput"));
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public UInt32Value? MaxWidth
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? MaxWidth { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public UInt32Value? MaxHeight
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? MaxHeight { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddElement<ExternalCodeServiceImageAsInput>()
-            .AddAttribute("maxWidth", _ => _.MaxWidth)
-            .AddAttribute("maxHeight", _ => _.MaxHeight);
+        builder.AddAttribute<UInt32Value>("maxWidth", nameof(MaxWidth));
+        builder.AddAttribute<UInt32Value>("maxHeight", nameof(MaxHeight));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExternalCodeServiceImageAsInput>(deep);
 }

@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the PivotTablePart
-/// </summary>
 public partial class PivotTablePart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,39 +20,17 @@ public partial class PivotTablePart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/pivotTable";
     private OfficeOpenXml.Spreadsheet.PivotTableDefinition? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the PivotTablePart OpenXmlType
-    /// </summary>
-    internal PivotTablePart()
-    {
-    }
+    internal PivotTablePart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Spreadsheet.PivotTableDefinition;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Spreadsheet.PivotTableDefinition; }
 
     internal override OpenXmlPartRootElement? PartRootElement => PivotTableDefinition;
 
-    /// <summary>
-    /// Gets the PivotTableCacheDefinitionPart of the PivotTablePart
-    /// </summary>
     public PivotTableCacheDefinitionPart? PivotTableCacheDefinitionPart => GetSubPartOfType<PivotTableCacheDefinitionPart>();
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Spreadsheet.PivotTableDefinition? PivotTableDefinition
     {
         get
@@ -75,12 +50,10 @@ public partial class PivotTablePart : OpenXmlPart,
         }
     }
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -93,5 +66,4 @@ public partial class PivotTablePart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

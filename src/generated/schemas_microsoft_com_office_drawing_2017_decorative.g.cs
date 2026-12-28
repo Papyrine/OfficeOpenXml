@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,30 +16,29 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Drawing;
 
+file static class Ns
+{
+    public const string adec = "http://schemas.microsoft.com/office/drawing/2017/decorative";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is adec:decorative.</para>
+/// <para>The adec:decorative element.</para>
 /// </summary>
 public partial class Decorative : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2017/decorative", "decorative"), new("http://schemas.microsoft.com/office/drawing/2017/decorative", "CT_Decorative"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.adec, "decorative"), new(Ns.adec, "CT_Decorative"));
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public BooleanValue? Val
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddElement<Decorative>()
-            .AddAttribute("val", _ => _.Val);
+        builder.AddAttribute<BooleanValue>("val", nameof(Val));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Decorative>(deep);
 }

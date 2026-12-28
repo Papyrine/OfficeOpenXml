@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Office2016.Drawing.Command;
@@ -18,13 +20,20 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2021.PowerPoint.Comment;
 
+file static class Ns
+{
+    public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    public const string p = "http://schemas.openxmlformats.org/presentationml/2006/main";
+    public const string p188 = "http://schemas.microsoft.com/office/powerpoint/2018/8/main";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p188:unknownAnchor.</para>
+/// <para>The p188:unknownAnchor element.</para>
 /// </summary>
 public partial class CommentUnknownAnchor : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "unknownAnchor"), new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "CT_CommentUnknownAnchor"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p188, "unknownAnchor"), new(Ns.p188, "CT_CommentUnknownAnchor"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -33,13 +42,12 @@ public partial class CommentUnknownAnchor : OpenXmlLeafElement
         builder.Availability = FileFormatVersions.Office2021;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentUnknownAnchor>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p188:txBody.</para>
+/// <para>The p188:txBody element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -51,23 +59,15 @@ public partial class CommentUnknownAnchor : OpenXmlLeafElement
 /// </remarks>
 public partial class TextBodyType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "txBody"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_TextBody"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p188, "txBody"), new(Ns.a, "CT_TextBody"));
 
-    public TextBodyType()
-    {
-    }
+    public TextBodyType() { }
 
-    public TextBodyType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TextBodyType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TextBodyType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TextBodyType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TextBodyType(string outerXml) : base(outerXml)
-    {
-    }
+    public TextBodyType(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -77,61 +77,42 @@ public partial class TextBodyType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.BodyProperties.ElementType, static () => new OfficeOpenXml.Drawing.BodyProperties());
         builder.AddChild(OfficeOpenXml.Drawing.ListStyle.ElementType, static () => new OfficeOpenXml.Drawing.ListStyle());
         builder.AddChild(OfficeOpenXml.Drawing.Paragraph.ElementType, static () => new OfficeOpenXml.Drawing.Paragraph());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.BodyProperties.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.ListStyle.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.Paragraph.ElementType, 1, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.BodyProperties.ElementType),
+            Particle.Element(OfficeOpenXml.Drawing.ListStyle.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Drawing.Paragraph.ElementType, 1, 0)]);
     }
 
-    /// <summary>Represents a:bodyPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.BodyProperties? BodyProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.BodyProperties.ElementType) as OfficeOpenXml.Drawing.BodyProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.BodyProperties.ElementType);
-    }
+    /// <summary>Represents a:bodyPr</summary>
+    public OfficeOpenXml.Drawing.BodyProperties? BodyProperties { get => GetElement(OfficeOpenXml.Drawing.BodyProperties.ElementType) as OfficeOpenXml.Drawing.BodyProperties; set => SetElement(value, OfficeOpenXml.Drawing.BodyProperties.ElementType); }
 
-    /// <summary>Text List Styles. Represents a:lstStyle. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.ListStyle? ListStyle
-    {
-        get => GetElement(OfficeOpenXml.Drawing.ListStyle.ElementType) as OfficeOpenXml.Drawing.ListStyle;
-        set => SetElement(value, OfficeOpenXml.Drawing.ListStyle.ElementType);
-    }
+    /// <summary>Text List Styles. Represents a:lstStyle</summary>
+    public OfficeOpenXml.Drawing.ListStyle? ListStyle { get => GetElement(OfficeOpenXml.Drawing.ListStyle.ElementType) as OfficeOpenXml.Drawing.ListStyle; set => SetElement(value, OfficeOpenXml.Drawing.ListStyle.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextBodyType>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p188:extLst.</para>
+/// <para>The p188:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Presentation.CommentPropertiesExtension" /> <c>&lt;p:ext></c></item>
+///   <item><see cref="Presentation.CommentPropertiesExtension" /> <c>&lt;p:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class CommentPropertiesExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "extLst"), new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "CT_CommentPropertiesExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p188, "extLst"), new(Ns.p188, "CT_CommentPropertiesExtensionList"));
 
-    public CommentPropertiesExtensionList()
-    {
-    }
+    public CommentPropertiesExtensionList() { }
 
-    public CommentPropertiesExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CommentPropertiesExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CommentPropertiesExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CommentPropertiesExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CommentPropertiesExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public CommentPropertiesExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -139,25 +120,18 @@ public partial class CommentPropertiesExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(OfficeOpenXml.Presentation.CommentPropertiesExtension.ElementType, static () => new OfficeOpenXml.Presentation.CommentPropertiesExtension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Presentation.CommentPropertiesExtension.ElementType, 0, 0, version: FileFormatVersions.Office2021)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Presentation.CommentPropertiesExtension.ElementType, 0, 0, version: FileFormatVersions.Office2021)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentPropertiesExtensionList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p188:authorLst.</para>
+/// <para>The p188:authorLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -167,23 +141,15 @@ public partial class CommentPropertiesExtensionList : OpenXmlCompositeElement
 /// </remarks>
 public partial class AuthorList : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "authorLst"), new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "CT_AuthorList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p188, "authorLst"), new(Ns.p188, "CT_AuthorList"));
 
-    public AuthorList()
-    {
-    }
+    public AuthorList() { }
 
-    public AuthorList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public AuthorList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public AuthorList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public AuthorList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public AuthorList(string outerXml) : base(outerXml)
-    {
-    }
+    public AuthorList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -191,50 +157,35 @@ public partial class AuthorList : OpenXmlPartRootElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(Author.ElementType, static () => new Author());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Author.ElementType, 0, 0, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Author.ElementType, 0, 0, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AuthorList>(deep);
 
-    internal AuthorList(PowerPointAuthorsPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal AuthorList(PowerPointAuthorsPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the PowerPointAuthorsPart
-    /// </summary>
+    /// <summary>Loads the DOM from the PowerPointAuthorsPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(PowerPointAuthorsPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the PowerPointAuthorsPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the PowerPointAuthorsPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(PowerPointAuthorsPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the PowerPointAuthorsPart associated with this element.
-    /// </summary>
-    public PowerPointAuthorsPart? PowerPointAuthorsPart
-    {
-        get => OpenXmlPart as PowerPointAuthorsPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the PowerPointAuthorsPart associated with this element.</summary>
+    public PowerPointAuthorsPart? PowerPointAuthorsPart { get => OpenXmlPart as PowerPointAuthorsPart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p188:cmLst.</para>
+/// <para>The p188:cmLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -244,23 +195,15 @@ public partial class AuthorList : OpenXmlPartRootElement
 /// </remarks>
 public partial class CommentList : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "cmLst"), new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "CT_CommentList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p188, "cmLst"), new(Ns.p188, "CT_CommentList"));
 
-    public CommentList()
-    {
-    }
+    public CommentList() { }
 
-    public CommentList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CommentList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CommentList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CommentList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CommentList(string outerXml) : base(outerXml)
-    {
-    }
+    public CommentList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -268,104 +211,75 @@ public partial class CommentList : OpenXmlPartRootElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(Comment.ElementType, static () => new Comment());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Comment.ElementType, 0, 0, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Comment.ElementType, 0, 0, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentList>(deep);
 
-    internal CommentList(PowerPointCommentPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal CommentList(PowerPointCommentPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the PowerPointCommentPart
-    /// </summary>
+    /// <summary>Loads the DOM from the PowerPointCommentPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(PowerPointCommentPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the PowerPointCommentPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the PowerPointCommentPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(PowerPointCommentPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the PowerPointCommentPart associated with this element.
-    /// </summary>
-    public PowerPointCommentPart? PowerPointCommentPart
-    {
-        get => OpenXmlPart as PowerPointCommentPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the PowerPointCommentPart associated with this element.</summary>
+    public PowerPointCommentPart? PowerPointCommentPart { get => OpenXmlPart as PowerPointCommentPart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p188:commentRel.</para>
+/// <para>The p188:commentRel element.</para>
 /// </summary>
 public partial class CommentRelationship : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "commentRel"), new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "CT_CommentRelationship"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p188, "commentRel"), new(Ns.p188, "CT_CommentRelationship"));
 
-    /// <summary>Only available in Office 2021 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2021 and later. Represents r:id in the schema</summary>
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddElement<CommentRelationship>()
-            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("r:id", nameof(Id), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentRelationship>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p188:extLst.</para>
+/// <para>The p188:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Presentation.Extension" /> <c>&lt;p:ext></c></item>
+///   <item><see cref="Presentation.Extension" /> <c>&lt;p:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "extLst"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_ExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p188, "extLst"), new(Ns.p, "CT_ExtensionList"));
 
-    public ExtensionList()
-    {
-    }
+    public ExtensionList() { }
 
-    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public ExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -373,86 +287,51 @@ public partial class ExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(OfficeOpenXml.Presentation.Extension.ElementType, static () => new OfficeOpenXml.Presentation.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Presentation.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Presentation.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p188:author.</para>
+/// <para>The p188:author element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.ExtensionList" /> <c>&lt;p188:extLst></c></item>
+///   <item><see cref="Office2021.PowerPoint.Comment.ExtensionList" /> <c>&lt;p188:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Author : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "author"), new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "CT_Author"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p188, "author"), new(Ns.p188, "CT_Author"));
 
-    public Author()
-    {
-    }
+    public Author() { }
 
-    public Author(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Author(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Author(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Author(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Author(string outerXml) : base(outerXml)
-    {
-    }
+    public Author(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? Initials
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Initials { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? UserId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? UserId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? ProviderId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ProviderId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -460,105 +339,65 @@ public partial class Author : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
-        builder.AddElement<Author>()
-            .AddAttribute("id", _ => _.Id, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("initials", _ => _.Initials)
-            .AddAttribute("userId", _ => _.UserId, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("providerId", _ => _.ProviderId, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("id", nameof(Id), _ =>
         {
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<StringValue>("name", nameof(Name), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("initials", nameof(Initials));
+        builder.AddAttribute<StringValue>("userId", nameof(UserId), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("providerId", nameof(ProviderId), RequiredValidator.Instance);
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <summary>Represents p188:extLst. xmlns:p188 = http://schemas.microsoft.com/office/powerpoint/2018/8/main</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents p188:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Author>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p188:reply.</para>
+/// <para>The p188:reply element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.TextBodyType" /> <c>&lt;p188:txBody></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.PowerPoint.Comment.CommentPropertiesExtensionList" /> <c>&lt;p188:extLst></c></item>
+///   <item><see cref="Office2021.PowerPoint.Comment.TextBodyType" /> <c>&lt;p188:txBody></c></item>
+///   <item><see cref="Office2021.PowerPoint.Comment.CommentPropertiesExtensionList" /> <c>&lt;p188:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class CommentReply : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "reply"), new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "CT_CommentReply"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p188, "reply"), new(Ns.p188, "CT_CommentReply"));
 
-    public CommentReply()
-    {
-    }
+    public CommentReply() { }
 
-    public CommentReply(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CommentReply(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CommentReply(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CommentReply(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CommentReply(string outerXml) : base(outerXml)
-    {
-    }
+    public CommentReply(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? AuthorId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? AuthorId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public EnumValue<CommentStatus>? Status
-    {
-        get => GetAttribute<EnumValue<CommentStatus>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<CommentStatus>? Status { get => GetAttribute<EnumValue<CommentStatus>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public DateTimeValue? Created
-    {
-        get => GetAttribute<DateTimeValue>();
-        set => SetAttribute(value);
-    }
+    public DateTimeValue? Created { get => GetAttribute<DateTimeValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public ListValue<StringValue>? Tags
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? Tags { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public ListValue<StringValue>? Likes
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? Likes { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -567,99 +406,73 @@ public partial class CommentReply : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(TextBodyType.ElementType, static () => new TextBodyType());
         builder.AddChild(CommentPropertiesExtensionList.ElementType, static () => new CommentPropertiesExtensionList());
-        builder.AddElement<CommentReply>()
-            .AddAttribute("id", _ => _.Id, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("authorId", _ => _.AuthorId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("status", _ => _.Status, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("created", _ => _.Created, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("tags", _ => _.Tags)
-            .AddAttribute("likes", _ => _.Likes);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("id", nameof(Id), _ =>
         {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2021)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(TextBodyType.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-                    new ElementParticle(CommentPropertiesExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-                }
-            }
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<StringValue>("authorId", nameof(AuthorId), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<EnumValue<CommentStatus>>("status", nameof(Status), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<DateTimeValue>("created", nameof(Created), RequiredValidator.Instance);
+        builder.AddAttribute<ListValue<StringValue>>("tags", nameof(Tags));
+        builder.AddAttribute<ListValue<StringValue>>("likes", nameof(Likes));
+        builder.Particle = Particle.Sequence([
+            Particle.Group(1, 1, version: FileFormatVersions.Office2021, [
+                Particle.Sequence([
+                    Particle.Element(TextBodyType.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+                    Particle.Element(CommentPropertiesExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)])])]);
     }
 
-    /// <summary>Represents p188:txBody. xmlns:p188 = http://schemas.microsoft.com/office/powerpoint/2018/8/main</summary>
-    public TextBodyType? TextBodyType
-    {
-        get => GetElement(TextBodyType.ElementType) as TextBodyType;
-        set => SetElement(value, TextBodyType.ElementType);
-    }
+    /// <summary>Represents p188:txBody</summary>
+    public TextBodyType? TextBodyType { get => GetElement(TextBodyType.ElementType) as TextBodyType; set => SetElement(value, TextBodyType.ElementType); }
 
-    /// <summary>Represents p188:extLst. xmlns:p188 = http://schemas.microsoft.com/office/powerpoint/2018/8/main</summary>
-    public CommentPropertiesExtensionList? CommentPropertiesExtensionList
-    {
-        get => GetElement(CommentPropertiesExtensionList.ElementType) as CommentPropertiesExtensionList;
-        set => SetElement(value, CommentPropertiesExtensionList.ElementType);
-    }
+    /// <summary>Represents p188:extLst</summary>
+    public CommentPropertiesExtensionList? CommentPropertiesExtensionList { get => GetElement(CommentPropertiesExtensionList.ElementType) as CommentPropertiesExtensionList; set => SetElement(value, CommentPropertiesExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentReply>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p188:pos.</para>
+/// <para>The p188:pos element.</para>
 /// </summary>
 public partial class Point2DType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "pos"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_Point2D"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p188, "pos"), new(Ns.a, "CT_Point2D"));
 
     /// <summary>X-Axis Coordinate</summary>
-    public Int64Value? X
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? X { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Y-Axis Coordinate</summary>
-    public Int64Value? Y
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? Y { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddElement<Point2DType>()
-            .AddAttribute("x", _ => _.X, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
-            })
-            .AddAttribute("y", _ => _.Y, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
-            });
+        builder.AddAttribute<Int64Value>("x", nameof(X), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        });
+        builder.AddAttribute<Int64Value>("y", nameof(Y), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Point2DType>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p188:replyLst.</para>
+/// <para>The p188:replyLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -669,23 +482,15 @@ public partial class Point2DType : OpenXmlLeafElement
 /// </remarks>
 public partial class CommentReplyList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "replyLst"), new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "CT_CommentReplyList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p188, "replyLst"), new(Ns.p188, "CT_CommentReplyList"));
 
-    public CommentReplyList()
-    {
-    }
+    public CommentReplyList() { }
 
-    public CommentReplyList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CommentReplyList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CommentReplyList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CommentReplyList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CommentReplyList(string outerXml) : base(outerXml)
-    {
-    }
+    public CommentReplyList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -693,142 +498,83 @@ public partial class CommentReplyList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(CommentReply.ElementType, static () => new CommentReply());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(CommentReply.ElementType, 0, 0, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(CommentReply.ElementType, 0, 0, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentReplyList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p188:cm.</para>
+/// <para>The p188:cm element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="Point2DType" /> <c>&lt;p188:pos></c></item>
 ///   <item><see cref="TextBodyType" /> <c>&lt;p188:txBody></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.DeMkLstDrawingElementMonikerList" /> <c>&lt;oac:deMkLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.TableCellMonikerList" /> <c>&lt;oac:tcMkLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.TableColumnMonikerList" /> <c>&lt;oac:gridColMkLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.TableRowMonikerList" /> <c>&lt;oac:trMkLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.TextBodyMonikerList" /> <c>&lt;oac:txBodyMkLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Drawing.Command.TextCharRangeMonikerList" /> <c>&lt;oac:txMkLst></c></item>
+///   <item><see cref="Office2016.Drawing.Command.DeMkLstDrawingElementMonikerList" /> <c>&lt;oac:deMkLst></c></item>
+///   <item><see cref="Office2016.Drawing.Command.TableCellMonikerList" /> <c>&lt;oac:tcMkLst></c></item>
+///   <item><see cref="Office2016.Drawing.Command.TableColumnMonikerList" /> <c>&lt;oac:gridColMkLst></c></item>
+///   <item><see cref="Office2016.Drawing.Command.TableRowMonikerList" /> <c>&lt;oac:trMkLst></c></item>
+///   <item><see cref="Office2016.Drawing.Command.TextBodyMonikerList" /> <c>&lt;oac:txBodyMkLst></c></item>
+///   <item><see cref="Office2016.Drawing.Command.TextCharRangeMonikerList" /> <c>&lt;oac:txMkLst></c></item>
 ///   <item><see cref="CommentPropertiesExtensionList" /> <c>&lt;p188:extLst></c></item>
 ///   <item><see cref="CommentReplyList" /> <c>&lt;p188:replyLst></c></item>
 ///   <item><see cref="CommentUnknownAnchor" /> <c>&lt;p188:unknownAnchor></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Presentation.Command.MainMasterMonikerList" /> <c>&lt;pc:sldMasterMkLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Presentation.Command.SlideLayoutMonikerList" /> <c>&lt;pc:sldLayoutMkLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList" /> <c>&lt;pc:sldMkLst></c></item>
+///   <item><see cref="Office2016.Presentation.Command.MainMasterMonikerList" /> <c>&lt;pc:sldMasterMkLst></c></item>
+///   <item><see cref="Office2016.Presentation.Command.SlideLayoutMonikerList" /> <c>&lt;pc:sldLayoutMkLst></c></item>
+///   <item><see cref="Office2016.Presentation.Command.SlideMonikerList" /> <c>&lt;pc:sldMkLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Comment : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "cm"), new("http://schemas.microsoft.com/office/powerpoint/2018/8/main", "CT_Comment"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p188, "cm"), new(Ns.p188, "CT_Comment"));
 
-    public Comment()
-    {
-    }
+    public Comment() { }
 
-    public Comment(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Comment(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Comment(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Comment(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Comment(string outerXml) : base(outerXml)
-    {
-    }
+    public Comment(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? AuthorId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? AuthorId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public EnumValue<CommentStatus>? Status
-    {
-        get => GetAttribute<EnumValue<CommentStatus>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<CommentStatus>? Status { get => GetAttribute<EnumValue<CommentStatus>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public DateTimeValue? Created
-    {
-        get => GetAttribute<DateTimeValue>();
-        set => SetAttribute(value);
-    }
+    public DateTimeValue? Created { get => GetAttribute<DateTimeValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public ListValue<StringValue>? Tags
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? Tags { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public ListValue<StringValue>? Likes
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? Likes { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public DateTimeValue? StartDate
-    {
-        get => GetAttribute<DateTimeValue>();
-        set => SetAttribute(value);
-    }
+    public DateTimeValue? StartDate { get => GetAttribute<DateTimeValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public DateTimeValue? DueDate
-    {
-        get => GetAttribute<DateTimeValue>();
-        set => SetAttribute(value);
-    }
+    public DateTimeValue? DueDate { get => GetAttribute<DateTimeValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public ListValue<StringValue>? AssignedTo
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? AssignedTo { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public Int32Value? Complete
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? Complete { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public UInt32Value? Priority
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Priority { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? Title
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Title { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -849,59 +595,47 @@ public partial class Comment : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2016.Presentation.Command.MainMasterMonikerList.ElementType, static () => new OfficeOpenXml.Office2016.Presentation.Command.MainMasterMonikerList());
         builder.AddChild(OfficeOpenXml.Office2016.Presentation.Command.SlideLayoutMonikerList.ElementType, static () => new OfficeOpenXml.Office2016.Presentation.Command.SlideLayoutMonikerList());
         builder.AddChild(OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType, static () => new OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList());
-        builder.AddElement<Comment>()
-            .AddAttribute("id", _ => _.Id, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("authorId", _ => _.AuthorId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            })
-            .AddAttribute("status", _ => _.Status, _ => _.AddValidator(new StringValidator() { IsToken = (true) }))
-            .AddAttribute("created", _ => _.Created, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("tags", _ => _.Tags)
-            .AddAttribute("likes", _ => _.Likes)
-            .AddAttribute("startDate", _ => _.StartDate)
-            .AddAttribute("dueDate", _ => _.DueDate)
-            .AddAttribute("assignedTo", _ => _.AssignedTo)
-            .AddAttribute("complete", _ => _.Complete, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) }))
-            .AddAttribute("priority", _ => _.Priority, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) }))
-            .AddAttribute("title", _ => _.Title);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("id", nameof(Id), _ =>
         {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2021)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                    new ElementParticle(OfficeOpenXml.Office2016.Presentation.Command.SlideLayoutMonikerList.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                    new ElementParticle(OfficeOpenXml.Office2016.Presentation.Command.MainMasterMonikerList.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-                    new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.DeMkLstDrawingElementMonikerList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-                    new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.TextBodyMonikerList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-                    new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.TextCharRangeMonikerList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-                    new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.TableCellMonikerList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-                    new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.TableRowMonikerList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-                    new ElementParticle(OfficeOpenXml.Office2016.Drawing.Command.TableColumnMonikerList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-                    new ElementParticle(CommentUnknownAnchor.ElementType, 1, 1, version: FileFormatVersions.Office2021)
-                }
-            },
-            new ElementParticle(Point2DType.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-            new ElementParticle(CommentReplyList.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1, version: FileFormatVersions.Office2021)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(TextBodyType.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-                    new ElementParticle(CommentPropertiesExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-                }
-            }
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<StringValue>("authorId", nameof(AuthorId), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.AddAttribute<EnumValue<CommentStatus>>("status", nameof(Status), new StringValidator() { IsToken = (true) });
+        builder.AddAttribute<DateTimeValue>("created", nameof(Created), RequiredValidator.Instance);
+        builder.AddAttribute<ListValue<StringValue>>("tags", nameof(Tags));
+        builder.AddAttribute<ListValue<StringValue>>("likes", nameof(Likes));
+        builder.AddAttribute<DateTimeValue>("startDate", nameof(StartDate));
+        builder.AddAttribute<DateTimeValue>("dueDate", nameof(DueDate));
+        builder.AddAttribute<ListValue<StringValue>>("assignedTo", nameof(AssignedTo));
+        builder.AddAttribute<Int32Value>("complete", nameof(Complete), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (100000L) });
+        builder.AddAttribute<UInt32Value>("priority", nameof(Priority), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (10L) });
+        builder.AddAttribute<StringValue>("title", nameof(Title));
+        builder.Particle = Particle.Sequence([
+            Particle.Group(1, 1, version: FileFormatVersions.Office2021, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Office2016.Presentation.Command.SlideMonikerList.ElementType, version: FileFormatVersions.Office2016),
+                    Particle.Element(OfficeOpenXml.Office2016.Presentation.Command.SlideLayoutMonikerList.ElementType, version: FileFormatVersions.Office2016),
+                    Particle.Element(OfficeOpenXml.Office2016.Presentation.Command.MainMasterMonikerList.ElementType, version: FileFormatVersions.Office2016),
+                    Particle.Element(OfficeOpenXml.Office2016.Drawing.Command.DeMkLstDrawingElementMonikerList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+                    Particle.Element(OfficeOpenXml.Office2016.Drawing.Command.TextBodyMonikerList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+                    Particle.Element(OfficeOpenXml.Office2016.Drawing.Command.TextCharRangeMonikerList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+                    Particle.Element(OfficeOpenXml.Office2016.Drawing.Command.TableCellMonikerList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+                    Particle.Element(OfficeOpenXml.Office2016.Drawing.Command.TableRowMonikerList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+                    Particle.Element(OfficeOpenXml.Office2016.Drawing.Command.TableColumnMonikerList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+                    Particle.Element(CommentUnknownAnchor.ElementType, version: FileFormatVersions.Office2021)])]),
+            Particle.Element(Point2DType.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            Particle.Element(CommentReplyList.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            Particle.Group(1, 1, version: FileFormatVersions.Office2021, [
+                Particle.Sequence([
+                    Particle.Element(TextBodyType.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+                    Particle.Element(CommentPropertiesExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Comment>(deep);
 }
 
@@ -910,18 +644,11 @@ public readonly record struct CommentStatus : IEnumValue, IEnumValueFactory<Comm
     private readonly string? _value;
     public CommentStatus(string value) => _value = value;
     CommentStatus IEnumValueFactory<CommentStatus>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "active" => true,
-        "resolved" => true,
-        "closed" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "active" or "resolved" or "closed";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "active";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2021;
     public static CommentStatus Active => new("active");
     public static CommentStatus Resolved => new("resolved");
     public static CommentStatus Closed => new("closed");
-
 }

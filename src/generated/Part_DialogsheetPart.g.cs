@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the DialogsheetPart
-/// </summary>
 public partial class DialogsheetPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<EmbeddedObjectPart>
@@ -24,19 +21,11 @@ public partial class DialogsheetPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/dialogsheet";
     private OfficeOpenXml.Spreadsheet.DialogSheet? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the DialogsheetPart OpenXmlType
-    /// </summary>
-    internal DialogsheetPart()
-    {
-    }
+    internal DialogsheetPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Spreadsheet.DialogSheet? DialogSheet
     {
         get
@@ -56,47 +45,22 @@ public partial class DialogsheetPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the DrawingsPart of the DialogsheetPart
-    /// </summary>
     public DrawingsPart? DrawingsPart => GetSubPartOfType<DrawingsPart>();
 
-    /// <summary>
-    /// Gets the EmbeddedObjectParts of the DialogsheetPart
-    /// </summary>
     public IEnumerable<EmbeddedObjectPart> EmbeddedObjectParts => GetPartsOfType<EmbeddedObjectPart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Spreadsheet.DialogSheet;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Spreadsheet.DialogSheet; }
 
     internal override OpenXmlPartRootElement? PartRootElement => DialogSheet;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets the SpreadsheetPrinterSettingsParts of the DialogsheetPart
-    /// </summary>
     public IEnumerable<SpreadsheetPrinterSettingsPart> SpreadsheetPrinterSettingsParts => GetPartsOfType<SpreadsheetPrinterSettingsPart>();
 
-    /// <summary>
-    /// Gets the VmlDrawingParts of the DialogsheetPart
-    /// </summary>
     public IEnumerable<VmlDrawingPart> VmlDrawingParts => GetPartsOfType<VmlDrawingPart>();
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -112,5 +76,4 @@ public partial class DialogsheetPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

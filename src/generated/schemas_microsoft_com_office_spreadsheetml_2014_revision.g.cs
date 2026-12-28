@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Office2010.Excel;
 using OfficeOpenXml.Packaging;
@@ -16,9 +18,16 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2016.Excel;
 
+file static class Ns
+{
+    public const string x = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    public const string x14 = "http://schemas.microsoft.com/office/spreadsheetml/2009/9/main";
+    public const string xr = "http://schemas.microsoft.com/office/spreadsheetml/2014/revision";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:revHdrs.</para>
+/// <para>The xr:revHdrs element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -28,51 +37,27 @@ namespace OfficeOpenXml.Office2016.Excel;
 /// </remarks>
 public partial class RevExHeaders : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "revHdrs"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExHeaders"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "revHdrs"), new(Ns.xr, "CT_RevExHeaders"));
 
-    public RevExHeaders()
-    {
-    }
+    public RevExHeaders() { }
 
-    public RevExHeaders(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RevExHeaders(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RevExHeaders(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RevExHeaders(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RevExHeaders(string outerXml) : base(outerXml)
-    {
-    }
+    public RevExHeaders(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? MinRev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? MinRev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? MaxRev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? MaxRev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? DocId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? DocId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? EndpointId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? EndpointId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -80,24 +65,20 @@ public partial class RevExHeaders : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddChild(RevExHeader.ElementType, static () => new RevExHeader());
-        builder.AddElement<RevExHeaders>()
-            .AddAttribute("minRev", _ => _.MinRev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("maxRev", _ => _.MaxRev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("docId", _ => _.DocId, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("endpointId", _ => _.EndpointId, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RevExHeader.ElementType, 0, 0, version: FileFormatVersions.Office2016)
-        };
+        builder.AddAttribute<UInt64Value>("minRev", nameof(MinRev), RequiredValidator.Instance);
+        builder.AddAttribute<UInt64Value>("maxRev", nameof(MaxRev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("docId", nameof(DocId), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("endpointId", nameof(EndpointId), RequiredValidator.Instance);
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RevExHeader.ElementType, 0, 0, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExHeaders>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:revStream.</para>
+/// <para>The xr:revStream element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -120,23 +101,15 @@ public partial class RevExHeaders : OpenXmlCompositeElement
 /// </remarks>
 public partial class RevExStream : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "revStream"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExStream"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "revStream"), new(Ns.xr, "CT_RevExStream"));
 
-    public RevExStream()
-    {
-    }
+    public RevExStream() { }
 
-    public RevExStream(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RevExStream(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RevExStream(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RevExStream(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RevExStream(string outerXml) : base(outerXml)
-    {
-    }
+    public RevExStream(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -157,64 +130,53 @@ public partial class RevExStream : OpenXmlCompositeElement
         builder.AddChild(RevGroup.ElementType, static () => new RevGroup());
         builder.AddChild(RevListAutoExpandRw.ElementType, static () => new RevListAutoExpandRw());
         builder.AddChild(RevisionList.ElementType, static () => new RevisionList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
-        {
-            new ElementParticle(RevExFuture.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExUnsupported.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExTrimmed.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExRowColumn.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExMove.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExChangeCell.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExFormatting.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExDefinedName.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExDelObj.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExChgObj.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExSheetOp.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevisionList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevListAutoExpandRw.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevGroup.ElementType, 0, 0, version: FileFormatVersions.Office2016)
-        };
+        builder.Particle = Particle.Choice(1, 0, [
+            Particle.Element(RevExFuture.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExUnsupported.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExTrimmed.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExRowColumn.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExMove.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExChangeCell.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExFormatting.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExDefinedName.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExDelObj.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExChgObj.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExSheetOp.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevisionList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevListAutoExpandRw.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevGroup.ElementType, 0, 0, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExStream>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:dxf.</para>
+/// <para>The xr:dxf element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Border" /> <c>&lt;x:border></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Alignment" /> <c>&lt;x:alignment></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Protection" /> <c>&lt;x:protection></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.ExtensionList" /> <c>&lt;x:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Fill" /> <c>&lt;x:fill></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Font" /> <c>&lt;x:font></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.NumberingFormat" /> <c>&lt;x:numFmt></c></item>
+///   <item><see cref="Spreadsheet.Border" /> <c>&lt;x:border></c></item>
+///   <item><see cref="Spreadsheet.Alignment" /> <c>&lt;x:alignment></c></item>
+///   <item><see cref="Spreadsheet.Protection" /> <c>&lt;x:protection></c></item>
+///   <item><see cref="Spreadsheet.ExtensionList" /> <c>&lt;x:extLst></c></item>
+///   <item><see cref="Spreadsheet.Fill" /> <c>&lt;x:fill></c></item>
+///   <item><see cref="Spreadsheet.Font" /> <c>&lt;x:font></c></item>
+///   <item><see cref="Spreadsheet.NumberingFormat" /> <c>&lt;x:numFmt></c></item>
 /// </list>
 /// </remarks>
 public partial class DifferentialFormatType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "dxf"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Dxf"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "dxf"), new(Ns.x, "CT_Dxf"));
 
-    public DifferentialFormatType()
-    {
-    }
+    public DifferentialFormatType() { }
 
-    public DifferentialFormatType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DifferentialFormatType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DifferentialFormatType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DifferentialFormatType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DifferentialFormatType(string outerXml) : base(outerXml)
-    {
-    }
+    public DifferentialFormatType(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -228,141 +190,92 @@ public partial class DifferentialFormatType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Spreadsheet.Fill.ElementType, static () => new OfficeOpenXml.Spreadsheet.Fill());
         builder.AddChild(OfficeOpenXml.Spreadsheet.Font.ElementType, static () => new OfficeOpenXml.Spreadsheet.Font());
         builder.AddChild(OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType, static () => new OfficeOpenXml.Spreadsheet.NumberingFormat());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Font.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Fill.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Alignment.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Border.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Protection.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Spreadsheet.Font.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.Fill.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.Alignment.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.Border.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.Protection.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents x:font. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.Font? Font
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.Font.ElementType) as OfficeOpenXml.Spreadsheet.Font;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.Font.ElementType);
-    }
+    /// <summary>Represents x:font</summary>
+    public OfficeOpenXml.Spreadsheet.Font? Font { get => GetElement(OfficeOpenXml.Spreadsheet.Font.ElementType) as OfficeOpenXml.Spreadsheet.Font; set => SetElement(value, OfficeOpenXml.Spreadsheet.Font.ElementType); }
 
-    /// <summary>Number Format. Represents x:numFmt. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.NumberingFormat? NumberingFormat
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType) as OfficeOpenXml.Spreadsheet.NumberingFormat;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType);
-    }
+    /// <summary>Number Format. Represents x:numFmt</summary>
+    public OfficeOpenXml.Spreadsheet.NumberingFormat? NumberingFormat { get => GetElement(OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType) as OfficeOpenXml.Spreadsheet.NumberingFormat; set => SetElement(value, OfficeOpenXml.Spreadsheet.NumberingFormat.ElementType); }
 
-    /// <summary>Represents x:fill. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.Fill? Fill
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.Fill.ElementType) as OfficeOpenXml.Spreadsheet.Fill;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.Fill.ElementType);
-    }
+    /// <summary>Represents x:fill</summary>
+    public OfficeOpenXml.Spreadsheet.Fill? Fill { get => GetElement(OfficeOpenXml.Spreadsheet.Fill.ElementType) as OfficeOpenXml.Spreadsheet.Fill; set => SetElement(value, OfficeOpenXml.Spreadsheet.Fill.ElementType); }
 
-    /// <summary>Represents x:alignment. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.Alignment? Alignment
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.Alignment.ElementType) as OfficeOpenXml.Spreadsheet.Alignment;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.Alignment.ElementType);
-    }
+    /// <summary>Represents x:alignment</summary>
+    public OfficeOpenXml.Spreadsheet.Alignment? Alignment { get => GetElement(OfficeOpenXml.Spreadsheet.Alignment.ElementType) as OfficeOpenXml.Spreadsheet.Alignment; set => SetElement(value, OfficeOpenXml.Spreadsheet.Alignment.ElementType); }
 
-    /// <summary>Represents x:border. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.Border? Border
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.Border.ElementType) as OfficeOpenXml.Spreadsheet.Border;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.Border.ElementType);
-    }
+    /// <summary>Represents x:border</summary>
+    public OfficeOpenXml.Spreadsheet.Border? Border { get => GetElement(OfficeOpenXml.Spreadsheet.Border.ElementType) as OfficeOpenXml.Spreadsheet.Border; set => SetElement(value, OfficeOpenXml.Spreadsheet.Border.ElementType); }
 
-    /// <summary>Protection Properties. Represents x:protection. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.Protection? Protection
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.Protection.ElementType) as OfficeOpenXml.Spreadsheet.Protection;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.Protection.ElementType);
-    }
+    /// <summary>Protection Properties. Represents x:protection</summary>
+    public OfficeOpenXml.Spreadsheet.Protection? Protection { get => GetElement(OfficeOpenXml.Spreadsheet.Protection.ElementType) as OfficeOpenXml.Spreadsheet.Protection; set => SetElement(value, OfficeOpenXml.Spreadsheet.Protection.ElementType); }
 
-    /// <summary>Future Feature Data Storage Area. Represents x:extLst. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.ExtensionList? ExtensionList
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType) as OfficeOpenXml.Spreadsheet.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.ExtensionList.ElementType);
-    }
+    /// <summary>Future Feature Data Storage Area. Represents x:extLst</summary>
+    public OfficeOpenXml.Spreadsheet.ExtensionList? ExtensionList { get => GetElement(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType) as OfficeOpenXml.Spreadsheet.ExtensionList; set => SetElement(value, OfficeOpenXml.Spreadsheet.ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DifferentialFormatType>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:revisionPtr.</para>
+/// <para>The xr:revisionPtr element.</para>
 /// </summary>
 public partial class RevisionPtr : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "revisionPtr"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevisionPtr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "revisionPtr"), new(Ns.xr, "CT_RevisionPtr"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? RevIDLastSave
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? RevIDLastSave { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? DocumentId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? DocumentId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RevisionPtr>()
-            .AddAttribute("revIDLastSave", _ => _.RevIDLastSave, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("documentId", _ => _.DocumentId, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<UInt64Value>("revIDLastSave", nameof(RevIDLastSave), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("documentId", nameof(DocumentId), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevisionPtr>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:objectState.</para>
+/// <para>The xr:objectState element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.AutoFilter" /> <c>&lt;xr:autoFilter></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.Comments" /> <c>&lt;xr:comments></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.DataValidation" /> <c>&lt;xr:dataValidation></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.Hyperlink" /> <c>&lt;xr:hyperlink></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.pivotTableDefinition" /> <c>&lt;xr:pivotTableDefinition></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.SparklineGroup" /> <c>&lt;xr:sparklineGroup></c></item>
+///   <item><see cref="Office2016.Excel.AutoFilter" /> <c>&lt;xr:autoFilter></c></item>
+///   <item><see cref="Office2016.Excel.Comments" /> <c>&lt;xr:comments></c></item>
+///   <item><see cref="Office2016.Excel.DataValidation" /> <c>&lt;xr:dataValidation></c></item>
+///   <item><see cref="Office2016.Excel.Hyperlink" /> <c>&lt;xr:hyperlink></c></item>
+///   <item><see cref="Office2016.Excel.pivotTableDefinition" /> <c>&lt;xr:pivotTableDefinition></c></item>
+///   <item><see cref="Office2016.Excel.SparklineGroup" /> <c>&lt;xr:sparklineGroup></c></item>
 /// </list>
 /// </remarks>
 public partial class StateBasedObject : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "objectState"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_StateBasedObject"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "objectState"), new(Ns.xr, "CT_StateBasedObject"));
 
-    public StateBasedObject()
-    {
-    }
+    public StateBasedObject() { }
 
-    public StateBasedObject(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public StateBasedObject(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public StateBasedObject(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public StateBasedObject(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public StateBasedObject(string outerXml) : base(outerXml)
-    {
-    }
+    public StateBasedObject(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -375,118 +288,73 @@ public partial class StateBasedObject : OpenXmlCompositeElement
         builder.AddChild(Hyperlink.ElementType, static () => new Hyperlink());
         builder.AddChild(pivotTableDefinition.ElementType, static () => new pivotTableDefinition());
         builder.AddChild(SparklineGroup.ElementType, static () => new SparklineGroup());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-        {
-            new ElementParticle(DataValidation.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(Hyperlink.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(SparklineGroup.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(Comments.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(AutoFilter.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(pivotTableDefinition.ElementType, 1, 1, version: FileFormatVersions.Office2016)
-        };
+        builder.Particle = Particle.Choice([
+            Particle.Element(DataValidation.ElementType, version: FileFormatVersions.Office2016),
+            Particle.Element(Hyperlink.ElementType, version: FileFormatVersions.Office2016),
+            Particle.Element(SparklineGroup.ElementType, version: FileFormatVersions.Office2016),
+            Particle.Element(Comments.ElementType, version: FileFormatVersions.Office2016),
+            Particle.Element(AutoFilter.ElementType, version: FileFormatVersions.Office2016),
+            Particle.Element(pivotTableDefinition.ElementType, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <summary>Represents xr:dataValidation. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public DataValidation? DataValidation
-    {
-        get => GetElement(DataValidation.ElementType) as DataValidation;
-        set => SetElement(value, DataValidation.ElementType);
-    }
+    /// <summary>Represents xr:dataValidation</summary>
+    public DataValidation? DataValidation { get => GetElement(DataValidation.ElementType) as DataValidation; set => SetElement(value, DataValidation.ElementType); }
 
-    /// <summary>Represents xr:hyperlink. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public Hyperlink? Hyperlink
-    {
-        get => GetElement(Hyperlink.ElementType) as Hyperlink;
-        set => SetElement(value, Hyperlink.ElementType);
-    }
+    /// <summary>Represents xr:hyperlink</summary>
+    public Hyperlink? Hyperlink { get => GetElement(Hyperlink.ElementType) as Hyperlink; set => SetElement(value, Hyperlink.ElementType); }
 
-    /// <summary>Represents xr:sparklineGroup. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public SparklineGroup? SparklineGroup
-    {
-        get => GetElement(SparklineGroup.ElementType) as SparklineGroup;
-        set => SetElement(value, SparklineGroup.ElementType);
-    }
+    /// <summary>Represents xr:sparklineGroup</summary>
+    public SparklineGroup? SparklineGroup { get => GetElement(SparklineGroup.ElementType) as SparklineGroup; set => SetElement(value, SparklineGroup.ElementType); }
 
-    /// <summary>Represents xr:comments. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public Comments? Comments
-    {
-        get => GetElement(Comments.ElementType) as Comments;
-        set => SetElement(value, Comments.ElementType);
-    }
+    /// <summary>Represents xr:comments</summary>
+    public Comments? Comments { get => GetElement(Comments.ElementType) as Comments; set => SetElement(value, Comments.ElementType); }
 
-    /// <summary>Represents xr:autoFilter. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public AutoFilter? AutoFilter
-    {
-        get => GetElement(AutoFilter.ElementType) as AutoFilter;
-        set => SetElement(value, AutoFilter.ElementType);
-    }
+    /// <summary>Represents xr:autoFilter</summary>
+    public AutoFilter? AutoFilter { get => GetElement(AutoFilter.ElementType) as AutoFilter; set => SetElement(value, AutoFilter.ElementType); }
 
-    /// <summary>Represents xr:pivotTableDefinition. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public pivotTableDefinition? pivotTableDefinition
-    {
-        get => GetElement(pivotTableDefinition.ElementType) as pivotTableDefinition;
-        set => SetElement(value, pivotTableDefinition.ElementType);
-    }
+    /// <summary>Represents xr:pivotTableDefinition</summary>
+    public pivotTableDefinition? pivotTableDefinition { get => GetElement(pivotTableDefinition.ElementType) as pivotTableDefinition; set => SetElement(value, pivotTableDefinition.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StateBasedObject>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:hdr.</para>
+/// <para>The xr:hdr element.</para>
 /// </summary>
 public partial class RevExHeader : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "hdr"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExHeader"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "hdr"), new(Ns.xr, "CT_RevExHeader"));
 
-    /// <summary>Only available in Office 2016 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2016 and later. Represents r:id in the schema</summary>
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? MinRev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? MinRev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? MaxRev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? MaxRev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public DateTimeValue? Time
-    {
-        get => GetAttribute<DateTimeValue>();
-        set => SetAttribute(value);
-    }
+    public DateTimeValue? Time { get => GetAttribute<DateTimeValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RevExHeader>()
-            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("minRev", _ => _.MinRev)
-            .AddAttribute("maxRev", _ => _.MaxRev)
-            .AddAttribute("time", _ => _.Time, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("r:id", nameof(Id), RequiredValidator.Instance);
+        builder.AddAttribute<UInt64Value>("minRev", nameof(MinRev));
+        builder.AddAttribute<UInt64Value>("maxRev", nameof(MaxRev));
+        builder.AddAttribute<DateTimeValue>("time", nameof(Time), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExHeader>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrftr.</para>
+/// <para>The xr:xrrftr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -496,65 +364,33 @@ public partial class RevExHeader : OpenXmlLeafElement
 /// </remarks>
 public partial class RevExFuture : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrftr"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExFuture"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrftr"), new(Ns.xr, "CT_RevExFuture"));
 
-    public RevExFuture()
-    {
-    }
+    public RevExFuture() { }
 
-    public RevExFuture(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RevExFuture(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RevExFuture(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RevExFuture(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RevExFuture(string outerXml) : base(outerXml)
-    {
-    }
+    public RevExFuture(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? Sti
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Sti { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -562,354 +398,238 @@ public partial class RevExFuture : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddChild(RevExTest.ElementType, static () => new RevExTest());
-        builder.AddElement<RevExFuture>()
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx)
-            .AddAttribute("sti", _ => _.Sti);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
         {
-            new ElementParticle(RevExTest.ElementType, 0, 0, version: FileFormatVersions.Office2016)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
+        builder.AddAttribute<BooleanValue>("sti", nameof(Sti));
+        builder.Particle = Particle.Choice(0, 1, [
+            Particle.Element(RevExTest.ElementType, 0, 0, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExFuture>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrUspt.</para>
+/// <para>The xr:xrrUspt element.</para>
 /// </summary>
 public partial class RevExUnsupported : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrUspt"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExUnsupported"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrUspt"), new(Ns.xr, "CT_RevExUnsupported"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RevExUnsupported>()
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx);
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExUnsupported>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrTrim.</para>
+/// <para>The xr:xrrTrim element.</para>
 /// </summary>
 public partial class RevExTrimmed : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrTrim"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExTrimmed"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrTrim"), new(Ns.xr, "CT_RevExTrimmed"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RevExTrimmed>()
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx);
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExTrimmed>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrrc.</para>
+/// <para>The xr:xrrrc element.</para>
 /// </summary>
 public partial class RevExRowColumn : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrrc"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExRowColumn"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrrc"), new(Ns.xr, "CT_RevExRowColumn"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? Eol
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Eol { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Ref
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Ref { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RwColAction>? Action
-    {
-        get => GetAttribute<EnumValue<RwColAction>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RwColAction>? Action { get => GetAttribute<EnumValue<RwColAction>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RevExRowColumn>()
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx)
-            .AddAttribute("eol", _ => _.Eol)
-            .AddAttribute("ref", _ => _.Ref, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("action", _ => _.Action, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
+        builder.AddAttribute<BooleanValue>("eol", nameof(Eol));
+        builder.AddAttribute<StringValue>("ref", nameof(Ref), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<RwColAction>>("action", nameof(Action), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExRowColumn>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrm.</para>
+/// <para>The xr:xrrm element.</para>
 /// </summary>
 public partial class RevExMove : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrm"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExMove"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrm"), new(Ns.xr, "CT_RevExMove"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Src
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Src { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Dst
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Dst { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? SrcSh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SrcSh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RevExMove>()
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx)
-            .AddAttribute("src", _ => _.Src, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("dst", _ => _.Dst, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("srcSh", _ => _.SrcSh, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
+        builder.AddAttribute<StringValue>("src", nameof(Src), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("dst", nameof(Dst), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("srcSh", nameof(SrcSh), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExMove>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrc.</para>
+/// <para>The xr:xrrc element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -920,93 +640,45 @@ public partial class RevExMove : OpenXmlLeafElement
 /// </remarks>
 public partial class RevExChangeCell : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrc"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExChangeCell"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrc"), new(Ns.xr, "CT_RevExChangeCell"));
 
-    public RevExChangeCell()
-    {
-    }
+    public RevExChangeCell() { }
 
-    public RevExChangeCell(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RevExChangeCell(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RevExChangeCell(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RevExChangeCell(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RevExChangeCell(string outerXml) : base(outerXml)
-    {
-    }
+    public RevExChangeCell(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? ListUid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ListUid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? R
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? R { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<FillType>? T
-    {
-        get => GetAttribute<EnumValue<FillType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<FillType>? T { get => GetAttribute<EnumValue<FillType>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<FillTypeExt>? X
-    {
-        get => GetAttribute<EnumValue<FillTypeExt>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<FillTypeExt>? X { get => GetAttribute<EnumValue<FillTypeExt>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt32Value? W
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? W { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1015,199 +687,111 @@ public partial class RevExChangeCell : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddChild(ChangeCellSubEdit.ElementType, static () => new ChangeCellSubEdit());
         builder.AddChild(RevCell.ElementType, static () => new RevCell());
-        builder.AddElement<RevExChangeCell>()
-            .AddAttribute("listUid", _ => _.ListUid, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx)
-            .AddAttribute("r", _ => _.R, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("t", _ => _.T)
-            .AddAttribute("x", _ => _.X)
-            .AddAttribute("w", _ => _.W);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("listUid", nameof(ListUid), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
         {
-            new ElementParticle(RevCell.ElementType, 1, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(ChangeCellSubEdit.ElementType, 0, 0, version: FileFormatVersions.Office2016)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
+        builder.AddAttribute<StringValue>("r", nameof(R), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<FillType>>("t", nameof(T));
+        builder.AddAttribute<EnumValue<FillTypeExt>>("x", nameof(X));
+        builder.AddAttribute<UInt32Value>("w", nameof(W));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RevCell.ElementType, 1, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(ChangeCellSubEdit.ElementType, 0, 0, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExChangeCell>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrf.</para>
+/// <para>The xr:xrrf element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.DifferentialFormatType" /> <c>&lt;xr:dxf></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.ExtensionList" /> <c>&lt;xr:extLst></c></item>
+///   <item><see cref="Office2016.Excel.DifferentialFormatType" /> <c>&lt;xr:dxf></c></item>
+///   <item><see cref="Office2016.Excel.ExtensionList" /> <c>&lt;xr:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class RevExFormatting : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrf"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExFormatting"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrf"), new(Ns.xr, "CT_RevExFormatting"));
 
-    public RevExFormatting()
-    {
-    }
+    public RevExFormatting() { }
 
-    public RevExFormatting(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RevExFormatting(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RevExFormatting(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RevExFormatting(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RevExFormatting(string outerXml) : base(outerXml)
-    {
-    }
+    public RevExFormatting(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt32Value? NumFmtId
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? NumFmtId { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? XfDxf
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? XfDxf { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? Style
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Style { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public ListValue<StringValue>? Sqref
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? Sqref { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt32Value? Start
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Start { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt32Value? Length
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Length { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? StyleUid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StyleUid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? FBlankCell
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? FBlankCell { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? ApplyNumberFormat
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ApplyNumberFormat { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? ApplyFont
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ApplyFont { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? ApplyFill
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ApplyFill { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? ApplyBorder
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ApplyBorder { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? ApplyAlignment
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ApplyAlignment { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? ApplyProtection
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ApplyProtection { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1216,201 +800,117 @@ public partial class RevExFormatting : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddChild(DifferentialFormatType.ElementType, static () => new DifferentialFormatType());
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
-        builder.AddElement<RevExFormatting>()
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx)
-            .AddAttribute("numFmtId", _ => _.NumFmtId)
-            .AddAttribute("xfDxf", _ => _.XfDxf)
-            .AddAttribute("style", _ => _.Style)
-            .AddAttribute("sqref", _ => _.Sqref, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("start", _ => _.Start)
-            .AddAttribute("length", _ => _.Length)
-            .AddAttribute("styleUid", _ => _.StyleUid, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("fBlankCell", _ => _.FBlankCell)
-            .AddAttribute("applyNumberFormat", _ => _.ApplyNumberFormat)
-            .AddAttribute("applyFont", _ => _.ApplyFont)
-            .AddAttribute("applyFill", _ => _.ApplyFill)
-            .AddAttribute("applyBorder", _ => _.ApplyBorder)
-            .AddAttribute("applyAlignment", _ => _.ApplyAlignment)
-            .AddAttribute("applyProtection", _ => _.ApplyProtection);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
         {
-            new ElementParticle(DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
+        builder.AddAttribute<UInt32Value>("numFmtId", nameof(NumFmtId));
+        builder.AddAttribute<BooleanValue>("xfDxf", nameof(XfDxf));
+        builder.AddAttribute<BooleanValue>("style", nameof(Style));
+        builder.AddAttribute<ListValue<StringValue>>("sqref", nameof(Sqref), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("start", nameof(Start));
+        builder.AddAttribute<UInt32Value>("length", nameof(Length));
+        builder.AddAttribute<StringValue>("styleUid", nameof(StyleUid), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<BooleanValue>("fBlankCell", nameof(FBlankCell));
+        builder.AddAttribute<BooleanValue>("applyNumberFormat", nameof(ApplyNumberFormat));
+        builder.AddAttribute<BooleanValue>("applyFont", nameof(ApplyFont));
+        builder.AddAttribute<BooleanValue>("applyFill", nameof(ApplyFill));
+        builder.AddAttribute<BooleanValue>("applyBorder", nameof(ApplyBorder));
+        builder.AddAttribute<BooleanValue>("applyAlignment", nameof(ApplyAlignment));
+        builder.AddAttribute<BooleanValue>("applyProtection", nameof(ApplyProtection));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(DifferentialFormatType.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <summary>Represents xr:dxf. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public DifferentialFormatType? DifferentialFormatType
-    {
-        get => GetElement(DifferentialFormatType.ElementType) as DifferentialFormatType;
-        set => SetElement(value, DifferentialFormatType.ElementType);
-    }
+    /// <summary>Represents xr:dxf</summary>
+    public DifferentialFormatType? DifferentialFormatType { get => GetElement(DifferentialFormatType.ElementType) as DifferentialFormatType; set => SetElement(value, DifferentialFormatType.ElementType); }
 
-    /// <summary>Represents xr:extLst. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents xr:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExFormatting>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrDefName.</para>
+/// <para>The xr:xrrDefName element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.ExtensionList" /> <c>&lt;xr:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.FormulaFormula" /> <c>&lt;xr:formula></c></item>
+///   <item><see cref="Office2016.Excel.ExtensionList" /> <c>&lt;xr:extLst></c></item>
+///   <item><see cref="Office2016.Excel.FormulaFormula" /> <c>&lt;xr:formula></c></item>
 /// </list>
 /// </remarks>
 public partial class RevExDefinedName : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrDefName"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExDefinedName"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrDefName"), new(Ns.xr, "CT_RevExDefinedName"));
 
-    public RevExDefinedName()
-    {
-    }
+    public RevExDefinedName() { }
 
-    public RevExDefinedName(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RevExDefinedName(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RevExDefinedName(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RevExDefinedName(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RevExDefinedName(string outerXml) : base(outerXml)
-    {
-    }
+    public RevExDefinedName(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? CustomView
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? CustomView { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? Function
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Function { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public ByteValue? FunctionGroupId
-    {
-        get => GetAttribute<ByteValue>();
-        set => SetAttribute(value);
-    }
+    public ByteValue? FunctionGroupId { get => GetAttribute<ByteValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public ByteValue? ShortcutKey
-    {
-        get => GetAttribute<ByteValue>();
-        set => SetAttribute(value);
-    }
+    public ByteValue? ShortcutKey { get => GetAttribute<ByteValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? Hidden
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Hidden { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? CustomMenu
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CustomMenu { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Description
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Description { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Help
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Help { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? StatusBar
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? StatusBar { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Comment
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Comment { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1419,120 +919,80 @@ public partial class RevExDefinedName : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddChild(FormulaFormula.ElementType, static () => new FormulaFormula());
-        builder.AddElement<RevExDefinedName>()
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx)
-            .AddAttribute("customView", _ => _.CustomView)
-            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("function", _ => _.Function)
-            .AddAttribute("functionGroupId", _ => _.FunctionGroupId)
-            .AddAttribute("shortcutKey", _ => _.ShortcutKey)
-            .AddAttribute("hidden", _ => _.Hidden)
-            .AddAttribute("customMenu", _ => _.CustomMenu)
-            .AddAttribute("description", _ => _.Description)
-            .AddAttribute("help", _ => _.Help)
-            .AddAttribute("statusBar", _ => _.StatusBar)
-            .AddAttribute("comment", _ => _.Comment);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
         {
-            new ElementParticle(FormulaFormula.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
+        builder.AddAttribute<BooleanValue>("customView", nameof(CustomView));
+        builder.AddAttribute<StringValue>("name", nameof(Name), RequiredValidator.Instance);
+        builder.AddAttribute<BooleanValue>("function", nameof(Function));
+        builder.AddAttribute<ByteValue>("functionGroupId", nameof(FunctionGroupId));
+        builder.AddAttribute<ByteValue>("shortcutKey", nameof(ShortcutKey));
+        builder.AddAttribute<BooleanValue>("hidden", nameof(Hidden));
+        builder.AddAttribute<StringValue>("customMenu", nameof(CustomMenu));
+        builder.AddAttribute<StringValue>("description", nameof(Description));
+        builder.AddAttribute<StringValue>("help", nameof(Help));
+        builder.AddAttribute<StringValue>("statusBar", nameof(StatusBar));
+        builder.AddAttribute<StringValue>("comment", nameof(Comment));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(FormulaFormula.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <summary>Represents xr:formula. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public FormulaFormula? FormulaFormula
-    {
-        get => GetElement(FormulaFormula.ElementType) as FormulaFormula;
-        set => SetElement(value, FormulaFormula.ElementType);
-    }
+    /// <summary>Represents xr:formula</summary>
+    public FormulaFormula? FormulaFormula { get => GetElement(FormulaFormula.ElementType) as FormulaFormula; set => SetElement(value, FormulaFormula.ElementType); }
 
-    /// <summary>Represents xr:extLst. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents xr:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExDefinedName>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrdo.</para>
+/// <para>The xr:xrrdo element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.StateBasedHeader" /> <c>&lt;xr:hdr></c></item>
+///   <item><see cref="Office2016.Excel.StateBasedHeader" /> <c>&lt;xr:hdr></c></item>
 /// </list>
 /// </remarks>
 public partial class RevExDelObj : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrdo"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExDelObj"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrdo"), new(Ns.xr, "CT_RevExDelObj"));
 
-    public RevExDelObj()
-    {
-    }
+    public RevExDelObj() { }
 
-    public RevExDelObj(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RevExDelObj(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RevExDelObj(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RevExDelObj(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RevExDelObj(string outerXml) : base(outerXml)
-    {
-    }
+    public RevExDelObj(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1540,103 +1000,67 @@ public partial class RevExDelObj : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddChild(StateBasedHeader.ElementType, static () => new StateBasedHeader());
-        builder.AddElement<RevExDelObj>()
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
         {
-            new ElementParticle(StateBasedHeader.ElementType, 1, 1, version: FileFormatVersions.Office2016)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(StateBasedHeader.ElementType, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <summary>Represents xr:hdr. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public StateBasedHeader? StateBasedHeader
-    {
-        get => GetElement(StateBasedHeader.ElementType) as StateBasedHeader;
-        set => SetElement(value, StateBasedHeader.ElementType);
-    }
+    /// <summary>Represents xr:hdr</summary>
+    public StateBasedHeader? StateBasedHeader { get => GetElement(StateBasedHeader.ElementType) as StateBasedHeader; set => SetElement(value, StateBasedHeader.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExDelObj>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrco.</para>
+/// <para>The xr:xrrco element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="RevisionState" /> <c>&lt;xr:body></c></item>
 ///   <item><see cref="RevisionStateLink" /> <c>&lt;xr:link></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.StateBasedHeader" /> <c>&lt;xr:hdr></c></item>
+///   <item><see cref="Office2016.Excel.StateBasedHeader" /> <c>&lt;xr:hdr></c></item>
 /// </list>
 /// </remarks>
 public partial class RevExChgObj : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrco"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExChgObj"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrco"), new(Ns.xr, "CT_RevExChgObj"));
 
-    public RevExChgObj()
-    {
-    }
+    public RevExChgObj() { }
 
-    public RevExChgObj(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RevExChgObj(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RevExChgObj(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RevExChgObj(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RevExChgObj(string outerXml) : base(outerXml)
-    {
-    }
+    public RevExChgObj(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1646,365 +1070,233 @@ public partial class RevExChgObj : OpenXmlCompositeElement
         builder.AddChild(RevisionState.ElementType, static () => new RevisionState());
         builder.AddChild(RevisionStateLink.ElementType, static () => new RevisionStateLink());
         builder.AddChild(StateBasedHeader.ElementType, static () => new StateBasedHeader());
-        builder.AddElement<RevExChgObj>()
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
         {
-            new ElementParticle(StateBasedHeader.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-            {
-                new ElementParticle(RevisionStateLink.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-                new ElementParticle(RevisionState.ElementType, 0, 1, version: FileFormatVersions.Office2016)
-            }
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(StateBasedHeader.ElementType, version: FileFormatVersions.Office2016),
+            Particle.Choice([
+                Particle.Element(RevisionStateLink.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+                Particle.Element(RevisionState.ElementType, 0, 1, version: FileFormatVersions.Office2016)])]);
     }
 
-    /// <summary>Represents xr:hdr. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public StateBasedHeader? StateBasedHeader
-    {
-        get => GetElement(StateBasedHeader.ElementType) as StateBasedHeader;
-        set => SetElement(value, StateBasedHeader.ElementType);
-    }
+    /// <summary>Represents xr:hdr</summary>
+    public StateBasedHeader? StateBasedHeader { get => GetElement(StateBasedHeader.ElementType) as StateBasedHeader; set => SetElement(value, StateBasedHeader.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExChgObj>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrSheet.</para>
+/// <para>The xr:xrrSheet element.</para>
 /// </summary>
 public partial class RevExSheetOp : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrSheet"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExSheetOp"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrSheet"), new(Ns.xr, "CT_RevExSheetOp"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<SheetOp>? Op
-    {
-        get => GetAttribute<EnumValue<SheetOp>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SheetOp>? Op { get => GetAttribute<EnumValue<SheetOp>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt32Value? IdOrig
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? IdOrig { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt32Value? IdNew
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? IdNew { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RevExSheetOp>()
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx)
-            .AddAttribute("op", _ => _.Op, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("name", _ => _.Name)
-            .AddAttribute("idOrig", _ => _.IdOrig)
-            .AddAttribute("idNew", _ => _.IdNew);
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
+        builder.AddAttribute<EnumValue<SheetOp>>("op", nameof(Op), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("name", nameof(Name));
+        builder.AddAttribute<UInt32Value>("idOrig", nameof(IdOrig));
+        builder.AddAttribute<UInt32Value>("idNew", nameof(IdNew));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExSheetOp>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrList.</para>
+/// <para>The xr:xrrList element.</para>
 /// </summary>
 public partial class RevisionList : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrList"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevisionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrList"), new(Ns.xr, "CT_RevisionList"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? Data
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Data { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? Formatting
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Formatting { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? RangeBased
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? RangeBased { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? Fake
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Fake { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Ref
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Ref { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? Headers
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Headers { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? InsDelHeaders
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? InsDelHeaders { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt32Value? RId
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? RId { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RevisionList>()
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx)
-            .AddAttribute("Data", _ => _.Data)
-            .AddAttribute("Formatting", _ => _.Formatting)
-            .AddAttribute("RangeBased", _ => _.RangeBased)
-            .AddAttribute("Fake", _ => _.Fake)
-            .AddAttribute("ref", _ => _.Ref, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("Headers", _ => _.Headers)
-            .AddAttribute("InsDelHeaders", _ => _.InsDelHeaders)
-            .AddAttribute("rId", _ => _.RId, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
+        builder.AddAttribute<BooleanValue>("Data", nameof(Data));
+        builder.AddAttribute<BooleanValue>("Formatting", nameof(Formatting));
+        builder.AddAttribute<BooleanValue>("RangeBased", nameof(RangeBased));
+        builder.AddAttribute<BooleanValue>("Fake", nameof(Fake));
+        builder.AddAttribute<StringValue>("ref", nameof(Ref), RequiredValidator.Instance);
+        builder.AddAttribute<BooleanValue>("Headers", nameof(Headers));
+        builder.AddAttribute<BooleanValue>("InsDelHeaders", nameof(InsDelHeaders));
+        builder.AddAttribute<UInt32Value>("rId", nameof(RId), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevisionList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrListExpR.</para>
+/// <para>The xr:xrrListExpR element.</para>
 /// </summary>
 public partial class RevListAutoExpandRw : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrListExpR"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevListAutoExpandRw"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrListExpR"), new(Ns.xr, "CT_RevListAutoExpandRw"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? RefAdded
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? RefAdded { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? ListGuid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ListGuid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RevListAutoExpandRw>()
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx)
-            .AddAttribute("refAdded", _ => _.RefAdded, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("listGuid", _ => _.ListGuid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            });
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
+        builder.AddAttribute<StringValue>("refAdded", nameof(RefAdded), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("listGuid", nameof(ListGuid), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevListAutoExpandRw>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrg.</para>
+/// <para>The xr:xrrg element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -2026,58 +1318,30 @@ public partial class RevListAutoExpandRw : OpenXmlLeafElement
 /// </remarks>
 public partial class RevGroup : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrg"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevGroup"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrg"), new(Ns.xr, "CT_RevGroup"));
 
-    public RevGroup()
-    {
-    }
+    public RevGroup() { }
 
-    public RevGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RevGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RevGroup(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RevGroup(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RevGroup(string outerXml) : base(outerXml)
-    {
-    }
+    public RevGroup(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt64Value? Rev
-    {
-        get => GetAttribute<UInt64Value>();
-        set => SetAttribute(value);
-    }
+    public UInt64Value? Rev { get => GetAttribute<UInt64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Sh
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Sh { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uidp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uidp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RevisionContext>? Ctx
-    {
-        get => GetAttribute<EnumValue<RevisionContext>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RevisionContext>? Ctx { get => GetAttribute<EnumValue<RevisionContext>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2097,49 +1361,45 @@ public partial class RevGroup : OpenXmlCompositeElement
         builder.AddChild(RevExUnsupported.ElementType, static () => new RevExUnsupported());
         builder.AddChild(RevListAutoExpandRw.ElementType, static () => new RevListAutoExpandRw());
         builder.AddChild(RevisionList.ElementType, static () => new RevisionList());
-        builder.AddElement<RevGroup>()
-            .AddAttribute("rev", _ => _.Rev, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("sh", _ => _.Sh, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("uidp", _ => _.Uidp, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("ctx", _ => _.Ctx);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
+        builder.AddAttribute<UInt64Value>("rev", nameof(Rev), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
         {
-            new ElementParticle(RevExFuture.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExUnsupported.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExTrimmed.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExRowColumn.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExMove.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExChangeCell.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExFormatting.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExDefinedName.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExDelObj.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExChgObj.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevExSheetOp.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevisionList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
-            new ElementParticle(RevListAutoExpandRw.ElementType, 0, 0, version: FileFormatVersions.Office2016)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("sh", nameof(Sh), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("uidp", nameof(Uidp), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<EnumValue<RevisionContext>>("ctx", nameof(Ctx));
+        builder.Particle = Particle.Choice(1, 0, [
+            Particle.Element(RevExFuture.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExUnsupported.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExTrimmed.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExRowColumn.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExMove.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExChangeCell.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExFormatting.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExDefinedName.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExDelObj.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExChgObj.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevExSheetOp.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevisionList.ElementType, 0, 0, version: FileFormatVersions.Office2016),
+            Particle.Element(RevListAutoExpandRw.ElementType, 0, 0, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevGroup>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:xrrtest.</para>
+/// <para>The xr:xrrtest element.</para>
 /// </summary>
 public partial class RevExTest : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "xrrtest"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevExTest"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "xrrtest"), new(Ns.xr, "CT_RevExTest"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2148,69 +1408,44 @@ public partial class RevExTest : OpenXmlLeafElement
         builder.Availability = FileFormatVersions.Office2016;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevExTest>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:c.</para>
+/// <para>The xr:c element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.RstType" /> <c>&lt;xr:is></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.FFormula" /> <c>&lt;xr:f></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.Xstring" /> <c>&lt;xr:v></c></item>
+///   <item><see cref="Office2016.Excel.RstType" /> <c>&lt;xr:is></c></item>
+///   <item><see cref="Office2016.Excel.FFormula" /> <c>&lt;xr:f></c></item>
+///   <item><see cref="Office2016.Excel.Xstring" /> <c>&lt;xr:v></c></item>
 /// </list>
 /// </remarks>
 public partial class RevCell : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "c"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevCell"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "c"), new(Ns.xr, "CT_RevCell"));
 
-    public RevCell()
-    {
-    }
+    public RevCell() { }
 
-    public RevCell(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RevCell(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RevCell(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RevCell(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RevCell(string outerXml) : base(outerXml)
-    {
-    }
+    public RevCell(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<OfficeOpenXml.Spreadsheet.CellValues>? T
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.CellValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Spreadsheet.CellValues>? T { get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.CellValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? Nop
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Nop { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? Tick
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Tick { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt32Value? Rep
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Rep { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2220,47 +1455,31 @@ public partial class RevCell : OpenXmlCompositeElement
         builder.AddChild(RstType.ElementType, static () => new RstType());
         builder.AddChild(FFormula.ElementType, static () => new FFormula());
         builder.AddChild(Xstring.ElementType, static () => new Xstring());
-        builder.AddElement<RevCell>()
-            .AddAttribute("t", _ => _.T)
-            .AddAttribute("nop", _ => _.Nop)
-            .AddAttribute("tick", _ => _.Tick)
-            .AddAttribute("rep", _ => _.Rep);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(FFormula.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(Xstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(RstType.ElementType, 0, 1, version: FileFormatVersions.Office2016)
-        };
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Spreadsheet.CellValues>>("t", nameof(T));
+        builder.AddAttribute<BooleanValue>("nop", nameof(Nop));
+        builder.AddAttribute<BooleanValue>("tick", nameof(Tick));
+        builder.AddAttribute<UInt32Value>("rep", nameof(Rep));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(FFormula.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            Particle.Element(Xstring.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            Particle.Element(RstType.ElementType, 0, 1, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <summary>Represents xr:f. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public FFormula? FFormula
-    {
-        get => GetElement(FFormula.ElementType) as FFormula;
-        set => SetElement(value, FFormula.ElementType);
-    }
+    /// <summary>Represents xr:f</summary>
+    public FFormula? FFormula { get => GetElement(FFormula.ElementType) as FFormula; set => SetElement(value, FFormula.ElementType); }
 
-    /// <summary>Represents xr:v. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public Xstring? Xstring
-    {
-        get => GetElement(Xstring.ElementType) as Xstring;
-        set => SetElement(value, Xstring.ElementType);
-    }
+    /// <summary>Represents xr:v</summary>
+    public Xstring? Xstring { get => GetElement(Xstring.ElementType) as Xstring; set => SetElement(value, Xstring.ElementType); }
 
-    /// <summary>Represents xr:is. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public RstType? RstType
-    {
-        get => GetElement(RstType.ElementType) as RstType;
-        set => SetElement(value, RstType.ElementType);
-    }
+    /// <summary>Represents xr:is</summary>
+    public RstType? RstType { get => GetElement(RstType.ElementType) as RstType; set => SetElement(value, RstType.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevCell>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:ccse.</para>
+/// <para>The xr:ccse element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -2270,51 +1489,27 @@ public partial class RevCell : OpenXmlCompositeElement
 /// </remarks>
 public partial class ChangeCellSubEdit : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "ccse"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_ChangeCellSubEdit"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "ccse"), new(Ns.xr, "CT_ChangeCellSubEdit"));
 
-    public ChangeCellSubEdit()
-    {
-    }
+    public ChangeCellSubEdit() { }
 
-    public ChangeCellSubEdit(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ChangeCellSubEdit(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ChangeCellSubEdit(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ChangeCellSubEdit(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ChangeCellSubEdit(string outerXml) : base(outerXml)
-    {
-    }
+    public ChangeCellSubEdit(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? R
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? R { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<FillType>? T
-    {
-        get => GetAttribute<EnumValue<FillType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<FillType>? T { get => GetAttribute<EnumValue<FillType>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<FillTypeExt>? X
-    {
-        get => GetAttribute<EnumValue<FillTypeExt>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<FillTypeExt>? X { get => GetAttribute<EnumValue<FillTypeExt>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt32Value? W
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? W { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2322,50 +1517,38 @@ public partial class ChangeCellSubEdit : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddChild(RevCell.ElementType, static () => new RevCell());
-        builder.AddElement<ChangeCellSubEdit>()
-            .AddAttribute("r", _ => _.R, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("t", _ => _.T)
-            .AddAttribute("x", _ => _.X)
-            .AddAttribute("w", _ => _.W);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RevCell.ElementType, 1, 0, version: FileFormatVersions.Office2016)
-        };
+        builder.AddAttribute<StringValue>("r", nameof(R), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<FillType>>("t", nameof(T));
+        builder.AddAttribute<EnumValue<FillTypeExt>>("x", nameof(X));
+        builder.AddAttribute<UInt32Value>("w", nameof(W));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RevCell.ElementType, 1, 0, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ChangeCellSubEdit>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:extLst.</para>
+/// <para>The xr:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
+///   <item><see cref="Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "extLst"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "extLst"), new(Ns.x, "CT_ExtensionList"));
 
-    public ExtensionList()
-    {
-    }
+    public ExtensionList() { }
 
-    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public ExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2373,37 +1556,26 @@ public partial class ExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddChild(OfficeOpenXml.Spreadsheet.Extension.ElementType, static () => new OfficeOpenXml.Spreadsheet.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:formula.</para>
+/// <para>The xr:formula element.</para>
 /// </summary>
 public partial class FormulaFormula : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "formula"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Formula"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "formula"), new(Ns.x, "ST_Formula"));
 
-    public FormulaFormula()
-    {
-    }
+    public FormulaFormula() { }
 
-    public FormulaFormula(string text) : base(text)
-    {
-    }
+    public FormulaFormula(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2417,25 +1589,20 @@ public partial class FormulaFormula : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Office2016;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FormulaFormula>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:f.</para>
+/// <para>The xr:f element.</para>
 /// </summary>
 public partial class FFormula : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "f"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Formula"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "f"), new(Ns.x, "ST_Formula"));
 
-    public FFormula()
-    {
-    }
+    public FFormula() { }
 
-    public FFormula(string text) : base(text)
-    {
-    }
+    public FFormula(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2449,74 +1616,45 @@ public partial class FFormula : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Office2016;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FFormula>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:hdr.</para>
+/// <para>The xr:hdr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.RefMap" /> <c>&lt;xr:refmap></c></item>
+///   <item><see cref="Office2016.Excel.RefMap" /> <c>&lt;xr:refmap></c></item>
 /// </list>
 /// </remarks>
 public partial class StateBasedHeader : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "hdr"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_StateBasedHeader"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "hdr"), new(Ns.xr, "CT_StateBasedHeader"));
 
-    public StateBasedHeader()
-    {
-    }
+    public StateBasedHeader() { }
 
-    public StateBasedHeader(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public StateBasedHeader(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public StateBasedHeader(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public StateBasedHeader(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public StateBasedHeader(string outerXml) : base(outerXml)
-    {
-    }
+    public StateBasedHeader(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<FeatureType>? Eft
-    {
-        get => GetAttribute<EnumValue<FeatureType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<FeatureType>? Eft { get => GetAttribute<EnumValue<FeatureType>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<ExtFeatureType>? Eftx
-    {
-        get => GetAttribute<EnumValue<ExtFeatureType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExtFeatureType>? Eftx { get => GetAttribute<EnumValue<ExtFeatureType>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<SubFeatureType>? Seft
-    {
-        get => GetAttribute<EnumValue<SubFeatureType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<SubFeatureType>? Seft { get => GetAttribute<EnumValue<SubFeatureType>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<ExtSubFeatureType>? Seftx
-    {
-        get => GetAttribute<EnumValue<ExtSubFeatureType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ExtSubFeatureType>? Seftx { get => GetAttribute<EnumValue<ExtSubFeatureType>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2524,94 +1662,72 @@ public partial class StateBasedHeader : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddChild(RefMap.ElementType, static () => new RefMap());
-        builder.AddElement<StateBasedHeader>()
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("eft", _ => _.Eft, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("eftx", _ => _.Eftx)
-            .AddAttribute("seft", _ => _.Seft)
-            .AddAttribute("seftx", _ => _.Seftx);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
         {
-            new ElementParticle(RefMap.ElementType, 0, 1, version: FileFormatVersions.Office2016)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<EnumValue<FeatureType>>("eft", nameof(Eft), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<ExtFeatureType>>("eftx", nameof(Eftx));
+        builder.AddAttribute<EnumValue<SubFeatureType>>("seft", nameof(Seft));
+        builder.AddAttribute<EnumValue<ExtSubFeatureType>>("seftx", nameof(Seftx));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RefMap.ElementType, 0, 1, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <summary>Represents xr:refmap. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public RefMap? RefMap
-    {
-        get => GetElement(RefMap.ElementType) as RefMap;
-        set => SetElement(value, RefMap.ElementType);
-    }
+    /// <summary>Represents xr:refmap</summary>
+    public RefMap? RefMap { get => GetElement(RefMap.ElementType) as RefMap; set => SetElement(value, RefMap.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<StateBasedHeader>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:link.</para>
+/// <para>The xr:link element.</para>
 /// </summary>
 public partial class RevisionStateLink : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "link"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevisionStateLink"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "link"), new(Ns.xr, "CT_RevisionStateLink"));
 
-    /// <summary>Only available in Office 2016 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2016 and later. Represents r:id in the schema</summary>
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RevisionStateLink>()
-            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("r:id", nameof(Id), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevisionStateLink>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:body.</para>
+/// <para>The xr:body element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.FreezePanes" /> <c>&lt;xr:freezePanes></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.HideUnhideSheet" /> <c>&lt;xr:hideUnhideSheet></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.Outlines" /> <c>&lt;xr:outlines></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.RowColVisualOps" /> <c>&lt;xr:rowColVisualOps></c></item>
-///   <item><see cref="OfficeOpenXml.Office2016.Excel.ShowGridlinesHeadings" /> <c>&lt;xr:showGridlinesHeadings></c></item>
+///   <item><see cref="Office2016.Excel.FreezePanes" /> <c>&lt;xr:freezePanes></c></item>
+///   <item><see cref="Office2016.Excel.HideUnhideSheet" /> <c>&lt;xr:hideUnhideSheet></c></item>
+///   <item><see cref="Office2016.Excel.Outlines" /> <c>&lt;xr:outlines></c></item>
+///   <item><see cref="Office2016.Excel.RowColVisualOps" /> <c>&lt;xr:rowColVisualOps></c></item>
+///   <item><see cref="Office2016.Excel.ShowGridlinesHeadings" /> <c>&lt;xr:showGridlinesHeadings></c></item>
 /// </list>
 /// </remarks>
 public partial class RevisionState : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "body"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RevisionState"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "body"), new(Ns.xr, "CT_RevisionState"));
 
-    public RevisionState()
-    {
-    }
+    public RevisionState() { }
 
-    public RevisionState(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RevisionState(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RevisionState(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RevisionState(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RevisionState(string outerXml) : base(outerXml)
-    {
-    }
+    public RevisionState(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2623,58 +1739,35 @@ public partial class RevisionState : OpenXmlCompositeElement
         builder.AddChild(Outlines.ElementType, static () => new Outlines());
         builder.AddChild(RowColVisualOps.ElementType, static () => new RowColVisualOps());
         builder.AddChild(ShowGridlinesHeadings.ElementType, static () => new ShowGridlinesHeadings());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-        {
-            new ElementParticle(RowColVisualOps.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(HideUnhideSheet.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(ShowGridlinesHeadings.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(FreezePanes.ElementType, 0, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(Outlines.ElementType, 0, 1, version: FileFormatVersions.Office2016)
-        };
+        builder.Particle = Particle.Choice([
+            Particle.Element(RowColVisualOps.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            Particle.Element(HideUnhideSheet.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            Particle.Element(ShowGridlinesHeadings.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            Particle.Element(FreezePanes.ElementType, 0, 1, version: FileFormatVersions.Office2016),
+            Particle.Element(Outlines.ElementType, 0, 1, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <summary>Represents xr:rowColVisualOps. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public RowColVisualOps? RowColVisualOps
-    {
-        get => GetElement(RowColVisualOps.ElementType) as RowColVisualOps;
-        set => SetElement(value, RowColVisualOps.ElementType);
-    }
+    /// <summary>Represents xr:rowColVisualOps</summary>
+    public RowColVisualOps? RowColVisualOps { get => GetElement(RowColVisualOps.ElementType) as RowColVisualOps; set => SetElement(value, RowColVisualOps.ElementType); }
 
-    /// <summary>Represents xr:hideUnhideSheet. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public HideUnhideSheet? HideUnhideSheet
-    {
-        get => GetElement(HideUnhideSheet.ElementType) as HideUnhideSheet;
-        set => SetElement(value, HideUnhideSheet.ElementType);
-    }
+    /// <summary>Represents xr:hideUnhideSheet</summary>
+    public HideUnhideSheet? HideUnhideSheet { get => GetElement(HideUnhideSheet.ElementType) as HideUnhideSheet; set => SetElement(value, HideUnhideSheet.ElementType); }
 
-    /// <summary>Represents xr:showGridlinesHeadings. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public ShowGridlinesHeadings? ShowGridlinesHeadings
-    {
-        get => GetElement(ShowGridlinesHeadings.ElementType) as ShowGridlinesHeadings;
-        set => SetElement(value, ShowGridlinesHeadings.ElementType);
-    }
+    /// <summary>Represents xr:showGridlinesHeadings</summary>
+    public ShowGridlinesHeadings? ShowGridlinesHeadings { get => GetElement(ShowGridlinesHeadings.ElementType) as ShowGridlinesHeadings; set => SetElement(value, ShowGridlinesHeadings.ElementType); }
 
-    /// <summary>Represents xr:freezePanes. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public FreezePanes? FreezePanes
-    {
-        get => GetElement(FreezePanes.ElementType) as FreezePanes;
-        set => SetElement(value, FreezePanes.ElementType);
-    }
+    /// <summary>Represents xr:freezePanes</summary>
+    public FreezePanes? FreezePanes { get => GetElement(FreezePanes.ElementType) as FreezePanes; set => SetElement(value, FreezePanes.ElementType); }
 
-    /// <summary>Represents xr:outlines. xmlns:xr = http://schemas.microsoft.com/office/spreadsheetml/2014/revision</summary>
-    public Outlines? Outlines
-    {
-        get => GetElement(Outlines.ElementType) as Outlines;
-        set => SetElement(value, Outlines.ElementType);
-    }
+    /// <summary>Represents xr:outlines</summary>
+    public Outlines? Outlines { get => GetElement(Outlines.ElementType) as Outlines; set => SetElement(value, Outlines.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RevisionState>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:refmap.</para>
+/// <para>The xr:refmap element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -2688,23 +1781,15 @@ public partial class RevisionState : OpenXmlCompositeElement
 /// </remarks>
 public partial class RefMap : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "refmap"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RefMap"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "refmap"), new(Ns.xr, "CT_RefMap"));
 
-    public RefMap()
-    {
-    }
+    public RefMap() { }
 
-    public RefMap(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RefMap(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RefMap(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RefMap(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RefMap(string outerXml) : base(outerXml)
-    {
-    }
+    public RefMap(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2716,167 +1801,124 @@ public partial class RefMap : OpenXmlCompositeElement
         builder.AddChild(RefOartAnchor.ElementType, static () => new RefOartAnchor());
         builder.AddChild(RefTest.ElementType, static () => new RefTest());
         builder.AddChild(SheetXluid.ElementType, static () => new SheetXluid());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 0)
-        {
-            new ElementParticle(RefCell.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(SheetXluid.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(RefOartAnchor.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(RefFuture.ElementType, 1, 1, version: FileFormatVersions.Office2016),
-            new ElementParticle(RefTest.ElementType, 1, 1, version: FileFormatVersions.Office2016)
-        };
+        builder.Particle = Particle.Choice(1, 0, [
+            Particle.Element(RefCell.ElementType, version: FileFormatVersions.Office2016),
+            Particle.Element(SheetXluid.ElementType, version: FileFormatVersions.Office2016),
+            Particle.Element(RefOartAnchor.ElementType, version: FileFormatVersions.Office2016),
+            Particle.Element(RefFuture.ElementType, version: FileFormatVersions.Office2016),
+            Particle.Element(RefTest.ElementType, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RefMap>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:rowColVisualOps.</para>
+/// <para>The xr:rowColVisualOps element.</para>
 /// </summary>
 public partial class RowColVisualOps : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "rowColVisualOps"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RowColVisualOps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "rowColVisualOps"), new(Ns.xr, "CT_RowColVisualOps"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<RowColVisualOp>? Action
-    {
-        get => GetAttribute<EnumValue<RowColVisualOp>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<RowColVisualOp>? Action { get => GetAttribute<EnumValue<RowColVisualOp>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? IsRow
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsRow { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt32Value? Size
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Size { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? UserSized
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? UserSized { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RowColVisualOps>()
-            .AddAttribute("action", _ => _.Action, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("isRow", _ => _.IsRow, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("size", _ => _.Size)
-            .AddAttribute("userSized", _ => _.UserSized);
+        builder.AddAttribute<EnumValue<RowColVisualOp>>("action", nameof(Action), RequiredValidator.Instance);
+        builder.AddAttribute<BooleanValue>("isRow", nameof(IsRow), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("size", nameof(Size));
+        builder.AddAttribute<BooleanValue>("userSized", nameof(UserSized));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RowColVisualOps>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:hideUnhideSheet.</para>
+/// <para>The xr:hideUnhideSheet element.</para>
 /// </summary>
 public partial class HideUnhideSheet : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "hideUnhideSheet"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_HideUnhideSheet"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "hideUnhideSheet"), new(Ns.xr, "CT_HideUnhideSheet"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? Hide
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Hide { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<HideUnhideSheet>()
-            .AddAttribute("hide", _ => _.Hide, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<BooleanValue>("hide", nameof(Hide), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HideUnhideSheet>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:showGridlinesHeadings.</para>
+/// <para>The xr:showGridlinesHeadings element.</para>
 /// </summary>
 public partial class ShowGridlinesHeadings : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "showGridlinesHeadings"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_ShowGridlinesHeadings"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "showGridlinesHeadings"), new(Ns.xr, "CT_ShowGridlinesHeadings"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? ShowGridLines
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowGridLines { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? ShowRowCol
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowRowCol { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<ShowGridlinesHeadings>()
-            .AddAttribute("showGridLines", _ => _.ShowGridLines, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("showRowCol", _ => _.ShowRowCol, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<BooleanValue>("showGridLines", nameof(ShowGridLines), RequiredValidator.Instance);
+        builder.AddAttribute<BooleanValue>("showRowCol", nameof(ShowRowCol), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ShowGridlinesHeadings>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:freezePanes.</para>
+/// <para>The xr:freezePanes element.</para>
 /// </summary>
 public partial class FreezePanes : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "freezePanes"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_FreezePanes"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "freezePanes"), new(Ns.xr, "CT_FreezePanes"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? SheetViewUid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SheetViewUid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<FreezePanes>()
-            .AddAttribute("sheetViewUid", _ => _.SheetViewUid, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
+        builder.AddAttribute<StringValue>("sheetViewUid", nameof(SheetViewUid), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FreezePanes>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:outlines.</para>
+/// <para>The xr:outlines element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -2886,30 +1928,18 @@ public partial class FreezePanes : OpenXmlLeafElement
 /// </remarks>
 public partial class Outlines : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "outlines"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_Outlines"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "outlines"), new(Ns.xr, "CT_Outlines"));
 
-    public Outlines()
-    {
-    }
+    public Outlines() { }
 
-    public Outlines(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Outlines(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Outlines(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Outlines(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Outlines(string outerXml) : base(outerXml)
-    {
-    }
+    public Outlines(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? IsRow
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsRow { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -2917,69 +1947,51 @@ public partial class Outlines : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
         builder.AddChild(Outline.ElementType, static () => new Outline());
-        builder.AddElement<Outlines>()
-            .AddAttribute("isRow", _ => _.IsRow, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Outline.ElementType, 0, 0, version: FileFormatVersions.Office2016)
-        };
+        builder.AddAttribute<BooleanValue>("isRow", nameof(IsRow), RequiredValidator.Instance);
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Outline.ElementType, 0, 0, version: FileFormatVersions.Office2016)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Outlines>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:outline.</para>
+/// <para>The xr:outline element.</para>
 /// </summary>
 public partial class Outline : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "outline"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_Outline"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "outline"), new(Ns.xr, "CT_Outline"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? IsCollapsed
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? IsCollapsed { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public ByteValue? Level
-    {
-        get => GetAttribute<ByteValue>();
-        set => SetAttribute(value);
-    }
+    public ByteValue? Level { get => GetAttribute<ByteValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<Outline>()
-            .AddAttribute("isCollapsed", _ => _.IsCollapsed, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("level", _ => _.Level, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<BooleanValue>("isCollapsed", nameof(IsCollapsed), RequiredValidator.Instance);
+        builder.AddAttribute<ByteValue>("level", nameof(Level), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Outline>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:v.</para>
+/// <para>The xr:v element.</para>
 /// </summary>
 public partial class Xstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "v"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "ST_Xstring"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "v"), new(Ns.x, "ST_Xstring"));
 
-    public Xstring()
-    {
-    }
+    public Xstring() { }
 
-    public Xstring(string text) : base(text)
-    {
-    }
+    public Xstring(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2993,42 +2005,33 @@ public partial class Xstring : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Office2016;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Xstring>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:is.</para>
+/// <para>The xr:is element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Spreadsheet.PhoneticProperties" /> <c>&lt;x:phoneticPr></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.PhoneticRun" /> <c>&lt;x:rPh></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Run" /> <c>&lt;x:r></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Text" /> <c>&lt;x:t></c></item>
+///   <item><see cref="Spreadsheet.PhoneticProperties" /> <c>&lt;x:phoneticPr></c></item>
+///   <item><see cref="Spreadsheet.PhoneticRun" /> <c>&lt;x:rPh></c></item>
+///   <item><see cref="Spreadsheet.Run" /> <c>&lt;x:r></c></item>
+///   <item><see cref="Spreadsheet.Text" /> <c>&lt;x:t></c></item>
 /// </list>
 /// </remarks>
 public partial class RstType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "is"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Rst"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "is"), new(Ns.x, "CT_Rst"));
 
-    public RstType()
-    {
-    }
+    public RstType() { }
 
-    public RstType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RstType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RstType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RstType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RstType(string outerXml) : base(outerXml)
-    {
-    }
+    public RstType(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3039,305 +2042,188 @@ public partial class RstType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Spreadsheet.PhoneticRun.ElementType, static () => new OfficeOpenXml.Spreadsheet.PhoneticRun());
         builder.AddChild(OfficeOpenXml.Spreadsheet.Run.ElementType, static () => new OfficeOpenXml.Spreadsheet.Run());
         builder.AddChild(OfficeOpenXml.Spreadsheet.Text.ElementType, static () => new OfficeOpenXml.Spreadsheet.Text());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Text.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Run.ElementType, 0, 32767),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.PhoneticRun.ElementType, 0, 32767),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.PhoneticProperties.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Spreadsheet.Text.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.Run.ElementType, 0, 32767),
+            Particle.Element(OfficeOpenXml.Spreadsheet.PhoneticRun.ElementType, 0, 32767),
+            Particle.Element(OfficeOpenXml.Spreadsheet.PhoneticProperties.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents x:t. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.Text? Text
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.Text.ElementType) as OfficeOpenXml.Spreadsheet.Text;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.Text.ElementType);
-    }
+    /// <summary>Represents x:t</summary>
+    public OfficeOpenXml.Spreadsheet.Text? Text { get => GetElement(OfficeOpenXml.Spreadsheet.Text.ElementType) as OfficeOpenXml.Spreadsheet.Text; set => SetElement(value, OfficeOpenXml.Spreadsheet.Text.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RstType>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:ref.</para>
+/// <para>The xr:ref element.</para>
 /// </summary>
 public partial class RefCell : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "ref"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RefCell"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "ref"), new(Ns.xr, "CT_RefCell"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? N
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? N { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<AdjustType>? Ajt
-    {
-        get => GetAttribute<EnumValue<AdjustType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<AdjustType>? Ajt { get => GetAttribute<EnumValue<AdjustType>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<AdjustTypeExt>? Ajtx
-    {
-        get => GetAttribute<EnumValue<AdjustTypeExt>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<AdjustTypeExt>? Ajtx { get => GetAttribute<EnumValue<AdjustTypeExt>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? HomeRef
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? HomeRef { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public ListValue<StringValue>? R
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? R { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? UidLast
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? UidLast { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RefCell>()
-            .AddAttribute("n", _ => _.N, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("ajt", _ => _.Ajt, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("ajtx", _ => _.Ajtx)
-            .AddAttribute("homeRef", _ => _.HomeRef)
-            .AddAttribute("r", _ => _.R, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("uid", _ => _.Uid, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("uidLast", _ => _.UidLast, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
+        builder.AddAttribute<StringValue>("n", nameof(N), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<AdjustType>>("ajt", nameof(Ajt), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<AdjustTypeExt>>("ajtx", nameof(Ajtx));
+        builder.AddAttribute<BooleanValue>("homeRef", nameof(HomeRef));
+        builder.AddAttribute<ListValue<StringValue>>("r", nameof(R), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<StringValue>("uidLast", nameof(UidLast), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RefCell>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:sheetUid.</para>
+/// <para>The xr:sheetUid element.</para>
 /// </summary>
 public partial class SheetXluid : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "sheetUid"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_SheetXluid"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "sheetUid"), new(Ns.xr, "CT_SheetXluid"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? N
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? N { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<AdjustType>? Ajt
-    {
-        get => GetAttribute<EnumValue<AdjustType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<AdjustType>? Ajt { get => GetAttribute<EnumValue<AdjustType>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<AdjustTypeExt>? Ajtx
-    {
-        get => GetAttribute<EnumValue<AdjustTypeExt>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<AdjustTypeExt>? Ajtx { get => GetAttribute<EnumValue<AdjustTypeExt>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? HomeRef
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? HomeRef { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Uid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<SheetXluid>()
-            .AddAttribute("n", _ => _.N, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("ajt", _ => _.Ajt, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("ajtx", _ => _.Ajtx)
-            .AddAttribute("homeRef", _ => _.HomeRef)
-            .AddAttribute("uid", _ => _.Uid, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            });
+        builder.AddAttribute<StringValue>("n", nameof(N), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<AdjustType>>("ajt", nameof(Ajt), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<AdjustTypeExt>>("ajtx", nameof(Ajtx));
+        builder.AddAttribute<BooleanValue>("homeRef", nameof(HomeRef));
+        builder.AddAttribute<StringValue>("uid", nameof(Uid), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SheetXluid>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:oartAnchor.</para>
+/// <para>The xr:oartAnchor element.</para>
 /// </summary>
 public partial class RefOartAnchor : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "oartAnchor"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RefOartAnchor"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "oartAnchor"), new(Ns.xr, "CT_RefOartAnchor"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? N
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? N { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<AdjustType>? Ajt
-    {
-        get => GetAttribute<EnumValue<AdjustType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<AdjustType>? Ajt { get => GetAttribute<EnumValue<AdjustType>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<AdjustTypeExt>? Ajtx
-    {
-        get => GetAttribute<EnumValue<AdjustTypeExt>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<AdjustTypeExt>? Ajtx { get => GetAttribute<EnumValue<AdjustTypeExt>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? HomeRef
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? HomeRef { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? R
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? R { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public Int64Value? FromRowOff
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? FromRowOff { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public Int64Value? FromColOff
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? FromColOff { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public Int64Value? ToRowOff
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? ToRowOff { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public Int64Value? ToColOff
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? ToColOff { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public Int64Value? Cx
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? Cx { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public Int64Value? Cy
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? Cy { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public Int64Value? X
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? X { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public Int64Value? Y
-    {
-        get => GetAttribute<Int64Value>();
-        set => SetAttribute(value);
-    }
+    public Int64Value? Y { get => GetAttribute<Int64Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<OartAnchorType>? Oat
-    {
-        get => GetAttribute<EnumValue<OartAnchorType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OartAnchorType>? Oat { get => GetAttribute<EnumValue<OartAnchorType>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RefOartAnchor>()
-            .AddAttribute("n", _ => _.N, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("ajt", _ => _.Ajt, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("ajtx", _ => _.Ajtx)
-            .AddAttribute("homeRef", _ => _.HomeRef)
-            .AddAttribute("r", _ => _.R)
-            .AddAttribute("fromRowOff", _ => _.FromRowOff, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) }))
-            .AddAttribute("fromColOff", _ => _.FromColOff, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) }))
-            .AddAttribute("toRowOff", _ => _.ToRowOff, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) }))
-            .AddAttribute("toColOff", _ => _.ToColOff, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) }))
-            .AddAttribute("cx", _ => _.Cx, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) }))
-            .AddAttribute("cy", _ => _.Cy, _ => _.AddValidator(new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) }))
-            .AddAttribute("x", _ => _.X, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) }))
-            .AddAttribute("y", _ => _.Y, _ => _.AddValidator(new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) }))
-            .AddAttribute("oat", _ => _.Oat, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("n", nameof(N), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<AdjustType>>("ajt", nameof(Ajt), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<AdjustTypeExt>>("ajtx", nameof(Ajtx));
+        builder.AddAttribute<BooleanValue>("homeRef", nameof(HomeRef));
+        builder.AddAttribute<StringValue>("r", nameof(R));
+        builder.AddAttribute<Int64Value>("fromRowOff", nameof(FromRowOff), new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        builder.AddAttribute<Int64Value>("fromColOff", nameof(FromColOff), new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        builder.AddAttribute<Int64Value>("toRowOff", nameof(ToRowOff), new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        builder.AddAttribute<Int64Value>("toColOff", nameof(ToColOff), new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        builder.AddAttribute<Int64Value>("cx", nameof(Cx), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+        builder.AddAttribute<Int64Value>("cy", nameof(Cy), new NumberValidator() { MinInclusive = (0L), MaxInclusive = (2147483647L) });
+        builder.AddAttribute<Int64Value>("x", nameof(X), new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        builder.AddAttribute<Int64Value>("y", nameof(Y), new NumberValidator() { MinInclusive = (-27273042329600L), MaxInclusive = (27273042316900L) });
+        builder.AddAttribute<EnumValue<OartAnchorType>>("oat", nameof(Oat), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RefOartAnchor>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:future.</para>
+/// <para>The xr:future element.</para>
 /// </summary>
 public partial class RefFuture : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "future"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RefFuture"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "future"), new(Ns.xr, "CT_RefFuture"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3346,173 +2232,94 @@ public partial class RefFuture : OpenXmlLeafElement
         builder.Availability = FileFormatVersions.Office2016;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RefFuture>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:test.</para>
+/// <para>The xr:test element.</para>
 /// </summary>
 public partial class RefTest : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "test"), new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "CT_RefTest"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "test"), new(Ns.xr, "CT_RefTest"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? N
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? N { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<AdjustType>? Ajt
-    {
-        get => GetAttribute<EnumValue<AdjustType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<AdjustType>? Ajt { get => GetAttribute<EnumValue<AdjustType>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public EnumValue<AdjustTypeExt>? Ajtx
-    {
-        get => GetAttribute<EnumValue<AdjustTypeExt>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<AdjustTypeExt>? Ajtx { get => GetAttribute<EnumValue<AdjustTypeExt>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? HomeRef
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? HomeRef { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<RefTest>()
-            .AddAttribute("n", _ => _.N, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("ajt", _ => _.Ajt, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("ajtx", _ => _.Ajtx)
-            .AddAttribute("homeRef", _ => _.HomeRef);
+        builder.AddAttribute<StringValue>("n", nameof(N), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<AdjustType>>("ajt", nameof(Ajt), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<AdjustTypeExt>>("ajtx", nameof(Ajtx));
+        builder.AddAttribute<BooleanValue>("homeRef", nameof(HomeRef));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RefTest>(deep);
 }
 
 /// <summary>
 /// <para>Represents an external link to another workbook..</para>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:dataValidation.</para>
+/// <para>The xr:dataValidation element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Formula1" /> <c>&lt;x:formula1></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Formula2" /> <c>&lt;x:formula2></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.ExcelAc.List" /> <c>&lt;x12ac:list></c></item>
+///   <item><see cref="Spreadsheet.Formula1" /> <c>&lt;x:formula1></c></item>
+///   <item><see cref="Spreadsheet.Formula2" /> <c>&lt;x:formula2></c></item>
+///   <item><see cref="Office2010.ExcelAc.List" /> <c>&lt;x12ac:list></c></item>
 /// </list>
 /// </remarks>
 public partial class DataValidation : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "dataValidation"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_DataValidation"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "dataValidation"), new(Ns.x, "CT_DataValidation"));
 
-    public DataValidation()
-    {
-    }
+    public DataValidation() { }
 
-    public DataValidation(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DataValidation(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataValidation(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DataValidation(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataValidation(string outerXml) : base(outerXml)
-    {
-    }
+    public DataValidation(string outerXml) : base(outerXml) { }
 
-    public EnumValue<OfficeOpenXml.Spreadsheet.DataValidationValues>? Type
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Spreadsheet.DataValidationValues>? Type { get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationValues>>(); set => SetAttribute(value); }
 
-    public EnumValue<OfficeOpenXml.Spreadsheet.DataValidationErrorStyleValues>? ErrorStyle
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationErrorStyleValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Spreadsheet.DataValidationErrorStyleValues>? ErrorStyle { get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationErrorStyleValues>>(); set => SetAttribute(value); }
 
-    public EnumValue<OfficeOpenXml.Spreadsheet.DataValidationImeModeValues>? ImeMode
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationImeModeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Spreadsheet.DataValidationImeModeValues>? ImeMode { get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationImeModeValues>>(); set => SetAttribute(value); }
 
-    public EnumValue<OfficeOpenXml.Spreadsheet.DataValidationOperatorValues>? Operator
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationOperatorValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Spreadsheet.DataValidationOperatorValues>? Operator { get => GetAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationOperatorValues>>(); set => SetAttribute(value); }
 
-    public BooleanValue? AllowBlank
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? AllowBlank { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowDropDown
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowDropDown { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowInputMessage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowInputMessage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowErrorMessage
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowErrorMessage { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? ErrorTitle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ErrorTitle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Error
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Error { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? PromptTitle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? PromptTitle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Prompt
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Prompt { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents sqref in the schema</summary>
-    public ListValue<StringValue>? SequenceOfReferences
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? SequenceOfReferences { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3522,271 +2329,157 @@ public partial class DataValidation : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Spreadsheet.Formula1.ElementType, static () => new OfficeOpenXml.Spreadsheet.Formula1());
         builder.AddChild(OfficeOpenXml.Spreadsheet.Formula2.ElementType, static () => new OfficeOpenXml.Spreadsheet.Formula2());
         builder.AddChild(OfficeOpenXml.Office2010.ExcelAc.List.ElementType, static () => new OfficeOpenXml.Office2010.ExcelAc.List());
-        builder.AddElement<DataValidation>()
-            .AddAttribute("type", _ => _.Type)
-            .AddAttribute("errorStyle", _ => _.ErrorStyle)
-            .AddAttribute("imeMode", _ => _.ImeMode)
-            .AddAttribute("operator", _ => _.Operator)
-            .AddAttribute("allowBlank", _ => _.AllowBlank)
-            .AddAttribute("showDropDown", _ => _.ShowDropDown)
-            .AddAttribute("showInputMessage", _ => _.ShowInputMessage)
-            .AddAttribute("showErrorMessage", _ => _.ShowErrorMessage)
-            .AddAttribute("errorTitle", _ => _.ErrorTitle)
-            .AddAttribute("error", _ => _.Error)
-            .AddAttribute("promptTitle", _ => _.PromptTitle)
-            .AddAttribute("prompt", _ => _.Prompt)
-            .AddAttribute("sqref", _ => _.SequenceOfReferences, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Office2010.ExcelAc.List.ElementType, 0, 1, version: FileFormatVersions.Office2013),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Formula1.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Formula2.ElementType, 0, 1)
-        };
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationValues>>("type", nameof(Type));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationErrorStyleValues>>("errorStyle", nameof(ErrorStyle));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationImeModeValues>>("imeMode", nameof(ImeMode));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Spreadsheet.DataValidationOperatorValues>>("operator", nameof(Operator));
+        builder.AddAttribute<BooleanValue>("allowBlank", nameof(AllowBlank));
+        builder.AddAttribute<BooleanValue>("showDropDown", nameof(ShowDropDown));
+        builder.AddAttribute<BooleanValue>("showInputMessage", nameof(ShowInputMessage));
+        builder.AddAttribute<BooleanValue>("showErrorMessage", nameof(ShowErrorMessage));
+        builder.AddAttribute<StringValue>("errorTitle", nameof(ErrorTitle));
+        builder.AddAttribute<StringValue>("error", nameof(Error));
+        builder.AddAttribute<StringValue>("promptTitle", nameof(PromptTitle));
+        builder.AddAttribute<StringValue>("prompt", nameof(Prompt));
+        builder.AddAttribute<ListValue<StringValue>>("sqref", nameof(SequenceOfReferences), RequiredValidator.Instance);
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Office2010.ExcelAc.List.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeOpenXml.Spreadsheet.Formula1.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.Formula2.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents x12ac:list. xmlns:x12ac = http://schemas.microsoft.com/office/spreadsheetml/2011/1/ac</summary>
-    public OfficeOpenXml.Office2010.ExcelAc.List? List
-    {
-        get => GetElement(OfficeOpenXml.Office2010.ExcelAc.List.ElementType) as OfficeOpenXml.Office2010.ExcelAc.List;
-        set => SetElement(value, OfficeOpenXml.Office2010.ExcelAc.List.ElementType);
-    }
+    /// <summary>Represents x12ac:list</summary>
+    public OfficeOpenXml.Office2010.ExcelAc.List? List { get => GetElement(OfficeOpenXml.Office2010.ExcelAc.List.ElementType) as OfficeOpenXml.Office2010.ExcelAc.List; set => SetElement(value, OfficeOpenXml.Office2010.ExcelAc.List.ElementType); }
 
-    /// <summary>Represents x:formula1. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.Formula1? Formula1
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.Formula1.ElementType) as OfficeOpenXml.Spreadsheet.Formula1;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.Formula1.ElementType);
-    }
+    /// <summary>Represents x:formula1</summary>
+    public OfficeOpenXml.Spreadsheet.Formula1? Formula1 { get => GetElement(OfficeOpenXml.Spreadsheet.Formula1.ElementType) as OfficeOpenXml.Spreadsheet.Formula1; set => SetElement(value, OfficeOpenXml.Spreadsheet.Formula1.ElementType); }
 
-    /// <summary>Represents x:formula2. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.Formula2? Formula2
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.Formula2.ElementType) as OfficeOpenXml.Spreadsheet.Formula2;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.Formula2.ElementType);
-    }
+    /// <summary>Represents x:formula2</summary>
+    public OfficeOpenXml.Spreadsheet.Formula2? Formula2 { get => GetElement(OfficeOpenXml.Spreadsheet.Formula2.ElementType) as OfficeOpenXml.Spreadsheet.Formula2; set => SetElement(value, OfficeOpenXml.Spreadsheet.Formula2.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataValidation>(deep);
 }
 
 /// <summary>
 /// <para>Represents a hyperlink within a cell..</para>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:hyperlink.</para>
+/// <para>The xr:hyperlink element.</para>
 /// </summary>
 public partial class Hyperlink : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "hyperlink"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Hyperlink"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "hyperlink"), new(Ns.x, "CT_Hyperlink"));
 
     /// <summary>Represents ref in the schema</summary>
-    public StringValue? Reference
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Reference { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Relationship Id. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Relationship Id. Represents r:id in the schema</summary>
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Location
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Location { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Tool Tip</summary>
-    public StringValue? Tooltip
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tooltip { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Display String</summary>
-    public StringValue? Display
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Display { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<Hyperlink>()
-            .AddAttribute("ref", _ => _.Reference, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("r:id", _ => _.Id)
-            .AddAttribute("location", _ => _.Location)
-            .AddAttribute("tooltip", _ => _.Tooltip)
-            .AddAttribute("display", _ => _.Display);
+        builder.AddAttribute<StringValue>("ref", nameof(Reference), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("r:id", nameof(Id));
+        builder.AddAttribute<StringValue>("location", nameof(Location));
+        builder.AddAttribute<StringValue>("tooltip", nameof(Tooltip));
+        builder.AddAttribute<StringValue>("display", nameof(Display));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Hyperlink>(deep);
 }
 
 /// <summary>
 /// <para>Represents a sparkline group of 1 or more sparklines..</para>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:sparklineGroup.</para>
+/// <para>The xr:sparklineGroup element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.SeriesColor" /> <c>&lt;x14:colorSeries></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.NegativeColor" /> <c>&lt;x14:colorNegative></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.AxisColor" /> <c>&lt;x14:colorAxis></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.MarkersColor" /> <c>&lt;x14:colorMarkers></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.FirstMarkerColor" /> <c>&lt;x14:colorFirst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.LastMarkerColor" /> <c>&lt;x14:colorLast></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.HighMarkerColor" /> <c>&lt;x14:colorHigh></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.LowMarkerColor" /> <c>&lt;x14:colorLow></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Excel.Formula" /> <c>&lt;xne:f></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Excel.Sparklines" /> <c>&lt;x14:sparklines></c></item>
+///   <item><see cref="Office2010.Excel.SeriesColor" /> <c>&lt;x14:colorSeries></c></item>
+///   <item><see cref="Office2010.Excel.NegativeColor" /> <c>&lt;x14:colorNegative></c></item>
+///   <item><see cref="Office2010.Excel.AxisColor" /> <c>&lt;x14:colorAxis></c></item>
+///   <item><see cref="Office2010.Excel.MarkersColor" /> <c>&lt;x14:colorMarkers></c></item>
+///   <item><see cref="Office2010.Excel.FirstMarkerColor" /> <c>&lt;x14:colorFirst></c></item>
+///   <item><see cref="Office2010.Excel.LastMarkerColor" /> <c>&lt;x14:colorLast></c></item>
+///   <item><see cref="Office2010.Excel.HighMarkerColor" /> <c>&lt;x14:colorHigh></c></item>
+///   <item><see cref="Office2010.Excel.LowMarkerColor" /> <c>&lt;x14:colorLow></c></item>
+///   <item><see cref="Office.Excel.Formula" /> <c>&lt;xne:f></c></item>
+///   <item><see cref="Office2010.Excel.Sparklines" /> <c>&lt;x14:sparklines></c></item>
 /// </list>
 /// </remarks>
 public partial class SparklineGroup : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "sparklineGroup"), new("http://schemas.microsoft.com/office/spreadsheetml/2009/9/main", "CT_SparklineGroup"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "sparklineGroup"), new(Ns.x14, "CT_SparklineGroup"));
 
-    public SparklineGroup()
-    {
-    }
+    public SparklineGroup() { }
 
-    public SparklineGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SparklineGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SparklineGroup(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SparklineGroup(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SparklineGroup(string outerXml) : base(outerXml)
-    {
-    }
+    public SparklineGroup(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public DoubleValue? ManualMax
-    {
-        get => GetAttribute<DoubleValue>();
-        set => SetAttribute(value);
-    }
+    public DoubleValue? ManualMax { get => GetAttribute<DoubleValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public DoubleValue? ManualMin
-    {
-        get => GetAttribute<DoubleValue>();
-        set => SetAttribute(value);
-    }
+    public DoubleValue? ManualMin { get => GetAttribute<DoubleValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public DoubleValue? LineWeight
-    {
-        get => GetAttribute<DoubleValue>();
-        set => SetAttribute(value);
-    }
+    public DoubleValue? LineWeight { get => GetAttribute<DoubleValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.SparklineTypeValues>? Type
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SparklineTypeValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Office2010.Excel.SparklineTypeValues>? Type { get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SparklineTypeValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? DateAxis
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? DateAxis { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.DisplayBlanksAsValues>? DisplayEmptyCellsAs
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.DisplayBlanksAsValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Office2010.Excel.DisplayBlanksAsValues>? DisplayEmptyCellsAs { get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.DisplayBlanksAsValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Markers
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Markers { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? High
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? High { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Low
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Low { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? First
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? First { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Last
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Last { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? Negative
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Negative { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? DisplayXAxis
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? DisplayXAxis { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? DisplayHidden
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? DisplayHidden { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>? MinAxisType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>? MinAxisType { get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>? MaxAxisType
-    {
-        get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>? MaxAxisType { get => GetAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2010 and later</summary>
-    public BooleanValue? RightToLeft
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? RightToLeft { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3803,145 +2496,93 @@ public partial class SparklineGroup : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Excel.LowMarkerColor.ElementType, static () => new OfficeOpenXml.Office2010.Excel.LowMarkerColor());
         builder.AddChild(OfficeOpenXml.Office.Excel.Formula.ElementType, static () => new OfficeOpenXml.Office.Excel.Formula());
         builder.AddChild(OfficeOpenXml.Office2010.Excel.Sparklines.ElementType, static () => new OfficeOpenXml.Office2010.Excel.Sparklines());
-        builder.AddElement<SparklineGroup>()
-            .AddAttribute("manualMax", _ => _.ManualMax)
-            .AddAttribute("manualMin", _ => _.ManualMin)
-            .AddAttribute("lineWeight", _ => _.LineWeight)
-            .AddAttribute("type", _ => _.Type)
-            .AddAttribute("dateAxis", _ => _.DateAxis)
-            .AddAttribute("displayEmptyCellsAs", _ => _.DisplayEmptyCellsAs)
-            .AddAttribute("markers", _ => _.Markers)
-            .AddAttribute("high", _ => _.High)
-            .AddAttribute("low", _ => _.Low)
-            .AddAttribute("first", _ => _.First)
-            .AddAttribute("last", _ => _.Last)
-            .AddAttribute("negative", _ => _.Negative)
-            .AddAttribute("displayXAxis", _ => _.DisplayXAxis)
-            .AddAttribute("displayHidden", _ => _.DisplayHidden)
-            .AddAttribute("minAxisType", _ => _.MinAxisType)
-            .AddAttribute("maxAxisType", _ => _.MaxAxisType)
-            .AddAttribute("rightToLeft", _ => _.RightToLeft);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.SeriesColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.NegativeColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.AxisColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.MarkersColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.FirstMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.LastMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.HighMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.LowMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
-            new ElementParticle(OfficeOpenXml.Office.Excel.Formula.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Office2010.Excel.Sparklines.ElementType, 1, 1, version: FileFormatVersions.Office2010)
-        };
+        builder.AddAttribute<DoubleValue>("manualMax", nameof(ManualMax));
+        builder.AddAttribute<DoubleValue>("manualMin", nameof(ManualMin));
+        builder.AddAttribute<DoubleValue>("lineWeight", nameof(LineWeight));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SparklineTypeValues>>("type", nameof(Type));
+        builder.AddAttribute<BooleanValue>("dateAxis", nameof(DateAxis));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.DisplayBlanksAsValues>>("displayEmptyCellsAs", nameof(DisplayEmptyCellsAs));
+        builder.AddAttribute<BooleanValue>("markers", nameof(Markers));
+        builder.AddAttribute<BooleanValue>("high", nameof(High));
+        builder.AddAttribute<BooleanValue>("low", nameof(Low));
+        builder.AddAttribute<BooleanValue>("first", nameof(First));
+        builder.AddAttribute<BooleanValue>("last", nameof(Last));
+        builder.AddAttribute<BooleanValue>("negative", nameof(Negative));
+        builder.AddAttribute<BooleanValue>("displayXAxis", nameof(DisplayXAxis));
+        builder.AddAttribute<BooleanValue>("displayHidden", nameof(DisplayHidden));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>>("minAxisType", nameof(MinAxisType));
+        builder.AddAttribute<EnumValue<OfficeOpenXml.Office2010.Excel.SparklineAxisMinMaxValues>>("maxAxisType", nameof(MaxAxisType));
+        builder.AddAttribute<BooleanValue>("rightToLeft", nameof(RightToLeft));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Office2010.Excel.SeriesColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeOpenXml.Office2010.Excel.NegativeColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeOpenXml.Office2010.Excel.AxisColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeOpenXml.Office2010.Excel.MarkersColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeOpenXml.Office2010.Excel.FirstMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeOpenXml.Office2010.Excel.LastMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeOpenXml.Office2010.Excel.HighMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeOpenXml.Office2010.Excel.LowMarkerColor.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeOpenXml.Office.Excel.Formula.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Office2010.Excel.Sparklines.ElementType, version: FileFormatVersions.Office2010)]);
     }
 
-    /// <summary>Represents x14:colorSeries. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
-    public OfficeOpenXml.Office2010.Excel.SeriesColor? SeriesColor
-    {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.SeriesColor.ElementType) as OfficeOpenXml.Office2010.Excel.SeriesColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.SeriesColor.ElementType);
-    }
+    /// <summary>Represents x14:colorSeries</summary>
+    public OfficeOpenXml.Office2010.Excel.SeriesColor? SeriesColor { get => GetElement(OfficeOpenXml.Office2010.Excel.SeriesColor.ElementType) as OfficeOpenXml.Office2010.Excel.SeriesColor; set => SetElement(value, OfficeOpenXml.Office2010.Excel.SeriesColor.ElementType); }
 
-    /// <summary>Represents x14:colorNegative. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
-    public OfficeOpenXml.Office2010.Excel.NegativeColor? NegativeColor
-    {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.NegativeColor.ElementType) as OfficeOpenXml.Office2010.Excel.NegativeColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.NegativeColor.ElementType);
-    }
+    /// <summary>Represents x14:colorNegative</summary>
+    public OfficeOpenXml.Office2010.Excel.NegativeColor? NegativeColor { get => GetElement(OfficeOpenXml.Office2010.Excel.NegativeColor.ElementType) as OfficeOpenXml.Office2010.Excel.NegativeColor; set => SetElement(value, OfficeOpenXml.Office2010.Excel.NegativeColor.ElementType); }
 
-    /// <summary>Represents x14:colorAxis. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
-    public OfficeOpenXml.Office2010.Excel.AxisColor? AxisColor
-    {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.AxisColor.ElementType) as OfficeOpenXml.Office2010.Excel.AxisColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.AxisColor.ElementType);
-    }
+    /// <summary>Represents x14:colorAxis</summary>
+    public OfficeOpenXml.Office2010.Excel.AxisColor? AxisColor { get => GetElement(OfficeOpenXml.Office2010.Excel.AxisColor.ElementType) as OfficeOpenXml.Office2010.Excel.AxisColor; set => SetElement(value, OfficeOpenXml.Office2010.Excel.AxisColor.ElementType); }
 
-    /// <summary>Represents x14:colorMarkers. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
-    public OfficeOpenXml.Office2010.Excel.MarkersColor? MarkersColor
-    {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.MarkersColor.ElementType) as OfficeOpenXml.Office2010.Excel.MarkersColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.MarkersColor.ElementType);
-    }
+    /// <summary>Represents x14:colorMarkers</summary>
+    public OfficeOpenXml.Office2010.Excel.MarkersColor? MarkersColor { get => GetElement(OfficeOpenXml.Office2010.Excel.MarkersColor.ElementType) as OfficeOpenXml.Office2010.Excel.MarkersColor; set => SetElement(value, OfficeOpenXml.Office2010.Excel.MarkersColor.ElementType); }
 
-    /// <summary>Represents x14:colorFirst. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
-    public OfficeOpenXml.Office2010.Excel.FirstMarkerColor? FirstMarkerColor
-    {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.FirstMarkerColor.ElementType) as OfficeOpenXml.Office2010.Excel.FirstMarkerColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.FirstMarkerColor.ElementType);
-    }
+    /// <summary>Represents x14:colorFirst</summary>
+    public OfficeOpenXml.Office2010.Excel.FirstMarkerColor? FirstMarkerColor { get => GetElement(OfficeOpenXml.Office2010.Excel.FirstMarkerColor.ElementType) as OfficeOpenXml.Office2010.Excel.FirstMarkerColor; set => SetElement(value, OfficeOpenXml.Office2010.Excel.FirstMarkerColor.ElementType); }
 
-    /// <summary>Represents x14:colorLast. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
-    public OfficeOpenXml.Office2010.Excel.LastMarkerColor? LastMarkerColor
-    {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.LastMarkerColor.ElementType) as OfficeOpenXml.Office2010.Excel.LastMarkerColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.LastMarkerColor.ElementType);
-    }
+    /// <summary>Represents x14:colorLast</summary>
+    public OfficeOpenXml.Office2010.Excel.LastMarkerColor? LastMarkerColor { get => GetElement(OfficeOpenXml.Office2010.Excel.LastMarkerColor.ElementType) as OfficeOpenXml.Office2010.Excel.LastMarkerColor; set => SetElement(value, OfficeOpenXml.Office2010.Excel.LastMarkerColor.ElementType); }
 
-    /// <summary>Represents x14:colorHigh. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
-    public OfficeOpenXml.Office2010.Excel.HighMarkerColor? HighMarkerColor
-    {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.HighMarkerColor.ElementType) as OfficeOpenXml.Office2010.Excel.HighMarkerColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.HighMarkerColor.ElementType);
-    }
+    /// <summary>Represents x14:colorHigh</summary>
+    public OfficeOpenXml.Office2010.Excel.HighMarkerColor? HighMarkerColor { get => GetElement(OfficeOpenXml.Office2010.Excel.HighMarkerColor.ElementType) as OfficeOpenXml.Office2010.Excel.HighMarkerColor; set => SetElement(value, OfficeOpenXml.Office2010.Excel.HighMarkerColor.ElementType); }
 
-    /// <summary>Represents x14:colorLow. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
-    public OfficeOpenXml.Office2010.Excel.LowMarkerColor? LowMarkerColor
-    {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.LowMarkerColor.ElementType) as OfficeOpenXml.Office2010.Excel.LowMarkerColor;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.LowMarkerColor.ElementType);
-    }
+    /// <summary>Represents x14:colorLow</summary>
+    public OfficeOpenXml.Office2010.Excel.LowMarkerColor? LowMarkerColor { get => GetElement(OfficeOpenXml.Office2010.Excel.LowMarkerColor.ElementType) as OfficeOpenXml.Office2010.Excel.LowMarkerColor; set => SetElement(value, OfficeOpenXml.Office2010.Excel.LowMarkerColor.ElementType); }
 
-    /// <summary>Represents xne:f. xmlns:xne = http://schemas.microsoft.com/office/excel/2006/main</summary>
-    public OfficeOpenXml.Office.Excel.Formula? Formula
-    {
-        get => GetElement(OfficeOpenXml.Office.Excel.Formula.ElementType) as OfficeOpenXml.Office.Excel.Formula;
-        set => SetElement(value, OfficeOpenXml.Office.Excel.Formula.ElementType);
-    }
+    /// <summary>Represents xne:f</summary>
+    public OfficeOpenXml.Office.Excel.Formula? Formula { get => GetElement(OfficeOpenXml.Office.Excel.Formula.ElementType) as OfficeOpenXml.Office.Excel.Formula; set => SetElement(value, OfficeOpenXml.Office.Excel.Formula.ElementType); }
 
-    /// <summary>Represents x14:sparklines. xmlns:x14 = http://schemas.microsoft.com/office/spreadsheetml/2009/9/main</summary>
-    public OfficeOpenXml.Office2010.Excel.Sparklines? Sparklines
-    {
-        get => GetElement(OfficeOpenXml.Office2010.Excel.Sparklines.ElementType) as OfficeOpenXml.Office2010.Excel.Sparklines;
-        set => SetElement(value, OfficeOpenXml.Office2010.Excel.Sparklines.ElementType);
-    }
+    /// <summary>Represents x14:sparklines</summary>
+    public OfficeOpenXml.Office2010.Excel.Sparklines? Sparklines { get => GetElement(OfficeOpenXml.Office2010.Excel.Sparklines.ElementType) as OfficeOpenXml.Office2010.Excel.Sparklines; set => SetElement(value, OfficeOpenXml.Office2010.Excel.Sparklines.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SparklineGroup>(deep);
 }
 
 /// <summary>
 /// <para>Represents one comment within a cell..</para>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:comments.</para>
+/// <para>The xr:comments element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Authors" /> <c>&lt;x:authors></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.CommentList" /> <c>&lt;x:commentList></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.ExtensionList" /> <c>&lt;x:extLst></c></item>
+///   <item><see cref="Spreadsheet.Authors" /> <c>&lt;x:authors></c></item>
+///   <item><see cref="Spreadsheet.CommentList" /> <c>&lt;x:commentList></c></item>
+///   <item><see cref="Spreadsheet.ExtensionList" /> <c>&lt;x:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class Comments : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "comments"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_Comments"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "comments"), new(Ns.x, "CT_Comments"));
 
-    public Comments()
-    {
-    }
+    public Comments() { }
 
-    public Comments(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Comments(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Comments(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Comments(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Comments(string outerXml) : base(outerXml)
-    {
-    }
+    public Comments(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -3951,78 +2592,51 @@ public partial class Comments : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Spreadsheet.Authors.ElementType, static () => new OfficeOpenXml.Spreadsheet.Authors());
         builder.AddChild(OfficeOpenXml.Spreadsheet.CommentList.ElementType, static () => new OfficeOpenXml.Spreadsheet.CommentList());
         builder.AddChild(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, static () => new OfficeOpenXml.Spreadsheet.ExtensionList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Authors.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.CommentList.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Spreadsheet.Authors.ElementType),
+            Particle.Element(OfficeOpenXml.Spreadsheet.CommentList.ElementType),
+            Particle.Element(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents x:authors. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.Authors? Authors
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.Authors.ElementType) as OfficeOpenXml.Spreadsheet.Authors;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.Authors.ElementType);
-    }
+    /// <summary>Represents x:authors</summary>
+    public OfficeOpenXml.Spreadsheet.Authors? Authors { get => GetElement(OfficeOpenXml.Spreadsheet.Authors.ElementType) as OfficeOpenXml.Spreadsheet.Authors; set => SetElement(value, OfficeOpenXml.Spreadsheet.Authors.ElementType); }
 
-    /// <summary>Represents x:commentList. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.CommentList? CommentList
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.CommentList.ElementType) as OfficeOpenXml.Spreadsheet.CommentList;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.CommentList.ElementType);
-    }
+    /// <summary>Represents x:commentList</summary>
+    public OfficeOpenXml.Spreadsheet.CommentList? CommentList { get => GetElement(OfficeOpenXml.Spreadsheet.CommentList.ElementType) as OfficeOpenXml.Spreadsheet.CommentList; set => SetElement(value, OfficeOpenXml.Spreadsheet.CommentList.ElementType); }
 
-    /// <summary>Represents x:extLst. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.ExtensionList? ExtensionList
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType) as OfficeOpenXml.Spreadsheet.ExtensionList;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.ExtensionList.ElementType);
-    }
+    /// <summary>Represents x:extLst</summary>
+    public OfficeOpenXml.Spreadsheet.ExtensionList? ExtensionList { get => GetElement(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType) as OfficeOpenXml.Spreadsheet.ExtensionList; set => SetElement(value, OfficeOpenXml.Spreadsheet.ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Comments>(deep);
 }
 
 /// <summary>
 /// <para>Represents an autofilter..</para>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:autoFilter.</para>
+/// <para>The xr:autoFilter element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Spreadsheet.ExtensionList" /> <c>&lt;x:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.FilterColumn" /> <c>&lt;x:filterColumn></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.SortState" /> <c>&lt;x:sortState></c></item>
+///   <item><see cref="Spreadsheet.ExtensionList" /> <c>&lt;x:extLst></c></item>
+///   <item><see cref="Spreadsheet.FilterColumn" /> <c>&lt;x:filterColumn></c></item>
+///   <item><see cref="Spreadsheet.SortState" /> <c>&lt;x:sortState></c></item>
 /// </list>
 /// </remarks>
 public partial class AutoFilter : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "autoFilter"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_AutoFilter"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "autoFilter"), new(Ns.x, "CT_AutoFilter"));
 
-    public AutoFilter()
-    {
-    }
+    public AutoFilter() { }
 
-    public AutoFilter(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public AutoFilter(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public AutoFilter(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public AutoFilter(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public AutoFilter(string outerXml) : base(outerXml)
-    {
-    }
+    public AutoFilter(string outerXml) : base(outerXml) { }
 
     /// <summary>Cell or Range Reference. Represents ref in the schema</summary>
-    public StringValue? Reference
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Reference { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4032,480 +2646,196 @@ public partial class AutoFilter : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, static () => new OfficeOpenXml.Spreadsheet.ExtensionList());
         builder.AddChild(OfficeOpenXml.Spreadsheet.FilterColumn.ElementType, static () => new OfficeOpenXml.Spreadsheet.FilterColumn());
         builder.AddChild(OfficeOpenXml.Spreadsheet.SortState.ElementType, static () => new OfficeOpenXml.Spreadsheet.SortState());
-        builder.AddElement<AutoFilter>()
-            .AddAttribute("ref", _ => _.Reference);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Spreadsheet.FilterColumn.ElementType, 0, 0),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.SortState.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("ref", nameof(Reference));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Spreadsheet.FilterColumn.ElementType, 0, 0),
+            Particle.Element(OfficeOpenXml.Spreadsheet.SortState.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AutoFilter>(deep);
 }
 
 /// <summary>
 /// <para>Represents a PivotTable View..</para>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xr:pivotTableDefinition.</para>
+/// <para>The xr:pivotTableDefinition element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Spreadsheet.ChartFormats" /> <c>&lt;x:chartFormats></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.ColumnFields" /> <c>&lt;x:colFields></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage" /> <c>&lt;x:colHierarchiesUsage></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.ConditionalFormats" /> <c>&lt;x:conditionalFormats></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.DataFields" /> <c>&lt;x:dataFields></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Formats" /> <c>&lt;x:formats></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Location" /> <c>&lt;x:location></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.PageFields" /> <c>&lt;x:pageFields></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.PivotFields" /> <c>&lt;x:pivotFields></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.PivotFilters" /> <c>&lt;x:filters></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.PivotHierarchies" /> <c>&lt;x:pivotHierarchies></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.PivotTableStyle" /> <c>&lt;x:pivotTableStyleInfo></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.RowFields" /> <c>&lt;x:rowFields></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.RowHierarchiesUsage" /> <c>&lt;x:rowHierarchiesUsage></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.ColumnItems" /> <c>&lt;x:colItems></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList" /> <c>&lt;x:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Spreadsheet.RowItems" /> <c>&lt;x:rowItems></c></item>
+///   <item><see cref="Spreadsheet.ChartFormats" /> <c>&lt;x:chartFormats></c></item>
+///   <item><see cref="Spreadsheet.ColumnFields" /> <c>&lt;x:colFields></c></item>
+///   <item><see cref="Spreadsheet.ColumnHierarchiesUsage" /> <c>&lt;x:colHierarchiesUsage></c></item>
+///   <item><see cref="Spreadsheet.ConditionalFormats" /> <c>&lt;x:conditionalFormats></c></item>
+///   <item><see cref="Spreadsheet.DataFields" /> <c>&lt;x:dataFields></c></item>
+///   <item><see cref="Spreadsheet.Formats" /> <c>&lt;x:formats></c></item>
+///   <item><see cref="Spreadsheet.Location" /> <c>&lt;x:location></c></item>
+///   <item><see cref="Spreadsheet.PageFields" /> <c>&lt;x:pageFields></c></item>
+///   <item><see cref="Spreadsheet.PivotFields" /> <c>&lt;x:pivotFields></c></item>
+///   <item><see cref="Spreadsheet.PivotFilters" /> <c>&lt;x:filters></c></item>
+///   <item><see cref="Spreadsheet.PivotHierarchies" /> <c>&lt;x:pivotHierarchies></c></item>
+///   <item><see cref="Spreadsheet.PivotTableStyle" /> <c>&lt;x:pivotTableStyleInfo></c></item>
+///   <item><see cref="Spreadsheet.RowFields" /> <c>&lt;x:rowFields></c></item>
+///   <item><see cref="Spreadsheet.RowHierarchiesUsage" /> <c>&lt;x:rowHierarchiesUsage></c></item>
+///   <item><see cref="Spreadsheet.ColumnItems" /> <c>&lt;x:colItems></c></item>
+///   <item><see cref="Spreadsheet.PivotTableDefinitionExtensionList" /> <c>&lt;x:extLst></c></item>
+///   <item><see cref="Spreadsheet.RowItems" /> <c>&lt;x:rowItems></c></item>
 /// </list>
 /// </remarks>
 public partial class pivotTableDefinition : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2014/revision", "pivotTableDefinition"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_pivotTableDefinition"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xr, "pivotTableDefinition"), new(Ns.x, "CT_pivotTableDefinition"));
 
-    public pivotTableDefinition()
-    {
-    }
+    public pivotTableDefinition() { }
 
-    public pivotTableDefinition(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public pivotTableDefinition(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public pivotTableDefinition(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public pivotTableDefinition(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public pivotTableDefinition(string outerXml) : base(outerXml)
-    {
-    }
+    public pivotTableDefinition(string outerXml) : base(outerXml) { }
 
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public UInt32Value? CacheId
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? CacheId { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
-    public BooleanValue? DataOnRows
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? DataOnRows { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public UInt32Value? DataPosition
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? DataPosition { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
-    public UInt32Value? AutoFormatId
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? AutoFormatId { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
-    public BooleanValue? ApplyNumberFormats
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ApplyNumberFormats { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ApplyBorderFormats
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ApplyBorderFormats { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ApplyFontFormats
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ApplyFontFormats { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ApplyPatternFormats
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ApplyPatternFormats { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ApplyAlignmentFormats
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ApplyAlignmentFormats { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ApplyWidthHeightFormats
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ApplyWidthHeightFormats { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? DataCaption
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? DataCaption { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? GrandTotalCaption
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? GrandTotalCaption { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ErrorCaption
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ErrorCaption { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowError
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowError { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? MissingCaption
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MissingCaption { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowMissing
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowMissing { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public StringValue? PageStyle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? PageStyle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents pivotTableStyle in the schema</summary>
-    public StringValue? PivotTableStyleName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? PivotTableStyleName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? VacatedStyle
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? VacatedStyle { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Tag
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Tag { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public ByteValue? UpdatedVersion
-    {
-        get => GetAttribute<ByteValue>();
-        set => SetAttribute(value);
-    }
+    public ByteValue? UpdatedVersion { get => GetAttribute<ByteValue>(); set => SetAttribute(value); }
 
-    public ByteValue? MinRefreshableVersion
-    {
-        get => GetAttribute<ByteValue>();
-        set => SetAttribute(value);
-    }
+    public ByteValue? MinRefreshableVersion { get => GetAttribute<ByteValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? AsteriskTotals
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? AsteriskTotals { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowItems
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowItems { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? EditData
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? EditData { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? DisableFieldList
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? DisableFieldList { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents showCalcMbrs in the schema</summary>
-    public BooleanValue? ShowCalculatedMembers
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowCalculatedMembers { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? VisualTotals
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? VisualTotals { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowMultipleLabel
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowMultipleLabel { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowDataDropDown
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowDataDropDown { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowDrill
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowDrill { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? PrintDrill
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? PrintDrill { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowMemberPropertyTips
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowMemberPropertyTips { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowDataTips
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowDataTips { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? EnableWizard
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? EnableWizard { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? EnableDrill
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? EnableDrill { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? EnableFieldProperties
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? EnableFieldProperties { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? PreserveFormatting
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? PreserveFormatting { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? UseAutoFormatting
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? UseAutoFormatting { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public UInt32Value? PageWrap
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? PageWrap { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
-    public BooleanValue? PageOverThenDown
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? PageOverThenDown { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? SubtotalHiddenItems
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? SubtotalHiddenItems { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? RowGrandTotals
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? RowGrandTotals { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents colGrandTotals in the schema</summary>
-    public BooleanValue? ColumnGrandTotals
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ColumnGrandTotals { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? FieldPrintTitles
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? FieldPrintTitles { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ItemPrintTitles
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ItemPrintTitles { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? MergeItem
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? MergeItem { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowDropZones
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowDropZones { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public ByteValue? CreatedVersion
-    {
-        get => GetAttribute<ByteValue>();
-        set => SetAttribute(value);
-    }
+    public ByteValue? CreatedVersion { get => GetAttribute<ByteValue>(); set => SetAttribute(value); }
 
-    public UInt32Value? Indent
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Indent { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowEmptyRow
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowEmptyRow { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents showEmptyCol in the schema</summary>
-    public BooleanValue? ShowEmptyColumn
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowEmptyColumn { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? ShowHeaders
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? ShowHeaders { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Compact
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Compact { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Outline
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Outline { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? OutlineData
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? OutlineData { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? CompactData
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? CompactData { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? Published
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Published { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? GridDropZones
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? GridDropZones { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents immersive in the schema</summary>
-    public BooleanValue? StopImmersiveUi
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? StopImmersiveUi { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? MultipleFieldFilters
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? MultipleFieldFilters { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public UInt32Value? ChartFormat
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? ChartFormat { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
-    public StringValue? RowHeaderCaption
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? RowHeaderCaption { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents colHeaderCaption in the schema</summary>
-    public StringValue? ColumnHeaderCaption
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ColumnHeaderCaption { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? FieldListSortAscending
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? FieldListSortAscending { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? MdxSubqueries
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? MdxSubqueries { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
-    public BooleanValue? CustomListSort
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? CustomListSort { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -4529,217 +2859,145 @@ public partial class pivotTableDefinition : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Spreadsheet.ColumnItems.ElementType, static () => new OfficeOpenXml.Spreadsheet.ColumnItems());
         builder.AddChild(OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList.ElementType, static () => new OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList());
         builder.AddChild(OfficeOpenXml.Spreadsheet.RowItems.ElementType, static () => new OfficeOpenXml.Spreadsheet.RowItems());
-        builder.AddElement<pivotTableDefinition>()
-            .AddAttribute("name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("cacheId", _ => _.CacheId, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("dataOnRows", _ => _.DataOnRows)
-            .AddAttribute("dataPosition", _ => _.DataPosition)
-            .AddAttribute("autoFormatId", _ => _.AutoFormatId)
-            .AddAttribute("applyNumberFormats", _ => _.ApplyNumberFormats)
-            .AddAttribute("applyBorderFormats", _ => _.ApplyBorderFormats)
-            .AddAttribute("applyFontFormats", _ => _.ApplyFontFormats)
-            .AddAttribute("applyPatternFormats", _ => _.ApplyPatternFormats)
-            .AddAttribute("applyAlignmentFormats", _ => _.ApplyAlignmentFormats)
-            .AddAttribute("applyWidthHeightFormats", _ => _.ApplyWidthHeightFormats)
-            .AddAttribute("dataCaption", _ => _.DataCaption, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("grandTotalCaption", _ => _.GrandTotalCaption)
-            .AddAttribute("errorCaption", _ => _.ErrorCaption)
-            .AddAttribute("showError", _ => _.ShowError)
-            .AddAttribute("missingCaption", _ => _.MissingCaption)
-            .AddAttribute("showMissing", _ => _.ShowMissing)
-            .AddAttribute("pageStyle", _ => _.PageStyle)
-            .AddAttribute("pivotTableStyle", _ => _.PivotTableStyleName)
-            .AddAttribute("vacatedStyle", _ => _.VacatedStyle)
-            .AddAttribute("tag", _ => _.Tag)
-            .AddAttribute("updatedVersion", _ => _.UpdatedVersion)
-            .AddAttribute("minRefreshableVersion", _ => _.MinRefreshableVersion)
-            .AddAttribute("asteriskTotals", _ => _.AsteriskTotals)
-            .AddAttribute("showItems", _ => _.ShowItems)
-            .AddAttribute("editData", _ => _.EditData)
-            .AddAttribute("disableFieldList", _ => _.DisableFieldList)
-            .AddAttribute("showCalcMbrs", _ => _.ShowCalculatedMembers)
-            .AddAttribute("visualTotals", _ => _.VisualTotals)
-            .AddAttribute("showMultipleLabel", _ => _.ShowMultipleLabel)
-            .AddAttribute("showDataDropDown", _ => _.ShowDataDropDown)
-            .AddAttribute("showDrill", _ => _.ShowDrill)
-            .AddAttribute("printDrill", _ => _.PrintDrill)
-            .AddAttribute("showMemberPropertyTips", _ => _.ShowMemberPropertyTips)
-            .AddAttribute("showDataTips", _ => _.ShowDataTips)
-            .AddAttribute("enableWizard", _ => _.EnableWizard)
-            .AddAttribute("enableDrill", _ => _.EnableDrill)
-            .AddAttribute("enableFieldProperties", _ => _.EnableFieldProperties)
-            .AddAttribute("preserveFormatting", _ => _.PreserveFormatting)
-            .AddAttribute("useAutoFormatting", _ => _.UseAutoFormatting)
-            .AddAttribute("pageWrap", _ => _.PageWrap)
-            .AddAttribute("pageOverThenDown", _ => _.PageOverThenDown)
-            .AddAttribute("subtotalHiddenItems", _ => _.SubtotalHiddenItems)
-            .AddAttribute("rowGrandTotals", _ => _.RowGrandTotals)
-            .AddAttribute("colGrandTotals", _ => _.ColumnGrandTotals)
-            .AddAttribute("fieldPrintTitles", _ => _.FieldPrintTitles)
-            .AddAttribute("itemPrintTitles", _ => _.ItemPrintTitles)
-            .AddAttribute("mergeItem", _ => _.MergeItem)
-            .AddAttribute("showDropZones", _ => _.ShowDropZones)
-            .AddAttribute("createdVersion", _ => _.CreatedVersion)
-            .AddAttribute("indent", _ => _.Indent)
-            .AddAttribute("showEmptyRow", _ => _.ShowEmptyRow)
-            .AddAttribute("showEmptyCol", _ => _.ShowEmptyColumn)
-            .AddAttribute("showHeaders", _ => _.ShowHeaders)
-            .AddAttribute("compact", _ => _.Compact)
-            .AddAttribute("outline", _ => _.Outline)
-            .AddAttribute("outlineData", _ => _.OutlineData)
-            .AddAttribute("compactData", _ => _.CompactData)
-            .AddAttribute("published", _ => _.Published)
-            .AddAttribute("gridDropZones", _ => _.GridDropZones)
-            .AddAttribute("immersive", _ => _.StopImmersiveUi)
-            .AddAttribute("multipleFieldFilters", _ => _.MultipleFieldFilters)
-            .AddAttribute("chartFormat", _ => _.ChartFormat)
-            .AddAttribute("rowHeaderCaption", _ => _.RowHeaderCaption)
-            .AddAttribute("colHeaderCaption", _ => _.ColumnHeaderCaption)
-            .AddAttribute("fieldListSortAscending", _ => _.FieldListSortAscending)
-            .AddAttribute("mdxSubqueries", _ => _.MdxSubqueries)
-            .AddAttribute("customListSort", _ => _.CustomListSort);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Location.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.PivotFields.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.RowFields.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.RowItems.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.ColumnFields.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.ColumnItems.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.PageFields.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.DataFields.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.Formats.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.ConditionalFormats.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.ChartFormats.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.PivotHierarchies.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.PivotTableStyle.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.PivotFilters.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.RowHierarchiesUsage.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage.ElementType, 0, 1),
-            new ElementParticle(OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList.ElementType, 0, 1)
-        };
+        builder.AddAttribute<StringValue>("name", nameof(Name), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("cacheId", nameof(CacheId), RequiredValidator.Instance);
+        builder.AddAttribute<BooleanValue>("dataOnRows", nameof(DataOnRows));
+        builder.AddAttribute<UInt32Value>("dataPosition", nameof(DataPosition));
+        builder.AddAttribute<UInt32Value>("autoFormatId", nameof(AutoFormatId));
+        builder.AddAttribute<BooleanValue>("applyNumberFormats", nameof(ApplyNumberFormats));
+        builder.AddAttribute<BooleanValue>("applyBorderFormats", nameof(ApplyBorderFormats));
+        builder.AddAttribute<BooleanValue>("applyFontFormats", nameof(ApplyFontFormats));
+        builder.AddAttribute<BooleanValue>("applyPatternFormats", nameof(ApplyPatternFormats));
+        builder.AddAttribute<BooleanValue>("applyAlignmentFormats", nameof(ApplyAlignmentFormats));
+        builder.AddAttribute<BooleanValue>("applyWidthHeightFormats", nameof(ApplyWidthHeightFormats));
+        builder.AddAttribute<StringValue>("dataCaption", nameof(DataCaption), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("grandTotalCaption", nameof(GrandTotalCaption));
+        builder.AddAttribute<StringValue>("errorCaption", nameof(ErrorCaption));
+        builder.AddAttribute<BooleanValue>("showError", nameof(ShowError));
+        builder.AddAttribute<StringValue>("missingCaption", nameof(MissingCaption));
+        builder.AddAttribute<BooleanValue>("showMissing", nameof(ShowMissing));
+        builder.AddAttribute<StringValue>("pageStyle", nameof(PageStyle));
+        builder.AddAttribute<StringValue>("pivotTableStyle", nameof(PivotTableStyleName));
+        builder.AddAttribute<StringValue>("vacatedStyle", nameof(VacatedStyle));
+        builder.AddAttribute<StringValue>("tag", nameof(Tag));
+        builder.AddAttribute<ByteValue>("updatedVersion", nameof(UpdatedVersion));
+        builder.AddAttribute<ByteValue>("minRefreshableVersion", nameof(MinRefreshableVersion));
+        builder.AddAttribute<BooleanValue>("asteriskTotals", nameof(AsteriskTotals));
+        builder.AddAttribute<BooleanValue>("showItems", nameof(ShowItems));
+        builder.AddAttribute<BooleanValue>("editData", nameof(EditData));
+        builder.AddAttribute<BooleanValue>("disableFieldList", nameof(DisableFieldList));
+        builder.AddAttribute<BooleanValue>("showCalcMbrs", nameof(ShowCalculatedMembers));
+        builder.AddAttribute<BooleanValue>("visualTotals", nameof(VisualTotals));
+        builder.AddAttribute<BooleanValue>("showMultipleLabel", nameof(ShowMultipleLabel));
+        builder.AddAttribute<BooleanValue>("showDataDropDown", nameof(ShowDataDropDown));
+        builder.AddAttribute<BooleanValue>("showDrill", nameof(ShowDrill));
+        builder.AddAttribute<BooleanValue>("printDrill", nameof(PrintDrill));
+        builder.AddAttribute<BooleanValue>("showMemberPropertyTips", nameof(ShowMemberPropertyTips));
+        builder.AddAttribute<BooleanValue>("showDataTips", nameof(ShowDataTips));
+        builder.AddAttribute<BooleanValue>("enableWizard", nameof(EnableWizard));
+        builder.AddAttribute<BooleanValue>("enableDrill", nameof(EnableDrill));
+        builder.AddAttribute<BooleanValue>("enableFieldProperties", nameof(EnableFieldProperties));
+        builder.AddAttribute<BooleanValue>("preserveFormatting", nameof(PreserveFormatting));
+        builder.AddAttribute<BooleanValue>("useAutoFormatting", nameof(UseAutoFormatting));
+        builder.AddAttribute<UInt32Value>("pageWrap", nameof(PageWrap));
+        builder.AddAttribute<BooleanValue>("pageOverThenDown", nameof(PageOverThenDown));
+        builder.AddAttribute<BooleanValue>("subtotalHiddenItems", nameof(SubtotalHiddenItems));
+        builder.AddAttribute<BooleanValue>("rowGrandTotals", nameof(RowGrandTotals));
+        builder.AddAttribute<BooleanValue>("colGrandTotals", nameof(ColumnGrandTotals));
+        builder.AddAttribute<BooleanValue>("fieldPrintTitles", nameof(FieldPrintTitles));
+        builder.AddAttribute<BooleanValue>("itemPrintTitles", nameof(ItemPrintTitles));
+        builder.AddAttribute<BooleanValue>("mergeItem", nameof(MergeItem));
+        builder.AddAttribute<BooleanValue>("showDropZones", nameof(ShowDropZones));
+        builder.AddAttribute<ByteValue>("createdVersion", nameof(CreatedVersion));
+        builder.AddAttribute<UInt32Value>("indent", nameof(Indent));
+        builder.AddAttribute<BooleanValue>("showEmptyRow", nameof(ShowEmptyRow));
+        builder.AddAttribute<BooleanValue>("showEmptyCol", nameof(ShowEmptyColumn));
+        builder.AddAttribute<BooleanValue>("showHeaders", nameof(ShowHeaders));
+        builder.AddAttribute<BooleanValue>("compact", nameof(Compact));
+        builder.AddAttribute<BooleanValue>("outline", nameof(Outline));
+        builder.AddAttribute<BooleanValue>("outlineData", nameof(OutlineData));
+        builder.AddAttribute<BooleanValue>("compactData", nameof(CompactData));
+        builder.AddAttribute<BooleanValue>("published", nameof(Published));
+        builder.AddAttribute<BooleanValue>("gridDropZones", nameof(GridDropZones));
+        builder.AddAttribute<BooleanValue>("immersive", nameof(StopImmersiveUi));
+        builder.AddAttribute<BooleanValue>("multipleFieldFilters", nameof(MultipleFieldFilters));
+        builder.AddAttribute<UInt32Value>("chartFormat", nameof(ChartFormat));
+        builder.AddAttribute<StringValue>("rowHeaderCaption", nameof(RowHeaderCaption));
+        builder.AddAttribute<StringValue>("colHeaderCaption", nameof(ColumnHeaderCaption));
+        builder.AddAttribute<BooleanValue>("fieldListSortAscending", nameof(FieldListSortAscending));
+        builder.AddAttribute<BooleanValue>("mdxSubqueries", nameof(MdxSubqueries));
+        builder.AddAttribute<BooleanValue>("customListSort", nameof(CustomListSort));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Spreadsheet.Location.ElementType),
+            Particle.Element(OfficeOpenXml.Spreadsheet.PivotFields.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.RowFields.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.RowItems.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.ColumnFields.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.ColumnItems.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.PageFields.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.DataFields.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.Formats.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.ConditionalFormats.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.ChartFormats.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.PivotHierarchies.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.PivotTableStyle.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.PivotFilters.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.RowHierarchiesUsage.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage.ElementType, 0, 1),
+            Particle.Element(OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents x:location. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.Location? Location
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.Location.ElementType) as OfficeOpenXml.Spreadsheet.Location;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.Location.ElementType);
-    }
+    /// <summary>Represents x:location</summary>
+    public OfficeOpenXml.Spreadsheet.Location? Location { get => GetElement(OfficeOpenXml.Spreadsheet.Location.ElementType) as OfficeOpenXml.Spreadsheet.Location; set => SetElement(value, OfficeOpenXml.Spreadsheet.Location.ElementType); }
 
-    /// <summary>Represents x:pivotFields. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.PivotFields? PivotFields
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.PivotFields.ElementType) as OfficeOpenXml.Spreadsheet.PivotFields;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.PivotFields.ElementType);
-    }
+    /// <summary>Represents x:pivotFields</summary>
+    public OfficeOpenXml.Spreadsheet.PivotFields? PivotFields { get => GetElement(OfficeOpenXml.Spreadsheet.PivotFields.ElementType) as OfficeOpenXml.Spreadsheet.PivotFields; set => SetElement(value, OfficeOpenXml.Spreadsheet.PivotFields.ElementType); }
 
-    /// <summary>Represents x:rowFields. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.RowFields? RowFields
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.RowFields.ElementType) as OfficeOpenXml.Spreadsheet.RowFields;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.RowFields.ElementType);
-    }
+    /// <summary>Represents x:rowFields</summary>
+    public OfficeOpenXml.Spreadsheet.RowFields? RowFields { get => GetElement(OfficeOpenXml.Spreadsheet.RowFields.ElementType) as OfficeOpenXml.Spreadsheet.RowFields; set => SetElement(value, OfficeOpenXml.Spreadsheet.RowFields.ElementType); }
 
-    /// <summary>Represents x:rowItems. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.RowItems? RowItems
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.RowItems.ElementType) as OfficeOpenXml.Spreadsheet.RowItems;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.RowItems.ElementType);
-    }
+    /// <summary>Represents x:rowItems</summary>
+    public OfficeOpenXml.Spreadsheet.RowItems? RowItems { get => GetElement(OfficeOpenXml.Spreadsheet.RowItems.ElementType) as OfficeOpenXml.Spreadsheet.RowItems; set => SetElement(value, OfficeOpenXml.Spreadsheet.RowItems.ElementType); }
 
-    /// <summary>Represents x:colFields. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.ColumnFields? ColumnFields
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.ColumnFields.ElementType) as OfficeOpenXml.Spreadsheet.ColumnFields;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.ColumnFields.ElementType);
-    }
+    /// <summary>Represents x:colFields</summary>
+    public OfficeOpenXml.Spreadsheet.ColumnFields? ColumnFields { get => GetElement(OfficeOpenXml.Spreadsheet.ColumnFields.ElementType) as OfficeOpenXml.Spreadsheet.ColumnFields; set => SetElement(value, OfficeOpenXml.Spreadsheet.ColumnFields.ElementType); }
 
-    /// <summary>Represents x:colItems. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.ColumnItems? ColumnItems
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.ColumnItems.ElementType) as OfficeOpenXml.Spreadsheet.ColumnItems;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.ColumnItems.ElementType);
-    }
+    /// <summary>Represents x:colItems</summary>
+    public OfficeOpenXml.Spreadsheet.ColumnItems? ColumnItems { get => GetElement(OfficeOpenXml.Spreadsheet.ColumnItems.ElementType) as OfficeOpenXml.Spreadsheet.ColumnItems; set => SetElement(value, OfficeOpenXml.Spreadsheet.ColumnItems.ElementType); }
 
-    /// <summary>Represents x:pageFields. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.PageFields? PageFields
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.PageFields.ElementType) as OfficeOpenXml.Spreadsheet.PageFields;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.PageFields.ElementType);
-    }
+    /// <summary>Represents x:pageFields</summary>
+    public OfficeOpenXml.Spreadsheet.PageFields? PageFields { get => GetElement(OfficeOpenXml.Spreadsheet.PageFields.ElementType) as OfficeOpenXml.Spreadsheet.PageFields; set => SetElement(value, OfficeOpenXml.Spreadsheet.PageFields.ElementType); }
 
-    /// <summary>Represents x:dataFields. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.DataFields? DataFields
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.DataFields.ElementType) as OfficeOpenXml.Spreadsheet.DataFields;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.DataFields.ElementType);
-    }
+    /// <summary>Represents x:dataFields</summary>
+    public OfficeOpenXml.Spreadsheet.DataFields? DataFields { get => GetElement(OfficeOpenXml.Spreadsheet.DataFields.ElementType) as OfficeOpenXml.Spreadsheet.DataFields; set => SetElement(value, OfficeOpenXml.Spreadsheet.DataFields.ElementType); }
 
-    /// <summary>Represents x:formats. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.Formats? Formats
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.Formats.ElementType) as OfficeOpenXml.Spreadsheet.Formats;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.Formats.ElementType);
-    }
+    /// <summary>Represents x:formats</summary>
+    public OfficeOpenXml.Spreadsheet.Formats? Formats { get => GetElement(OfficeOpenXml.Spreadsheet.Formats.ElementType) as OfficeOpenXml.Spreadsheet.Formats; set => SetElement(value, OfficeOpenXml.Spreadsheet.Formats.ElementType); }
 
-    /// <summary>Represents x:conditionalFormats. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.ConditionalFormats? ConditionalFormats
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.ConditionalFormats.ElementType) as OfficeOpenXml.Spreadsheet.ConditionalFormats;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.ConditionalFormats.ElementType);
-    }
+    /// <summary>Represents x:conditionalFormats</summary>
+    public OfficeOpenXml.Spreadsheet.ConditionalFormats? ConditionalFormats { get => GetElement(OfficeOpenXml.Spreadsheet.ConditionalFormats.ElementType) as OfficeOpenXml.Spreadsheet.ConditionalFormats; set => SetElement(value, OfficeOpenXml.Spreadsheet.ConditionalFormats.ElementType); }
 
-    /// <summary>Represents x:chartFormats. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.ChartFormats? ChartFormats
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.ChartFormats.ElementType) as OfficeOpenXml.Spreadsheet.ChartFormats;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.ChartFormats.ElementType);
-    }
+    /// <summary>Represents x:chartFormats</summary>
+    public OfficeOpenXml.Spreadsheet.ChartFormats? ChartFormats { get => GetElement(OfficeOpenXml.Spreadsheet.ChartFormats.ElementType) as OfficeOpenXml.Spreadsheet.ChartFormats; set => SetElement(value, OfficeOpenXml.Spreadsheet.ChartFormats.ElementType); }
 
-    /// <summary>Represents x:pivotHierarchies. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.PivotHierarchies? PivotHierarchies
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.PivotHierarchies.ElementType) as OfficeOpenXml.Spreadsheet.PivotHierarchies;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.PivotHierarchies.ElementType);
-    }
+    /// <summary>Represents x:pivotHierarchies</summary>
+    public OfficeOpenXml.Spreadsheet.PivotHierarchies? PivotHierarchies { get => GetElement(OfficeOpenXml.Spreadsheet.PivotHierarchies.ElementType) as OfficeOpenXml.Spreadsheet.PivotHierarchies; set => SetElement(value, OfficeOpenXml.Spreadsheet.PivotHierarchies.ElementType); }
 
-    /// <summary>Represents x:pivotTableStyleInfo. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.PivotTableStyle? PivotTableStyle
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.PivotTableStyle.ElementType) as OfficeOpenXml.Spreadsheet.PivotTableStyle;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.PivotTableStyle.ElementType);
-    }
+    /// <summary>Represents x:pivotTableStyleInfo</summary>
+    public OfficeOpenXml.Spreadsheet.PivotTableStyle? PivotTableStyle { get => GetElement(OfficeOpenXml.Spreadsheet.PivotTableStyle.ElementType) as OfficeOpenXml.Spreadsheet.PivotTableStyle; set => SetElement(value, OfficeOpenXml.Spreadsheet.PivotTableStyle.ElementType); }
 
-    /// <summary>Represents x:filters. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.PivotFilters? PivotFilters
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.PivotFilters.ElementType) as OfficeOpenXml.Spreadsheet.PivotFilters;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.PivotFilters.ElementType);
-    }
+    /// <summary>Represents x:filters</summary>
+    public OfficeOpenXml.Spreadsheet.PivotFilters? PivotFilters { get => GetElement(OfficeOpenXml.Spreadsheet.PivotFilters.ElementType) as OfficeOpenXml.Spreadsheet.PivotFilters; set => SetElement(value, OfficeOpenXml.Spreadsheet.PivotFilters.ElementType); }
 
-    /// <summary>Represents x:rowHierarchiesUsage. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.RowHierarchiesUsage? RowHierarchiesUsage
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.RowHierarchiesUsage.ElementType) as OfficeOpenXml.Spreadsheet.RowHierarchiesUsage;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.RowHierarchiesUsage.ElementType);
-    }
+    /// <summary>Represents x:rowHierarchiesUsage</summary>
+    public OfficeOpenXml.Spreadsheet.RowHierarchiesUsage? RowHierarchiesUsage { get => GetElement(OfficeOpenXml.Spreadsheet.RowHierarchiesUsage.ElementType) as OfficeOpenXml.Spreadsheet.RowHierarchiesUsage; set => SetElement(value, OfficeOpenXml.Spreadsheet.RowHierarchiesUsage.ElementType); }
 
-    /// <summary>Represents x:colHierarchiesUsage. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage? ColumnHierarchiesUsage
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage.ElementType) as OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage.ElementType);
-    }
+    /// <summary>Represents x:colHierarchiesUsage</summary>
+    public OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage? ColumnHierarchiesUsage { get => GetElement(OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage.ElementType) as OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage; set => SetElement(value, OfficeOpenXml.Spreadsheet.ColumnHierarchiesUsage.ElementType); }
 
-    /// <summary>Represents x:extLst. xmlns:x = http://schemas.openxmlformats.org/spreadsheetml/2006/main</summary>
-    public OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList? PivotTableDefinitionExtensionList
-    {
-        get => GetElement(OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList.ElementType) as OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList;
-        set => SetElement(value, OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList.ElementType);
-    }
+    /// <summary>Represents x:extLst</summary>
+    public OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList? PivotTableDefinitionExtensionList { get => GetElement(OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList.ElementType) as OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList; set => SetElement(value, OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<pivotTableDefinition>(deep);
 }
 
@@ -4748,14 +3006,7 @@ public readonly record struct RevisionContext : IEnumValue, IEnumValueFactory<Re
     private readonly string? _value;
     public RevisionContext(string value) => _value = value;
     RevisionContext IEnumValueFactory<RevisionContext>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "normal" => true,
-        "undo" => true,
-        "redo" => true,
-        "copy" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "normal" or "undo" or "redo" or "copy";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "normal";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
@@ -4763,7 +3014,6 @@ public readonly record struct RevisionContext : IEnumValue, IEnumValueFactory<Re
     public static RevisionContext Undo => new("undo");
     public static RevisionContext Redo => new("redo");
     public static RevisionContext Copy => new("copy");
-
 }
 
 public readonly record struct RwColAction : IEnumValue, IEnumValueFactory<RwColAction>
@@ -4771,14 +3021,7 @@ public readonly record struct RwColAction : IEnumValue, IEnumValueFactory<RwColA
     private readonly string? _value;
     public RwColAction(string value) => _value = value;
     RwColAction IEnumValueFactory<RwColAction>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "insr" => true,
-        "delr" => true,
-        "insc" => true,
-        "delc" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "insr" or "delr" or "insc" or "delc";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "insr";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
@@ -4786,7 +3029,6 @@ public readonly record struct RwColAction : IEnumValue, IEnumValueFactory<RwColA
     public static RwColAction Delr => new("delr");
     public static RwColAction Insc => new("insc");
     public static RwColAction Delc => new("delc");
-
 }
 
 public readonly record struct FeatureType : IEnumValue, IEnumValueFactory<FeatureType>
@@ -4794,23 +3036,7 @@ public readonly record struct FeatureType : IEnumValue, IEnumValueFactory<Featur
     private readonly string? _value;
     public FeatureType(string value) => _value = value;
     FeatureType IEnumValueFactory<FeatureType>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "dataValidation" => true,
-        "hyperlink" => true,
-        "rowColVisualOps" => true,
-        "freezePanes" => true,
-        "sparklines" => true,
-        "hideUnhideSheet" => true,
-        "showGridlinesHeadings" => true,
-        "comment" => true,
-        "outlines" => true,
-        "drawingElement" => true,
-        "autoFilter" => true,
-        "pivotTable" => true,
-        "future" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "dataValidation" or "hyperlink" or "rowColVisualOps" or "freezePanes" or "sparklines" or "hideUnhideSheet" or "showGridlinesHeadings" or "comment" or "outlines" or "drawingElement" or "autoFilter" or "pivotTable" or "future";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "dataValidation";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
@@ -4827,7 +3053,6 @@ public readonly record struct FeatureType : IEnumValue, IEnumValueFactory<Featur
     public static FeatureType AutoFilter => new("autoFilter");
     public static FeatureType PivotTable => new("pivotTable");
     public static FeatureType Future => new("future");
-
 }
 
 public readonly record struct ExtFeatureType : IEnumValue, IEnumValueFactory<ExtFeatureType>
@@ -4835,16 +3060,11 @@ public readonly record struct ExtFeatureType : IEnumValue, IEnumValueFactory<Ext
     private readonly string? _value;
     public ExtFeatureType(string value) => _value = value;
     ExtFeatureType IEnumValueFactory<ExtFeatureType>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "reserved" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "reserved";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "reserved";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
     public static ExtFeatureType Reserved => new("reserved");
-
 }
 
 public readonly record struct SubFeatureType : IEnumValue, IEnumValueFactory<SubFeatureType>
@@ -4852,18 +3072,12 @@ public readonly record struct SubFeatureType : IEnumValue, IEnumValueFactory<Sub
     private readonly string? _value;
     public SubFeatureType(string value) => _value = value;
     SubFeatureType IEnumValueFactory<SubFeatureType>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "future" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "future";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
     public static SubFeatureType None => new("none");
     public static SubFeatureType Future => new("future");
-
 }
 
 public readonly record struct ExtSubFeatureType : IEnumValue, IEnumValueFactory<ExtSubFeatureType>
@@ -4871,16 +3085,11 @@ public readonly record struct ExtSubFeatureType : IEnumValue, IEnumValueFactory<
     private readonly string? _value;
     public ExtSubFeatureType(string value) => _value = value;
     ExtSubFeatureType IEnumValueFactory<ExtSubFeatureType>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "reserved" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "reserved";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "reserved";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
     public static ExtSubFeatureType Reserved => new("reserved");
-
 }
 
 public readonly record struct RowColVisualOp : IEnumValue, IEnumValueFactory<RowColVisualOp>
@@ -4888,14 +3097,7 @@ public readonly record struct RowColVisualOp : IEnumValue, IEnumValueFactory<Row
     private readonly string? _value;
     public RowColVisualOp(string value) => _value = value;
     RowColVisualOp IEnumValueFactory<RowColVisualOp>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "hide" => true,
-        "unhide" => true,
-        "resize" => true,
-        "autosize" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "hide" or "unhide" or "resize" or "autosize";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "hide";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
@@ -4903,7 +3105,6 @@ public readonly record struct RowColVisualOp : IEnumValue, IEnumValueFactory<Row
     public static RowColVisualOp Unhide => new("unhide");
     public static RowColVisualOp Resize => new("resize");
     public static RowColVisualOp Autosize => new("autosize");
-
 }
 
 public readonly record struct SheetOp : IEnumValue, IEnumValueFactory<SheetOp>
@@ -4911,14 +3112,7 @@ public readonly record struct SheetOp : IEnumValue, IEnumValueFactory<SheetOp>
     private readonly string? _value;
     public SheetOp(string value) => _value = value;
     SheetOp IEnumValueFactory<SheetOp>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "insert" => true,
-        "delete" => true,
-        "reorder" => true,
-        "rename" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "insert" or "delete" or "reorder" or "rename";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "insert";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
@@ -4926,7 +3120,6 @@ public readonly record struct SheetOp : IEnumValue, IEnumValueFactory<SheetOp>
     public static SheetOp Delete => new("delete");
     public static SheetOp Reorder => new("reorder");
     public static SheetOp Rename => new("rename");
-
 }
 
 public readonly record struct FillType : IEnumValue, IEnumValueFactory<FillType>
@@ -4934,20 +3127,13 @@ public readonly record struct FillType : IEnumValue, IEnumValueFactory<FillType>
     private readonly string? _value;
     public FillType(string value) => _value = value;
     FillType IEnumValueFactory<FillType>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "fill" => true,
-        "array" => true,
-        "future" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "fill" or "array" or "future";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "fill";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
     public static FillType Fill => new("fill");
     public static FillType Array => new("array");
     public static FillType Future => new("future");
-
 }
 
 public readonly record struct FillTypeExt : IEnumValue, IEnumValueFactory<FillTypeExt>
@@ -4955,16 +3141,11 @@ public readonly record struct FillTypeExt : IEnumValue, IEnumValueFactory<FillTy
     private readonly string? _value;
     public FillTypeExt(string value) => _value = value;
     FillTypeExt IEnumValueFactory<FillTypeExt>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "test" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "test";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "test";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
     public static FillTypeExt Test => new("test");
-
 }
 
 public readonly record struct AdjustType : IEnumValue, IEnumValueFactory<AdjustType>
@@ -4972,19 +3153,7 @@ public readonly record struct AdjustType : IEnumValue, IEnumValueFactory<AdjustT
     private readonly string? _value;
     public AdjustType(string value) => _value = value;
     AdjustType IEnumValueFactory<AdjustType>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "fmla" => true,
-        "format" => true,
-        "condFmt" => true,
-        "sparkline" => true,
-        "anchor" => true,
-        "fmlaNoSticky" => true,
-        "noAdj" => true,
-        "fragile" => true,
-        "future" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "fmla" or "format" or "condFmt" or "sparkline" or "anchor" or "fmlaNoSticky" or "noAdj" or "fragile" or "future";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "fmla";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
@@ -4997,7 +3166,6 @@ public readonly record struct AdjustType : IEnumValue, IEnumValueFactory<AdjustT
     public static AdjustType NoAdj => new("noAdj");
     public static AdjustType Fragile => new("fragile");
     public static AdjustType Future => new("future");
-
 }
 
 public readonly record struct AdjustTypeExt : IEnumValue, IEnumValueFactory<AdjustTypeExt>
@@ -5005,16 +3173,11 @@ public readonly record struct AdjustTypeExt : IEnumValue, IEnumValueFactory<Adju
     private readonly string? _value;
     public AdjustTypeExt(string value) => _value = value;
     AdjustTypeExt IEnumValueFactory<AdjustTypeExt>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "test" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "test";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "test";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
     public static AdjustTypeExt Test => new("test");
-
 }
 
 public readonly record struct OartAnchorType : IEnumValue, IEnumValueFactory<OartAnchorType>
@@ -5022,18 +3185,11 @@ public readonly record struct OartAnchorType : IEnumValue, IEnumValueFactory<Oar
     private readonly string? _value;
     public OartAnchorType(string value) => _value = value;
     OartAnchorType IEnumValueFactory<OartAnchorType>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "twoCell" => true,
-        "oneCell" => true,
-        "absolute" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "twoCell" or "oneCell" or "absolute";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "twoCell";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2016;
     public static OartAnchorType TwoCell => new("twoCell");
     public static OartAnchorType OneCell => new("oneCell");
     public static OartAnchorType Absolute => new("absolute");
-
 }

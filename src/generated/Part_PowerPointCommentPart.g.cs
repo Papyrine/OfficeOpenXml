@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the PowerPointCommentPart
-/// </summary>
 public partial class PowerPointCommentPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,16 +20,9 @@ public partial class PowerPointCommentPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2018/10/relationships/comments";
     private OfficeOpenXml.Office2021.PowerPoint.Comment.CommentList? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the PowerPointCommentPart OpenXmlType
-    /// </summary>
-    internal PowerPointCommentPart()
-    {
-    }
+    internal PowerPointCommentPart() { }
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2021.PowerPoint.Comment.CommentList? CommentList
     {
         get
@@ -52,40 +42,25 @@ public partial class PowerPointCommentPart : OpenXmlPart,
         }
     }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2021.PowerPoint.Comment.CommentList;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2021.PowerPoint.Comment.CommentList; }
 
     internal override OpenXmlPartRootElement? PartRootElement => CommentList;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
     internal override bool IsInVersion(FileFormatVersions version)
     {
         return version.AtLeast(FileFormatVersions.Office2021);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "modernComment";
         string ITargetFeature.Path => "../comments";
     }
-
 }

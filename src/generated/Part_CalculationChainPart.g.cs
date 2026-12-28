@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the CalculationChainPart
-/// </summary>
 public partial class CalculationChainPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,16 +20,9 @@ public partial class CalculationChainPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/calcChain";
     private OfficeOpenXml.Spreadsheet.CalculationChain? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the CalculationChainPart OpenXmlType
-    /// </summary>
-    internal CalculationChainPart()
-    {
-    }
+    internal CalculationChainPart() { }
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Spreadsheet.CalculationChain? CalculationChain
     {
         get
@@ -52,34 +42,19 @@ public partial class CalculationChainPart : OpenXmlPart,
         }
     }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Spreadsheet.CalculationChain;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Spreadsheet.CalculationChain; }
 
     internal override OpenXmlPartRootElement? PartRootElement => CalculationChain;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "calcChain";
     }
-
 }

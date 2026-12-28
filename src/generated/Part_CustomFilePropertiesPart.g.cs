@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the CustomFilePropertiesPart
-/// </summary>
 public partial class CustomFilePropertiesPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,34 +20,15 @@ public partial class CustomFilePropertiesPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties";
     private OfficeOpenXml.CustomProperties.Properties? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the CustomFilePropertiesPart OpenXmlType
-    /// </summary>
-    internal CustomFilePropertiesPart()
-    {
-    }
+    internal CustomFilePropertiesPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.CustomProperties.Properties;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.CustomProperties.Properties; }
 
     internal override OpenXmlPartRootElement? PartRootElement => Properties;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.CustomProperties.Properties? Properties
     {
         get
@@ -70,17 +48,14 @@ public partial class CustomFilePropertiesPart : OpenXmlPart,
         }
     }
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "custom";
         string ITargetFeature.Path => "docProps";
     }
-
 }

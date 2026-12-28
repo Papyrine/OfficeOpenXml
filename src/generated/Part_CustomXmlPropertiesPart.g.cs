@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the CustomXmlPropertiesPart
-/// </summary>
 public partial class CustomXmlPropertiesPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,19 +20,11 @@ public partial class CustomXmlPropertiesPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXmlProps";
     private OfficeOpenXml.CustomXmlDataProperties.DataStoreItem? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the CustomXmlPropertiesPart OpenXmlType
-    /// </summary>
-    internal CustomXmlPropertiesPart()
-    {
-    }
+    internal CustomXmlPropertiesPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.CustomXmlDataProperties.DataStoreItem? DataStoreItem
     {
         get
@@ -55,31 +44,17 @@ public partial class CustomXmlPropertiesPart : OpenXmlPart,
         }
     }
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.CustomXmlDataProperties.DataStoreItem;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.CustomXmlDataProperties.DataStoreItem; }
 
     internal override OpenXmlPartRootElement? PartRootElement => DataStoreItem;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "itemProps";
     }
-
 }

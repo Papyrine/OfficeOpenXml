@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,30 +16,29 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2016.Presentation;
 
+file static class Ns
+{
+    public const string p16 = "http://schemas.microsoft.com/office/powerpoint/2015/main";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p16:designElem.</para>
+/// <para>The p16:designElem element.</para>
 /// </summary>
 public partial class DesignElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2015/main", "designElem"), new("http://schemas.microsoft.com/office/powerpoint/2015/main", "CT_DesignElement"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p16, "designElem"), new(Ns.p16, "CT_DesignElement"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public BooleanValue? Val
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<DesignElement>()
-            .AddAttribute("val", _ => _.Val);
+        builder.AddAttribute<BooleanValue>("val", nameof(Val));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DesignElement>(deep);
 }

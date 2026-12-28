@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the WorkbookPart
-/// </summary>
 public partial class WorkbookPart : OpenXmlPart,
     ISupportedRelationship<CustomXmlPart>,
     ISupportedRelationship<ThumbnailPart>
@@ -23,179 +20,73 @@ public partial class WorkbookPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument";
     private OfficeOpenXml.Spreadsheet.Workbook? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the WorkbookPart OpenXmlType
-    /// </summary>
-    internal WorkbookPart()
-    {
-    }
+    internal WorkbookPart() { }
 
-    /// <summary>
-    /// Gets the CT_RdRichValueStructureParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<RdRichValueStructurePart> CT_RdRichValueStructureParts => GetPartsOfType<RdRichValueStructurePart>();
 
-    /// <summary>
-    /// Gets the CalculationChainPart of the WorkbookPart
-    /// </summary>
     public CalculationChainPart? CalculationChainPart => GetSubPartOfType<CalculationChainPart>();
 
-    /// <summary>
-    /// Gets the CellMetadataPart of the WorkbookPart
-    /// </summary>
     public CellMetadataPart? CellMetadataPart => GetSubPartOfType<CellMetadataPart>();
 
-    /// <summary>
-    /// Gets the ChartsheetParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<ChartsheetPart> ChartsheetParts => GetPartsOfType<ChartsheetPart>();
 
-    /// <summary>
-    /// Gets the ConnectionsPart of the WorkbookPart
-    /// </summary>
     public ConnectionsPart? ConnectionsPart => GetSubPartOfType<ConnectionsPart>();
 
-    /// <summary>
-    /// Gets the CustomDataPropertiesParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<CustomDataPropertiesPart> CustomDataPropertiesParts => GetPartsOfType<CustomDataPropertiesPart>();
 
-    /// <summary>
-    /// Gets the CustomXmlMappingsPart of the WorkbookPart
-    /// </summary>
     public CustomXmlMappingsPart? CustomXmlMappingsPart => GetSubPartOfType<CustomXmlMappingsPart>();
 
-    /// <summary>
-    /// Gets the CustomXmlParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<CustomXmlPart> CustomXmlParts => GetPartsOfType<CustomXmlPart>();
 
-    /// <summary>
-    /// Gets the DialogsheetParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<DialogsheetPart> DialogsheetParts => GetPartsOfType<DialogsheetPart>();
 
-    /// <summary>
-    /// Gets the ExcelAttachedToolbarsPart of the WorkbookPart
-    /// </summary>
     public ExcelAttachedToolbarsPart? ExcelAttachedToolbarsPart => GetSubPartOfType<ExcelAttachedToolbarsPart>();
 
-    /// <summary>
-    /// Gets the ExternalWorkbookParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<ExternalWorkbookPart> ExternalWorkbookParts => GetPartsOfType<ExternalWorkbookPart>();
 
-    /// <summary>
-    /// Gets the FeaturePropertyBagsPart of the WorkbookPart
-    /// </summary>
     public FeaturePropertyBagsPart? FeaturePropertyBagsPart => GetSubPartOfType<FeaturePropertyBagsPart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Spreadsheet.Workbook; }
 
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Spreadsheet.Workbook;
-        }
-    }
-
-    /// <summary>
-    /// Gets the InternationalMacroSheetParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<InternationalMacroSheetPart> InternationalMacroSheetParts => GetPartsOfType<InternationalMacroSheetPart>();
 
-    /// <summary>
-    /// Gets the MacroSheetParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<MacroSheetPart> MacroSheetParts => GetPartsOfType<MacroSheetPart>();
 
     internal override OpenXmlPartRootElement? PartRootElement => Workbook;
 
-    /// <summary>
-    /// Gets the PivotTableCacheDefinitionParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<PivotTableCacheDefinitionPart> PivotTableCacheDefinitionParts => GetPartsOfType<PivotTableCacheDefinitionPart>();
 
-    /// <summary>
-    /// Gets the RdArrayParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<RdArrayPart> RdArrayParts => GetPartsOfType<RdArrayPart>();
 
-    /// <summary>
-    /// Gets the RdRichValueParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<RdRichValuePart> RdRichValueParts => GetPartsOfType<RdRichValuePart>();
 
-    /// <summary>
-    /// Gets the RdRichValueTypesParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<RdRichValueTypesPart> RdRichValueTypesParts => GetPartsOfType<RdRichValueTypesPart>();
 
-    /// <summary>
-    /// Gets the RdRichValueWebImagePart of the WorkbookPart
-    /// </summary>
     public RdRichValueWebImagePart? RdRichValueWebImagePart => GetSubPartOfType<RdRichValueWebImagePart>();
 
-    /// <summary>
-    /// Gets the RdSupportingPropertyBagParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<RdSupportingPropertyBagPart> RdSupportingPropertyBagParts => GetPartsOfType<RdSupportingPropertyBagPart>();
 
-    /// <summary>
-    /// Gets the RdSupportingPropertyBagStructureParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<RdSupportingPropertyBagStructurePart> RdSupportingPropertyBagStructureParts => GetPartsOfType<RdSupportingPropertyBagStructurePart>();
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets the RichStylesParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<RichStylesPart> RichStylesParts => GetPartsOfType<RichStylesPart>();
 
-    /// <summary>
-    /// Gets the SharedStringTablePart of the WorkbookPart
-    /// </summary>
     public SharedStringTablePart? SharedStringTablePart => GetSubPartOfType<SharedStringTablePart>();
 
-    /// <summary>
-    /// Gets the SlicerCacheParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<SlicerCachePart> SlicerCacheParts => GetPartsOfType<SlicerCachePart>();
 
-    /// <summary>
-    /// Gets the ThemePart of the WorkbookPart
-    /// </summary>
     public ThemePart? ThemePart => GetSubPartOfType<ThemePart>();
 
-    /// <summary>
-    /// Gets the ThumbnailPart of the WorkbookPart
-    /// </summary>
     public ThumbnailPart? ThumbnailPart => GetSubPartOfType<ThumbnailPart>();
 
-    /// <summary>
-    /// Gets the TimeLineCacheParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<TimeLineCachePart> TimeLineCacheParts => GetPartsOfType<TimeLineCachePart>();
 
-    /// <summary>
-    /// Gets the VbaProjectPart of the WorkbookPart
-    /// </summary>
     public VbaProjectPart? VbaProjectPart => GetSubPartOfType<VbaProjectPart>();
 
-    /// <summary>
-    /// Gets the VolatileDependenciesPart of the WorkbookPart
-    /// </summary>
     public VolatileDependenciesPart? VolatileDependenciesPart => GetSubPartOfType<VolatileDependenciesPart>();
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Spreadsheet.Workbook? Workbook
     {
         get
@@ -215,34 +106,18 @@ public partial class WorkbookPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the WorkbookPersonParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<WorkbookPersonPart> WorkbookPersonParts => GetPartsOfType<WorkbookPersonPart>();
 
-    /// <summary>
-    /// Gets the WorkbookRevisionHeaderPart of the WorkbookPart
-    /// </summary>
     public WorkbookRevisionHeaderPart? WorkbookRevisionHeaderPart => GetSubPartOfType<WorkbookRevisionHeaderPart>();
 
-    /// <summary>
-    /// Gets the WorkbookStylesPart of the WorkbookPart
-    /// </summary>
     public WorkbookStylesPart? WorkbookStylesPart => GetSubPartOfType<WorkbookStylesPart>();
 
-    /// <summary>
-    /// Gets the WorkbookUserDataPart of the WorkbookPart
-    /// </summary>
     public WorkbookUserDataPart? WorkbookUserDataPart => GetSubPartOfType<WorkbookUserDataPart>();
 
-    /// <summary>
-    /// Gets the WorksheetParts of the WorkbookPart
-    /// </summary>
     public IEnumerable<WorksheetPart> WorksheetParts => GetPartsOfType<WorksheetPart>();
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -288,5 +163,4 @@ public partial class WorkbookPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Presentation;
@@ -15,9 +17,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main;
 
+file static class Ns
+{
+    public const string p = "http://schemas.openxmlformats.org/presentationml/2006/main";
+    public const string p223 = "http://schemas.microsoft.com/office/powerpoint/2022/03/main";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p223:reactions.</para>
+/// <para>The p223:reactions element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -27,23 +35,15 @@ namespace OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main;
 /// </remarks>
 public partial class Reactions : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/03/main", "reactions"), new("http://schemas.microsoft.com/office/powerpoint/2022/03/main", "CT_Reactions"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p223, "reactions"), new(Ns.p223, "CT_Reactions"));
 
-    public Reactions()
-    {
-    }
+    public Reactions() { }
 
-    public Reactions(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Reactions(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Reactions(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Reactions(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Reactions(string outerXml) : base(outerXml)
-    {
-    }
+    public Reactions(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -51,45 +51,34 @@ public partial class Reactions : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(Reaction.ElementType, static () => new Reaction());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Reaction.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Reaction.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Reactions>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p223:extLst.</para>
+/// <para>The p223:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Presentation.Extension" /> <c>&lt;p:ext></c></item>
+///   <item><see cref="Presentation.Extension" /> <c>&lt;p:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/03/main", "extLst"), new("http://schemas.openxmlformats.org/presentationml/2006/main", "CT_ExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p223, "extLst"), new(Ns.p, "CT_ExtensionList"));
 
-    public ExtensionList()
-    {
-    }
+    public ExtensionList() { }
 
-    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public ExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -97,65 +86,42 @@ public partial class ExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(OfficeOpenXml.Presentation.Extension.ElementType, static () => new OfficeOpenXml.Presentation.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Presentation.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Presentation.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p223:instance.</para>
+/// <para>The p223:instance element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main.ExtensionList" /> <c>&lt;p223:extLst></c></item>
+///   <item><see cref="Office.PowerPoint.Y2022.M03.Main.ExtensionList" /> <c>&lt;p223:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class ReactionInstance : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/03/main", "instance"), new("http://schemas.microsoft.com/office/powerpoint/2022/03/main", "CT_ReactionInstance"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p223, "instance"), new(Ns.p223, "CT_ReactionInstance"));
 
-    public ReactionInstance()
-    {
-    }
+    public ReactionInstance() { }
 
-    public ReactionInstance(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ReactionInstance(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ReactionInstance(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ReactionInstance(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ReactionInstance(string outerXml) : base(outerXml)
-    {
-    }
+    public ReactionInstance(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public DateTimeValue? Time
-    {
-        get => GetAttribute<DateTimeValue>();
-        set => SetAttribute(value);
-    }
+    public DateTimeValue? Time { get => GetAttribute<DateTimeValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? AuthorId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? AuthorId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -163,33 +129,25 @@ public partial class ReactionInstance : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
-        builder.AddElement<ReactionInstance>()
-            .AddAttribute("time", _ => _.Time, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("authorId", _ => _.AuthorId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<DateTimeValue>("time", nameof(Time), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("authorId", nameof(AuthorId), _ =>
         {
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)]);
     }
 
-    /// <summary>Represents p223:extLst. xmlns:p223 = http://schemas.microsoft.com/office/powerpoint/2022/03/main</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents p223:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ReactionInstance>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p223:rxn.</para>
+/// <para>The p223:rxn element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -199,30 +157,18 @@ public partial class ReactionInstance : OpenXmlCompositeElement
 /// </remarks>
 public partial class Reaction : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2022/03/main", "rxn"), new("http://schemas.microsoft.com/office/powerpoint/2022/03/main", "CT_Reaction"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p223, "rxn"), new(Ns.p223, "CT_Reaction"));
 
-    public Reaction()
-    {
-    }
+    public Reaction() { }
 
-    public Reaction(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Reaction(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Reaction(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Reaction(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Reaction(string outerXml) : base(outerXml)
-    {
-    }
+    public Reaction(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public StringValue? Type
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Type { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -230,14 +176,10 @@ public partial class Reaction : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(ReactionInstance.ElementType, static () => new ReactionInstance());
-        builder.AddElement<Reaction>()
-            .AddAttribute("type", _ => _.Type, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ReactionInstance.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)
-        };
+        builder.AddAttribute<StringValue>("type", nameof(Type), RequiredValidator.Instance);
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ReactionInstance.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Reaction>(deep);
 }

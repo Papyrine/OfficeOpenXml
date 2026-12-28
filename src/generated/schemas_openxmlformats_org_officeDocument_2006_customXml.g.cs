@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,132 +16,99 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.CustomXmlDataProperties;
 
+file static class Ns
+{
+    public const string ds = "http://schemas.openxmlformats.org/officeDocument/2006/customXml";
+}
+
 /// <summary>
 /// <para>Custom XML Data Properties.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ds:datastoreItem.</para>
+/// <para>The ds:datastoreItem element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.CustomXmlDataProperties.SchemaReferences" /> <c>&lt;ds:schemaRefs></c></item>
+///   <item><see cref="CustomXmlDataProperties.SchemaReferences" /> <c>&lt;ds:schemaRefs></c></item>
 /// </list>
 /// </remarks>
 public partial class DataStoreItem : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/customXml", "datastoreItem"), new("http://schemas.openxmlformats.org/officeDocument/2006/customXml", "CT_DatastoreItem"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ds, "datastoreItem"), new(Ns.ds, "CT_DatastoreItem"));
 
-    public DataStoreItem()
-    {
-    }
+    public DataStoreItem() { }
 
-    public DataStoreItem(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DataStoreItem(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataStoreItem(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DataStoreItem(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataStoreItem(string outerXml) : base(outerXml)
-    {
-    }
+    public DataStoreItem(string outerXml) : base(outerXml) { }
 
-    /// <summary>Custom XML Data ID. Represents ds:itemID in the schema: xmlns:ds=http://schemas.openxmlformats.org/officeDocument/2006/customXml</summary>
-    public StringValue? ItemId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Custom XML Data ID. Represents ds:itemID in the schema</summary>
+    public StringValue? ItemId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(SchemaReferences.ElementType, static () => new SchemaReferences());
-        builder.AddElement<DataStoreItem>()
-            .AddAttribute("ds:itemID", _ => _.ItemId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("ds:itemID", nameof(ItemId), _ =>
         {
-            new ElementParticle(SchemaReferences.ElementType, 0, 1)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SchemaReferences.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents ds:schemaRefs. xmlns:ds = http://schemas.openxmlformats.org/officeDocument/2006/customXml</summary>
-    public SchemaReferences? SchemaReferences
-    {
-        get => GetElement(SchemaReferences.ElementType) as SchemaReferences;
-        set => SetElement(value, SchemaReferences.ElementType);
-    }
+    /// <summary>Represents ds:schemaRefs</summary>
+    public SchemaReferences? SchemaReferences { get => GetElement(SchemaReferences.ElementType) as SchemaReferences; set => SetElement(value, SchemaReferences.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataStoreItem>(deep);
 
-    internal DataStoreItem(CustomXmlPropertiesPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal DataStoreItem(CustomXmlPropertiesPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the CustomXmlPropertiesPart
-    /// </summary>
+    /// <summary>Loads the DOM from the CustomXmlPropertiesPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(CustomXmlPropertiesPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the CustomXmlPropertiesPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the CustomXmlPropertiesPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(CustomXmlPropertiesPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the CustomXmlPropertiesPart associated with this element.
-    /// </summary>
-    public CustomXmlPropertiesPart? CustomXmlPropertiesPart
-    {
-        get => OpenXmlPart as CustomXmlPropertiesPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the CustomXmlPropertiesPart associated with this element.</summary>
+    public CustomXmlPropertiesPart? CustomXmlPropertiesPart { get => OpenXmlPart as CustomXmlPropertiesPart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>Associated XML Schema.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ds:schemaRef.</para>
+/// <para>The ds:schemaRef element.</para>
 /// </summary>
 public partial class SchemaReference : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/customXml", "schemaRef"), new("http://schemas.openxmlformats.org/officeDocument/2006/customXml", "CT_DatastoreSchemaRef"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ds, "schemaRef"), new(Ns.ds, "CT_DatastoreSchemaRef"));
 
-    /// <summary>Target Namespace of Associated XML Schema. Represents ds:uri in the schema: xmlns:ds=http://schemas.openxmlformats.org/officeDocument/2006/customXml</summary>
-    public StringValue? Uri
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Target Namespace of Associated XML Schema. Represents ds:uri in the schema</summary>
+    public StringValue? Uri { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<SchemaReference>()
-            .AddAttribute("ds:uri", _ => _.Uri, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("ds:uri", nameof(Uri), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SchemaReference>(deep);
 }
 
 /// <summary>
 /// <para>Set of Associated XML Schemas.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ds:schemaRefs.</para>
+/// <para>The ds:schemaRefs element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -149,35 +118,24 @@ public partial class SchemaReference : OpenXmlLeafElement
 /// </remarks>
 public partial class SchemaReferences : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/customXml", "schemaRefs"), new("http://schemas.openxmlformats.org/officeDocument/2006/customXml", "CT_DatastoreSchemaRefs"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ds, "schemaRefs"), new(Ns.ds, "CT_DatastoreSchemaRefs"));
 
-    public SchemaReferences()
-    {
-    }
+    public SchemaReferences() { }
 
-    public SchemaReferences(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SchemaReferences(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SchemaReferences(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SchemaReferences(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SchemaReferences(string outerXml) : base(outerXml)
-    {
-    }
+    public SchemaReferences(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(SchemaReference.ElementType, static () => new SchemaReference());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(SchemaReference.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SchemaReference.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SchemaReferences>(deep);
 }

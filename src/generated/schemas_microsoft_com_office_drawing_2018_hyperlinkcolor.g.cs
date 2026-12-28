@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,35 +16,34 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Drawing.HyperLinkColor;
 
+file static class Ns
+{
+    public const string ahyp = "http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ahyp:hlinkClr.</para>
+/// <para>The ahyp:hlinkClr element.</para>
 /// </summary>
 public partial class HyperlinkColor : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor", "hlinkClr"), new("http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor", "CT_HyperlinkColor"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ahyp, "hlinkClr"), new(Ns.ahyp, "CT_HyperlinkColor"));
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public EnumValue<HyperlinkColorEnum>? Val
-    {
-        get => GetAttribute<EnumValue<HyperlinkColorEnum>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<HyperlinkColorEnum>? Val { get => GetAttribute<EnumValue<HyperlinkColorEnum>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddElement<HyperlinkColor>()
-            .AddAttribute("val", _ => _.Val, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            });
+        builder.AddAttribute<EnumValue<HyperlinkColorEnum>>("val", nameof(Val), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HyperlinkColor>(deep);
 }
 
@@ -51,17 +52,11 @@ public readonly record struct HyperlinkColorEnum : IEnumValue, IEnumValueFactory
     private readonly string? _value;
     public HyperlinkColorEnum(string value) => _value = value;
     HyperlinkColorEnum IEnumValueFactory<HyperlinkColorEnum>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "hlink" => true,
-        "tx" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "hlink" or "tx";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "hlink";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2019;
     /// <summary>Represents "hlink" in the schema</summary>
     public static HyperlinkColorEnum HLink => new("hlink");
     public static HyperlinkColorEnum Tx => new("tx");
-
 }

@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the TableDefinitionPart
-/// </summary>
 public partial class TableDefinitionPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,42 +20,19 @@ public partial class TableDefinitionPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/table";
     private OfficeOpenXml.Spreadsheet.Table? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the TableDefinitionPart OpenXmlType
-    /// </summary>
-    internal TableDefinitionPart()
-    {
-    }
+    internal TableDefinitionPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Spreadsheet.Table;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Spreadsheet.Table; }
 
     internal override OpenXmlPartRootElement? PartRootElement => Table;
 
-    /// <summary>
-    /// Gets the QueryTableParts of the TableDefinitionPart
-    /// </summary>
     public IEnumerable<QueryTablePart> QueryTableParts => GetPartsOfType<QueryTablePart>();
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Spreadsheet.Table? Table
     {
         get
@@ -77,10 +51,9 @@ public partial class TableDefinitionPart : OpenXmlPart,
             SetDomTree(value);
         }
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -93,5 +66,4 @@ public partial class TableDefinitionPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

@@ -30,6 +30,9 @@ public class OpenXmlGeneratorServices
     readonly ILookup<string, SchemaType> typesByClassName;
     readonly ConcurrentDictionary<SchemaType, Dictionary<string, string>> members = new();
 
+    // The full names of the generated classes, enums and namespaces, and of the namespaces around those
+    readonly HashSet<string> fullNames;
+
     public OpenXmlGeneratorServices(OpenXmlGeneratorDataSource context)
     {
         prefixToApi = context.TypedNamespaces.ToDictionary(_ => _.Prefix, _ => _.Namespace);
@@ -61,6 +64,11 @@ public class OpenXmlGeneratorServices
             .ToDictionary(_ => _.e.Type);
         parts = context.Parts
             .ToDictionary(_ => _.Name);
+        fullNames = new(
+            classNames.Values.Select(_ => _.FullName)
+                .Concat(enums.Values.Select(_ => $"{_.Item2}.{_.Item1.Name}"))
+                .Concat(prefixToApi.Values.SelectMany(WithParents)),
+            StringComparer.Ordinal);
 
         DataSource = context;
     }
@@ -128,16 +136,75 @@ public class OpenXmlGeneratorServices
     /// The name of a class as it is written inside another class: without the namespace when both are in the same
     /// one, and nothing in the other class hides the name.
     /// </summary>
-    public string FindClassName(TypedQName name, SchemaType within, bool inCref = false)
+    public string FindClassName(TypedQName name, SchemaType within)
     {
         var className = classNames[name];
 
-        if (NeedsNamespace(className.Name, className.FullName, within, inCref))
+        if (NeedsNamespace(className.Name, className.FullName, within, inCref: false))
         {
             return className.FullName;
         }
 
         return className.Name;
+    }
+
+    /// <summary>
+    /// The name of a class for a cref in the comment of another class. When it needs the namespace, that is written
+    /// without its first part, which all of them have: Wordprocessing.Border.
+    /// </summary>
+    public string FindCrefName(TypedQName name, SchemaType within)
+    {
+        var className = classNames[name];
+
+        if (!NeedsNamespace(className.Name, className.FullName, within, inCref: true))
+        {
+            return className.Name;
+        }
+
+        return WithoutRoot(className.FullName, within);
+    }
+
+    // The compiler looks for the first part of the short name in the class, and then in each namespace around it. So
+    // the first part is only left out when nothing on the way has the name of the second: Wordprocessing has a class
+    // named Drawing, which hides the Drawing namespace. A mistake here fails a Release build, with CS1574.
+    string WithoutRoot(string fullName, SchemaType within)
+    {
+        var ns = GetNamespaceApi(targetNamespaces[within]);
+        var start = fullName.IndexOf('.') + 1;
+
+        // Two parts at least, and the same first one
+        if (start == 0 ||
+            string.CompareOrdinal(fullName, 0, ns + '.', 0, start) != 0)
+        {
+            return fullName;
+        }
+
+        var end = fullName.IndexOf('.', start);
+        var second = end < 0 ? fullName[start..] : fullName[start..end];
+
+        if (handWrittenMembers.Contains(second) ||
+            members.GetOrAdd(within, FindMembers).ContainsKey(second))
+        {
+            return fullName;
+        }
+
+        for (var length = ns.Length; length > start; length = ns.LastIndexOf('.', length - 1))
+        {
+            if (fullNames.Contains($"{ns[..length]}.{second}"))
+            {
+                return fullName;
+            }
+        }
+
+        return fullName[start..];
+    }
+
+    static IEnumerable<string> WithParents(string ns)
+    {
+        for (var length = ns.Length; length > 0; length = ns.LastIndexOf('.', length - 1))
+        {
+            yield return ns[..length];
+        }
     }
 
     /// <summary>

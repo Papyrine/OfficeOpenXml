@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,46 +16,37 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2013.Word.Drawing;
 
+file static class Ns
+{
+    public const string wp15 = "http://schemas.microsoft.com/office/word/2012/wordprocessingDrawing";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2013 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is wp15:webVideoPr.</para>
+/// <para>The wp15:webVideoPr element.</para>
 /// </summary>
 public partial class WebVideoProperty : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2012/wordprocessingDrawing", "webVideoPr"), new("http://schemas.microsoft.com/office/word/2012/wordprocessingDrawing", "CT_WebVideoPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wp15, "webVideoPr"), new(Ns.wp15, "CT_WebVideoPr"));
 
     /// <summary>Only available in Office 2013 and later</summary>
-    public StringValue? EmbeddedHtml
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? EmbeddedHtml { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later. Represents h in the schema</summary>
-    public UInt32Value? Height
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Height { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2013 and later. Represents w in the schema</summary>
-    public UInt32Value? Width
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Width { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddElement<WebVideoProperty>()
-            .AddAttribute("embeddedHtml", _ => _.EmbeddedHtml)
-            .AddAttribute("h", _ => _.Height)
-            .AddAttribute("w", _ => _.Width);
+        builder.AddAttribute<StringValue>("embeddedHtml", nameof(EmbeddedHtml));
+        builder.AddAttribute<UInt32Value>("h", nameof(Height));
+        builder.AddAttribute<UInt32Value>("w", nameof(Width));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WebVideoProperty>(deep);
 }

@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,10 +16,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Vml.Wordprocessing;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is w10:bordertop.</summary>
+file static class Ns
+{
+    public const string w10 = "urn:schemas-microsoft-com:office:word";
+}
+
+/// <summary>The w10:bordertop element.</summary>
 public partial class TopBorder : BorderType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:word", "bordertop"), new("urn:schemas-microsoft-com:office:word", "CT_Border"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w10, "bordertop"), new(Ns.w10, "CT_Border"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -25,14 +32,13 @@ public partial class TopBorder : BorderType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TopBorder>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is w10:borderleft.</summary>
+/// <summary>The w10:borderleft element.</summary>
 public partial class LeftBorder : BorderType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:word", "borderleft"), new("urn:schemas-microsoft-com:office:word", "CT_Border"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w10, "borderleft"), new(Ns.w10, "CT_Border"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -40,14 +46,13 @@ public partial class LeftBorder : BorderType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LeftBorder>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is w10:borderright.</summary>
+/// <summary>The w10:borderright element.</summary>
 public partial class RightBorder : BorderType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:word", "borderright"), new("urn:schemas-microsoft-com:office:word", "CT_Border"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w10, "borderright"), new(Ns.w10, "CT_Border"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -55,14 +60,13 @@ public partial class RightBorder : BorderType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RightBorder>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is w10:borderbottom.</summary>
+/// <summary>The w10:borderbottom element.</summary>
 public partial class BottomBorder : BorderType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:word", "borderbottom"), new("urn:schemas-microsoft-com:office:word", "CT_Border"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w10, "borderbottom"), new(Ns.w10, "CT_Border"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -70,103 +74,71 @@ public partial class BottomBorder : BorderType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BottomBorder>(deep);
 }
 
 public abstract partial class BorderType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("urn:schemas-microsoft-com:office:word", "CT_Border"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.w10, "CT_Border"));
 
     /// <summary>Border Style</summary>
-    public EnumValue<BorderValues>? Type
-    {
-        get => GetAttribute<EnumValue<BorderValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<BorderValues>? Type { get => GetAttribute<EnumValue<BorderValues>>(); set => SetAttribute(value); }
 
     /// <summary>Border Width</summary>
-    public IntegerValue? Width
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    public IntegerValue? Width { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     /// <summary>Border shadow</summary>
-    public TrueFalseValue? Shadow
-    {
-        get => GetAttribute<TrueFalseValue>();
-        set => SetAttribute(value);
-    }
+    public TrueFalseValue? Shadow { get => GetAttribute<TrueFalseValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<BorderType>()
-            .AddAttribute("type", _ => _.Type)
-            .AddAttribute("width", _ => _.Width, _ => _.AddValidator(new NumberValidator() { IsPositive = (true) }))
-            .AddAttribute("shadow", _ => _.Shadow);
+        builder.AddAttribute<EnumValue<BorderValues>>("type", nameof(Type));
+        builder.AddAttribute<IntegerValue>("width", nameof(Width), new NumberValidator() { IsPositive = (true) });
+        builder.AddAttribute<TrueFalseValue>("shadow", nameof(Shadow));
     }
 }
 
 /// <summary>
 /// <para>Text Wrapping.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w10:wrap.</para>
+/// <para>The w10:wrap element.</para>
 /// </summary>
 public partial class TextWrap : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:word", "wrap"), new("urn:schemas-microsoft-com:office:word", "CT_Wrap"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w10, "wrap"), new(Ns.w10, "CT_Wrap"));
 
     /// <summary>Wrapping type</summary>
-    public EnumValue<WrapValues>? Type
-    {
-        get => GetAttribute<EnumValue<WrapValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<WrapValues>? Type { get => GetAttribute<EnumValue<WrapValues>>(); set => SetAttribute(value); }
 
     /// <summary>Wrapping side</summary>
-    public EnumValue<WrapSideValues>? Side
-    {
-        get => GetAttribute<EnumValue<WrapSideValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<WrapSideValues>? Side { get => GetAttribute<EnumValue<WrapSideValues>>(); set => SetAttribute(value); }
 
     /// <summary>Horizontal Positioning Base. Represents anchorx in the schema</summary>
-    public EnumValue<HorizontalAnchorValues>? AnchorX
-    {
-        get => GetAttribute<EnumValue<HorizontalAnchorValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<HorizontalAnchorValues>? AnchorX { get => GetAttribute<EnumValue<HorizontalAnchorValues>>(); set => SetAttribute(value); }
 
     /// <summary>Vertical Positioning Base. Represents anchory in the schema</summary>
-    public EnumValue<VerticalAnchorValues>? AnchorY
-    {
-        get => GetAttribute<EnumValue<VerticalAnchorValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<VerticalAnchorValues>? AnchorY { get => GetAttribute<EnumValue<VerticalAnchorValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<TextWrap>()
-            .AddAttribute("type", _ => _.Type)
-            .AddAttribute("side", _ => _.Side)
-            .AddAttribute("anchorx", _ => _.AnchorX)
-            .AddAttribute("anchory", _ => _.AnchorY);
+        builder.AddAttribute<EnumValue<WrapValues>>("type", nameof(Type));
+        builder.AddAttribute<EnumValue<WrapSideValues>>("side", nameof(Side));
+        builder.AddAttribute<EnumValue<HorizontalAnchorValues>>("anchorx", nameof(AnchorX));
+        builder.AddAttribute<EnumValue<VerticalAnchorValues>>("anchory", nameof(AnchorY));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TextWrap>(deep);
 }
 
 /// <summary>
 /// <para>Anchor Location Is Locked.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w10:anchorlock.</para>
+/// <para>The w10:anchorlock element.</para>
 /// </summary>
 public partial class AnchorLock : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:word", "anchorlock"), new("urn:schemas-microsoft-com:office:word", "CT_AnchorLock"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w10, "anchorlock"), new(Ns.w10, "CT_AnchorLock"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -174,7 +146,6 @@ public partial class AnchorLock : OpenXmlLeafElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AnchorLock>(deep);
 }
 
@@ -183,37 +154,7 @@ public readonly record struct BorderValues : IEnumValue, IEnumValueFactory<Borde
     private readonly string? _value;
     public BorderValues(string value) => _value = value;
     BorderValues IEnumValueFactory<BorderValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "single" => true,
-        "thick" => true,
-        "double" => true,
-        "hairline" => true,
-        "dot" => true,
-        "dash" => true,
-        "dotDash" => true,
-        "dashDotDot" => true,
-        "triple" => true,
-        "thinThickSmall" => true,
-        "thickThinSmall" => true,
-        "thickBetweenThinSmall" => true,
-        "thinThick" => true,
-        "thickThin" => true,
-        "thickBetweenThin" => true,
-        "thinThickLarge" => true,
-        "thickThinLarge" => true,
-        "thickBetweenThinLarge" => true,
-        "wave" => true,
-        "doubleWave" => true,
-        "dashedSmall" => true,
-        "dashDotStroked" => true,
-        "threeDEmboss" => true,
-        "threeDEngrave" => true,
-        "HTMLOutset" => true,
-        "HTMLInset" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "single" or "thick" or "double" or "hairline" or "dot" or "dash" or "dotDash" or "dashDotDot" or "triple" or "thinThickSmall" or "thickThinSmall" or "thickBetweenThinSmall" or "thinThick" or "thickThin" or "thickBetweenThin" or "thinThickLarge" or "thickThinLarge" or "thickBetweenThinLarge" or "wave" or "doubleWave" or "dashedSmall" or "dashDotStroked" or "threeDEmboss" or "threeDEngrave" or "HTMLOutset" or "HTMLInset";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -271,7 +212,6 @@ public readonly record struct BorderValues : IEnumValue, IEnumValueFactory<Borde
     public static BorderValues HTMLOutset => new("HTMLOutset");
     /// <summary>Inset Border</summary>
     public static BorderValues HTMLInset => new("HTMLInset");
-
 }
 
 /// <summary>Text Wrapping Type</summary>
@@ -280,15 +220,7 @@ public readonly record struct WrapValues : IEnumValue, IEnumValueFactory<WrapVal
     private readonly string? _value;
     public WrapValues(string value) => _value = value;
     WrapValues IEnumValueFactory<WrapValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "topAndBottom" => true,
-        "square" => true,
-        "none" => true,
-        "tight" => true,
-        "through" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "topAndBottom" or "square" or "none" or "tight" or "through";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "topAndBottom";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -302,7 +234,6 @@ public readonly record struct WrapValues : IEnumValue, IEnumValueFactory<WrapVal
     public static WrapValues Tight => new("tight");
     /// <summary>Through wrapping</summary>
     public static WrapValues Through => new("through");
-
 }
 
 /// <summary>Text Wrapping Side</summary>
@@ -311,14 +242,7 @@ public readonly record struct WrapSideValues : IEnumValue, IEnumValueFactory<Wra
     private readonly string? _value;
     public WrapSideValues(string value) => _value = value;
     WrapSideValues IEnumValueFactory<WrapSideValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "both" => true,
-        "left" => true,
-        "right" => true,
-        "largest" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "both" or "left" or "right" or "largest";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "both";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -330,7 +254,6 @@ public readonly record struct WrapSideValues : IEnumValue, IEnumValueFactory<Wra
     public static WrapSideValues Right => new("right");
     /// <summary>Largest side</summary>
     public static WrapSideValues Largest => new("largest");
-
 }
 
 public readonly record struct HorizontalAnchorValues : IEnumValue, IEnumValueFactory<HorizontalAnchorValues>
@@ -338,20 +261,13 @@ public readonly record struct HorizontalAnchorValues : IEnumValue, IEnumValueFac
     private readonly string? _value;
     public HorizontalAnchorValues(string value) => _value = value;
     HorizontalAnchorValues IEnumValueFactory<HorizontalAnchorValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "margin" => true,
-        "page" => true,
-        "text" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "margin" or "page" or "text";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "margin";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static HorizontalAnchorValues Margin => new("margin");
     public static HorizontalAnchorValues Page => new("page");
     public static HorizontalAnchorValues Text => new("text");
-
 }
 
 public readonly record struct VerticalAnchorValues : IEnumValue, IEnumValueFactory<VerticalAnchorValues>
@@ -359,18 +275,11 @@ public readonly record struct VerticalAnchorValues : IEnumValue, IEnumValueFacto
     private readonly string? _value;
     public VerticalAnchorValues(string value) => _value = value;
     VerticalAnchorValues IEnumValueFactory<VerticalAnchorValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "margin" => true,
-        "page" => true,
-        "text" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "margin" or "page" or "text";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "margin";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static VerticalAnchorValues Margin => new("margin");
     public static VerticalAnchorValues Page => new("page");
     public static VerticalAnchorValues Text => new("text");
-
 }

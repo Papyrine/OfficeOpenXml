@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the PivotTableCacheDefinitionPart
-/// </summary>
 public partial class PivotTableCacheDefinitionPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,34 +20,15 @@ public partial class PivotTableCacheDefinitionPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/pivotCacheDefinition";
     private OfficeOpenXml.Spreadsheet.PivotCacheDefinition? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the PivotTableCacheDefinitionPart OpenXmlType
-    /// </summary>
-    internal PivotTableCacheDefinitionPart()
-    {
-    }
+    internal PivotTableCacheDefinitionPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Spreadsheet.PivotCacheDefinition;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Spreadsheet.PivotCacheDefinition; }
 
     internal override OpenXmlPartRootElement? PartRootElement => PivotCacheDefinition;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Spreadsheet.PivotCacheDefinition? PivotCacheDefinition
     {
         get
@@ -70,17 +48,12 @@ public partial class PivotTableCacheDefinitionPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the PivotTableCacheRecordsPart of the PivotTableCacheDefinitionPart
-    /// </summary>
     public PivotTableCacheRecordsPart? PivotTableCacheRecordsPart => GetSubPartOfType<PivotTableCacheRecordsPart>();
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -93,5 +66,4 @@ public partial class PivotTableCacheDefinitionPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

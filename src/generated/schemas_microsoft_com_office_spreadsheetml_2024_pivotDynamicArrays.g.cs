@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,32 +16,31 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotDynamicArrays;
 
+file static class Ns
+{
+    public const string xlpda = "http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlpda:pivotCacheDynamicArray.</para>
+/// <para>The xlpda:pivotCacheDynamicArray element.</para>
 /// </summary>
 [Obsolete("Unused class, will be removed in a future version.", false)]
 [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] 
 public partial class PivotCacheDynamicArray : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays", "pivotCacheDynamicArray"), new("http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays", "CT_PivotCacheDynamicArray"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlpda, "pivotCacheDynamicArray"), new(Ns.xlpda, "CT_PivotCacheDynamicArray"));
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public StringValue? Ref
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Ref { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddElement<PivotCacheDynamicArray>()
-            .AddAttribute("ref", _ => _.Ref, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("ref", nameof(Ref), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PivotCacheDynamicArray>(deep);
 }

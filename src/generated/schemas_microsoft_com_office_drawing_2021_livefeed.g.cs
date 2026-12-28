@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Packaging;
@@ -15,35 +17,33 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2021.Drawing.Livefeed;
 
+file static class Ns
+{
+    public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    public const string alf = "http://schemas.microsoft.com/office/drawing/2021/livefeed";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is alf:Normal.</para>
+/// <para>The alf:Normal element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.OfficeArtExtensionList" /> <c>&lt;alf:extLst></c></item>
+///   <item><see cref="Office2021.Drawing.Livefeed.OfficeArtExtensionList" /> <c>&lt;alf:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class BackgroundNormalProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2021/livefeed", "Normal"), new("http://schemas.microsoft.com/office/drawing/2021/livefeed", "CT_BackgroundNormalProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.alf, "Normal"), new(Ns.alf, "CT_BackgroundNormalProperties"));
 
-    public BackgroundNormalProperties()
-    {
-    }
+    public BackgroundNormalProperties() { }
 
-    public BackgroundNormalProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BackgroundNormalProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BackgroundNormalProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BackgroundNormalProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BackgroundNormalProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public BackgroundNormalProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -51,52 +51,37 @@ public partial class BackgroundNormalProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <summary>Represents alf:extLst. xmlns:alf = http://schemas.microsoft.com/office/drawing/2021/livefeed</summary>
-    public OfficeArtExtensionList? OfficeArtExtensionList
-    {
-        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
-        set => SetElement(value, OfficeArtExtensionList.ElementType);
-    }
+    /// <summary>Represents alf:extLst</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList { get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList; set => SetElement(value, OfficeArtExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackgroundNormalProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is alf:Removed.</para>
+/// <para>The alf:Removed element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.OfficeArtExtensionList" /> <c>&lt;alf:extLst></c></item>
+///   <item><see cref="Office2021.Drawing.Livefeed.OfficeArtExtensionList" /> <c>&lt;alf:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class BackgroundRemovedProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2021/livefeed", "Removed"), new("http://schemas.microsoft.com/office/drawing/2021/livefeed", "CT_BackgroundRemovedProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.alf, "Removed"), new(Ns.alf, "CT_BackgroundRemovedProperties"));
 
-    public BackgroundRemovedProperties()
-    {
-    }
+    public BackgroundRemovedProperties() { }
 
-    public BackgroundRemovedProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BackgroundRemovedProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BackgroundRemovedProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BackgroundRemovedProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BackgroundRemovedProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public BackgroundRemovedProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -104,52 +89,37 @@ public partial class BackgroundRemovedProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <summary>Represents alf:extLst. xmlns:alf = http://schemas.microsoft.com/office/drawing/2021/livefeed</summary>
-    public OfficeArtExtensionList? OfficeArtExtensionList
-    {
-        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
-        set => SetElement(value, OfficeArtExtensionList.ElementType);
-    }
+    /// <summary>Represents alf:extLst</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList { get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList; set => SetElement(value, OfficeArtExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackgroundRemovedProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is alf:Blur.</para>
+/// <para>The alf:Blur element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.OfficeArtExtensionList" /> <c>&lt;alf:extLst></c></item>
+///   <item><see cref="Office2021.Drawing.Livefeed.OfficeArtExtensionList" /> <c>&lt;alf:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class BackgroundBlurProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2021/livefeed", "Blur"), new("http://schemas.microsoft.com/office/drawing/2021/livefeed", "CT_BackgroundBlurProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.alf, "Blur"), new(Ns.alf, "CT_BackgroundBlurProperties"));
 
-    public BackgroundBlurProperties()
-    {
-    }
+    public BackgroundBlurProperties() { }
 
-    public BackgroundBlurProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BackgroundBlurProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BackgroundBlurProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BackgroundBlurProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BackgroundBlurProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public BackgroundBlurProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -157,52 +127,37 @@ public partial class BackgroundBlurProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <summary>Represents alf:extLst. xmlns:alf = http://schemas.microsoft.com/office/drawing/2021/livefeed</summary>
-    public OfficeArtExtensionList? OfficeArtExtensionList
-    {
-        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
-        set => SetElement(value, OfficeArtExtensionList.ElementType);
-    }
+    /// <summary>Represents alf:extLst</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList { get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList; set => SetElement(value, OfficeArtExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackgroundBlurProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is alf:Custom.</para>
+/// <para>The alf:Custom element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.OfficeArtExtensionList" /> <c>&lt;alf:extLst></c></item>
+///   <item><see cref="Office2021.Drawing.Livefeed.OfficeArtExtensionList" /> <c>&lt;alf:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class BackgroundCustomProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2021/livefeed", "Custom"), new("http://schemas.microsoft.com/office/drawing/2021/livefeed", "CT_BackgroundCustomProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.alf, "Custom"), new(Ns.alf, "CT_BackgroundCustomProperties"));
 
-    public BackgroundCustomProperties()
-    {
-    }
+    public BackgroundCustomProperties() { }
 
-    public BackgroundCustomProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public BackgroundCustomProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public BackgroundCustomProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public BackgroundCustomProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public BackgroundCustomProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public BackgroundCustomProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -210,53 +165,38 @@ public partial class BackgroundCustomProperties : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <summary>Represents alf:extLst. xmlns:alf = http://schemas.microsoft.com/office/drawing/2021/livefeed</summary>
-    public OfficeArtExtensionList? OfficeArtExtensionList
-    {
-        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
-        set => SetElement(value, OfficeArtExtensionList.ElementType);
-    }
+    /// <summary>Represents alf:extLst</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList { get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList; set => SetElement(value, OfficeArtExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BackgroundCustomProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is alf:liveFeedProps.</para>
+/// <para>The alf:liveFeedProps element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.OfficeArtExtensionList" /> <c>&lt;alf:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.Drawing.Livefeed.LiveFeedBackgroundProperties" /> <c>&lt;alf:backgroundProps></c></item>
+///   <item><see cref="Office2021.Drawing.Livefeed.OfficeArtExtensionList" /> <c>&lt;alf:extLst></c></item>
+///   <item><see cref="Office2021.Drawing.Livefeed.LiveFeedBackgroundProperties" /> <c>&lt;alf:backgroundProps></c></item>
 /// </list>
 /// </remarks>
 public partial class LiveFeedProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2021/livefeed", "liveFeedProps"), new("http://schemas.microsoft.com/office/drawing/2021/livefeed", "CT_LiveFeedProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.alf, "liveFeedProps"), new(Ns.alf, "CT_LiveFeedProperties"));
 
-    public LiveFeedProperties()
-    {
-    }
+    public LiveFeedProperties() { }
 
-    public LiveFeedProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LiveFeedProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LiveFeedProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LiveFeedProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LiveFeedProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public LiveFeedProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -265,34 +205,23 @@ public partial class LiveFeedProperties : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(OfficeArtExtensionList.ElementType, static () => new OfficeArtExtensionList());
         builder.AddChild(LiveFeedBackgroundProperties.ElementType, static () => new LiveFeedBackgroundProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(LiveFeedBackgroundProperties.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(LiveFeedBackgroundProperties.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <summary>Represents alf:backgroundProps. xmlns:alf = http://schemas.microsoft.com/office/drawing/2021/livefeed</summary>
-    public LiveFeedBackgroundProperties? LiveFeedBackgroundProperties
-    {
-        get => GetElement(LiveFeedBackgroundProperties.ElementType) as LiveFeedBackgroundProperties;
-        set => SetElement(value, LiveFeedBackgroundProperties.ElementType);
-    }
+    /// <summary>Represents alf:backgroundProps</summary>
+    public LiveFeedBackgroundProperties? LiveFeedBackgroundProperties { get => GetElement(LiveFeedBackgroundProperties.ElementType) as LiveFeedBackgroundProperties; set => SetElement(value, LiveFeedBackgroundProperties.ElementType); }
 
-    /// <summary>Represents alf:extLst. xmlns:alf = http://schemas.microsoft.com/office/drawing/2021/livefeed</summary>
-    public OfficeArtExtensionList? OfficeArtExtensionList
-    {
-        get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList;
-        set => SetElement(value, OfficeArtExtensionList.ElementType);
-    }
+    /// <summary>Represents alf:extLst</summary>
+    public OfficeArtExtensionList? OfficeArtExtensionList { get => GetElement(OfficeArtExtensionList.ElementType) as OfficeArtExtensionList; set => SetElement(value, OfficeArtExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LiveFeedProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is alf:extLst.</para>
+/// <para>The alf:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -302,23 +231,15 @@ public partial class LiveFeedProperties : OpenXmlCompositeElement
 /// </remarks>
 public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2021/livefeed", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.alf, "extLst"), new(Ns.a, "CT_OfficeArtExtensionList"));
 
-    public OfficeArtExtensionList()
-    {
-    }
+    public OfficeArtExtensionList() { }
 
-    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public OfficeArtExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -326,25 +247,18 @@ public partial class OfficeArtExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group([
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeArtExtensionList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is alf:backgroundProps.</para>
+/// <para>The alf:backgroundProps element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -358,23 +272,15 @@ public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 /// </remarks>
 public partial class LiveFeedBackgroundProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2021/livefeed", "backgroundProps"), new("http://schemas.microsoft.com/office/drawing/2021/livefeed", "CT_LiveFeedBackgroundProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.alf, "backgroundProps"), new(Ns.alf, "CT_LiveFeedBackgroundProperties"));
 
-    public LiveFeedBackgroundProperties()
-    {
-    }
+    public LiveFeedBackgroundProperties() { }
 
-    public LiveFeedBackgroundProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LiveFeedBackgroundProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LiveFeedBackgroundProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LiveFeedBackgroundProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LiveFeedBackgroundProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public LiveFeedBackgroundProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -386,22 +292,15 @@ public partial class LiveFeedBackgroundProperties : OpenXmlCompositeElement
         builder.AddChild(BackgroundCustomProperties.ElementType, static () => new BackgroundCustomProperties());
         builder.AddChild(BackgroundNormalProperties.ElementType, static () => new BackgroundNormalProperties());
         builder.AddChild(BackgroundRemovedProperties.ElementType, static () => new BackgroundRemovedProperties());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2021)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(BackgroundNormalProperties.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-                    new ElementParticle(BackgroundRemovedProperties.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-                    new ElementParticle(BackgroundBlurProperties.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-                    new ElementParticle(BackgroundCustomProperties.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-                }
-            },
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, version: FileFormatVersions.Office2021, [
+                Particle.Choice([
+                    Particle.Element(BackgroundNormalProperties.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+                    Particle.Element(BackgroundRemovedProperties.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+                    Particle.Element(BackgroundBlurProperties.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+                    Particle.Element(BackgroundCustomProperties.ElementType, 0, 1, version: FileFormatVersions.Office2021)])]),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LiveFeedBackgroundProperties>(deep);
 }

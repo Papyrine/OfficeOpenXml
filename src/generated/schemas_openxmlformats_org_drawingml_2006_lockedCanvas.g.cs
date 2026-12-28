@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Office2010.Drawing;
@@ -16,44 +18,42 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Drawing.LockedCanvas;
 
+file static class Ns
+{
+    public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    public const string lc = "http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas";
+}
+
 /// <summary>
 /// <para>Locked Canvas Container.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is lc:lockedCanvas.</para>
+/// <para>The lc:lockedCanvas element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Drawing.VisualGroupShapeProperties" /> <c>&lt;a:grpSpPr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.ConnectionShape" /> <c>&lt;a:cxnSp></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.GraphicFrame" /> <c>&lt;a:graphicFrame></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.GroupShape" /> <c>&lt;a:grpSp></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.GvmlGroupShapeExtensionList" /> <c>&lt;a:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.NonVisualGroupShapeProperties" /> <c>&lt;a:nvGrpSpPr></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Picture" /> <c>&lt;a:pic></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Shape" /> <c>&lt;a:sp></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.TextShape" /> <c>&lt;a:txSp></c></item>
-///   <item><see cref="OfficeOpenXml.Office2010.Drawing.GvmlContentPart" /> <c>&lt;a14:contentPart></c></item>
+///   <item><see cref="Drawing.VisualGroupShapeProperties" /> <c>&lt;a:grpSpPr></c></item>
+///   <item><see cref="Drawing.ConnectionShape" /> <c>&lt;a:cxnSp></c></item>
+///   <item><see cref="Drawing.GraphicFrame" /> <c>&lt;a:graphicFrame></c></item>
+///   <item><see cref="Drawing.GroupShape" /> <c>&lt;a:grpSp></c></item>
+///   <item><see cref="Drawing.GvmlGroupShapeExtensionList" /> <c>&lt;a:extLst></c></item>
+///   <item><see cref="Drawing.NonVisualGroupShapeProperties" /> <c>&lt;a:nvGrpSpPr></c></item>
+///   <item><see cref="Drawing.Picture" /> <c>&lt;a:pic></c></item>
+///   <item><see cref="Drawing.Shape" /> <c>&lt;a:sp></c></item>
+///   <item><see cref="Drawing.TextShape" /> <c>&lt;a:txSp></c></item>
+///   <item><see cref="Office2010.Drawing.GvmlContentPart" /> <c>&lt;a14:contentPart></c></item>
 /// </list>
 /// </remarks>
 public partial class LockedCanvas : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/drawingml/2006/lockedCanvas", "lockedCanvas"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_GvmlGroupShape"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.lc, "lockedCanvas"), new(Ns.a, "CT_GvmlGroupShape"));
 
-    public LockedCanvas()
-    {
-    }
+    public LockedCanvas() { }
 
-    public LockedCanvas(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LockedCanvas(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LockedCanvas(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LockedCanvas(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LockedCanvas(string outerXml) : base(outerXml)
-    {
-    }
+    public LockedCanvas(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -69,38 +69,25 @@ public partial class LockedCanvas : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Shape.ElementType, static () => new OfficeOpenXml.Drawing.Shape());
         builder.AddChild(OfficeOpenXml.Drawing.TextShape.ElementType, static () => new OfficeOpenXml.Drawing.TextShape());
         builder.AddChild(OfficeOpenXml.Office2010.Drawing.GvmlContentPart.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.GvmlContentPart());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Drawing.NonVisualGroupShapeProperties.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.Drawing.VisualGroupShapeProperties.ElementType, 1, 1),
-            new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
-            {
-                new ElementParticle(OfficeOpenXml.Drawing.TextShape.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.Shape.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.ConnectionShape.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.Picture.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Office2010.Drawing.GvmlContentPart.ElementType, 1, 1, version: FileFormatVersions.Office2010),
-                new ElementParticle(OfficeOpenXml.Drawing.GraphicFrame.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.GroupShape.ElementType, 1, 1)
-            },
-            new ElementParticle(OfficeOpenXml.Drawing.GvmlGroupShapeExtensionList.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Drawing.NonVisualGroupShapeProperties.ElementType),
+            Particle.Element(OfficeOpenXml.Drawing.VisualGroupShapeProperties.ElementType),
+            Particle.Choice(0, 0, [
+                Particle.Element(OfficeOpenXml.Drawing.TextShape.ElementType),
+                Particle.Element(OfficeOpenXml.Drawing.Shape.ElementType),
+                Particle.Element(OfficeOpenXml.Drawing.ConnectionShape.ElementType),
+                Particle.Element(OfficeOpenXml.Drawing.Picture.ElementType),
+                Particle.Element(OfficeOpenXml.Office2010.Drawing.GvmlContentPart.ElementType, version: FileFormatVersions.Office2010),
+                Particle.Element(OfficeOpenXml.Drawing.GraphicFrame.ElementType),
+                Particle.Element(OfficeOpenXml.Drawing.GroupShape.ElementType)]),
+            Particle.Element(OfficeOpenXml.Drawing.GvmlGroupShapeExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents a:nvGrpSpPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.NonVisualGroupShapeProperties? NonVisualGroupShapeProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.NonVisualGroupShapeProperties.ElementType) as OfficeOpenXml.Drawing.NonVisualGroupShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.NonVisualGroupShapeProperties.ElementType);
-    }
+    /// <summary>Represents a:nvGrpSpPr</summary>
+    public OfficeOpenXml.Drawing.NonVisualGroupShapeProperties? NonVisualGroupShapeProperties { get => GetElement(OfficeOpenXml.Drawing.NonVisualGroupShapeProperties.ElementType) as OfficeOpenXml.Drawing.NonVisualGroupShapeProperties; set => SetElement(value, OfficeOpenXml.Drawing.NonVisualGroupShapeProperties.ElementType); }
 
-    /// <summary>Represents a:grpSpPr. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.VisualGroupShapeProperties? VisualGroupShapeProperties
-    {
-        get => GetElement(OfficeOpenXml.Drawing.VisualGroupShapeProperties.ElementType) as OfficeOpenXml.Drawing.VisualGroupShapeProperties;
-        set => SetElement(value, OfficeOpenXml.Drawing.VisualGroupShapeProperties.ElementType);
-    }
+    /// <summary>Represents a:grpSpPr</summary>
+    public OfficeOpenXml.Drawing.VisualGroupShapeProperties? VisualGroupShapeProperties { get => GetElement(OfficeOpenXml.Drawing.VisualGroupShapeProperties.ElementType) as OfficeOpenXml.Drawing.VisualGroupShapeProperties; set => SetElement(value, OfficeOpenXml.Drawing.VisualGroupShapeProperties.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LockedCanvas>(deep);
 }

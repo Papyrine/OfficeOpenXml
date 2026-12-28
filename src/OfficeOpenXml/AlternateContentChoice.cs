@@ -114,7 +114,6 @@ public class AlternateContentChoice : OpenXmlCompositeElement
 
         builder.SetSchema(ElementType);
 
-        builder.AddElement<AlternateContentChoice>()
-            .AddAttribute("Requires", _ => _.Requires);
+        builder.AddAttribute<StringValue>("Requires", nameof(Requires));
     }
 }

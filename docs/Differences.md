@@ -93,6 +93,7 @@ These are changed in the API that both have:
 - **Validating attributes and children** does less when there is nothing to report. Attributes that aren't set are skipped, the description of a type is only looked up for an error, and an element without markup compatibility attributes needs no delegate and no stack. Validating the documents took 249 ms for Word, 150 ms for PowerPoint and 45.6 ms for Excel, where it was 297 ms, 182 ms and 53.4 ms before, and 477 ms, 318 ms and 89.5 ms with upstream's package. For Word it allocated 128 MB, where it was 172 MB before and at least 220 MB with upstream's package. The changes are in `SchemaTypeValidator`, `NumberValidator`, `StringValidator`, `ElementParticle`, `ValidationTraverser` and `MCContext`. Commit: [`9a8ae06b`](https://github.com/Papyrine/OfficeOpenXml/commit/9a8ae06b77244f13928d387c8fea1059ae3479dc).
 - **Properties that get or set a child** take less time when there are many children. Children of the same type that follow each other are compared once. For a paragraph with 256 runs, reading `ParagraphProperties` when there is none took 0.26 µs, where it was 0.40 µs before and 5.9 µs with upstream's package. Setting it took 9.5 µs, where it was 88 µs before and 745 µs with upstream's package. The changes are in `ParticleCollection`, `ParticleExtensions` and `CompiledParticle`. Commit: [`9a8ae06b`](https://github.com/Papyrine/OfficeOpenXml/commit/9a8ae06b77244f13928d387c8fea1059ae3479dc).
 - **Opening and closing a document with many parts** copies less. The relationships of each part are only read into an `XDocument` when one of them has a target that .NET can't read as a URI, and what to call when the document is closed is in a list, where adding to it used to copy all that was there. The documents have too few parts for a difference that can be measured. The changes are in `PackageUriHandlingExtensions` and `PackageFeatureCollection`. Commit: [`9a8ae06b`](https://github.com/Papyrine/OfficeOpenXml/commit/9a8ae06b77244f13928d387c8fea1059ae3479dc).
+- **The first use of each element class** in a process does less to set up its attributes. The property of each was given as an expression, such as `_ => _.Id`, and creating one takes several objects. Now it is given by its name. Creating a first small Word document took 70.3 ms and allocated 332 KB, where it was 73.7 ms and 574 KB before, and 77.3 ms and 609 KB with upstream's package. Validating it as well took 96.5 ms and allocated 497 KB, where it was 100.1 ms and 727 KB before, and 104.6 ms and 917 KB with upstream's package. Setting up all 4,119 classes took 559 ms and allocated 10.2 MB, where it was 1,053 ms and 62.9 MB before, and 1,145 ms and 64.2 MB with upstream's package. The fix is in `ElementMetadata.Builder`.
 - **The source generator** reads its data files with less copying, and looks up and parses each validation rule once. This only makes building this repository faster, not apps that use the package. Commit: [`302ae0aa`](https://github.com/Papyrine/OfficeOpenXml/commit/302ae0aa0be369c852425c5cfa88b7adcc4164f3).
 
 To notice changes, string and list attribute values are 8 bytes larger in memory. The other values are the same size.
@@ -215,18 +216,20 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **8,030** | **8,080** |
+| **This fork: OfficeOpenXml** | **6,945** | **6,999** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 8,830 KB on net472 and 8,881 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 7,719 KB on net472 and 7,774 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 8,850 KB on net472 and 8,771 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,692 KB on net472 and 7,613 KB on net10.0.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 319 KB on net472 and 161 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+The code that sets up the attributes of the elements is also smaller. It gives the name of each property, where upstream's gives an expression such as `_ => _.Id`, which is compiled to code that creates several objects. There are 8,510 of them.
+
+It is also smaller than upstream's main package with Framework, which that package brings in: by 1,404 KB on net472 and 1,242 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ### Documentation files
 
@@ -234,14 +237,14 @@ Each assembly comes with an XML file of its documentation comments, which editor
 
 | Documentation file | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml.xml** | **7,051** | **7,097** |
+| **This fork: OfficeOpenXml.xml** | **5,722** | **5,767** |
 | Upstream: all four | 20,013 | 19,990 |
 | DocumentFormat.OpenXml.xml | 13,977 | 13,977 |
 | DocumentFormat.OpenXml.Framework.xml | 536 | 534 |
 | DocumentFormat.OpenXml.Features.xml | 20 | 9 |
 | DocumentFormat.OpenXml.Linq.xml | 5,481 | 5,470 |
 
-The file is smaller because the comments of the generated classes that only repeated the name of what they are on were removed or shortened, and the names in `OfficeOpenXml.Linq` have no comments. Upstream's list the parents, children and attributes of each name.
+The file is smaller because the comments of the generated classes that only repeated the name of what they are on were removed or shortened, and the names in `OfficeOpenXml.Linq` have no comments. The comments give a name with its prefix, such as `w:tcW`, but not the address of the namespace. Upstream's list the parents, children and attributes of each name.
 
 ## Source and build
 
@@ -251,6 +254,7 @@ These don't affect the package, but matter when merging from upstream:
 - Nearly every library file differs, because of the namespaces and the [ProjectDefaults](https://github.com/SimonCropp/ProjectDefaults) code style, so expect merge conflicts. The style leaves out `private` and `internal` where they are the default, and any `using` that isn't needed. It uses collection expressions, such as `[1, 2]`.
 - Internal types aren't in a namespace. Two were renamed because their names were then used twice: the `ElementState` struct is `ElementMetadataState`, and the validation `OpenXmlElementExtensionMethods` is `OpenXmlElementMCExtensionMethods`.
 - `data/` is the same as upstream's, so it still has their namespaces. The generator changes them as it reads the files, and corrects the wrong rules.
+- The generated code is written in a shorter way. Each file has the namespaces of its elements in a class named `Ns`, and particles are created with methods, such as `Particle.Sequence([...])`, not with `CompositeParticle.Builder`. Upstream adds attributes with `builder.AddElement<Table>().AddAttribute("w:id", _ => _.Id)`. Here that is `builder.AddAttribute<StringValue>("w:id", nameof(Id))`, also in hand-written classes.
 - Upstream's own versions of newer .NET APIs, in `src/common`, are replaced by Polyfill.
 - `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` are in the `Word` and `Streaming` folders of `src/OfficeOpenXml`. Upstream has nothing there, so they don't conflict.
 - Upstream tests that import `OfficeOpenXml.Wordprocessing` under the alias `Word` need another name for it, because `Word` is now also a namespace.

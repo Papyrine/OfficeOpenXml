@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Packaging;
@@ -15,9 +17,14 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Drawing.Diagram11;
 
+file static class Ns
+{
+    public const string dgm1611 = "http://schemas.microsoft.com/office/drawing/2016/11/diagram";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm1611:autoBuNodeInfoLst.</para>
+/// <para>The dgm1611:autoBuNodeInfoLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -27,23 +34,15 @@ namespace OfficeOpenXml.Office2019.Drawing.Diagram11;
 /// </remarks>
 public partial class NumberDiagramInfoList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2016/11/diagram", "autoBuNodeInfoLst"), new("http://schemas.microsoft.com/office/drawing/2016/11/diagram", "CT_NumberDiagramInfoList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm1611, "autoBuNodeInfoLst"), new(Ns.dgm1611, "CT_NumberDiagramInfoList"));
 
-    public NumberDiagramInfoList()
-    {
-    }
+    public NumberDiagramInfoList() { }
 
-    public NumberDiagramInfoList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public NumberDiagramInfoList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public NumberDiagramInfoList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public NumberDiagramInfoList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public NumberDiagramInfoList(string outerXml) : base(outerXml)
-    {
-    }
+    public NumberDiagramInfoList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -51,19 +50,16 @@ public partial class NumberDiagramInfoList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(NumberDiagramInfo.ElementType, static () => new NumberDiagramInfo());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(NumberDiagramInfo.ElementType, 0, 0, version: FileFormatVersions.Office2019)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(NumberDiagramInfo.ElementType, 0, 0, version: FileFormatVersions.Office2019)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NumberDiagramInfoList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm1611:buPr.</para>
+/// <para>The dgm1611:buPr element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -76,37 +72,21 @@ public partial class NumberDiagramInfoList : OpenXmlCompositeElement
 /// </remarks>
 public partial class DiagramAutoBullet : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2016/11/diagram", "buPr"), new("http://schemas.microsoft.com/office/drawing/2016/11/diagram", "CT_DiagramAutoBullet"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm1611, "buPr"), new(Ns.dgm1611, "CT_DiagramAutoBullet"));
 
-    public DiagramAutoBullet()
-    {
-    }
+    public DiagramAutoBullet() { }
 
-    public DiagramAutoBullet(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DiagramAutoBullet(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DiagramAutoBullet(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DiagramAutoBullet(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DiagramAutoBullet(string outerXml) : base(outerXml)
-    {
-    }
+    public DiagramAutoBullet(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2019 and later. Represents prefix in the schema</summary>
-    public StringValue? AutoBulletPrefix
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? AutoBulletPrefix { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public BooleanValue? LeadZeros
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? LeadZeros { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -117,96 +97,58 @@ public partial class DiagramAutoBullet : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.PictureBullet.ElementType, static () => new OfficeOpenXml.Drawing.PictureBullet());
         builder.AddChild(OfficeOpenXml.Drawing.CharacterBullet.ElementType, static () => new OfficeOpenXml.Drawing.CharacterBullet());
         builder.AddChild(OfficeOpenXml.Drawing.NoBullet.ElementType, static () => new OfficeOpenXml.Drawing.NoBullet());
-        builder.AddElement<DiagramAutoBullet>()
-            .AddAttribute("prefix", _ => _.AutoBulletPrefix)
-            .AddAttribute("leadZeros", _ => _.LeadZeros);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-            {
-                new ElementParticle(OfficeOpenXml.Drawing.NoBullet.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.AutoNumberedBullet.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.CharacterBullet.ElementType, 1, 1),
-                new ElementParticle(OfficeOpenXml.Drawing.PictureBullet.ElementType, 1, 1)
-            }
-        };
+        builder.AddAttribute<StringValue>("prefix", nameof(AutoBulletPrefix));
+        builder.AddAttribute<BooleanValue>("leadZeros", nameof(LeadZeros));
+        builder.Particle = Particle.Group([
+            Particle.Choice([
+                Particle.Element(OfficeOpenXml.Drawing.NoBullet.ElementType),
+                Particle.Element(OfficeOpenXml.Drawing.AutoNumberedBullet.ElementType),
+                Particle.Element(OfficeOpenXml.Drawing.CharacterBullet.ElementType),
+                Particle.Element(OfficeOpenXml.Drawing.PictureBullet.ElementType)])]);
     }
 
-    /// <summary>Represents a:buNone. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.NoBullet? NoBullet
-    {
-        get => GetElement(OfficeOpenXml.Drawing.NoBullet.ElementType) as OfficeOpenXml.Drawing.NoBullet;
-        set => SetElement(value, OfficeOpenXml.Drawing.NoBullet.ElementType);
-    }
+    /// <summary>Represents a:buNone</summary>
+    public OfficeOpenXml.Drawing.NoBullet? NoBullet { get => GetElement(OfficeOpenXml.Drawing.NoBullet.ElementType) as OfficeOpenXml.Drawing.NoBullet; set => SetElement(value, OfficeOpenXml.Drawing.NoBullet.ElementType); }
 
-    /// <summary>Represents a:buAutoNum. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.AutoNumberedBullet? AutoNumberedBullet
-    {
-        get => GetElement(OfficeOpenXml.Drawing.AutoNumberedBullet.ElementType) as OfficeOpenXml.Drawing.AutoNumberedBullet;
-        set => SetElement(value, OfficeOpenXml.Drawing.AutoNumberedBullet.ElementType);
-    }
+    /// <summary>Represents a:buAutoNum</summary>
+    public OfficeOpenXml.Drawing.AutoNumberedBullet? AutoNumberedBullet { get => GetElement(OfficeOpenXml.Drawing.AutoNumberedBullet.ElementType) as OfficeOpenXml.Drawing.AutoNumberedBullet; set => SetElement(value, OfficeOpenXml.Drawing.AutoNumberedBullet.ElementType); }
 
-    /// <summary>Represents a:buChar. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.CharacterBullet? CharacterBullet
-    {
-        get => GetElement(OfficeOpenXml.Drawing.CharacterBullet.ElementType) as OfficeOpenXml.Drawing.CharacterBullet;
-        set => SetElement(value, OfficeOpenXml.Drawing.CharacterBullet.ElementType);
-    }
+    /// <summary>Represents a:buChar</summary>
+    public OfficeOpenXml.Drawing.CharacterBullet? CharacterBullet { get => GetElement(OfficeOpenXml.Drawing.CharacterBullet.ElementType) as OfficeOpenXml.Drawing.CharacterBullet; set => SetElement(value, OfficeOpenXml.Drawing.CharacterBullet.ElementType); }
 
-    /// <summary>Represents a:buBlip. xmlns:a = http://schemas.openxmlformats.org/drawingml/2006/main</summary>
-    public OfficeOpenXml.Drawing.PictureBullet? PictureBullet
-    {
-        get => GetElement(OfficeOpenXml.Drawing.PictureBullet.ElementType) as OfficeOpenXml.Drawing.PictureBullet;
-        set => SetElement(value, OfficeOpenXml.Drawing.PictureBullet.ElementType);
-    }
+    /// <summary>Represents a:buBlip</summary>
+    public OfficeOpenXml.Drawing.PictureBullet? PictureBullet { get => GetElement(OfficeOpenXml.Drawing.PictureBullet.ElementType) as OfficeOpenXml.Drawing.PictureBullet; set => SetElement(value, OfficeOpenXml.Drawing.PictureBullet.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DiagramAutoBullet>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is dgm1611:autoBuNodeInfo.</para>
+/// <para>The dgm1611:autoBuNodeInfo element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Drawing.Diagram11.DiagramAutoBullet" /> <c>&lt;dgm1611:buPr></c></item>
+///   <item><see cref="Office2019.Drawing.Diagram11.DiagramAutoBullet" /> <c>&lt;dgm1611:buPr></c></item>
 /// </list>
 /// </remarks>
 public partial class NumberDiagramInfo : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2016/11/diagram", "autoBuNodeInfo"), new("http://schemas.microsoft.com/office/drawing/2016/11/diagram", "CT_NumberDiagramInfo"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm1611, "autoBuNodeInfo"), new(Ns.dgm1611, "CT_NumberDiagramInfo"));
 
-    public NumberDiagramInfo()
-    {
-    }
+    public NumberDiagramInfo() { }
 
-    public NumberDiagramInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public NumberDiagramInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public NumberDiagramInfo(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public NumberDiagramInfo(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public NumberDiagramInfo(string outerXml) : base(outerXml)
-    {
-    }
+    public NumberDiagramInfo(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public UInt32Value? Lvl
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Lvl { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public EnumValue<STorageType>? PtType
-    {
-        get => GetAttribute<EnumValue<STorageType>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<STorageType>? PtType { get => GetAttribute<EnumValue<STorageType>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -214,27 +156,19 @@ public partial class NumberDiagramInfo : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(DiagramAutoBullet.ElementType, static () => new DiagramAutoBullet());
-        builder.AddElement<NumberDiagramInfo>()
-            .AddAttribute("lvl", _ => _.Lvl, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("ptType", _ => _.PtType, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true) });
-            });
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<UInt32Value>("lvl", nameof(Lvl), RequiredValidator.Instance);
+        builder.AddAttribute<EnumValue<STorageType>>("ptType", nameof(PtType), _ =>
         {
-            new ElementParticle(DiagramAutoBullet.ElementType, 1, 1, version: FileFormatVersions.Office2019)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(DiagramAutoBullet.ElementType, version: FileFormatVersions.Office2019)]);
     }
 
-    /// <summary>Represents dgm1611:buPr. xmlns:dgm1611 = http://schemas.microsoft.com/office/drawing/2016/11/diagram</summary>
-    public DiagramAutoBullet? DiagramAutoBullet
-    {
-        get => GetElement(DiagramAutoBullet.ElementType) as DiagramAutoBullet;
-        set => SetElement(value, DiagramAutoBullet.ElementType);
-    }
+    /// <summary>Represents dgm1611:buPr</summary>
+    public DiagramAutoBullet? DiagramAutoBullet { get => GetElement(DiagramAutoBullet.ElementType) as DiagramAutoBullet; set => SetElement(value, DiagramAutoBullet.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NumberDiagramInfo>(deep);
 }
 
@@ -243,16 +177,10 @@ public readonly record struct STorageType : IEnumValue, IEnumValueFactory<STorag
     private readonly string? _value;
     public STorageType(string value) => _value = value;
     STorageType IEnumValueFactory<STorageType>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "sibTrans" => true,
-        "parTrans" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "sibTrans" or "parTrans";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "sibTrans";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2019;
     public static STorageType SibTrans => new("sibTrans");
     public static STorageType ParTrans => new("parTrans");
-
 }

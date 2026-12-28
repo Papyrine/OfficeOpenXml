@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.VariantTypes;
@@ -15,9 +17,14 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.CustomProperties;
 
+file static class Ns
+{
+    public const string op = "http://schemas.openxmlformats.org/officeDocument/2006/custom-properties";
+}
+
 /// <summary>
 /// <para>Custom File Properties.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is op:Properties.</para>
+/// <para>The op:Properties element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -27,160 +34,113 @@ namespace OfficeOpenXml.CustomProperties;
 /// </remarks>
 public partial class Properties : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/custom-properties", "Properties"), new("http://schemas.openxmlformats.org/officeDocument/2006/custom-properties", "CT_Properties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.op, "Properties"), new(Ns.op, "CT_Properties"));
 
-    public Properties()
-    {
-    }
+    public Properties() { }
 
-    public Properties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Properties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Properties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Properties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Properties(string outerXml) : base(outerXml)
-    {
-    }
+    public Properties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(CustomDocumentProperty.ElementType, static () => new CustomDocumentProperty());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(CustomDocumentProperty.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(CustomDocumentProperty.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Properties>(deep);
 
-    internal Properties(CustomFilePropertiesPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal Properties(CustomFilePropertiesPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the CustomFilePropertiesPart
-    /// </summary>
+    /// <summary>Loads the DOM from the CustomFilePropertiesPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(CustomFilePropertiesPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the CustomFilePropertiesPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the CustomFilePropertiesPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(CustomFilePropertiesPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the CustomFilePropertiesPart associated with this element.
-    /// </summary>
-    public CustomFilePropertiesPart? CustomFilePropertiesPart
-    {
-        get => OpenXmlPart as CustomFilePropertiesPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the CustomFilePropertiesPart associated with this element.</summary>
+    public CustomFilePropertiesPart? CustomFilePropertiesPart { get => OpenXmlPart as CustomFilePropertiesPart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>Custom File Property.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is op:property.</para>
+/// <para>The op:property element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTArray" /> <c>&lt;vt:array></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTClipboardData" /> <c>&lt;vt:cf></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTEmpty" /> <c>&lt;vt:empty></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTNull" /> <c>&lt;vt:null></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTVector" /> <c>&lt;vt:vector></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTVStreamData" /> <c>&lt;vt:vstream></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTClassId" /> <c>&lt;vt:clsid></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTCurrency" /> <c>&lt;vt:cy></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTError" /> <c>&lt;vt:error></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTBlob" /> <c>&lt;vt:blob></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTOBlob" /> <c>&lt;vt:oblob></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTStreamData" /> <c>&lt;vt:stream></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTOStreamData" /> <c>&lt;vt:ostream></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTStorage" /> <c>&lt;vt:storage></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTOStorage" /> <c>&lt;vt:ostorage></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTBool" /> <c>&lt;vt:bool></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTByte" /> <c>&lt;vt:i1></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTDate" /> <c>&lt;vt:date></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTFileTime" /> <c>&lt;vt:filetime></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTDecimal" /> <c>&lt;vt:decimal></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTDouble" /> <c>&lt;vt:r8></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTFloat" /> <c>&lt;vt:r4></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTInt32" /> <c>&lt;vt:i4></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTInteger" /> <c>&lt;vt:int></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTInt64" /> <c>&lt;vt:i8></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTShort" /> <c>&lt;vt:i2></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTLPSTR" /> <c>&lt;vt:lpstr></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTLPWSTR" /> <c>&lt;vt:lpwstr></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTBString" /> <c>&lt;vt:bstr></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedByte" /> <c>&lt;vt:ui1></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInt32" /> <c>&lt;vt:ui4></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInteger" /> <c>&lt;vt:uint></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedInt64" /> <c>&lt;vt:ui8></c></item>
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTUnsignedShort" /> <c>&lt;vt:ui2></c></item>
+///   <item><see cref="VariantTypes.VTArray" /> <c>&lt;vt:array></c></item>
+///   <item><see cref="VariantTypes.VTClipboardData" /> <c>&lt;vt:cf></c></item>
+///   <item><see cref="VariantTypes.VTEmpty" /> <c>&lt;vt:empty></c></item>
+///   <item><see cref="VariantTypes.VTNull" /> <c>&lt;vt:null></c></item>
+///   <item><see cref="VariantTypes.VTVector" /> <c>&lt;vt:vector></c></item>
+///   <item><see cref="VariantTypes.VTVStreamData" /> <c>&lt;vt:vstream></c></item>
+///   <item><see cref="VariantTypes.VTClassId" /> <c>&lt;vt:clsid></c></item>
+///   <item><see cref="VariantTypes.VTCurrency" /> <c>&lt;vt:cy></c></item>
+///   <item><see cref="VariantTypes.VTError" /> <c>&lt;vt:error></c></item>
+///   <item><see cref="VariantTypes.VTBlob" /> <c>&lt;vt:blob></c></item>
+///   <item><see cref="VariantTypes.VTOBlob" /> <c>&lt;vt:oblob></c></item>
+///   <item><see cref="VariantTypes.VTStreamData" /> <c>&lt;vt:stream></c></item>
+///   <item><see cref="VariantTypes.VTOStreamData" /> <c>&lt;vt:ostream></c></item>
+///   <item><see cref="VariantTypes.VTStorage" /> <c>&lt;vt:storage></c></item>
+///   <item><see cref="VariantTypes.VTOStorage" /> <c>&lt;vt:ostorage></c></item>
+///   <item><see cref="VariantTypes.VTBool" /> <c>&lt;vt:bool></c></item>
+///   <item><see cref="VariantTypes.VTByte" /> <c>&lt;vt:i1></c></item>
+///   <item><see cref="VariantTypes.VTDate" /> <c>&lt;vt:date></c></item>
+///   <item><see cref="VariantTypes.VTFileTime" /> <c>&lt;vt:filetime></c></item>
+///   <item><see cref="VariantTypes.VTDecimal" /> <c>&lt;vt:decimal></c></item>
+///   <item><see cref="VariantTypes.VTDouble" /> <c>&lt;vt:r8></c></item>
+///   <item><see cref="VariantTypes.VTFloat" /> <c>&lt;vt:r4></c></item>
+///   <item><see cref="VariantTypes.VTInt32" /> <c>&lt;vt:i4></c></item>
+///   <item><see cref="VariantTypes.VTInteger" /> <c>&lt;vt:int></c></item>
+///   <item><see cref="VariantTypes.VTInt64" /> <c>&lt;vt:i8></c></item>
+///   <item><see cref="VariantTypes.VTShort" /> <c>&lt;vt:i2></c></item>
+///   <item><see cref="VariantTypes.VTLPSTR" /> <c>&lt;vt:lpstr></c></item>
+///   <item><see cref="VariantTypes.VTLPWSTR" /> <c>&lt;vt:lpwstr></c></item>
+///   <item><see cref="VariantTypes.VTBString" /> <c>&lt;vt:bstr></c></item>
+///   <item><see cref="VariantTypes.VTUnsignedByte" /> <c>&lt;vt:ui1></c></item>
+///   <item><see cref="VariantTypes.VTUnsignedInt32" /> <c>&lt;vt:ui4></c></item>
+///   <item><see cref="VariantTypes.VTUnsignedInteger" /> <c>&lt;vt:uint></c></item>
+///   <item><see cref="VariantTypes.VTUnsignedInt64" /> <c>&lt;vt:ui8></c></item>
+///   <item><see cref="VariantTypes.VTUnsignedShort" /> <c>&lt;vt:ui2></c></item>
 /// </list>
 /// </remarks>
 public partial class CustomDocumentProperty : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/custom-properties", "property"), new("http://schemas.openxmlformats.org/officeDocument/2006/custom-properties", "CT_Property"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.op, "property"), new(Ns.op, "CT_Property"));
 
-    public CustomDocumentProperty()
-    {
-    }
+    public CustomDocumentProperty() { }
 
-    public CustomDocumentProperty(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CustomDocumentProperty(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CustomDocumentProperty(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CustomDocumentProperty(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CustomDocumentProperty(string outerXml) : base(outerXml)
-    {
-    }
+    public CustomDocumentProperty(string outerXml) : base(outerXml) { }
 
     /// <summary>Represents fmtid in the schema</summary>
-    public StringValue? FormatId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? FormatId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Represents pid in the schema</summary>
-    public Int32Value? PropertyId
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? PropertyId { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
     /// <summary>Custom File Property Name</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Bookmark Link Target</summary>
-    public StringValue? LinkTarget
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? LinkTarget { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -220,294 +180,154 @@ public partial class CustomDocumentProperty : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInteger());
         builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedInt64());
         builder.AddChild(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, static () => new OfficeOpenXml.VariantTypes.VTUnsignedShort());
-        builder.AddElement<CustomDocumentProperty>()
-            .AddAttribute("fmtid", _ => _.FormatId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { Pattern = ("\\s*\\{[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}\\}\\s*") });
-            })
-            .AddAttribute("pid", _ => _.PropertyId, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("name", _ => _.Name)
-            .AddAttribute("linkTarget", _ => _.LinkTarget);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+        builder.AddAttribute<StringValue>("fmtid", nameof(FormatId), _ =>
         {
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTVector.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTArray.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTBlob.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTOBlob.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTEmpty.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTNull.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTByte.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTShort.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTInt32.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTInt64.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTInteger.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTFloat.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTDouble.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTDecimal.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTBString.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTDate.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTFileTime.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTBool.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTCurrency.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTError.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTStreamData.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTOStreamData.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTStorage.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTOStorage.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTVStreamData.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTClassId.ElementType, 1, 1),
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType, 1, 1)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { Pattern = ("\\s*\\{[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}\\}\\s*") });
+        });
+        builder.AddAttribute<Int32Value>("pid", nameof(PropertyId), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("name", nameof(Name));
+        builder.AddAttribute<StringValue>("linkTarget", nameof(LinkTarget));
+        builder.Particle = Particle.Choice([
+            Particle.Element(OfficeOpenXml.VariantTypes.VTVector.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTArray.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTBlob.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTOBlob.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTEmpty.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTNull.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTByte.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTShort.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTInt32.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTInt64.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTInteger.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTFloat.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTDouble.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTDecimal.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTBString.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTDate.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTFileTime.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTBool.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTCurrency.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTError.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTStreamData.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTOStreamData.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTStorage.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTOStorage.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTVStreamData.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTClassId.ElementType),
+            Particle.Element(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType)]);
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("op:pid"), 2, true, double.PositiveInfinity, true));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("op:name"), false, null));
     }
 
-    /// <summary>Represents vt:vector. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTVector? VTVector
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTVector.ElementType) as OfficeOpenXml.VariantTypes.VTVector;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTVector.ElementType);
-    }
+    /// <summary>Represents vt:vector</summary>
+    public OfficeOpenXml.VariantTypes.VTVector? VTVector { get => GetElement(OfficeOpenXml.VariantTypes.VTVector.ElementType) as OfficeOpenXml.VariantTypes.VTVector; set => SetElement(value, OfficeOpenXml.VariantTypes.VTVector.ElementType); }
 
-    /// <summary>Represents vt:array. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTArray? VTArray
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTArray.ElementType) as OfficeOpenXml.VariantTypes.VTArray;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTArray.ElementType);
-    }
+    /// <summary>Represents vt:array</summary>
+    public OfficeOpenXml.VariantTypes.VTArray? VTArray { get => GetElement(OfficeOpenXml.VariantTypes.VTArray.ElementType) as OfficeOpenXml.VariantTypes.VTArray; set => SetElement(value, OfficeOpenXml.VariantTypes.VTArray.ElementType); }
 
-    /// <summary>Represents vt:blob. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTBlob? VTBlob
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTBlob.ElementType) as OfficeOpenXml.VariantTypes.VTBlob;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTBlob.ElementType);
-    }
+    /// <summary>Represents vt:blob</summary>
+    public OfficeOpenXml.VariantTypes.VTBlob? VTBlob { get => GetElement(OfficeOpenXml.VariantTypes.VTBlob.ElementType) as OfficeOpenXml.VariantTypes.VTBlob; set => SetElement(value, OfficeOpenXml.VariantTypes.VTBlob.ElementType); }
 
-    /// <summary>Represents vt:oblob. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTOBlob? VTOBlob
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTOBlob.ElementType) as OfficeOpenXml.VariantTypes.VTOBlob;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTOBlob.ElementType);
-    }
+    /// <summary>Represents vt:oblob</summary>
+    public OfficeOpenXml.VariantTypes.VTOBlob? VTOBlob { get => GetElement(OfficeOpenXml.VariantTypes.VTOBlob.ElementType) as OfficeOpenXml.VariantTypes.VTOBlob; set => SetElement(value, OfficeOpenXml.VariantTypes.VTOBlob.ElementType); }
 
-    /// <summary>Represents vt:empty. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTEmpty? VTEmpty
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTEmpty.ElementType) as OfficeOpenXml.VariantTypes.VTEmpty;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTEmpty.ElementType);
-    }
+    /// <summary>Represents vt:empty</summary>
+    public OfficeOpenXml.VariantTypes.VTEmpty? VTEmpty { get => GetElement(OfficeOpenXml.VariantTypes.VTEmpty.ElementType) as OfficeOpenXml.VariantTypes.VTEmpty; set => SetElement(value, OfficeOpenXml.VariantTypes.VTEmpty.ElementType); }
 
-    /// <summary>Represents vt:null. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTNull? VTNull
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTNull.ElementType) as OfficeOpenXml.VariantTypes.VTNull;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTNull.ElementType);
-    }
+    /// <summary>Represents vt:null</summary>
+    public OfficeOpenXml.VariantTypes.VTNull? VTNull { get => GetElement(OfficeOpenXml.VariantTypes.VTNull.ElementType) as OfficeOpenXml.VariantTypes.VTNull; set => SetElement(value, OfficeOpenXml.VariantTypes.VTNull.ElementType); }
 
-    /// <summary>Represents vt:i1. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTByte? VTByte
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTByte.ElementType) as OfficeOpenXml.VariantTypes.VTByte;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTByte.ElementType);
-    }
+    /// <summary>Represents vt:i1</summary>
+    public OfficeOpenXml.VariantTypes.VTByte? VTByte { get => GetElement(OfficeOpenXml.VariantTypes.VTByte.ElementType) as OfficeOpenXml.VariantTypes.VTByte; set => SetElement(value, OfficeOpenXml.VariantTypes.VTByte.ElementType); }
 
-    /// <summary>Represents vt:i2. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTShort? VTShort
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTShort.ElementType) as OfficeOpenXml.VariantTypes.VTShort;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTShort.ElementType);
-    }
+    /// <summary>Represents vt:i2</summary>
+    public OfficeOpenXml.VariantTypes.VTShort? VTShort { get => GetElement(OfficeOpenXml.VariantTypes.VTShort.ElementType) as OfficeOpenXml.VariantTypes.VTShort; set => SetElement(value, OfficeOpenXml.VariantTypes.VTShort.ElementType); }
 
-    /// <summary>Represents vt:i4. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTInt32? VTInt32
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTInt32.ElementType) as OfficeOpenXml.VariantTypes.VTInt32;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTInt32.ElementType);
-    }
+    /// <summary>Represents vt:i4</summary>
+    public OfficeOpenXml.VariantTypes.VTInt32? VTInt32 { get => GetElement(OfficeOpenXml.VariantTypes.VTInt32.ElementType) as OfficeOpenXml.VariantTypes.VTInt32; set => SetElement(value, OfficeOpenXml.VariantTypes.VTInt32.ElementType); }
 
-    /// <summary>Represents vt:i8. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTInt64? VTInt64
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTInt64.ElementType) as OfficeOpenXml.VariantTypes.VTInt64;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTInt64.ElementType);
-    }
+    /// <summary>Represents vt:i8</summary>
+    public OfficeOpenXml.VariantTypes.VTInt64? VTInt64 { get => GetElement(OfficeOpenXml.VariantTypes.VTInt64.ElementType) as OfficeOpenXml.VariantTypes.VTInt64; set => SetElement(value, OfficeOpenXml.VariantTypes.VTInt64.ElementType); }
 
-    /// <summary>Represents vt:int. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTInteger? VTInteger
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTInteger.ElementType) as OfficeOpenXml.VariantTypes.VTInteger;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTInteger.ElementType);
-    }
+    /// <summary>Represents vt:int</summary>
+    public OfficeOpenXml.VariantTypes.VTInteger? VTInteger { get => GetElement(OfficeOpenXml.VariantTypes.VTInteger.ElementType) as OfficeOpenXml.VariantTypes.VTInteger; set => SetElement(value, OfficeOpenXml.VariantTypes.VTInteger.ElementType); }
 
-    /// <summary>Represents vt:ui1. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTUnsignedByte? VTUnsignedByte
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedByte;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType);
-    }
+    /// <summary>Represents vt:ui1</summary>
+    public OfficeOpenXml.VariantTypes.VTUnsignedByte? VTUnsignedByte { get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedByte; set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedByte.ElementType); }
 
-    /// <summary>Represents vt:ui2. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTUnsignedShort? VTUnsignedShort
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedShort;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType);
-    }
+    /// <summary>Represents vt:ui2</summary>
+    public OfficeOpenXml.VariantTypes.VTUnsignedShort? VTUnsignedShort { get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedShort; set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedShort.ElementType); }
 
-    /// <summary>Represents vt:ui4. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTUnsignedInt32? VTUnsignedInt32
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInt32;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType);
-    }
+    /// <summary>Represents vt:ui4</summary>
+    public OfficeOpenXml.VariantTypes.VTUnsignedInt32? VTUnsignedInt32 { get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInt32; set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInt32.ElementType); }
 
-    /// <summary>Represents vt:ui8. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTUnsignedInt64? VTUnsignedInt64
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInt64;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType);
-    }
+    /// <summary>Represents vt:ui8</summary>
+    public OfficeOpenXml.VariantTypes.VTUnsignedInt64? VTUnsignedInt64 { get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInt64; set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInt64.ElementType); }
 
-    /// <summary>Represents vt:uint. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTUnsignedInteger? VTUnsignedInteger
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInteger;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType);
-    }
+    /// <summary>Represents vt:uint</summary>
+    public OfficeOpenXml.VariantTypes.VTUnsignedInteger? VTUnsignedInteger { get => GetElement(OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType) as OfficeOpenXml.VariantTypes.VTUnsignedInteger; set => SetElement(value, OfficeOpenXml.VariantTypes.VTUnsignedInteger.ElementType); }
 
-    /// <summary>Represents vt:r4. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTFloat? VTFloat
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTFloat.ElementType) as OfficeOpenXml.VariantTypes.VTFloat;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTFloat.ElementType);
-    }
+    /// <summary>Represents vt:r4</summary>
+    public OfficeOpenXml.VariantTypes.VTFloat? VTFloat { get => GetElement(OfficeOpenXml.VariantTypes.VTFloat.ElementType) as OfficeOpenXml.VariantTypes.VTFloat; set => SetElement(value, OfficeOpenXml.VariantTypes.VTFloat.ElementType); }
 
-    /// <summary>Represents vt:r8. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTDouble? VTDouble
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTDouble.ElementType) as OfficeOpenXml.VariantTypes.VTDouble;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTDouble.ElementType);
-    }
+    /// <summary>Represents vt:r8</summary>
+    public OfficeOpenXml.VariantTypes.VTDouble? VTDouble { get => GetElement(OfficeOpenXml.VariantTypes.VTDouble.ElementType) as OfficeOpenXml.VariantTypes.VTDouble; set => SetElement(value, OfficeOpenXml.VariantTypes.VTDouble.ElementType); }
 
-    /// <summary>Represents vt:decimal. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTDecimal? VTDecimal
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTDecimal.ElementType) as OfficeOpenXml.VariantTypes.VTDecimal;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTDecimal.ElementType);
-    }
+    /// <summary>Represents vt:decimal</summary>
+    public OfficeOpenXml.VariantTypes.VTDecimal? VTDecimal { get => GetElement(OfficeOpenXml.VariantTypes.VTDecimal.ElementType) as OfficeOpenXml.VariantTypes.VTDecimal; set => SetElement(value, OfficeOpenXml.VariantTypes.VTDecimal.ElementType); }
 
-    /// <summary>Represents vt:lpstr. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTLPSTR? VTLPSTR
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType) as OfficeOpenXml.VariantTypes.VTLPSTR;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTLPSTR.ElementType);
-    }
+    /// <summary>Represents vt:lpstr</summary>
+    public OfficeOpenXml.VariantTypes.VTLPSTR? VTLPSTR { get => GetElement(OfficeOpenXml.VariantTypes.VTLPSTR.ElementType) as OfficeOpenXml.VariantTypes.VTLPSTR; set => SetElement(value, OfficeOpenXml.VariantTypes.VTLPSTR.ElementType); }
 
-    /// <summary>Represents vt:lpwstr. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTLPWSTR? VTLPWSTR
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType) as OfficeOpenXml.VariantTypes.VTLPWSTR;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType);
-    }
+    /// <summary>Represents vt:lpwstr</summary>
+    public OfficeOpenXml.VariantTypes.VTLPWSTR? VTLPWSTR { get => GetElement(OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType) as OfficeOpenXml.VariantTypes.VTLPWSTR; set => SetElement(value, OfficeOpenXml.VariantTypes.VTLPWSTR.ElementType); }
 
-    /// <summary>Represents vt:bstr. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTBString? VTBString
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTBString.ElementType) as OfficeOpenXml.VariantTypes.VTBString;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTBString.ElementType);
-    }
+    /// <summary>Represents vt:bstr</summary>
+    public OfficeOpenXml.VariantTypes.VTBString? VTBString { get => GetElement(OfficeOpenXml.VariantTypes.VTBString.ElementType) as OfficeOpenXml.VariantTypes.VTBString; set => SetElement(value, OfficeOpenXml.VariantTypes.VTBString.ElementType); }
 
-    /// <summary>Represents vt:date. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTDate? VTDate
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTDate.ElementType) as OfficeOpenXml.VariantTypes.VTDate;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTDate.ElementType);
-    }
+    /// <summary>Represents vt:date</summary>
+    public OfficeOpenXml.VariantTypes.VTDate? VTDate { get => GetElement(OfficeOpenXml.VariantTypes.VTDate.ElementType) as OfficeOpenXml.VariantTypes.VTDate; set => SetElement(value, OfficeOpenXml.VariantTypes.VTDate.ElementType); }
 
-    /// <summary>Represents vt:filetime. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTFileTime? VTFileTime
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTFileTime.ElementType) as OfficeOpenXml.VariantTypes.VTFileTime;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTFileTime.ElementType);
-    }
+    /// <summary>Represents vt:filetime</summary>
+    public OfficeOpenXml.VariantTypes.VTFileTime? VTFileTime { get => GetElement(OfficeOpenXml.VariantTypes.VTFileTime.ElementType) as OfficeOpenXml.VariantTypes.VTFileTime; set => SetElement(value, OfficeOpenXml.VariantTypes.VTFileTime.ElementType); }
 
-    /// <summary>Represents vt:bool. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTBool? VTBool
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTBool.ElementType) as OfficeOpenXml.VariantTypes.VTBool;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTBool.ElementType);
-    }
+    /// <summary>Represents vt:bool</summary>
+    public OfficeOpenXml.VariantTypes.VTBool? VTBool { get => GetElement(OfficeOpenXml.VariantTypes.VTBool.ElementType) as OfficeOpenXml.VariantTypes.VTBool; set => SetElement(value, OfficeOpenXml.VariantTypes.VTBool.ElementType); }
 
-    /// <summary>Represents vt:cy. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTCurrency? VTCurrency
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTCurrency.ElementType) as OfficeOpenXml.VariantTypes.VTCurrency;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTCurrency.ElementType);
-    }
+    /// <summary>Represents vt:cy</summary>
+    public OfficeOpenXml.VariantTypes.VTCurrency? VTCurrency { get => GetElement(OfficeOpenXml.VariantTypes.VTCurrency.ElementType) as OfficeOpenXml.VariantTypes.VTCurrency; set => SetElement(value, OfficeOpenXml.VariantTypes.VTCurrency.ElementType); }
 
-    /// <summary>Represents vt:error. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTError? VTError
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTError.ElementType) as OfficeOpenXml.VariantTypes.VTError;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTError.ElementType);
-    }
+    /// <summary>Represents vt:error</summary>
+    public OfficeOpenXml.VariantTypes.VTError? VTError { get => GetElement(OfficeOpenXml.VariantTypes.VTError.ElementType) as OfficeOpenXml.VariantTypes.VTError; set => SetElement(value, OfficeOpenXml.VariantTypes.VTError.ElementType); }
 
-    /// <summary>Represents vt:stream. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTStreamData? VTStreamData
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTStreamData;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTStreamData.ElementType);
-    }
+    /// <summary>Represents vt:stream</summary>
+    public OfficeOpenXml.VariantTypes.VTStreamData? VTStreamData { get => GetElement(OfficeOpenXml.VariantTypes.VTStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTStreamData; set => SetElement(value, OfficeOpenXml.VariantTypes.VTStreamData.ElementType); }
 
-    /// <summary>Represents vt:ostream. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTOStreamData? VTOStreamData
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTOStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTOStreamData;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTOStreamData.ElementType);
-    }
+    /// <summary>Represents vt:ostream</summary>
+    public OfficeOpenXml.VariantTypes.VTOStreamData? VTOStreamData { get => GetElement(OfficeOpenXml.VariantTypes.VTOStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTOStreamData; set => SetElement(value, OfficeOpenXml.VariantTypes.VTOStreamData.ElementType); }
 
-    /// <summary>Represents vt:storage. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTStorage? VTStorage
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTStorage.ElementType) as OfficeOpenXml.VariantTypes.VTStorage;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTStorage.ElementType);
-    }
+    /// <summary>Represents vt:storage</summary>
+    public OfficeOpenXml.VariantTypes.VTStorage? VTStorage { get => GetElement(OfficeOpenXml.VariantTypes.VTStorage.ElementType) as OfficeOpenXml.VariantTypes.VTStorage; set => SetElement(value, OfficeOpenXml.VariantTypes.VTStorage.ElementType); }
 
-    /// <summary>Represents vt:ostorage. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTOStorage? VTOStorage
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTOStorage.ElementType) as OfficeOpenXml.VariantTypes.VTOStorage;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTOStorage.ElementType);
-    }
+    /// <summary>Represents vt:ostorage</summary>
+    public OfficeOpenXml.VariantTypes.VTOStorage? VTOStorage { get => GetElement(OfficeOpenXml.VariantTypes.VTOStorage.ElementType) as OfficeOpenXml.VariantTypes.VTOStorage; set => SetElement(value, OfficeOpenXml.VariantTypes.VTOStorage.ElementType); }
 
-    /// <summary>Represents vt:vstream. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTVStreamData? VTVStreamData
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTVStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTVStreamData;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTVStreamData.ElementType);
-    }
+    /// <summary>Represents vt:vstream</summary>
+    public OfficeOpenXml.VariantTypes.VTVStreamData? VTVStreamData { get => GetElement(OfficeOpenXml.VariantTypes.VTVStreamData.ElementType) as OfficeOpenXml.VariantTypes.VTVStreamData; set => SetElement(value, OfficeOpenXml.VariantTypes.VTVStreamData.ElementType); }
 
-    /// <summary>Represents vt:clsid. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTClassId? VTClassId
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTClassId.ElementType) as OfficeOpenXml.VariantTypes.VTClassId;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTClassId.ElementType);
-    }
+    /// <summary>Represents vt:clsid</summary>
+    public OfficeOpenXml.VariantTypes.VTClassId? VTClassId { get => GetElement(OfficeOpenXml.VariantTypes.VTClassId.ElementType) as OfficeOpenXml.VariantTypes.VTClassId; set => SetElement(value, OfficeOpenXml.VariantTypes.VTClassId.ElementType); }
 
-    /// <summary>Represents vt:cf. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTClipboardData? VTClipboardData
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType) as OfficeOpenXml.VariantTypes.VTClipboardData;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTClipboardData.ElementType);
-    }
+    /// <summary>Represents vt:cf</summary>
+    public OfficeOpenXml.VariantTypes.VTClipboardData? VTClipboardData { get => GetElement(OfficeOpenXml.VariantTypes.VTClipboardData.ElementType) as OfficeOpenXml.VariantTypes.VTClipboardData; set => SetElement(value, OfficeOpenXml.VariantTypes.VTClipboardData.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomDocumentProperty>(deep);
 }

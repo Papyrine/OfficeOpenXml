@@ -54,7 +54,6 @@ public static class PartWriter
 
         writer.WriteLine("namespace OfficeOpenXml.Packaging;");
         writer.WriteLine();
-        writer.WriteDocumentationComment($"Defines the {type.Name}");
         writer.Write("public partial class ");
         writer.Write(type.Name);
 
@@ -73,10 +72,7 @@ public static class PartWriter
 
         writer.WriteLine();
 
-        using (writer.AddBlock(options with
-               {
-                   AddNewLineBeforeClosing = true
-               }))
+        using (writer.AddBlock(options))
         {
             if (!type.IsPackage)
             {
@@ -101,12 +97,10 @@ public static class PartWriter
                     newLine = true;
                 }
 
-                writer.WriteLine();
-                writer.WriteLine();
+                writer.WriteDoubleLines();
 
-                writer.WriteLine("/// <inheritdoc/>");
-                writer.WriteLine("public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);");
-                writer.WriteLine();
+                writer.Write("public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);");
+                writer.WriteDoubleLines();
             }
 
             var impls = new List<(string, Action<IndentedTextWriter, OpenXmlGeneratorServices, Part>)>();
@@ -159,10 +153,6 @@ public static class PartWriter
 
             using (writer.AddBlock())
             {
-                if (!type.IsPackage)
-                {
-                }
-
                 foreach (var (_, a) in impls)
                 {
                     a(writer, services, type);
@@ -347,7 +337,6 @@ public static class PartWriter
         {
             yield return new(ItemType.Property, "ContentTypeConstant", writer =>
             {
-                writer.WriteInheritDoc();
                 writer.Write("public sealed override string ContentType => ContentTypeConstant;");
             });
         }
@@ -356,7 +345,6 @@ public static class PartWriter
         {
             yield return new(ItemType.Property, "RelationshipType", writer =>
             {
-                writer.WriteInheritDoc();
                 writer.Write("public sealed override string RelationshipType => RelationshipTypeConstant;");
             });
         }
@@ -380,26 +368,9 @@ public static class PartWriter
 
         yield return new(ItemType.Property, "InternalRootElement", writer =>
         {
-            writer.WriteLine("private protected override OpenXmlPartRootElement? InternalRootElement");
-            using (writer.AddBlock(options))
-            {
-                using (writer.AddPropertyAccessor("get", options))
-                {
-                    writer.WriteLine("return _rootElement;");
-                }
-
-                writer.WriteLineNoTabs();
-                writer.WriteLine();
-
-                using (writer.AddPropertyAccessor("set", options))
-                {
-                    writer.Write("_rootElement = value as ");
-                    writer.Write(apiName);
-                    writer.WriteLine(';');
-                }
-
-                writer.WriteLine();
-            }
+            writer.Write("private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as ");
+            writer.Write(apiName);
+            writer.Write("; }");
         });
 
         yield return new(ItemType.Property, "PartRootElement", writer =>
@@ -479,7 +450,6 @@ public static class PartWriter
 
             return new Item(ItemType.Property, p.ApiName, writer =>
             {
-                writer.WriteDocumentationComment($"Gets the {p.ApiName} of the {type.Name}");
                 writer.Write("public ");
                 writer.Write(returnType);
                 writer.Write(' ');
@@ -494,12 +464,9 @@ public static class PartWriter
     {
         yield return new(ItemType.Constructor, string.Empty, writer =>
         {
-            writer.WriteDocumentationComment($"Creates an instance of the {type.Name} OpenXmlType");
             writer.Write("internal ");
             writer.Write(type.Name);
-            writer.WriteLine("()");
-            writer.WriteLine('{');
-            writer.Write('}');
+            writer.Write("() { }");
         });
     }
 

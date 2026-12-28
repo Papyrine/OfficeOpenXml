@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the DocumentSettingsPart
-/// </summary>
 public partial class DocumentSettingsPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<ImagePart>,
@@ -25,47 +22,21 @@ public partial class DocumentSettingsPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings";
     private OfficeOpenXml.Wordprocessing.Settings? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the DocumentSettingsPart OpenXmlType
-    /// </summary>
-    internal DocumentSettingsPart()
-    {
-    }
+    internal DocumentSettingsPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the ImageParts of the DocumentSettingsPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Wordprocessing.Settings; }
 
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Wordprocessing.Settings;
-        }
-    }
-
-    /// <summary>
-    /// Gets the MailMergeRecipientDataPart of the DocumentSettingsPart
-    /// </summary>
     public MailMergeRecipientDataPart? MailMergeRecipientDataPart => GetSubPartOfType<MailMergeRecipientDataPart>();
 
     internal override OpenXmlPartRootElement? PartRootElement => Settings;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Wordprocessing.Settings? Settings
     {
         get
@@ -84,10 +55,9 @@ public partial class DocumentSettingsPart : OpenXmlPart,
             SetDomTree(value);
         }
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -100,5 +70,4 @@ public partial class DocumentSettingsPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

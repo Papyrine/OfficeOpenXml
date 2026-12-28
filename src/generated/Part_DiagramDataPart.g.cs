@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the DiagramDataPart
-/// </summary>
 public partial class DiagramDataPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<ImagePart>
@@ -24,19 +21,11 @@ public partial class DiagramDataPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramData";
     private OfficeOpenXml.Drawing.Diagrams.DataModelRoot? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the DiagramDataPart OpenXmlType
-    /// </summary>
-    internal DiagramDataPart()
-    {
-    }
+    internal DiagramDataPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Drawing.Diagrams.DataModelRoot? DataModelRoot
     {
         get
@@ -56,42 +45,20 @@ public partial class DiagramDataPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the ImageParts of the DiagramDataPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Drawing.Diagrams.DataModelRoot;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Drawing.Diagrams.DataModelRoot; }
 
     internal override OpenXmlPartRootElement? PartRootElement => DataModelRoot;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets the SlideParts of the DiagramDataPart
-    /// </summary>
     public IEnumerable<SlidePart> SlideParts => GetPartsOfType<SlidePart>();
 
-    /// <summary>
-    /// Gets the WorksheetParts of the DiagramDataPart
-    /// </summary>
     public IEnumerable<WorksheetPart> WorksheetParts => GetPartsOfType<WorksheetPart>();
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -106,5 +73,4 @@ public partial class DiagramDataPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

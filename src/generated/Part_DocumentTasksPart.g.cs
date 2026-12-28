@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the DocumentTasksPart
-/// </summary>
 public partial class DocumentTasksPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,37 +20,17 @@ public partial class DocumentTasksPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2019/05/relationships/documenttasks";
     private OfficeOpenXml.Office2021.DocumentTasks.Tasks? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the DocumentTasksPart OpenXmlType
-    /// </summary>
-    internal DocumentTasksPart()
-    {
-    }
+    internal DocumentTasksPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2021.DocumentTasks.Tasks;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2021.DocumentTasks.Tasks; }
 
     internal override OpenXmlPartRootElement? PartRootElement => Tasks;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2021.DocumentTasks.Tasks? Tasks
     {
         get
@@ -77,14 +54,12 @@ public partial class DocumentTasksPart : OpenXmlPart,
     {
         return version.AtLeast(FileFormatVersions.Office2021);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "tasks";
     }
-
 }

@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the SpreadsheetDocument
-/// </summary>
 public partial class SpreadsheetDocument : OpenXmlPackage,
     ISupportedRelationship<ThumbnailPart>,
     ISupportedRelationship<WorkbookPart>
@@ -39,5 +36,4 @@ public partial class SpreadsheetDocument : OpenXmlPackage,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

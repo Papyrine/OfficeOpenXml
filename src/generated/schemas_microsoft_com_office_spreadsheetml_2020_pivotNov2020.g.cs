@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,21 +16,23 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2021.Excel.Pivot;
 
+file static class Ns
+{
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
+    public const string xxpim = "http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxpim:implicitMeasureSupport.</para>
+/// <para>The xxpim:implicitMeasureSupport element.</para>
 /// </summary>
 public partial class Xsdboolean : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "implicitMeasureSupport"), new("http://www.w3.org/2001/XMLSchema", "boolean"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxpim, "implicitMeasureSupport"), new(Ns.xsd, "boolean"));
 
-    public Xsdboolean()
-    {
-    }
+    public Xsdboolean() { }
 
-    public Xsdboolean(string text) : base(text)
-    {
-    }
+    public Xsdboolean(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -43,70 +47,53 @@ public partial class Xsdboolean : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Office2021;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Xsdboolean>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxpim:ignorableAfterVersion.</para>
+/// <para>The xxpim:ignorableAfterVersion element.</para>
 /// </summary>
 public partial class Ignorable : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "ignorableAfterVersion"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "CT_Ignorable"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxpim, "ignorableAfterVersion"), new(Ns.xxpim, "CT_Ignorable"));
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public ByteValue? Version
-    {
-        get => GetAttribute<ByteValue>();
-        set => SetAttribute(value);
-    }
+    public ByteValue? Version { get => GetAttribute<ByteValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddElement<Ignorable>()
-            .AddAttribute("version", _ => _.Version, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<ByteValue>("version", nameof(Version), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Ignorable>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxpim:dataFieldFutureData.</para>
+/// <para>The xxpim:dataFieldFutureData element.</para>
 /// </summary>
 public partial class DataFieldFutureData : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "dataFieldFutureData"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "CT_DataFieldFutureData"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxpim, "dataFieldFutureData"), new(Ns.xxpim, "CT_DataFieldFutureData"));
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public ByteValue? Version
-    {
-        get => GetAttribute<ByteValue>();
-        set => SetAttribute(value);
-    }
+    public ByteValue? Version { get => GetAttribute<ByteValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public UInt32Value? SourceField
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? SourceField { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddElement<DataFieldFutureData>()
-            .AddAttribute("version", _ => _.Version, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("sourceField", _ => _.SourceField, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<ByteValue>("version", nameof(Version), RequiredValidator.Instance);
+        builder.AddAttribute<UInt32Value>("sourceField", nameof(SourceField), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataFieldFutureData>(deep);
 }

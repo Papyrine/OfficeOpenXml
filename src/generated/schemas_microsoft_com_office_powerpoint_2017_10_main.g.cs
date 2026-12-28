@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,30 +16,29 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Presentation;
 
+file static class Ns
+{
+    public const string p1710 = "http://schemas.microsoft.com/office/powerpoint/2017/10/main";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p1710:readonlyRecommended.</para>
+/// <para>The p1710:readonlyRecommended element.</para>
 /// </summary>
 public partial class ReadonlyRecommended : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2017/10/main", "readonlyRecommended"), new("http://schemas.microsoft.com/office/powerpoint/2017/10/main", "CT_ReadonlyRecommended"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p1710, "readonlyRecommended"), new(Ns.p1710, "CT_ReadonlyRecommended"));
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public BooleanValue? Val
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddElement<ReadonlyRecommended>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<BooleanValue>("val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ReadonlyRecommended>(deep);
 }

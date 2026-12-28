@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,105 +16,88 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2016.Drawing;
 
+file static class Ns
+{
+    public const string a16 = "http://schemas.microsoft.com/office/drawing/2014/main";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a16:creationId.</para>
+/// <para>The a16:creationId element.</para>
 /// </summary>
 public partial class CreationId : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/main", "creationId"), new("http://schemas.microsoft.com/office/drawing/2014/main", "CT_CreationId"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a16, "creationId"), new(Ns.a16, "CT_CreationId"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<CreationId>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CreationId>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a16:predDERef.</para>
+/// <para>The a16:predDERef element.</para>
 /// </summary>
 public partial class PredecessorDrawingElementReference : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/main", "predDERef"), new("http://schemas.microsoft.com/office/drawing/2014/main", "CT_PredecessorDrawingElementReference"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a16, "predDERef"), new(Ns.a16, "CT_PredecessorDrawingElementReference"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? Pred
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Pred { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<PredecessorDrawingElementReference>()
-            .AddAttribute("pred", _ => _.Pred, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
+        builder.AddAttribute<StringValue>("pred", nameof(Pred), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PredecessorDrawingElementReference>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a16:cxnDERefs.</para>
+/// <para>The a16:cxnDERefs element.</para>
 /// </summary>
 public partial class ConnectableReferences : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/main", "cxnDERefs"), new("http://schemas.microsoft.com/office/drawing/2014/main", "CT_ConnectableReferences"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a16, "cxnDERefs"), new(Ns.a16, "CT_ConnectableReferences"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? St
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? St { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public StringValue? End
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? End { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2016;
-        builder.AddElement<ConnectableReferences>()
-            .AddAttribute("st", _ => _.St, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("end", _ => _.End, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
+        builder.AddAttribute<StringValue>("st", nameof(St), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<StringValue>("end", nameof(End), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ConnectableReferences>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a16:rowId.</para>
+/// <para>The a16:rowId element.</para>
 /// </summary>
 public partial class RowIdIdentifier : OpenXmlIdentifierElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/main", "rowId"), new("http://schemas.microsoft.com/office/drawing/2014/main", "CT_Identifier"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a16, "rowId"), new(Ns.a16, "CT_Identifier"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -121,17 +106,16 @@ public partial class RowIdIdentifier : OpenXmlIdentifierElement
         builder.Availability = FileFormatVersions.Office2016;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RowIdIdentifier>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2016 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is a16:colId.</para>
+/// <para>The a16:colId element.</para>
 /// </summary>
 public partial class ColIdIdentifier : OpenXmlIdentifierElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2014/main", "colId"), new("http://schemas.microsoft.com/office/drawing/2014/main", "CT_Identifier"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a16, "colId"), new(Ns.a16, "CT_Identifier"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -140,26 +124,20 @@ public partial class ColIdIdentifier : OpenXmlIdentifierElement
         builder.Availability = FileFormatVersions.Office2016;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColIdIdentifier>(deep);
 }
 
 /// <summary>This class is available in Office 2016 and above.</summary>
 public abstract partial class OpenXmlIdentifierElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2014/main", "CT_Identifier"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.a16, "CT_Identifier"));
 
     /// <summary>Only available in Office 2016 and later</summary>
-    public UInt32Value? Val
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Val { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<OpenXmlIdentifierElement>()
-            .AddAttribute("val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<UInt32Value>("val", nameof(Val), RequiredValidator.Instance);
     }
 }

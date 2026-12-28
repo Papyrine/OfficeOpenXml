@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the RibbonAndBackstageCustomizationsPart
-/// </summary>
 public partial class RibbonAndBackstageCustomizationsPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<ImagePart>
@@ -24,19 +21,11 @@ public partial class RibbonAndBackstageCustomizationsPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2007/relationships/ui/extensibility";
     private OfficeOpenXml.Office2010.CustomUI.CustomUI? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the RibbonAndBackstageCustomizationsPart OpenXmlType
-    /// </summary>
-    internal RibbonAndBackstageCustomizationsPart()
-    {
-    }
+    internal RibbonAndBackstageCustomizationsPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2010.CustomUI.CustomUI? CustomUI
     {
         get
@@ -56,37 +45,21 @@ public partial class RibbonAndBackstageCustomizationsPart : OpenXmlPart,
         }
     }
 
-    /// <summary>
-    /// Gets the ImageParts of the RibbonAndBackstageCustomizationsPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2010.CustomUI.CustomUI;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2010.CustomUI.CustomUI; }
 
     internal override OpenXmlPartRootElement? PartRootElement => CustomUI;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
     internal override bool IsInVersion(FileFormatVersions version)
     {
         return version.AtLeast(FileFormatVersions.Office2010);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -99,5 +72,4 @@ public partial class RibbonAndBackstageCustomizationsPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

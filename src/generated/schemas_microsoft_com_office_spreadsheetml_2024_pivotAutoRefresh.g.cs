@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,21 +16,23 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotAutoRefresh;
 
+file static class Ns
+{
+    public const string xlpar = "http://schemas.microsoft.com/office/spreadsheetml/2024/pivotAutoRefresh";
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlpar:autoRefresh.</para>
+/// <para>The xlpar:autoRefresh element.</para>
 /// </summary>
 public partial class Xsdboolean : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2024/pivotAutoRefresh", "autoRefresh"), new("http://www.w3.org/2001/XMLSchema", "boolean"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlpar, "autoRefresh"), new(Ns.xsd, "boolean"));
 
-    public Xsdboolean()
-    {
-    }
+    public Xsdboolean() { }
 
-    public Xsdboolean(string text) : base(text)
-    {
-    }
+    public Xsdboolean(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -43,6 +47,5 @@ public partial class Xsdboolean : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Microsoft365;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Xsdboolean>(deep);
 }

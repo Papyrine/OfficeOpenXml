@@ -14,26 +14,16 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the ImagePart
-/// </summary>
 public partial class ImagePart : OpenXmlPart
 {
     internal const string RelationshipTypeConstant = "http://sample.org/relationships/image";
 
-    /// <summary>
-    /// Creates an instance of the ImagePart OpenXmlType
-    /// </summary>
-    internal ImagePart()
-    {
-    }
+    internal ImagePart() { }
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -46,5 +36,4 @@ public partial class ImagePart : OpenXmlPart
             _ => "media",
         };
     }
-
 }

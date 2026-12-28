@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,7 +16,12 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2010.Ink;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is msink:context.</summary>
+file static class Ns
+{
+    public const string msink = "http://schemas.microsoft.com/ink/2010/main";
+}
+
+/// <summary>The msink:context element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -25,149 +32,57 @@ namespace OfficeOpenXml.Office2010.Ink;
 /// </remarks>
 public partial class ContextNode : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/ink/2010/main", "context"), new("http://schemas.microsoft.com/ink/2010/main", "CT_CtxNode"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.msink, "context"), new(Ns.msink, "CT_CtxNode"));
 
-    public ContextNode()
-    {
-    }
+    public ContextNode() { }
 
-    public ContextNode(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ContextNode(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ContextNode(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ContextNode(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ContextNode(string outerXml) : base(outerXml)
-    {
-    }
+    public ContextNode(string outerXml) : base(outerXml) { }
 
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Type
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Type { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public ListValue<StringValue>? RotatedBoundingBox
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? RotatedBoundingBox { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
-    public Int32Value? AlignmentLevel
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? AlignmentLevel { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    public Int32Value? ContentType
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? ContentType { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    public StringValue? Ascender
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Ascender { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Descender
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Descender { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Baseline
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Baseline { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? Midline
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Midline { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? CustomRecognizerId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? CustomRecognizerId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? MathML
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MathML { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? MathStruct
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MathStruct { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? MathSymbol
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MathSymbol { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? BeginModifierType
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? BeginModifierType { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? EndModifierType
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? EndModifierType { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public Int32Value? RotationAngle
-    {
-        get => GetAttribute<Int32Value>();
-        set => SetAttribute(value);
-    }
+    public Int32Value? RotationAngle { get => GetAttribute<Int32Value>(); set => SetAttribute(value); }
 
-    public ListValue<StringValue>? HotPoints
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? HotPoints { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
-    public StringValue? Centroid
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Centroid { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? SemanticType
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? SemanticType { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public StringValue? ShapeName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ShapeName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    public ListValue<StringValue>? ShapeGeometry
-    {
-        get => GetAttribute<ListValue<StringValue>>();
-        set => SetAttribute(value);
-    }
+    public ListValue<StringValue>? ShapeGeometry { get => GetAttribute<ListValue<StringValue>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -176,123 +91,109 @@ public partial class ContextNode : OpenXmlCompositeElement
         builder.AddChild(SourceLink.ElementType, static () => new SourceLink());
         builder.AddChild(DestinationLink.ElementType, static () => new DestinationLink());
         builder.AddChild(ContextNodeProperty.ElementType, static () => new ContextNodeProperty());
-        builder.AddElement<ContextNode>()
-            .AddAttribute("id", _ => _.Id, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("type", _ => _.Type, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<EnumValue<KnownContextNodeTypeValues>>(EnumValidator.Instance);
-                    union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                });
-            })
-            .AddAttribute("rotatedBoundingBox", _ => _.RotatedBoundingBox, _ => _.AddValidator(new StringValidator() { Pattern = ("-?[0-9]+,-?[0-9]+") }))
-            .AddAttribute("alignmentLevel", _ => _.AlignmentLevel)
-            .AddAttribute("contentType", _ => _.ContentType)
-            .AddAttribute("ascender", _ => _.Ascender, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<ListValue<StringValue>>(NumberValidator.Instance);
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                });
-            })
-            .AddAttribute("descender", _ => _.Descender, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<ListValue<StringValue>>(NumberValidator.Instance);
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                });
-            })
-            .AddAttribute("baseline", _ => _.Baseline, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<ListValue<StringValue>>(NumberValidator.Instance);
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                });
-            })
-            .AddAttribute("midline", _ => _.Midline, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<ListValue<StringValue>>(NumberValidator.Instance);
-                    union.AddValidator<Int32Value>(NumberValidator.Instance);
-                });
-            })
-            .AddAttribute("customRecognizerId", _ => _.CustomRecognizerId, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }))
-            .AddAttribute("mathML", _ => _.MathML)
-            .AddAttribute("mathStruct", _ => _.MathStruct)
-            .AddAttribute("mathSymbol", _ => _.MathSymbol)
-            .AddAttribute("beginModifierType", _ => _.BeginModifierType)
-            .AddAttribute("endModifierType", _ => _.EndModifierType)
-            .AddAttribute("rotationAngle", _ => _.RotationAngle)
-            .AddAttribute("hotPoints", _ => _.HotPoints, _ => _.AddValidator(new StringValidator() { Pattern = ("-?[0-9]+,-?[0-9]+") }))
-            .AddAttribute("centroid", _ => _.Centroid, _ => _.AddValidator(new StringValidator() { Pattern = ("-?[0-9]+,-?[0-9]+") }))
-            .AddAttribute("semanticType", _ => _.SemanticType, _ =>
-            {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator<EnumValue<KnownSemanticTypeValues>>(EnumValidator.Instance);
-                    union.AddValidator<UInt32Value>(NumberValidator.Instance);
-                });
-            })
-            .AddAttribute("shapeName", _ => _.ShapeName)
-            .AddAttribute("shapeGeometry", _ => _.ShapeGeometry, _ => _.AddValidator(new StringValidator() { Pattern = ("-?[0-9]+,-?[0-9]+") }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<StringValue>("id", nameof(Id), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<StringValue>("type", nameof(Type), _ =>
         {
-            new ElementParticle(ContextNodeProperty.ElementType, 0, 0),
-            new ElementParticle(SourceLink.ElementType, 0, 0),
-            new ElementParticle(DestinationLink.ElementType, 0, 0)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddUnion(union =>
+            {
+                union.AddValidator<EnumValue<KnownContextNodeTypeValues>>(EnumValidator.Instance);
+                union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+            });
+        });
+        builder.AddAttribute<ListValue<StringValue>>("rotatedBoundingBox", nameof(RotatedBoundingBox), new StringValidator() { Pattern = ("-?[0-9]+,-?[0-9]+") });
+        builder.AddAttribute<Int32Value>("alignmentLevel", nameof(AlignmentLevel));
+        builder.AddAttribute<Int32Value>("contentType", nameof(ContentType));
+        builder.AddAttribute<StringValue>("ascender", nameof(Ascender), _ =>
+        {
+            _.AddUnion(union =>
+            {
+                union.AddValidator<ListValue<StringValue>>(NumberValidator.Instance);
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+            });
+        });
+        builder.AddAttribute<StringValue>("descender", nameof(Descender), _ =>
+        {
+            _.AddUnion(union =>
+            {
+                union.AddValidator<ListValue<StringValue>>(NumberValidator.Instance);
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+            });
+        });
+        builder.AddAttribute<StringValue>("baseline", nameof(Baseline), _ =>
+        {
+            _.AddUnion(union =>
+            {
+                union.AddValidator<ListValue<StringValue>>(NumberValidator.Instance);
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+            });
+        });
+        builder.AddAttribute<StringValue>("midline", nameof(Midline), _ =>
+        {
+            _.AddUnion(union =>
+            {
+                union.AddValidator<ListValue<StringValue>>(NumberValidator.Instance);
+                union.AddValidator<Int32Value>(NumberValidator.Instance);
+            });
+        });
+        builder.AddAttribute<StringValue>("customRecognizerId", nameof(CustomRecognizerId), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        builder.AddAttribute<StringValue>("mathML", nameof(MathML));
+        builder.AddAttribute<StringValue>("mathStruct", nameof(MathStruct));
+        builder.AddAttribute<StringValue>("mathSymbol", nameof(MathSymbol));
+        builder.AddAttribute<StringValue>("beginModifierType", nameof(BeginModifierType));
+        builder.AddAttribute<StringValue>("endModifierType", nameof(EndModifierType));
+        builder.AddAttribute<Int32Value>("rotationAngle", nameof(RotationAngle));
+        builder.AddAttribute<ListValue<StringValue>>("hotPoints", nameof(HotPoints), new StringValidator() { Pattern = ("-?[0-9]+,-?[0-9]+") });
+        builder.AddAttribute<StringValue>("centroid", nameof(Centroid), new StringValidator() { Pattern = ("-?[0-9]+,-?[0-9]+") });
+        builder.AddAttribute<StringValue>("semanticType", nameof(SemanticType), _ =>
+        {
+            _.AddUnion(union =>
+            {
+                union.AddValidator<EnumValue<KnownSemanticTypeValues>>(EnumValidator.Instance);
+                union.AddValidator<UInt32Value>(NumberValidator.Instance);
+            });
+        });
+        builder.AddAttribute<StringValue>("shapeName", nameof(ShapeName));
+        builder.AddAttribute<ListValue<StringValue>>("shapeGeometry", nameof(ShapeGeometry), new StringValidator() { Pattern = ("-?[0-9]+,-?[0-9]+") });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ContextNodeProperty.ElementType, 0, 0),
+            Particle.Element(SourceLink.ElementType, 0, 0),
+            Particle.Element(DestinationLink.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContextNode>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is msink:property.</summary>
+/// <summary>The msink:property element.</summary>
 public partial class ContextNodeProperty : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/ink/2010/main", "property"), new("http://schemas.microsoft.com/ink/2010/main", "CT_Property"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.msink, "property"), new(Ns.msink, "CT_Property"));
 
-    public ContextNodeProperty()
-    {
-    }
+    public ContextNodeProperty() { }
 
-    public ContextNodeProperty(string text) : base(text)
-    {
-    }
+    public ContextNodeProperty(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
         return new HexBinaryValue { InnerText = text };
     }
 
-    public StringValue? Type
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Type { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<ContextNodeProperty>()
-            .AddAttribute("type", _ => _.Type, _ => _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") }));
+        builder.AddAttribute<StringValue>("type", nameof(Type), new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ContextNodeProperty>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is msink:sourceLink.</summary>
+/// <summary>The msink:sourceLink element.</summary>
 public partial class SourceLink : ContextLinkType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/ink/2010/main", "sourceLink"), new("http://schemas.microsoft.com/ink/2010/main", "CT_CtxLink"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.msink, "sourceLink"), new(Ns.msink, "CT_CtxLink"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -300,14 +201,13 @@ public partial class SourceLink : ContextLinkType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SourceLink>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is msink:destinationLink.</summary>
+/// <summary>The msink:destinationLink element.</summary>
 public partial class DestinationLink : ContextLinkType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/ink/2010/main", "destinationLink"), new("http://schemas.microsoft.com/ink/2010/main", "CT_CtxLink"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.msink, "destinationLink"), new(Ns.msink, "CT_CtxLink"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -315,40 +215,30 @@ public partial class DestinationLink : ContextLinkType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DestinationLink>(deep);
 }
 
 public abstract partial class ContextLinkType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/ink/2010/main", "CT_CtxLink"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.msink, "CT_CtxLink"));
 
-    public EnumValue<LinkDirectionValues>? Direction
-    {
-        get => GetAttribute<EnumValue<LinkDirectionValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<LinkDirectionValues>? Direction { get => GetAttribute<EnumValue<LinkDirectionValues>>(); set => SetAttribute(value); }
 
     /// <summary>Represents ref in the schema</summary>
-    public StringValue? Reference
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Reference { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<ContextLinkType>()
-            .AddAttribute("direction", _ => _.Direction)
-            .AddAttribute("ref", _ => _.Reference, _ =>
+        builder.AddAttribute<EnumValue<LinkDirectionValues>>("direction", nameof(Direction));
+        builder.AddAttribute<StringValue>("ref", nameof(Reference), _ =>
+        {
+            _.AddUnion(union =>
             {
-                _.AddUnion(union =>
-                {
-                    union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-                    union.AddValidator<UInt32Value>(NumberValidator.Instance);
-                });
+                union.AddValidator(new StringValidator() { Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+                union.AddValidator<UInt32Value>(NumberValidator.Instance);
             });
+        });
     }
 }
 
@@ -357,33 +247,7 @@ public readonly record struct KnownContextNodeTypeValues : IEnumValue, IEnumValu
     private readonly string? _value;
     public KnownContextNodeTypeValues(string value) => _value = value;
     KnownContextNodeTypeValues IEnumValueFactory<KnownContextNodeTypeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "root" => true,
-        "unclassifiedInk" => true,
-        "writingRegion" => true,
-        "analysisHint" => true,
-        "object" => true,
-        "inkDrawing" => true,
-        "image" => true,
-        "paragraph" => true,
-        "line" => true,
-        "inkBullet" => true,
-        "inkWord" => true,
-        "textWord" => true,
-        "customRecognizer" => true,
-        "mathRegion" => true,
-        "mathEquation" => true,
-        "mathStruct" => true,
-        "mathSymbol" => true,
-        "mathIdentifier" => true,
-        "mathOperator" => true,
-        "mathNumber" => true,
-        "nonInkDrawing" => true,
-        "groupNode" => true,
-        "mixedDrawing" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "root" or "unclassifiedInk" or "writingRegion" or "analysisHint" or "object" or "inkDrawing" or "image" or "paragraph" or "line" or "inkBullet" or "inkWord" or "textWord" or "customRecognizer" or "mathRegion" or "mathEquation" or "mathStruct" or "mathSymbol" or "mathIdentifier" or "mathOperator" or "mathNumber" or "nonInkDrawing" or "groupNode" or "mixedDrawing";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "root";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -410,7 +274,6 @@ public readonly record struct KnownContextNodeTypeValues : IEnumValue, IEnumValu
     public static KnownContextNodeTypeValues NonInkDrawing => new("nonInkDrawing");
     public static KnownContextNodeTypeValues GroupNode => new("groupNode");
     public static KnownContextNodeTypeValues MixedDrawing => new("mixedDrawing");
-
 }
 
 public readonly record struct LinkDirectionValues : IEnumValue, IEnumValueFactory<LinkDirectionValues>
@@ -418,20 +281,13 @@ public readonly record struct LinkDirectionValues : IEnumValue, IEnumValueFactor
     private readonly string? _value;
     public LinkDirectionValues(string value) => _value = value;
     LinkDirectionValues IEnumValueFactory<LinkDirectionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "to" => true,
-        "from" => true,
-        "with" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "to" or "from" or "with";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "to";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static LinkDirectionValues To => new("to");
     public static LinkDirectionValues From => new("from");
     public static LinkDirectionValues With => new("with");
-
 }
 
 public readonly record struct KnownSemanticTypeValues : IEnumValue, IEnumValueFactory<KnownSemanticTypeValues>
@@ -439,21 +295,7 @@ public readonly record struct KnownSemanticTypeValues : IEnumValue, IEnumValueFa
     private readonly string? _value;
     public KnownSemanticTypeValues(string value) => _value = value;
     KnownSemanticTypeValues IEnumValueFactory<KnownSemanticTypeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "none" => true,
-        "underline" => true,
-        "strikethrough" => true,
-        "highlight" => true,
-        "scratchOut" => true,
-        "verticalRange" => true,
-        "callout" => true,
-        "enclosure" => true,
-        "comment" => true,
-        "container" => true,
-        "connector" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "none" or "underline" or "strikethrough" or "highlight" or "scratchOut" or "verticalRange" or "callout" or "enclosure" or "comment" or "container" or "connector";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "none";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -468,5 +310,4 @@ public readonly record struct KnownSemanticTypeValues : IEnumValue, IEnumValueFa
     public static KnownSemanticTypeValues Comment => new("comment");
     public static KnownSemanticTypeValues Container => new("container");
     public static KnownSemanticTypeValues Connector => new("connector");
-
 }

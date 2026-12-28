@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the DiagramColorsPart
-/// </summary>
 public partial class DiagramColorsPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,16 +20,9 @@ public partial class DiagramColorsPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/diagramColors";
     private OfficeOpenXml.Drawing.Diagrams.ColorsDefinition? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the DiagramColorsPart OpenXmlType
-    /// </summary>
-    internal DiagramColorsPart()
-    {
-    }
+    internal DiagramColorsPart() { }
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Drawing.Diagrams.ColorsDefinition? ColorsDefinition
     {
         get
@@ -52,35 +42,20 @@ public partial class DiagramColorsPart : OpenXmlPart,
         }
     }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Drawing.Diagrams.ColorsDefinition;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Drawing.Diagrams.ColorsDefinition; }
 
     internal override OpenXmlPartRootElement? PartRootElement => ColorsDefinition;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "colors";
         string ITargetFeature.Path => "../graphics";
     }
-
 }

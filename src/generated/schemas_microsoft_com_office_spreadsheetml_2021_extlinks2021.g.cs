@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,50 +16,39 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2021.ExtLinks2021;
 
+file static class Ns
+{
+    public const string xxl21 = "http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxl21:alternateUrls.</para>
+/// <para>The xxl21:alternateUrls element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.SpreadSheetML.Y2021.ExtLinks2021.AbsoluteUrlAlternateUrl" /> <c>&lt;xxl21:absoluteUrl></c></item>
-///   <item><see cref="OfficeOpenXml.Office.SpreadSheetML.Y2021.ExtLinks2021.RelativeUrlAlternateUrl" /> <c>&lt;xxl21:relativeUrl></c></item>
+///   <item><see cref="Office.SpreadSheetML.Y2021.ExtLinks2021.AbsoluteUrlAlternateUrl" /> <c>&lt;xxl21:absoluteUrl></c></item>
+///   <item><see cref="Office.SpreadSheetML.Y2021.ExtLinks2021.RelativeUrlAlternateUrl" /> <c>&lt;xxl21:relativeUrl></c></item>
 /// </list>
 /// </remarks>
 public partial class ExternalBookAlternateUrls : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021", "alternateUrls"), new("http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021", "CT_ExternalBookAlternateUrls"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxl21, "alternateUrls"), new(Ns.xxl21, "CT_ExternalBookAlternateUrls"));
 
-    public ExternalBookAlternateUrls()
-    {
-    }
+    public ExternalBookAlternateUrls() { }
 
-    public ExternalBookAlternateUrls(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ExternalBookAlternateUrls(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ExternalBookAlternateUrls(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ExternalBookAlternateUrls(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ExternalBookAlternateUrls(string outerXml) : base(outerXml)
-    {
-    }
+    public ExternalBookAlternateUrls(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public StringValue? DriveId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? DriveId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public StringValue? ItemId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? ItemId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -66,41 +57,29 @@ public partial class ExternalBookAlternateUrls : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(AbsoluteUrlAlternateUrl.ElementType, static () => new AbsoluteUrlAlternateUrl());
         builder.AddChild(RelativeUrlAlternateUrl.ElementType, static () => new RelativeUrlAlternateUrl());
-        builder.AddElement<ExternalBookAlternateUrls>()
-            .AddAttribute("driveId", _ => _.DriveId)
-            .AddAttribute("itemId", _ => _.ItemId);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(AbsoluteUrlAlternateUrl.ElementType, 0, 1, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(RelativeUrlAlternateUrl.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
-        };
+        builder.AddAttribute<StringValue>("driveId", nameof(DriveId));
+        builder.AddAttribute<StringValue>("itemId", nameof(ItemId));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(AbsoluteUrlAlternateUrl.ElementType, 0, 1, version: FileFormatVersions.Microsoft365),
+            Particle.Element(RelativeUrlAlternateUrl.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)]);
     }
 
-    /// <summary>Represents xxl21:absoluteUrl. xmlns:xxl21 = http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021</summary>
-    public AbsoluteUrlAlternateUrl? AbsoluteUrlAlternateUrl
-    {
-        get => GetElement(AbsoluteUrlAlternateUrl.ElementType) as AbsoluteUrlAlternateUrl;
-        set => SetElement(value, AbsoluteUrlAlternateUrl.ElementType);
-    }
+    /// <summary>Represents xxl21:absoluteUrl</summary>
+    public AbsoluteUrlAlternateUrl? AbsoluteUrlAlternateUrl { get => GetElement(AbsoluteUrlAlternateUrl.ElementType) as AbsoluteUrlAlternateUrl; set => SetElement(value, AbsoluteUrlAlternateUrl.ElementType); }
 
-    /// <summary>Represents xxl21:relativeUrl. xmlns:xxl21 = http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021</summary>
-    public RelativeUrlAlternateUrl? RelativeUrlAlternateUrl
-    {
-        get => GetElement(RelativeUrlAlternateUrl.ElementType) as RelativeUrlAlternateUrl;
-        set => SetElement(value, RelativeUrlAlternateUrl.ElementType);
-    }
+    /// <summary>Represents xxl21:relativeUrl</summary>
+    public RelativeUrlAlternateUrl? RelativeUrlAlternateUrl { get => GetElement(RelativeUrlAlternateUrl.ElementType) as RelativeUrlAlternateUrl; set => SetElement(value, RelativeUrlAlternateUrl.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExternalBookAlternateUrls>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxl21:absoluteUrl.</para>
+/// <para>The xxl21:absoluteUrl element.</para>
 /// </summary>
 public partial class AbsoluteUrlAlternateUrl : OpenXmlAlternateUrlElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021", "absoluteUrl"), new("http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021", "CT_AlternateUrl"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxl21, "absoluteUrl"), new(Ns.xxl21, "CT_AlternateUrl"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -109,17 +88,16 @@ public partial class AbsoluteUrlAlternateUrl : OpenXmlAlternateUrlElement
         builder.Availability = FileFormatVersions.Microsoft365;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AbsoluteUrlAlternateUrl>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxl21:relativeUrl.</para>
+/// <para>The xxl21:relativeUrl element.</para>
 /// </summary>
 public partial class RelativeUrlAlternateUrl : OpenXmlAlternateUrlElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021", "relativeUrl"), new("http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021", "CT_AlternateUrl"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxl21, "relativeUrl"), new(Ns.xxl21, "CT_AlternateUrl"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -128,26 +106,20 @@ public partial class RelativeUrlAlternateUrl : OpenXmlAlternateUrlElement
         builder.Availability = FileFormatVersions.Microsoft365;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RelativeUrlAlternateUrl>(deep);
 }
 
 /// <summary>This class is available in Microsoft365 and above.</summary>
 public abstract partial class OpenXmlAlternateUrlElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/spreadsheetml/2021/extlinks2021", "CT_AlternateUrl"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.xxl21, "CT_AlternateUrl"));
 
-    /// <summary>Only available in Microsoft365 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Microsoft365 and later. Represents r:id in the schema</summary>
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<OpenXmlAlternateUrlElement>()
-            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("r:id", nameof(Id), RequiredValidator.Instance);
     }
 }

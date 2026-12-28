@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the LabelInfoPart
-/// </summary>
 public partial class LabelInfoPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,16 +20,9 @@ public partial class LabelInfoPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2020/02/relationships/classificationlabels";
     private OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationLabelList? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the LabelInfoPart OpenXmlType
-    /// </summary>
-    internal LabelInfoPart()
-    {
-    }
+    internal LabelInfoPart() { }
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationLabelList? ClassificationLabelList
     {
         get
@@ -52,40 +42,25 @@ public partial class LabelInfoPart : OpenXmlPart,
         }
     }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationLabelList;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2021.MipLabelMetaData.ClassificationLabelList; }
 
     internal override OpenXmlPartRootElement? PartRootElement => ClassificationLabelList;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
     internal override bool IsInVersion(FileFormatVersions version)
     {
         return version.AtLeast(FileFormatVersions.Office2021);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "LabelInfo";
         string ITargetFeature.Path => "docMetadata";
     }
-
 }

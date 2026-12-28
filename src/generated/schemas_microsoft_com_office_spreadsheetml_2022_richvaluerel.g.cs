@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
@@ -15,9 +17,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.Y2022.RichValueRel;
 
+file static class Ns
+{
+    public const string x = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    public const string xlrvrel = "http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlrvrel:richValueRels.</para>
+/// <para>The xlrvrel:richValueRels element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -28,23 +36,15 @@ namespace OfficeOpenXml.Office.Y2022.RichValueRel;
 /// </remarks>
 public partial class RichValueRels : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "richValueRels"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "CT_RichValueRels"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlrvrel, "richValueRels"), new(Ns.xlrvrel, "CT_RichValueRels"));
 
-    public RichValueRels()
-    {
-    }
+    public RichValueRels() { }
 
-    public RichValueRels(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public RichValueRels(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public RichValueRels(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public RichValueRels(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public RichValueRels(string outerXml) : base(outerXml)
-    {
-    }
+    public RichValueRels(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -53,74 +53,57 @@ public partial class RichValueRels : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddChild(RichValueRelRelationship.ElementType, static () => new RichValueRelRelationship());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RichValueRelRelationship.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RichValueRelRelationship.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RichValueRels>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlrvrel:rel.</para>
+/// <para>The xlrvrel:rel element.</para>
 /// </summary>
 public partial class RichValueRelRelationship : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "rel"), new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "CT_RichValueRelRelationship"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlrvrel, "rel"), new(Ns.xlrvrel, "CT_RichValueRelRelationship"));
 
-    /// <summary>Only available in Microsoft365 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Microsoft365 and later. Represents r:id in the schema</summary>
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddElement<RichValueRelRelationship>()
-            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("r:id", nameof(Id), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RichValueRelRelationship>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlrvrel:extLst.</para>
+/// <para>The xlrvrel:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
+///   <item><see cref="Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2022/richvaluerel", "extLst"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlrvrel, "extLst"), new(Ns.x, "CT_ExtensionList"));
 
-    public ExtensionList()
-    {
-    }
+    public ExtensionList() { }
 
-    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public ExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -128,18 +111,11 @@ public partial class ExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
         builder.AddChild(OfficeOpenXml.Spreadsheet.Extension.ElementType, static () => new OfficeOpenXml.Spreadsheet.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionList>(deep);
 }

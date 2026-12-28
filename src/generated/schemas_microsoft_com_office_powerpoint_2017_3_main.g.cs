@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,42 +16,35 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Presentation;
 
+file static class Ns
+{
+    public const string p173 = "http://schemas.microsoft.com/office/powerpoint/2017/3/main";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p173:tracksInfo.</para>
+/// <para>The p173:tracksInfo element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2019.Presentation.TrackList" /> <c>&lt;p173:trackLst></c></item>
+///   <item><see cref="Office2019.Presentation.TrackList" /> <c>&lt;p173:trackLst></c></item>
 /// </list>
 /// </remarks>
 public partial class TracksInfo : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "tracksInfo"), new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "CT_TracksInfo"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p173, "tracksInfo"), new(Ns.p173, "CT_TracksInfo"));
 
-    public TracksInfo()
-    {
-    }
+    public TracksInfo() { }
 
-    public TracksInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TracksInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TracksInfo(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TracksInfo(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TracksInfo(string outerXml) : base(outerXml)
-    {
-    }
+    public TracksInfo(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public EnumValue<DisplayLocation>? DisplayLoc
-    {
-        get => GetAttribute<EnumValue<DisplayLocation>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<DisplayLocation>? DisplayLoc { get => GetAttribute<EnumValue<DisplayLocation>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -57,92 +52,62 @@ public partial class TracksInfo : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(TrackList.ElementType, static () => new TrackList());
-        builder.AddElement<TracksInfo>()
-            .AddAttribute("displayLoc", _ => _.DisplayLoc, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(TrackList.ElementType, 0, 1, version: FileFormatVersions.Office2019)
-        };
+        builder.AddAttribute<EnumValue<DisplayLocation>>("displayLoc", nameof(DisplayLoc), RequiredValidator.Instance);
+        builder.Particle = Particle.Sequence([
+            Particle.Element(TrackList.ElementType, 0, 1, version: FileFormatVersions.Office2019)]);
     }
 
-    /// <summary>Represents p173:trackLst. xmlns:p173 = http://schemas.microsoft.com/office/powerpoint/2017/3/main</summary>
-    public TrackList? TrackList
-    {
-        get => GetElement(TrackList.ElementType) as TrackList;
-        set => SetElement(value, TrackList.ElementType);
-    }
+    /// <summary>Represents p173:trackLst</summary>
+    public TrackList? TrackList { get => GetElement(TrackList.ElementType) as TrackList; set => SetElement(value, TrackList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TracksInfo>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p173:track.</para>
+/// <para>The p173:track element.</para>
 /// </summary>
 public partial class Track : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "track"), new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "CT_Track"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p173, "track"), new(Ns.p173, "CT_Track"));
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? Label
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Label { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public StringValue? Lang
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Lang { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Embedded Picture Reference. Represents r:embed in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Embed
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Embedded Picture Reference. Represents r:embed in the schema</summary>
+    public StringValue? Embed { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Linked Picture Reference. Represents r:link in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Link
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Linked Picture Reference. Represents r:link in the schema</summary>
+    public StringValue? Link { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddElement<Track>()
-            .AddAttribute("id", _ => _.Id, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
-            })
-            .AddAttribute("label", _ => _.Label, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("lang", _ => _.Lang)
-            .AddAttribute("r:embed", _ => _.Embed)
-            .AddAttribute("r:link", _ => _.Link);
+        builder.AddAttribute<StringValue>("id", nameof(Id), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true), Pattern = ("\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}") });
+        });
+        builder.AddAttribute<StringValue>("label", nameof(Label), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("lang", nameof(Lang));
+        builder.AddAttribute<StringValue>("r:embed", nameof(Embed));
+        builder.AddAttribute<StringValue>("r:link", nameof(Link));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Track>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is p173:trackLst.</para>
+/// <para>The p173:trackLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -152,23 +117,15 @@ public partial class Track : OpenXmlLeafElement
 /// </remarks>
 public partial class TrackList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "trackLst"), new("http://schemas.microsoft.com/office/powerpoint/2017/3/main", "CT_TrackList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p173, "trackLst"), new(Ns.p173, "CT_TrackList"));
 
-    public TrackList()
-    {
-    }
+    public TrackList() { }
 
-    public TrackList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TrackList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TrackList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TrackList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TrackList(string outerXml) : base(outerXml)
-    {
-    }
+    public TrackList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -176,13 +133,10 @@ public partial class TrackList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
         builder.AddChild(Track.ElementType, static () => new Track());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Track.ElementType, 0, 0, version: FileFormatVersions.Office2019)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Track.ElementType, 0, 0, version: FileFormatVersions.Office2019)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TrackList>(deep);
 }
 
@@ -191,16 +145,10 @@ public readonly record struct DisplayLocation : IEnumValue, IEnumValueFactory<Di
     private readonly string? _value;
     public DisplayLocation(string value) => _value = value;
     DisplayLocation IEnumValueFactory<DisplayLocation>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "media" => true,
-        "slide" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "media" or "slide";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "media";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2019;
     public static DisplayLocation Media => new("media");
     public static DisplayLocation Slide => new("slide");
-
 }

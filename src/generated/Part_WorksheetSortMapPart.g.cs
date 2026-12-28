@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the WorksheetSortMapPart
-/// </summary>
 public partial class WorksheetSortMapPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,37 +20,17 @@ public partial class WorksheetSortMapPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/wsSortMap";
     private OfficeOpenXml.Office.Excel.WorksheetSortMap? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the WorksheetSortMapPart OpenXmlType
-    /// </summary>
-    internal WorksheetSortMapPart()
-    {
-    }
+    internal WorksheetSortMapPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office.Excel.WorksheetSortMap;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office.Excel.WorksheetSortMap; }
 
     internal override OpenXmlPartRootElement? PartRootElement => WorksheetSortMap;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office.Excel.WorksheetSortMap? WorksheetSortMap
     {
         get
@@ -72,14 +49,12 @@ public partial class WorksheetSortMapPart : OpenXmlPart,
             SetDomTree(value);
         }
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "wsSortMap";
     }
-
 }

@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,9 +16,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Vml.Spreadsheet;
 
+file static class Ns
+{
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
+    public const string xvml = "urn:schemas-microsoft-com:office:excel";
+}
+
 /// <summary>
 /// <para>Attached Object Data.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:ClientData.</para>
+/// <para>The xvml:ClientData element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -92,29 +100,17 @@ namespace OfficeOpenXml.Vml.Spreadsheet;
 /// </remarks>
 public partial class ClientData : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "ClientData"), new("urn:schemas-microsoft-com:office:excel", "CT_ClientData"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "ClientData"), new(Ns.xvml, "CT_ClientData"));
 
-    public ClientData()
-    {
-    }
+    public ClientData() { }
 
-    public ClientData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ClientData(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ClientData(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ClientData(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ClientData(string outerXml) : base(outerXml)
-    {
-    }
+    public ClientData(string outerXml) : base(outerXml) { }
 
-    public EnumValue<ObjectValues>? ObjectType
-    {
-        get => GetAttribute<EnumValue<ObjectValues>>();
-        set => SetAttribute(value);
-    }
+    public EnumValue<ObjectValues>? ObjectType { get => GetAttribute<EnumValue<ObjectValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -187,98 +183,90 @@ public partial class ClientData : OpenXmlCompositeElement
         builder.AddChild(AutoScaleFont.ElementType, static () => new AutoScaleFont());
         builder.AddChild(DdeObject.ElementType, static () => new DdeObject());
         builder.AddChild(UIObject.ElementType, static () => new UIObject());
-        builder.AddElement<ClientData>()
-            .AddAttribute("ObjectType", _ => _.ObjectType, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 0)
-        {
-            new ElementParticle(MoveWithCells.ElementType, 1, 1),
-            new ElementParticle(ResizeWithCells.ElementType, 1, 1),
-            new ElementParticle(Anchor.ElementType, 1, 1),
-            new ElementParticle(Locked.ElementType, 1, 1),
-            new ElementParticle(DefaultSize.ElementType, 1, 1),
-            new ElementParticle(PrintObject.ElementType, 1, 1),
-            new ElementParticle(Disabled.ElementType, 1, 1),
-            new ElementParticle(AutoFill.ElementType, 1, 1),
-            new ElementParticle(AutoLine.ElementType, 1, 1),
-            new ElementParticle(AutoSizePicture.ElementType, 1, 1),
-            new ElementParticle(FormulaMacro.ElementType, 1, 1),
-            new ElementParticle(HorizontalTextAlignment.ElementType, 1, 1),
-            new ElementParticle(VerticalTextAlignment.ElementType, 1, 1),
-            new ElementParticle(LockText.ElementType, 1, 1),
-            new ElementParticle(JustifyLastLine.ElementType, 1, 1),
-            new ElementParticle(SecretEdit.ElementType, 1, 1),
-            new ElementParticle(DefaultButton.ElementType, 1, 1),
-            new ElementParticle(HelpButton.ElementType, 1, 1),
-            new ElementParticle(CancelButton.ElementType, 1, 1),
-            new ElementParticle(DismissButton.ElementType, 1, 1),
-            new ElementParticle(AcceleratorPrimary.ElementType, 1, 1),
-            new ElementParticle(AcceleratorSecondary.ElementType, 1, 1),
-            new ElementParticle(CommentRowTarget.ElementType, 1, 1),
-            new ElementParticle(CommentColumnTarget.ElementType, 1, 1),
-            new ElementParticle(Visible.ElementType, 1, 1),
-            new ElementParticle(RowHidden.ElementType, 1, 1),
-            new ElementParticle(ColumnHidden.ElementType, 1, 1),
-            new ElementParticle(InputValidationType.ElementType, 1, 1),
-            new ElementParticle(MultiLine.ElementType, 1, 1),
-            new ElementParticle(VerticalScrollBar.ElementType, 1, 1),
-            new ElementParticle(ValidIds.ElementType, 1, 1),
-            new ElementParticle(FormulaRange.ElementType, 1, 1),
-            new ElementParticle(MinDropDownWidth.ElementType, 1, 1),
-            new ElementParticle(SelectionEntry.ElementType, 1, 1),
-            new ElementParticle(Disable3DForListBoxAndDropDown.ElementType, 1, 1),
-            new ElementParticle(SelectionType.ElementType, 1, 1),
-            new ElementParticle(MultiSelections.ElementType, 1, 1),
-            new ElementParticle(ListBoxCallbackType.ElementType, 1, 1),
-            new ElementParticle(ListItem.ElementType, 1, 1),
-            new ElementParticle(DropStyle.ElementType, 1, 1),
-            new ElementParticle(Colored.ElementType, 1, 1),
-            new ElementParticle(DropLines.ElementType, 1, 1),
-            new ElementParticle(Checked.ElementType, 1, 1),
-            new ElementParticle(FormulaLink.ElementType, 1, 1),
-            new ElementParticle(FormulaPicture.ElementType, 1, 1),
-            new ElementParticle(Disable3D.ElementType, 1, 1),
-            new ElementParticle(FirstButton.ElementType, 1, 1),
-            new ElementParticle(FormulaGroup.ElementType, 1, 1),
-            new ElementParticle(ScrollBarPosition.ElementType, 1, 1),
-            new ElementParticle(ScrollBarMin.ElementType, 1, 1),
-            new ElementParticle(ScrollBarMax.ElementType, 1, 1),
-            new ElementParticle(ScrollBarIncrement.ElementType, 1, 1),
-            new ElementParticle(ScrollBarPageIncrement.ElementType, 1, 1),
-            new ElementParticle(HorizontalScrollBar.ElementType, 1, 1),
-            new ElementParticle(ScrollBarWidth.ElementType, 1, 1),
-            new ElementParticle(MapOcxControl.ElementType, 1, 1),
-            new ElementParticle(ClipboardFormat.ElementType, 1, 1),
-            new ElementParticle(CameraObject.ElementType, 1, 1),
-            new ElementParticle(RecalculateAlways.ElementType, 1, 1),
-            new ElementParticle(AutoScaleFont.ElementType, 1, 1),
-            new ElementParticle(DdeObject.ElementType, 1, 1),
-            new ElementParticle(UIObject.ElementType, 1, 1),
-            new ElementParticle(ScriptText.ElementType, 1, 1),
-            new ElementParticle(ScriptExtended.ElementType, 1, 1),
-            new ElementParticle(ScriptLanguage.ElementType, 1, 1),
-            new ElementParticle(ScriptLocation.ElementType, 1, 1),
-            new ElementParticle(FormulaTextBox.ElementType, 1, 1)
-        };
+        builder.AddAttribute<EnumValue<ObjectValues>>("ObjectType", nameof(ObjectType), RequiredValidator.Instance);
+        builder.Particle = Particle.Choice(0, 0, [
+            Particle.Element(MoveWithCells.ElementType),
+            Particle.Element(ResizeWithCells.ElementType),
+            Particle.Element(Anchor.ElementType),
+            Particle.Element(Locked.ElementType),
+            Particle.Element(DefaultSize.ElementType),
+            Particle.Element(PrintObject.ElementType),
+            Particle.Element(Disabled.ElementType),
+            Particle.Element(AutoFill.ElementType),
+            Particle.Element(AutoLine.ElementType),
+            Particle.Element(AutoSizePicture.ElementType),
+            Particle.Element(FormulaMacro.ElementType),
+            Particle.Element(HorizontalTextAlignment.ElementType),
+            Particle.Element(VerticalTextAlignment.ElementType),
+            Particle.Element(LockText.ElementType),
+            Particle.Element(JustifyLastLine.ElementType),
+            Particle.Element(SecretEdit.ElementType),
+            Particle.Element(DefaultButton.ElementType),
+            Particle.Element(HelpButton.ElementType),
+            Particle.Element(CancelButton.ElementType),
+            Particle.Element(DismissButton.ElementType),
+            Particle.Element(AcceleratorPrimary.ElementType),
+            Particle.Element(AcceleratorSecondary.ElementType),
+            Particle.Element(CommentRowTarget.ElementType),
+            Particle.Element(CommentColumnTarget.ElementType),
+            Particle.Element(Visible.ElementType),
+            Particle.Element(RowHidden.ElementType),
+            Particle.Element(ColumnHidden.ElementType),
+            Particle.Element(InputValidationType.ElementType),
+            Particle.Element(MultiLine.ElementType),
+            Particle.Element(VerticalScrollBar.ElementType),
+            Particle.Element(ValidIds.ElementType),
+            Particle.Element(FormulaRange.ElementType),
+            Particle.Element(MinDropDownWidth.ElementType),
+            Particle.Element(SelectionEntry.ElementType),
+            Particle.Element(Disable3DForListBoxAndDropDown.ElementType),
+            Particle.Element(SelectionType.ElementType),
+            Particle.Element(MultiSelections.ElementType),
+            Particle.Element(ListBoxCallbackType.ElementType),
+            Particle.Element(ListItem.ElementType),
+            Particle.Element(DropStyle.ElementType),
+            Particle.Element(Colored.ElementType),
+            Particle.Element(DropLines.ElementType),
+            Particle.Element(Checked.ElementType),
+            Particle.Element(FormulaLink.ElementType),
+            Particle.Element(FormulaPicture.ElementType),
+            Particle.Element(Disable3D.ElementType),
+            Particle.Element(FirstButton.ElementType),
+            Particle.Element(FormulaGroup.ElementType),
+            Particle.Element(ScrollBarPosition.ElementType),
+            Particle.Element(ScrollBarMin.ElementType),
+            Particle.Element(ScrollBarMax.ElementType),
+            Particle.Element(ScrollBarIncrement.ElementType),
+            Particle.Element(ScrollBarPageIncrement.ElementType),
+            Particle.Element(HorizontalScrollBar.ElementType),
+            Particle.Element(ScrollBarWidth.ElementType),
+            Particle.Element(MapOcxControl.ElementType),
+            Particle.Element(ClipboardFormat.ElementType),
+            Particle.Element(CameraObject.ElementType),
+            Particle.Element(RecalculateAlways.ElementType),
+            Particle.Element(AutoScaleFont.ElementType),
+            Particle.Element(DdeObject.ElementType),
+            Particle.Element(UIObject.ElementType),
+            Particle.Element(ScriptText.ElementType),
+            Particle.Element(ScriptExtended.ElementType),
+            Particle.Element(ScriptLanguage.ElementType),
+            Particle.Element(ScriptLocation.ElementType),
+            Particle.Element(FormulaTextBox.ElementType)]);
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("xvml:ObjectType"), false, new string[] { "Movie" }) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:ObjectType"), false, new string[] { "LineA", "RectA" }) { Application = ApplicationType.Excel });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ClientData>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:MoveWithCells.</summary>
+/// <summary>The xvml:MoveWithCells element.</summary>
 public partial class MoveWithCells : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "MoveWithCells"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "MoveWithCells"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public MoveWithCells()
-    {
-    }
+    public MoveWithCells() { }
 
-    public MoveWithCells(string text) : base(text)
-    {
-    }
+    public MoveWithCells(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -292,22 +280,17 @@ public partial class MoveWithCells : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MoveWithCells>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:SizeWithCells.</summary>
+/// <summary>The xvml:SizeWithCells element.</summary>
 public partial class ResizeWithCells : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "SizeWithCells"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "SizeWithCells"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public ResizeWithCells()
-    {
-    }
+    public ResizeWithCells() { }
 
-    public ResizeWithCells(string text) : base(text)
-    {
-    }
+    public ResizeWithCells(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -321,25 +304,20 @@ public partial class ResizeWithCells : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ResizeWithCells>(deep);
 }
 
 /// <summary>
 /// <para>Lock Toggle.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:Locked.</para>
+/// <para>The xvml:Locked element.</para>
 /// </summary>
 public partial class Locked : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Locked"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Locked"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public Locked()
-    {
-    }
+    public Locked() { }
 
-    public Locked(string text) : base(text)
-    {
-    }
+    public Locked(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -353,25 +331,20 @@ public partial class Locked : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Locked>(deep);
 }
 
 /// <summary>
 /// <para>Default Size Toggle.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:DefaultSize.</para>
+/// <para>The xvml:DefaultSize element.</para>
 /// </summary>
 public partial class DefaultSize : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "DefaultSize"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "DefaultSize"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public DefaultSize()
-    {
-    }
+    public DefaultSize() { }
 
-    public DefaultSize(string text) : base(text)
-    {
-    }
+    public DefaultSize(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -385,25 +358,20 @@ public partial class DefaultSize : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DefaultSize>(deep);
 }
 
 /// <summary>
 /// <para>Print Toggle.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:PrintObject.</para>
+/// <para>The xvml:PrintObject element.</para>
 /// </summary>
 public partial class PrintObject : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "PrintObject"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "PrintObject"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public PrintObject()
-    {
-    }
+    public PrintObject() { }
 
-    public PrintObject(string text) : base(text)
-    {
-    }
+    public PrintObject(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -417,25 +385,20 @@ public partial class PrintObject : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PrintObject>(deep);
 }
 
 /// <summary>
 /// <para>Macro Disable Toggle.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:Disabled.</para>
+/// <para>The xvml:Disabled element.</para>
 /// </summary>
 public partial class Disabled : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Disabled"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Disabled"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public Disabled()
-    {
-    }
+    public Disabled() { }
 
-    public Disabled(string text) : base(text)
-    {
-    }
+    public Disabled(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -449,22 +412,17 @@ public partial class Disabled : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Disabled>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:AutoFill.</summary>
+/// <summary>The xvml:AutoFill element.</summary>
 public partial class AutoFill : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "AutoFill"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "AutoFill"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public AutoFill()
-    {
-    }
+    public AutoFill() { }
 
-    public AutoFill(string text) : base(text)
-    {
-    }
+    public AutoFill(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -478,22 +436,17 @@ public partial class AutoFill : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AutoFill>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:AutoLine.</summary>
+/// <summary>The xvml:AutoLine element.</summary>
 public partial class AutoLine : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "AutoLine"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "AutoLine"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public AutoLine()
-    {
-    }
+    public AutoLine() { }
 
-    public AutoLine(string text) : base(text)
-    {
-    }
+    public AutoLine(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -507,25 +460,20 @@ public partial class AutoLine : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AutoLine>(deep);
 }
 
 /// <summary>
 /// <para>Automatically Size.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:AutoPict.</para>
+/// <para>The xvml:AutoPict element.</para>
 /// </summary>
 public partial class AutoSizePicture : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "AutoPict"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "AutoPict"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public AutoSizePicture()
-    {
-    }
+    public AutoSizePicture() { }
 
-    public AutoSizePicture(string text) : base(text)
-    {
-    }
+    public AutoSizePicture(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -539,22 +487,17 @@ public partial class AutoSizePicture : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AutoSizePicture>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:LockText.</summary>
+/// <summary>The xvml:LockText element.</summary>
 public partial class LockText : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "LockText"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "LockText"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public LockText()
-    {
-    }
+    public LockText() { }
 
-    public LockText(string text) : base(text)
-    {
-    }
+    public LockText(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -568,25 +511,20 @@ public partial class LockText : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LockText>(deep);
 }
 
 /// <summary>
 /// <para>East Asia Alignment Toggle.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:JustLastX.</para>
+/// <para>The xvml:JustLastX element.</para>
 /// </summary>
 public partial class JustifyLastLine : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "JustLastX"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "JustLastX"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public JustifyLastLine()
-    {
-    }
+    public JustifyLastLine() { }
 
-    public JustifyLastLine(string text) : base(text)
-    {
-    }
+    public JustifyLastLine(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -600,25 +538,20 @@ public partial class JustifyLastLine : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<JustifyLastLine>(deep);
 }
 
 /// <summary>
 /// <para>Password Edit.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:SecretEdit.</para>
+/// <para>The xvml:SecretEdit element.</para>
 /// </summary>
 public partial class SecretEdit : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "SecretEdit"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "SecretEdit"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public SecretEdit()
-    {
-    }
+    public SecretEdit() { }
 
-    public SecretEdit(string text) : base(text)
-    {
-    }
+    public SecretEdit(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -632,22 +565,17 @@ public partial class SecretEdit : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SecretEdit>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:Default.</summary>
+/// <summary>The xvml:Default element.</summary>
 public partial class DefaultButton : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Default"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Default"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public DefaultButton()
-    {
-    }
+    public DefaultButton() { }
 
-    public DefaultButton(string text) : base(text)
-    {
-    }
+    public DefaultButton(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -661,22 +589,17 @@ public partial class DefaultButton : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DefaultButton>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:Help.</summary>
+/// <summary>The xvml:Help element.</summary>
 public partial class HelpButton : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Help"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Help"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public HelpButton()
-    {
-    }
+    public HelpButton() { }
 
-    public HelpButton(string text) : base(text)
-    {
-    }
+    public HelpButton(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -690,22 +613,17 @@ public partial class HelpButton : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HelpButton>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:Cancel.</summary>
+/// <summary>The xvml:Cancel element.</summary>
 public partial class CancelButton : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Cancel"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Cancel"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public CancelButton()
-    {
-    }
+    public CancelButton() { }
 
-    public CancelButton(string text) : base(text)
-    {
-    }
+    public CancelButton(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -719,22 +637,17 @@ public partial class CancelButton : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CancelButton>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:Dismiss.</summary>
+/// <summary>The xvml:Dismiss element.</summary>
 public partial class DismissButton : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Dismiss"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Dismiss"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public DismissButton()
-    {
-    }
+    public DismissButton() { }
 
-    public DismissButton(string text) : base(text)
-    {
-    }
+    public DismissButton(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -748,25 +661,20 @@ public partial class DismissButton : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DismissButton>(deep);
 }
 
 /// <summary>
 /// <para>Comment Visibility Toggle.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:Visible.</para>
+/// <para>The xvml:Visible element.</para>
 /// </summary>
 public partial class Visible : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Visible"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Visible"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public Visible()
-    {
-    }
+    public Visible() { }
 
-    public Visible(string text) : base(text)
-    {
-    }
+    public Visible(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -780,25 +688,20 @@ public partial class Visible : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Visible>(deep);
 }
 
 /// <summary>
 /// <para>Comment's Row is Hidden.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:RowHidden.</para>
+/// <para>The xvml:RowHidden element.</para>
 /// </summary>
 public partial class RowHidden : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "RowHidden"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "RowHidden"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public RowHidden()
-    {
-    }
+    public RowHidden() { }
 
-    public RowHidden(string text) : base(text)
-    {
-    }
+    public RowHidden(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -812,25 +715,20 @@ public partial class RowHidden : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RowHidden>(deep);
 }
 
 /// <summary>
 /// <para>Comment's Column is Hidden.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:ColHidden.</para>
+/// <para>The xvml:ColHidden element.</para>
 /// </summary>
 public partial class ColumnHidden : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "ColHidden"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "ColHidden"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public ColumnHidden()
-    {
-    }
+    public ColumnHidden() { }
 
-    public ColumnHidden(string text) : base(text)
-    {
-    }
+    public ColumnHidden(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -844,22 +742,17 @@ public partial class ColumnHidden : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ColumnHidden>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:MultiLine.</summary>
+/// <summary>The xvml:MultiLine element.</summary>
 public partial class MultiLine : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "MultiLine"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "MultiLine"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public MultiLine()
-    {
-    }
+    public MultiLine() { }
 
-    public MultiLine(string text) : base(text)
-    {
-    }
+    public MultiLine(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -873,25 +766,20 @@ public partial class MultiLine : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MultiLine>(deep);
 }
 
 /// <summary>
 /// <para>Vertical Scroll.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:VScroll.</para>
+/// <para>The xvml:VScroll element.</para>
 /// </summary>
 public partial class VerticalScrollBar : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "VScroll"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "VScroll"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public VerticalScrollBar()
-    {
-    }
+    public VerticalScrollBar() { }
 
-    public VerticalScrollBar(string text) : base(text)
-    {
-    }
+    public VerticalScrollBar(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -905,25 +793,20 @@ public partial class VerticalScrollBar : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VerticalScrollBar>(deep);
 }
 
 /// <summary>
 /// <para>Valid ID.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:ValidIds.</para>
+/// <para>The xvml:ValidIds element.</para>
 /// </summary>
 public partial class ValidIds : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "ValidIds"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "ValidIds"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public ValidIds()
-    {
-    }
+    public ValidIds() { }
 
-    public ValidIds(string text) : base(text)
-    {
-    }
+    public ValidIds(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -937,25 +820,20 @@ public partial class ValidIds : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ValidIds>(deep);
 }
 
 /// <summary>
 /// <para>Disable 3D.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:NoThreeD2.</para>
+/// <para>The xvml:NoThreeD2 element.</para>
 /// </summary>
 public partial class Disable3DForListBoxAndDropDown : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "NoThreeD2"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "NoThreeD2"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public Disable3DForListBoxAndDropDown()
-    {
-    }
+    public Disable3DForListBoxAndDropDown() { }
 
-    public Disable3DForListBoxAndDropDown(string text) : base(text)
-    {
-    }
+    public Disable3DForListBoxAndDropDown(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -969,25 +847,20 @@ public partial class Disable3DForListBoxAndDropDown : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Disable3DForListBoxAndDropDown>(deep);
 }
 
 /// <summary>
 /// <para>Dropdown Color Toggle.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:Colored.</para>
+/// <para>The xvml:Colored element.</para>
 /// </summary>
 public partial class Colored : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Colored"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Colored"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public Colored()
-    {
-    }
+    public Colored() { }
 
-    public Colored(string text) : base(text)
-    {
-    }
+    public Colored(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1001,25 +874,20 @@ public partial class Colored : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Colored>(deep);
 }
 
 /// <summary>
 /// <para>Disable 3D.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:NoThreeD.</para>
+/// <para>The xvml:NoThreeD element.</para>
 /// </summary>
 public partial class Disable3D : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "NoThreeD"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "NoThreeD"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public Disable3D()
-    {
-    }
+    public Disable3D() { }
 
-    public Disable3D(string text) : base(text)
-    {
-    }
+    public Disable3D(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1033,25 +901,20 @@ public partial class Disable3D : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Disable3D>(deep);
 }
 
 /// <summary>
 /// <para>First Radio Button.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:FirstButton.</para>
+/// <para>The xvml:FirstButton element.</para>
 /// </summary>
 public partial class FirstButton : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "FirstButton"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "FirstButton"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public FirstButton()
-    {
-    }
+    public FirstButton() { }
 
-    public FirstButton(string text) : base(text)
-    {
-    }
+    public FirstButton(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1065,25 +928,20 @@ public partial class FirstButton : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FirstButton>(deep);
 }
 
 /// <summary>
 /// <para>Scroll Bar Orientation.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:Horiz.</para>
+/// <para>The xvml:Horiz element.</para>
 /// </summary>
 public partial class HorizontalScrollBar : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Horiz"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Horiz"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public HorizontalScrollBar()
-    {
-    }
+    public HorizontalScrollBar() { }
 
-    public HorizontalScrollBar(string text) : base(text)
-    {
-    }
+    public HorizontalScrollBar(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1097,25 +955,20 @@ public partial class HorizontalScrollBar : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HorizontalScrollBar>(deep);
 }
 
 /// <summary>
 /// <para>ActiveX Control.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:MapOCX.</para>
+/// <para>The xvml:MapOCX element.</para>
 /// </summary>
 public partial class MapOcxControl : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "MapOCX"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "MapOCX"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public MapOcxControl()
-    {
-    }
+    public MapOcxControl() { }
 
-    public MapOcxControl(string text) : base(text)
-    {
-    }
+    public MapOcxControl(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1129,25 +982,20 @@ public partial class MapOcxControl : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MapOcxControl>(deep);
 }
 
 /// <summary>
 /// <para>Camera Tool.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:Camera.</para>
+/// <para>The xvml:Camera element.</para>
 /// </summary>
 public partial class CameraObject : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Camera"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Camera"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public CameraObject()
-    {
-    }
+    public CameraObject() { }
 
-    public CameraObject(string text) : base(text)
-    {
-    }
+    public CameraObject(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1161,25 +1009,20 @@ public partial class CameraObject : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CameraObject>(deep);
 }
 
 /// <summary>
 /// <para>Recalculation Toggle.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:RecalcAlways.</para>
+/// <para>The xvml:RecalcAlways element.</para>
 /// </summary>
 public partial class RecalculateAlways : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "RecalcAlways"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "RecalcAlways"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public RecalculateAlways()
-    {
-    }
+    public RecalculateAlways() { }
 
-    public RecalculateAlways(string text) : base(text)
-    {
-    }
+    public RecalculateAlways(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1193,22 +1036,17 @@ public partial class RecalculateAlways : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RecalculateAlways>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:AutoScale.</summary>
+/// <summary>The xvml:AutoScale element.</summary>
 public partial class AutoScaleFont : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "AutoScale"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "AutoScale"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public AutoScaleFont()
-    {
-    }
+    public AutoScaleFont() { }
 
-    public AutoScaleFont(string text) : base(text)
-    {
-    }
+    public AutoScaleFont(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1222,25 +1060,20 @@ public partial class AutoScaleFont : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AutoScaleFont>(deep);
 }
 
 /// <summary>
 /// <para>Dynamic Data Exchange.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:DDE.</para>
+/// <para>The xvml:DDE element.</para>
 /// </summary>
 public partial class DdeObject : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "DDE"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "DDE"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public DdeObject()
-    {
-    }
+    public DdeObject() { }
 
-    public DdeObject(string text) : base(text)
-    {
-    }
+    public DdeObject(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1254,25 +1087,20 @@ public partial class DdeObject : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DdeObject>(deep);
 }
 
 /// <summary>
 /// <para>UI Object Toggle.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:UIObj.</para>
+/// <para>The xvml:UIObj element.</para>
 /// </summary>
 public partial class UIObject : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "UIObj"), new("urn:schemas-microsoft-com:office:excel", "ST_TrueFalseBlank"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "UIObj"), new(Ns.xvml, "ST_TrueFalseBlank"));
 
-    public UIObject()
-    {
-    }
+    public UIObject() { }
 
-    public UIObject(string text) : base(text)
-    {
-    }
+    public UIObject(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1286,22 +1114,17 @@ public partial class UIObject : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<UIObject>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:Anchor.</summary>
+/// <summary>The xvml:Anchor element.</summary>
 public partial class Anchor : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Anchor"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Anchor"), new(Ns.xsd, "string"));
 
-    public Anchor()
-    {
-    }
+    public Anchor() { }
 
-    public Anchor(string text) : base(text)
-    {
-    }
+    public Anchor(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1314,22 +1137,17 @@ public partial class Anchor : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Anchor>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:TextHAlign.</summary>
+/// <summary>The xvml:TextHAlign element.</summary>
 public partial class HorizontalTextAlignment : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "TextHAlign"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "TextHAlign"), new(Ns.xsd, "string"));
 
-    public HorizontalTextAlignment()
-    {
-    }
+    public HorizontalTextAlignment() { }
 
-    public HorizontalTextAlignment(string text) : base(text)
-    {
-    }
+    public HorizontalTextAlignment(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1342,22 +1160,17 @@ public partial class HorizontalTextAlignment : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HorizontalTextAlignment>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:TextVAlign.</summary>
+/// <summary>The xvml:TextVAlign element.</summary>
 public partial class VerticalTextAlignment : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "TextVAlign"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "TextVAlign"), new(Ns.xsd, "string"));
 
-    public VerticalTextAlignment()
-    {
-    }
+    public VerticalTextAlignment() { }
 
-    public VerticalTextAlignment(string text) : base(text)
-    {
-    }
+    public VerticalTextAlignment(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1370,25 +1183,20 @@ public partial class VerticalTextAlignment : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VerticalTextAlignment>(deep);
 }
 
 /// <summary>
 /// <para>List Items Source Range.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:FmlaRange.</para>
+/// <para>The xvml:FmlaRange element.</para>
 /// </summary>
 public partial class FormulaRange : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "FmlaRange"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "FmlaRange"), new(Ns.xsd, "string"));
 
-    public FormulaRange()
-    {
-    }
+    public FormulaRange() { }
 
-    public FormulaRange(string text) : base(text)
-    {
-    }
+    public FormulaRange(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1401,22 +1209,17 @@ public partial class FormulaRange : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FormulaRange>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:SelType.</summary>
+/// <summary>The xvml:SelType element.</summary>
 public partial class SelectionType : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "SelType"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "SelType"), new(Ns.xsd, "string"));
 
-    public SelectionType()
-    {
-    }
+    public SelectionType() { }
 
-    public SelectionType(string text) : base(text)
-    {
-    }
+    public SelectionType(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1429,25 +1232,20 @@ public partial class SelectionType : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SelectionType>(deep);
 }
 
 /// <summary>
 /// <para>Multiple Selections.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:MultiSel.</para>
+/// <para>The xvml:MultiSel element.</para>
 /// </summary>
 public partial class MultiSelections : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "MultiSel"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "MultiSel"), new(Ns.xsd, "string"));
 
-    public MultiSelections()
-    {
-    }
+    public MultiSelections() { }
 
-    public MultiSelections(string text) : base(text)
-    {
-    }
+    public MultiSelections(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1460,25 +1258,20 @@ public partial class MultiSelections : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MultiSelections>(deep);
 }
 
 /// <summary>
 /// <para>Callback Type.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:LCT.</para>
+/// <para>The xvml:LCT element.</para>
 /// </summary>
 public partial class ListBoxCallbackType : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "LCT"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "LCT"), new(Ns.xsd, "string"));
 
-    public ListBoxCallbackType()
-    {
-    }
+    public ListBoxCallbackType() { }
 
-    public ListBoxCallbackType(string text) : base(text)
-    {
-    }
+    public ListBoxCallbackType(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1491,25 +1284,20 @@ public partial class ListBoxCallbackType : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ListBoxCallbackType>(deep);
 }
 
 /// <summary>
 /// <para>Non-linked List Item.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:ListItem.</para>
+/// <para>The xvml:ListItem element.</para>
 /// </summary>
 public partial class ListItem : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "ListItem"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "ListItem"), new(Ns.xsd, "string"));
 
-    public ListItem()
-    {
-    }
+    public ListItem() { }
 
-    public ListItem(string text) : base(text)
-    {
-    }
+    public ListItem(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1522,25 +1310,20 @@ public partial class ListItem : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ListItem>(deep);
 }
 
 /// <summary>
 /// <para>Dropdown Style.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:DropStyle.</para>
+/// <para>The xvml:DropStyle element.</para>
 /// </summary>
 public partial class DropStyle : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "DropStyle"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "DropStyle"), new(Ns.xsd, "string"));
 
-    public DropStyle()
-    {
-    }
+    public DropStyle() { }
 
-    public DropStyle(string text) : base(text)
-    {
-    }
+    public DropStyle(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1553,25 +1336,20 @@ public partial class DropStyle : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DropStyle>(deep);
 }
 
 /// <summary>
 /// <para>Linked Formula.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:FmlaLink.</para>
+/// <para>The xvml:FmlaLink element.</para>
 /// </summary>
 public partial class FormulaLink : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "FmlaLink"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "FmlaLink"), new(Ns.xsd, "string"));
 
-    public FormulaLink()
-    {
-    }
+    public FormulaLink() { }
 
-    public FormulaLink(string text) : base(text)
-    {
-    }
+    public FormulaLink(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1584,25 +1362,20 @@ public partial class FormulaLink : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FormulaLink>(deep);
 }
 
 /// <summary>
 /// <para>Camera Source Range.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:FmlaPict.</para>
+/// <para>The xvml:FmlaPict element.</para>
 /// </summary>
 public partial class FormulaPicture : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "FmlaPict"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "FmlaPict"), new(Ns.xsd, "string"));
 
-    public FormulaPicture()
-    {
-    }
+    public FormulaPicture() { }
 
-    public FormulaPicture(string text) : base(text)
-    {
-    }
+    public FormulaPicture(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1615,25 +1388,20 @@ public partial class FormulaPicture : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FormulaPicture>(deep);
 }
 
 /// <summary>
 /// <para>Linked Formula - Group Box.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:FmlaGroup.</para>
+/// <para>The xvml:FmlaGroup element.</para>
 /// </summary>
 public partial class FormulaGroup : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "FmlaGroup"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "FmlaGroup"), new(Ns.xsd, "string"));
 
-    public FormulaGroup()
-    {
-    }
+    public FormulaGroup() { }
 
-    public FormulaGroup(string text) : base(text)
-    {
-    }
+    public FormulaGroup(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1646,25 +1414,20 @@ public partial class FormulaGroup : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FormulaGroup>(deep);
 }
 
 /// <summary>
 /// <para>HTML Script Text.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:ScriptText.</para>
+/// <para>The xvml:ScriptText element.</para>
 /// </summary>
 public partial class ScriptText : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "ScriptText"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "ScriptText"), new(Ns.xsd, "string"));
 
-    public ScriptText()
-    {
-    }
+    public ScriptText() { }
 
-    public ScriptText(string text) : base(text)
-    {
-    }
+    public ScriptText(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1677,25 +1440,20 @@ public partial class ScriptText : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ScriptText>(deep);
 }
 
 /// <summary>
 /// <para>HTML Script Attributes.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:ScriptExtended.</para>
+/// <para>The xvml:ScriptExtended element.</para>
 /// </summary>
 public partial class ScriptExtended : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "ScriptExtended"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "ScriptExtended"), new(Ns.xsd, "string"));
 
-    public ScriptExtended()
-    {
-    }
+    public ScriptExtended() { }
 
-    public ScriptExtended(string text) : base(text)
-    {
-    }
+    public ScriptExtended(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1708,25 +1466,20 @@ public partial class ScriptExtended : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ScriptExtended>(deep);
 }
 
 /// <summary>
 /// <para>Text Formula.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:FmlaTxbx.</para>
+/// <para>The xvml:FmlaTxbx element.</para>
 /// </summary>
 public partial class FormulaTextBox : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "FmlaTxbx"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "FmlaTxbx"), new(Ns.xsd, "string"));
 
-    public FormulaTextBox()
-    {
-    }
+    public FormulaTextBox() { }
 
-    public FormulaTextBox(string text) : base(text)
-    {
-    }
+    public FormulaTextBox(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1739,25 +1492,20 @@ public partial class FormulaTextBox : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FormulaTextBox>(deep);
 }
 
 /// <summary>
 /// <para>Reference to Custom Function.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:FmlaMacro.</para>
+/// <para>The xvml:FmlaMacro element.</para>
 /// </summary>
 public partial class FormulaMacro : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "FmlaMacro"), new("urn:schemas-microsoft-com:office:excel", "ST_Macro"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "FmlaMacro"), new(Ns.xvml, "ST_Macro"));
 
-    public FormulaMacro()
-    {
-    }
+    public FormulaMacro() { }
 
-    public FormulaMacro(string text) : base(text)
-    {
-    }
+    public FormulaMacro(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1771,25 +1519,20 @@ public partial class FormulaMacro : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FormulaMacro>(deep);
 }
 
 /// <summary>
 /// <para>Primary Keyboard Accelerator.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:Accel.</para>
+/// <para>The xvml:Accel element.</para>
 /// </summary>
 public partial class AcceleratorPrimary : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Accel"), new("http://www.w3.org/2001/XMLSchema", "unsignedByte"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Accel"), new(Ns.xsd, "unsignedByte"));
 
-    public AcceleratorPrimary()
-    {
-    }
+    public AcceleratorPrimary() { }
 
-    public AcceleratorPrimary(string text) : base(text)
-    {
-    }
+    public AcceleratorPrimary(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1803,25 +1546,20 @@ public partial class AcceleratorPrimary : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AcceleratorPrimary>(deep);
 }
 
 /// <summary>
 /// <para>Secondary Keyboard Accelerator.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:Accel2.</para>
+/// <para>The xvml:Accel2 element.</para>
 /// </summary>
 public partial class AcceleratorSecondary : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Accel2"), new("http://www.w3.org/2001/XMLSchema", "unsignedByte"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Accel2"), new(Ns.xsd, "unsignedByte"));
 
-    public AcceleratorSecondary()
-    {
-    }
+    public AcceleratorSecondary() { }
 
-    public AcceleratorSecondary(string text) : base(text)
-    {
-    }
+    public AcceleratorSecondary(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1835,22 +1573,17 @@ public partial class AcceleratorSecondary : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AcceleratorSecondary>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:Row.</summary>
+/// <summary>The xvml:Row element.</summary>
 public partial class CommentRowTarget : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Row"), new("http://www.w3.org/2001/XMLSchema", "integer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Row"), new(Ns.xsd, "integer"));
 
-    public CommentRowTarget()
-    {
-    }
+    public CommentRowTarget() { }
 
-    public CommentRowTarget(string text) : base(text)
-    {
-    }
+    public CommentRowTarget(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1864,22 +1597,17 @@ public partial class CommentRowTarget : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentRowTarget>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:Column.</summary>
+/// <summary>The xvml:Column element.</summary>
 public partial class CommentColumnTarget : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Column"), new("http://www.w3.org/2001/XMLSchema", "integer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Column"), new(Ns.xsd, "integer"));
 
-    public CommentColumnTarget()
-    {
-    }
+    public CommentColumnTarget() { }
 
-    public CommentColumnTarget(string text) : base(text)
-    {
-    }
+    public CommentColumnTarget(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1893,25 +1621,20 @@ public partial class CommentColumnTarget : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentColumnTarget>(deep);
 }
 
 /// <summary>
 /// <para>Validation Type.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:VTEdit.</para>
+/// <para>The xvml:VTEdit element.</para>
 /// </summary>
 public partial class InputValidationType : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "VTEdit"), new("http://www.w3.org/2001/XMLSchema", "integer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "VTEdit"), new(Ns.xsd, "integer"));
 
-    public InputValidationType()
-    {
-    }
+    public InputValidationType() { }
 
-    public InputValidationType(string text) : base(text)
-    {
-    }
+    public InputValidationType(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1925,25 +1648,20 @@ public partial class InputValidationType : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<InputValidationType>(deep);
 }
 
 /// <summary>
 /// <para>Minimum Width.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:WidthMin.</para>
+/// <para>The xvml:WidthMin element.</para>
 /// </summary>
 public partial class MinDropDownWidth : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "WidthMin"), new("http://www.w3.org/2001/XMLSchema", "integer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "WidthMin"), new(Ns.xsd, "integer"));
 
-    public MinDropDownWidth()
-    {
-    }
+    public MinDropDownWidth() { }
 
-    public MinDropDownWidth(string text) : base(text)
-    {
-    }
+    public MinDropDownWidth(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1957,25 +1675,20 @@ public partial class MinDropDownWidth : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MinDropDownWidth>(deep);
 }
 
 /// <summary>
 /// <para>Selected Entry.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:Sel.</para>
+/// <para>The xvml:Sel element.</para>
 /// </summary>
 public partial class SelectionEntry : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Sel"), new("http://www.w3.org/2001/XMLSchema", "integer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Sel"), new(Ns.xsd, "integer"));
 
-    public SelectionEntry()
-    {
-    }
+    public SelectionEntry() { }
 
-    public SelectionEntry(string text) : base(text)
-    {
-    }
+    public SelectionEntry(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1989,25 +1702,20 @@ public partial class SelectionEntry : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SelectionEntry>(deep);
 }
 
 /// <summary>
 /// <para>Dropdown Maximum Lines.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:DropLines.</para>
+/// <para>The xvml:DropLines element.</para>
 /// </summary>
 public partial class DropLines : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "DropLines"), new("http://www.w3.org/2001/XMLSchema", "integer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "DropLines"), new(Ns.xsd, "integer"));
 
-    public DropLines()
-    {
-    }
+    public DropLines() { }
 
-    public DropLines(string text) : base(text)
-    {
-    }
+    public DropLines(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2021,22 +1729,17 @@ public partial class DropLines : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DropLines>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:Checked.</summary>
+/// <summary>The xvml:Checked element.</summary>
 public partial class Checked : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Checked"), new("http://www.w3.org/2001/XMLSchema", "integer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Checked"), new(Ns.xsd, "integer"));
 
-    public Checked()
-    {
-    }
+    public Checked() { }
 
-    public Checked(string text) : base(text)
-    {
-    }
+    public Checked(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2050,22 +1753,17 @@ public partial class Checked : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Checked>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:Val.</summary>
+/// <summary>The xvml:Val element.</summary>
 public partial class ScrollBarPosition : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Val"), new("http://www.w3.org/2001/XMLSchema", "integer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Val"), new(Ns.xsd, "integer"));
 
-    public ScrollBarPosition()
-    {
-    }
+    public ScrollBarPosition() { }
 
-    public ScrollBarPosition(string text) : base(text)
-    {
-    }
+    public ScrollBarPosition(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2079,25 +1777,20 @@ public partial class ScrollBarPosition : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ScrollBarPosition>(deep);
 }
 
 /// <summary>
 /// <para>Scroll Bar Minimum.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:Min.</para>
+/// <para>The xvml:Min element.</para>
 /// </summary>
 public partial class ScrollBarMin : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Min"), new("http://www.w3.org/2001/XMLSchema", "integer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Min"), new(Ns.xsd, "integer"));
 
-    public ScrollBarMin()
-    {
-    }
+    public ScrollBarMin() { }
 
-    public ScrollBarMin(string text) : base(text)
-    {
-    }
+    public ScrollBarMin(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2111,25 +1804,20 @@ public partial class ScrollBarMin : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ScrollBarMin>(deep);
 }
 
 /// <summary>
 /// <para>Scroll Bar Maximum.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:Max.</para>
+/// <para>The xvml:Max element.</para>
 /// </summary>
 public partial class ScrollBarMax : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Max"), new("http://www.w3.org/2001/XMLSchema", "integer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Max"), new(Ns.xsd, "integer"));
 
-    public ScrollBarMax()
-    {
-    }
+    public ScrollBarMax() { }
 
-    public ScrollBarMax(string text) : base(text)
-    {
-    }
+    public ScrollBarMax(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2143,22 +1831,17 @@ public partial class ScrollBarMax : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ScrollBarMax>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:Inc.</summary>
+/// <summary>The xvml:Inc element.</summary>
 public partial class ScrollBarIncrement : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Inc"), new("http://www.w3.org/2001/XMLSchema", "integer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Inc"), new(Ns.xsd, "integer"));
 
-    public ScrollBarIncrement()
-    {
-    }
+    public ScrollBarIncrement() { }
 
-    public ScrollBarIncrement(string text) : base(text)
-    {
-    }
+    public ScrollBarIncrement(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2172,22 +1855,17 @@ public partial class ScrollBarIncrement : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ScrollBarIncrement>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:Page.</summary>
+/// <summary>The xvml:Page element.</summary>
 public partial class ScrollBarPageIncrement : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Page"), new("http://www.w3.org/2001/XMLSchema", "integer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Page"), new(Ns.xsd, "integer"));
 
-    public ScrollBarPageIncrement()
-    {
-    }
+    public ScrollBarPageIncrement() { }
 
-    public ScrollBarPageIncrement(string text) : base(text)
-    {
-    }
+    public ScrollBarPageIncrement(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2201,22 +1879,17 @@ public partial class ScrollBarPageIncrement : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ScrollBarPageIncrement>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:Dx.</summary>
+/// <summary>The xvml:Dx element.</summary>
 public partial class ScrollBarWidth : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "Dx"), new("http://www.w3.org/2001/XMLSchema", "integer"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "Dx"), new(Ns.xsd, "integer"));
 
-    public ScrollBarWidth()
-    {
-    }
+    public ScrollBarWidth() { }
 
-    public ScrollBarWidth(string text) : base(text)
-    {
-    }
+    public ScrollBarWidth(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2230,22 +1903,17 @@ public partial class ScrollBarWidth : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ScrollBarWidth>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is xvml:CF.</summary>
+/// <summary>The xvml:CF element.</summary>
 public partial class ClipboardFormat : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "CF"), new("urn:schemas-microsoft-com:office:excel", "ST_CF"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "CF"), new(Ns.xvml, "ST_CF"));
 
-    public ClipboardFormat()
-    {
-    }
+    public ClipboardFormat() { }
 
-    public ClipboardFormat(string text) : base(text)
-    {
-    }
+    public ClipboardFormat(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2259,25 +1927,20 @@ public partial class ClipboardFormat : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ClipboardFormat>(deep);
 }
 
 /// <summary>
 /// <para>HTML Script Language.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:ScriptLanguage.</para>
+/// <para>The xvml:ScriptLanguage element.</para>
 /// </summary>
 public partial class ScriptLanguage : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "ScriptLanguage"), new("http://www.w3.org/2001/XMLSchema", "nonNegativeInteger"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "ScriptLanguage"), new(Ns.xsd, "nonNegativeInteger"));
 
-    public ScriptLanguage()
-    {
-    }
+    public ScriptLanguage() { }
 
-    public ScriptLanguage(string text) : base(text)
-    {
-    }
+    public ScriptLanguage(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2291,25 +1954,20 @@ public partial class ScriptLanguage : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ScriptLanguage>(deep);
 }
 
 /// <summary>
 /// <para>HTML Script Location.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xvml:ScriptLocation.</para>
+/// <para>The xvml:ScriptLocation element.</para>
 /// </summary>
 public partial class ScriptLocation : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("urn:schemas-microsoft-com:office:excel", "ScriptLocation"), new("http://www.w3.org/2001/XMLSchema", "nonNegativeInteger"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xvml, "ScriptLocation"), new(Ns.xsd, "nonNegativeInteger"));
 
-    public ScriptLocation()
-    {
-    }
+    public ScriptLocation() { }
 
-    public ScriptLocation(string text) : base(text)
-    {
-    }
+    public ScriptLocation(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -2323,7 +1981,6 @@ public partial class ScriptLocation : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ScriptLocation>(deep);
 }
 
@@ -2332,15 +1989,7 @@ public readonly record struct ClipboardFormatValues : IEnumValue, IEnumValueFact
     private readonly string? _value;
     public ClipboardFormatValues(string value) => _value = value;
     ClipboardFormatValues IEnumValueFactory<ClipboardFormatValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "PictOld" => true,
-        "Pict" => true,
-        "Bitmap" => true,
-        "PictPrint" => true,
-        "PictScreen" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "PictOld" or "Pict" or "Bitmap" or "PictPrint" or "PictScreen";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "PictOld";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -2353,7 +2002,6 @@ public readonly record struct ClipboardFormatValues : IEnumValue, IEnumValueFact
     public static ClipboardFormatValues PicturePrint => new("PictPrint");
     /// <summary>Screen Picture EMF. Represents "PictScreen" in the schema</summary>
     public static ClipboardFormatValues PictureScreen => new("PictScreen");
-
 }
 
 public readonly record struct ObjectValues : IEnumValue, IEnumValueFactory<ObjectValues>
@@ -2361,29 +2009,7 @@ public readonly record struct ObjectValues : IEnumValue, IEnumValueFactory<Objec
     private readonly string? _value;
     public ObjectValues(string value) => _value = value;
     ObjectValues IEnumValueFactory<ObjectValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "Button" => true,
-        "Checkbox" => true,
-        "Dialog" => true,
-        "Drop" => true,
-        "Edit" => true,
-        "GBox" => true,
-        "Label" => true,
-        "LineA" => true,
-        "List" => true,
-        "Movie" => true,
-        "Note" => true,
-        "Pict" => true,
-        "Radio" => true,
-        "RectA" => true,
-        "Scroll" => true,
-        "Spin" => true,
-        "Shape" => true,
-        "Group" => true,
-        "Rect" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "Button" or "Checkbox" or "Dialog" or "Drop" or "Edit" or "GBox" or "Label" or "LineA" or "List" or "Movie" or "Note" or "Pict" or "Radio" or "RectA" or "Scroll" or "Spin" or "Shape" or "Group" or "Rect";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "Button";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -2420,7 +2046,6 @@ public readonly record struct ObjectValues : IEnumValue, IEnumValueFactory<Objec
     public static ObjectValues Group => new("Group");
     /// <summary>Plain Rectangle. Represents "Rect" in the schema</summary>
     public static ObjectValues Rectangle => new("Rect");
-
 }
 
 /// <summary>Boolean Value with Blank State</summary>
@@ -2429,15 +2054,7 @@ public readonly record struct BooleanEntryWithBlankValues : IEnumValue, IEnumVal
     private readonly string? _value;
     public BooleanEntryWithBlankValues(string value) => _value = value;
     BooleanEntryWithBlankValues IEnumValueFactory<BooleanEntryWithBlankValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "True" => true,
-        "t" => true,
-        "False" => true,
-        "f" => true,
-        "" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "True" or "t" or "False" or "f" or "";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "True";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -2451,5 +2068,4 @@ public readonly record struct BooleanEntryWithBlankValues : IEnumValue, IEnumVal
     public static BooleanEntryWithBlankValues F => new("f");
     /// <summary>Blank - Default Value. Represents "" in the schema</summary>
     public static BooleanEntryWithBlankValues Empty => new(string.Empty);
-
 }

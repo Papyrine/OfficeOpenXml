@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,46 +16,37 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2019.Excel.PivotDefaultLayout;
 
+file static class Ns
+{
+    public const string xpdl = "http://schemas.microsoft.com/office/spreadsheetml/2016/pivotdefaultlayout";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xpdl:pivotTableDefinition16.</para>
+/// <para>The xpdl:pivotTableDefinition16 element.</para>
 /// </summary>
 public partial class PivotTableDefinition16 : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2016/pivotdefaultlayout", "pivotTableDefinition16"), new("http://schemas.microsoft.com/office/spreadsheetml/2016/pivotdefaultlayout", "CT_PivotTableDefinition16"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xpdl, "pivotTableDefinition16"), new(Ns.xpdl, "CT_PivotTableDefinition16"));
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public BooleanValue? EnabledSubtotalsDefault
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? EnabledSubtotalsDefault { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public BooleanValue? SubtotalsOnTopDefault
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? SubtotalsOnTopDefault { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Office 2019 and later</summary>
-    public BooleanValue? InsertBlankRowDefault
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? InsertBlankRowDefault { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddElement<PivotTableDefinition16>()
-            .AddAttribute("EnabledSubtotalsDefault", _ => _.EnabledSubtotalsDefault)
-            .AddAttribute("SubtotalsOnTopDefault", _ => _.SubtotalsOnTopDefault)
-            .AddAttribute("InsertBlankRowDefault", _ => _.InsertBlankRowDefault);
+        builder.AddAttribute<BooleanValue>("EnabledSubtotalsDefault", nameof(EnabledSubtotalsDefault));
+        builder.AddAttribute<BooleanValue>("SubtotalsOnTopDefault", nameof(SubtotalsOnTopDefault));
+        builder.AddAttribute<BooleanValue>("InsertBlankRowDefault", nameof(InsertBlankRowDefault));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PivotTableDefinition16>(deep);
 }

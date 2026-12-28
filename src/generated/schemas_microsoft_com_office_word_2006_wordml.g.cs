@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,7 +16,13 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.Word;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:tcg.</summary>
+file static class Ns
+{
+    public const string wne = "http://schemas.microsoft.com/office/word/2006/wordml";
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
+}
+
+/// <summary>The wne:tcg element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -26,23 +34,15 @@ namespace OfficeOpenXml.Office.Word;
 /// </remarks>
 public partial class TemplateCommandGroup : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "tcg"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_Tcg"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "tcg"), new(Ns.wne, "CT_Tcg"));
 
-    public TemplateCommandGroup()
-    {
-    }
+    public TemplateCommandGroup() { }
 
-    public TemplateCommandGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TemplateCommandGroup(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TemplateCommandGroup(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TemplateCommandGroup(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TemplateCommandGroup(string outerXml) : base(outerXml)
-    {
-    }
+    public TemplateCommandGroup(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -52,51 +52,36 @@ public partial class TemplateCommandGroup : OpenXmlPartRootElement
         builder.AddChild(KeyMapCustomizations.ElementType, static () => new KeyMapCustomizations());
         builder.AddChild(MismatchedKeyMapCustomization.ElementType, static () => new MismatchedKeyMapCustomization());
         builder.AddChild(Toolbars.ElementType, static () => new Toolbars());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(KeyMapCustomizations.ElementType, 0, 0),
-            new ElementParticle(MismatchedKeyMapCustomization.ElementType, 0, 0),
-            new ElementParticle(Toolbars.ElementType, 0, 1),
-            new ElementParticle(AllocatedCommands.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(KeyMapCustomizations.ElementType, 0, 0),
+            Particle.Element(MismatchedKeyMapCustomization.ElementType, 0, 0),
+            Particle.Element(Toolbars.ElementType, 0, 1),
+            Particle.Element(AllocatedCommands.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TemplateCommandGroup>(deep);
 
-    internal TemplateCommandGroup(CustomizationPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal TemplateCommandGroup(CustomizationPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the CustomizationPart
-    /// </summary>
+    /// <summary>Loads the DOM from the CustomizationPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(CustomizationPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the CustomizationPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the CustomizationPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(CustomizationPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the CustomizationPart associated with this element.
-    /// </summary>
-    public CustomizationPart? CustomizationPart
-    {
-        get => OpenXmlPart as CustomizationPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the CustomizationPart associated with this element.</summary>
+    public CustomizationPart? CustomizationPart { get => OpenXmlPart as CustomizationPart; internal set => OpenXmlPart = value; }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:mcds.</summary>
+/// <summary>The wne:mcds element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -105,66 +90,47 @@ public partial class TemplateCommandGroup : OpenXmlPartRootElement
 /// </remarks>
 public partial class Mcds : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "mcds"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_Mcds"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "mcds"), new(Ns.wne, "CT_Mcds"));
 
-    public Mcds()
-    {
-    }
+    public Mcds() { }
 
-    public Mcds(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Mcds(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Mcds(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Mcds(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Mcds(string outerXml) : base(outerXml)
-    {
-    }
+    public Mcds(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Mcd.ElementType, static () => new Mcd());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Mcd.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Mcd.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Mcds>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:vbaSuppData.</summary>
+/// <summary>The wne:vbaSuppData element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Word.DocEvents" /> <c>&lt;wne:docEvents></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.Mcds" /> <c>&lt;wne:mcds></c></item>
+///   <item><see cref="Office.Word.DocEvents" /> <c>&lt;wne:docEvents></c></item>
+///   <item><see cref="Office.Word.Mcds" /> <c>&lt;wne:mcds></c></item>
 /// </list>
 /// </remarks>
 public partial class VbaSuppData : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "vbaSuppData"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_VbaSuppData"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "vbaSuppData"), new(Ns.wne, "CT_VbaSuppData"));
 
-    public VbaSuppData()
-    {
-    }
+    public VbaSuppData() { }
 
-    public VbaSuppData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public VbaSuppData(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public VbaSuppData(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public VbaSuppData(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public VbaSuppData(string outerXml) : base(outerXml)
-    {
-    }
+    public VbaSuppData(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -172,63 +138,40 @@ public partial class VbaSuppData : OpenXmlPartRootElement
         builder.SetSchema(ElementType);
         builder.AddChild(DocEvents.ElementType, static () => new DocEvents());
         builder.AddChild(Mcds.ElementType, static () => new Mcds());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(DocEvents.ElementType, 0, 1),
-            new ElementParticle(Mcds.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(DocEvents.ElementType, 0, 1),
+            Particle.Element(Mcds.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents wne:docEvents. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public DocEvents? DocEvents
-    {
-        get => GetElement(DocEvents.ElementType) as DocEvents;
-        set => SetElement(value, DocEvents.ElementType);
-    }
+    /// <summary>Represents wne:docEvents</summary>
+    public DocEvents? DocEvents { get => GetElement(DocEvents.ElementType) as DocEvents; set => SetElement(value, DocEvents.ElementType); }
 
-    /// <summary>Represents wne:mcds. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public Mcds? Mcds
-    {
-        get => GetElement(Mcds.ElementType) as Mcds;
-        set => SetElement(value, Mcds.ElementType);
-    }
+    /// <summary>Represents wne:mcds</summary>
+    public Mcds? Mcds { get => GetElement(Mcds.ElementType) as Mcds; set => SetElement(value, Mcds.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VbaSuppData>(deep);
 
-    internal VbaSuppData(VbaDataPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal VbaSuppData(VbaDataPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the VbaDataPart
-    /// </summary>
+    /// <summary>Loads the DOM from the VbaDataPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(VbaDataPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the VbaDataPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the VbaDataPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(VbaDataPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the VbaDataPart associated with this element.
-    /// </summary>
-    public VbaDataPart? VbaDataPart
-    {
-        get => OpenXmlPart as VbaDataPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the VbaDataPart associated with this element.</summary>
+    public VbaDataPart? VbaDataPart { get => OpenXmlPart as VbaDataPart; internal set => OpenXmlPart = value; }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:recipients.</summary>
+/// <summary>The wne:recipients element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -237,83 +180,58 @@ public partial class VbaSuppData : OpenXmlPartRootElement
 /// </remarks>
 public partial class MailMergeRecipients : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "recipients"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_HashedRecipients"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "recipients"), new(Ns.wne, "CT_HashedRecipients"));
 
-    public MailMergeRecipients()
-    {
-    }
+    public MailMergeRecipients() { }
 
-    public MailMergeRecipients(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MailMergeRecipients(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MailMergeRecipients(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MailMergeRecipients(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MailMergeRecipients(string outerXml) : base(outerXml)
-    {
-    }
+    public MailMergeRecipients(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(SingleDataSourceRecord.ElementType, static () => new SingleDataSourceRecord());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(SingleDataSourceRecord.ElementType, 1, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SingleDataSourceRecord.ElementType, 1, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MailMergeRecipients>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:fci.</summary>
+/// <summary>The wne:fci element.</summary>
 public partial class FixedCommandKeyboardCustomization : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "fci"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_Fci"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "fci"), new(Ns.wne, "CT_Fci"));
 
-    /// <summary>Represents wne:fciName in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public StringValue? CommandName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:fciName in the schema</summary>
+    public StringValue? CommandName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents wne:fciIndex in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public HexBinaryValue? CommandIndex
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:fciIndex in the schema</summary>
+    public HexBinaryValue? CommandIndex { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents wne:swArg in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public HexBinaryValue? Argument
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:swArg in the schema</summary>
+    public HexBinaryValue? Argument { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<FixedCommandKeyboardCustomization>()
-            .AddAttribute("wne:fciName", _ => _.CommandName)
-            .AddAttribute("wne:fciIndex", _ => _.CommandIndex, _ => _.AddValidator(new StringValidator() { Length = (2L) }))
-            .AddAttribute("wne:swArg", _ => _.Argument, _ => _.AddValidator(new StringValidator() { Length = (2L) }));
+        builder.AddAttribute<StringValue>("wne:fciName", nameof(CommandName));
+        builder.AddAttribute<HexBinaryValue>("wne:fciIndex", nameof(CommandIndex), new StringValidator() { Length = (2L) });
+        builder.AddAttribute<HexBinaryValue>("wne:swArg", nameof(Argument), new StringValidator() { Length = (2L) });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FixedCommandKeyboardCustomization>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:macro.</summary>
+/// <summary>The wne:macro element.</summary>
 public partial class MacroKeyboardCustomization : MacroWllType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "macro"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_MacroWll"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "macro"), new(Ns.wne, "CT_MacroWll"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -321,14 +239,13 @@ public partial class MacroKeyboardCustomization : MacroWllType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MacroKeyboardCustomization>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:wll.</summary>
+/// <summary>The wne:wll element.</summary>
 public partial class WllMacroKeyboardCustomization : MacroWllType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "wll"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_MacroWll"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "wll"), new(Ns.wne, "CT_MacroWll"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -336,33 +253,27 @@ public partial class WllMacroKeyboardCustomization : MacroWllType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WllMacroKeyboardCustomization>(deep);
 }
 
 public abstract partial class MacroWllType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_MacroWll"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.wne, "CT_MacroWll"));
 
-    /// <summary>Represents wne:macroName in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public StringValue? MacroName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:macroName in the schema</summary>
+    public StringValue? MacroName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<MacroWllType>()
-            .AddAttribute("wne:macroName", _ => _.MacroName);
+        builder.AddAttribute<StringValue>("wne:macroName", nameof(MacroName));
     }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:acd.</summary>
+/// <summary>The wne:acd element.</summary>
 public partial class AllocatedCommandKeyboardCustomization : AcceleratorKeymapType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "acd"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_AcdKeymap"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "acd"), new(Ns.wne, "CT_AcdKeymap"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -370,14 +281,13 @@ public partial class AllocatedCommandKeyboardCustomization : AcceleratorKeymapTy
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AllocatedCommandKeyboardCustomization>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:acdEntry.</summary>
+/// <summary>The wne:acdEntry element.</summary>
 public partial class AllocatedCommandManifestEntry : AcceleratorKeymapType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "acdEntry"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_AcdKeymap"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "acdEntry"), new(Ns.wne, "CT_AcdKeymap"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -385,122 +295,82 @@ public partial class AllocatedCommandManifestEntry : AcceleratorKeymapType
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AllocatedCommandManifestEntry>(deep);
 }
 
 public abstract partial class AcceleratorKeymapType : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_AcdKeymap"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.wne, "CT_AcdKeymap"));
 
-    /// <summary>Represents wne:acdName in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public StringValue? AcceleratorName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:acdName in the schema</summary>
+    public StringValue? AcceleratorName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<AcceleratorKeymapType>()
-            .AddAttribute("wne:acdName", _ => _.AcceleratorName);
+        builder.AddAttribute<StringValue>("wne:acdName", nameof(AcceleratorName));
     }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:wch.</summary>
+/// <summary>The wne:wch element.</summary>
 public partial class CharacterInsertion : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "wch"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_LongHexNumber"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "wch"), new(Ns.wne, "CT_LongHexNumber"));
 
-    /// <summary>Represents wne:val in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public HexBinaryValue? Val
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:val in the schema</summary>
+    public HexBinaryValue? Val { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<CharacterInsertion>()
-            .AddAttribute("wne:val", _ => _.Val, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new StringValidator() { Length = (4L) });
-            });
+        builder.AddAttribute<HexBinaryValue>("wne:val", nameof(Val), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { Length = (4L) });
+        });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CharacterInsertion>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:keymap.</summary>
+/// <summary>The wne:keymap element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Word.AllocatedCommandKeyboardCustomization" /> <c>&lt;wne:acd></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.FixedCommandKeyboardCustomization" /> <c>&lt;wne:fci></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.CharacterInsertion" /> <c>&lt;wne:wch></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.MacroKeyboardCustomization" /> <c>&lt;wne:macro></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.WllMacroKeyboardCustomization" /> <c>&lt;wne:wll></c></item>
+///   <item><see cref="Office.Word.AllocatedCommandKeyboardCustomization" /> <c>&lt;wne:acd></c></item>
+///   <item><see cref="Office.Word.FixedCommandKeyboardCustomization" /> <c>&lt;wne:fci></c></item>
+///   <item><see cref="Office.Word.CharacterInsertion" /> <c>&lt;wne:wch></c></item>
+///   <item><see cref="Office.Word.MacroKeyboardCustomization" /> <c>&lt;wne:macro></c></item>
+///   <item><see cref="Office.Word.WllMacroKeyboardCustomization" /> <c>&lt;wne:wll></c></item>
 /// </list>
 /// </remarks>
 public partial class KeyMapEntry : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "keymap"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_Keymap"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "keymap"), new(Ns.wne, "CT_Keymap"));
 
-    public KeyMapEntry()
-    {
-    }
+    public KeyMapEntry() { }
 
-    public KeyMapEntry(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public KeyMapEntry(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public KeyMapEntry(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public KeyMapEntry(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public KeyMapEntry(string outerXml) : base(outerXml)
-    {
-    }
+    public KeyMapEntry(string outerXml) : base(outerXml) { }
 
-    /// <summary>Represents wne:chmPrimary in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public HexBinaryValue? CharacterMapPrimary
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:chmPrimary in the schema</summary>
+    public HexBinaryValue? CharacterMapPrimary { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents wne:chmSecondary in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public HexBinaryValue? CharacterMapSecondary
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:chmSecondary in the schema</summary>
+    public HexBinaryValue? CharacterMapSecondary { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents wne:kcmPrimary in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public HexBinaryValue? KeyCodePrimary
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:kcmPrimary in the schema</summary>
+    public HexBinaryValue? KeyCodePrimary { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents wne:kcmSecondary in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public HexBinaryValue? KeyCodeSecondary
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:kcmSecondary in the schema</summary>
+    public HexBinaryValue? KeyCodeSecondary { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents wne:mask in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public OnOffValue? Mask
-    {
-        get => GetAttribute<OnOffValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:mask in the schema</summary>
+    public OnOffValue? Mask { get => GetAttribute<OnOffValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -511,180 +381,112 @@ public partial class KeyMapEntry : OpenXmlCompositeElement
         builder.AddChild(CharacterInsertion.ElementType, static () => new CharacterInsertion());
         builder.AddChild(MacroKeyboardCustomization.ElementType, static () => new MacroKeyboardCustomization());
         builder.AddChild(WllMacroKeyboardCustomization.ElementType, static () => new WllMacroKeyboardCustomization());
-        builder.AddElement<KeyMapEntry>()
-            .AddAttribute("wne:chmPrimary", _ => _.CharacterMapPrimary, _ => _.AddValidator(new StringValidator() { Length = (2L) }))
-            .AddAttribute("wne:chmSecondary", _ => _.CharacterMapSecondary, _ => _.AddValidator(new StringValidator() { Length = (2L) }))
-            .AddAttribute("wne:kcmPrimary", _ => _.KeyCodePrimary, _ => _.AddValidator(new StringValidator() { Length = (2L) }))
-            .AddAttribute("wne:kcmSecondary", _ => _.KeyCodeSecondary, _ => _.AddValidator(new StringValidator() { Length = (2L) }))
-            .AddAttribute("wne:mask", _ => _.Mask);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
-        {
-            new ElementParticle(FixedCommandKeyboardCustomization.ElementType, 1, 1),
-            new ElementParticle(MacroKeyboardCustomization.ElementType, 1, 1),
-            new ElementParticle(AllocatedCommandKeyboardCustomization.ElementType, 1, 1),
-            new ElementParticle(WllMacroKeyboardCustomization.ElementType, 1, 1),
-            new ElementParticle(CharacterInsertion.ElementType, 1, 1)
-        };
+        builder.AddAttribute<HexBinaryValue>("wne:chmPrimary", nameof(CharacterMapPrimary), new StringValidator() { Length = (2L) });
+        builder.AddAttribute<HexBinaryValue>("wne:chmSecondary", nameof(CharacterMapSecondary), new StringValidator() { Length = (2L) });
+        builder.AddAttribute<HexBinaryValue>("wne:kcmPrimary", nameof(KeyCodePrimary), new StringValidator() { Length = (2L) });
+        builder.AddAttribute<HexBinaryValue>("wne:kcmSecondary", nameof(KeyCodeSecondary), new StringValidator() { Length = (2L) });
+        builder.AddAttribute<OnOffValue>("wne:mask", nameof(Mask));
+        builder.Particle = Particle.Choice(0, 1, [
+            Particle.Element(FixedCommandKeyboardCustomization.ElementType),
+            Particle.Element(MacroKeyboardCustomization.ElementType),
+            Particle.Element(AllocatedCommandKeyboardCustomization.ElementType),
+            Particle.Element(WllMacroKeyboardCustomization.ElementType),
+            Particle.Element(CharacterInsertion.ElementType)]);
     }
 
-    /// <summary>Represents wne:fci. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public FixedCommandKeyboardCustomization? FixedCommandKeyboardCustomization
-    {
-        get => GetElement(FixedCommandKeyboardCustomization.ElementType) as FixedCommandKeyboardCustomization;
-        set => SetElement(value, FixedCommandKeyboardCustomization.ElementType);
-    }
+    /// <summary>Represents wne:fci</summary>
+    public FixedCommandKeyboardCustomization? FixedCommandKeyboardCustomization { get => GetElement(FixedCommandKeyboardCustomization.ElementType) as FixedCommandKeyboardCustomization; set => SetElement(value, FixedCommandKeyboardCustomization.ElementType); }
 
-    /// <summary>Represents wne:macro. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public MacroKeyboardCustomization? MacroKeyboardCustomization
-    {
-        get => GetElement(MacroKeyboardCustomization.ElementType) as MacroKeyboardCustomization;
-        set => SetElement(value, MacroKeyboardCustomization.ElementType);
-    }
+    /// <summary>Represents wne:macro</summary>
+    public MacroKeyboardCustomization? MacroKeyboardCustomization { get => GetElement(MacroKeyboardCustomization.ElementType) as MacroKeyboardCustomization; set => SetElement(value, MacroKeyboardCustomization.ElementType); }
 
-    /// <summary>Represents wne:acd. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public AllocatedCommandKeyboardCustomization? AllocatedCommandKeyboardCustomization
-    {
-        get => GetElement(AllocatedCommandKeyboardCustomization.ElementType) as AllocatedCommandKeyboardCustomization;
-        set => SetElement(value, AllocatedCommandKeyboardCustomization.ElementType);
-    }
+    /// <summary>Represents wne:acd</summary>
+    public AllocatedCommandKeyboardCustomization? AllocatedCommandKeyboardCustomization { get => GetElement(AllocatedCommandKeyboardCustomization.ElementType) as AllocatedCommandKeyboardCustomization; set => SetElement(value, AllocatedCommandKeyboardCustomization.ElementType); }
 
-    /// <summary>Represents wne:wll. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public WllMacroKeyboardCustomization? WllMacroKeyboardCustomization
-    {
-        get => GetElement(WllMacroKeyboardCustomization.ElementType) as WllMacroKeyboardCustomization;
-        set => SetElement(value, WllMacroKeyboardCustomization.ElementType);
-    }
+    /// <summary>Represents wne:wll</summary>
+    public WllMacroKeyboardCustomization? WllMacroKeyboardCustomization { get => GetElement(WllMacroKeyboardCustomization.ElementType) as WllMacroKeyboardCustomization; set => SetElement(value, WllMacroKeyboardCustomization.ElementType); }
 
-    /// <summary>Represents wne:wch. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public CharacterInsertion? CharacterInsertion
-    {
-        get => GetElement(CharacterInsertion.ElementType) as CharacterInsertion;
-        set => SetElement(value, CharacterInsertion.ElementType);
-    }
+    /// <summary>Represents wne:wch</summary>
+    public CharacterInsertion? CharacterInsertion { get => GetElement(CharacterInsertion.ElementType) as CharacterInsertion; set => SetElement(value, CharacterInsertion.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<KeyMapEntry>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:acd.</summary>
+/// <summary>The wne:acd element.</summary>
 public partial class AllocatedCommand : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "acd"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_Acd"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "acd"), new(Ns.wne, "CT_Acd"));
 
-    /// <summary>Represents wne:argValue in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public StringValue? ArgumentValue
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:argValue in the schema</summary>
+    public StringValue? ArgumentValue { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents wne:fciBasedOn in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public StringValue? CommandBasedOn
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:fciBasedOn in the schema</summary>
+    public StringValue? CommandBasedOn { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents wne:fciIndexBasedOn in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public HexBinaryValue? CommandIndexBasedOn
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:fciIndexBasedOn in the schema</summary>
+    public HexBinaryValue? CommandIndexBasedOn { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents wne:acdName in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public StringValue? AcceleratorName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:acdName in the schema</summary>
+    public StringValue? AcceleratorName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<AllocatedCommand>()
-            .AddAttribute("wne:argValue", _ => _.ArgumentValue)
-            .AddAttribute("wne:fciBasedOn", _ => _.CommandBasedOn)
-            .AddAttribute("wne:fciIndexBasedOn", _ => _.CommandIndexBasedOn, _ => _.AddValidator(new StringValidator() { Length = (2L) }))
-            .AddAttribute("wne:acdName", _ => _.AcceleratorName);
+        builder.AddAttribute<StringValue>("wne:argValue", nameof(ArgumentValue));
+        builder.AddAttribute<StringValue>("wne:fciBasedOn", nameof(CommandBasedOn));
+        builder.AddAttribute<HexBinaryValue>("wne:fciIndexBasedOn", nameof(CommandIndexBasedOn), new StringValidator() { Length = (2L) });
+        builder.AddAttribute<StringValue>("wne:acdName", nameof(AcceleratorName));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AllocatedCommand>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:mcd.</summary>
+/// <summary>The wne:mcd element.</summary>
 public partial class Mcd : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "mcd"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_Mcd"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "mcd"), new(Ns.wne, "CT_Mcd"));
 
-    /// <summary>Represents wne:macroName in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public StringValue? MacroName
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:macroName in the schema</summary>
+    public StringValue? MacroName { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents wne:name in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:name in the schema</summary>
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents wne:menuHelp in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public StringValue? MenuHelp
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:menuHelp in the schema</summary>
+    public StringValue? MenuHelp { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents wne:bEncrypt in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public HexBinaryValue? BEncrypt
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:bEncrypt in the schema</summary>
+    public HexBinaryValue? BEncrypt { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents wne:cmg in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public HexBinaryValue? Cmg
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:cmg in the schema</summary>
+    public HexBinaryValue? Cmg { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Mcd>()
-            .AddAttribute("wne:macroName", _ => _.MacroName)
-            .AddAttribute("wne:name", _ => _.Name)
-            .AddAttribute("wne:menuHelp", _ => _.MenuHelp)
-            .AddAttribute("wne:bEncrypt", _ => _.BEncrypt, _ => _.AddValidator(new StringValidator() { Length = (1L) }))
-            .AddAttribute("wne:cmg", _ => _.Cmg, _ => _.AddValidator(new StringValidator() { Length = (1L) }));
+        builder.AddAttribute<StringValue>("wne:macroName", nameof(MacroName));
+        builder.AddAttribute<StringValue>("wne:name", nameof(Name));
+        builder.AddAttribute<StringValue>("wne:menuHelp", nameof(MenuHelp));
+        builder.AddAttribute<HexBinaryValue>("wne:bEncrypt", nameof(BEncrypt), new StringValidator() { Length = (1L) });
+        builder.AddAttribute<HexBinaryValue>("wne:cmg", nameof(Cmg), new StringValidator() { Length = (1L) });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("wne:name"), 0, 255) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("wne:bEncrypt"), true, new string[] { "0" }) { Version = FileFormatVersions.Office2010 });
         builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("wne:cmg"), true, new string[] { "56" }) { Version = FileFormatVersions.Office2010 });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Mcd>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:eventDocNew.</summary>
+/// <summary>The wne:eventDocNew element.</summary>
 public partial class EventDocNewXsdString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "eventDocNew"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "eventDocNew"), new(Ns.xsd, "string"));
 
-    public EventDocNewXsdString()
-    {
-    }
+    public EventDocNewXsdString() { }
 
-    public EventDocNewXsdString(string text) : base(text)
-    {
-    }
+    public EventDocNewXsdString(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -697,22 +499,17 @@ public partial class EventDocNewXsdString : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EventDocNewXsdString>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:eventDocOpen.</summary>
+/// <summary>The wne:eventDocOpen element.</summary>
 public partial class EventDocOpenXsdString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "eventDocOpen"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "eventDocOpen"), new(Ns.xsd, "string"));
 
-    public EventDocOpenXsdString()
-    {
-    }
+    public EventDocOpenXsdString() { }
 
-    public EventDocOpenXsdString(string text) : base(text)
-    {
-    }
+    public EventDocOpenXsdString(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -725,22 +522,17 @@ public partial class EventDocOpenXsdString : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EventDocOpenXsdString>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:eventDocClose.</summary>
+/// <summary>The wne:eventDocClose element.</summary>
 public partial class EventDocCloseXsdString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "eventDocClose"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "eventDocClose"), new(Ns.xsd, "string"));
 
-    public EventDocCloseXsdString()
-    {
-    }
+    public EventDocCloseXsdString() { }
 
-    public EventDocCloseXsdString(string text) : base(text)
-    {
-    }
+    public EventDocCloseXsdString(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -753,22 +545,17 @@ public partial class EventDocCloseXsdString : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EventDocCloseXsdString>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:eventDocSync.</summary>
+/// <summary>The wne:eventDocSync element.</summary>
 public partial class EventDocSyncXsdString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "eventDocSync"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "eventDocSync"), new(Ns.xsd, "string"));
 
-    public EventDocSyncXsdString()
-    {
-    }
+    public EventDocSyncXsdString() { }
 
-    public EventDocSyncXsdString(string text) : base(text)
-    {
-    }
+    public EventDocSyncXsdString(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -781,22 +568,17 @@ public partial class EventDocSyncXsdString : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EventDocSyncXsdString>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:eventDocXmlAfterInsert.</summary>
+/// <summary>The wne:eventDocXmlAfterInsert element.</summary>
 public partial class EventDocXmlAfterInsertXsdString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "eventDocXmlAfterInsert"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "eventDocXmlAfterInsert"), new(Ns.xsd, "string"));
 
-    public EventDocXmlAfterInsertXsdString()
-    {
-    }
+    public EventDocXmlAfterInsertXsdString() { }
 
-    public EventDocXmlAfterInsertXsdString(string text) : base(text)
-    {
-    }
+    public EventDocXmlAfterInsertXsdString(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -809,22 +591,17 @@ public partial class EventDocXmlAfterInsertXsdString : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EventDocXmlAfterInsertXsdString>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:eventDocXmlBeforeDelete.</summary>
+/// <summary>The wne:eventDocXmlBeforeDelete element.</summary>
 public partial class EventDocXmlBeforeDeleteXsdString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "eventDocXmlBeforeDelete"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "eventDocXmlBeforeDelete"), new(Ns.xsd, "string"));
 
-    public EventDocXmlBeforeDeleteXsdString()
-    {
-    }
+    public EventDocXmlBeforeDeleteXsdString() { }
 
-    public EventDocXmlBeforeDeleteXsdString(string text) : base(text)
-    {
-    }
+    public EventDocXmlBeforeDeleteXsdString(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -837,22 +614,17 @@ public partial class EventDocXmlBeforeDeleteXsdString : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EventDocXmlBeforeDeleteXsdString>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:eventDocContentControlAfterInsert.</summary>
+/// <summary>The wne:eventDocContentControlAfterInsert element.</summary>
 public partial class EventDocContentControlAfterInsertXsdString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "eventDocContentControlAfterInsert"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "eventDocContentControlAfterInsert"), new(Ns.xsd, "string"));
 
-    public EventDocContentControlAfterInsertXsdString()
-    {
-    }
+    public EventDocContentControlAfterInsertXsdString() { }
 
-    public EventDocContentControlAfterInsertXsdString(string text) : base(text)
-    {
-    }
+    public EventDocContentControlAfterInsertXsdString(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -865,22 +637,17 @@ public partial class EventDocContentControlAfterInsertXsdString : OpenXmlLeafTex
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EventDocContentControlAfterInsertXsdString>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:eventDocContentControlBeforeDelete.</summary>
+/// <summary>The wne:eventDocContentControlBeforeDelete element.</summary>
 public partial class EventDocContentControlBeforeDeleteXsdString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "eventDocContentControlBeforeDelete"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "eventDocContentControlBeforeDelete"), new(Ns.xsd, "string"));
 
-    public EventDocContentControlBeforeDeleteXsdString()
-    {
-    }
+    public EventDocContentControlBeforeDeleteXsdString() { }
 
-    public EventDocContentControlBeforeDeleteXsdString(string text) : base(text)
-    {
-    }
+    public EventDocContentControlBeforeDeleteXsdString(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -893,22 +660,17 @@ public partial class EventDocContentControlBeforeDeleteXsdString : OpenXmlLeafTe
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EventDocContentControlBeforeDeleteXsdString>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:eventDocContentControlOnExit.</summary>
+/// <summary>The wne:eventDocContentControlOnExit element.</summary>
 public partial class EventDocContentControlOnExistXsdString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "eventDocContentControlOnExit"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "eventDocContentControlOnExit"), new(Ns.xsd, "string"));
 
-    public EventDocContentControlOnExistXsdString()
-    {
-    }
+    public EventDocContentControlOnExistXsdString() { }
 
-    public EventDocContentControlOnExistXsdString(string text) : base(text)
-    {
-    }
+    public EventDocContentControlOnExistXsdString(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -921,22 +683,17 @@ public partial class EventDocContentControlOnExistXsdString : OpenXmlLeafTextEle
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EventDocContentControlOnExistXsdString>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:eventDocContentControlOnEnter.</summary>
+/// <summary>The wne:eventDocContentControlOnEnter element.</summary>
 public partial class EventDocContentControlOnEnterXsdString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "eventDocContentControlOnEnter"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "eventDocContentControlOnEnter"), new(Ns.xsd, "string"));
 
-    public EventDocContentControlOnEnterXsdString()
-    {
-    }
+    public EventDocContentControlOnEnterXsdString() { }
 
-    public EventDocContentControlOnEnterXsdString(string text) : base(text)
-    {
-    }
+    public EventDocContentControlOnEnterXsdString(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -949,22 +706,17 @@ public partial class EventDocContentControlOnEnterXsdString : OpenXmlLeafTextEle
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EventDocContentControlOnEnterXsdString>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:eventDocStoreUpdate.</summary>
+/// <summary>The wne:eventDocStoreUpdate element.</summary>
 public partial class EventDocStoreUpdateXsdString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "eventDocStoreUpdate"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "eventDocStoreUpdate"), new(Ns.xsd, "string"));
 
-    public EventDocStoreUpdateXsdString()
-    {
-    }
+    public EventDocStoreUpdateXsdString() { }
 
-    public EventDocStoreUpdateXsdString(string text) : base(text)
-    {
-    }
+    public EventDocStoreUpdateXsdString(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -977,22 +729,17 @@ public partial class EventDocStoreUpdateXsdString : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EventDocStoreUpdateXsdString>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:eventDocContentControlContentUpdate.</summary>
+/// <summary>The wne:eventDocContentControlContentUpdate element.</summary>
 public partial class EventDocContentControlUpdateXsdString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "eventDocContentControlContentUpdate"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "eventDocContentControlContentUpdate"), new(Ns.xsd, "string"));
 
-    public EventDocContentControlUpdateXsdString()
-    {
-    }
+    public EventDocContentControlUpdateXsdString() { }
 
-    public EventDocContentControlUpdateXsdString(string text) : base(text)
-    {
-    }
+    public EventDocContentControlUpdateXsdString(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1005,22 +752,17 @@ public partial class EventDocContentControlUpdateXsdString : OpenXmlLeafTextElem
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EventDocContentControlUpdateXsdString>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:eventDocBuildingBlockAfterInsert.</summary>
+/// <summary>The wne:eventDocBuildingBlockAfterInsert element.</summary>
 public partial class EventDocBuildingBlockAfterInsertXsdString : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "eventDocBuildingBlockAfterInsert"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "eventDocBuildingBlockAfterInsert"), new(Ns.xsd, "string"));
 
-    public EventDocBuildingBlockAfterInsertXsdString()
-    {
-    }
+    public EventDocBuildingBlockAfterInsertXsdString() { }
 
-    public EventDocBuildingBlockAfterInsertXsdString(string text) : base(text)
-    {
-    }
+    public EventDocBuildingBlockAfterInsertXsdString(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1033,48 +775,39 @@ public partial class EventDocBuildingBlockAfterInsertXsdString : OpenXmlLeafText
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<EventDocBuildingBlockAfterInsertXsdString>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:docEvents.</summary>
+/// <summary>The wne:docEvents element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Word.EventDocNewXsdString" /> <c>&lt;wne:eventDocNew></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.EventDocOpenXsdString" /> <c>&lt;wne:eventDocOpen></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.EventDocCloseXsdString" /> <c>&lt;wne:eventDocClose></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.EventDocSyncXsdString" /> <c>&lt;wne:eventDocSync></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.EventDocXmlAfterInsertXsdString" /> <c>&lt;wne:eventDocXmlAfterInsert></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.EventDocXmlBeforeDeleteXsdString" /> <c>&lt;wne:eventDocXmlBeforeDelete></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.EventDocContentControlAfterInsertXsdString" /> <c>&lt;wne:eventDocContentControlAfterInsert></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.EventDocContentControlBeforeDeleteXsdString" /> <c>&lt;wne:eventDocContentControlBeforeDelete></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.EventDocContentControlOnExistXsdString" /> <c>&lt;wne:eventDocContentControlOnExit></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.EventDocContentControlOnEnterXsdString" /> <c>&lt;wne:eventDocContentControlOnEnter></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.EventDocStoreUpdateXsdString" /> <c>&lt;wne:eventDocStoreUpdate></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.EventDocContentControlUpdateXsdString" /> <c>&lt;wne:eventDocContentControlContentUpdate></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.EventDocBuildingBlockAfterInsertXsdString" /> <c>&lt;wne:eventDocBuildingBlockAfterInsert></c></item>
+///   <item><see cref="Office.Word.EventDocNewXsdString" /> <c>&lt;wne:eventDocNew></c></item>
+///   <item><see cref="Office.Word.EventDocOpenXsdString" /> <c>&lt;wne:eventDocOpen></c></item>
+///   <item><see cref="Office.Word.EventDocCloseXsdString" /> <c>&lt;wne:eventDocClose></c></item>
+///   <item><see cref="Office.Word.EventDocSyncXsdString" /> <c>&lt;wne:eventDocSync></c></item>
+///   <item><see cref="Office.Word.EventDocXmlAfterInsertXsdString" /> <c>&lt;wne:eventDocXmlAfterInsert></c></item>
+///   <item><see cref="Office.Word.EventDocXmlBeforeDeleteXsdString" /> <c>&lt;wne:eventDocXmlBeforeDelete></c></item>
+///   <item><see cref="Office.Word.EventDocContentControlAfterInsertXsdString" /> <c>&lt;wne:eventDocContentControlAfterInsert></c></item>
+///   <item><see cref="Office.Word.EventDocContentControlBeforeDeleteXsdString" /> <c>&lt;wne:eventDocContentControlBeforeDelete></c></item>
+///   <item><see cref="Office.Word.EventDocContentControlOnExistXsdString" /> <c>&lt;wne:eventDocContentControlOnExit></c></item>
+///   <item><see cref="Office.Word.EventDocContentControlOnEnterXsdString" /> <c>&lt;wne:eventDocContentControlOnEnter></c></item>
+///   <item><see cref="Office.Word.EventDocStoreUpdateXsdString" /> <c>&lt;wne:eventDocStoreUpdate></c></item>
+///   <item><see cref="Office.Word.EventDocContentControlUpdateXsdString" /> <c>&lt;wne:eventDocContentControlContentUpdate></c></item>
+///   <item><see cref="Office.Word.EventDocBuildingBlockAfterInsertXsdString" /> <c>&lt;wne:eventDocBuildingBlockAfterInsert></c></item>
 /// </list>
 /// </remarks>
 public partial class DocEvents : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "docEvents"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_DocEvents"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "docEvents"), new(Ns.wne, "CT_DocEvents"));
 
-    public DocEvents()
-    {
-    }
+    public DocEvents() { }
 
-    public DocEvents(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DocEvents(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DocEvents(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DocEvents(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DocEvents(string outerXml) : base(outerXml)
-    {
-    }
+    public DocEvents(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1093,120 +826,65 @@ public partial class DocEvents : OpenXmlCompositeElement
         builder.AddChild(EventDocStoreUpdateXsdString.ElementType, static () => new EventDocStoreUpdateXsdString());
         builder.AddChild(EventDocContentControlUpdateXsdString.ElementType, static () => new EventDocContentControlUpdateXsdString());
         builder.AddChild(EventDocBuildingBlockAfterInsertXsdString.ElementType, static () => new EventDocBuildingBlockAfterInsertXsdString());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(EventDocNewXsdString.ElementType, 0, 1),
-            new ElementParticle(EventDocOpenXsdString.ElementType, 0, 1),
-            new ElementParticle(EventDocCloseXsdString.ElementType, 0, 1),
-            new ElementParticle(EventDocSyncXsdString.ElementType, 0, 1),
-            new ElementParticle(EventDocXmlAfterInsertXsdString.ElementType, 0, 1),
-            new ElementParticle(EventDocXmlBeforeDeleteXsdString.ElementType, 0, 1),
-            new ElementParticle(EventDocContentControlAfterInsertXsdString.ElementType, 0, 1),
-            new ElementParticle(EventDocContentControlBeforeDeleteXsdString.ElementType, 0, 1),
-            new ElementParticle(EventDocContentControlOnExistXsdString.ElementType, 0, 1),
-            new ElementParticle(EventDocContentControlOnEnterXsdString.ElementType, 0, 1),
-            new ElementParticle(EventDocStoreUpdateXsdString.ElementType, 0, 1),
-            new ElementParticle(EventDocContentControlUpdateXsdString.ElementType, 0, 1),
-            new ElementParticle(EventDocBuildingBlockAfterInsertXsdString.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(EventDocNewXsdString.ElementType, 0, 1),
+            Particle.Element(EventDocOpenXsdString.ElementType, 0, 1),
+            Particle.Element(EventDocCloseXsdString.ElementType, 0, 1),
+            Particle.Element(EventDocSyncXsdString.ElementType, 0, 1),
+            Particle.Element(EventDocXmlAfterInsertXsdString.ElementType, 0, 1),
+            Particle.Element(EventDocXmlBeforeDeleteXsdString.ElementType, 0, 1),
+            Particle.Element(EventDocContentControlAfterInsertXsdString.ElementType, 0, 1),
+            Particle.Element(EventDocContentControlBeforeDeleteXsdString.ElementType, 0, 1),
+            Particle.Element(EventDocContentControlOnExistXsdString.ElementType, 0, 1),
+            Particle.Element(EventDocContentControlOnEnterXsdString.ElementType, 0, 1),
+            Particle.Element(EventDocStoreUpdateXsdString.ElementType, 0, 1),
+            Particle.Element(EventDocContentControlUpdateXsdString.ElementType, 0, 1),
+            Particle.Element(EventDocBuildingBlockAfterInsertXsdString.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents wne:eventDocNew. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public EventDocNewXsdString? EventDocNewXsdString
-    {
-        get => GetElement(EventDocNewXsdString.ElementType) as EventDocNewXsdString;
-        set => SetElement(value, EventDocNewXsdString.ElementType);
-    }
+    /// <summary>Represents wne:eventDocNew</summary>
+    public EventDocNewXsdString? EventDocNewXsdString { get => GetElement(EventDocNewXsdString.ElementType) as EventDocNewXsdString; set => SetElement(value, EventDocNewXsdString.ElementType); }
 
-    /// <summary>Represents wne:eventDocOpen. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public EventDocOpenXsdString? EventDocOpenXsdString
-    {
-        get => GetElement(EventDocOpenXsdString.ElementType) as EventDocOpenXsdString;
-        set => SetElement(value, EventDocOpenXsdString.ElementType);
-    }
+    /// <summary>Represents wne:eventDocOpen</summary>
+    public EventDocOpenXsdString? EventDocOpenXsdString { get => GetElement(EventDocOpenXsdString.ElementType) as EventDocOpenXsdString; set => SetElement(value, EventDocOpenXsdString.ElementType); }
 
-    /// <summary>Represents wne:eventDocClose. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public EventDocCloseXsdString? EventDocCloseXsdString
-    {
-        get => GetElement(EventDocCloseXsdString.ElementType) as EventDocCloseXsdString;
-        set => SetElement(value, EventDocCloseXsdString.ElementType);
-    }
+    /// <summary>Represents wne:eventDocClose</summary>
+    public EventDocCloseXsdString? EventDocCloseXsdString { get => GetElement(EventDocCloseXsdString.ElementType) as EventDocCloseXsdString; set => SetElement(value, EventDocCloseXsdString.ElementType); }
 
-    /// <summary>Represents wne:eventDocSync. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public EventDocSyncXsdString? EventDocSyncXsdString
-    {
-        get => GetElement(EventDocSyncXsdString.ElementType) as EventDocSyncXsdString;
-        set => SetElement(value, EventDocSyncXsdString.ElementType);
-    }
+    /// <summary>Represents wne:eventDocSync</summary>
+    public EventDocSyncXsdString? EventDocSyncXsdString { get => GetElement(EventDocSyncXsdString.ElementType) as EventDocSyncXsdString; set => SetElement(value, EventDocSyncXsdString.ElementType); }
 
-    /// <summary>Represents wne:eventDocXmlAfterInsert. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public EventDocXmlAfterInsertXsdString? EventDocXmlAfterInsertXsdString
-    {
-        get => GetElement(EventDocXmlAfterInsertXsdString.ElementType) as EventDocXmlAfterInsertXsdString;
-        set => SetElement(value, EventDocXmlAfterInsertXsdString.ElementType);
-    }
+    /// <summary>Represents wne:eventDocXmlAfterInsert</summary>
+    public EventDocXmlAfterInsertXsdString? EventDocXmlAfterInsertXsdString { get => GetElement(EventDocXmlAfterInsertXsdString.ElementType) as EventDocXmlAfterInsertXsdString; set => SetElement(value, EventDocXmlAfterInsertXsdString.ElementType); }
 
-    /// <summary>Represents wne:eventDocXmlBeforeDelete. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public EventDocXmlBeforeDeleteXsdString? EventDocXmlBeforeDeleteXsdString
-    {
-        get => GetElement(EventDocXmlBeforeDeleteXsdString.ElementType) as EventDocXmlBeforeDeleteXsdString;
-        set => SetElement(value, EventDocXmlBeforeDeleteXsdString.ElementType);
-    }
+    /// <summary>Represents wne:eventDocXmlBeforeDelete</summary>
+    public EventDocXmlBeforeDeleteXsdString? EventDocXmlBeforeDeleteXsdString { get => GetElement(EventDocXmlBeforeDeleteXsdString.ElementType) as EventDocXmlBeforeDeleteXsdString; set => SetElement(value, EventDocXmlBeforeDeleteXsdString.ElementType); }
 
-    /// <summary>Represents wne:eventDocContentControlAfterInsert. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public EventDocContentControlAfterInsertXsdString? EventDocContentControlAfterInsertXsdString
-    {
-        get => GetElement(EventDocContentControlAfterInsertXsdString.ElementType) as EventDocContentControlAfterInsertXsdString;
-        set => SetElement(value, EventDocContentControlAfterInsertXsdString.ElementType);
-    }
+    /// <summary>Represents wne:eventDocContentControlAfterInsert</summary>
+    public EventDocContentControlAfterInsertXsdString? EventDocContentControlAfterInsertXsdString { get => GetElement(EventDocContentControlAfterInsertXsdString.ElementType) as EventDocContentControlAfterInsertXsdString; set => SetElement(value, EventDocContentControlAfterInsertXsdString.ElementType); }
 
-    /// <summary>Represents wne:eventDocContentControlBeforeDelete. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public EventDocContentControlBeforeDeleteXsdString? EventDocContentControlBeforeDeleteXsdString
-    {
-        get => GetElement(EventDocContentControlBeforeDeleteXsdString.ElementType) as EventDocContentControlBeforeDeleteXsdString;
-        set => SetElement(value, EventDocContentControlBeforeDeleteXsdString.ElementType);
-    }
+    /// <summary>Represents wne:eventDocContentControlBeforeDelete</summary>
+    public EventDocContentControlBeforeDeleteXsdString? EventDocContentControlBeforeDeleteXsdString { get => GetElement(EventDocContentControlBeforeDeleteXsdString.ElementType) as EventDocContentControlBeforeDeleteXsdString; set => SetElement(value, EventDocContentControlBeforeDeleteXsdString.ElementType); }
 
-    /// <summary>Represents wne:eventDocContentControlOnExit. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public EventDocContentControlOnExistXsdString? EventDocContentControlOnExistXsdString
-    {
-        get => GetElement(EventDocContentControlOnExistXsdString.ElementType) as EventDocContentControlOnExistXsdString;
-        set => SetElement(value, EventDocContentControlOnExistXsdString.ElementType);
-    }
+    /// <summary>Represents wne:eventDocContentControlOnExit</summary>
+    public EventDocContentControlOnExistXsdString? EventDocContentControlOnExistXsdString { get => GetElement(EventDocContentControlOnExistXsdString.ElementType) as EventDocContentControlOnExistXsdString; set => SetElement(value, EventDocContentControlOnExistXsdString.ElementType); }
 
-    /// <summary>Represents wne:eventDocContentControlOnEnter. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public EventDocContentControlOnEnterXsdString? EventDocContentControlOnEnterXsdString
-    {
-        get => GetElement(EventDocContentControlOnEnterXsdString.ElementType) as EventDocContentControlOnEnterXsdString;
-        set => SetElement(value, EventDocContentControlOnEnterXsdString.ElementType);
-    }
+    /// <summary>Represents wne:eventDocContentControlOnEnter</summary>
+    public EventDocContentControlOnEnterXsdString? EventDocContentControlOnEnterXsdString { get => GetElement(EventDocContentControlOnEnterXsdString.ElementType) as EventDocContentControlOnEnterXsdString; set => SetElement(value, EventDocContentControlOnEnterXsdString.ElementType); }
 
-    /// <summary>Represents wne:eventDocStoreUpdate. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public EventDocStoreUpdateXsdString? EventDocStoreUpdateXsdString
-    {
-        get => GetElement(EventDocStoreUpdateXsdString.ElementType) as EventDocStoreUpdateXsdString;
-        set => SetElement(value, EventDocStoreUpdateXsdString.ElementType);
-    }
+    /// <summary>Represents wne:eventDocStoreUpdate</summary>
+    public EventDocStoreUpdateXsdString? EventDocStoreUpdateXsdString { get => GetElement(EventDocStoreUpdateXsdString.ElementType) as EventDocStoreUpdateXsdString; set => SetElement(value, EventDocStoreUpdateXsdString.ElementType); }
 
-    /// <summary>Represents wne:eventDocContentControlContentUpdate. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public EventDocContentControlUpdateXsdString? EventDocContentControlUpdateXsdString
-    {
-        get => GetElement(EventDocContentControlUpdateXsdString.ElementType) as EventDocContentControlUpdateXsdString;
-        set => SetElement(value, EventDocContentControlUpdateXsdString.ElementType);
-    }
+    /// <summary>Represents wne:eventDocContentControlContentUpdate</summary>
+    public EventDocContentControlUpdateXsdString? EventDocContentControlUpdateXsdString { get => GetElement(EventDocContentControlUpdateXsdString.ElementType) as EventDocContentControlUpdateXsdString; set => SetElement(value, EventDocContentControlUpdateXsdString.ElementType); }
 
-    /// <summary>Represents wne:eventDocBuildingBlockAfterInsert. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public EventDocBuildingBlockAfterInsertXsdString? EventDocBuildingBlockAfterInsertXsdString
-    {
-        get => GetElement(EventDocBuildingBlockAfterInsertXsdString.ElementType) as EventDocBuildingBlockAfterInsertXsdString;
-        set => SetElement(value, EventDocBuildingBlockAfterInsertXsdString.ElementType);
-    }
+    /// <summary>Represents wne:eventDocBuildingBlockAfterInsert</summary>
+    public EventDocBuildingBlockAfterInsertXsdString? EventDocBuildingBlockAfterInsertXsdString { get => GetElement(EventDocBuildingBlockAfterInsertXsdString.ElementType) as EventDocBuildingBlockAfterInsertXsdString; set => SetElement(value, EventDocBuildingBlockAfterInsertXsdString.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DocEvents>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:acdManifest.</summary>
+/// <summary>The wne:acdManifest element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -1215,64 +893,47 @@ public partial class DocEvents : OpenXmlCompositeElement
 /// </remarks>
 public partial class AllocatedCommandManifest : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "acdManifest"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_AcdManifest"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "acdManifest"), new(Ns.wne, "CT_AcdManifest"));
 
-    public AllocatedCommandManifest()
-    {
-    }
+    public AllocatedCommandManifest() { }
 
-    public AllocatedCommandManifest(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public AllocatedCommandManifest(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public AllocatedCommandManifest(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public AllocatedCommandManifest(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public AllocatedCommandManifest(string outerXml) : base(outerXml)
-    {
-    }
+    public AllocatedCommandManifest(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(AllocatedCommandManifestEntry.ElementType, static () => new AllocatedCommandManifestEntry());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(AllocatedCommandManifestEntry.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(AllocatedCommandManifestEntry.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AllocatedCommandManifest>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:toolbarData.</summary>
+/// <summary>The wne:toolbarData element.</summary>
 public partial class ToolbarData : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "toolbarData"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_Rel"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "toolbarData"), new(Ns.wne, "CT_Rel"));
 
-    /// <summary>Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents r:id in the schema</summary>
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<ToolbarData>()
-            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("r:id", nameof(Id), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ToolbarData>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:keymaps.</summary>
+/// <summary>The wne:keymaps element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -1281,39 +942,28 @@ public partial class ToolbarData : OpenXmlLeafElement
 /// </remarks>
 public partial class KeyMapCustomizations : KeymapsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "keymaps"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_Keymaps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "keymaps"), new(Ns.wne, "CT_Keymaps"));
 
-    public KeyMapCustomizations()
-    {
-    }
+    public KeyMapCustomizations() { }
 
-    public KeyMapCustomizations(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public KeyMapCustomizations(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public KeyMapCustomizations(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public KeyMapCustomizations(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public KeyMapCustomizations(string outerXml) : base(outerXml)
-    {
-    }
+    public KeyMapCustomizations(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(KeyMapEntry.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(KeyMapEntry.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<KeyMapCustomizations>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:keymapsBad.</summary>
+/// <summary>The wne:keymapsBad element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -1322,35 +972,24 @@ public partial class KeyMapCustomizations : KeymapsType
 /// </remarks>
 public partial class MismatchedKeyMapCustomization : KeymapsType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "keymapsBad"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_Keymaps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "keymapsBad"), new(Ns.wne, "CT_Keymaps"));
 
-    public MismatchedKeyMapCustomization()
-    {
-    }
+    public MismatchedKeyMapCustomization() { }
 
-    public MismatchedKeyMapCustomization(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public MismatchedKeyMapCustomization(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public MismatchedKeyMapCustomization(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public MismatchedKeyMapCustomization(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public MismatchedKeyMapCustomization(string outerXml) : base(outerXml)
-    {
-    }
+    public MismatchedKeyMapCustomization(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(KeyMapEntry.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(KeyMapEntry.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MismatchedKeyMapCustomization>(deep);
 }
 
@@ -1362,23 +1001,15 @@ public partial class MismatchedKeyMapCustomization : KeymapsType
 /// </remarks>
 public abstract partial class KeymapsType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_Keymaps"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.wne, "CT_Keymaps"));
 
-    protected KeymapsType()
-    {
-    }
+    protected KeymapsType() { }
 
-    protected KeymapsType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    protected KeymapsType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    protected KeymapsType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    protected KeymapsType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    protected KeymapsType(string outerXml) : base(outerXml)
-    {
-    }
+    protected KeymapsType(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1387,7 +1018,7 @@ public abstract partial class KeymapsType : OpenXmlCompositeElement
     }
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:toolbars.</summary>
+/// <summary>The wne:toolbars element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -1397,23 +1028,15 @@ public abstract partial class KeymapsType : OpenXmlCompositeElement
 /// </remarks>
 public partial class Toolbars : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "toolbars"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_Toolbars"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "toolbars"), new(Ns.wne, "CT_Toolbars"));
 
-    public Toolbars()
-    {
-    }
+    public Toolbars() { }
 
-    public Toolbars(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Toolbars(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Toolbars(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Toolbars(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Toolbars(string outerXml) : base(outerXml)
-    {
-    }
+    public Toolbars(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1421,18 +1044,15 @@ public partial class Toolbars : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(AllocatedCommandManifest.ElementType, static () => new AllocatedCommandManifest());
         builder.AddChild(ToolbarData.ElementType, static () => new ToolbarData());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(AllocatedCommandManifest.ElementType, 0, 0),
-            new ElementParticle(ToolbarData.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(AllocatedCommandManifest.ElementType, 0, 0),
+            Particle.Element(ToolbarData.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Toolbars>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:acds.</summary>
+/// <summary>The wne:acds element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -1441,114 +1061,83 @@ public partial class Toolbars : OpenXmlCompositeElement
 /// </remarks>
 public partial class AllocatedCommands : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "acds"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_Acds"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "acds"), new(Ns.wne, "CT_Acds"));
 
-    public AllocatedCommands()
-    {
-    }
+    public AllocatedCommands() { }
 
-    public AllocatedCommands(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public AllocatedCommands(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public AllocatedCommands(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public AllocatedCommands(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public AllocatedCommands(string outerXml) : base(outerXml)
-    {
-    }
+    public AllocatedCommands(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(AllocatedCommand.ElementType, static () => new AllocatedCommand());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(AllocatedCommand.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(AllocatedCommand.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AllocatedCommands>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:active.</summary>
+/// <summary>The wne:active element.</summary>
 public partial class RecordIncluded : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "active"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_OnOff"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "active"), new(Ns.wne, "CT_OnOff"));
 
-    /// <summary>Represents wne:val in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public OnOffValue? Val
-    {
-        get => GetAttribute<OnOffValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:val in the schema</summary>
+    public OnOffValue? Val { get => GetAttribute<OnOffValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<RecordIncluded>()
-            .AddAttribute("wne:val", _ => _.Val);
+        builder.AddAttribute<OnOffValue>("wne:val", nameof(Val));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RecordIncluded>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:hash.</summary>
+/// <summary>The wne:hash element.</summary>
 public partial class RecordHashCode : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "hash"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_DecimalNumber"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "hash"), new(Ns.wne, "CT_DecimalNumber"));
 
-    /// <summary>Represents wne:val in the schema: xmlns:wne=http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public IntegerValue? Val
-    {
-        get => GetAttribute<IntegerValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents wne:val in the schema</summary>
+    public IntegerValue? Val { get => GetAttribute<IntegerValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<RecordHashCode>()
-            .AddAttribute("wne:val", _ => _.Val, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<IntegerValue>("wne:val", nameof(Val), RequiredValidator.Instance);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RecordHashCode>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is wne:recipientData.</summary>
+/// <summary>The wne:recipientData element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.Word.RecordHashCode" /> <c>&lt;wne:hash></c></item>
-///   <item><see cref="OfficeOpenXml.Office.Word.RecordIncluded" /> <c>&lt;wne:active></c></item>
+///   <item><see cref="Office.Word.RecordHashCode" /> <c>&lt;wne:hash></c></item>
+///   <item><see cref="Office.Word.RecordIncluded" /> <c>&lt;wne:active></c></item>
 /// </list>
 /// </remarks>
 public partial class SingleDataSourceRecord : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2006/wordml", "recipientData"), new("http://schemas.microsoft.com/office/word/2006/wordml", "CT_HashedRecipientData"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.wne, "recipientData"), new(Ns.wne, "CT_HashedRecipientData"));
 
-    public SingleDataSourceRecord()
-    {
-    }
+    public SingleDataSourceRecord() { }
 
-    public SingleDataSourceRecord(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SingleDataSourceRecord(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SingleDataSourceRecord(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SingleDataSourceRecord(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SingleDataSourceRecord(string outerXml) : base(outerXml)
-    {
-    }
+    public SingleDataSourceRecord(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1556,27 +1145,16 @@ public partial class SingleDataSourceRecord : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(RecordHashCode.ElementType, static () => new RecordHashCode());
         builder.AddChild(RecordIncluded.ElementType, static () => new RecordIncluded());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RecordIncluded.ElementType, 0, 1),
-            new ElementParticle(RecordHashCode.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RecordIncluded.ElementType, 0, 1),
+            Particle.Element(RecordHashCode.ElementType)]);
     }
 
-    /// <summary>Represents wne:active. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public RecordIncluded? RecordIncluded
-    {
-        get => GetElement(RecordIncluded.ElementType) as RecordIncluded;
-        set => SetElement(value, RecordIncluded.ElementType);
-    }
+    /// <summary>Represents wne:active</summary>
+    public RecordIncluded? RecordIncluded { get => GetElement(RecordIncluded.ElementType) as RecordIncluded; set => SetElement(value, RecordIncluded.ElementType); }
 
-    /// <summary>Represents wne:hash. xmlns:wne = http://schemas.microsoft.com/office/word/2006/wordml</summary>
-    public RecordHashCode? RecordHashCode
-    {
-        get => GetElement(RecordHashCode.ElementType) as RecordHashCode;
-        set => SetElement(value, RecordHashCode.ElementType);
-    }
+    /// <summary>Represents wne:hash</summary>
+    public RecordHashCode? RecordHashCode { get => GetElement(RecordHashCode.ElementType) as RecordHashCode; set => SetElement(value, RecordHashCode.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SingleDataSourceRecord>(deep);
 }

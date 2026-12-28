@@ -13,31 +13,20 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the WordprocessingPrinterSettingsPart
-/// </summary>
 public partial class WordprocessingPrinterSettingsPart : OpenXmlPart,
     IFixedContentTypePart
 {
     internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.wordprocessingml.printerSettings";
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/printerSettings";
 
-    /// <summary>
-    /// Creates an instance of the WordprocessingPrinterSettingsPart OpenXmlType
-    /// </summary>
-    internal WordprocessingPrinterSettingsPart()
-    {
-    }
+    internal WordprocessingPrinterSettingsPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -45,5 +34,4 @@ public partial class WordprocessingPrinterSettingsPart : OpenXmlPart,
         string ITargetFeature.Name => "printerSettings";
         string ITargetFeature.Path => "../printerSettings";
     }
-
 }

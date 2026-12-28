@@ -14,9 +14,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the NotesPart
-/// </summary>
 public partial class NotesPart : OpenXmlPart,
     IFixedContentTypePart,
     ISupportedRelationship<MainDocumentPart>
@@ -24,32 +21,21 @@ public partial class NotesPart : OpenXmlPart,
     internal const string ContentTypeConstant = "application/notes+xml";
     internal const string RelationshipTypeConstant = "http://sample.org/relationships/notes";
 
-    /// <summary>
-    /// Creates an instance of the NotesPart OpenXmlType
-    /// </summary>
-    internal NotesPart()
-    {
-    }
+    internal NotesPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the MainDocumentPart of the NotesPart
-    /// </summary>
     public MainDocumentPart? MainDocumentPart => GetSubPartOfType<MainDocumentPart>();
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
     internal override bool IsInVersion(FileFormatVersions version)
     {
         return version.AtLeast(FileFormatVersions.Office2013);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -61,5 +47,4 @@ public partial class NotesPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

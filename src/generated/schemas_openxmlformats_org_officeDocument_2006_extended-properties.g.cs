@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.VariantTypes;
@@ -15,61 +17,59 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.ExtendedProperties;
 
+file static class Ns
+{
+    public const string ap = "http://schemas.openxmlformats.org/officeDocument/2006/extended-properties";
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
+}
+
 /// <summary>
 /// <para>Application Specific File Properties.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:Properties.</para>
+/// <para>The ap:Properties element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.DigitalSignature" /> <c>&lt;ap:DigSig></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.TitlesOfParts" /> <c>&lt;ap:TitlesOfParts></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.HeadingPairs" /> <c>&lt;ap:HeadingPairs></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.HyperlinkList" /> <c>&lt;ap:HLinks></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.ScaleCrop" /> <c>&lt;ap:ScaleCrop></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.LinksUpToDate" /> <c>&lt;ap:LinksUpToDate></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.SharedDocument" /> <c>&lt;ap:SharedDoc></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.HyperlinksChanged" /> <c>&lt;ap:HyperlinksChanged></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.Pages" /> <c>&lt;ap:Pages></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.Words" /> <c>&lt;ap:Words></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.Characters" /> <c>&lt;ap:Characters></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.Lines" /> <c>&lt;ap:Lines></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.Paragraphs" /> <c>&lt;ap:Paragraphs></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.Slides" /> <c>&lt;ap:Slides></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.Notes" /> <c>&lt;ap:Notes></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.TotalTime" /> <c>&lt;ap:TotalTime></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.HiddenSlides" /> <c>&lt;ap:HiddenSlides></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.MultimediaClips" /> <c>&lt;ap:MMClips></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.CharactersWithSpaces" /> <c>&lt;ap:CharactersWithSpaces></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.DocumentSecurity" /> <c>&lt;ap:DocSecurity></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.Template" /> <c>&lt;ap:Template></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.Manager" /> <c>&lt;ap:Manager></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.Company" /> <c>&lt;ap:Company></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.PresentationFormat" /> <c>&lt;ap:PresentationFormat></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.HyperlinkBase" /> <c>&lt;ap:HyperlinkBase></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.Application" /> <c>&lt;ap:Application></c></item>
-///   <item><see cref="OfficeOpenXml.ExtendedProperties.ApplicationVersion" /> <c>&lt;ap:AppVersion></c></item>
+///   <item><see cref="ExtendedProperties.DigitalSignature" /> <c>&lt;ap:DigSig></c></item>
+///   <item><see cref="ExtendedProperties.TitlesOfParts" /> <c>&lt;ap:TitlesOfParts></c></item>
+///   <item><see cref="ExtendedProperties.HeadingPairs" /> <c>&lt;ap:HeadingPairs></c></item>
+///   <item><see cref="ExtendedProperties.HyperlinkList" /> <c>&lt;ap:HLinks></c></item>
+///   <item><see cref="ExtendedProperties.ScaleCrop" /> <c>&lt;ap:ScaleCrop></c></item>
+///   <item><see cref="ExtendedProperties.LinksUpToDate" /> <c>&lt;ap:LinksUpToDate></c></item>
+///   <item><see cref="ExtendedProperties.SharedDocument" /> <c>&lt;ap:SharedDoc></c></item>
+///   <item><see cref="ExtendedProperties.HyperlinksChanged" /> <c>&lt;ap:HyperlinksChanged></c></item>
+///   <item><see cref="ExtendedProperties.Pages" /> <c>&lt;ap:Pages></c></item>
+///   <item><see cref="ExtendedProperties.Words" /> <c>&lt;ap:Words></c></item>
+///   <item><see cref="ExtendedProperties.Characters" /> <c>&lt;ap:Characters></c></item>
+///   <item><see cref="ExtendedProperties.Lines" /> <c>&lt;ap:Lines></c></item>
+///   <item><see cref="ExtendedProperties.Paragraphs" /> <c>&lt;ap:Paragraphs></c></item>
+///   <item><see cref="ExtendedProperties.Slides" /> <c>&lt;ap:Slides></c></item>
+///   <item><see cref="ExtendedProperties.Notes" /> <c>&lt;ap:Notes></c></item>
+///   <item><see cref="ExtendedProperties.TotalTime" /> <c>&lt;ap:TotalTime></c></item>
+///   <item><see cref="ExtendedProperties.HiddenSlides" /> <c>&lt;ap:HiddenSlides></c></item>
+///   <item><see cref="ExtendedProperties.MultimediaClips" /> <c>&lt;ap:MMClips></c></item>
+///   <item><see cref="ExtendedProperties.CharactersWithSpaces" /> <c>&lt;ap:CharactersWithSpaces></c></item>
+///   <item><see cref="ExtendedProperties.DocumentSecurity" /> <c>&lt;ap:DocSecurity></c></item>
+///   <item><see cref="ExtendedProperties.Template" /> <c>&lt;ap:Template></c></item>
+///   <item><see cref="ExtendedProperties.Manager" /> <c>&lt;ap:Manager></c></item>
+///   <item><see cref="ExtendedProperties.Company" /> <c>&lt;ap:Company></c></item>
+///   <item><see cref="ExtendedProperties.PresentationFormat" /> <c>&lt;ap:PresentationFormat></c></item>
+///   <item><see cref="ExtendedProperties.HyperlinkBase" /> <c>&lt;ap:HyperlinkBase></c></item>
+///   <item><see cref="ExtendedProperties.Application" /> <c>&lt;ap:Application></c></item>
+///   <item><see cref="ExtendedProperties.ApplicationVersion" /> <c>&lt;ap:AppVersion></c></item>
 /// </list>
 /// </remarks>
 public partial class Properties : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "Properties"), new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "CT_Properties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "Properties"), new(Ns.ap, "CT_Properties"));
 
-    public Properties()
-    {
-    }
+    public Properties() { }
 
-    public Properties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Properties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Properties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Properties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Properties(string outerXml) : base(outerXml)
-    {
-    }
+    public Properties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -102,277 +102,150 @@ public partial class Properties : OpenXmlPartRootElement
         builder.AddChild(HyperlinkBase.ElementType, static () => new HyperlinkBase());
         builder.AddChild(Application.ElementType, static () => new Application());
         builder.AddChild(ApplicationVersion.ElementType, static () => new ApplicationVersion());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.All, 1, 1)
-        {
-            new ElementParticle(Template.ElementType, 0, 1),
-            new ElementParticle(Manager.ElementType, 0, 1),
-            new ElementParticle(Company.ElementType, 0, 1),
-            new ElementParticle(Pages.ElementType, 0, 1),
-            new ElementParticle(Words.ElementType, 0, 1),
-            new ElementParticle(Characters.ElementType, 0, 1),
-            new ElementParticle(PresentationFormat.ElementType, 0, 1),
-            new ElementParticle(Lines.ElementType, 0, 1),
-            new ElementParticle(Paragraphs.ElementType, 0, 1),
-            new ElementParticle(Slides.ElementType, 0, 1),
-            new ElementParticle(Notes.ElementType, 0, 1),
-            new ElementParticle(TotalTime.ElementType, 0, 1),
-            new ElementParticle(HiddenSlides.ElementType, 0, 1),
-            new ElementParticle(MultimediaClips.ElementType, 0, 1),
-            new ElementParticle(ScaleCrop.ElementType, 0, 1),
-            new ElementParticle(HeadingPairs.ElementType, 0, 1),
-            new ElementParticle(TitlesOfParts.ElementType, 0, 1),
-            new ElementParticle(LinksUpToDate.ElementType, 0, 1),
-            new ElementParticle(CharactersWithSpaces.ElementType, 0, 1),
-            new ElementParticle(SharedDocument.ElementType, 0, 1),
-            new ElementParticle(HyperlinkBase.ElementType, 0, 1),
-            new ElementParticle(HyperlinkList.ElementType, 0, 1),
-            new ElementParticle(HyperlinksChanged.ElementType, 0, 1),
-            new ElementParticle(DigitalSignature.ElementType, 0, 1),
-            new ElementParticle(Application.ElementType, 0, 1),
-            new ElementParticle(ApplicationVersion.ElementType, 0, 1),
-            new ElementParticle(DocumentSecurity.ElementType, 0, 1)
-        };
+        builder.Particle = Particle.All([
+            Particle.Element(Template.ElementType, 0, 1),
+            Particle.Element(Manager.ElementType, 0, 1),
+            Particle.Element(Company.ElementType, 0, 1),
+            Particle.Element(Pages.ElementType, 0, 1),
+            Particle.Element(Words.ElementType, 0, 1),
+            Particle.Element(Characters.ElementType, 0, 1),
+            Particle.Element(PresentationFormat.ElementType, 0, 1),
+            Particle.Element(Lines.ElementType, 0, 1),
+            Particle.Element(Paragraphs.ElementType, 0, 1),
+            Particle.Element(Slides.ElementType, 0, 1),
+            Particle.Element(Notes.ElementType, 0, 1),
+            Particle.Element(TotalTime.ElementType, 0, 1),
+            Particle.Element(HiddenSlides.ElementType, 0, 1),
+            Particle.Element(MultimediaClips.ElementType, 0, 1),
+            Particle.Element(ScaleCrop.ElementType, 0, 1),
+            Particle.Element(HeadingPairs.ElementType, 0, 1),
+            Particle.Element(TitlesOfParts.ElementType, 0, 1),
+            Particle.Element(LinksUpToDate.ElementType, 0, 1),
+            Particle.Element(CharactersWithSpaces.ElementType, 0, 1),
+            Particle.Element(SharedDocument.ElementType, 0, 1),
+            Particle.Element(HyperlinkBase.ElementType, 0, 1),
+            Particle.Element(HyperlinkList.ElementType, 0, 1),
+            Particle.Element(HyperlinksChanged.ElementType, 0, 1),
+            Particle.Element(DigitalSignature.ElementType, 0, 1),
+            Particle.Element(Application.ElementType, 0, 1),
+            Particle.Element(ApplicationVersion.ElementType, 0, 1),
+            Particle.Element(DocumentSecurity.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents ap:Template. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public Template? Template
-    {
-        get => GetElement(Template.ElementType) as Template;
-        set => SetElement(value, Template.ElementType);
-    }
+    /// <summary>Represents ap:Template</summary>
+    public Template? Template { get => GetElement(Template.ElementType) as Template; set => SetElement(value, Template.ElementType); }
 
-    /// <summary>Represents ap:Manager. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public Manager? Manager
-    {
-        get => GetElement(Manager.ElementType) as Manager;
-        set => SetElement(value, Manager.ElementType);
-    }
+    /// <summary>Represents ap:Manager</summary>
+    public Manager? Manager { get => GetElement(Manager.ElementType) as Manager; set => SetElement(value, Manager.ElementType); }
 
-    /// <summary>Represents ap:Company. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public Company? Company
-    {
-        get => GetElement(Company.ElementType) as Company;
-        set => SetElement(value, Company.ElementType);
-    }
+    /// <summary>Represents ap:Company</summary>
+    public Company? Company { get => GetElement(Company.ElementType) as Company; set => SetElement(value, Company.ElementType); }
 
-    /// <summary>Represents ap:Pages. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public Pages? Pages
-    {
-        get => GetElement(Pages.ElementType) as Pages;
-        set => SetElement(value, Pages.ElementType);
-    }
+    /// <summary>Represents ap:Pages</summary>
+    public Pages? Pages { get => GetElement(Pages.ElementType) as Pages; set => SetElement(value, Pages.ElementType); }
 
-    /// <summary>Represents ap:Words. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public Words? Words
-    {
-        get => GetElement(Words.ElementType) as Words;
-        set => SetElement(value, Words.ElementType);
-    }
+    /// <summary>Represents ap:Words</summary>
+    public Words? Words { get => GetElement(Words.ElementType) as Words; set => SetElement(value, Words.ElementType); }
 
-    /// <summary>Represents ap:Characters. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public Characters? Characters
-    {
-        get => GetElement(Characters.ElementType) as Characters;
-        set => SetElement(value, Characters.ElementType);
-    }
+    /// <summary>Represents ap:Characters</summary>
+    public Characters? Characters { get => GetElement(Characters.ElementType) as Characters; set => SetElement(value, Characters.ElementType); }
 
-    /// <summary>Represents ap:PresentationFormat. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public PresentationFormat? PresentationFormat
-    {
-        get => GetElement(PresentationFormat.ElementType) as PresentationFormat;
-        set => SetElement(value, PresentationFormat.ElementType);
-    }
+    /// <summary>Represents ap:PresentationFormat</summary>
+    public PresentationFormat? PresentationFormat { get => GetElement(PresentationFormat.ElementType) as PresentationFormat; set => SetElement(value, PresentationFormat.ElementType); }
 
-    /// <summary>Represents ap:Lines. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public Lines? Lines
-    {
-        get => GetElement(Lines.ElementType) as Lines;
-        set => SetElement(value, Lines.ElementType);
-    }
+    /// <summary>Represents ap:Lines</summary>
+    public Lines? Lines { get => GetElement(Lines.ElementType) as Lines; set => SetElement(value, Lines.ElementType); }
 
-    /// <summary>Represents ap:Paragraphs. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public Paragraphs? Paragraphs
-    {
-        get => GetElement(Paragraphs.ElementType) as Paragraphs;
-        set => SetElement(value, Paragraphs.ElementType);
-    }
+    /// <summary>Represents ap:Paragraphs</summary>
+    public Paragraphs? Paragraphs { get => GetElement(Paragraphs.ElementType) as Paragraphs; set => SetElement(value, Paragraphs.ElementType); }
 
-    /// <summary>Represents ap:Slides. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public Slides? Slides
-    {
-        get => GetElement(Slides.ElementType) as Slides;
-        set => SetElement(value, Slides.ElementType);
-    }
+    /// <summary>Represents ap:Slides</summary>
+    public Slides? Slides { get => GetElement(Slides.ElementType) as Slides; set => SetElement(value, Slides.ElementType); }
 
-    /// <summary>Represents ap:Notes. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public Notes? Notes
-    {
-        get => GetElement(Notes.ElementType) as Notes;
-        set => SetElement(value, Notes.ElementType);
-    }
+    /// <summary>Represents ap:Notes</summary>
+    public Notes? Notes { get => GetElement(Notes.ElementType) as Notes; set => SetElement(value, Notes.ElementType); }
 
-    /// <summary>Represents ap:TotalTime. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public TotalTime? TotalTime
-    {
-        get => GetElement(TotalTime.ElementType) as TotalTime;
-        set => SetElement(value, TotalTime.ElementType);
-    }
+    /// <summary>Represents ap:TotalTime</summary>
+    public TotalTime? TotalTime { get => GetElement(TotalTime.ElementType) as TotalTime; set => SetElement(value, TotalTime.ElementType); }
 
-    /// <summary>Represents ap:HiddenSlides. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public HiddenSlides? HiddenSlides
-    {
-        get => GetElement(HiddenSlides.ElementType) as HiddenSlides;
-        set => SetElement(value, HiddenSlides.ElementType);
-    }
+    /// <summary>Represents ap:HiddenSlides</summary>
+    public HiddenSlides? HiddenSlides { get => GetElement(HiddenSlides.ElementType) as HiddenSlides; set => SetElement(value, HiddenSlides.ElementType); }
 
-    /// <summary>Represents ap:MMClips. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public MultimediaClips? MultimediaClips
-    {
-        get => GetElement(MultimediaClips.ElementType) as MultimediaClips;
-        set => SetElement(value, MultimediaClips.ElementType);
-    }
+    /// <summary>Represents ap:MMClips</summary>
+    public MultimediaClips? MultimediaClips { get => GetElement(MultimediaClips.ElementType) as MultimediaClips; set => SetElement(value, MultimediaClips.ElementType); }
 
-    /// <summary>Represents ap:ScaleCrop. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public ScaleCrop? ScaleCrop
-    {
-        get => GetElement(ScaleCrop.ElementType) as ScaleCrop;
-        set => SetElement(value, ScaleCrop.ElementType);
-    }
+    /// <summary>Represents ap:ScaleCrop</summary>
+    public ScaleCrop? ScaleCrop { get => GetElement(ScaleCrop.ElementType) as ScaleCrop; set => SetElement(value, ScaleCrop.ElementType); }
 
-    /// <summary>Represents ap:HeadingPairs. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public HeadingPairs? HeadingPairs
-    {
-        get => GetElement(HeadingPairs.ElementType) as HeadingPairs;
-        set => SetElement(value, HeadingPairs.ElementType);
-    }
+    /// <summary>Represents ap:HeadingPairs</summary>
+    public HeadingPairs? HeadingPairs { get => GetElement(HeadingPairs.ElementType) as HeadingPairs; set => SetElement(value, HeadingPairs.ElementType); }
 
-    /// <summary>Represents ap:TitlesOfParts. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public TitlesOfParts? TitlesOfParts
-    {
-        get => GetElement(TitlesOfParts.ElementType) as TitlesOfParts;
-        set => SetElement(value, TitlesOfParts.ElementType);
-    }
+    /// <summary>Represents ap:TitlesOfParts</summary>
+    public TitlesOfParts? TitlesOfParts { get => GetElement(TitlesOfParts.ElementType) as TitlesOfParts; set => SetElement(value, TitlesOfParts.ElementType); }
 
-    /// <summary>Represents ap:LinksUpToDate. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public LinksUpToDate? LinksUpToDate
-    {
-        get => GetElement(LinksUpToDate.ElementType) as LinksUpToDate;
-        set => SetElement(value, LinksUpToDate.ElementType);
-    }
+    /// <summary>Represents ap:LinksUpToDate</summary>
+    public LinksUpToDate? LinksUpToDate { get => GetElement(LinksUpToDate.ElementType) as LinksUpToDate; set => SetElement(value, LinksUpToDate.ElementType); }
 
-    /// <summary>Represents ap:CharactersWithSpaces. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public CharactersWithSpaces? CharactersWithSpaces
-    {
-        get => GetElement(CharactersWithSpaces.ElementType) as CharactersWithSpaces;
-        set => SetElement(value, CharactersWithSpaces.ElementType);
-    }
+    /// <summary>Represents ap:CharactersWithSpaces</summary>
+    public CharactersWithSpaces? CharactersWithSpaces { get => GetElement(CharactersWithSpaces.ElementType) as CharactersWithSpaces; set => SetElement(value, CharactersWithSpaces.ElementType); }
 
-    /// <summary>Represents ap:SharedDoc. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public SharedDocument? SharedDocument
-    {
-        get => GetElement(SharedDocument.ElementType) as SharedDocument;
-        set => SetElement(value, SharedDocument.ElementType);
-    }
+    /// <summary>Represents ap:SharedDoc</summary>
+    public SharedDocument? SharedDocument { get => GetElement(SharedDocument.ElementType) as SharedDocument; set => SetElement(value, SharedDocument.ElementType); }
 
-    /// <summary>Represents ap:HyperlinkBase. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public HyperlinkBase? HyperlinkBase
-    {
-        get => GetElement(HyperlinkBase.ElementType) as HyperlinkBase;
-        set => SetElement(value, HyperlinkBase.ElementType);
-    }
+    /// <summary>Represents ap:HyperlinkBase</summary>
+    public HyperlinkBase? HyperlinkBase { get => GetElement(HyperlinkBase.ElementType) as HyperlinkBase; set => SetElement(value, HyperlinkBase.ElementType); }
 
-    /// <summary>Represents ap:HLinks. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public HyperlinkList? HyperlinkList
-    {
-        get => GetElement(HyperlinkList.ElementType) as HyperlinkList;
-        set => SetElement(value, HyperlinkList.ElementType);
-    }
+    /// <summary>Represents ap:HLinks</summary>
+    public HyperlinkList? HyperlinkList { get => GetElement(HyperlinkList.ElementType) as HyperlinkList; set => SetElement(value, HyperlinkList.ElementType); }
 
-    /// <summary>Represents ap:HyperlinksChanged. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public HyperlinksChanged? HyperlinksChanged
-    {
-        get => GetElement(HyperlinksChanged.ElementType) as HyperlinksChanged;
-        set => SetElement(value, HyperlinksChanged.ElementType);
-    }
+    /// <summary>Represents ap:HyperlinksChanged</summary>
+    public HyperlinksChanged? HyperlinksChanged { get => GetElement(HyperlinksChanged.ElementType) as HyperlinksChanged; set => SetElement(value, HyperlinksChanged.ElementType); }
 
-    /// <summary>Represents ap:DigSig. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public DigitalSignature? DigitalSignature
-    {
-        get => GetElement(DigitalSignature.ElementType) as DigitalSignature;
-        set => SetElement(value, DigitalSignature.ElementType);
-    }
+    /// <summary>Represents ap:DigSig</summary>
+    public DigitalSignature? DigitalSignature { get => GetElement(DigitalSignature.ElementType) as DigitalSignature; set => SetElement(value, DigitalSignature.ElementType); }
 
-    /// <summary>Represents ap:Application. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public Application? Application
-    {
-        get => GetElement(Application.ElementType) as Application;
-        set => SetElement(value, Application.ElementType);
-    }
+    /// <summary>Represents ap:Application</summary>
+    public Application? Application { get => GetElement(Application.ElementType) as Application; set => SetElement(value, Application.ElementType); }
 
-    /// <summary>Represents ap:AppVersion. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public ApplicationVersion? ApplicationVersion
-    {
-        get => GetElement(ApplicationVersion.ElementType) as ApplicationVersion;
-        set => SetElement(value, ApplicationVersion.ElementType);
-    }
+    /// <summary>Represents ap:AppVersion</summary>
+    public ApplicationVersion? ApplicationVersion { get => GetElement(ApplicationVersion.ElementType) as ApplicationVersion; set => SetElement(value, ApplicationVersion.ElementType); }
 
-    /// <summary>Represents ap:DocSecurity. xmlns:ap = http://schemas.openxmlformats.org/officeDocument/2006/extended-properties</summary>
-    public DocumentSecurity? DocumentSecurity
-    {
-        get => GetElement(DocumentSecurity.ElementType) as DocumentSecurity;
-        set => SetElement(value, DocumentSecurity.ElementType);
-    }
+    /// <summary>Represents ap:DocSecurity</summary>
+    public DocumentSecurity? DocumentSecurity { get => GetElement(DocumentSecurity.ElementType) as DocumentSecurity; set => SetElement(value, DocumentSecurity.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Properties>(deep);
 
-    internal Properties(ExtendedFilePropertiesPart ownerPart) : base(ownerPart)
-    {
-    }
+    internal Properties(ExtendedFilePropertiesPart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the ExtendedFilePropertiesPart
-    /// </summary>
+    /// <summary>Loads the DOM from the ExtendedFilePropertiesPart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(ExtendedFilePropertiesPart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the ExtendedFilePropertiesPart.
-    /// </summary>
+    /// <summary>Saves the DOM into the ExtendedFilePropertiesPart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(ExtendedFilePropertiesPart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the ExtendedFilePropertiesPart associated with this element.
-    /// </summary>
-    public ExtendedFilePropertiesPart? ExtendedFilePropertiesPart
-    {
-        get => OpenXmlPart as ExtendedFilePropertiesPart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the ExtendedFilePropertiesPart associated with this element.</summary>
+    public ExtendedFilePropertiesPart? ExtendedFilePropertiesPart { get => OpenXmlPart as ExtendedFilePropertiesPart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>Name of Document Template.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:Template.</para>
+/// <para>The ap:Template element.</para>
 /// </summary>
 public partial class Template : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "Template"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "Template"), new(Ns.xsd, "string"));
 
-    public Template()
-    {
-    }
+    public Template() { }
 
-    public Template(string text) : base(text)
-    {
-    }
+    public Template(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -385,25 +258,20 @@ public partial class Template : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Template>(deep);
 }
 
 /// <summary>
 /// <para>Name of Manager.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:Manager.</para>
+/// <para>The ap:Manager element.</para>
 /// </summary>
 public partial class Manager : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "Manager"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "Manager"), new(Ns.xsd, "string"));
 
-    public Manager()
-    {
-    }
+    public Manager() { }
 
-    public Manager(string text) : base(text)
-    {
-    }
+    public Manager(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -416,25 +284,20 @@ public partial class Manager : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Manager>(deep);
 }
 
 /// <summary>
 /// <para>Name of Company.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:Company.</para>
+/// <para>The ap:Company element.</para>
 /// </summary>
 public partial class Company : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "Company"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "Company"), new(Ns.xsd, "string"));
 
-    public Company()
-    {
-    }
+    public Company() { }
 
-    public Company(string text) : base(text)
-    {
-    }
+    public Company(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -447,25 +310,20 @@ public partial class Company : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Company>(deep);
 }
 
 /// <summary>
 /// <para>Intended Format of Presentation.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:PresentationFormat.</para>
+/// <para>The ap:PresentationFormat element.</para>
 /// </summary>
 public partial class PresentationFormat : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "PresentationFormat"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "PresentationFormat"), new(Ns.xsd, "string"));
 
-    public PresentationFormat()
-    {
-    }
+    public PresentationFormat() { }
 
-    public PresentationFormat(string text) : base(text)
-    {
-    }
+    public PresentationFormat(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -478,25 +336,20 @@ public partial class PresentationFormat : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PresentationFormat>(deep);
 }
 
 /// <summary>
 /// <para>Relative Hyperlink Base.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:HyperlinkBase.</para>
+/// <para>The ap:HyperlinkBase element.</para>
 /// </summary>
 public partial class HyperlinkBase : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "HyperlinkBase"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "HyperlinkBase"), new(Ns.xsd, "string"));
 
-    public HyperlinkBase()
-    {
-    }
+    public HyperlinkBase() { }
 
-    public HyperlinkBase(string text) : base(text)
-    {
-    }
+    public HyperlinkBase(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -509,25 +362,20 @@ public partial class HyperlinkBase : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HyperlinkBase>(deep);
 }
 
 /// <summary>
 /// <para>Application Name.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:Application.</para>
+/// <para>The ap:Application element.</para>
 /// </summary>
 public partial class Application : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "Application"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "Application"), new(Ns.xsd, "string"));
 
-    public Application()
-    {
-    }
+    public Application() { }
 
-    public Application(string text) : base(text)
-    {
-    }
+    public Application(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -540,22 +388,17 @@ public partial class Application : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Application>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ap:AppVersion.</summary>
+/// <summary>The ap:AppVersion element.</summary>
 public partial class ApplicationVersion : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "AppVersion"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "AppVersion"), new(Ns.xsd, "string"));
 
-    public ApplicationVersion()
-    {
-    }
+    public ApplicationVersion() { }
 
-    public ApplicationVersion(string text) : base(text)
-    {
-    }
+    public ApplicationVersion(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -568,25 +411,20 @@ public partial class ApplicationVersion : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ApplicationVersion>(deep);
 }
 
 /// <summary>
 /// <para>Total Number of Pages.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:Pages.</para>
+/// <para>The ap:Pages element.</para>
 /// </summary>
 public partial class Pages : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "Pages"), new("http://www.w3.org/2001/XMLSchema", "int"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "Pages"), new(Ns.xsd, "int"));
 
-    public Pages()
-    {
-    }
+    public Pages() { }
 
-    public Pages(string text) : base(text)
-    {
-    }
+    public Pages(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -600,25 +438,20 @@ public partial class Pages : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Pages>(deep);
 }
 
 /// <summary>
 /// <para>Word Count.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:Words.</para>
+/// <para>The ap:Words element.</para>
 /// </summary>
 public partial class Words : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "Words"), new("http://www.w3.org/2001/XMLSchema", "int"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "Words"), new(Ns.xsd, "int"));
 
-    public Words()
-    {
-    }
+    public Words() { }
 
-    public Words(string text) : base(text)
-    {
-    }
+    public Words(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -632,25 +465,20 @@ public partial class Words : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Words>(deep);
 }
 
 /// <summary>
 /// <para>Total Number of Characters.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:Characters.</para>
+/// <para>The ap:Characters element.</para>
 /// </summary>
 public partial class Characters : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "Characters"), new("http://www.w3.org/2001/XMLSchema", "int"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "Characters"), new(Ns.xsd, "int"));
 
-    public Characters()
-    {
-    }
+    public Characters() { }
 
-    public Characters(string text) : base(text)
-    {
-    }
+    public Characters(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -664,25 +492,20 @@ public partial class Characters : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Characters>(deep);
 }
 
 /// <summary>
 /// <para>Number of Lines.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:Lines.</para>
+/// <para>The ap:Lines element.</para>
 /// </summary>
 public partial class Lines : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "Lines"), new("http://www.w3.org/2001/XMLSchema", "int"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "Lines"), new(Ns.xsd, "int"));
 
-    public Lines()
-    {
-    }
+    public Lines() { }
 
-    public Lines(string text) : base(text)
-    {
-    }
+    public Lines(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -696,25 +519,20 @@ public partial class Lines : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Lines>(deep);
 }
 
 /// <summary>
 /// <para>Total Number of Paragraphs.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:Paragraphs.</para>
+/// <para>The ap:Paragraphs element.</para>
 /// </summary>
 public partial class Paragraphs : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "Paragraphs"), new("http://www.w3.org/2001/XMLSchema", "int"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "Paragraphs"), new(Ns.xsd, "int"));
 
-    public Paragraphs()
-    {
-    }
+    public Paragraphs() { }
 
-    public Paragraphs(string text) : base(text)
-    {
-    }
+    public Paragraphs(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -728,25 +546,20 @@ public partial class Paragraphs : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Paragraphs>(deep);
 }
 
 /// <summary>
 /// <para>Slides Metadata Element.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:Slides.</para>
+/// <para>The ap:Slides element.</para>
 /// </summary>
 public partial class Slides : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "Slides"), new("http://www.w3.org/2001/XMLSchema", "int"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "Slides"), new(Ns.xsd, "int"));
 
-    public Slides()
-    {
-    }
+    public Slides() { }
 
-    public Slides(string text) : base(text)
-    {
-    }
+    public Slides(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -760,25 +573,20 @@ public partial class Slides : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Slides>(deep);
 }
 
 /// <summary>
 /// <para>Number of Slides Containing Notes.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:Notes.</para>
+/// <para>The ap:Notes element.</para>
 /// </summary>
 public partial class Notes : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "Notes"), new("http://www.w3.org/2001/XMLSchema", "int"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "Notes"), new(Ns.xsd, "int"));
 
-    public Notes()
-    {
-    }
+    public Notes() { }
 
-    public Notes(string text) : base(text)
-    {
-    }
+    public Notes(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -792,25 +600,20 @@ public partial class Notes : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Notes>(deep);
 }
 
 /// <summary>
 /// <para>Total Edit Time Metadata Element.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:TotalTime.</para>
+/// <para>The ap:TotalTime element.</para>
 /// </summary>
 public partial class TotalTime : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "TotalTime"), new("http://www.w3.org/2001/XMLSchema", "int"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "TotalTime"), new(Ns.xsd, "int"));
 
-    public TotalTime()
-    {
-    }
+    public TotalTime() { }
 
-    public TotalTime(string text) : base(text)
-    {
-    }
+    public TotalTime(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -824,25 +627,20 @@ public partial class TotalTime : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TotalTime>(deep);
 }
 
 /// <summary>
 /// <para>Number of Hidden Slides.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:HiddenSlides.</para>
+/// <para>The ap:HiddenSlides element.</para>
 /// </summary>
 public partial class HiddenSlides : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "HiddenSlides"), new("http://www.w3.org/2001/XMLSchema", "int"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "HiddenSlides"), new(Ns.xsd, "int"));
 
-    public HiddenSlides()
-    {
-    }
+    public HiddenSlides() { }
 
-    public HiddenSlides(string text) : base(text)
-    {
-    }
+    public HiddenSlides(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -856,25 +654,20 @@ public partial class HiddenSlides : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HiddenSlides>(deep);
 }
 
 /// <summary>
 /// <para>Total Number of Multimedia Clips.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:MMClips.</para>
+/// <para>The ap:MMClips element.</para>
 /// </summary>
 public partial class MultimediaClips : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "MMClips"), new("http://www.w3.org/2001/XMLSchema", "int"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "MMClips"), new(Ns.xsd, "int"));
 
-    public MultimediaClips()
-    {
-    }
+    public MultimediaClips() { }
 
-    public MultimediaClips(string text) : base(text)
-    {
-    }
+    public MultimediaClips(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -888,25 +681,20 @@ public partial class MultimediaClips : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MultimediaClips>(deep);
 }
 
 /// <summary>
 /// <para>Number of Characters (With Spaces).</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:CharactersWithSpaces.</para>
+/// <para>The ap:CharactersWithSpaces element.</para>
 /// </summary>
 public partial class CharactersWithSpaces : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "CharactersWithSpaces"), new("http://www.w3.org/2001/XMLSchema", "int"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "CharactersWithSpaces"), new(Ns.xsd, "int"));
 
-    public CharactersWithSpaces()
-    {
-    }
+    public CharactersWithSpaces() { }
 
-    public CharactersWithSpaces(string text) : base(text)
-    {
-    }
+    public CharactersWithSpaces(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -920,22 +708,17 @@ public partial class CharactersWithSpaces : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CharactersWithSpaces>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ap:DocSecurity.</summary>
+/// <summary>The ap:DocSecurity element.</summary>
 public partial class DocumentSecurity : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "DocSecurity"), new("http://www.w3.org/2001/XMLSchema", "int"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "DocSecurity"), new(Ns.xsd, "int"));
 
-    public DocumentSecurity()
-    {
-    }
+    public DocumentSecurity() { }
 
-    public DocumentSecurity(string text) : base(text)
-    {
-    }
+    public DocumentSecurity(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -949,25 +732,20 @@ public partial class DocumentSecurity : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DocumentSecurity>(deep);
 }
 
 /// <summary>
 /// <para>Thumbnail Display Mode.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:ScaleCrop.</para>
+/// <para>The ap:ScaleCrop element.</para>
 /// </summary>
 public partial class ScaleCrop : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "ScaleCrop"), new("http://www.w3.org/2001/XMLSchema", "boolean"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "ScaleCrop"), new(Ns.xsd, "boolean"));
 
-    public ScaleCrop()
-    {
-    }
+    public ScaleCrop() { }
 
-    public ScaleCrop(string text) : base(text)
-    {
-    }
+    public ScaleCrop(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -981,22 +759,17 @@ public partial class ScaleCrop : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ScaleCrop>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ap:LinksUpToDate.</summary>
+/// <summary>The ap:LinksUpToDate element.</summary>
 public partial class LinksUpToDate : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "LinksUpToDate"), new("http://www.w3.org/2001/XMLSchema", "boolean"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "LinksUpToDate"), new(Ns.xsd, "boolean"));
 
-    public LinksUpToDate()
-    {
-    }
+    public LinksUpToDate() { }
 
-    public LinksUpToDate(string text) : base(text)
-    {
-    }
+    public LinksUpToDate(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1010,22 +783,17 @@ public partial class LinksUpToDate : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LinksUpToDate>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ap:SharedDoc.</summary>
+/// <summary>The ap:SharedDoc element.</summary>
 public partial class SharedDocument : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "SharedDoc"), new("http://www.w3.org/2001/XMLSchema", "boolean"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "SharedDoc"), new(Ns.xsd, "boolean"));
 
-    public SharedDocument()
-    {
-    }
+    public SharedDocument() { }
 
-    public SharedDocument(string text) : base(text)
-    {
-    }
+    public SharedDocument(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1039,22 +807,17 @@ public partial class SharedDocument : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SharedDocument>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ap:HyperlinksChanged.</summary>
+/// <summary>The ap:HyperlinksChanged element.</summary>
 public partial class HyperlinksChanged : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "HyperlinksChanged"), new("http://www.w3.org/2001/XMLSchema", "boolean"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "HyperlinksChanged"), new(Ns.xsd, "boolean"));
 
-    public HyperlinksChanged()
-    {
-    }
+    public HyperlinksChanged() { }
 
-    public HyperlinksChanged(string text) : base(text)
-    {
-    }
+    public HyperlinksChanged(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -1068,117 +831,86 @@ public partial class HyperlinksChanged : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HyperlinksChanged>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ap:HeadingPairs.</summary>
+/// <summary>The ap:HeadingPairs element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTVector" /> <c>&lt;vt:vector></c></item>
+///   <item><see cref="VariantTypes.VTVector" /> <c>&lt;vt:vector></c></item>
 /// </list>
 /// </remarks>
 public partial class HeadingPairs : VectorVariantType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "HeadingPairs"), new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "CT_VectorVariant"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "HeadingPairs"), new(Ns.ap, "CT_VectorVariant"));
 
-    public HeadingPairs()
-    {
-    }
+    public HeadingPairs() { }
 
-    public HeadingPairs(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public HeadingPairs(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public HeadingPairs(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public HeadingPairs(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public HeadingPairs(string outerXml) : base(outerXml)
-    {
-    }
+    public HeadingPairs(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTVector.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.VariantTypes.VTVector.ElementType)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HeadingPairs>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ap:HLinks.</summary>
+/// <summary>The ap:HLinks element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTVector" /> <c>&lt;vt:vector></c></item>
+///   <item><see cref="VariantTypes.VTVector" /> <c>&lt;vt:vector></c></item>
 /// </list>
 /// </remarks>
 public partial class HyperlinkList : VectorVariantType
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "HLinks"), new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "CT_VectorVariant"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "HLinks"), new(Ns.ap, "CT_VectorVariant"));
 
-    public HyperlinkList()
-    {
-    }
+    public HyperlinkList() { }
 
-    public HyperlinkList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public HyperlinkList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public HyperlinkList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public HyperlinkList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public HyperlinkList(string outerXml) : base(outerXml)
-    {
-    }
+    public HyperlinkList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTVector.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.VariantTypes.VTVector.ElementType)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HyperlinkList>(deep);
 }
 
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTVector" /> <c>&lt;vt:vector></c></item>
+///   <item><see cref="VariantTypes.VTVector" /> <c>&lt;vt:vector></c></item>
 /// </list>
 /// </remarks>
 public abstract partial class VectorVariantType : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "CT_VectorVariant"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.ap, "CT_VectorVariant"));
 
-    protected VectorVariantType()
-    {
-    }
+    protected VectorVariantType() { }
 
-    protected VectorVariantType(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    protected VectorVariantType(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    protected VectorVariantType(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    protected VectorVariantType(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    protected VectorVariantType(string outerXml) : base(outerXml)
-    {
-    }
+    protected VectorVariantType(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -1186,111 +918,77 @@ public abstract partial class VectorVariantType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.VariantTypes.VTVector.ElementType, static () => new OfficeOpenXml.VariantTypes.VTVector());
     }
 
-    /// <summary>Represents vt:vector. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTVector? VTVector
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTVector.ElementType) as OfficeOpenXml.VariantTypes.VTVector;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTVector.ElementType);
-    }
+    /// <summary>Represents vt:vector</summary>
+    public OfficeOpenXml.VariantTypes.VTVector? VTVector { get => GetElement(OfficeOpenXml.VariantTypes.VTVector.ElementType) as OfficeOpenXml.VariantTypes.VTVector; set => SetElement(value, OfficeOpenXml.VariantTypes.VTVector.ElementType); }
 }
 
 /// <summary>
 /// <para>Part Titles.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ap:TitlesOfParts.</para>
+/// <para>The ap:TitlesOfParts element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTVector" /> <c>&lt;vt:vector></c></item>
+///   <item><see cref="VariantTypes.VTVector" /> <c>&lt;vt:vector></c></item>
 /// </list>
 /// </remarks>
 public partial class TitlesOfParts : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "TitlesOfParts"), new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "CT_VectorLpstr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "TitlesOfParts"), new(Ns.ap, "CT_VectorLpstr"));
 
-    public TitlesOfParts()
-    {
-    }
+    public TitlesOfParts() { }
 
-    public TitlesOfParts(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public TitlesOfParts(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public TitlesOfParts(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public TitlesOfParts(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public TitlesOfParts(string outerXml) : base(outerXml)
-    {
-    }
+    public TitlesOfParts(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.VariantTypes.VTVector.ElementType, static () => new OfficeOpenXml.VariantTypes.VTVector());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTVector.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.VariantTypes.VTVector.ElementType)]);
     }
 
-    /// <summary>Represents vt:vector. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTVector? VTVector
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTVector.ElementType) as OfficeOpenXml.VariantTypes.VTVector;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTVector.ElementType);
-    }
+    /// <summary>Represents vt:vector</summary>
+    public OfficeOpenXml.VariantTypes.VTVector? VTVector { get => GetElement(OfficeOpenXml.VariantTypes.VTVector.ElementType) as OfficeOpenXml.VariantTypes.VTVector; set => SetElement(value, OfficeOpenXml.VariantTypes.VTVector.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TitlesOfParts>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ap:DigSig.</summary>
+/// <summary>The ap:DigSig element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.VariantTypes.VTBlob" /> <c>&lt;vt:blob></c></item>
+///   <item><see cref="VariantTypes.VTBlob" /> <c>&lt;vt:blob></c></item>
 /// </list>
 /// </remarks>
 public partial class DigitalSignature : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "DigSig"), new("http://schemas.openxmlformats.org/officeDocument/2006/extended-properties", "CT_DigSigBlob"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ap, "DigSig"), new(Ns.ap, "CT_DigSigBlob"));
 
-    public DigitalSignature()
-    {
-    }
+    public DigitalSignature() { }
 
-    public DigitalSignature(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public DigitalSignature(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DigitalSignature(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public DigitalSignature(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DigitalSignature(string outerXml) : base(outerXml)
-    {
-    }
+    public DigitalSignature(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.VariantTypes.VTBlob.ElementType, static () => new OfficeOpenXml.VariantTypes.VTBlob());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.VariantTypes.VTBlob.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.VariantTypes.VTBlob.ElementType)]);
     }
 
-    /// <summary>Represents vt:blob. xmlns:vt = http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes</summary>
-    public OfficeOpenXml.VariantTypes.VTBlob? VTBlob
-    {
-        get => GetElement(OfficeOpenXml.VariantTypes.VTBlob.ElementType) as OfficeOpenXml.VariantTypes.VTBlob;
-        set => SetElement(value, OfficeOpenXml.VariantTypes.VTBlob.ElementType);
-    }
+    /// <summary>Represents vt:blob</summary>
+    public OfficeOpenXml.VariantTypes.VTBlob? VTBlob { get => GetElement(OfficeOpenXml.VariantTypes.VTBlob.ElementType) as OfficeOpenXml.VariantTypes.VTBlob; set => SetElement(value, OfficeOpenXml.VariantTypes.VTBlob.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DigitalSignature>(deep);
 }

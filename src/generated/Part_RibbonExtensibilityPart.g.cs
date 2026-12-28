@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the RibbonExtensibilityPart
-/// </summary>
 public partial class RibbonExtensibilityPart : CustomUIPart,
     IFixedContentTypePart,
     ISupportedRelationship<ImagePart>
@@ -23,27 +20,16 @@ public partial class RibbonExtensibilityPart : CustomUIPart,
     internal const string ContentTypeConstant = "application/xml";
     internal const string RelationshipTypeConstant = "http://schemas.microsoft.com/office/2006/relationships/ui/extensibility";
 
-    /// <summary>
-    /// Creates an instance of the RibbonExtensibilityPart OpenXmlType
-    /// </summary>
-    internal RibbonExtensibilityPart()
-    {
-    }
+    internal RibbonExtensibilityPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets the ImageParts of the RibbonExtensibilityPart
-    /// </summary>
     public IEnumerable<ImagePart> ImageParts => GetPartsOfType<ImagePart>();
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -56,5 +42,4 @@ public partial class RibbonExtensibilityPart : CustomUIPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

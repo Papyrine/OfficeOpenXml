@@ -13,35 +13,23 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the StyleDefinitionsPart
-/// </summary>
 public partial class StyleDefinitionsPart : StylesPart,
     IFixedContentTypePart
 {
     internal const string ContentTypeConstant = "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml";
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles";
 
-    /// <summary>
-    /// Creates an instance of the StyleDefinitionsPart OpenXmlType
-    /// </summary>
-    internal StyleDefinitionsPart()
-    {
-    }
+    internal StyleDefinitionsPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "styles";
     }
-
 }

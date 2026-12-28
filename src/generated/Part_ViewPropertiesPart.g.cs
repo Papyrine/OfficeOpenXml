@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the ViewPropertiesPart
-/// </summary>
 public partial class ViewPropertiesPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,42 +20,19 @@ public partial class ViewPropertiesPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/viewProps";
     private OfficeOpenXml.Presentation.ViewProperties? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the ViewPropertiesPart OpenXmlType
-    /// </summary>
-    internal ViewPropertiesPart()
-    {
-    }
+    internal ViewPropertiesPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Presentation.ViewProperties;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Presentation.ViewProperties; }
 
     internal override OpenXmlPartRootElement? PartRootElement => ViewProperties;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
-    /// <summary>
-    /// Gets the SlideParts of the ViewPropertiesPart
-    /// </summary>
     public IEnumerable<SlidePart> SlideParts => GetPartsOfType<SlidePart>();
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Presentation.ViewProperties? ViewProperties
     {
         get
@@ -77,10 +51,9 @@ public partial class ViewPropertiesPart : OpenXmlPart,
             SetDomTree(value);
         }
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature, IPartConstraintFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
@@ -92,5 +65,4 @@ public partial class ViewPropertiesPart : OpenXmlPart,
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;
     }
-
 }

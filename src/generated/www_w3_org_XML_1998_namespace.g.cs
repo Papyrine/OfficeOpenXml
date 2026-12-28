@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -19,16 +21,10 @@ public readonly record struct SpaceProcessingModeValues : IEnumValue, IEnumValue
     private readonly string? _value;
     public SpaceProcessingModeValues(string value) => _value = value;
     SpaceProcessingModeValues IEnumValueFactory<SpaceProcessingModeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "default" => true,
-        "preserve" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "default" or "preserve";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "default";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static SpaceProcessingModeValues Default => new("default");
     public static SpaceProcessingModeValues Preserve => new("preserve");
-
 }

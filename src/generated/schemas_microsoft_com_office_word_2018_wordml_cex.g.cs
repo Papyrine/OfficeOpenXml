@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Office2021.Word.ExtensionList;
 using OfficeOpenXml.Packaging;
@@ -15,9 +17,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2021.Word.CommentsExt;
 
+file static class Ns
+{
+    public const string w16cex = "http://schemas.microsoft.com/office/word/2018/wordml/cex";
+    public const string w16cur = "http://schemas.microsoft.com/office/word/2018/wordml";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w16cex:commentsExtensible.</para>
+/// <para>The w16cex:commentsExtensible element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -28,23 +36,15 @@ namespace OfficeOpenXml.Office2021.Word.CommentsExt;
 /// </remarks>
 public partial class CommentsExtensible : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2018/wordml/cex", "commentsExtensible"), new("http://schemas.microsoft.com/office/word/2018/wordml/cex", "CT_CommentsExtensible"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w16cex, "commentsExtensible"), new(Ns.w16cex, "CT_CommentsExtensible"));
 
-    public CommentsExtensible()
-    {
-    }
+    public CommentsExtensible() { }
 
-    public CommentsExtensible(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CommentsExtensible(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CommentsExtensible(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CommentsExtensible(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CommentsExtensible(string outerXml) : base(outerXml)
-    {
-    }
+    public CommentsExtensible(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -53,98 +53,63 @@ public partial class CommentsExtensible : OpenXmlPartRootElement
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(CommentExtensible.ElementType, static () => new CommentExtensible());
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(CommentExtensible.ElementType, 0, 0, version: FileFormatVersions.Office2021),
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(CommentExtensible.ElementType, 0, 0, version: FileFormatVersions.Office2021),
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentsExtensible>(deep);
 
-    internal CommentsExtensible(WordCommentsExtensiblePart ownerPart) : base(ownerPart)
-    {
-    }
+    internal CommentsExtensible(WordCommentsExtensiblePart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the WordCommentsExtensiblePart
-    /// </summary>
+    /// <summary>Loads the DOM from the WordCommentsExtensiblePart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(WordCommentsExtensiblePart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the WordCommentsExtensiblePart.
-    /// </summary>
+    /// <summary>Saves the DOM into the WordCommentsExtensiblePart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(WordCommentsExtensiblePart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the WordCommentsExtensiblePart associated with this element.
-    /// </summary>
-    public WordCommentsExtensiblePart? WordCommentsExtensiblePart
-    {
-        get => OpenXmlPart as WordCommentsExtensiblePart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the WordCommentsExtensiblePart associated with this element.</summary>
+    public WordCommentsExtensiblePart? WordCommentsExtensiblePart { get => OpenXmlPart as WordCommentsExtensiblePart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w16cex:commentExtensible.</para>
+/// <para>The w16cex:commentExtensible element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.Word.CommentsExt.ExtensionList" /> <c>&lt;w16cex:extLst></c></item>
+///   <item><see cref="Office2021.Word.CommentsExt.ExtensionList" /> <c>&lt;w16cex:extLst></c></item>
 /// </list>
 /// </remarks>
 public partial class CommentExtensible : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2018/wordml/cex", "commentExtensible"), new("http://schemas.microsoft.com/office/word/2018/wordml/cex", "CT_CommentExtensible"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w16cex, "commentExtensible"), new(Ns.w16cex, "CT_CommentExtensible"));
 
-    public CommentExtensible()
-    {
-    }
+    public CommentExtensible() { }
 
-    public CommentExtensible(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CommentExtensible(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CommentExtensible(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CommentExtensible(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CommentExtensible(string outerXml) : base(outerXml)
-    {
-    }
+    public CommentExtensible(string outerXml) : base(outerXml) { }
 
-    /// <summary>Only available in Office 2021 and later. Represents w16cex:durableId in the schema: xmlns:w16cex=http://schemas.microsoft.com/office/word/2018/wordml/cex</summary>
-    public HexBinaryValue? DurableId
-    {
-        get => GetAttribute<HexBinaryValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2021 and later. Represents w16cex:durableId in the schema</summary>
+    public HexBinaryValue? DurableId { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
-    /// <summary>Only available in Office 2021 and later. Represents w16cex:dateUtc in the schema: xmlns:w16cex=http://schemas.microsoft.com/office/word/2018/wordml/cex</summary>
-    public DateTimeValue? DateUtc
-    {
-        get => GetAttribute<DateTimeValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2021 and later. Represents w16cex:dateUtc in the schema</summary>
+    public DateTimeValue? DateUtc { get => GetAttribute<DateTimeValue>(); set => SetAttribute(value); }
 
-    /// <summary>Only available in Office 2021 and later. Represents w16cex:intelligentPlaceholder in the schema: xmlns:w16cex=http://schemas.microsoft.com/office/word/2018/wordml/cex</summary>
-    public OnOffValue? IntelligentPlaceholder
-    {
-        get => GetAttribute<OnOffValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2021 and later. Represents w16cex:intelligentPlaceholder in the schema</summary>
+    public OnOffValue? IntelligentPlaceholder { get => GetAttribute<OnOffValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -152,61 +117,45 @@ public partial class CommentExtensible : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
-        builder.AddElement<CommentExtensible>()
-            .AddAttribute("w16cex:durableId", _ => _.DurableId, _ =>
-            {
-                _.AddValidator(RequiredValidator.Instance);
-                _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2021));
-                _.AddValidator(new StringValidator() { Length = (4L) });
-            })
-            .AddAttribute("w16cex:dateUtc", _ => _.DateUtc, _ => _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2021)))
-            .AddAttribute("w16cex:intelligentPlaceholder", _ => _.IntelligentPlaceholder, _ => _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2021)));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        builder.AddAttribute<HexBinaryValue>("w16cex:durableId", nameof(DurableId), _ =>
         {
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-        };
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new OfficeVersionValidator(FileFormatVersions.Office2021));
+            _.AddValidator(new StringValidator() { Length = (4L) });
+        });
+        builder.AddAttribute<DateTimeValue>("w16cex:dateUtc", nameof(DateUtc), new OfficeVersionValidator(FileFormatVersions.Office2021));
+        builder.AddAttribute<OnOffValue>("w16cex:intelligentPlaceholder", nameof(IntelligentPlaceholder), new OfficeVersionValidator(FileFormatVersions.Office2021));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <summary>Represents w16cex:extLst. xmlns:w16cex = http://schemas.microsoft.com/office/word/2018/wordml/cex</summary>
-    public ExtensionList? ExtensionList
-    {
-        get => GetElement(ExtensionList.ElementType) as ExtensionList;
-        set => SetElement(value, ExtensionList.ElementType);
-    }
+    /// <summary>Represents w16cex:extLst</summary>
+    public ExtensionList? ExtensionList { get => GetElement(ExtensionList.ElementType) as ExtensionList; set => SetElement(value, ExtensionList.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CommentExtensible>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is w16cex:extLst.</para>
+/// <para>The w16cex:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.Word.ExtensionList.Extension" /> <c>&lt;w16cur:ext></c></item>
+///   <item><see cref="Office2021.Word.ExtensionList.Extension" /> <c>&lt;w16cur:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2018/wordml/cex", "extLst"), new("http://schemas.microsoft.com/office/word/2018/wordml", "CT_ExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w16cex, "extLst"), new(Ns.w16cur, "CT_ExtensionList"));
 
-    public ExtensionList()
-    {
-    }
+    public ExtensionList() { }
 
-    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public ExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -214,12 +163,9 @@ public partial class ExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(OfficeOpenXml.Office2021.Word.ExtensionList.Extension.ElementType, static () => new OfficeOpenXml.Office2021.Word.ExtensionList.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(OfficeOpenXml.Office2021.Word.ExtensionList.Extension.ElementType, 0, 0, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Office2021.Word.ExtensionList.Extension.ElementType, 0, 0, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionList>(deep);
 }

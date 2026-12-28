@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,46 +16,37 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.Word.Y2020.OEmbed;
 
+file static class Ns
+{
+    public const string woe = "http://schemas.microsoft.com/office/word/2020/oembed";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is woe:oembed.</para>
+/// <para>The woe:oembed element.</para>
 /// </summary>
 public partial class OEmbed : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/word/2020/oembed", "oembed"), new("http://schemas.microsoft.com/office/word/2020/oembed", "CT_OEmbed"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.woe, "oembed"), new(Ns.woe, "CT_OEmbed"));
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public StringValue? OEmbedUrl
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? OEmbedUrl { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public StringValue? MediaType
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? MediaType { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     /// <summary>Only available in Microsoft365 and later</summary>
-    public BooleanValue? PicLocksAutoForOEmbed
-    {
-        get => GetAttribute<BooleanValue>();
-        set => SetAttribute(value);
-    }
+    public BooleanValue? PicLocksAutoForOEmbed { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddElement<OEmbed>()
-            .AddAttribute("oEmbedUrl", _ => _.OEmbedUrl, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("mediaType", _ => _.MediaType, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("picLocksAutoForOEmbed", _ => _.PicLocksAutoForOEmbed);
+        builder.AddAttribute<StringValue>("oEmbedUrl", nameof(OEmbedUrl), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("mediaType", nameof(MediaType), RequiredValidator.Instance);
+        builder.AddAttribute<BooleanValue>("picLocksAutoForOEmbed", nameof(PicLocksAutoForOEmbed));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OEmbed>(deep);
 }

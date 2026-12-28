@@ -3,9 +3,6 @@
 
 static class DocumentCommentExtensions
 {
-    public static void WriteInheritDoc(this TextWriter writer)
-        => writer.WriteLine("/// <inheritdoc/>");
-
     public static void WriteSummaryLine(this TextWriter writer, string summary)
     {
         writer.Write("/// <summary>");
@@ -21,11 +18,7 @@ static class DocumentCommentExtensions
 
     public static void WriteDocumentationComment(this TextWriter writer, DocumentCommentOptions option)
     {
-        if (option is
-            {
-                SummaryOnOneLine: true,
-                Summary: {Count: 1} single
-            } &&
+        if (option.Summary is {Count: 1} single &&
             single.First() is string summary)
         {
             writer.WriteSummaryLine(summary);

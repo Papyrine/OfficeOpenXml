@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,9 +16,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.DataSourceVersioning;
 
+file static class Ns
+{
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
+    public const string xxdsv = "http://schemas.microsoft.com/office/spreadsheetml/2023/dataSourceVersioning";
+}
+
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxdsv:versionInfo.</para>
+/// <para>The xxdsv:versionInfo element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -28,23 +36,15 @@ namespace OfficeOpenXml.Office.SpreadSheetML.Y2023.DataSourceVersioning;
 /// </remarks>
 public partial class VersionInfo : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/dataSourceVersioning", "versionInfo"), new("http://schemas.microsoft.com/office/spreadsheetml/2023/dataSourceVersioning", "CT_VersionInfo"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxdsv, "versionInfo"), new(Ns.xxdsv, "CT_VersionInfo"));
 
-    public VersionInfo()
-    {
-    }
+    public VersionInfo() { }
 
-    public VersionInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public VersionInfo(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public VersionInfo(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public VersionInfo(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public VersionInfo(string outerXml) : base(outerXml)
-    {
-    }
+    public VersionInfo(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -54,33 +54,26 @@ public partial class VersionInfo : OpenXmlCompositeElement
         builder.AddChild(RequiredFeatureXsdstring.ElementType, static () => new RequiredFeatureXsdstring());
         builder.AddChild(LastRefreshFeatureXsdstring.ElementType, static () => new LastRefreshFeatureXsdstring());
         builder.AddChild(LastEditFeatureXsdstring.ElementType, static () => new LastEditFeatureXsdstring());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(RequiredFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(LastRefreshFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
-            new ElementParticle(LastEditFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(RequiredFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
+            Particle.Element(LastRefreshFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365),
+            Particle.Element(LastEditFeatureXsdstring.ElementType, 0, 0, version: FileFormatVersions.Microsoft365)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<VersionInfo>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxdsv:requiredFeature.</para>
+/// <para>The xxdsv:requiredFeature element.</para>
 /// </summary>
 public partial class RequiredFeatureXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/dataSourceVersioning", "requiredFeature"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxdsv, "requiredFeature"), new(Ns.xsd, "string"));
 
-    public RequiredFeatureXsdstring()
-    {
-    }
+    public RequiredFeatureXsdstring() { }
 
-    public RequiredFeatureXsdstring(string text) : base(text)
-    {
-    }
+    public RequiredFeatureXsdstring(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -94,25 +87,20 @@ public partial class RequiredFeatureXsdstring : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Microsoft365;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RequiredFeatureXsdstring>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxdsv:lastRefreshFeature.</para>
+/// <para>The xxdsv:lastRefreshFeature element.</para>
 /// </summary>
 public partial class LastRefreshFeatureXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/dataSourceVersioning", "lastRefreshFeature"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxdsv, "lastRefreshFeature"), new(Ns.xsd, "string"));
 
-    public LastRefreshFeatureXsdstring()
-    {
-    }
+    public LastRefreshFeatureXsdstring() { }
 
-    public LastRefreshFeatureXsdstring(string text) : base(text)
-    {
-    }
+    public LastRefreshFeatureXsdstring(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -126,25 +114,20 @@ public partial class LastRefreshFeatureXsdstring : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Microsoft365;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LastRefreshFeatureXsdstring>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Microsoft365 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xxdsv:lastEditFeature.</para>
+/// <para>The xxdsv:lastEditFeature element.</para>
 /// </summary>
 public partial class LastEditFeatureXsdstring : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2023/dataSourceVersioning", "lastEditFeature"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xxdsv, "lastEditFeature"), new(Ns.xsd, "string"));
 
-    public LastEditFeatureXsdstring()
-    {
-    }
+    public LastEditFeatureXsdstring() { }
 
-    public LastEditFeatureXsdstring(string text) : base(text)
-    {
-    }
+    public LastEditFeatureXsdstring(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -158,6 +141,5 @@ public partial class LastEditFeatureXsdstring : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Microsoft365;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LastEditFeatureXsdstring>(deep);
 }

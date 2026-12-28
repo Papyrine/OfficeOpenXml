@@ -9,10 +9,9 @@ public class PropertyBuilderTests
     public async Task Sanity()
     {
         var builder = new ElementMetadata.Builder(new OpenXmlNamespaceResolver());
-        builder.AddElement<SomeElement>()
-            .AddAttribute("s", _ => _.Str, _ =>
-            {
-            });
+        builder.AddAttribute<StringValue>("s", nameof(SomeElement.Str), _ =>
+        {
+        });
         var data = builder.Build();
 
         var element = new ElementMetadataState(data);
@@ -30,11 +29,10 @@ public class PropertyBuilderTests
     public async Task IsRequired()
     {
         var builder = new ElementMetadata.Builder(new OpenXmlNamespaceResolver());
-        builder.AddElement<SomeElement>()
-            .AddAttribute("s", _ => _.Str, a =>
-            {
-                a.AddValidator(new RequiredValidator());
-            });
+        builder.AddAttribute<StringValue>("s", nameof(SomeElement.Str), a =>
+        {
+            a.AddValidator(new RequiredValidator());
+        });
         var data = builder.Build();
 
         var elementData = await Assert.That(data.Attributes).HasSingleItem();
@@ -43,6 +41,25 @@ public class PropertyBuilderTests
         await Assert.That(errors).Count().IsEqualTo(2);
         await Assert.That(errors[0]).IsTypeOf<RequiredValidator>();
         await Assert.That(errors[1]).IsTypeOf<StringValidator>();
+    }
+
+    [Test]
+    public async Task OneValidator()
+    {
+        var builder = new ElementMetadata.Builder(new OpenXmlNamespaceResolver());
+        var validator = new RequiredValidator();
+        builder.AddAttribute<StringValue>("s", nameof(SomeElement.Str), validator);
+        var data = builder.Build();
+
+        var attribute = await Assert.That(data.Attributes).HasSingleItem();
+
+        await Assert.That(attribute!.PropertyName).IsEqualTo("Str");
+        await Assert.That(attribute.QName.Name).IsEqualTo("s");
+
+        var validators = attribute.Validators.ToList();
+        await Assert.That(validators).Count().IsEqualTo(2);
+        await Assert.That(validators[0]).IsSameReferenceAs(validator);
+        await Assert.That(validators[1]).IsTypeOf<StringValidator>();
     }
 
     class SomeElement : OpenXmlElement

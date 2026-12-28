@@ -13,9 +13,6 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace OfficeOpenXml.Packaging;
 
-/// <summary>
-/// Defines the ControlPropertiesPart
-/// </summary>
 public partial class ControlPropertiesPart : OpenXmlPart,
     IFixedContentTypePart
 {
@@ -23,19 +20,11 @@ public partial class ControlPropertiesPart : OpenXmlPart,
     internal const string RelationshipTypeConstant = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/ctrlProp";
     private OfficeOpenXml.Office2010.Excel.FormControlProperties? _rootElement;
 
-    /// <summary>
-    /// Creates an instance of the ControlPropertiesPart OpenXmlType
-    /// </summary>
-    internal ControlPropertiesPart()
-    {
-    }
+    internal ControlPropertiesPart() { }
 
-    /// <inheritdoc/>
     public sealed override string ContentType => ContentTypeConstant;
 
-    /// <summary>
-    /// Gets or sets the root element of this part.
-    /// </summary>
+    /// <summary>Gets or sets the root element of this part.</summary>
     public OfficeOpenXml.Office2010.Excel.FormControlProperties? FormControlProperties
     {
         get
@@ -55,37 +44,23 @@ public partial class ControlPropertiesPart : OpenXmlPart,
         }
     }
 
-    private protected override OpenXmlPartRootElement? InternalRootElement
-    {
-        get
-        {
-            return _rootElement;
-        }
-
-        set
-        {
-            _rootElement = value as OfficeOpenXml.Office2010.Excel.FormControlProperties;
-        }
-    }
+    private protected override OpenXmlPartRootElement? InternalRootElement { get => _rootElement; set => _rootElement = value as OfficeOpenXml.Office2010.Excel.FormControlProperties; }
 
     internal override OpenXmlPartRootElement? PartRootElement => FormControlProperties;
 
-    /// <inheritdoc/>
     public sealed override string RelationshipType => RelationshipTypeConstant;
 
     internal override bool IsInVersion(FileFormatVersions version)
     {
         return version.AtLeast(FileFormatVersions.Office2010);
     }
-    
-    /// <inheritdoc/>
+
     public override IFeatureCollection Features => _features ??= new GeneratedFeatures(this);
-    
+
     private sealed class GeneratedFeatures : TypedPartFeatureCollection, ITargetFeature
     {
         public GeneratedFeatures(OpenXmlPart part) : base(part) { }
         string ITargetFeature.Name => "ctrlProp";
         string ITargetFeature.Path => "../ctrlProps";
     }
-
 }

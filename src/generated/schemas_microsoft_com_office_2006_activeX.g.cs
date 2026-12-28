@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,7 +16,12 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.ActiveX;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ax:ocx.</summary>
+file static class Ns
+{
+    public const string ax = "http://schemas.microsoft.com/office/2006/activeX";
+}
+
+/// <summary>The ax:ocx element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -23,113 +30,69 @@ namespace OfficeOpenXml.Office.ActiveX;
 /// </remarks>
 public partial class ActiveXControlData : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/activeX", "ocx"), new("http://schemas.microsoft.com/office/2006/activeX", "CT_Ocx"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ax, "ocx"), new(Ns.ax, "CT_Ocx"));
 
-    public ActiveXControlData()
-    {
-    }
+    public ActiveXControlData() { }
 
-    public ActiveXControlData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ActiveXControlData(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ActiveXControlData(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ActiveXControlData(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ActiveXControlData(string outerXml) : base(outerXml)
-    {
-    }
+    public ActiveXControlData(string outerXml) : base(outerXml) { }
 
-    /// <summary>Represents ax:classid in the schema: xmlns:ax=http://schemas.microsoft.com/office/2006/activeX</summary>
-    public StringValue? ActiveXControlClassId
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ax:classid in the schema</summary>
+    public StringValue? ActiveXControlClassId { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents ax:license in the schema: xmlns:ax=http://schemas.microsoft.com/office/2006/activeX</summary>
-    public StringValue? License
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ax:license in the schema</summary>
+    public StringValue? License { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents r:id in the schema</summary>
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents ax:persistence in the schema: xmlns:ax=http://schemas.microsoft.com/office/2006/activeX</summary>
-    public EnumValue<PersistenceValues>? Persistence
-    {
-        get => GetAttribute<EnumValue<PersistenceValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ax:persistence in the schema</summary>
+    public EnumValue<PersistenceValues>? Persistence { get => GetAttribute<EnumValue<PersistenceValues>>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ActiveXObjectProperty.ElementType, static () => new ActiveXObjectProperty());
-        builder.AddElement<ActiveXControlData>()
-            .AddAttribute("ax:classid", _ => _.ActiveXControlClassId, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("ax:license", _ => _.License)
-            .AddAttribute("r:id", _ => _.Id)
-            .AddAttribute("ax:persistence", _ => _.Persistence, _ => _.AddValidator(RequiredValidator.Instance));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ActiveXObjectProperty.ElementType, 0, 0)
-        };
+        builder.AddAttribute<StringValue>("ax:classid", nameof(ActiveXControlClassId), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("ax:license", nameof(License));
+        builder.AddAttribute<StringValue>("r:id", nameof(Id));
+        builder.AddAttribute<EnumValue<PersistenceValues>>("ax:persistence", nameof(Persistence), RequiredValidator.Instance);
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ActiveXObjectProperty.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ActiveXControlData>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ax:ocxPr.</summary>
+/// <summary>The ax:ocxPr element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.ActiveX.SharedComFont" /> <c>&lt;ax:font></c></item>
-///   <item><see cref="OfficeOpenXml.Office.ActiveX.SharedComPicture" /> <c>&lt;ax:picture></c></item>
+///   <item><see cref="Office.ActiveX.SharedComFont" /> <c>&lt;ax:font></c></item>
+///   <item><see cref="Office.ActiveX.SharedComPicture" /> <c>&lt;ax:picture></c></item>
 /// </list>
 /// </remarks>
 public partial class ActiveXObjectProperty : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/activeX", "ocxPr"), new("http://schemas.microsoft.com/office/2006/activeX", "CT_OcxPr"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ax, "ocxPr"), new(Ns.ax, "CT_OcxPr"));
 
-    public ActiveXObjectProperty()
-    {
-    }
+    public ActiveXObjectProperty() { }
 
-    public ActiveXObjectProperty(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ActiveXObjectProperty(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ActiveXObjectProperty(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ActiveXObjectProperty(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ActiveXObjectProperty(string outerXml) : base(outerXml)
-    {
-    }
+    public ActiveXObjectProperty(string outerXml) : base(outerXml) { }
 
-    /// <summary>Represents ax:name in the schema: xmlns:ax=http://schemas.microsoft.com/office/2006/activeX</summary>
-    public StringValue? Name
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ax:name in the schema</summary>
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Represents ax:value in the schema: xmlns:ax=http://schemas.microsoft.com/office/2006/activeX</summary>
-    public StringValue? Value
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ax:value in the schema</summary>
+    public StringValue? Value { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -137,38 +100,24 @@ public partial class ActiveXObjectProperty : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(SharedComFont.ElementType, static () => new SharedComFont());
         builder.AddChild(SharedComPicture.ElementType, static () => new SharedComPicture());
-        builder.AddElement<ActiveXObjectProperty>()
-            .AddAttribute("ax:name", _ => _.Name, _ => _.AddValidator(RequiredValidator.Instance))
-            .AddAttribute("ax:value", _ => _.Value);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-            {
-                new ElementParticle(SharedComFont.ElementType, 0, 1),
-                new ElementParticle(SharedComPicture.ElementType, 0, 1)
-            }
-        };
+        builder.AddAttribute<StringValue>("ax:name", nameof(Name), RequiredValidator.Instance);
+        builder.AddAttribute<StringValue>("ax:value", nameof(Value));
+        builder.Particle = Particle.Sequence([
+            Particle.Choice([
+                Particle.Element(SharedComFont.ElementType, 0, 1),
+                Particle.Element(SharedComPicture.ElementType, 0, 1)])]);
     }
 
-    /// <summary>Represents ax:font. xmlns:ax = http://schemas.microsoft.com/office/2006/activeX</summary>
-    public SharedComFont? SharedComFont
-    {
-        get => GetElement(SharedComFont.ElementType) as SharedComFont;
-        set => SetElement(value, SharedComFont.ElementType);
-    }
+    /// <summary>Represents ax:font</summary>
+    public SharedComFont? SharedComFont { get => GetElement(SharedComFont.ElementType) as SharedComFont; set => SetElement(value, SharedComFont.ElementType); }
 
-    /// <summary>Represents ax:picture. xmlns:ax = http://schemas.microsoft.com/office/2006/activeX</summary>
-    public SharedComPicture? SharedComPicture
-    {
-        get => GetElement(SharedComPicture.ElementType) as SharedComPicture;
-        set => SetElement(value, SharedComPicture.ElementType);
-    }
+    /// <summary>Represents ax:picture</summary>
+    public SharedComPicture? SharedComPicture { get => GetElement(SharedComPicture.ElementType) as SharedComPicture; set => SetElement(value, SharedComPicture.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ActiveXObjectProperty>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ax:font.</summary>
+/// <summary>The ax:font element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -177,77 +126,51 @@ public partial class ActiveXObjectProperty : OpenXmlCompositeElement
 /// </remarks>
 public partial class SharedComFont : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/activeX", "font"), new("http://schemas.microsoft.com/office/2006/activeX", "CT_Font"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ax, "font"), new(Ns.ax, "CT_Font"));
 
-    public SharedComFont()
-    {
-    }
+    public SharedComFont() { }
 
-    public SharedComFont(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SharedComFont(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SharedComFont(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SharedComFont(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SharedComFont(string outerXml) : base(outerXml)
-    {
-    }
+    public SharedComFont(string outerXml) : base(outerXml) { }
 
-    /// <summary>Represents ax:persistence in the schema: xmlns:ax=http://schemas.microsoft.com/office/2006/activeX</summary>
-    public EnumValue<PersistenceValues>? Persistence
-    {
-        get => GetAttribute<EnumValue<PersistenceValues>>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents ax:persistence in the schema</summary>
+    public EnumValue<PersistenceValues>? Persistence { get => GetAttribute<EnumValue<PersistenceValues>>(); set => SetAttribute(value); }
 
-    /// <summary>Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents r:id in the schema</summary>
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(ActiveXObjectProperty.ElementType, static () => new ActiveXObjectProperty());
-        builder.AddElement<SharedComFont>()
-            .AddAttribute("ax:persistence", _ => _.Persistence)
-            .AddAttribute("r:id", _ => _.Id);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(ActiveXObjectProperty.ElementType, 0, 0)
-        };
+        builder.AddAttribute<EnumValue<PersistenceValues>>("ax:persistence", nameof(Persistence));
+        builder.AddAttribute<StringValue>("r:id", nameof(Id));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(ActiveXObjectProperty.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SharedComFont>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ax:picture.</summary>
+/// <summary>The ax:picture element.</summary>
 public partial class SharedComPicture : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/activeX", "picture"), new("http://schemas.microsoft.com/office/2006/activeX", "CT_Picture"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ax, "picture"), new(Ns.ax, "CT_Picture"));
 
-    /// <summary>Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Represents r:id in the schema</summary>
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<SharedComPicture>()
-            .AddAttribute("r:id", _ => _.Id);
+        builder.AddAttribute<StringValue>("r:id", nameof(Id));
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SharedComPicture>(deep);
 }
 
@@ -256,14 +179,7 @@ public readonly record struct PersistenceValues : IEnumValue, IEnumValueFactory<
     private readonly string? _value;
     public PersistenceValues(string value) => _value = value;
     PersistenceValues IEnumValueFactory<PersistenceValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue switch
-    {
-        "persistPropertyBag" => true,
-        "persistStream" => true,
-        "persistStreamInit" => true,
-        "persistStorage" => true,
-        _ => false
-    };
+    bool IEnumValue.IsValid => InternalValue is "persistPropertyBag" or "persistStream" or "persistStreamInit" or "persistStorage";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "persistPropertyBag";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -271,5 +187,4 @@ public readonly record struct PersistenceValues : IEnumValue, IEnumValueFactory<
     public static PersistenceValues PersistStream => new("persistStream");
     public static PersistenceValues PersistStreamInit => new("persistStreamInit");
     public static PersistenceValues PersistStorage => new("persistStorage");
-
 }

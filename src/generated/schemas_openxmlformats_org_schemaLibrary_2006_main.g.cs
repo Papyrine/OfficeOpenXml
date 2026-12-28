@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,9 +16,14 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.CustomXmlSchemaReferences;
 
+file static class Ns
+{
+    public const string sl = "http://schemas.openxmlformats.org/schemaLibrary/2006/main";
+}
+
 /// <summary>
 /// <para>Embedded Custom XML Schema Supplementary Data.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is sl:schemaLibrary.</para>
+/// <para>The sl:schemaLibrary element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -26,81 +33,56 @@ namespace OfficeOpenXml.CustomXmlSchemaReferences;
 /// </remarks>
 public partial class SchemaLibrary : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/schemaLibrary/2006/main", "schemaLibrary"), new("http://schemas.openxmlformats.org/schemaLibrary/2006/main", "CT_SchemaLibrary"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.sl, "schemaLibrary"), new(Ns.sl, "CT_SchemaLibrary"));
 
-    public SchemaLibrary()
-    {
-    }
+    public SchemaLibrary() { }
 
-    public SchemaLibrary(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public SchemaLibrary(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public SchemaLibrary(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public SchemaLibrary(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public SchemaLibrary(string outerXml) : base(outerXml)
-    {
-    }
+    public SchemaLibrary(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(Schema.ElementType, static () => new Schema());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(Schema.ElementType, 0, 0)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(Schema.ElementType, 0, 0)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SchemaLibrary>(deep);
 }
 
 /// <summary>
 /// <para>Custom XML Schema Reference.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is sl:schema.</para>
+/// <para>The sl:schema element.</para>
 /// </summary>
 public partial class Schema : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.openxmlformats.org/schemaLibrary/2006/main", "schema"), new("http://schemas.openxmlformats.org/schemaLibrary/2006/main", "CT_Schema"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.sl, "schema"), new(Ns.sl, "CT_Schema"));
 
-    /// <summary>Custom XML Schema Namespace. Represents sl:uri in the schema: xmlns:sl=http://schemas.openxmlformats.org/schemaLibrary/2006/main</summary>
-    public StringValue? Uri
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Custom XML Schema Namespace. Represents sl:uri in the schema</summary>
+    public StringValue? Uri { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Resource File Location. Represents sl:manifestLocation in the schema: xmlns:sl=http://schemas.openxmlformats.org/schemaLibrary/2006/main</summary>
-    public StringValue? ManifestLocation
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Resource File Location. Represents sl:manifestLocation in the schema</summary>
+    public StringValue? ManifestLocation { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
-    /// <summary>Custom XML Schema Location. Represents sl:schemaLocation in the schema: xmlns:sl=http://schemas.openxmlformats.org/schemaLibrary/2006/main</summary>
-    public StringValue? SchemaLocation
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Custom XML Schema Location. Represents sl:schemaLocation in the schema</summary>
+    public StringValue? SchemaLocation { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddElement<Schema>()
-            .AddAttribute("sl:uri", _ => _.Uri)
-            .AddAttribute("sl:manifestLocation", _ => _.ManifestLocation)
-            .AddAttribute("sl:schemaLocation", _ => _.SchemaLocation);
+        builder.AddAttribute<StringValue>("sl:uri", nameof(Uri));
+        builder.AddAttribute<StringValue>("sl:manifestLocation", nameof(ManifestLocation));
+        builder.AddAttribute<StringValue>("sl:schemaLocation", nameof(SchemaLocation));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("sl:manifestLocation"), 0, 2083) { Application = ApplicationType.Word });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("sl:schemaLocation"), 0, 2083) { Application = ApplicationType.Word });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("sl:uri"), 0, 255) { Application = ApplicationType.Word });
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Schema>(deep);
 }

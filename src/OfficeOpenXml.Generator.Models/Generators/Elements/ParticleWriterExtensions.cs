@@ -1,155 +1,121 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System.Globalization;
 using OfficeOpenXml.Generator;
 using OfficeOpenXml.Generator.Editor;
 using OfficeOpenXml.Generator.Models;
 
+/// <summary>
+/// Writes calls to the methods of the Particle class in the library, which has one for each <see cref="ParticleType"/>.
+/// </summary>
 static class ParticleWriterExtensions
 {
-    public static void WriteParticle(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType, Particle particle) =>
-        writer.WriteItemNode(services, containingType, particle);
-
-    static void WriteArgumentList(this IndentedTextWriter writer, Particle p, ParticleVersion v, Action<IndentedTextWriter>? arg = null)
-    {
-        var args = writer.TrackDelimiter();
-
-        if (arg != null)
-        {
-            args.AddDelimiter();
-            arg(writer);
-        }
-
-        args.AddDelimiter();
-        writer.Write(v.Min);
-
-        args.AddDelimiter();
-        writer.Write(v.Max);
-
-        if (v.IncludeVersion)
-        {
-            args.AddDelimiter();
-            writer.Write("version: FileFormatVersions.");
-            writer.Write(v.Version);
-        }
-        else if (p.InitialVersion != OfficeVersion.Office2007)
-        {
-            args.AddDelimiter();
-            writer.Write("version: FileFormatVersions.");
-            writer.Write(p.InitialVersion);
-        }
-
-        if (p.RequireFilter)
-        {
-            args.AddDelimiter();
-            writer.Write("requireFilter: true");
-        }
-    }
-
-    static void WriteCompositeObject(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType, string type, Particle p) =>
-        writer.WriteObject("CompositeParticle.Builder", p, _ => _.Write($"ParticleType.{type}"), block: writer =>
-        {
-            using (writer.AddBlock(new()
-                   {
-                       IncludeTrailingNewline = false
-                   }))
-            {
-                var list = writer.TrackDelimiter(newLineCount: 1);
-
-                foreach (var item in p.Items)
-                {
-                    list.AddDelimiter();
-                    writer.WriteItemNode(services, containingType, item);
-                }
-
-                writer.WriteLine();
-            }
-        });
-
-    static void WriteObject(this IndentedTextWriter writer, string name, Particle p, Action<IndentedTextWriter>? arg = null, Action<IndentedTextWriter>? block = null)
+    public static void WriteParticle(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType, Particle particle)
     {
         var list = writer.TrackDelimiter(newLineCount: 1);
 
-        foreach (var info in p.Occurs)
+        foreach (var occurs in particle.Occurs)
         {
             list.AddDelimiter();
 
-            writer.Write("new ");
-            writer.Write(name);
+            writer.Write("Particle.");
+            writer.Write(particle.Kind);
             writer.Write('(');
-            writer.WriteArgumentList(p, info, arg);
-            writer.Write(')');
 
-            if (block is not null)
-            {
-                writer.WriteLine();
-                block(writer);
-            }
+            var arguments = GetArguments(services, containingType, particle, occurs).ToList();
+            writer.WriteJoin(", ", arguments);
+            writer.WriteChildren(services, containingType, particle.Items, hasArguments: arguments.Count > 0);
+
+            writer.Write(')');
         }
     }
 
-    static void WriteItemNode(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType, Particle particle)
+    // Each child is on its own line, below the arguments. The closing brackets follow the last one. The children have to
+    // be in a collection expression: the Particle class in the library says why.
+    static void WriteChildren(this IndentedTextWriter writer, OpenXmlGeneratorServices services, SchemaType containingType, IReadOnlyList<Particle> children, bool hasArguments)
+    {
+        if (children.Count == 0)
+        {
+            return;
+        }
+
+        if (hasArguments)
+        {
+            writer.Write(", ");
+        }
+
+        writer.Write('[');
+        writer.Indent++;
+        writer.WriteLine();
+
+        var list = writer.TrackDelimiter(newLineCount: 1);
+
+        foreach (var child in children)
+        {
+            list.AddDelimiter();
+            writer.WriteParticle(services, containingType, child);
+        }
+
+        writer.Indent--;
+        writer.Write(']');
+    }
+
+    static IEnumerable<string> GetArguments(OpenXmlGeneratorServices services, SchemaType containingType, Particle particle, ParticleVersion occurs)
     {
         if (particle.Kind == ParticleType.Element)
         {
-            var info = services.FindClassName(particle.Name!, containingType);
-            writer.WriteObject("ElementParticle", particle, w =>
-            {
-                w.Write(info);
-                w.Write(".ElementType");
-            });
+            yield return $"{services.FindClassName(particle.Name!, containingType)}.ElementType";
         }
-        else if (particle.Kind == ParticleType.Any)
+        else if (particle is {Kind: ParticleType.Any, Namespace: { } ns})
         {
-            static void WriteNamespace(IndentedTextWriter writer, string ns)
-            {
-                var xsd = ns switch
-                {
-                    "##local" => "XsdAny.Local",
-                    "##any" => "XsdAny.Any",
-                    "##other" => "XsdAny.Other",
-                    "##targetNamespace" => "XsdAny.TargetNamespace",
-                    _ => null,
-                };
+            yield return GetNamespace(ns);
+        }
 
-                if (xsd is null)
-                {
-                    writer.WriteItem(ns);
-                }
-                else
-                {
-                    writer.Write(xsd);
-                }
-            }
+        var version = GetVersion(particle, occurs);
 
-            if (particle.Namespace is null)
-            {
-                writer.WriteObject("AnyParticle", particle);
-            }
-            else
-            {
-                writer.WriteObject("AnyParticle", particle, arg: _ => WriteNamespace(_, particle.Namespace));
-            }
-        }
-        else if (particle.Kind == ParticleType.Choice)
+        // The children come after the other arguments, so those can't be left out before a version or a filter
+        var needsOccurs = particle.Items.Count > 0 && (version is not null || particle.RequireFilter);
+
+        if (needsOccurs || occurs is not {Min: 1, Max: 1})
         {
-            writer.WriteCompositeObject(services, containingType, "Choice", particle);
+            yield return occurs.Min.ToString(CultureInfo.InvariantCulture);
+            yield return occurs.Max.ToString(CultureInfo.InvariantCulture);
         }
-        else if (particle.Kind == ParticleType.Sequence)
+
+        if (version is not null)
         {
-            writer.WriteCompositeObject(services, containingType, "Sequence", particle);
+            yield return $"version: FileFormatVersions.{version}";
         }
-        else if (particle.Kind == ParticleType.All)
+
+        if (particle.RequireFilter)
         {
-            writer.WriteCompositeObject(services, containingType, "All", particle);
-        }
-        else if (particle.Kind == ParticleType.Group)
-        {
-            writer.WriteCompositeObject(services, containingType, "Group", particle);
-        }
-        else
-        {
-            throw new InvalidOperationException();
+            yield return "requireFilter: true";
         }
     }
+
+    static OfficeVersion? GetVersion(Particle particle, ParticleVersion occurs)
+    {
+        if (occurs.IncludeVersion)
+        {
+            return occurs.Version;
+        }
+
+        if (particle.InitialVersion != OfficeVersion.Office2007)
+        {
+            return particle.InitialVersion;
+        }
+
+        return null;
+    }
+
+    static string GetNamespace(string ns)
+        => ns switch
+        {
+            "##local" => "XsdAny.Local",
+            "##any" => "XsdAny.Any",
+            "##other" => "XsdAny.Other",
+            "##targetNamespace" => "XsdAny.TargetNamespace",
+            _ => $"\"{ns}\"",
+        };
 }

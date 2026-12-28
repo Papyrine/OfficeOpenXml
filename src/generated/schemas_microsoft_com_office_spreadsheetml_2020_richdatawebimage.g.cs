@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using OfficeOpenXml.Spreadsheet;
@@ -15,9 +17,15 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2021.Excel.RichDataWebImage;
 
+file static class Ns
+{
+    public const string x = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+    public const string xlrdwi = "http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlrdwi:webImagesSrd.</para>
+/// <para>The xlrdwi:webImagesSrd element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -28,23 +36,15 @@ namespace OfficeOpenXml.Office2021.Excel.RichDataWebImage;
 /// </remarks>
 public partial class WebImagesSupportingRichData : OpenXmlPartRootElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage", "webImagesSrd"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage", "CT_WebImagesSupportingRichData"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlrdwi, "webImagesSrd"), new(Ns.xlrdwi, "CT_WebImagesSupportingRichData"));
 
-    public WebImagesSupportingRichData()
-    {
-    }
+    public WebImagesSupportingRichData() { }
 
-    public WebImagesSupportingRichData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public WebImagesSupportingRichData(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public WebImagesSupportingRichData(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public WebImagesSupportingRichData(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public WebImagesSupportingRichData(string outerXml) : base(outerXml)
-    {
-    }
+    public WebImagesSupportingRichData(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -53,79 +53,56 @@ public partial class WebImagesSupportingRichData : OpenXmlPartRootElement
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(ExtensionList.ElementType, static () => new ExtensionList());
         builder.AddChild(WebImageSupportingRichData.ElementType, static () => new WebImageSupportingRichData());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(WebImageSupportingRichData.ElementType, 0, 0, version: FileFormatVersions.Office2021),
-            new ElementParticle(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(WebImageSupportingRichData.ElementType, 0, 0, version: FileFormatVersions.Office2021),
+            Particle.Element(ExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WebImagesSupportingRichData>(deep);
 
-    internal WebImagesSupportingRichData(RdRichValueWebImagePart ownerPart) : base(ownerPart)
-    {
-    }
+    internal WebImagesSupportingRichData(RdRichValueWebImagePart ownerPart) : base(ownerPart) { }
 
-    /// <summary>
-    /// Loads the DOM from the RdRichValueWebImagePart
-    /// </summary>
+    /// <summary>Loads the DOM from the RdRichValueWebImagePart</summary>
     /// <param name="openXmlPart">Specifies the part to be loaded.</param>
     public void Load(RdRichValueWebImagePart openXmlPart)
     {
         LoadFromPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Saves the DOM into the RdRichValueWebImagePart.
-    /// </summary>
+    /// <summary>Saves the DOM into the RdRichValueWebImagePart.</summary>
     /// <param name="openXmlPart">Specifies the part to save to.</param>
     public void Save(RdRichValueWebImagePart openXmlPart)
     {
         base.SaveToPart(openXmlPart);
     }
 
-    /// <summary>
-    /// Gets the RdRichValueWebImagePart associated with this element.
-    /// </summary>
-    public RdRichValueWebImagePart? RdRichValueWebImagePart
-    {
-        get => OpenXmlPart as RdRichValueWebImagePart;
-        internal set => OpenXmlPart = value;
-    }
+    /// <summary>Gets the RdRichValueWebImagePart associated with this element.</summary>
+    public RdRichValueWebImagePart? RdRichValueWebImagePart { get => OpenXmlPart as RdRichValueWebImagePart; internal set => OpenXmlPart = value; }
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlrdwi:webImageSrd.</para>
+/// <para>The xlrdwi:webImageSrd element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.Excel.RichDataWebImage.AddressWebImageSupportingRichDataRelationship" /> <c>&lt;xlrdwi:address></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.Excel.RichDataWebImage.MoreImagesAddressWebImageSupportingRichDataRelationship" /> <c>&lt;xlrdwi:moreImagesAddress></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.Excel.RichDataWebImage.BlipWebImageSupportingRichDataRelationship" /> <c>&lt;xlrdwi:blip></c></item>
+///   <item><see cref="Office2021.Excel.RichDataWebImage.AddressWebImageSupportingRichDataRelationship" /> <c>&lt;xlrdwi:address></c></item>
+///   <item><see cref="Office2021.Excel.RichDataWebImage.MoreImagesAddressWebImageSupportingRichDataRelationship" /> <c>&lt;xlrdwi:moreImagesAddress></c></item>
+///   <item><see cref="Office2021.Excel.RichDataWebImage.BlipWebImageSupportingRichDataRelationship" /> <c>&lt;xlrdwi:blip></c></item>
 /// </list>
 /// </remarks>
 public partial class WebImageSupportingRichData : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage", "webImageSrd"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage", "CT_WebImageSupportingRichData"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlrdwi, "webImageSrd"), new(Ns.xlrdwi, "CT_WebImageSupportingRichData"));
 
-    public WebImageSupportingRichData()
-    {
-    }
+    public WebImageSupportingRichData() { }
 
-    public WebImageSupportingRichData(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public WebImageSupportingRichData(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public WebImageSupportingRichData(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public WebImageSupportingRichData(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public WebImageSupportingRichData(string outerXml) : base(outerXml)
-    {
-    }
+    public WebImageSupportingRichData(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -135,68 +112,45 @@ public partial class WebImageSupportingRichData : OpenXmlCompositeElement
         builder.AddChild(AddressWebImageSupportingRichDataRelationship.ElementType, static () => new AddressWebImageSupportingRichDataRelationship());
         builder.AddChild(MoreImagesAddressWebImageSupportingRichDataRelationship.ElementType, static () => new MoreImagesAddressWebImageSupportingRichDataRelationship());
         builder.AddChild(BlipWebImageSupportingRichDataRelationship.ElementType, static () => new BlipWebImageSupportingRichDataRelationship());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(AddressWebImageSupportingRichDataRelationship.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-            new ElementParticle(MoreImagesAddressWebImageSupportingRichDataRelationship.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-            new ElementParticle(BlipWebImageSupportingRichDataRelationship.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(AddressWebImageSupportingRichDataRelationship.ElementType, version: FileFormatVersions.Office2021),
+            Particle.Element(MoreImagesAddressWebImageSupportingRichDataRelationship.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            Particle.Element(BlipWebImageSupportingRichDataRelationship.ElementType, 0, 1, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <summary>Represents xlrdwi:address. xmlns:xlrdwi = http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage</summary>
-    public AddressWebImageSupportingRichDataRelationship? AddressWebImageSupportingRichDataRelationship
-    {
-        get => GetElement(AddressWebImageSupportingRichDataRelationship.ElementType) as AddressWebImageSupportingRichDataRelationship;
-        set => SetElement(value, AddressWebImageSupportingRichDataRelationship.ElementType);
-    }
+    /// <summary>Represents xlrdwi:address</summary>
+    public AddressWebImageSupportingRichDataRelationship? AddressWebImageSupportingRichDataRelationship { get => GetElement(AddressWebImageSupportingRichDataRelationship.ElementType) as AddressWebImageSupportingRichDataRelationship; set => SetElement(value, AddressWebImageSupportingRichDataRelationship.ElementType); }
 
-    /// <summary>Represents xlrdwi:moreImagesAddress. xmlns:xlrdwi = http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage</summary>
-    public MoreImagesAddressWebImageSupportingRichDataRelationship? MoreImagesAddressWebImageSupportingRichDataRelationship
-    {
-        get => GetElement(MoreImagesAddressWebImageSupportingRichDataRelationship.ElementType) as MoreImagesAddressWebImageSupportingRichDataRelationship;
-        set => SetElement(value, MoreImagesAddressWebImageSupportingRichDataRelationship.ElementType);
-    }
+    /// <summary>Represents xlrdwi:moreImagesAddress</summary>
+    public MoreImagesAddressWebImageSupportingRichDataRelationship? MoreImagesAddressWebImageSupportingRichDataRelationship { get => GetElement(MoreImagesAddressWebImageSupportingRichDataRelationship.ElementType) as MoreImagesAddressWebImageSupportingRichDataRelationship; set => SetElement(value, MoreImagesAddressWebImageSupportingRichDataRelationship.ElementType); }
 
-    /// <summary>Represents xlrdwi:blip. xmlns:xlrdwi = http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage</summary>
-    public BlipWebImageSupportingRichDataRelationship? BlipWebImageSupportingRichDataRelationship
-    {
-        get => GetElement(BlipWebImageSupportingRichDataRelationship.ElementType) as BlipWebImageSupportingRichDataRelationship;
-        set => SetElement(value, BlipWebImageSupportingRichDataRelationship.ElementType);
-    }
+    /// <summary>Represents xlrdwi:blip</summary>
+    public BlipWebImageSupportingRichDataRelationship? BlipWebImageSupportingRichDataRelationship { get => GetElement(BlipWebImageSupportingRichDataRelationship.ElementType) as BlipWebImageSupportingRichDataRelationship; set => SetElement(value, BlipWebImageSupportingRichDataRelationship.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WebImageSupportingRichData>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlrdwi:extLst.</para>
+/// <para>The xlrdwi:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
+///   <item><see cref="Spreadsheet.Extension" /> <c>&lt;x:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage", "extLst"), new("http://schemas.openxmlformats.org/spreadsheetml/2006/main", "CT_ExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlrdwi, "extLst"), new(Ns.x, "CT_ExtensionList"));
 
-    public ExtensionList()
-    {
-    }
+    public ExtensionList() { }
 
-    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public ExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public ExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public ExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -204,29 +158,22 @@ public partial class ExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(OfficeOpenXml.Spreadsheet.Extension.ElementType, static () => new OfficeOpenXml.Spreadsheet.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Spreadsheet.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtensionList>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlrdwi:address.</para>
+/// <para>The xlrdwi:address element.</para>
 /// </summary>
 public partial class AddressWebImageSupportingRichDataRelationship : OpenXmlWebImageSupportingRichDataRelationshipElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage", "address"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage", "CT_WebImageSupportingRichDataRelationship"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlrdwi, "address"), new(Ns.xlrdwi, "CT_WebImageSupportingRichDataRelationship"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -235,17 +182,16 @@ public partial class AddressWebImageSupportingRichDataRelationship : OpenXmlWebI
         builder.Availability = FileFormatVersions.Office2021;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<AddressWebImageSupportingRichDataRelationship>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlrdwi:moreImagesAddress.</para>
+/// <para>The xlrdwi:moreImagesAddress element.</para>
 /// </summary>
 public partial class MoreImagesAddressWebImageSupportingRichDataRelationship : OpenXmlWebImageSupportingRichDataRelationshipElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage", "moreImagesAddress"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage", "CT_WebImageSupportingRichDataRelationship"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlrdwi, "moreImagesAddress"), new(Ns.xlrdwi, "CT_WebImageSupportingRichDataRelationship"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -254,17 +200,16 @@ public partial class MoreImagesAddressWebImageSupportingRichDataRelationship : O
         builder.Availability = FileFormatVersions.Office2021;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<MoreImagesAddressWebImageSupportingRichDataRelationship>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is xlrdwi:blip.</para>
+/// <para>The xlrdwi:blip element.</para>
 /// </summary>
 public partial class BlipWebImageSupportingRichDataRelationship : OpenXmlWebImageSupportingRichDataRelationshipElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage", "blip"), new("http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage", "CT_WebImageSupportingRichDataRelationship"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.xlrdwi, "blip"), new(Ns.xlrdwi, "CT_WebImageSupportingRichDataRelationship"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -273,26 +218,20 @@ public partial class BlipWebImageSupportingRichDataRelationship : OpenXmlWebImag
         builder.Availability = FileFormatVersions.Office2021;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BlipWebImageSupportingRichDataRelationship>(deep);
 }
 
 /// <summary>This class is available in Office 2021 and above.</summary>
 public abstract partial class OpenXmlWebImageSupportingRichDataRelationshipElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/spreadsheetml/2020/richdatawebimage", "CT_WebImageSupportingRichDataRelationship"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.xlrdwi, "CT_WebImageSupportingRichDataRelationship"));
 
-    /// <summary>Only available in Office 2021 and later. Represents r:id in the schema: xmlns:r=http://schemas.openxmlformats.org/officeDocument/2006/relationships</summary>
-    public StringValue? Id
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    /// <summary>Only available in Office 2021 and later. Represents r:id in the schema</summary>
+    public StringValue? Id { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
-        builder.AddElement<OpenXmlWebImageSupportingRichDataRelationshipElement>()
-            .AddAttribute("r:id", _ => _.Id, _ => _.AddValidator(RequiredValidator.Instance));
+        builder.AddAttribute<StringValue>("r:id", nameof(Id), RequiredValidator.Instance);
     }
 }

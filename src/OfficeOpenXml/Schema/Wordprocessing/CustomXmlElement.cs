@@ -77,19 +77,12 @@ public abstract class CustomXmlElement : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
 
-        builder.AddElement<CustomXmlElement>()
-            .AddAttribute("uri", _ => _.Uri)
-            .AddAttribute("w:element", _ => _.Element, a =>
-            {
-                a.AddValidator(new StringValidator
-                {
-                    IsNcName = true
-                });
-            });
-
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 0, 1)
+        builder.AddAttribute<StringValue>("uri", nameof(Uri));
+        builder.AddAttribute<StringValue>("w:element", nameof(Element), new StringValidator
         {
-            new ElementParticle(CustomXmlProperties.ElementType, 0, 1),
-        };
+            IsNcName = true
+        });
+
+        builder.Particle = Particle.Sequence(0, 1, [Particle.Element(CustomXmlProperties.ElementType, 0, 1)]);
     }
 }

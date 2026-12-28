@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,50 +16,39 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2021.OfficeExtLst;
 
+file static class Ns
+{
+    public const string oel = "http://schemas.microsoft.com/office/2019/extlst";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is oel:ext.</para>
+/// <para>The oel:ext element.</para>
 /// </summary>
 public partial class Extension : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2019/extlst", "ext"), new("http://schemas.microsoft.com/office/2019/extlst", "CT_Extension"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.oel, "ext"), new(Ns.oel, "CT_Extension"));
 
-    public Extension()
-    {
-    }
+    public Extension() { }
 
-    public Extension(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public Extension(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public Extension(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public Extension(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public Extension(string outerXml) : base(outerXml)
-    {
-    }
+    public Extension(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public StringValue? Uri
-    {
-        get => GetAttribute<StringValue>();
-        set => SetAttribute(value);
-    }
+    public StringValue? Uri { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
-        builder.AddElement<Extension>()
-            .AddAttribute("uri", _ => _.Uri, _ => _.AddValidator(new StringValidator() { IsToken = (true) }));
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new AnyParticle(1, 1)
-        };
+        builder.AddAttribute<StringValue>("uri", nameof(Uri), new StringValidator() { IsToken = (true) });
+        builder.Particle = Particle.Sequence([
+            Particle.Any()]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Extension>(deep);
 }

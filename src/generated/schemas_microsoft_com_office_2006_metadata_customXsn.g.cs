@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Packaging;
 using System;
@@ -14,35 +16,33 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office.CustomXsn;
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ntns:customXsn.</summary>
+file static class Ns
+{
+    public const string ntns = "http://schemas.microsoft.com/office/2006/metadata/customXsn";
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
+}
+
+/// <summary>The ntns:customXsn element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office.CustomXsn.XsnLocation" /> <c>&lt;ntns:xsnLocation></c></item>
-///   <item><see cref="OfficeOpenXml.Office.CustomXsn.CachedView" /> <c>&lt;ntns:cached></c></item>
-///   <item><see cref="OfficeOpenXml.Office.CustomXsn.OpenByDefault" /> <c>&lt;ntns:openByDefault></c></item>
-///   <item><see cref="OfficeOpenXml.Office.CustomXsn.Scope" /> <c>&lt;ntns:xsnScope></c></item>
+///   <item><see cref="Office.CustomXsn.XsnLocation" /> <c>&lt;ntns:xsnLocation></c></item>
+///   <item><see cref="Office.CustomXsn.CachedView" /> <c>&lt;ntns:cached></c></item>
+///   <item><see cref="Office.CustomXsn.OpenByDefault" /> <c>&lt;ntns:openByDefault></c></item>
+///   <item><see cref="Office.CustomXsn.Scope" /> <c>&lt;ntns:xsnScope></c></item>
 /// </list>
 /// </remarks>
 public partial class CustomXsn : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/metadata/customXsn", "customXsn"), new("http://schemas.microsoft.com/office/2006/metadata/customXsn", "CT_CustomXsn"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ntns, "customXsn"), new(Ns.ntns, "CT_CustomXsn"));
 
-    public CustomXsn()
-    {
-    }
+    public CustomXsn() { }
 
-    public CustomXsn(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public CustomXsn(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public CustomXsn(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public CustomXsn(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public CustomXsn(string outerXml) : base(outerXml)
-    {
-    }
+    public CustomXsn(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -52,59 +52,36 @@ public partial class CustomXsn : OpenXmlCompositeElement
         builder.AddChild(CachedView.ElementType, static () => new CachedView());
         builder.AddChild(OpenByDefault.ElementType, static () => new OpenByDefault());
         builder.AddChild(Scope.ElementType, static () => new Scope());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new ElementParticle(XsnLocation.ElementType, 1, 1),
-            new ElementParticle(CachedView.ElementType, 1, 1),
-            new ElementParticle(OpenByDefault.ElementType, 1, 1),
-            new ElementParticle(Scope.ElementType, 1, 1)
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Element(XsnLocation.ElementType),
+            Particle.Element(CachedView.ElementType),
+            Particle.Element(OpenByDefault.ElementType),
+            Particle.Element(Scope.ElementType)]);
     }
 
-    /// <summary>Represents ntns:xsnLocation. xmlns:ntns = http://schemas.microsoft.com/office/2006/metadata/customXsn</summary>
-    public XsnLocation? XsnLocation
-    {
-        get => GetElement(XsnLocation.ElementType) as XsnLocation;
-        set => SetElement(value, XsnLocation.ElementType);
-    }
+    /// <summary>Represents ntns:xsnLocation</summary>
+    public XsnLocation? XsnLocation { get => GetElement(XsnLocation.ElementType) as XsnLocation; set => SetElement(value, XsnLocation.ElementType); }
 
-    /// <summary>Represents ntns:cached. xmlns:ntns = http://schemas.microsoft.com/office/2006/metadata/customXsn</summary>
-    public CachedView? CachedView
-    {
-        get => GetElement(CachedView.ElementType) as CachedView;
-        set => SetElement(value, CachedView.ElementType);
-    }
+    /// <summary>Represents ntns:cached</summary>
+    public CachedView? CachedView { get => GetElement(CachedView.ElementType) as CachedView; set => SetElement(value, CachedView.ElementType); }
 
-    /// <summary>Represents ntns:openByDefault. xmlns:ntns = http://schemas.microsoft.com/office/2006/metadata/customXsn</summary>
-    public OpenByDefault? OpenByDefault
-    {
-        get => GetElement(OpenByDefault.ElementType) as OpenByDefault;
-        set => SetElement(value, OpenByDefault.ElementType);
-    }
+    /// <summary>Represents ntns:openByDefault</summary>
+    public OpenByDefault? OpenByDefault { get => GetElement(OpenByDefault.ElementType) as OpenByDefault; set => SetElement(value, OpenByDefault.ElementType); }
 
-    /// <summary>Represents ntns:xsnScope. xmlns:ntns = http://schemas.microsoft.com/office/2006/metadata/customXsn</summary>
-    public Scope? Scope
-    {
-        get => GetElement(Scope.ElementType) as Scope;
-        set => SetElement(value, Scope.ElementType);
-    }
+    /// <summary>Represents ntns:xsnScope</summary>
+    public Scope? Scope { get => GetElement(Scope.ElementType) as Scope; set => SetElement(value, Scope.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CustomXsn>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ntns:xsnLocation.</summary>
+/// <summary>The ntns:xsnLocation element.</summary>
 public partial class XsnLocation : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/metadata/customXsn", "xsnLocation"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ntns, "xsnLocation"), new(Ns.xsd, "string"));
 
-    public XsnLocation()
-    {
-    }
+    public XsnLocation() { }
 
-    public XsnLocation(string text) : base(text)
-    {
-    }
+    public XsnLocation(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -117,22 +94,17 @@ public partial class XsnLocation : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<XsnLocation>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ntns:cached.</summary>
+/// <summary>The ntns:cached element.</summary>
 public partial class CachedView : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/metadata/customXsn", "cached"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ntns, "cached"), new(Ns.xsd, "string"));
 
-    public CachedView()
-    {
-    }
+    public CachedView() { }
 
-    public CachedView(string text) : base(text)
-    {
-    }
+    public CachedView(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -145,22 +117,17 @@ public partial class CachedView : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<CachedView>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ntns:openByDefault.</summary>
+/// <summary>The ntns:openByDefault element.</summary>
 public partial class OpenByDefault : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/metadata/customXsn", "openByDefault"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ntns, "openByDefault"), new(Ns.xsd, "string"));
 
-    public OpenByDefault()
-    {
-    }
+    public OpenByDefault() { }
 
-    public OpenByDefault(string text) : base(text)
-    {
-    }
+    public OpenByDefault(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -173,22 +140,17 @@ public partial class OpenByDefault : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OpenByDefault>(deep);
 }
 
-/// <summary>When the object is serialized out as xml, it's qualified name is ntns:xsnScope.</summary>
+/// <summary>The ntns:xsnScope element.</summary>
 public partial class Scope : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/2006/metadata/customXsn", "xsnScope"), new("http://www.w3.org/2001/XMLSchema", "string"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ntns, "xsnScope"), new(Ns.xsd, "string"));
 
-    public Scope()
-    {
-    }
+    public Scope() { }
 
-    public Scope(string text) : base(text)
-    {
-    }
+    public Scope(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -201,6 +163,5 @@ public partial class Scope : OpenXmlLeafTextElement
         builder.SetSchema(ElementType);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<Scope>(deep);
 }

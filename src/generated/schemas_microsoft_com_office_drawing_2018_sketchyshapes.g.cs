@@ -6,6 +6,8 @@
 
 #nullable enable
 
+#pragma warning restore CS1574
+
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Packaging;
@@ -15,13 +17,19 @@ using System.IO.Packaging;
 
 namespace OfficeOpenXml.Office2021.Drawing.SketchyShapes;
 
+file static class Ns
+{
+    public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    public const string ask = "http://schemas.microsoft.com/office/drawing/2018/sketchyshapes";
+}
+
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ask:lineSketchNone.</para>
+/// <para>The ask:lineSketchNone element.</para>
 /// </summary>
 public partial class LineSketchNoneEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "lineSketchNone"), new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "CT_Empty"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ask, "lineSketchNone"), new(Ns.ask, "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -30,17 +38,16 @@ public partial class LineSketchNoneEmpty : OpenXmlEmptyElement
         builder.Availability = FileFormatVersions.Office2021;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineSketchNoneEmpty>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ask:lineSketchCurved.</para>
+/// <para>The ask:lineSketchCurved element.</para>
 /// </summary>
 public partial class LineSketchCurvedEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "lineSketchCurved"), new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "CT_Empty"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ask, "lineSketchCurved"), new(Ns.ask, "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -49,17 +56,16 @@ public partial class LineSketchCurvedEmpty : OpenXmlEmptyElement
         builder.Availability = FileFormatVersions.Office2021;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineSketchCurvedEmpty>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ask:lineSketchFreehand.</para>
+/// <para>The ask:lineSketchFreehand element.</para>
 /// </summary>
 public partial class LineSketchFreehandEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "lineSketchFreehand"), new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "CT_Empty"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ask, "lineSketchFreehand"), new(Ns.ask, "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -68,17 +74,16 @@ public partial class LineSketchFreehandEmpty : OpenXmlEmptyElement
         builder.Availability = FileFormatVersions.Office2021;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineSketchFreehandEmpty>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ask:lineSketchScribble.</para>
+/// <para>The ask:lineSketchScribble element.</para>
 /// </summary>
 public partial class LineSketchScribbleEmpty : OpenXmlEmptyElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "lineSketchScribble"), new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "CT_Empty"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ask, "lineSketchScribble"), new(Ns.ask, "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -87,14 +92,13 @@ public partial class LineSketchScribbleEmpty : OpenXmlEmptyElement
         builder.Availability = FileFormatVersions.Office2021;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineSketchScribbleEmpty>(deep);
 }
 
 /// <summary>This class is available in Office 2021 and above.</summary>
 public abstract partial class OpenXmlEmptyElement : OpenXmlLeafElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "CT_Empty"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(string.Empty, string.Empty), new(Ns.ask, "CT_Empty"));
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -104,7 +108,7 @@ public abstract partial class OpenXmlEmptyElement : OpenXmlLeafElement
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ask:lineSketchStyleProps.</para>
+/// <para>The ask:lineSketchStyleProps element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -118,30 +122,18 @@ public abstract partial class OpenXmlEmptyElement : OpenXmlLeafElement
 /// </remarks>
 public partial class LineSketchStyleProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "lineSketchStyleProps"), new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "CT_LineSketchStyleProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ask, "lineSketchStyleProps"), new(Ns.ask, "CT_LineSketchStyleProperties"));
 
-    public LineSketchStyleProperties()
-    {
-    }
+    public LineSketchStyleProperties() { }
 
-    public LineSketchStyleProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LineSketchStyleProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LineSketchStyleProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LineSketchStyleProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LineSketchStyleProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public LineSketchStyleProperties(string outerXml) : base(outerXml) { }
 
     /// <summary>Only available in Office 2021 and later</summary>
-    public UInt32Value? Sd
-    {
-        get => GetAttribute<UInt32Value>();
-        set => SetAttribute(value);
-    }
+    public UInt32Value? Sd { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -153,60 +145,44 @@ public partial class LineSketchStyleProperties : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.PresetGeometry.ElementType, static () => new OfficeOpenXml.Drawing.PresetGeometry());
         builder.AddChild(LineSketchTypeProperties.ElementType, static () => new LineSketchTypeProperties());
         builder.AddChild(LineSketchSeed.ElementType, static () => new LineSketchSeed());
-        builder.AddElement<LineSketchStyleProperties>()
-            .AddAttribute("sd", _ => _.Sd);
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.CustomGeometry.ElementType, 1, 1),
-                    new ElementParticle(OfficeOpenXml.Drawing.PresetGeometry.ElementType, 1, 1)
-                }
-            },
-            new ElementParticle(LineSketchTypeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-            new ElementParticle(LineSketchSeed.ElementType, 0, 1, version: FileFormatVersions.Office2021),
-            new ElementParticle(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)
-        };
+        builder.AddAttribute<UInt32Value>("sd", nameof(Sd));
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, [
+                Particle.Choice([
+                    Particle.Element(OfficeOpenXml.Drawing.CustomGeometry.ElementType),
+                    Particle.Element(OfficeOpenXml.Drawing.PresetGeometry.ElementType)])]),
+            Particle.Element(LineSketchTypeProperties.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            Particle.Element(LineSketchSeed.ElementType, 0, 1, version: FileFormatVersions.Office2021),
+            Particle.Element(OfficeArtExtensionList.ElementType, 0, 1, version: FileFormatVersions.Office2021)]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineSketchStyleProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ask:type.</para>
+/// <para>The ask:type element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="OfficeOpenXml.Office2021.Drawing.SketchyShapes.LineSketchNoneEmpty" /> <c>&lt;ask:lineSketchNone></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.Drawing.SketchyShapes.LineSketchCurvedEmpty" /> <c>&lt;ask:lineSketchCurved></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.Drawing.SketchyShapes.LineSketchFreehandEmpty" /> <c>&lt;ask:lineSketchFreehand></c></item>
-///   <item><see cref="OfficeOpenXml.Office2021.Drawing.SketchyShapes.LineSketchScribbleEmpty" /> <c>&lt;ask:lineSketchScribble></c></item>
+///   <item><see cref="Office2021.Drawing.SketchyShapes.LineSketchNoneEmpty" /> <c>&lt;ask:lineSketchNone></c></item>
+///   <item><see cref="Office2021.Drawing.SketchyShapes.LineSketchCurvedEmpty" /> <c>&lt;ask:lineSketchCurved></c></item>
+///   <item><see cref="Office2021.Drawing.SketchyShapes.LineSketchFreehandEmpty" /> <c>&lt;ask:lineSketchFreehand></c></item>
+///   <item><see cref="Office2021.Drawing.SketchyShapes.LineSketchScribbleEmpty" /> <c>&lt;ask:lineSketchScribble></c></item>
 /// </list>
 /// </remarks>
 public partial class LineSketchTypeProperties : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "type"), new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "CT_LineSketchTypeProperties"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ask, "type"), new(Ns.ask, "CT_LineSketchTypeProperties"));
 
-    public LineSketchTypeProperties()
-    {
-    }
+    public LineSketchTypeProperties() { }
 
-    public LineSketchTypeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public LineSketchTypeProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public LineSketchTypeProperties(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public LineSketchTypeProperties(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public LineSketchTypeProperties(string outerXml) : base(outerXml)
-    {
-    }
+    public LineSketchTypeProperties(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -217,68 +193,41 @@ public partial class LineSketchTypeProperties : OpenXmlCompositeElement
         builder.AddChild(LineSketchCurvedEmpty.ElementType, static () => new LineSketchCurvedEmpty());
         builder.AddChild(LineSketchFreehandEmpty.ElementType, static () => new LineSketchFreehandEmpty());
         builder.AddChild(LineSketchScribbleEmpty.ElementType, static () => new LineSketchScribbleEmpty());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 0, 1, version: FileFormatVersions.Office2021)
-            {
-                new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
-                {
-                    new ElementParticle(LineSketchNoneEmpty.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-                    new ElementParticle(LineSketchCurvedEmpty.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-                    new ElementParticle(LineSketchFreehandEmpty.ElementType, 1, 1, version: FileFormatVersions.Office2021),
-                    new ElementParticle(LineSketchScribbleEmpty.ElementType, 1, 1, version: FileFormatVersions.Office2021)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group(0, 1, version: FileFormatVersions.Office2021, [
+                Particle.Choice([
+                    Particle.Element(LineSketchNoneEmpty.ElementType, version: FileFormatVersions.Office2021),
+                    Particle.Element(LineSketchCurvedEmpty.ElementType, version: FileFormatVersions.Office2021),
+                    Particle.Element(LineSketchFreehandEmpty.ElementType, version: FileFormatVersions.Office2021),
+                    Particle.Element(LineSketchScribbleEmpty.ElementType, version: FileFormatVersions.Office2021)])])]);
     }
 
-    /// <summary>Represents ask:lineSketchNone. xmlns:ask = http://schemas.microsoft.com/office/drawing/2018/sketchyshapes</summary>
-    public LineSketchNoneEmpty? LineSketchNoneEmpty
-    {
-        get => GetElement(LineSketchNoneEmpty.ElementType) as LineSketchNoneEmpty;
-        set => SetElement(value, LineSketchNoneEmpty.ElementType);
-    }
+    /// <summary>Represents ask:lineSketchNone</summary>
+    public LineSketchNoneEmpty? LineSketchNoneEmpty { get => GetElement(LineSketchNoneEmpty.ElementType) as LineSketchNoneEmpty; set => SetElement(value, LineSketchNoneEmpty.ElementType); }
 
-    /// <summary>Represents ask:lineSketchCurved. xmlns:ask = http://schemas.microsoft.com/office/drawing/2018/sketchyshapes</summary>
-    public LineSketchCurvedEmpty? LineSketchCurvedEmpty
-    {
-        get => GetElement(LineSketchCurvedEmpty.ElementType) as LineSketchCurvedEmpty;
-        set => SetElement(value, LineSketchCurvedEmpty.ElementType);
-    }
+    /// <summary>Represents ask:lineSketchCurved</summary>
+    public LineSketchCurvedEmpty? LineSketchCurvedEmpty { get => GetElement(LineSketchCurvedEmpty.ElementType) as LineSketchCurvedEmpty; set => SetElement(value, LineSketchCurvedEmpty.ElementType); }
 
-    /// <summary>Represents ask:lineSketchFreehand. xmlns:ask = http://schemas.microsoft.com/office/drawing/2018/sketchyshapes</summary>
-    public LineSketchFreehandEmpty? LineSketchFreehandEmpty
-    {
-        get => GetElement(LineSketchFreehandEmpty.ElementType) as LineSketchFreehandEmpty;
-        set => SetElement(value, LineSketchFreehandEmpty.ElementType);
-    }
+    /// <summary>Represents ask:lineSketchFreehand</summary>
+    public LineSketchFreehandEmpty? LineSketchFreehandEmpty { get => GetElement(LineSketchFreehandEmpty.ElementType) as LineSketchFreehandEmpty; set => SetElement(value, LineSketchFreehandEmpty.ElementType); }
 
-    /// <summary>Represents ask:lineSketchScribble. xmlns:ask = http://schemas.microsoft.com/office/drawing/2018/sketchyshapes</summary>
-    public LineSketchScribbleEmpty? LineSketchScribbleEmpty
-    {
-        get => GetElement(LineSketchScribbleEmpty.ElementType) as LineSketchScribbleEmpty;
-        set => SetElement(value, LineSketchScribbleEmpty.ElementType);
-    }
+    /// <summary>Represents ask:lineSketchScribble</summary>
+    public LineSketchScribbleEmpty? LineSketchScribbleEmpty { get => GetElement(LineSketchScribbleEmpty.ElementType) as LineSketchScribbleEmpty; set => SetElement(value, LineSketchScribbleEmpty.ElementType); }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineSketchTypeProperties>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ask:seed.</para>
+/// <para>The ask:seed element.</para>
 /// </summary>
 public partial class LineSketchSeed : OpenXmlLeafTextElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "seed"), new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "ST_LineSketchSeed"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ask, "seed"), new(Ns.ask, "ST_LineSketchSeed"));
 
-    public LineSketchSeed()
-    {
-    }
+    public LineSketchSeed() { }
 
-    public LineSketchSeed(string text) : base(text)
-    {
-    }
+    public LineSketchSeed(string text) : base(text) { }
 
     internal override OpenXmlSimpleType InnerTextToValue(string text)
     {
@@ -293,13 +242,12 @@ public partial class LineSketchSeed : OpenXmlLeafTextElement
         builder.Availability = FileFormatVersions.Office2021;
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineSketchSeed>(deep);
 }
 
 /// <summary>
 /// <para>This class is available in Office 2021 and above.</para>
-/// <para>When the object is serialized out as xml, it's qualified name is ask:extLst.</para>
+/// <para>The ask:extLst element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -309,23 +257,15 @@ public partial class LineSketchSeed : OpenXmlLeafTextElement
 /// </remarks>
 public partial class OfficeArtExtensionList : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new("http://schemas.microsoft.com/office/drawing/2018/sketchyshapes", "extLst"), new("http://schemas.openxmlformats.org/drawingml/2006/main", "CT_OfficeArtExtensionList"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.ask, "extLst"), new(Ns.a, "CT_OfficeArtExtensionList"));
 
-    public OfficeArtExtensionList()
-    {
-    }
+    public OfficeArtExtensionList() { }
 
-    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements)
-    {
-    }
+    public OfficeArtExtensionList(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public OfficeArtExtensionList(string outerXml) : base(outerXml)
-    {
-    }
+    public OfficeArtExtensionList(string outerXml) : base(outerXml) { }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
@@ -333,18 +273,11 @@ public partial class OfficeArtExtensionList : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(OfficeOpenXml.Drawing.Extension.ElementType, static () => new OfficeOpenXml.Drawing.Extension());
-        builder.Particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-        {
-            new CompositeParticle.Builder(ParticleType.Group, 1, 1)
-            {
-                new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
-                {
-                    new ElementParticle(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)
-                }
-            }
-        };
+        builder.Particle = Particle.Sequence([
+            Particle.Group([
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Drawing.Extension.ElementType, 0, 0)])])]);
     }
 
-    /// <inheritdoc/>
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<OfficeArtExtensionList>(deep);
 }
