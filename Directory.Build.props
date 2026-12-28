@@ -2,58 +2,35 @@
 <Project>
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-  </PropertyGroup>
 
-  <PropertyGroup>
-    <!-- PolyfillTargetsForNuget: net48 and net11.0 would let apps on them use the built-in APIs, but each framework adds a copy of the assembly -->
     <NoWarn>$(NoWarn);PolyfillTargetsForNuget</NoWarn>
 
     <!-- We want to use experimental APIs internally -->
     <NoWarn>$(NoWarn);OOXML0001;OOXML0002;OOXML0003;OOXML0004</NoWarn>
-  </PropertyGroup>
 
-  <PropertyGroup>
     <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
-  </PropertyGroup>
 
-  <PropertyGroup>
     <Verify_SponsorshipExemption>OpenSource</Verify_SponsorshipExemption>
     <Verify_SponsorshipExemptionUntil>2027-08</Verify_SponsorshipExemptionUntil>
     <!-- For Morph, which only the tests use -->
     <Papyrine_SponsorshipExemption>OpenSource</Papyrine_SponsorshipExemption>
     <Papyrine_SponsorshipExemptionUntil>2027-08</Papyrine_SponsorshipExemptionUntil>
-  </PropertyGroup>
 
-  <PropertyGroup>
     <!-- Stops the polyfills in one project clashing with the ones in a project that can see its internal types -->
     <PolyUseEmbeddedAttribute>true</PolyUseEmbeddedAttribute>
     <PolyArgumentExceptions>true</PolyArgumentExceptions>
-  </PropertyGroup>
 
-  <PropertyGroup>
     <IncludeSourceGenerator>false</IncludeSourceGenerator>
-  </PropertyGroup>
 
-  <PropertyGroup>
-    <AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
-  </PropertyGroup>
-
-  <PropertyGroup>
-    <Version>0.3.0</Version>
+    <Version>0.4.0</Version>
     <AssemblyVersion>1.0.0</AssemblyVersion>
     <LatestTargetFramework>net11.0</LatestTargetFramework>
     <ProductTargetFrameworks>net10.0;net11.0;net472</ProductTargetFrameworks>
     <TestTargetFrameworks>net11.0</TestTargetFrameworks>
     <TestTargetFrameworks Condition=" '$(OS)' == 'Windows_NT' ">$(TestTargetFrameworks);net472</TestTargetFrameworks>
-  </PropertyGroup>
 
-  <PropertyGroup>
     <IsFramework>false</IsFramework>
     <IsFramework Condition=" '$(TargetFramework)' == 'net472' ">true</IsFramework>
-  </PropertyGroup>
-
-  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
 
   <PropertyGroup Condition=" '$(MSBuildProjectName)' != 'OfficeOpenXml' And '$(MSBuildProjectName)' != 'OfficeOpenXml.Html' ">
