@@ -105,9 +105,8 @@ public abstract class BlockContainer
         blocks.Append(child);
 
     /// <summary>
-    /// Where new content goes. The body overrides this to keep its section properties last, and
-    /// uses <paramref name="previous"/>, the block that was appended before, to find the place.
+    /// Where new content goes. The body overrides this to keep its section properties last.
     /// </summary>
-    private protected virtual void Insert(OpenXmlElement child, OpenXmlElement? previous) =>
+    private protected virtual void Insert(OpenXmlElement child) =>
         container.AppendChild(child);
 }

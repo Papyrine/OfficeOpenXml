@@ -75,28 +75,40 @@ public class OpenXmlElementContext
     /// </summary>
     /// <param name="element">The OpenXmlElement element to insert.</param>
     /// <param name="parent">The parent element.</param>
-    internal void ElementInsertingEvent(OpenXmlElement element, OpenXmlElement parent) => ElementInserting?.Invoke(this, new(element, parent));
+    internal bool ElementInsertingEvent(OpenXmlElement element, OpenXmlElement parent) => Raise(ElementInserting, element, parent);
 
     /// <summary>
     /// Fires the ElementInserted event.
     /// </summary>
     /// <param name="element">The inserted OpenXmlElement element.</param>
     /// <param name="parent">The parent element.</param>
-    internal void ElementInsertedEvent(OpenXmlElement element, OpenXmlElement parent) => ElementInserted?.Invoke(this, new(element, parent));
+    internal void ElementInsertedEvent(OpenXmlElement element, OpenXmlElement parent) => Raise(ElementInserted, element, parent);
 
     /// <summary>
     /// Fires the ElementRemoving event.
     /// </summary>
     /// <param name="element">The OpenXmlElement element to remove.</param>
     /// <param name="parent">The parent element.</param>
-    internal void ElementRemovingEvent(OpenXmlElement element, OpenXmlElement parent) => ElementRemoving?.Invoke(this, new(element, parent));
+    internal bool ElementRemovingEvent(OpenXmlElement element, OpenXmlElement parent) => Raise(ElementRemoving, element, parent);
 
     /// <summary>
     /// Fires the ElementRemoved event.
     /// </summary>
     /// <param name="element">The removed OpenXmlElement element.</param>
     /// <param name="parent">The parent element.</param>
-    internal void ElementRemovedEvent(OpenXmlElement element, OpenXmlElement parent) => ElementRemoved?.Invoke(this, new(element, parent));
+    internal void ElementRemovedEvent(OpenXmlElement element, OpenXmlElement parent) => Raise(ElementRemoved, element, parent);
+
+    // Returns whether something handles the event
+    bool Raise(EventHandler<ElementEventArgs>? handler, OpenXmlElement element, OpenXmlElement parent)
+    {
+        if (handler is null)
+        {
+            return false;
+        }
+
+        handler(this, new(element, parent));
+        return true;
+    }
 
     /// <summary>
     /// Occurs when an element is about to be inserted into the element hierarchy.

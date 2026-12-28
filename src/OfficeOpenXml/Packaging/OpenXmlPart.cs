@@ -420,7 +420,7 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
             return false;
         }
 
-        using var stream = GetStream();
+        using var stream = GetStream(FileMode.Open, FileAccess.Read);
         return stream.Length == 0;
     }
 

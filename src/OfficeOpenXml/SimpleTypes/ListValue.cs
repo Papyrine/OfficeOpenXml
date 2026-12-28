@@ -118,7 +118,7 @@ public class ListValue<T> : OpenXmlSimpleType,
 
     /// <summary>
     /// Convert the text to meaningful value. Reading the items isn't a change, so this keeps the text and
-    /// <see cref="OpenXmlSimpleType.IsAsLoaded"/> as they are.
+    /// doesn't call <see cref="OpenXmlSimpleType.MarkChanged"/>.
     /// </summary>
     [MemberNotNull(nameof(list))]
     void Parse()
@@ -160,7 +160,7 @@ public class ListValue<T> : OpenXmlSimpleType,
                 {
                     // An item was changed after the text was read or written. Writing the text makes it match
                     // the items again, so this is the last time that the change can be seen.
-                    IsAsLoaded = false;
+                    MarkChanged();
                     WriteText();
                 }
             }
@@ -173,7 +173,7 @@ public class ListValue<T> : OpenXmlSimpleType,
             TextValue = value;
             list = null;
             ItemsHandedOut = false;
-            IsAsLoaded = false;
+            MarkChanged();
         }
     }
 
@@ -197,7 +197,7 @@ public class ListValue<T> : OpenXmlSimpleType,
         TextValue = textString.ToString();
     }
 
-    private protected override bool ItemsAreAsLoaded() =>
+    private protected override bool ItemsMatchText() =>
         list is null ||
         (TextValue is not null && TextMatchesItems(TextValue, list));
 
@@ -259,7 +259,7 @@ public class ListValue<T> : OpenXmlSimpleType,
     {
         // clear the TextValue when the collection is changed.
         TextValue = null;
-        IsAsLoaded = false;
+        MarkChanged();
     }
 
     /// <inheritdoc/>

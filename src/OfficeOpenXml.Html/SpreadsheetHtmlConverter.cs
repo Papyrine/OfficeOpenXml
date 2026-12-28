@@ -298,10 +298,9 @@ public static class SpreadsheetHtmlConverter
         // Compared as elements rather than as OuterXml, which serialised every format in the sheet on
         // every multi-line cell. The comparer stops at the first difference. The stylesheet belongs to
         // the caller and can change between calls, so nothing is cached across them.
-        var wrappedXml = HasUnknown(wrapped) ? wrapped.OuterXml : null;
         for (var index = 0; index < formats.Count; index++)
         {
-            if (SameFormat(formats[index], wrapped, wrappedXml))
+            if (formatComparer.Equals(formats[index], wrapped))
             {
                 return (uint)index;
             }
@@ -313,44 +312,8 @@ public static class SpreadsheetHtmlConverter
     }
 
     // A prefix says nothing about a format, and the wrapped format is not in the stylesheet yet.
-    static IEqualityComparer<OpenXmlElement> formatComparer =
+    static readonly IEqualityComparer<OpenXmlElement> formatComparer =
         OpenXmlElementComparers.Create(new() { SkipPrefixComparison = true });
-
-    // OfficeOpenXml 3.5.1's comparer throws for an attribute value that does not parse, and
-    // takes unknown elements (an extension list's contents can be) as equal whatever their name or
-    // text (dotnet/Open-XML-SDK#2179), so those are compared by markup instead. wrappedXml is the
-    // markup of the wrapped format when it has unknown elements, and null when it has none.
-    static bool SameFormat(CellFormat format, CellFormat wrapped, string? wrappedXml)
-    {
-        if (wrappedXml != null || HasUnknown(format))
-        {
-            return format.OuterXml == (wrappedXml ?? wrapped.OuterXml);
-        }
-
-        try
-        {
-            return formatComparer.Equals(format, wrapped);
-        }
-        catch (Exception exception) when (exception is FormatException or OverflowException)
-        {
-            return format.OuterXml == wrapped.OuterXml;
-        }
-    }
-
-    // Asked of every format in the sheet for every multi-line cell, so without the enumerators that
-    // Descendants allocates.
-    static bool HasUnknown(OpenXmlElement element)
-    {
-        foreach (var child in element.ChildElements)
-        {
-            if (child is OpenXmlUnknownElement || HasUnknown(child))
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
 
     static SpreadsheetRunProperties BuildSpreadsheetRunProperties(in FormatState format)
     {

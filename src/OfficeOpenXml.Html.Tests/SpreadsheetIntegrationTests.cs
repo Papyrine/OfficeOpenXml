@@ -387,8 +387,8 @@ public class SpreadsheetIntegrationTests
         await Assert.That(formats.Count).IsEqualTo(5);
     }
 
-    // OfficeOpenXml 3.5.1's comparer threw for a format whose attribute value does not parse,
-    // so a cell already in such a format could not be given multi-line html.
+    // The comparer of the Open XML SDK throws for a format whose attribute value does not parse, so
+    // a cell already in such a format could not be given multi-line html.
     [Test]
     public async Task WrapTextAcceptsAFormatWhoseValueDoesNotParse()
     {
@@ -427,7 +427,7 @@ public class SpreadsheetIntegrationTests
         await Assert.That(stylesPart.Stylesheet.CellFormats!.Elements<CellFormat>().Count()).IsEqualTo(2);
     }
 
-    // The comparer takes unknown elements as equal, so formats that have them are compared by markup.
+    // The comparer of the Open XML SDK takes unknown elements as equal, whatever is in them.
     [Test]
     public async Task WrapTextComparesUnknownElements()
     {

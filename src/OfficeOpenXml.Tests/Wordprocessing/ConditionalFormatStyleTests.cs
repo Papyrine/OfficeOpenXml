@@ -6,6 +6,8 @@ namespace OfficeOpenXml.Wordprocessing;
 
 public class ConditionalFormatStyleTests
 {
+    const string strictNamespace = "http://purl.oclc.org/ooxml/wordprocessingml/main";
+
     [Arguments("firstRow", "true", 1 << 11)]
     [Arguments("firstRow", "1", 1 << 11)]
     [Arguments("firstRow", "false", 1 << 11)]
@@ -51,7 +53,7 @@ public class ConditionalFormatStyleTests
         var valueIsTrue = value is "true" or "1";
 
         var element = new ConditionalFormatStyle();
-        var xml = $"""<w:{element.LocalName} xmlns:w="{element.NamespaceUri}" w:{localName}="{value}" />""";
+        var xml = $"""<w:{element.LocalName} xmlns:w="{strictNamespace}" w:{localName}="{value}" />""";
 
         element.OuterXml = xml;
 

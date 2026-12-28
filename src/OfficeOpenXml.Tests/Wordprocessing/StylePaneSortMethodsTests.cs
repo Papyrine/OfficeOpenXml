@@ -5,6 +5,8 @@ namespace OfficeOpenXml.Wordprocessing;
 
 public class StylePaneSortMethodsTests
 {
+    const string strictNamespace = "http://purl.oclc.org/ooxml/wordprocessingml/main";
+
     [Arguments("val", "name", "0000")]
     [Arguments("val", "priority", "0001")]
     [Arguments("val", "default", "0002")]
@@ -15,7 +17,7 @@ public class StylePaneSortMethodsTests
     public async Task StylePaneSortMethodAttributeTranslationXmlTests(string localName, string value, string newValue)
     {
         var element = new StylePaneSortMethods();
-        var xml = $"""<w:tab xmlns:w="{element.NamespaceUri}" w:{localName}="{value}" />""";
+        var xml = $"""<w:tab xmlns:w="{strictNamespace}" w:{localName}="{value}" />""";
         element.OuterXml = xml;
 
         await Assert.That(element.HasAttributes).IsTrue();

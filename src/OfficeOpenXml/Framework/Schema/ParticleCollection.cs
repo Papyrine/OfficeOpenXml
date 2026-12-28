@@ -36,12 +36,9 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
             remove?.Remove();
             remove = null;
 
-            var data = enumerator.Current;
-            var current = compiled.Find(data);
-
-            if (current is not null && elementPath is not null && current.Equals(elementPath))
+            if (enumerator.Path is { } current && elementPath is not null && current.Equals(elementPath))
             {
-                remove = data;
+                remove = enumerator.Current;
             }
         }
 
@@ -189,6 +186,10 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
     {
         ParticleCollection collection = collection;
 
+        // Children beside each other often have the same type, such as the runs of a paragraph, and then the same path
+        IElementMetadata? lastMetadata;
+        ParticlePath? lastPath;
+
         public OpenXmlElement? Current { get; private set; }
 
         public ParticlePath? Path { get; private set; }
@@ -201,6 +202,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
             return false;
         }
 
+        [MemberNotNullWhen(false, nameof(Current))]
         readonly bool IsComplete => Current is null || Current == collection.element.FirstChild;
 
         public bool MoveNext()
@@ -280,7 +282,15 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
                     }
                 }
 
-                Path = collection.compiled.Find(Current);
+                var metadata = Current.Metadata;
+
+                if (metadata != lastMetadata)
+                {
+                    lastPath = collection.compiled.Find(metadata.Type);
+                    lastMetadata = metadata;
+                }
+
+                Path = lastPath;
             }
             while (Path is null);
         }

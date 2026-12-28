@@ -19,7 +19,7 @@ public class Cell
     public Cell()
     {
         element = new();
-        blocks = new(element, (child, _) => element.AppendChild(child));
+        blocks = new(element, _ => element.AppendChild(_));
     }
 
     /// <summary>

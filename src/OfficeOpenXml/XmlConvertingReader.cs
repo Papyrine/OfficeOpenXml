@@ -35,6 +35,26 @@ class XmlConvertingReader : XmlReader,
     /// </summary>
     public bool StrictRelationshipFound { get; }
 
+    /// <summary>
+    /// Gets a value indicating whether the attribute the reader is on has the name and value that ISO Strict gives it, so
+    /// that they have to be translated too. Text can be read before anything is known about its document, and then it
+    /// is strict when its namespaces are.
+    /// </summary>
+    public bool IsStrictAttribute
+    {
+        get
+        {
+            if (!StrictRelationshipFound)
+            {
+                return false;
+            }
+
+            // An attribute without a namespace doesn't tell
+            var uri = BaseReader.NamespaceURI;
+            return uri.Length == 0 || !string.Equals(uri, TranslateNamespace(uri), StringComparison.Ordinal);
+        }
+    }
+
     /// <inheritdoc/>
     public override void Close() => BaseReader.Close();
 
@@ -169,9 +189,12 @@ class XmlConvertingReader : XmlReader,
     bool IXmlLineInfo.HasLineInfo() => XmlLineInfo.Get(BaseReader).HasLineInfo();
 
     // Nearly every node has the same namespace as the one before, and the reader gives the same string for it. So the
-    // last one is kept with what it was translated to, which saves looking it up for every node.
+    // last one is kept with what it was translated to, which saves looking it up for every node. The one before it is
+    // kept too, because two often take turns, such as that of the elements and that of xml:space.
     string? lastNamespace;
     string lastTranslatedNamespace = string.Empty;
+    string? previousNamespace;
+    string previousTranslatedNamespace = string.Empty;
 
     string TranslateNamespace(string uri)
     {
@@ -179,6 +202,14 @@ class XmlConvertingReader : XmlReader,
         {
             return uri;
         }
+
+        if (ReferenceEquals(uri, lastNamespace))
+        {
+            return lastTranslatedNamespace;
+        }
+
+        (lastNamespace, previousNamespace) = (previousNamespace, lastNamespace);
+        (lastTranslatedNamespace, previousTranslatedNamespace) = (previousTranslatedNamespace, lastTranslatedNamespace);
 
         if (!ReferenceEquals(uri, lastNamespace))
         {
@@ -189,20 +220,27 @@ class XmlConvertingReader : XmlReader,
         return lastTranslatedNamespace;
     }
 
-    string ApplyStrictTranslation(OpenXmlNamespace ns)
+    string ApplyStrictTranslation(string text)
     {
+        // Also called for the value of every attribute, and nearly none of them is a namespace. All the namespaces
+        // that are translated start with this.
+        if (!text.StartsWith("http://", StringComparison.Ordinal))
+        {
+            return text;
+        }
+
         if (StrictRelationshipFound)
         {
-            if (resolver.TryGetTransitionalNamespace(ns, out var transitionalNamespace))
+            if (resolver.TryGetTransitionalNamespace(text, out var transitionalNamespace))
             {
                 return transitionalNamespace.Uri;
             }
         }
-        else if (resolver.TryGetExtendedNamespace(ns, out var extendedNamespace))
+        else if (resolver.TryGetExtendedNamespace(text, out var extendedNamespace))
         {
             return extendedNamespace.Uri;
         }
 
-        return ns.Uri;
+        return text;
     }
 }

@@ -59,11 +59,16 @@ class MCContext
     /// <summary>
     /// This method is for MC validation use. Only push Ignorable and ProcessContent.
     /// </summary>
-    /// <param name="attr"></param>
-    /// <param name="lookupNamespaceDelegate"></param>
-    internal void PushMCAttributes2(MarkupCompatibilityAttributes? attr, LookupNamespace lookupNamespaceDelegate)
+    /// <param name="element">The element that can have markup compatibility attributes.</param>
+    internal void PushMCAttributes2(OpenXmlElement element)
     {
-        LookupNamespaceDelegate = lookupNamespaceDelegate;
+        var attr = element.MCAttributes;
+
+        if (attr is not null)
+        {
+            // Only used while the attributes are read here
+            LookupNamespaceDelegate = element.LookupNamespace;
+        }
 
         pushedIgnor.Push(PushIgnorable(attr));
         pushedPc.Push(PushProcessContent(attr));
@@ -256,6 +261,11 @@ class MCContext
 
     static bool ContainsQName(in OpenXmlQualifiedName input, Stack<XmlQualifiedName> stack)
     {
+        if (stack.Count == 0)
+        {
+            return false;
+        }
+
         var qname = new XmlQualifiedName(input.Name, input.Namespace.Uri);
 
         foreach (var qn in stack)

@@ -6,7 +6,7 @@ What is left to do in this repository. It comes from five places:
 - The work on saving, allocations, streaming and [the guide for upgrading from OpenXmlKit](docs/UpgradeFromOpenXmlKit.md). Items without a pull request number are mostly from that.
 - Comparing the speed with upstream's package, and the earlier work on the generator, tests, CI and releases. These items were added later on 2026-12-25 and checked with commit `9e17832d`.
 - Opening every test document and reading all of it, on 2026-12-25 with commit `d5444535`. That gave four of the items in section 5. It also led to the bugs with link targets that aren't URIs, which are fixed except for the case in section 2. `EveryDocumentTests` in `src/OfficeOpenXml.Tests` now does that reading as a test, and its snapshot lists what couldn't be read.
-- Profiling the test suite of [Morph](https://github.com/Papyrine/Morph), which uses this library, on 2026-12-28. That gave the items in section 4, and those that name it in sections 5, 6 and 8. The code that they name was checked with commit `5e70a44a`.
+- Profiling the test suite of [Morph](https://github.com/Papyrine/Morph), which uses this library, on 2026-12-28. What it gave for section 4 is done except for one item, and those that name it in sections 5, 6 and 8 are left. The code that they name was checked with commit `5e70a44a`.
 
 The bugs in section 3 were reproduced again on 2026-12-25 with commit `e55d85a5`, on net10.0 and net472 unless an item says otherwise. The upstream pull requests themselves were not run, so their speed and memory numbers are their authors' claims.
 
@@ -32,8 +32,11 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 2. Bug fixes
 
-[docs/Differences.md](docs/Differences.md) lists the fixes with their commits, and section 5 has what they left open. One case of a fixed bug is left, found on 2026-12-25.
+[docs/Differences.md](docs/Differences.md) lists the fixes with their commits, and section 5 has what they left open.
 
+- [ ] **A part with the ID of a link is lost.** `mainPart.AddNewPart<ImagePart>("image/png", "rId5")` works when a hyperlink already has the ID `rId5`, but the relationship isn't created. The image is there until the document is closed, and is gone when it is opened again. No error says so. Reproduced on net11.0 on 2026-12-28, with this library and with upstream's 3.5.1.
+  - `Add` in `Packaging/PartRelationshipsFeature.cs` only creates the relationship when no other has the ID. `AddNewPart` throws when another part has it, but doesn't look at links, external relationships and media.
+  - Suggested: throw for those too, where `OpenXmlPartContainer.cs` throws `RelationshipIdConflict` now.
 - [ ] **A clone with an older compatibility level gets made-up link targets.** Lowest priority. When a relationship has a target that can't be read as a URI, such as `mailto:one@`, the library replaces it with `rewritten://` and a GUID while the document is open, and puts it back before the document is written. `Clone` with `CompatibilityLevel.Version_2_20` in its `OpenSettings` writes the made-up address to the clone, where it stays. Only checked on net10.0, with commit `d5ca3f2c`.
   - A package with that level doesn't replace such targets: `UseDefaultBehaviorAndLockBuilder` in `Builder/OpenXmlPackageBuilderExtensions.cs` only calls `EnableUriHandling` from 3.0. It can't open a document that has one either, which throws an `OpenXmlPackageException`. So the clone can't be given the target while it is open.
   - Throwing when such a link is added to it may be the answer. `Created` in `Packaging/PackageUriHandlingExtensions.cs` is where a package that does replace them is told about a replaced target that it is given.
@@ -63,16 +66,12 @@ None of the test documents has `a14:m`, `a16:rowId` or `a16:colId`, so each need
 
 `docs/Differences.md` has the results of the `Scenarios` benchmarks at `d48065f8`, and `docs/Streaming.md` those of the streaming benchmarks.
 
-These are from a profile of Morph's test suite in its test container, with version 0.3.0 of this library. The run took about 200 s on 16 cores, and the library kept them busy for about 40 s of that. The times are how much shorter that run could get at most, from the share of the samples in the code that a change removes. No gain is measured, and two runs of the suite differed by up to 7 s, so it can't show them. Measure each with a benchmark. Morph uses the package from NuGet, so it only gets them after a release.
-
-- [ ] **Loading an attribute goes through three structs.** Up to 0.8 s. `TrySetFixedAttribute` in `OpenXmlElement.cs` makes an `ElementMetadataState`, an `AttributeCollection` and an `AttributeEntry` for each attribute, only to set one item of an array. So do the end of `LoadAttributes`, `WriteAttributesTo` and `HasAttributes`. Finding the index and using the array does the same. It mostly helps before the JIT has optimized the code: in a prototype, loading 334 Word documents took 9% less time then, and 2% less afterwards. The prototype didn't run the tests.
-- [ ] **Every attribute value is looked up as a namespace.** Up to 0.7 s. `Value` in `XmlConvertingReader.cs` does that for strict documents, where a value can be a namespace, and it hashes the whole text. Check first whether the text can be one.
-- [ ] **Validation compares types through a `Nullable`.** Up to 0.7 s. `StartElement?.Metadata.Type != Type` in `TryMatch` of `Validation/Schema/ElementParticle.cs` copies an `OpenXmlSchemaType`, which has four references, for each comparison. Nearly all of the time was in code that the JIT hadn't optimized yet.
-- [ ] **Validation gets the text of an error before there is one.** Up to 0.35 s. `NumberValidator` and `StringValidator` in `Framework/Validation` get it from the resources for every value, which takes a lock. `EnumValidator` and `ListValidator` only do so for a value that isn't valid.
-- [ ] **Validation creates a delegate for every element.** Not estimated. `ValidatingTraverse` in `Validation/ValidationTraverser.cs` passes `element.LookupNamespace`, which is only used for an element with markup compatibility attributes.
-- [ ] **What to call when a document closes is copied for each part.** Up to 0.35 s. `IDisposableFeature.Register` in `Packaging/PackageFeatureCollection.cs` and `PartFeatureCollection.cs` combines delegates, which copies all the earlier ones each time. A list that is called from the end keeps the order.
-- [ ] **Each relationships part is read twice.** Up to 0.3 s. `WalkRelationships` in `Packaging/PackageUriHandlingExtensions.cs` loads it into an `XDocument`, to look for targets that can't be read as a URI, and then `System.IO.Packaging` reads it again. An `XmlReader` would do for the first, because few documents have such a target.
-- [ ] **Ship the package precompiled (ReadyToRun)?** Up to 3.5 s, but the assembly grows from 9.3 to 24.9 MB, with one for each platform. It only helps until the JIT has optimized the code. Suggested: no, because an app that needs it can publish with `PublishReadyToRun`, which also precompiles the app itself.
+- [ ] **Run the scenarios again.** The tables in `docs/Differences.md` don't have what was improved after `d48065f8`, such as saving each part once, `OpenXmlReader` and validation. Ask first, as described below.
+- [ ] **Let others remove their workarounds.** Some code in Morph and Parchment avoids what was slow in upstream's package. It can go once they use a version with the changes above. Both get this library from NuGet, so not before a release. Checked on 2026-12-28, by reading the code:
+  - Parchment doesn't call `Save` before it closes a document (`RegisteredDocxTemplate.cs`, `RegisteredMarkdownTemplate.cs`). `ScopeTreeRunner.cs` and `MarkdownTokenBlocks.cs` collect the blocks to remove, and then take them out of each parent in one pass.
+  - Morph makes a set of the elements that follow a paragraph in `DocumentOutline.cs`, to not need `PreviousSibling`.
+  - `FastDeflate.cs` in Morph is still needed. It lowers the compression of parts that are already in a document, which this library has no option for.
+- [ ] **Ship the package precompiled (ReadyToRun)?** Up to 3.5 s of the 200 s that Morph's tests take on 16 cores, but the assembly grows from 9.3 to 24.9 MB, with one for each platform. It only helps until the JIT has optimized the code. Suggested: no, because an app that needs it can publish with `PublishReadyToRun`, which also precompiles the app itself.
 
 How to measure, for the next change:
 
@@ -117,15 +116,6 @@ How to measure, for the next change:
 - [ ] **Relationships without a content type that are still ignored.** Opening throws when `[Content_Types].xml` gives `/_rels/.rels` no content type. `IgnoresRelationships` in `Features/StreamPackageFeature.cs` only reads the archive a second time when the package doesn't know that part, so the check costs nothing for other files. Two cases are left, and both still open without an error:
   - The relationships of a part, such as `word/_rels/document.xml.rels`, when only those of the package are declared with an `Override`. The main part is found, but the parts it refers to are not, and saving loses them. Finding this needs the names of all entries in the archive on every open, so measure what a second read of them costs first.
   - A stream that can't seek, because the archive can't be read a second time. `MainDocumentPart` is null as before.
-- [ ] **Child properties are still slow with many children.** They no longer allocate for each child, but version 2.10.1 was still much faster. Measured once with `ParagraphProperties` of a paragraph with 256 runs, on .NET 10:
-
-  | | 2.10.1 | 3.5.1 | This fork |
-  |---|--:|--:|--:|
-  | Read, when there is none | 0.04 µs | 4 µs | 1.7 µs |
-  | Set | 0.5 µs | 700 µs | 55 µs |
-
-  - Setting searches the list of allowed children for each existing child. [Issue 2163](https://github.com/dotnet/Open-XML-SDK/issues/2163) has two ideas: a dictionary in `CompiledParticle.Find`, and one pass over the children in `ParticleCollection.Set` where there are now two.
-  - Reading compares each child, and gets its metadata through `Features`, in `Framework/Schema/ParticleExtensions.cs`. Measure again, now that elements get their metadata when they are parsed ([#2150]).
 - [ ] **Escaping instead of removing.** Excel can store control characters in text as `_x0002_`. Check whether saving could do that where the schema allows it, so that nothing is lost. Relevant to [#2064].
 - [ ] **Performance on net472.** All comparisons with upstream used net10.0. `docs/Differences.md` names two reasons why net472 can be different. The benchmarks project only targets net11.0, so it needs net472 as well.
 - [ ] **An async reader ([#2075], [#1910]).** Neither can be ported. [#2075] still loads leaf elements synchronously, so it can block on a slow stream, and [#1910] is an unfinished draft. Needs its own design, if anyone needs it.
@@ -199,7 +189,6 @@ The comments at the end say what the snippet prints now, and what it should prin
 
 ```cs
 #:project C:/Code/OfficeOpenXml/src/OfficeOpenXml/OfficeOpenXml.csproj
-using System.Diagnostics;
 using System.IO.Compression;
 using System.Text.RegularExpressions;
 using OfficeOpenXml;
@@ -211,6 +200,26 @@ using P = OfficeOpenXml.Presentation;
 using S = OfficeOpenXml.Spreadsheet;
 
 const string assets = "C:/Code/OfficeOpenXml/src/OfficeOpenXml.Tests.Assets/assets";
+```
+
+### A part with the ID of a link is lost
+
+```cs
+var stream = new MemoryStream();
+using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
+{
+    var main = document.AddMainDocumentPart();
+    main.Document = new(new Body());
+    main.AddHyperlinkRelationship(new("https://example.com"), true, "rId5");
+    var image = main.AddNewPart<ImagePart>("image/png", "rId5");
+    image.FeedData(new MemoryStream([1, 2, 3]));
+}
+
+stream.Position = 0;
+using var opened = WordprocessingDocument.Open(stream, false);
+Console.WriteLine(opened.MainDocumentPart!.ImageParts.Count());
+// Now: 0
+// Should be: 1, or an exception from AddNewPart
 ```
 
 ### A clone with an older compatibility level gets made-up link targets
@@ -344,35 +353,6 @@ using (var excel = SpreadsheetDocument.Open(stream, true))
 }
 // Now: <x:workbook
 // Should be: depends on the decision
-```
-
-### Child properties are still slow with many children
-
-```cs
-var paragraph = new Paragraph(Enumerable.Range(0, 256).Select(_ => new Run()));
-var withProperties = new Paragraph(Enumerable.Range(0, 256).Select(_ => new Run()));
-
-// The first rounds are slower, because the code isn't optimized yet
-for (var round = 0; round < 12; round++)
-{
-    var start = Stopwatch.GetTimestamp();
-    for (var index = 0; index < 20_000; index++)
-    {
-        _ = paragraph.ParagraphProperties;
-    }
-
-    var read = Stopwatch.GetElapsedTime(start).TotalMicroseconds / 20_000;
-
-    start = Stopwatch.GetTimestamp();
-    for (var index = 0; index < 1_000; index++)
-    {
-        withProperties.ParagraphProperties = new();
-    }
-
-    var set = Stopwatch.GetElapsedTime(start).TotalMicroseconds / 1_000;
-    Console.WriteLine($"read {read:N2} us, set {set:N1} us");
-}
-// Run it with "dotnet run -c Release repro.cs". The times are in the investigation.
 ```
 
 ## Reviewed commits

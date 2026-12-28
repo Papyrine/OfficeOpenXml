@@ -59,8 +59,45 @@ static class PackageUriHandlingExtensions
         ReplaceAgain,
     }
 
+    static bool IsMalformed(string target) => target.Length == 0 || !Uri.TryCreate(target, UriHelper.RelativeOrAbsolute, out _);
+
+    // Every part with relationships goes through this when a package is opened, and nearly none has such a target. So
+    // they are only read into a document, to replace the target, once there is one.
+    static bool HasMalformedTarget(IPackagePart part)
+    {
+        using var stream = part.GetStream(FileMode.Open, FileAccess.Read);
+        using var reader = XmlReader.Create(
+            stream,
+            new()
+            {
+                // As for the document
+                DtdProcessing = DtdProcessing.Parse,
+                MaxCharactersFromEntities = 10_000_000,
+                XmlResolver = null
+            });
+
+        while (reader.Read())
+        {
+            if (reader.NodeType == XmlNodeType.Element &&
+                reader.HasAttributes &&
+                reader.LocalName == relationshipTagName &&
+                string.Equals(reader.GetAttribute(targetModeAttributeName), nameof(TargetMode.External), StringComparison.Ordinal) &&
+                IsMalformed(reader.GetAttribute(targetAttributeName) ?? string.Empty))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     static XDocument? WalkRelationships(IPackagePart part, RewrittenUriCollection uris, Targets targets)
     {
+        if (targets == Targets.Replace && !HasMalformedTarget(part))
+        {
+            return null;
+        }
+
         using var stream = part.GetStream(FileMode.Open, FileAccess.Read);
         using var reader = new StreamReader(stream);
 
@@ -109,7 +146,7 @@ static class PackageUriHandlingExtensions
 
         if (targets == Targets.Replace)
         {
-            if (target.Length > 0 && Uri.TryCreate(target, UriHelper.RelativeOrAbsolute, out _))
+            if (!IsMalformed(target))
             {
                 return false;
             }

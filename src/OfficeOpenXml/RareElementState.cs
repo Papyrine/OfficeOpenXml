@@ -17,5 +17,5 @@ sealed class RareElementState
 
     internal List<KeyValuePair<string, string>>? NsMappings { get; set; }
 
-    internal OpenXmlElement[]? ChildIndex { get; set; }
+    internal ChildLookup? ChildLookup { get; set; }
 }

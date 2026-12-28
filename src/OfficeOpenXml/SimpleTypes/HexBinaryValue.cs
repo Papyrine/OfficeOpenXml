@@ -83,7 +83,7 @@ public class HexBinaryValue : StringValue
         set
         {
             TextValue = value;
-            IsAsLoaded = false;
+            MarkChanged();
         }
     }
 

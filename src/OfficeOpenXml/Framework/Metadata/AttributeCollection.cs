@@ -24,13 +24,13 @@ readonly struct AttributeCollection(ReadOnlyArray<AttributeMetadata> tags, objec
 
     public int Length => attributes.Length;
 
-    int GetIndex(in OpenXmlQualifiedName qname)
+    int GetIndex(in OpenXmlQualifiedName qname) => IndexOf(attributes, qname);
+
+    public static int IndexOf(ReadOnlyArray<AttributeMetadata> attributes, in OpenXmlQualifiedName qname)
     {
         for (var i = 0; i < attributes.Length; i++)
         {
-            var tag = attributes[i];
-
-            if (qname.Equals(tag.QName))
+            if (qname.Equals(attributes[i].QName))
             {
                 return i;
             }

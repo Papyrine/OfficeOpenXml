@@ -5,6 +5,8 @@ namespace OfficeOpenXml.Wordprocessing;
 
 public class TableLookTests
 {
+    const string strictNamespace = "http://purl.oclc.org/ooxml/wordprocessingml/main";
+
     [Arguments("firstRow", "true", 0x0020)]
     [Arguments("firstRow", "1", 0x020)]
     [Arguments("firstRow", "false", 0x020)]
@@ -31,7 +33,7 @@ public class TableLookTests
 
         var valueIsTrue = value is "true" or "1";
         var element = new TableLook();
-        var xml = $"""<w:{element.LocalName} xmlns:w="{element.NamespaceUri}" w:{localName}="{value}" />""";
+        var xml = $"""<w:{element.LocalName} xmlns:w="{strictNamespace}" w:{localName}="{value}" />""";
 
         element.OuterXml = xml;
 

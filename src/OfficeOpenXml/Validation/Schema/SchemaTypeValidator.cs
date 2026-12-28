@@ -93,7 +93,13 @@ class SchemaTypeValidator
 
         foreach (var attribute in element.ParsedState.Attributes)
         {
-            ValidateValue(validationContext, attribute.Property.Validators, attribute.Value, attribute.Property, true);
+            var validators = attribute.Property.Validators;
+
+            // Most attributes of most elements aren't set
+            if (attribute.HasValue || CheckMissingValue(validators))
+            {
+                ValidateValue(validationContext, validators, attribute.Value, attribute.Property, true);
+            }
         }
 
         // all unknown attributes (attributes not defined in schema) are in ExtendedAttributes.
@@ -115,6 +121,22 @@ class SchemaTypeValidator
                 validationContext.AddError(validationContext.ComposeSchemaValidationError(element, null, "Sch_UndeclaredAttribute", extendedAttribute.XmlQualifiedName.ToString()));
             }
         }
+    }
+
+    /// <summary>
+    /// Gets whether one of the validators can find an error when there is no value. These ones never do.
+    /// </summary>
+    static bool CheckMissingValue(ReadOnlyArray<IValidator> validators)
+    {
+        foreach (var validator in validators)
+        {
+            if (validator is not (StringValidator or NumberValidator or EnumValidator or ListValidator or OfficeVersionValidator))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     static void ValidateValue(ValidationContext validationContext, ReadOnlyArray<IValidator> validators, OpenXmlSimpleType? value, AttributeMetadata state, bool isAttribute)

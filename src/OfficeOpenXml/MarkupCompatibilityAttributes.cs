@@ -8,22 +8,23 @@ namespace OfficeOpenXml;
 /// </summary>
 public class MarkupCompatibilityAttributes : IEquatable<MarkupCompatibilityAttributes>
 {
-    bool isAsLoaded;
+    // The save these were last changed before, or SaveNumber.Loaded
+    int changedBefore = SaveNumber.Current;
 
     /// <summary>
-    /// Gets a value indicating whether these are still as they were when their element was loaded.
+    /// Gets whether these were changed since the save with the given number.
     /// </summary>
-    internal bool IsAsLoaded =>
-        isAsLoaded &&
-        Ignorable is null or { IsAsLoaded: true } &&
-        ProcessContent is null or { IsAsLoaded: true } &&
-        PreserveElements is null or { IsAsLoaded: true } &&
-        PreserveAttributes is null or { IsAsLoaded: true } &&
-        MustUnderstand is null or { IsAsLoaded: true };
+    internal bool IsChangedSince(int save) =>
+        changedBefore >= save ||
+        Ignorable?.IsChangedSince(save) == true ||
+        ProcessContent?.IsChangedSince(save) == true ||
+        PreserveElements?.IsChangedSince(save) == true ||
+        PreserveAttributes?.IsChangedSince(save) == true ||
+        MustUnderstand?.IsChangedSince(save) == true;
 
     internal void MarkAsLoaded()
     {
-        isAsLoaded = true;
+        changedBefore = SaveNumber.Loaded;
         Ignorable?.MarkAsLoaded();
         ProcessContent?.MarkAsLoaded();
         PreserveElements?.MarkAsLoaded();
@@ -41,7 +42,7 @@ public class MarkupCompatibilityAttributes : IEquatable<MarkupCompatibilityAttri
         set
         {
             field = value;
-            isAsLoaded = false;
+            changedBefore = SaveNumber.Current;
         }
     }
 
@@ -57,7 +58,7 @@ public class MarkupCompatibilityAttributes : IEquatable<MarkupCompatibilityAttri
         set
         {
             field = value;
-            isAsLoaded = false;
+            changedBefore = SaveNumber.Current;
         }
     }
 
@@ -73,7 +74,7 @@ public class MarkupCompatibilityAttributes : IEquatable<MarkupCompatibilityAttri
         set
         {
             field = value;
-            isAsLoaded = false;
+            changedBefore = SaveNumber.Current;
         }
     }
 
@@ -88,7 +89,7 @@ public class MarkupCompatibilityAttributes : IEquatable<MarkupCompatibilityAttri
         set
         {
             field = value;
-            isAsLoaded = false;
+            changedBefore = SaveNumber.Current;
         }
     }
 
@@ -102,7 +103,7 @@ public class MarkupCompatibilityAttributes : IEquatable<MarkupCompatibilityAttri
         set
         {
             field = value;
-            isAsLoaded = false;
+            changedBefore = SaveNumber.Current;
         }
     }
 

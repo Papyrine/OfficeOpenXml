@@ -9,7 +9,13 @@ class ElementFactoryCollection
 {
     public static readonly ElementFactoryCollection Empty = new([]);
 
+    const int fewChildren = 4;
+
     readonly ElementFactory[] data;
+
+    // The same ones, but sorted by local name first. The children of an element are mostly in one namespace, so comparing
+    // that first compares the whole of a long text at every step of a search, and finds no difference.
+    readonly ElementFactory[] byLocalName;
 
     public ElementFactoryCollection(IEnumerable<ElementFactory> lookup)
     {
@@ -18,6 +24,24 @@ class ElementFactoryCollection
         Array.Sort(array, ElementChildNameComparer.Instance);
 
         data = array;
+
+        if (array.Length <= fewChildren)
+        {
+            byLocalName = array;
+            return;
+        }
+
+        byLocalName = [.. array];
+        Array.Sort(byLocalName, static (x, y) => CompareLocalNameFirst(x.Type.Name, y.Type.Name));
+    }
+
+    static int CompareLocalNameFirst(in OpenXmlQualifiedName x, in OpenXmlQualifiedName y)
+    {
+        var comparison = string.CompareOrdinal(x.Name, y.Name);
+
+        return comparison == 0
+            ? x.Namespace.CompareTo(y.Namespace)
+            : comparison;
     }
 
     public int Count => data.Length;
@@ -29,9 +53,11 @@ class ElementFactoryCollection
     // that is read.
     public OpenXmlElement? Create(in OpenXmlQualifiedName qname)
     {
-        if (data.Length <= 4)
+        var sorted = byLocalName;
+
+        if (sorted.Length <= fewChildren)
         {
-            foreach (var item in data)
+            foreach (var item in sorted)
             {
                 if (item.Type.Name.Equals(qname))
                 {
@@ -43,16 +69,16 @@ class ElementFactoryCollection
         }
 
         var low = 0;
-        var high = data.Length - 1;
+        var high = sorted.Length - 1;
 
         while (low <= high)
         {
             var middle = low + ((high - low) >> 1);
-            var comparison = data[middle].Type.Name.CompareTo(qname);
+            var comparison = CompareLocalNameFirst(sorted[middle].Type.Name, qname);
 
             if (comparison == 0)
             {
-                return data[middle].Create();
+                return sorted[middle].Create();
             }
 
             if (comparison < 0)

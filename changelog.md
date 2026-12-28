@@ -4,6 +4,7 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 
 ## 0.4.0
 
+- Attributes with another name or value in ISO Strict are only translated when they are strict. In text, as in `new Indentation(xml)` or `InnerXml`, and with `OpenXmlReader`, `w:left` of an indentation used to end up in `Start` and was written as `w:start`. It is in `Left` now.
 - Using anything in `OfficeOpenXml.Linq.P188`, the names of the elements of modern PowerPoint comments, no longer throws a `TypeInitializationException`.
 - Copying a null `Base64BinaryValue` with `new Base64BinaryValue(source)` now throws, as the other simple types do. It gave an empty value before.
 - A parameter that isn't marked as nullable is no longer checked for null. The compiler already warns about passing null to it when nullable is enabled, so enable that. Without it, null usually causes a `NullReferenceException` where it was an `ArgumentNullException`, or an `InvalidOperationException` when a null simple type such as `BooleanValue` is converted to its value. It can also go unnoticed until later.
@@ -12,6 +13,11 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 - `OpenXmlAttribute`, `IdPartPair` and `FeatureEventArgs` are now records, and so are `Color`, `Length`, `Toggle` and `Width` in `OfficeOpenXml.Word`. They compare the same as before. `ToString` of the first three now shows what is in them, such as `w:val="1"` for an attribute. It was the name of the type before.
 - On .NET Framework, `OfficeOpenXml` now depends on the `Microsoft.Bcl.HashCode` package. It had no dependencies there before.
 - `RemoveAllChildren<T>` and `PreviousSibling<T>` no longer take four times as long for twice as many children. `RemoveAllChildren<T>` no longer calls `RemoveChild` for each child, which only matters to a class that overrides it.
+- Closing a document after `Save` no longer writes every part that was created or changed a second time. Creating a document, saving and closing it took 42% less time than before, and 55% less than with `DocumentFormat.OpenXml` 3.5.1.
+- `PreviousSibling`, `InsertBefore`, `Remove` and `ReplaceChild` no longer get slower with every child when they are used for one after another. Inserting 2,000 paragraphs before the section properties of a body took 0.04 ms, where it was 8.5 ms.
+- `OpenXmlReader` took 16% to 28% less time than before, and allocates less when not everything is read. For an element that can't have children, `LoadCurrentElement` returns the element that the reader read, where it used to return a copy.
+- Loading documents took 5% to 11% less time than before, validating them 15% to 18% less, and cloning elements 17% less.
+- Setting a child property, such as `ParagraphProperties`, of an element with many children takes less time. With 256 runs it took 0.01 ms, where it was 0.09 ms.
 - `Descendants` and `Descendants<T>` take less time. So does validating a workbook with styled cells: 20,000 of them in 50 sheets took 27% less time than before.
 - Validating the first document in a process takes less time, 14 ms less for a Word document, because the patterns in the schema are now code instead of regular expressions. Only reading the first one takes 3 to 4 ms less.
 - `InnerText` of an element with several levels below it takes less time and memory. For the body of a Word document it allocated 54 KB, where it was 499 KB. It no longer calls the `InnerText` of descendants that have children, which only matters to a class that derives from `OpenXmlCompositeElement` and overrides it.

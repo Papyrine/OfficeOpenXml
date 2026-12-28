@@ -19,10 +19,10 @@ public class ObjectSizeTests
     [Arguments(typeof(TestOpenXmlLeafElement), 48, 64, 0, 6)]
     [Arguments(typeof(TestOpenXmlLeafTextElement), 56, 72, 0, 7)]
     [Arguments(typeof(OpenXmlUnknownElement), 80, 96, 0, 10)]
-    [Arguments(typeof(StringValue), 16, 32, 6, 4)]
-    [Arguments(typeof(BooleanValue), 16, 32, 4, 6)]
-    [Arguments(typeof(Int32Value), 16, 32, 1, 6)]
-    [Arguments(typeof(DoubleValue), 24, 40, 5, 6)]
+    [Arguments(typeof(StringValue), 16, 32, 4, 3)]
+    [Arguments(typeof(BooleanValue), 16, 32, 3, 4)]
+    [Arguments(typeof(Int32Value), 16, 32, 0, 3)]
+    [Arguments(typeof(DoubleValue), 24, 40, 4, 4)]
     [Test]
     public async Task VerifySize(Type type, int size, int fullSize, int padding, int fieldCount)
     {

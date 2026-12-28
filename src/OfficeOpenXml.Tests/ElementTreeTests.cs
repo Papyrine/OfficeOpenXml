@@ -476,6 +476,113 @@ public class ElementTreeTests
         await Assert.That(new Paragraph(new Run(), new Run(new Text(""))).InnerText).IsEqualTo("");
     }
 
+    /// <summary>
+    /// An element only knows the one after it, so finding the one before it uses what earlier searches found. Changes
+    /// between the searches must not make that wrong.
+    /// </summary>
+    [Test]
+    [Arguments(1)]
+    [Arguments(2)]
+    [Arguments(3)]
+    [Arguments(4)]
+    public async Task ChangesBetweenSearches(int seed)
+    {
+        var random = new Random(seed);
+        var expected = Enumerable.Range(0, 100).Select(_ => (OpenXmlElement) new Run()).ToList();
+        var parent = new Paragraph(expected);
+        var other = new Paragraph(Enumerable.Range(0, 100).Select(_ => new Run()));
+
+        // Mostly beside the last one, as a loop over the children does
+        var position = 0;
+
+        for (var i = 0; i < 5000; i++)
+        {
+            position = random.Next(20) == 0 ? random.Next(expected.Count) : position + random.Next(3) - 1;
+            position = System.Math.Min(System.Math.Max(position, 0), expected.Count - 1);
+            var element = expected[position];
+            var before = position == 0 ? null : expected[position - 1];
+
+            switch (random.Next(expected.Count < 50 ? 6 : 9))
+            {
+                case 0:
+                case 1:
+                case 2:
+                    await Assert.That(ReferenceEquals(element.PreviousSibling(), before)).IsTrue();
+                    break;
+                case 3:
+                    expected.Insert(position, parent.InsertBefore(new Run(), element)!);
+                    break;
+                case 4:
+                    var added = new Run();
+                    parent.ReplaceChild(added, element);
+                    expected[position] = added;
+                    await Assert.That(element.Parent).IsNull();
+                    break;
+                case 5:
+                    await Assert.That(ReferenceEquals(parent.ChildElements[position], element)).IsTrue();
+                    break;
+                case 6:
+                case 7:
+                    element.Remove();
+                    expected.RemoveAt(position);
+                    await Assert.That(element.NextSibling()).IsNull();
+                    break;
+                default:
+                    // The one that was found last can be in another parent now, and come back in another place
+                    element.Remove();
+                    other.InsertAt(element, 50);
+                    await Assert.That(element.PreviousSibling()!.Parent).IsSameReferenceAs(other);
+                    element.Remove();
+                    parent.PrependChild(element);
+                    expected.RemoveAt(position);
+                    expected.Insert(0, element);
+                    break;
+            }
+        }
+
+        await Assert.That(parent.ChildElements).IsEquivalentTo(expected, CollectionOrdering.Matching);
+        await Assert.That(parent.LastChild).IsSameReferenceAs(expected[^1]);
+
+        // Backwards
+        var current = parent.LastChild;
+        for (var i = expected.Count - 1; i >= 0; i--)
+        {
+            await Assert.That(ReferenceEquals(current, expected[i])).IsTrue();
+            current = current!.PreviousSibling();
+        }
+
+        await Assert.That(current).IsNull();
+    }
+
+    [Test]
+    public async Task CloneHasItsOwnValues()
+    {
+        var paragraph = new Paragraph(
+            """
+            <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:o="urn:other" w:rsidR="00A11111" w:rsidP="00B22222" o:own="1">
+              <w:pPr><w:ind w:left="10"/></w:pPr><w:r><w:t xml:space="preserve"> a </w:t></w:r><o:text o:name="b">c</o:text>
+            </w:p>
+            """);
+
+        // One has a value that was read, and the other still has its text
+        await Assert.That(paragraph.RsidParagraphAddition!.Value).IsEqualTo("00A11111");
+        var xml = paragraph.OuterXml;
+        var clone = (Paragraph) paragraph.CloneNode(true);
+        await Assert.That(clone.OuterXml).IsEqualTo(xml);
+        await Assert.That(clone.Parent).IsNull();
+
+        clone.RsidParagraphAddition!.Value = "00C33333";
+        clone.RsidParagraphProperties!.Value = "00D44444";
+        clone.ParagraphProperties!.Indentation!.Left = "20";
+        clone.LastChild!.Remove();
+
+        await Assert.That(paragraph.OuterXml).IsEqualTo(xml);
+        await Assert.That(clone.OuterXml).Contains("00C33333").And.Contains("00D44444").And.Contains("w:left=\"20\"");
+
+        await Assert.That(paragraph.CloneNode(false).HasChildren).IsFalse();
+        await Assert.That(paragraph.CloneNode(false).GetAttributes()).IsEquivalentTo(paragraph.GetAttributes(), CollectionOrdering.Matching);
+    }
+
     static Paragraph Create(params string[] names) =>
         new(names.Select(_ => new Run
         {

@@ -5,6 +5,8 @@ namespace OfficeOpenXml.Wordprocessing;
 
 public class TextDirectionTests
 {
+    const string strictNamespace = "http://purl.oclc.org/ooxml/wordprocessingml/main";
+
     [Arguments("val", "lr", "btLr")]
     [Arguments("val", "tb", "lrTb")]
     [Arguments("val", "tbV", "lrTbV")]
@@ -15,7 +17,7 @@ public class TextDirectionTests
     public async Task TextDirectionTranslationTest(string localName, string value, string newValue)
     {
         var element = new TextDirection();
-        var xml = $"""<w:tab xmlns:w="{element.NamespaceUri}" w:{localName}="{value}" />""";
+        var xml = $"""<w:tab xmlns:w="{strictNamespace}" w:{localName}="{value}" />""";
 
         element.OuterXml = xml;
 

@@ -46,7 +46,7 @@ public class Base64BinaryValue : StringValue
         set
         {
             TextValue = value;
-            IsAsLoaded = false;
+            MarkChanged();
         }
     }
 

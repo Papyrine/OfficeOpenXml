@@ -70,7 +70,7 @@ static class ValidationTraverser
 
             // bookkeep MC context,
             // MC Spec: Compatibility-rule attributes shall affect the element to which they 1 are attached, including the element’s other attributes and contents.
-            mcContext.PushMCAttributes2(element.MCAttributes, element.LookupNamespace);
+            mcContext.PushMCAttributes2(element);
             stack.Push(null);
 
             if (element.IsStrongTypedElement())

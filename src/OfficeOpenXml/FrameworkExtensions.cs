@@ -21,7 +21,7 @@ static class FrameworkExtensions
 
     public static MemoryStream CopyToMemoryStream(this OpenXmlPart part)
     {
-        using var stream = part.GetStream();
+        using var stream = part.GetStream(FileMode.Open, FileAccess.Read);
         return stream.CopyToMemoryStream();
     }
 }

@@ -44,7 +44,7 @@ public class StringValue : OpenXmlComparableSimpleReference<string>
         set
         {
             TextValue = value;
-            IsAsLoaded = false;
+            MarkChanged();
         }
     }
 

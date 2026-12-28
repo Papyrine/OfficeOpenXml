@@ -5,6 +5,8 @@ namespace OfficeOpenXml.Wordprocessing;
 
 public class TableJustificationTests
 {
+    const string strictNamespace = "http://purl.oclc.org/ooxml/wordprocessingml/main";
+
     [Arguments("val", "start", "left")]
     [Arguments("val", "end", "right")]
     [Arguments("val", "other", "other")]
@@ -12,7 +14,7 @@ public class TableJustificationTests
     public async Task TableJustificationAttributeTranslationTest(string localName, string value, string newValue)
     {
         var element = new TableJustification();
-        var xml = $"""<w:tab xmlns:w="{element.NamespaceUri}" w:{localName}="{value}" />""";
+        var xml = $"""<w:tab xmlns:w="{strictNamespace}" w:{localName}="{value}" />""";
 
         element.OuterXml = xml;
 

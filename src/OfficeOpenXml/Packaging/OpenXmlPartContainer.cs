@@ -1037,7 +1037,7 @@ public abstract class OpenXmlPartContainer
         // }
 
         // copy the stream
-        using (var stream = part.GetStream())
+        using (var stream = part.GetStream(FileMode.Open, FileAccess.Read))
         {
             child.FeedData(stream);
         }

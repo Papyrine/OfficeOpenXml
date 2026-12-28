@@ -44,8 +44,8 @@ static class OpenXmlElementMCExtensionMethods
     /// <returns>The logic child (when we apply a MC preprocessor).</returns>
     static OpenXmlElement? GetChildMc(OpenXmlElement? child, MCContext mcContext, FileFormatVersions format)
     {
-        // Use stack to cache the next siblings in different levels.
-        var nextSiblings = new Stack<OpenXmlElement?>();
+        // Use stack to cache the next siblings in different levels. Nearly every child is returned without it.
+        Stack<OpenXmlElement?>? nextSiblings = null;
 
         while (child is not null)
         {
@@ -55,11 +55,11 @@ static class OpenXmlElementMCExtensionMethods
                 return child;
             }
 
-            mcContext.PushMCAttributes2(child.MCAttributes, child.LookupNamespace);
+            mcContext.PushMCAttributes2(child);
 
             if (acb is not null)
             {
-                nextSiblings.Push(child.GetNextNonMiscElementSibling());
+                (nextSiblings ??= new()).Push(child.GetNextNonMiscElementSibling());
                 var select = mcContext.GetContentFromACBlock(acb, format);
                 if (select is not null)
                 {
@@ -80,7 +80,7 @@ static class OpenXmlElementMCExtensionMethods
                     // Any element marked with ProcessContent should be an Ignorable Element
                     if (mcContext.IsProcessContent(child))
                     {
-                        nextSiblings.Push(child.GetNextNonMiscElementSibling());
+                        (nextSiblings ??= new()).Push(child.GetNextNonMiscElementSibling());
 
                         child = child.GetFirstNonMiscElementChild();
                     }
@@ -98,7 +98,7 @@ static class OpenXmlElementMCExtensionMethods
 
             mcContext.PopMCAttributes2();
 
-            while (child is null && nextSiblings.Count > 0)
+            while (child is null && nextSiblings?.Count > 0)
             {
                 child = nextSiblings.Pop();
             }

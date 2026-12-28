@@ -138,6 +138,39 @@ public class ElementScenarios
     }
 
     /// <summary>
+    /// Goes through 1,000 children from the last to the first.
+    /// </summary>
+    [Benchmark]
+    public int PreviousSiblings()
+    {
+        var count = 0;
+
+        for (var child = manyParagraphs.LastChild; child is not null; child = child.PreviousSibling())
+        {
+            count++;
+        }
+
+        return count;
+    }
+
+    /// <summary>
+    /// Adds 1,000 paragraphs in front of the section properties, which have to stay the last child.
+    /// </summary>
+    [Benchmark]
+    public Body InsertBeforeSectionProperties()
+    {
+        var sectionProperties = new SectionProperties();
+        var body = new Body(sectionProperties);
+
+        for (var index = 0; index < 1_000; index++)
+        {
+            body.InsertBefore(new Paragraph(), sectionProperties);
+        }
+
+        return body;
+    }
+
+    /// <summary>
     /// Builds and writes 100 paragraphs, whose elements have no attributes.
     /// </summary>
     [Benchmark]

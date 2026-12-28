@@ -28,15 +28,12 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
         return rareState;
     }
 
-    // The children of a composite element in order. It is created when a child is read by index, and discarded when
-    // the children change.
-    private protected OpenXmlElement[]? ChildIndex
-    {
-        get => rareState?.ChildIndex;
-        set => RareState.ChildIndex = value;
-    }
+    // Only created for a composite element that had to search its children
+    private protected ChildLookup? ChildLookup => rareState?.ChildLookup;
 
-    private protected void ClearChildIndex() => rareState?.ChildIndex = null;
+    // Several threads that only read can get here at the same time. Each lookup works by itself, so it doesn't matter
+    // which one is kept.
+    private protected ChildLookup GetOrAddChildLookup() => RareState.ChildLookup ??= new();
 
     // attributes not defined in schema
     List<OpenXmlAttribute>? ExtendedAttributesField
@@ -211,7 +208,12 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// Makes sure that saving writes the part this element is in. Everything that changes an element has to call this,
     /// except for changes to an attribute value itself, which <see cref="HasEditedValues"/> finds.
     /// </summary>
-    private protected void MarkChanged()
+    private protected void MarkChanged() => GetPartRoot()?.IsAsLoaded = false;
+
+    /// <summary>
+    /// Gets the root element that this is below, or null when the elements aren't for a part.
+    /// </summary>
+    private protected OpenXmlPartRootElement? GetPartRoot()
     {
         var element = this;
         while (element.Parent is { } parent)
@@ -219,28 +221,28 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
             element = parent;
         }
 
-        if (element is OpenXmlPartRootElement root)
-        {
-            root.IsAsLoaded = false;
-        }
+        return element as OpenXmlPartRootElement;
     }
 
     /// <summary>
-    /// Gets whether the value of an attribute was changed since it was loaded, in this element or one below it. Attributes
-    /// that were added or removed call <see cref="MarkChanged"/>.
+    /// Gets whether the value of an attribute was changed since the save with the given number, in this element or one
+    /// below it. Attributes that were added or removed call <see cref="MarkChanged"/>.
     /// </summary>
-    internal virtual bool HasEditedValues()
+    internal virtual bool HasEditedValues(int save)
     {
         // An attribute that still only has its text is as it was loaded, and has no value yet. This must not create it.
-        foreach (var attribute in StoredAttributes)
+        if (attributeData is not null)
         {
-            if (attribute.RawValue is OpenXmlSimpleType {IsAsLoaded: false})
+            foreach (var attribute in attributeData)
             {
-                return true;
+                if (attribute is OpenXmlSimpleType value && value.IsChangedSince(save))
+                {
+                    return true;
+                }
             }
         }
 
-        return McAttributesFiled is {IsAsLoaded: false};
+        return McAttributesFiled?.IsChangedSince(save) == true;
     }
 
     /// <summary>
@@ -875,25 +877,13 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <returns>The OpenXmlElement element that immediately precedes the current OpenXmlElement element.</returns>
     public OpenXmlElement? PreviousSibling()
     {
-        if (Parent is not OpenXmlCompositeElement parent)
+        if (Parent is not OpenXmlCompositeElement parent ||
+            parent.FirstChild == this)
         {
             return null;
         }
 
-        var firstChild = parent.FirstChild;
-
-        while (firstChild is not null)
-        {
-            var nextSibling = firstChild.NextSibling();
-            if (nextSibling == this)
-            {
-                return firstChild;
-            }
-
-            firstChild = nextSibling;
-        }
-
-        return firstChild;
+        return parent.GetChildBefore(this);
     }
 
     /// <summary>
@@ -1545,23 +1535,39 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <returns>true if the attribute is a known attribute.</returns>
     private protected virtual bool TrySetFixedAttribute(in OpenXmlQualifiedName qname, string? value, bool strictRelationshipFound)
     {
-        if (RawState.Attributes.Any())
+        var attributes = Metadata.Attributes;
+
+        if (attributes.Length == 0)
         {
-            if (strictRelationshipFound)
-            {
-                return StrictTranslateAttribute(qname, value);
-            }
-
-            var attribute = RawState.Attributes[qname];
-
-            if (!attribute.IsNil)
-            {
-                attribute.InnerText = value;
-                return true;
-            }
+            return false;
         }
 
-        return false;
+        if (strictRelationshipFound)
+        {
+            return StrictTranslateAttribute(qname, value);
+        }
+
+        var index = AttributeCollection.IndexOf(attributes, qname);
+
+        if (index < 0)
+        {
+            return false;
+        }
+
+        var data = attributeData ??= AttributeCollection.CreateData(attributes);
+
+        // The text is all that is kept until something asks for the value
+        if (value is not null && data[index] is null or string)
+        {
+            data[index] = value;
+        }
+        else
+        {
+            var attribute = new AttributeCollection(attributes, data)[index];
+            attribute.InnerText = value;
+        }
+
+        return true;
     }
 
     // The context is found once for everything that is read, and passed on. Each element asking for its own means
@@ -1573,9 +1579,11 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
         // read attributes
         if (xmlReader.HasAttributes)
         {
+            var convertingReader = (XmlConvertingReader) xmlReader;
+
             while (xmlReader.MoveToNextAttribute())
             {
-                if (!TrySetFixedAttribute(new(xmlReader.NamespaceURI, xmlReader.LocalName), xmlReader.Value, ((XmlConvertingReader) xmlReader).StrictRelationshipFound))
+                if (!TrySetFixedAttribute(new(xmlReader.NamespaceURI, xmlReader.LocalName), xmlReader.Value, convertingReader.IsStrictAttribute))
                 {
                     if (xmlReader.NamespaceURI == AlternateContent.MarkupCompatibilityNamespace)
                     {
@@ -1615,11 +1623,11 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
             // Most only have their text now, which counts as loaded. A value that was there before, or that was created
             // for an attribute without text, was changed by setting its text.
-            foreach (var attribute in StoredAttributes)
+            if (attributeData is not null)
             {
-                if (attribute.RawValue is OpenXmlSimpleType value)
+                foreach (var attribute in attributeData)
                 {
-                    value.MarkAsLoaded();
+                    (attribute as OpenXmlSimpleType)?.MarkAsLoaded();
                 }
             }
 
@@ -1875,7 +1883,11 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     internal virtual T CloneImp<T>(bool deep)
         where T : OpenXmlElement, new()
     {
-        var element = new T();
+        // It is the same for all elements of a type, and finding it takes longer than copying it
+        var element = new T
+        {
+            metadata = metadata
+        };
         element.CopyAttributes(this);
 
         if (deep)
@@ -1897,22 +1909,21 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
             }
 
             // Copy Attributes. Room for them is only made here when there is one to copy, because an element can have
-            // attributes without any of those in its schema.
-            var source = container.ParsedState.Attributes;
-
-            for (var i = 0; i < source.Length; i++)
+            // attributes without any of those in its schema. Both elements are of the same type, so the values are at
+            // the same places.
+            if (container.attributeData is { } source)
             {
-                switch (source[i].RawValue)
+                for (var i = 0; i < source.Length; i++)
                 {
-                    case OpenXmlSimpleType value:
-                        var cloned = RawState.Attributes[i];
-                        cloned.Value = (OpenXmlSimpleType) value.Clone();
-                        break;
+                    var value = source[i];
 
-                    case string text:
-                        var copied = RawState.Attributes[i];
-                        copied.InnerText = text;
-                        break;
+                    if (value is null)
+                    {
+                        continue;
+                    }
+
+                    attributeData ??= new object?[source.Length];
+                    attributeData[i] = value is OpenXmlSimpleType simpleType ? simpleType.Clone() : value;
                 }
             }
 
@@ -1968,19 +1979,15 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     // Copy child elements from the container.
     internal void CopyChildren(OpenXmlElement container, bool deep)
     {
-        var child = container.FirstChild;
-
-        while (child is not null)
+        if (this is not OpenXmlCompositeElement clone)
         {
-            var next = child.NextSibling();
+            return;
+        }
 
-            // Use AppendChild rather than Append: with a single OpenXmlElement argument the
-            // Append(params OpenXmlElement[]) overload allocates a 1-element array per child.
-            // For deep clones over a wide subtree those add up to a meaningful share of the
-            // CloneNode(true) allocation profile.
-            AppendChild(child.CloneNode(deep));
-
-            child = next;
+        for (var child = container.FirstChild; child is not null; child = child.NextSibling())
+        {
+            // This element was just created, so there is nothing yet that AppendChild would have to tell
+            clone.AddANode(child.CloneNode(deep));
         }
     }
 

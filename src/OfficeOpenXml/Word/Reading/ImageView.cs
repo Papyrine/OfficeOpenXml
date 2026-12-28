@@ -86,7 +86,7 @@ public readonly struct ImageView
             return null;
         }
 
-        using var source = part.GetStream();
+        using var source = part.GetStream(FileMode.Open, FileAccess.Read);
         using var buffer = new MemoryStream();
         source.CopyTo(buffer);
         return buffer.ToArray();

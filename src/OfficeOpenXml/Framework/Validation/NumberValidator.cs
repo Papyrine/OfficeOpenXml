@@ -69,7 +69,6 @@ sealed class NumberValidator : VersionedValidator, INameProvider
         }
 
         var id = current.IsAttribute ? "Sch_AttributeValueDataTypeDetailed" : "Sch_ElementValueDataTypeDetailed";
-        var description = current.IsAttribute ? ValidationResources.Sch_AttributeValueDataTypeDetailed : ValidationResources.Sch_ElementValueDataTypeDetailed;
 
         if (!current.Value.IsValid)
         {
@@ -77,14 +76,14 @@ sealed class NumberValidator : VersionedValidator, INameProvider
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value.InnerText, current.IsAttribute ? ValidationResources.Sch_EmptyAttributeValue : ValidationResources.Sch_EmptyElementValue),
+                    description: SR.Format(GetDescription(current), current.Property.QName, current.Value.InnerText, current.IsAttribute ? ValidationResources.Sch_EmptyAttributeValue : ValidationResources.Sch_EmptyElementValue),
                     errorType: ValidationErrorType.Schema);
             }
             else
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value.InnerText, current.Property.TypeName)),
+                    description: SR.Format(GetDescription(current), current.Property.QName, current.Value.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value.InnerText, current.Property.TypeName)),
                     errorType: ValidationErrorType.Schema);
             }
 
@@ -97,7 +96,7 @@ sealed class NumberValidator : VersionedValidator, INameProvider
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, nonNegativeQname)),
+                    description: SR.Format(GetDescription(current), current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, nonNegativeQname)),
                     errorType: ValidationErrorType.Schema);
             }
 
@@ -105,7 +104,7 @@ sealed class NumberValidator : VersionedValidator, INameProvider
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, positiveQname)),
+                    description: SR.Format(GetDescription(current), current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, positiveQname)),
                     errorType: ValidationErrorType.Schema);
             }
 
@@ -142,6 +141,9 @@ sealed class NumberValidator : VersionedValidator, INameProvider
             }
         }
     }
+
+    // Getting it takes longer than the checks, so it is only done for an error
+    static string GetDescription(ValidationElement current) => current.IsAttribute ? ValidationResources.Sch_AttributeValueDataTypeDetailed : ValidationResources.Sch_ElementValueDataTypeDetailed;
 
     static bool TryGetValue(OpenXmlSimpleType simpleType, out double value)
     {

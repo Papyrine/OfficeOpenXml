@@ -476,6 +476,166 @@ public class UnchangedPartTests
         await Assert.That(ReadPart(stream2, "/word/document.xml")).Contains("00B22222");
     }
 
+    /// <summary>
+    /// A part that was saved is unchanged again. So each change has to be noticed once more after that.
+    /// </summary>
+    [Test]
+    [MethodDataSource(nameof(DocumentChanges))]
+    public async Task ChangesAfterSavingAreSaved(string name, Action<Document> change)
+    {
+        using var stream = CreateDocument();
+        string expected;
+
+        using (var document = WordprocessingDocument.Open(stream, true))
+        {
+            var root = document.MainDocumentPart!.Document!;
+            ReadEverything(root);
+            root.Save();
+            await Assert.That(root.IsChanged()).IsFalse().Because(name);
+
+            change(root);
+            await Assert.That(root.IsChanged()).IsTrue().Because(name);
+            expected = root.OuterXml;
+        }
+
+        using (var document = WordprocessingDocument.Open(stream, false))
+        {
+            await Assert.That(document.MainDocumentPart!.Document!.OuterXml).IsEqualTo(expected).Because(name);
+        }
+    }
+
+    [Test]
+    [MethodDataSource(nameof(DocumentChanges))]
+    public async Task ChangesAreSavedOnce(string name, Action<Document> change)
+    {
+        using var stream = CreateDocument();
+
+        using (var document = WordprocessingDocument.Open(stream, true))
+        {
+            var root = document.MainDocumentPart!.Document!;
+            change(root);
+            await Assert.That(root.IsChanged()).IsTrue().Because(name);
+
+            document.Save();
+            await Assert.That(root.IsChanged()).IsFalse().Because(name);
+
+            ReadEverything(root);
+            await Assert.That(root.IsChanged()).IsFalse().Because(name);
+        }
+    }
+
+    [Test]
+    [MethodDataSource(nameof(WorksheetChanges))]
+    public async Task WorksheetChangesAfterSavingAreSaved(string name, Action<Worksheet> change)
+    {
+        using var stream = CreateWorkbook();
+        string expected;
+
+        using (var document = SpreadsheetDocument.Open(stream, true))
+        {
+            var root = document.WorkbookPart!.WorksheetParts.Single().Worksheet!;
+
+            // The second save is after the items of the list were handed out
+            root.Save();
+            Use(First<Row>(root).Spans!.Items.First());
+            root.Save();
+            await Assert.That(root.IsChanged()).IsFalse().Because(name);
+
+            change(root);
+            await Assert.That(root.IsChanged()).IsTrue().Because(name);
+            expected = root.OuterXml;
+
+            document.Save();
+            await Assert.That(root.IsChanged()).IsFalse().Because(name);
+        }
+
+        using (var document = SpreadsheetDocument.Open(stream, false))
+        {
+            await Assert.That(document.WorkbookPart!.WorksheetParts.Single().Worksheet!.OuterXml).IsEqualTo(expected).Because(name);
+        }
+    }
+
+    [Test]
+    public async Task CreatedPartIsSavedOnce()
+    {
+        using var stream = new MemoryStream();
+
+        using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
+        {
+            var part = document.AddMainDocumentPart();
+            var text = new Text("first");
+            var root = new Document(new Body(new Paragraph(new Run(text))
+            {
+                RsidParagraphAddition = "00A11111"
+            }));
+            part.Document = root;
+            await Assert.That(root.IsChanged()).IsTrue();
+
+            root.Save();
+            await Assert.That(root.IsChanged()).IsFalse();
+
+            // Its values were created before the save, and not loaded
+            First<Paragraph>(root).RsidParagraphAddition!.Value = "00B22222";
+            await Assert.That(root.IsChanged()).IsTrue();
+
+            document.Save();
+            await Assert.That(root.IsChanged()).IsFalse();
+
+            text.Text = "changed";
+        }
+
+        await Assert.That(ReadPart(stream, "/word/document.xml")).Contains("00B22222").And.Contains("changed");
+    }
+
+    /// <summary>
+    /// Only writing to its own part makes a root unchanged.
+    /// </summary>
+    [Test]
+    public async Task RootSavedElsewhereIsStillChanged()
+    {
+        using var stream = CreateDocument();
+        using var copy = new MemoryStream();
+
+        using (var document = WordprocessingDocument.Open(stream, true))
+        {
+            var root = document.MainDocumentPart!.Document!;
+            First<Text>(root).Text = "changed";
+            root.Save(copy);
+            await Assert.That(root.IsChanged()).IsTrue();
+        }
+
+        await Assert.That(ReadPart(stream, "/word/document.xml")).Contains("changed");
+    }
+
+    /// <summary>
+    /// Each part compares its values with its own last save, whatever the other parts did in the meantime.
+    /// </summary>
+    [Test]
+    public async Task SavingOneDocumentKeepsTheChangesOfOthers()
+    {
+        using var stream1 = CreateDocument();
+        using var stream2 = CreateDocument();
+
+        using (var document1 = WordprocessingDocument.Open(stream1, true))
+        using (var document2 = WordprocessingDocument.Open(stream2, true))
+        {
+            var root1 = document1.MainDocumentPart!.Document!;
+            var root2 = document2.MainDocumentPart!.Document!;
+            First<Paragraph>(root2).RsidParagraphAddition = First<Paragraph>(root1).RsidParagraphAddition;
+            root1.Save();
+            root2.Save();
+
+            First<Paragraph>(root2).RsidParagraphAddition!.Value = "00B22222";
+            root1.Save();
+
+            await Assert.That(root1.IsChanged()).IsFalse();
+            await Assert.That(root2.IsChanged()).IsTrue();
+        }
+
+        await Assert.That(ReadPart(stream1, "/word/document.xml")).Contains("00B22222");
+        await Assert.That(ReadPart(stream2, "/word/document.xml")).Contains("00B22222");
+    }
+
     [Test]
     public async Task RootMovedToAnotherPartIsSaved()
     {

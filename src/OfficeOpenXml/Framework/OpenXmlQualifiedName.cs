@@ -43,8 +43,9 @@ readonly record struct OpenXmlQualifiedName : IComparable<OpenXmlQualifiedName>
     // A record would compare the stored values, and then a default instance wouldn't equal one with an empty name
     /// <inheritdoc/>
     public bool Equals(OpenXmlQualifiedName other)
-        => Namespace.Equals(other.Namespace)
-        && string.Equals(Name, other.Name, StringComparison.Ordinal);
+        // The names first, because they differ more often than the namespaces and are shorter
+        => string.Equals(Name, other.Name, StringComparison.Ordinal)
+        && Namespace.Equals(other.Namespace);
 
     /// <inheritdoc/>
     public override int GetHashCode()

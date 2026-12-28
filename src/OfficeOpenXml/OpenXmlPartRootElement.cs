@@ -53,18 +53,28 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
     /// <summary>
     /// Gets the OpenXmlElementContext.
     /// </summary>
-    internal override OpenXmlElementContext RootElementContext => field ??= new(Features.GetNamespaceResolver(), Features.GetRequired<IElementMetadataFactoryFeature>());
+    internal override OpenXmlElementContext RootElementContext => ExistingContext ??= new(Features.GetNamespaceResolver(), Features.GetRequired<IElementMetadataFactoryFeature>());
 
     /// <summary>
-    /// Gets or sets a value indicating whether the elements are still as they were loaded from <see cref="OpenXmlPart"/>.
-    /// It doesn't cover attribute values that were changed themselves, so use <see cref="IsChanged"/> to find out.
+    /// Gets the context if something needed it already. Events are handled through it, so without one there is nothing
+    /// to tell about a change.
+    /// </summary>
+    internal OpenXmlElementContext? ExistingContext { get; private set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the elements are still as they were loaded from <see cref="OpenXmlPart"/>,
+    /// or last saved to it. It doesn't cover attribute values that were changed themselves, so use
+    /// <see cref="IsChanged"/> to find out.
     /// </summary>
     internal bool IsAsLoaded { get; set; }
+
+    // The number that the last save to the part started. Values changed since then have this one or a later one.
+    int lastSave = SaveNumber.First;
 
     /// <summary>
     /// Gets whether saving this could write something else than what is in the part. When unsure, it is true.
     /// </summary>
-    internal bool IsChanged() => !IsAsLoaded || HasEditedValues();
+    internal bool IsChanged() => !IsAsLoaded || HasEditedValues(lastSave);
 
     /// <summary>
     /// Load the DOM tree from the Open XML part.
@@ -76,7 +86,7 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
         // Accessed before stream as it may cause the stream to reload
         var strictRelationshipFound = openXmlPart.OpenXmlPackage.StrictRelationshipFound;
 
-        using var partStream = openXmlPart.GetStream(FileMode.Open);
+        using var partStream = openXmlPart.GetStream(FileMode.Open, FileAccess.Read);
         LoadFromPart(openXmlPart, partStream, strictRelationshipFound);
     }
 
@@ -177,10 +187,24 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
     /// </summary>
     internal void SaveToPart(OpenXmlPart openXmlPart)
     {
-        // If we're saving the existing root to the the part, we don't need to unload the root as they're already equal
-        using var partStream = openXmlPart.GetStream(FileMode.Create, unloadRootOnChange: !ReferenceEquals(this, openXmlPart.PartRootElement));
+        var isOwnPart = ReferenceEquals(this, openXmlPart.PartRootElement);
 
-        Save(partStream);
+        // If we're saving the existing root to the the part, we don't need to unload the root as they're already equal
+        using (var partStream = openXmlPart.GetStream(FileMode.Create, unloadRootOnChange: !isOwnPart))
+        {
+            Save(partStream);
+        }
+
+        // The part has what the elements have now, so it doesn't have to be written again until something changes.
+        // Closing the package after saving would otherwise do that for every part that was created or changed.
+        // Text that wasn't parsed was written as it is, and parsing it can change it.
+        if (isOwnPart &&
+            XmlParsed &&
+            SaveNumber.TryStartNext(out var number))
+        {
+            lastSave = number;
+            IsAsLoaded = true;
+        }
     }
 
     /// <summary>
@@ -315,7 +339,8 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
 
     void WriteNamespaceAtributes(XmlWriter xmlWrite)
     {
-        if (WriteAllNamespaceOnRoot)
+        // Without any declarations here none are added, so there is no need to look for others
+        if (WriteAllNamespaceOnRoot && NamespaceDeclField is not null)
         {
             var namespaces = new Dictionary<string, string>();
 
@@ -337,8 +362,7 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
             {
                 if (!namespacePair.Key.IsNullOrEmpty())
                 {
-                    if (NamespaceDeclField is not null &&
-                        string.IsNullOrEmpty(LookupPrefixLocal(namespacePair.Value)) &&
+                    if (string.IsNullOrEmpty(LookupPrefixLocal(namespacePair.Value)) &&
                         string.IsNullOrEmpty(LookupNamespaceLocal(namespacePair.Key)))
                     {
                         xmlWrite.WriteAttributeString(OpenXmlElementContext.XmlnsPrefix, namespacePair.Key, OpenXmlElementContext.XmlnsUri, namespacePair.Value);

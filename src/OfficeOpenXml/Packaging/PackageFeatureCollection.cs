@@ -13,7 +13,10 @@ class PackageFeatureCollection(OpenXmlPackage package) :
     ILockFeature
 {
     Action<OpenXmlPartContainer>? save;
-    Action? disposable;
+
+    // Each part adds one. A list, because adding to a delegate copies all that it already has.
+    List<Action>? disposables;
+
     LinkedList<DataPart>? dataParts;
     Dictionary<Uri, OpenXmlPart>? parts;
 
@@ -51,12 +54,22 @@ class PackageFeatureCollection(OpenXmlPackage package) :
 
     OpenXmlPart? IPartFactoryFeature.Create(string relationshipType) => null;
 
-    void IDisposableFeature.Register(Action disposable) => this.disposable = disposable + this.disposable;
+    void IDisposableFeature.Register(Action disposable) => (disposables ??= []).Add(disposable);
 
     void IContainerDisposableFeature.Dispose()
     {
-        disposable?.Invoke();
-        disposable = null;
+        if (disposables is null)
+        {
+            return;
+        }
+
+        // What was added last can use what was added before it
+        for (var i = disposables.Count - 1; i >= 0; i--)
+        {
+            disposables[i]();
+        }
+
+        disposables = null;
     }
 
     void ISaveFeature.Save(OpenXmlPartContainer container)

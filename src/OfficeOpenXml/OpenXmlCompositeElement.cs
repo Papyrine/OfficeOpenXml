@@ -201,7 +201,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             throw new InvalidOperationException(ExceptionMessages.ElementIsPartOfTree);
         }
 
-        ElementInsertingEvent(newChild);
+        var root = ElementInsertingEvent(newChild);
 
         var prevNode = LastChild;
 
@@ -217,11 +217,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
 
         lastChild = newChild;
 
-        ClearChildIndex();
-        newChild.Parent = this;
-        MarkChanged();
-
-        ElementInsertedEvent(newChild);
+        ElementInserted(newChild, root);
 
         return newChild;
     }
@@ -251,7 +247,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             throw new InvalidOperationException(ExceptionMessages.ElementIsNotChild);
         }
 
-        ElementInsertingEvent(newChild);
+        var root = ElementInsertingEvent(newChild);
 
         if (referenceChild == lastChild)
         {
@@ -266,11 +262,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             referenceChild.Next = newChild;
         }
 
-        ClearChildIndex();
-        newChild.Parent = this;
-        MarkChanged();
-
-        ElementInsertedEvent(newChild);
+        ElementInserted(newChild, root);
 
         return newChild;
     }
@@ -300,36 +292,13 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             throw new InvalidOperationException(ExceptionMessages.ElementIsNotChild);
         }
 
-        ElementInsertingEvent(newChild);
+        var root = ElementInsertingEvent(newChild);
 
-        if (referenceChild == FirstChild)
-        {
-            if (lastChild is null)
-            {
-                throw new InvalidOperationException();
-            }
+        var previous = GetChildBefore(referenceChild);
+        newChild.Next = referenceChild;
+        previous.Next = newChild;
 
-            newChild.Next = referenceChild;
-            lastChild.Next = newChild;
-        }
-        else
-        {
-            var previousSibling = referenceChild.PreviousSibling();
-
-            if (previousSibling is null)
-            {
-                throw new InvalidOperationException();
-            }
-
-            newChild.Next = referenceChild;
-            previousSibling.Next = newChild;
-        }
-
-        ClearChildIndex();
-        newChild.Parent = this;
-        MarkChanged();
-
-        ElementInsertedEvent(newChild);
+        ElementInserted(newChild, root);
 
         return newChild;
     }
@@ -359,7 +328,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         // Doesn't create the array of children, because inserting discards it
         OpenXmlElement? referenceChild;
 
-        if (ChildIndex is { } children)
+        if (ChildLookup?.Children is { } children)
         {
             ArgumentOutOfRangeException.ThrowIfGreaterThan(index, children.Length);
 
@@ -425,34 +394,21 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             throw new InvalidOperationException(ExceptionMessages.ElementIsNotChild);
         }
 
-        var last = lastChild;
+        var root = ElementRemovingEvent(oldChild);
 
-        ElementRemovingEvent(oldChild);
-
-        if (oldChild == FirstChild)
+        // What handled the event can have changed the children, so the one passed in is checked
+        if (previous?.Parent != this || previous.Next != oldChild)
         {
-            if (oldChild == lastChild)
-            {
-                lastChild = null;
-            }
-            else
-            {
-                if (last is null)
-                {
-                    throw new InvalidOperationException();
-                }
+            previous = GetChildBefore(oldChild);
+        }
 
-                last.Next = oldChild.Next;
-            }
+        if (previous == oldChild)
+        {
+            // The only one
+            lastChild = null;
         }
         else
         {
-            // What handled the event can have changed the children, so the one passed in is checked
-            if (previous?.Parent != this || previous.Next != oldChild)
-            {
-                previous = oldChild.PreviousSibling() ?? throw new InvalidOperationException();
-            }
-
             previous.Next = oldChild.Next;
 
             if (oldChild == lastChild)
@@ -463,10 +419,13 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
 
         oldChild.Next = null;
         oldChild.Parent = null;
-        ClearChildIndex();
-        MarkChanged();
+        ChildLookup?.Removed(oldChild, previous);
 
-        ElementRemovedEvent(oldChild);
+        if (root is not null)
+        {
+            root.IsAsLoaded = false;
+            root.ExistingContext?.ElementRemovedEvent(oldChild, this);
+        }
     }
 
     /// <summary>
@@ -507,9 +466,10 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             throw new InvalidOperationException(ExceptionMessages.ElementIsPartOfTree);
         }
 
-        var refChild = oldChild.NextSibling();
-        RemoveChild(oldChild);
-        InsertBefore(newChild, refChild);
+        // Found once for both. Inserting after null makes the new one the first.
+        var previous = oldChild.PreviousSibling();
+        RemoveChild(oldChild, previous);
+        InsertAfter(newChild, previous);
         return oldChild;
     }
 
@@ -556,9 +516,9 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         }
     }
 
-    internal override bool HasEditedValues()
+    internal override bool HasEditedValues(int save)
     {
-        if (base.HasEditedValues())
+        if (base.HasEditedValues(save))
         {
             return true;
         }
@@ -572,7 +532,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         do
         {
             child = child.Next!;
-            if (child.HasEditedValues())
+            if (child.HasEditedValues(save))
             {
                 return true;
             }
@@ -581,29 +541,53 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         return false;
     }
 
+    // Every change needs the root element, for its two events and because it has to know that it was changed. So it is
+    // looked for once, and again only after something handled the first event, which can have moved this element.
+
     /// <summary>
     /// Fires the ElementInserting event.
     /// </summary>
     /// <param name="element">The OpenXmlElement element to insert.</param>
-    void ElementInsertingEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementInsertingEvent(element, this);
+    /// <returns>The root element of the part, if there is one.</returns>
+    OpenXmlPartRootElement? ElementInsertingEvent(OpenXmlElement element)
+    {
+        var root = GetPartRoot();
+
+        return root?.ExistingContext?.ElementInsertingEvent(element, this) == true
+            ? GetPartRoot()
+            : root;
+    }
 
     /// <summary>
-    /// Fires the ElementInserted event.
+    /// Finishes an insertion and fires the ElementInserted event.
     /// </summary>
-    /// <param name="element">The OpenXmlElement element to insert.</param>
-    void ElementInsertedEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementInsertedEvent(element, this);
+    /// <param name="element">The OpenXmlElement element that is in the list of children now.</param>
+    /// <param name="root">The root element of the part, if there is one.</param>
+    void ElementInserted(OpenXmlElement element, OpenXmlPartRootElement? root)
+    {
+        ChildLookup?.Clear();
+        element.Parent = this;
+
+        if (root is not null)
+        {
+            root.IsAsLoaded = false;
+            root.ExistingContext?.ElementInsertedEvent(element, this);
+        }
+    }
 
     /// <summary>
     /// Fires the ElementRemoving event.
     /// </summary>
     /// <param name="element">The OpenXmlElement element to remove.</param>
-    void ElementRemovingEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementRemovingEvent(element, this);
+    /// <returns>The root element of the part, if there is one.</returns>
+    OpenXmlPartRootElement? ElementRemovingEvent(OpenXmlElement element)
+    {
+        var root = GetPartRoot();
 
-    /// <summary>
-    /// Fires the ElementRemoved event.
-    /// </summary>
-    /// <param name="element">The OpenXmlElement element to be removed.</param>
-    void ElementRemovedEvent(OpenXmlElement element) => OpenXmlElementContext?.ElementRemovedEvent(element, this);
+        return root?.ExistingContext?.ElementRemovingEvent(element, this) == true
+            ? GetPartRoot()
+            : root;
+    }
 
     /// <summary>
     /// Populates the XML into a strong typed DOM tree.
@@ -799,7 +783,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     /// </summary>
     internal OpenXmlElement GetChildAt(int index)
     {
-        var children = ChildIndex ??= CreateChildIndex();
+        var children = GetOrAddChildLookup().Children ??= CreateChildIndex();
 
         if ((uint) index >= (uint) children.Length)
         {
@@ -811,7 +795,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
 
     internal int CountChildren()
     {
-        if (ChildIndex is { } children)
+        if (ChildLookup?.Children is { } children)
         {
             return children.Length;
         }
@@ -824,6 +808,61 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         }
 
         return count;
+    }
+
+    /// <summary>
+    /// Gets the child before one of the children, which is the last one for the first. A child only knows the one after
+    /// it, so this has to search. It continues where the last search ended, so going through many children takes about
+    /// as long as reading them once, and not once for each.
+    /// </summary>
+    internal OpenXmlElement GetChildBefore(OpenXmlElement child)
+    {
+        var last = LastChild ?? throw new InvalidOperationException();
+
+        if (last.Next == child)
+        {
+            return last;
+        }
+
+        var lookup = ChildLookup;
+
+        if (lookup is not null && lookup.TryGetBefore(child, out var found))
+        {
+            return found;
+        }
+
+        var start = lookup?.Near is { } near && near.Parent == this ? near : last;
+        var current = start;
+        var steps = 0;
+
+        while (current.Next != child)
+        {
+            current = current.Next!;
+            steps++;
+
+            if (current == start)
+            {
+                throw new InvalidOperationException(ExceptionMessages.ElementIsNotChild);
+            }
+        }
+
+        // Most elements have few children, and don't need it
+        if (steps > ChildLookup.LongSearch)
+        {
+            lookup ??= GetOrAddChildLookup();
+            lookup.Near = current;
+
+            // Going backwards, the next child is always the one that is furthest from here. An array has both
+            // directions, but changing the children discards it, so it is only worth it when they stay the same.
+            if (lookup.WasSearched)
+            {
+                lookup.Children = CreateChildIndex();
+            }
+
+            lookup.WasSearched = true;
+        }
+
+        return current;
     }
 
     OpenXmlElement[] CreateChildIndex()
@@ -855,9 +894,10 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         return children;
     }
 
-    void AddANode(OpenXmlElement node)
+    // Adds a child without telling anything about it, so only for elements that are being created or loaded
+    internal void AddANode(OpenXmlElement node)
     {
-        ClearChildIndex();
+        ChildLookup?.Clear();
         node.Parent = this;
         if (lastChild is null)
         {

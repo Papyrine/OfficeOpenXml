@@ -90,7 +90,7 @@ static class PartRelationships
         else
         {
             var copy = part.AddNewPart<ImagePart>(source.ContentType, id);
-            using var stream = source.GetStream();
+            using var stream = source.GetStream(FileMode.Open, FileAccess.Read);
             copy.FeedData(stream);
         }
 

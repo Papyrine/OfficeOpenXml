@@ -29,7 +29,7 @@ class ElementParticle : ParticleConstraint, IParticleValidator
     /// <inheritdoc/>
     public void TryMatchOnce(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
-        if (particleMatchInfo.StartElement?.Metadata.Type != Type)
+        if (!IsMatch(particleMatchInfo.StartElement))
         {
             particleMatchInfo.Match = ParticleMatch.Matched;
             particleMatchInfo.LastMatchedElement = particleMatchInfo.StartElement;
@@ -45,7 +45,7 @@ class ElementParticle : ParticleConstraint, IParticleValidator
     /// <inheritdoc/>
     public void TryMatch(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
-        if (particleMatchInfo.StartElement?.Metadata.Type != Type)
+        if (!IsMatch(particleMatchInfo.StartElement))
         {
             particleMatchInfo.Match = ParticleMatch.Nomatch;
         }
@@ -61,7 +61,7 @@ class ElementParticle : ParticleConstraint, IParticleValidator
             var element = particleMatchInfo.StartElement;
             var count = 0;
 
-            while (element is not null && MaxOccursGreaterThan(count) && element.Metadata.Type == Type)
+            while (MaxOccursGreaterThan(count) && IsMatch(element))
             {
                 count++;
                 particleMatchInfo.LastMatchedElement = element;
@@ -84,6 +84,9 @@ class ElementParticle : ParticleConstraint, IParticleValidator
 
         return;
     }
+
+    // Comparing a type that can be null copies both of them, and each has four texts
+    bool IsMatch([NotNullWhen(true)] OpenXmlElement? element) => element is not null && element.Metadata.Type.Equals(Type);
 
     /// <inheritdoc/>
     public bool GetRequiredElements(ExpectedChildren? result)

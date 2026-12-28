@@ -126,7 +126,6 @@ sealed class StringValidator : VersionedValidator, INameProvider
         }
 
         var id = current.IsAttribute ? "Sch_AttributeValueDataTypeDetailed" : "Sch_ElementValueDataTypeDetailed";
-        var description = current.IsAttribute ? ValidationResources.Sch_AttributeValueDataTypeDetailed : ValidationResources.Sch_ElementValueDataTypeDetailed;
 
         if (!str.IsValid)
         {
@@ -134,14 +133,14 @@ sealed class StringValidator : VersionedValidator, INameProvider
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value.InnerText, current.IsAttribute ? ValidationResources.Sch_EmptyAttributeValue : ValidationResources.Sch_EmptyElementValue),
+                    description: SR.Format(GetDescription(current), current.Property.QName, current.Value.InnerText, current.IsAttribute ? ValidationResources.Sch_EmptyAttributeValue : ValidationResources.Sch_EmptyElementValue),
                     errorType: ValidationErrorType.Schema);
             }
             else
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, str.InnerText, current.Property.TypeName)),
+                    description: SR.Format(GetDescription(current), current.Property.QName, current.Value.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, str.InnerText, current.Property.TypeName)),
                     errorType: ValidationErrorType.Schema);
             }
 
@@ -152,13 +151,13 @@ sealed class StringValidator : VersionedValidator, INameProvider
         {
             if (string.IsNullOrEmpty(current.Value.InnerText))
             {
-                InvalidEmpty(context, current, id, description);
+                InvalidEmpty(context, current, id);
                 return;
             }
 
             context.CreateError(
                 id: id,
-                description: SR.Format(description, current.Property.QName, current.Value.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value.InnerText, StringValidator.id)),
+                description: SR.Format(GetDescription(current), current.Property.QName, current.Value.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value.InnerText, StringValidator.id)),
                 errorType: ValidationErrorType.Schema);
         }
         else if (IsNcName)
@@ -167,20 +166,20 @@ sealed class StringValidator : VersionedValidator, INameProvider
             {
                 if (string.IsNullOrEmpty(str.InnerText))
                 {
-                    InvalidEmpty(context, current, id, description);
+                    InvalidEmpty(context, current, id);
                     return;
                 }
 
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, ncName)),
+                    description: SR.Format(GetDescription(current), current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, ncName)),
                     errorType: ValidationErrorType.Schema);
             }
             else if (current.Value.InnerText is { Length: > 255 })
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_MaxLengthConstraintFailed, "NCName", 255)),
+                    description: SR.Format(GetDescription(current), current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_MaxLengthConstraintFailed, "NCName", 255)),
                     errorType: ValidationErrorType.Schema);
             }
         }
@@ -188,40 +187,40 @@ sealed class StringValidator : VersionedValidator, INameProvider
         {
             if (string.IsNullOrEmpty(str.InnerText))
             {
-                InvalidEmpty(context, current, id, description);
+                InvalidEmpty(context, current, id);
                 return;
             }
 
             context.CreateError(
                 id: id,
-                description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, qname)),
+                description: SR.Format(GetDescription(current), current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, qname)),
                 errorType: ValidationErrorType.Schema);
         }
         else if (IsToken && !TokenRestriction.VerifyTOKEN(str.InnerText))
         {
             context.CreateError(
                 id: id,
-                description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, token)),
+                description: SR.Format(GetDescription(current), current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_StringIsNotValidValue, current.Value, token)),
                 errorType: ValidationErrorType.Schema);
         }
         else if (IsUri && !AnyUriRestriction.Validate(str.Value))
         {
             if (string.IsNullOrEmpty(str.InnerText))
             {
-                InvalidEmpty(context, current, id, description);
+                InvalidEmpty(context, current, id);
                 return;
             }
 
             context.CreateError(
                 id: id,
-                description: SR.Format(description, current.Property.QName, str.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, str.InnerText, "Uri")),
+                description: SR.Format(GetDescription(current), current.Property.QName, str.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, str.InnerText, "Uri")),
                 errorType: ValidationErrorType.Schema);
         }
         else if (Pattern is not null && str.Value is not null && !(isMatch ??= SchemaPattern.Find(Pattern))(str.Value))
         {
             context.CreateError(
                 id: id,
-                description: SR.Format(description, current.Property.QName, current.Value.InnerText, includeDetails ? SR.Format(ValidationResources.Sch_PatternConstraintFailed, Pattern) : string.Empty),
+                description: SR.Format(GetDescription(current), current.Property.QName, current.Value.InnerText, includeDetails ? SR.Format(ValidationResources.Sch_PatternConstraintFailed, Pattern) : string.Empty),
                 errorType: ValidationErrorType.Schema);
         }
 
@@ -231,14 +230,14 @@ sealed class StringValidator : VersionedValidator, INameProvider
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value.InnerText, current.IsAttribute ? ValidationResources.Sch_EmptyAttributeValue : ValidationResources.Sch_EmptyElementValue),
+                    description: SR.Format(GetDescription(current), current.Property.QName, current.Value.InnerText, current.IsAttribute ? ValidationResources.Sch_EmptyAttributeValue : ValidationResources.Sch_EmptyElementValue),
                     errorType: ValidationErrorType.Schema);
             }
             else
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_LengthConstraintFailed, current.Property.TypeName.Name, Length)),
+                    description: SR.Format(GetDescription(current), current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_LengthConstraintFailed, current.Property.TypeName.Name, Length)),
                     errorType: ValidationErrorType.Schema);
             }
         }
@@ -246,7 +245,7 @@ sealed class StringValidator : VersionedValidator, INameProvider
         {
             context.CreateError(
                 id: id,
-                description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_MaxLengthConstraintFailed, current.Property.TypeName.Name, MaxLength)),
+                description: SR.Format(GetDescription(current), current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_MaxLengthConstraintFailed, current.Property.TypeName.Name, MaxLength)),
                 errorType: ValidationErrorType.Schema);
         }
         else if (minLength.HasValue && str.Length < MinLength)
@@ -255,20 +254,23 @@ sealed class StringValidator : VersionedValidator, INameProvider
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName.Name, str.InnerText, ValidationResources.Sch_EmptyAttributeValue),
+                    description: SR.Format(GetDescription(current), current.Property.QName.Name, str.InnerText, ValidationResources.Sch_EmptyAttributeValue),
                     errorType: ValidationErrorType.Schema);
             }
             else
             {
                 context.CreateError(
                     id: id,
-                    description: SR.Format(description, current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_MinLengthConstraintFailed, current.Property.TypeName.Name, MinLength)),
+                    description: SR.Format(GetDescription(current), current.Property.QName, current.Value, SR.Format(ValidationResources.Sch_MinLengthConstraintFailed, current.Property.TypeName.Name, MinLength)),
                     errorType: ValidationErrorType.Schema);
             }
         }
     }
 
-    static void InvalidEmpty(ValidationContext context, in ValidationElement current, string id, string description)
+    // Getting it takes longer than the checks, so it is only done for an error
+    static string GetDescription(ValidationElement current) => current.IsAttribute ? ValidationResources.Sch_AttributeValueDataTypeDetailed : ValidationResources.Sch_ElementValueDataTypeDetailed;
+
+    static void InvalidEmpty(ValidationContext context, in ValidationElement current, string id)
     {
         if (current.Property is null || current.Value is null)
         {
@@ -277,7 +279,7 @@ sealed class StringValidator : VersionedValidator, INameProvider
 
         context.CreateError(
             id: id,
-            description: SR.Format(description, current.Property.QName, current.Value.InnerText, ValidationResources.Sch_EmptyAttributeValue),
+            description: SR.Format(GetDescription(current), current.Property.QName, current.Value.InnerText, ValidationResources.Sch_EmptyAttributeValue),
             errorType: ValidationErrorType.Schema);
     }
 

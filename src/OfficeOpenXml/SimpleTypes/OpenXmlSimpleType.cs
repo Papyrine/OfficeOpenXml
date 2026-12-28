@@ -34,26 +34,56 @@ public abstract class OpenXmlSimpleType : ICloneable
 
     internal abstract bool IsValid { get; }
 
+    // The number of the save that this was last changed before, or SaveNumber.Loaded, with the flags in its lowest bits.
+    // They are in one field, because with more of them a value of 4 bytes would make this 8 bytes larger.
+    int state = SaveNumber.Current << flagBits;
+
+    const int flagBits = 2;
+    const int innerValueFlag = 1;
+    const int itemsHandedOutFlag = 2;
+
     /// <summary>
-    /// Gets a value indicating whether this still has the value it had when its element was loaded. A value doesn't know
-    /// its element, so this is how saving finds values that were changed. Everything that sets the value must clear it.
+    /// Gets whether this was changed since the save with the given number. A value doesn't know its element, so this is
+    /// how saving finds values that were changed. Everything that sets the value must call <see cref="MarkChanged"/>.
     /// </summary>
-    internal bool IsAsLoaded
-    {
-        get => field && (!ItemsHandedOut || ItemsAreAsLoaded());
-        private protected set;
-    }
+    internal bool IsChangedSince(int save) =>
+        state >> flagBits >= save ||
+        (ItemsHandedOut && !ItemsMatchText());
 
     /// <summary>
     /// Gets or sets a value indicating whether a list has handed out its items. They can then be changed without the
-    /// list noticing, so from then on <see cref="IsAsLoaded"/> has to look at them. No other value sets this, so that
-    /// it costs them no more than reading a field.
+    /// list noticing, so from then on <see cref="IsChangedSince"/> has to look at them. No other value sets this, so
+    /// that it costs them no more than reading a field.
     /// </summary>
-    private protected bool ItemsHandedOut { get; set; }
+    private protected bool ItemsHandedOut
+    {
+        get => GetFlag(itemsHandedOutFlag);
+        set => SetFlag(itemsHandedOutFlag, value);
+    }
 
-    private protected virtual bool ItemsAreAsLoaded() => true;
+    /// <summary>
+    /// Gets or sets a value indicating whether an <see cref="OpenXmlSimpleValue{T}"/> has its value, and not only the
+    /// text of it.
+    /// </summary>
+    private protected bool HasInnerValue
+    {
+        get => GetFlag(innerValueFlag);
+        set => SetFlag(innerValueFlag, value);
+    }
 
-    internal void MarkAsLoaded() => IsAsLoaded = true;
+    // Threads that only read can set the value from the text at the same time. Whoever sees the flag has to see what was
+    // stored before it was set.
+    bool GetFlag(int flag) => (Volatile.Read(ref state) & flag) != 0;
+
+    void SetFlag(int flag, bool value) => Volatile.Write(ref state, value ? state | flag : state & ~flag);
+
+    private protected virtual bool ItemsMatchText() => true;
+
+    private protected void MarkChanged() => SetNumber(SaveNumber.Current);
+
+    internal void MarkAsLoaded() => SetNumber(SaveNumber.Loaded);
+
+    void SetNumber(int number) => state = (number << flagBits) | (state & (innerValueFlag | itemsHandedOutFlag));
 
     /// <summary>
     /// Gets or sets the inner XML text.
@@ -65,7 +95,7 @@ public abstract class OpenXmlSimpleType : ICloneable
         set
         {
             TextValue = value;
-            IsAsLoaded = false;
+            MarkChanged();
         }
     }
 

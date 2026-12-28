@@ -129,6 +129,88 @@ public class ReaderNavigationTests
         Assert.ThrowsExactly<XmlException>(() => reader.Read());
     }
 
+    /// <summary>
+    /// The attributes and the content of an element without children are only read when something asks for them, which
+    /// can be in any order.
+    /// </summary>
+    [Test]
+    [Arguments("")]
+    [Arguments("Attributes")]
+    [Arguments("Text")]
+    [Arguments("Prefix")]
+    [Arguments("Load")]
+    [Arguments("Attributes Text Prefix Load")]
+    [Arguments("Text Attributes Load")]
+    [Arguments("Prefix Attributes Text")]
+    [Arguments("Text Prefix Attributes Attributes Text")]
+    public async Task PartsOfALeafCanBeReadInAnyOrder(string reads)
+    {
+        const string leaves =
+            """
+            <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+              <w:body>
+                <w:p>
+                  <w:r>
+                    <w:t xmlns:o="urn:other" xml:space="preserve" o:own="1"> one </w:t>
+                    <x:t xmlns:x="http://schemas.openxmlformats.org/wordprocessingml/2006/main" x:own="2">two</x:t>
+                    <w:br w:type="page"/>
+                    <w:t>three</w:t>
+                  </w:r>
+                </w:p>
+              </w:body>
+            </w:document>
+            """;
+        using var document = CreateDocument();
+        document.MainDocumentPart!.FeedData(new MemoryStream(Encoding.UTF8.GetBytes(leaves)));
+        using var reader = OpenXmlReader.Create(document.MainDocumentPart!);
+        reader.Read();
+        reader.ReadFirstChild();
+        reader.ReadFirstChild();
+        reader.ReadFirstChild();
+
+        await ReadLeaf(true, "w", " one ", "xml:space=preserve o:own=1", "o=urn:other");
+        await ReadLeaf(false, "x", "two", "x:own=2", "x=http://schemas.openxmlformats.org/wordprocessingml/2006/main");
+        await ReadLeaf(false, "w", "", "w:type=page", "");
+        await ReadLeaf(false, "w", "three", "", "");
+
+        await Assert.That(reader.Read()).IsTrue();
+        await Assert.That(reader.IsEndElement).IsTrue();
+        await Assert.That(reader.ElementType).IsEqualTo(typeof(Run));
+
+        async Task ReadLeaf(bool isFirst, string prefix, string text, string attributes, string declarations)
+        {
+            await Assert.That(isFirst ? reader.ReadFirstChild() : reader.ReadNextSibling()).IsTrue();
+            await Assert.That(reader.IsStartElement).IsTrue();
+
+            foreach (var read in reads.Split([' '], StringSplitOptions.RemoveEmptyEntries))
+            {
+                switch (read)
+                {
+                    case "Attributes":
+                        await Assert.That(string.Join(' ', reader.Attributes.Select(_ => $"{_.Prefix}:{_.LocalName}={_.Value}"))).IsEqualTo(attributes);
+                        await Assert.That(string.Join(' ', reader.NamespaceDeclarations.Select(_ => $"{_.Key}={_.Value}"))).IsEqualTo(declarations);
+                        break;
+                    case "Text":
+                        await Assert.That(reader.GetText()).IsEqualTo(text);
+                        break;
+                    case "Prefix":
+                        await Assert.That(reader.Prefix).IsEqualTo(prefix);
+                        break;
+                    default:
+                        var element = reader.LoadCurrentElement()!;
+                        await Assert.That(element.InnerText).IsEqualTo(text);
+                        await Assert.That(string.Join(' ', element.GetAttributes().Concat(element.ExtendedAttributes).Distinct().Select(_ => $"{_.Prefix}:{_.LocalName}={_.Value}"))).IsEqualTo(attributes);
+                        await Assert.That(element.Parent).IsNull();
+                        await Assert.That(reader.IsEndElement).IsTrue();
+                        return;
+                }
+            }
+
+            await Assert.That(reader.Read()).IsTrue();
+            await Assert.That(reader.IsEndElement).IsTrue();
+        }
+    }
+
     static async Task Navigate(bool readMiscNodes, Action<OpenXmlReader, Func<string, bool?, bool>> navigate)
     {
         using var document = CreateDocument();

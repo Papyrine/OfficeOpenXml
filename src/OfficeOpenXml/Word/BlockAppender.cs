@@ -17,14 +17,9 @@ using W = OfficeOpenXml.Wordprocessing;
 /// nested tables in a row just as the body gets two tables.
 /// </para>
 /// </remarks>
-sealed class BlockAppender(OpenXmlCompositeElement container, Action<OpenXmlElement, OpenXmlElement?> insert)
+sealed class BlockAppender(OpenXmlCompositeElement container, Action<OpenXmlElement> insert)
 {
     W.Paragraph? separator;
-
-    // What was appended last, not counting the separator after it. An element only knows the one
-    // after it, so finding the end of the content again would mean walking all of it for each
-    // block. Only a hint: it can have been removed or moved since, through the escape hatch.
-    OpenXmlElement? last;
 
     public void Append(OpenXmlElement child)
     {
@@ -35,10 +30,8 @@ sealed class BlockAppender(OpenXmlCompositeElement container, Action<OpenXmlElem
 
         // Anything else appended after the separator makes it permanent: it is no longer the last
         // block, so nothing that comes later can take its place.
-        var previous = separator ?? last;
         separator = null;
-        insert(child, previous);
-        last = child;
+        insert(child);
         // A paragraph or table built standalone registered its pictures and links with the main
         // part, which is the wrong one if this container is a header, footer or note.
         PartRelationships.MoveInto(child);
@@ -46,7 +39,7 @@ sealed class BlockAppender(OpenXmlCompositeElement container, Action<OpenXmlElem
         if (child is W.Table)
         {
             separator = new();
-            insert(separator, child);
+            insert(separator);
         }
     }
 
@@ -64,7 +57,7 @@ sealed class BlockAppender(OpenXmlCompositeElement container, Action<OpenXmlElem
             return;
         }
 
-        container.RemoveChild(pending, last);
+        container.RemoveChild(pending);
         separator = null;
     }
 }

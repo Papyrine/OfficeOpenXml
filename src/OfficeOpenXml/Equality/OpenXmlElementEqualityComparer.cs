@@ -74,9 +74,7 @@ sealed class OpenXmlElementEqualityComparer : IEqualityComparer<OpenXmlElement>
 
         if (x.HasChildren)
         {
-            // DEVNOTE: Do not refactor this to use "simpler" for construct.
-            // The indexer on ChildElement walks the linked list for each operation,
-            // not maintaining state so it turns into a O(n^2) operation.
+            // Not by index, because that makes an array of the children first
             var tChilds = x.ChildElements.GetEnumerator();
             var oChilds = y.ChildElements.GetEnumerator();
 

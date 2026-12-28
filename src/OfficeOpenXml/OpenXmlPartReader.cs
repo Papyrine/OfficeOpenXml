@@ -15,6 +15,16 @@ public class OpenXmlPartReader : OpenXmlReader
     readonly List<KeyValuePair<string, string>> nsDecls = [];
     readonly Stack<OpenXmlElement> elementStack = new();
 
+    // The elements aren't in a part, so each would look for the default metadata by itself
+    readonly OpenXmlElementContext context;
+
+    // Whether the attributes of the current element are in the lists. They are read when something asks for them.
+    bool hasReadAttributes;
+
+    // Whether the XML reader is still at the start of the current element, which has no children. It is loaded when
+    // something needs its content, and skipped otherwise.
+    bool isLeafUnread;
+
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
     readonly string? encoding;
 
@@ -42,7 +52,7 @@ public class OpenXmlPartReader : OpenXmlReader
     {
     }
 
-    static Stream GetPartStream(OpenXmlPart openXmlPart) => openXmlPart.GetStream(FileMode.Open);
+    static Stream GetPartStream(OpenXmlPart openXmlPart) => openXmlPart.GetStream(FileMode.Open, FileAccess.Read);
 
     /// <summary>
     /// Initializes a new instance of the OpenXmlPartReader class using the supplied OpenXmlPart and Boolean values.
@@ -83,6 +93,7 @@ public class OpenXmlPartReader : OpenXmlReader
     {
         resolver = features.GetRequired<IOpenXmlNamespaceResolver>();
         rootElements = features.GetRequired<IRootElementFeature>();
+        context = new(resolver, FeatureCollection.Default.GetRequired<IElementMetadataFactoryFeature>());
         xmlReader = CreateReader(partStream, options.CloseStream, options.MaxCharactersInPart, ignoreWhitespace: options.IgnoreWhitespace, out standalone, out encoding);
     }
 
@@ -131,6 +142,7 @@ public class OpenXmlPartReader : OpenXmlReader
             {
                 Debug.Assert(elementStack.Count > 0);
 
+                LoadAttributes();
                 return new(attributeList);
             }
 
@@ -153,6 +165,7 @@ public class OpenXmlPartReader : OpenXmlReader
             {
                 Debug.Assert(elementStack.Count > 0);
 
+                LoadAttributes();
                 return nsDecls;
             }
 
@@ -290,6 +303,9 @@ public class OpenXmlPartReader : OpenXmlReader
             ThrowIfObjectDisposed();
             ThrowIfNull();
             ThrowIfEof();
+
+            // An element without children can declare it itself
+            LoadLeaf();
             return elementStack.Peek().Prefix;
         }
     }
@@ -563,8 +579,8 @@ public class OpenXmlPartReader : OpenXmlReader
         switch (elementState)
         {
             case ElementState.LeafStart:
-                element = elementStack.Pop();
-                elementStack.Push(element.CloneNode(true));
+                LoadLeaf(keepAttributes: false);
+                element = elementStack.Peek();
 
                 // stop at the end tag.
                 elementState = ElementState.LoadEnd;
@@ -572,7 +588,7 @@ public class OpenXmlPartReader : OpenXmlReader
 
             case ElementState.Start:
                 element = elementStack.Peek();
-                element.Load(xmlReader, OpenXmlLoadMode.Full, element.OpenXmlElementContext);
+                element.Load(xmlReader, OpenXmlLoadMode.Full, context);
 
                 // stop at the end tag.
                 elementState = ElementState.LoadEnd;
@@ -582,7 +598,7 @@ public class OpenXmlPartReader : OpenXmlReader
                 Debug.Assert(ReadMiscNodes);
 
                 element = elementStack.Pop();
-                element.Load(xmlReader, OpenXmlLoadMode.Full, element.OpenXmlElementContext);
+                element.Load(xmlReader, OpenXmlLoadMode.Full, context);
 
                 // stop at next element.
                 GetElementInformation();
@@ -616,6 +632,7 @@ public class OpenXmlPartReader : OpenXmlReader
 
         if (elementState == ElementState.LeafStart && elementStack.Peek() is OpenXmlLeafTextElement textElement)
         {
+            LoadLeaf();
             return textElement.Text;
         }
 
@@ -703,26 +720,41 @@ public class OpenXmlPartReader : OpenXmlReader
         }
 
         elementStack.Push(rootElement);
-
-        LoadAttributes();
-
-        if (xmlReader.IsEmptyElement)
-        {
-            elementState = ElementState.LeafStart;
-            rootElement.Load(xmlReader, OpenXmlLoadMode.Full, rootElement.OpenXmlElementContext);
-        }
-        else
-        {
-            elementState = ElementState.Start;
-        }
-
+        StartElement(isLeaf: xmlReader.IsEmptyElement);
         return true;
+    }
+
+    void StartElement(bool isLeaf)
+    {
+        attributeList.Clear();
+        nsDecls.Clear();
+        hasReadAttributes = false;
+        isLeafUnread = isLeaf;
+        elementState = isLeaf ? ElementState.LeafStart : ElementState.Start;
+    }
+
+    void LoadLeaf(bool keepAttributes = true)
+    {
+        if (!isLeafUnread)
+        {
+            return;
+        }
+
+        // Loading moves the XML reader past them
+        if (keepAttributes)
+        {
+            LoadAttributes();
+        }
+
+        elementStack.Peek().Load(xmlReader, OpenXmlLoadMode.Full, context);
+        isLeafUnread = false;
     }
 
     OpenXmlElement CreateElement(in OpenXmlQualifiedName qname)
     {
         if (rootElements.TryCreate(qname, out var element))
         {
+            element.SeedMetadata(context.MetadataFactory);
             return element;
         }
 
@@ -732,8 +764,12 @@ public class OpenXmlPartReader : OpenXmlReader
 
     void LoadAttributes()
     {
-        attributeList.Clear();
-        nsDecls.Clear();
+        if (hasReadAttributes)
+        {
+            return;
+        }
+
+        hasReadAttributes = true;
 
         // read attributes
         if (xmlReader.HasAttributes)
@@ -757,6 +793,12 @@ public class OpenXmlPartReader : OpenXmlReader
 
     void GetElementInformation()
     {
+        if (isLeafUnread)
+        {
+            isLeafUnread = false;
+            xmlReader.Skip();
+        }
+
         if (xmlReader.EOF)
         {
             Debug.Assert(elementStack.Count == 0);
@@ -776,30 +818,9 @@ public class OpenXmlPartReader : OpenXmlReader
 
             case XmlNodeType.Element:
                 element = CreateChildElement();
-
-                LoadAttributes();
-
-                if (xmlReader.IsEmptyElement)
-                {
-                    elementState = ElementState.LeafStart;
-                    element.Load(xmlReader, OpenXmlLoadMode.Full, element.OpenXmlElementContext);
-                }
-                else if (element is OpenXmlLeafElement or OpenXmlLeafTextElement)
-                {
-                    elementState = ElementState.LeafStart;
-                    element.Load(xmlReader, OpenXmlLoadMode.Full, element.OpenXmlElementContext);
-                }
-                else if (element is OpenXmlUnknownElement)
-                {
-                    elementState = ElementState.Start;
-                }
-                else
-                {
-                    Debug.Assert(element is OpenXmlCompositeElement);
-                    elementState = ElementState.Start;
-                }
-
+                element.SeedMetadata(context.MetadataFactory);
                 elementStack.Push(element);
+                StartElement(isLeaf: xmlReader.IsEmptyElement || element is OpenXmlLeafElement);
                 break;
 
             default:

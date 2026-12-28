@@ -24,20 +24,16 @@ class CompiledParticle : IComparer<OpenXmlElement>
     public ParticleConstraint? Particle { get; }
 
     public ParticlePath? Find(OpenXmlElement? obj)
-        => Find(obj?.Metadata.Type);
+        => obj is null ? null : Find(obj.Metadata.Type);
 
-    public ParticlePath? Find(OpenXmlSchemaType? type)
+    public ParticlePath? Find(in OpenXmlSchemaType type)
     {
-        if (type is null)
+        // By reference, because an item and a type that can be null are larger than what is compared
+        foreach (ref readonly var item in Lookup)
         {
-            return null;
-        }
-
-        foreach (var (t, p) in Lookup)
-        {
-            if (t == type)
+            if (item.Type.Equals(type))
             {
-                return p;
+                return item.Path;
             }
         }
 
@@ -46,8 +42,8 @@ class CompiledParticle : IComparer<OpenXmlElement>
 
     public int Compare(OpenXmlElement? x, OpenXmlElement? y)
     {
-        var xPath = Find(x?.Metadata.Type);
-        var yPath = Find(y?.Metadata.Type);
+        var xPath = Find(x);
+        var yPath = Find(y);
 
         if (xPath is null && yPath is null)
         {

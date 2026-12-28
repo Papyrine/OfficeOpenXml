@@ -16,23 +16,34 @@ static class ParticleExtensions
             return null;
         }
 
-        var child = element.FirstChild;
+        var first = element.FirstChild;
 
-        if (child is null)
+        if (first is null)
         {
             return null;
         }
 
+        var child = first;
+        IElementMetadata? other = null;
+
         do
         {
-            if (child.Metadata.Type == type)
+            var metadata = child.Metadata;
+
+            // Children beside each other often have the same type, such as the runs of a paragraph
+            if (metadata != other)
             {
-                return child;
+                if (metadata.Type == type)
+                {
+                    return child;
+                }
+
+                other = metadata;
             }
 
             child = child.Next;
         }
-        while (child is not null && child != element.FirstChild);
+        while (child is not null && child != first);
 
         return null;
     }

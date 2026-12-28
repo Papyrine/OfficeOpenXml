@@ -123,7 +123,7 @@ Opening a document runs a middleware-style pipeline of `Use(...)` steps that set
 
 ### Saving
 
-Saving only writes the parts whose root element `IsChanged`, so a change that isn't noticed is lost. Everything that changes an element has to call `MarkChanged`. A value such as `cell.StyleIndex` can be changed without its element knowing, so everything that sets the value of an `OpenXmlSimpleType` clears its `IsAsLoaded`, and saving looks for those. The items of a `ListValue` don't know their list either, so once it has handed them out, it compares them with its text. Add each new way to change an element to `UnchangedPartTests`.
+Saving only writes the parts whose root element `IsChanged`, so a change that isn't noticed is lost. Everything that changes an element has to call `MarkChanged`. A value such as `cell.StyleIndex` can be changed without its element knowing, and elements in two documents can share one. So everything that sets the value of an `OpenXmlSimpleType` calls its `MarkChanged`, which stores the current `SaveNumber`, and each part looks for values with the number of its last save or a later one. After a root element was saved to its own part, it counts as unchanged again. The items of a `ListValue` don't know their list either, so once it has handed them out, it compares them with its text. Add each new way to change an element to `UnchangedPartTests`.
 
 ### Validation
 

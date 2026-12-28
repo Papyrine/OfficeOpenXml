@@ -31,7 +31,15 @@ public class WordScenarios
     /// 20 headings, 100 paragraphs and a table of 50 rows.
     /// </summary>
     [Benchmark]
-    public long Create()
+    public long Create() => Create(false);
+
+    /// <summary>
+    /// The same document, saved before it is closed. Closing would save it anyway.
+    /// </summary>
+    [Benchmark]
+    public long CreateAndSave() => Create(true);
+
+    static long Create(bool save)
     {
         using var stream = new MemoryStream();
         using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
@@ -73,6 +81,11 @@ public class WordScenarios
 
             body.AppendChild(BuildTable());
             document.AddMainDocumentPart().Document = new(body);
+
+            if (save)
+            {
+                document.Save();
+            }
         }
 
         return stream.Length;
