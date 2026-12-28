@@ -51,56 +51,33 @@ class AttributeValueRangeConstraint : SemanticConstraint
             return null;
         }
 
-        string minValueString;
-        string maxValueString;
+        var isAboveMin = minInclusive ? minValue <= value : minValue < value;
+        var isBelowMax = maxInclusive ? value <= maxValue : value < maxValue;
 
-        if (attribute.Value is HexBinaryValue)
-        {
-            minValueString = SR.Format("{0:X}", (long)minValue);
-            maxValueString = SR.Format("{0:X}", (long)maxValue);
-        }
-        else
-        {
-            minValueString = minValue.ToString(CultureInfo.CurrentCulture);
-            maxValueString = maxValue.ToString(CultureInfo.CurrentCulture);
-        }
-
-        var subMsg = default(string);
-
-        if (minInclusive)
-        {
-            if (!(minValue <= value))
-            {
-                subMsg = SR.Format(ValidationResources.Sch_MinInclusiveConstraintFailed, minValueString);
-            }
-        }
-        else
-        {
-            if (!(minValue < value))
-            {
-                subMsg = SR.Format(ValidationResources.Sch_MinExclusiveConstraintFailed, minValueString);
-            }
-        }
-
-        if (maxInclusive)
-        {
-            if (!(value <= maxValue))
-            {
-                subMsg = SR.Format(ValidationResources.Sch_MaxInclusiveConstraintFailed, maxValueString);
-            }
-        }
-        else
-        {
-            if (!(value < maxValue))
-            {
-                subMsg = SR.Format(ValidationResources.Sch_MaxExclusiveConstraintFailed, maxValueString);
-            }
-        }
-
-        if (subMsg is null)
+        // Nearly every value is in the range, and only an error needs the limits as text
+        if (isAboveMin && isBelowMax)
         {
             return null;
         }
+
+        string message;
+        double limit;
+
+        // NaN is neither, and gets the message about the maximum
+        if (isBelowMax)
+        {
+            message = minInclusive ? ValidationResources.Sch_MinInclusiveConstraintFailed : ValidationResources.Sch_MinExclusiveConstraintFailed;
+            limit = minValue;
+        }
+        else
+        {
+            message = maxInclusive ? ValidationResources.Sch_MaxInclusiveConstraintFailed : ValidationResources.Sch_MaxExclusiveConstraintFailed;
+            limit = maxValue;
+        }
+
+        var limitText = attribute.Value is HexBinaryValue
+            ? SR.Format("{0:X}", (long)limit)
+            : limit.ToString(CultureInfo.CurrentCulture);
 
         return new()
         {
@@ -111,7 +88,7 @@ class AttributeValueRangeConstraint : SemanticConstraint
                 ValidationResources.Sem_AttributeValueDataTypeDetailed,
                 attribute.Property.QName,
                 attribute.Value,
-                subMsg),
+                SR.Format(message, limitText)),
         };
     }
 }

@@ -15,8 +15,30 @@ public readonly struct TableView
     /// <summary>
     /// The table's text, rows joined by newlines and cells within a row by tabs.
     /// </summary>
-    public string Text =>
-        string.Join('\n', Rows.Select(_ => _.Text));
+    public string Text
+    {
+        get
+        {
+            var text = new TextCollector();
+            CollectText(ref text);
+            return text.ToString();
+        }
+    }
+
+    internal void CollectText(ref TextCollector text)
+    {
+        var isFirst = true;
+        foreach (var row in element.Elements<W.TableRow>())
+        {
+            if (!isFirst)
+            {
+                text.Add("\n");
+            }
+
+            isFirst = false;
+            new RowView(row).CollectText(ref text);
+        }
+    }
 
     /// <summary>
     /// The rows in the table, top to bottom.

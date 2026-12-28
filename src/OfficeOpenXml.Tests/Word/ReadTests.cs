@@ -1,6 +1,51 @@
+using W = OfficeOpenXml.Wordprocessing;
 
 public class ReadTests
 {
+    [Test]
+    public async Task TextOfEverything()
+    {
+        using var stream = new MemoryStream();
+        using (var written = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
+        {
+            written.AddMainDocumentPart().Document = new(new W.Body(
+                """
+                <w:body xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+                  <w:p>
+                    <w:pPr><w:keepNext/></w:pPr>
+                    <w:r><w:rPr><w:b/></w:rPr><w:t>one</w:t></w:r>
+                    <w:r><w:tab/><w:t>two</w:t><w:br/><w:cr/><w:ptab w:relativeTo="margin" w:alignment="left" w:leader="none"/><w:noBreakHyphen/><w:softHyphen/><w:sym w:font="Symbol" w:char="0041"/></w:r>
+                  </w:p>
+                  <w:p/>
+                  <w:tbl>
+                    <w:tr>
+                      <w:tc><w:p/></w:tc>
+                      <w:tc>
+                        <w:p><w:hyperlink w:anchor="a"><w:r><w:t>link</w:t></w:r><w:r><w:t xml:space="preserve"> text</w:t></w:r></w:hyperlink></w:p>
+                        <w:p><w:r><w:t>last</w:t></w:r></w:p>
+                      </w:tc>
+                    </w:tr>
+                    <w:tr><w:tc><w:p/></w:tc></w:tr>
+                  </w:tbl>
+                  <w:p><w:fldSimple w:instr=" PAGE "><w:r><w:t>1</w:t></w:r><w:r><w:t>2</w:t></w:r></w:fldSimple></w:p>
+                </w:body>
+                """));
+        }
+
+        using var read = WDocumentView.Open(stream.ToArray());
+        var paragraphs = read.Body.Paragraphs.ToList();
+        var table = read.Body.Tables.Single();
+
+        // Empty paragraphs, cells and rows still have their separators
+        await Assert.That(read.Text).IsEqualTo("one\ttwo\n\n\t\u2011\u00ADA\n\n\tlink text\nlast\n\n12");
+        await Assert.That(table.Text).IsEqualTo("\tlink text\nlast\n");
+        await Assert.That(table.Rows.First().Text).IsEqualTo("\tlink text\nlast");
+        await Assert.That(table.Rows.First().Cells.Last().Text).IsEqualTo("link text\nlast");
+        await Assert.That(paragraphs[1].Text).IsEqualTo("");
+        await Assert.That(read.Body.AllParagraphs.SelectMany(_ => _.Hyperlinks).Single().Text).IsEqualTo("link text");
+        await Assert.That(paragraphs[2].Fields.Single()).IsEqualTo(new("PAGE", "12"));
+    }
+
     [Test]
     public async Task RoundTripsContentAndFormatting()
     {

@@ -31,13 +31,17 @@ public readonly struct ParagraphView
     {
         get
         {
-            var builder = new StringBuilder();
-            foreach (var run in AllRuns)
-            {
-                builder.Append(run.Text);
-            }
+            var text = new TextCollector();
+            CollectText(ref text);
+            return text.ToString();
+        }
+    }
 
-            return builder.ToString();
+    internal void CollectText(ref TextCollector text)
+    {
+        foreach (var run in element.Descendants<W.Run>())
+        {
+            new RunView(run).CollectText(ref text);
         }
     }
 
@@ -156,10 +160,10 @@ public readonly struct ParagraphView
         {
             foreach (var simple in element.Descendants<W.SimpleField>())
             {
-                var text = new StringBuilder();
+                var text = new TextCollector();
                 foreach (var run in simple.Descendants<W.Run>())
                 {
-                    text.Append(new RunView(run).Text);
+                    new RunView(run).CollectText(ref text);
                 }
 
                 yield return new(simple.Instruction?.Value?.Trim() ?? "", text.ToString());

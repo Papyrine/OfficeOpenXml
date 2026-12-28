@@ -56,15 +56,15 @@ Office2007: <w:Address value="http://" />
     Node: /w:Address[1]
 Office2007: <w:Address value="" />
   Valid
-Office2007: <w:Pattern value="12" />
+Office2007: <w:Pattern value="1,2" />
   Valid
-Office2007: <w:Pattern value="1a" />
+Office2007: <w:Pattern value="1,a" />
   Schema Sch_AttributeValueDataTypeDetailed
-    The attribute 'value' has invalid value '1a'. The Pattern constraint failed. The expected pattern is [0-9]+.
+    The attribute 'value' has invalid value '1,a'. The Pattern constraint failed. The expected pattern is -?[0-9]+,-?[0-9]+.
     Node: /w:Pattern[1]
 Office2007: <w:Pattern value="" />
   Schema Sch_AttributeValueDataTypeDetailed
-    The attribute 'value' has invalid value ''. The Pattern constraint failed. The expected pattern is [0-9]+.
+    The attribute 'value' has invalid value ''. The Pattern constraint failed. The expected pattern is -?[0-9]+,-?[0-9]+.
     Node: /w:Pattern[1]
 Office2007: <w:Length value="ab" />
   Valid

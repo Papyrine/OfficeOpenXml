@@ -16,7 +16,7 @@ public class StringRuleTests
         Validate<NcName>("a1", "a:b", string.Empty, new string('a', 255), new string('a', 256));
         Validate<QName>("a:b", "a", "a:b:c", string.Empty);
         Validate<Address>("http://localhost/a", "http://", string.Empty);
-        Validate<Pattern>("12", "1a", string.Empty);
+        Validate<Pattern>("1,2", "1,a", string.Empty);
         Validate<Length>("ab", "abc", string.Empty);
         Validate<MinAndMaxLength>("ab", "abcd", "a", string.Empty);
 
@@ -28,7 +28,7 @@ public class StringRuleTests
     {
         ValidateList<Token>("a b");
         ValidateList<QName>("a:b b", "b a:b:c");
-        ValidateList<Pattern>("12 3", "12 a 3 b");
+        ValidateList<Pattern>("1,2 -3,4", "1,2 a 3,4 b");
         ValidateList<Length>("ab cd", "ab abc a");
         ValidateList<MinAndMaxLength>("ab abc", "ab a", "ab abcd");
 
@@ -109,9 +109,10 @@ public class StringRuleTests
 
     class Pattern : IRule
     {
+        // Only the patterns in the schema can be used
         public StringValidator Create() => new()
         {
-            Pattern = "[0-9]+"
+            Pattern = "-?[0-9]+,-?[0-9]+"
         };
     }
 

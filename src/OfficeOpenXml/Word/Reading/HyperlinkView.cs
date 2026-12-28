@@ -19,13 +19,13 @@ public readonly struct HyperlinkView
     {
         get
         {
-            var builder = new StringBuilder();
-            foreach (var run in Runs)
+            var text = new TextCollector();
+            foreach (var run in element.Descendants<W.Run>())
             {
-                builder.Append(run.Text);
+                new RunView(run).CollectText(ref text);
             }
 
-            return builder.ToString();
+            return text.ToString();
         }
     }
 

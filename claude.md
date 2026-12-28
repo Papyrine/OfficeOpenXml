@@ -129,6 +129,8 @@ Saving only writes the parts whose root element `IsChanged`, so a change that is
 
 `OpenXmlValidator` checks the package structure, then walks each part's elements twice: once against the schema particles, once against the semantic constraints generated from the schematron rules. Results depend on the `FileFormatVersions` passed in.
 
+The schema has regular expressions as text, but the library doesn't use `Regex`, because creating them took 13 to 15 ms of validating the first document in a process. `SchemaPattern` has code for each, and throws for a pattern that it doesn't have. When a merge from upstream brings a new pattern, `SchemaPatternTests` fails until there is code for it. The test compares every pattern in `src/generated/` with a real `Regex`, so add a value that matches the new one to its `examples`. Don't write the code with spans, because net472 doesn't have them.
+
 ## Constraints
 
 - The library targets net472, net10.0 and net11.0, set in the root `Directory.Build.props`. For code that differs between .NET Framework and .NET, use `#if NET` or `#if NETFRAMEWORK`. Nothing differs between net10.0 and net11.0.

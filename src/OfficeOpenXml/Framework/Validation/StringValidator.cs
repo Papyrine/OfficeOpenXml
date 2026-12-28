@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Text.RegularExpressions;
-
 sealed class StringValidator : VersionedValidator, INameProvider
 {
     internal static IValidator Instance { get; } = new StringValidator();
@@ -50,22 +48,9 @@ sealed class StringValidator : VersionedValidator, INameProvider
     long? maxLength;
     long? length;
 
-    public Regex Regex
-    {
-        get
-        {
-            if (field is null && Pattern is not null)
-            {
-                var regex = new Regex($@"\A{Pattern}\z", RegexOptions.Compiled | RegexOptions.CultureInvariant);
-
-                Interlocked.Exchange(ref field, regex);
-            }
-
-            return field!;
-        }
-    }
-
     public string? Pattern { get; init; }
+
+    Func<string, bool>? isMatch;
 
     public bool IsToken { get; init; }
 
@@ -232,7 +217,7 @@ sealed class StringValidator : VersionedValidator, INameProvider
                 description: SR.Format(description, current.Property.QName, str.InnerText, SR.Format(ValidationResources.Sch_StringIsNotValidValue, str.InnerText, "Uri")),
                 errorType: ValidationErrorType.Schema);
         }
-        else if (Pattern is not null && str.Value is not null && !Regex.IsMatch(str.Value))
+        else if (Pattern is not null && str.Value is not null && !(isMatch ??= SchemaPattern.Find(Pattern))(str.Value))
         {
             context.CreateError(
                 id: id,

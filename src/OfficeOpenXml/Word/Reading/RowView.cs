@@ -15,8 +15,30 @@ public readonly struct RowView
     /// <summary>
     /// The row's text, cells joined by tabs.
     /// </summary>
-    public string Text =>
-        string.Join('\t', Cells.Select(_ => _.Text));
+    public string Text
+    {
+        get
+        {
+            var text = new TextCollector();
+            CollectText(ref text);
+            return text.ToString();
+        }
+    }
+
+    internal void CollectText(ref TextCollector text)
+    {
+        var isFirst = true;
+        foreach (var cell in element.Elements<W.TableCell>())
+        {
+            if (!isFirst)
+            {
+                text.Add("\t");
+            }
+
+            isFirst = false;
+            new BlockContainerView(cell).CollectText(ref text);
+        }
+    }
 
     /// <summary>
     /// The cells in the row, left to right.

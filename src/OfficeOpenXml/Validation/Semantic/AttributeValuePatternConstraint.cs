@@ -1,15 +1,16 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Text.RegularExpressions;
-
 /// <summary>
 /// 1.2 Attribute value should follow specified regular expression
 /// </summary>
 class AttributeValuePatternConstraint : SemanticConstraint
 {
     readonly OpenXmlQualifiedName attribute;
-    readonly Regex pattern;
+    readonly string pattern;
+
+    // Found when a value is validated, because reading a document creates the constraint too
+    Func<string, bool>? isMatch;
 
     public AttributeValuePatternConstraint(OpenXmlQualifiedName attribute, string pattern)
         : base(SemanticValidationLevel.Element)
@@ -17,13 +18,19 @@ class AttributeValuePatternConstraint : SemanticConstraint
         Debug.Assert(!string.IsNullOrEmpty(pattern));
 
         this.attribute = attribute;
+        this.pattern = pattern;
+    }
 
-        if (pattern is not ['^', .., '$'])
-        {
-            pattern = string.Concat("^", pattern, "$");
-        }
+    /// <summary>
+    /// Gets whether the value matches as it does with <c>^</c> and <c>$</c> around the pattern. That <c>$</c> also
+    /// accepts a line feed at the end.
+    /// </summary>
+    internal bool IsMatch(string value)
+    {
+        isMatch ??= SchemaPattern.Find(pattern);
 
-        this.pattern = new(pattern, RegexOptions.Compiled);
+        return isMatch(value) ||
+               (value is [.., '\n'] && isMatch(value[..^1]));
     }
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -41,12 +48,12 @@ class AttributeValuePatternConstraint : SemanticConstraint
         }
 
         // if the attribute is omitted, semantic validation will do nothing
-        if (attribute.Value is null || string.IsNullOrEmpty(attribute.Value.InnerText))
+        if (attribute.Value?.InnerText is not { Length: > 0 } text)
         {
             return null;
         }
 
-        if (pattern.IsMatch(attribute.Value.InnerText))
+        if (IsMatch(text))
         {
             return null;
         }
@@ -59,8 +66,8 @@ class AttributeValuePatternConstraint : SemanticConstraint
             Description = SR.Format(
                 ValidationResources.Sem_AttributeValueDataTypeDetailed,
                 attribute.Property.QName,
-                attribute.Value.InnerText,
-                SR.Format(ValidationResources.Sch_PatternConstraintFailed, pattern)),
+                text,
+                SR.Format(ValidationResources.Sch_PatternConstraintFailed, string.Concat("^", pattern, "$"))),
         };
     }
 }

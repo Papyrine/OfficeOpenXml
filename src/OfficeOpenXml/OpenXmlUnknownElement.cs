@@ -106,6 +106,18 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
         }
     }
 
+    internal override void CollectInnerText(ref TextCollector text)
+    {
+        if (HasChildren)
+        {
+            base.CollectInnerText(ref text);
+        }
+        else
+        {
+            text.Add(this.text);
+        }
+    }
+
     /// <summary>
     /// Gets the text of the unknown element, only if the unknown element
     /// has only one child that is a text node.

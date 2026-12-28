@@ -190,6 +190,55 @@ public class AllocationTests
     }
 
     [Test]
+    public async Task InnerTextIsNotCopiedForEachLevel()
+    {
+        // Children without text, such as the properties, don't count
+        var text = new Text("some text");
+        var run = new Run(new RunProperties(new Bold(), new Italic()), text);
+
+        await Assert.That(run.InnerText).IsSameReferenceAs(text.Text);
+        await Assert.That(Allocated(() => _ = run.InnerText)).IsEqualTo(0);
+
+        // Each level used to copy the text of the one below it, so ten more levels took ten times as much
+        var row = new TableRow(CellWithRuns(), CellWithRuns());
+        var nested = new TableRow(CellWithRuns(), CellWithRuns());
+
+        for (var i = 0; i < 10; i++)
+        {
+            nested = new(new TableRowProperties(), new TableCell(new TableCellProperties(), new Table(new TableProperties(), nested)));
+        }
+
+        await Assert.That(nested.InnerText).IsEqualTo("one two one two ");
+        await Assert.That(Allocated(() => _ = nested.InnerText)).IsEqualTo(Allocated(() => _ = row.InnerText));
+
+        static TableCell CellWithRuns() => new(new Paragraph(new Run(new Text("one ")), new Run(new Text("two "))));
+    }
+
+    [Test]
+    public async Task LimitsAreOnlyFormattedForAnError()
+    {
+        // Every styled cell has a value with limits, and two strings were made for each of them
+        var column = new Spreadsheet.Column
+        {
+            Min = 1,
+            Max = 1,
+        };
+        var constraints = column.Metadata.Constraints.OfType<AttributeValueRangeConstraint>().ToArray();
+        var context = new ValidationContext(new OpenXmlNamespaceResolver());
+        context.Stack.Push(element: column);
+
+        await Assert.That(constraints).IsNotEmpty();
+        await Assert.That(Allocated(() =>
+        {
+            foreach (var constraint in constraints)
+            {
+                constraint.Validate(context);
+            }
+        })).IsEqualTo(0);
+        await Assert.That(context.Errors).IsEmpty();
+    }
+
+    [Test]
     public async Task AttributesThatExcludeEachOtherAreOnlyNamedForAnError()
     {
         // A tab colour can have one of four attributes. Their names were put together each time one was validated,

@@ -66,21 +66,37 @@ public readonly struct BlockContainerView
     {
         get
         {
-            var blocks = new List<string>();
-            foreach (var child in container.ChildElements)
+            var text = new TextCollector();
+            CollectText(ref text);
+            return text.ToString();
+        }
+    }
+
+    internal void CollectText(ref TextCollector text)
+    {
+        var isFirst = true;
+        foreach (var child in container.ChildElements)
+        {
+            if (child is not (W.Paragraph or W.Table))
             {
-                switch (child)
-                {
-                    case W.Paragraph paragraph:
-                        blocks.Add(new ParagraphView(paragraph).Text);
-                        break;
-                    case W.Table table:
-                        blocks.Add(new TableView(table).Text);
-                        break;
-                }
+                continue;
             }
 
-            return string.Join('\n', blocks);
+            if (!isFirst)
+            {
+                text.Add("\n");
+            }
+
+            isFirst = false;
+
+            if (child is W.Paragraph paragraph)
+            {
+                new ParagraphView(paragraph).CollectText(ref text);
+            }
+            else
+            {
+                new TableView((W.Table) child).CollectText(ref text);
+            }
         }
     }
 

@@ -19,42 +19,46 @@ public readonly struct RunView
     {
         get
         {
-            var builder = new StringBuilder();
-            foreach (var child in element.ChildElements)
-            {
-                switch (child)
-                {
-                    case W.Text text:
-                        builder.Append(text.Text);
-                        break;
-                    case W.TabChar:
-                        builder.Append('\t');
-                        break;
-                    case W.Break:
-                        builder.Append('\n');
-                        break;
-                    case W.CarriageReturn:
-                        builder.Append('\n');
-                        break;
-                    case W.PositionalTab:
-                        builder.Append('\t');
-                        break;
-                    // A non-breaking hyphen and a soft hyphen are characters Word stores as
-                    // elements rather than as text, so a reader that only looks at w:t drops them
-                    // and silently joins the words either side.
-                    case W.NoBreakHyphen:
-                        builder.Append('\u2011');
-                        break;
-                    case W.SoftHyphen:
-                        builder.Append('\u00AD');
-                        break;
-                    case W.SymbolChar symbol:
-                        builder.Append(SymbolText(symbol));
-                        break;
-                }
-            }
+            var text = new TextCollector();
+            CollectText(ref text);
+            return text.ToString();
+        }
+    }
 
-            return builder.ToString();
+    internal void CollectText(ref TextCollector text)
+    {
+        foreach (var child in element.ChildElements)
+        {
+            switch (child)
+            {
+                case W.Text content:
+                    text.Add(content.Text);
+                    break;
+                case W.TabChar:
+                    text.Add("\t");
+                    break;
+                case W.Break:
+                    text.Add("\n");
+                    break;
+                case W.CarriageReturn:
+                    text.Add("\n");
+                    break;
+                case W.PositionalTab:
+                    text.Add("\t");
+                    break;
+                // A non-breaking hyphen and a soft hyphen are characters Word stores as
+                // elements rather than as text, so a reader that only looks at w:t drops them
+                // and silently joins the words either side.
+                case W.NoBreakHyphen:
+                    text.Add("\u2011");
+                    break;
+                case W.SoftHyphen:
+                    text.Add("\u00AD");
+                    break;
+                case W.SymbolChar symbol:
+                    text.Add(SymbolText(symbol));
+                    break;
+            }
         }
     }
 

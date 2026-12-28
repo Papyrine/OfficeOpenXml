@@ -456,6 +456,26 @@ public class ElementTreeTests
         await Assert.That(run.LookupPrefix("urn:x")).IsNull();
     }
 
+    [Test]
+    public async Task InnerTextIsThatOfEveryDescendant()
+    {
+        // Text next to elements isn't part of it, except in an element that the library doesn't know
+        var paragraph = new Paragraph(
+            """
+            <w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:o="urn:other">
+              <w:pPr><w:keepNext/></w:pPr>
+              <w:r><w:rPr><w:b/></w:rPr><w:t>a</w:t><w:tab/><w:t>b</w:t></w:r>
+              <o:text>c</o:text>
+              <o:nested><o:text>d</o:text><o:empty/><o:text>e</o:text></o:nested>
+              <w:hyperlink><w:r><w:t>f</w:t></w:r></w:hyperlink>
+            </w:p>
+            """);
+
+        await Assert.That(paragraph.InnerText).IsEqualTo("abcdef");
+        await Assert.That(paragraph.CloneNode(true).InnerText).IsEqualTo("abcdef");
+        await Assert.That(new Paragraph(new Run(), new Run(new Text(""))).InnerText).IsEqualTo("");
+    }
+
     static Paragraph Create(params string[] names) =>
         new(names.Select(_ => new Run
         {

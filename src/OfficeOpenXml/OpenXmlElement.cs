@@ -397,6 +397,12 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     }
 
     /// <summary>
+    /// Adds <see cref="InnerText"/> to that of a parent. An element with children adds the text of each, so that the
+    /// text isn't copied once for every level between it and the element that was asked for its text.
+    /// </summary>
+    internal virtual void CollectInnerText(ref TextCollector text) => text.Add(InnerText);
+
+    /// <summary>
     /// Gets or sets the markup that represents only the child elements of the current element.
     /// </summary>
     public virtual string InnerXml

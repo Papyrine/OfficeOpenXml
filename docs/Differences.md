@@ -80,6 +80,9 @@ These are changed in the API that both have:
 - **`RemoveAllChildren<T>` and `PreviousSibling<T>`** go through the children once or twice. An element only knows the one after it, so both used to start again from the first child for each step back, and took four times as long for twice as many children. Removing 4,000 runs from a paragraph with 8,000 children took 0.04 ms, where it was 14.4 ms before and 19.0 ms with upstream's package. Finding that none of the 999 children before one has the type took 4.2 µs, where it was 564 µs before and 704 µs with upstream's package. When the child just before it has the type, it takes as long as before. None of these allocate anything. `RemoveAllChildren<T>` no longer calls `RemoveChild` for each child, which only matters to a class that overrides it. Commit: [`3931ee4b`](https://github.com/Papyrine/OfficeOpenXml/commit/3931ee4ba83b28b90576eb4f2c35fedf018a6aba).
 - **`Descendants` and `Descendants<T>`** share one iterator, which checks the type itself. `Descendants<T>` used to go through the iterator of `Descendants`. Finding the texts among 100,000 elements took 1.4 ms, where it was 2.2 ms before and 2.1 ms with upstream's package. For a paragraph with one run and its text it took 47 ns and allocated 144 bytes, where it was 76 ns and 192 bytes before, and 70 ns and 192 bytes with upstream's package. Commit: [`3931ee4b`](https://github.com/Papyrine/OfficeOpenXml/commit/3931ee4ba83b28b90576eb4f2c35fedf018a6aba).
 - **Validating references to another part**, such as from the style of a cell to the formats in the styles part, looks for that part once. It used to split the path to the part and go through the parts of the workbook again for every styled cell. Validating 20,000 styled cells in 50 sheets took 81 ms and allocated 35 MB, where it was 110 ms and 53 MB before, and 135 ms and 80 MB with upstream's package. In one sheet they took 100 ms and 34 MB, where it was 107 ms and 52 MB before, and 138 ms and 78 MB with upstream's package. The times in this entry and the two above it are from a stopwatch, the averages over three processes. Commit: [`3931ee4b`](https://github.com/Papyrine/OfficeOpenXml/commit/3931ee4ba83b28b90576eb4f2c35fedf018a6aba).
+- **The patterns that text has to match**, such as that of a GUID, are checked by code instead of regular expressions. There are 26 of them. Only validation uses them, but reading a document created some of them too. For the first document in a process, a Word document, they took 4.3 ms when it was only read, and 15.1 ms when it was read and validated. Now they take nothing and 1.3 ms. For a workbook it was 3.2 ms and 13.2 ms, and is nothing and 1.0 ms. Upstream has the same regular expressions and creates them at the same time. The times are from a stopwatch around the patterns, the medians of seven processes. Every pattern accepts what it did before. The code is in `SchemaPattern`.
+- **Numbers with limits**, such as the style of a cell, are compared with the limits before those are put into text, which only an error needs. Validating 20,000 styled cells in one sheet allocated 20.4 MB, where it was 21.7 MB before and 63.0 MB with upstream's package. The fix is in `AttributeValueRangeConstraint`.
+- **`InnerText` of an element with several levels below it** puts the text together once. Each level used to copy the text of the levels below it, and to create a `StringBuilder` even if only one of its children had text, or none. For the body of a Word document with 10,953 characters it took 90 µs and allocated 54 KB, where it was 129 µs and 499 KB before, and 137 µs and 662 KB with upstream's package. For a run with properties and one text it allocates nothing. `InnerText` no longer calls the `InnerText` of descendants that have children, which only matters to a class that derives from `OpenXmlCompositeElement` and overrides it.
 - **The source generator** reads its data files with less copying, and looks up and parses each validation rule once. This only makes building this repository faster, not apps that use the package. Commit: [`302ae0aa`](https://github.com/Papyrine/OfficeOpenXml/commit/302ae0aa0be369c852425c5cfa88b7adcc4164f3).
 
 To notice changes, string and list attribute values are 8 bytes larger in memory. The other values are the same size.
@@ -197,18 +200,18 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **8,018** | **8,068** |
+| **This fork: OfficeOpenXml** | **8,026** | **8,076** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 8,815 KB on net472 and 8,867 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 8,825 KB on net472 and 8,876 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 8,838 KB on net472 and 8,759 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 8,845 KB on net472 and 8,766 KB on net10.0.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 331 KB on net472 and 173 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 323 KB on net472 and 165 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ### Documentation files
 
@@ -216,7 +219,7 @@ Each assembly comes with an XML file of its documentation comments, which editor
 
 | Documentation file | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml.xml** | **7,041** | **7,088** |
+| **This fork: OfficeOpenXml.xml** | **7,045** | **7,091** |
 | Upstream: all four | 20,013 | 19,990 |
 | DocumentFormat.OpenXml.xml | 13,977 | 13,977 |
 | DocumentFormat.OpenXml.Framework.xml | 536 | 534 |
