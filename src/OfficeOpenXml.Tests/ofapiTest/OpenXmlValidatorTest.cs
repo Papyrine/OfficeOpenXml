@@ -3,10 +3,16 @@
 
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Wordprocessing;
-using static OfficeOpenXml.Tests.TestAssets;
+using Bibliography = OfficeOpenXml.Bibliography;
+using Drawing = OfficeOpenXml.Drawing;
+using Math = OfficeOpenXml.Math;
+using Office = OfficeOpenXml.Office;
+using Presentation = OfficeOpenXml.Presentation;
 using Sources = OfficeOpenXml.Bibliography.Sources;
-
-namespace OfficeOpenXml.Tests;
+using Spreadsheet = OfficeOpenXml.Spreadsheet;
+using VariantTypes = OfficeOpenXml.VariantTypes;
+using Vml = OfficeOpenXml.Vml;
+using Wordprocessing = OfficeOpenXml.Wordprocessing;
 
 public class OpenXmlValidatorTest
 {

@@ -4,8 +4,6 @@
 #if NET
 using ObjectLayoutInspector;
 
-namespace OfficeOpenXml.Framework.Tests;
-
 public class ObjectSizeTests
 {
     [Arguments(typeof(TestOpenXmlElement), 40, 56, 0, 5)]

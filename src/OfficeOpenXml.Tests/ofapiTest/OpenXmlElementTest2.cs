@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 public class OpenXmlElementTest2
 {
     /// <summary>

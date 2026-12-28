@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Vml;
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// This is a test class for AnyParticleValidatorTest and is intended
 /// to contain all AnyParticleValidatorTest Unit Tests

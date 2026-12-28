@@ -5,15 +5,13 @@ using OfficeOpenXml.Spreadsheet;
 using X15 = OfficeOpenXml.Office2013.Excel;
 using X15ac = OfficeOpenXml.Office2013.ExcelAc;
 
-namespace OfficeOpenXml.Tests.WorkBookPr;
-
-public class TestEntities
+public class WorkBookPrTestEntities
 {
     string? WorkbookPrExtUri { get; }
 
     string? AbsolutePathUri { get; }
 
-    public TestEntities(Stream stream)
+    public WorkBookPrTestEntities(Stream stream)
     {
         using var package = SpreadsheetDocument.Open(stream, false, new()
         {

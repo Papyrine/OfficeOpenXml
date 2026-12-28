@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Features;
-
 public class RandomParagraphIdGeneratorTests
 {
     static async Task<int> CreateTestDocument(Stream stream, int count)

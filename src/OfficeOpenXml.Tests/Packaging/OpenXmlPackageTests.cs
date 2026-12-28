@@ -3,11 +3,8 @@
 
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Wordprocessing;
-using static OfficeOpenXml.Tests.TestAssets;
 using Run = OfficeOpenXml.Wordprocessing.Run;
 using Text = OfficeOpenXml.Wordprocessing.Text;
-
-namespace OfficeOpenXml.Packaging.Tests;
 
 public class OpenXmlPackageTests
 {

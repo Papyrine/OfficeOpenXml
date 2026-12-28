@@ -1,7 +1,5 @@
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests.Validation;
-
 /// <summary>
 /// Validates files whose parts are put together in ways the library itself wouldn't allow.
 /// </summary>

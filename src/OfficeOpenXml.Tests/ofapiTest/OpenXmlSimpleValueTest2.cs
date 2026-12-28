@@ -2,13 +2,12 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using OfficeOpenXml.Wordprocessing;
+using Vml = OfficeOpenXml.Vml;
 
 #pragma warning disable CS8981
 using M = OfficeOpenXml.Math;
 using xvml = OfficeOpenXml.Vml.Spreadsheet;
 #pragma warning restore CS8981
-
-namespace OfficeOpenXml.Tests;
 
 /// <summary>
 /// This is a test class for BooleanValueTest and is intended

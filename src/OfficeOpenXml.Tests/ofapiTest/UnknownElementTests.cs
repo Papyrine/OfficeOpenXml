@@ -3,8 +3,6 @@
 
 using NSubstitute;
 
-namespace OfficeOpenXml.Tests;
-
 public class UnknownElementTests
 {
     /// <summary>

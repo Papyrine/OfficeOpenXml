@@ -1,5 +1,3 @@
-namespace OfficeOpenXml.Tests.Validation.Schema;
-
 /// <summary>
 /// Validates attribute values against each kind of rule that a string can have.
 /// </summary>

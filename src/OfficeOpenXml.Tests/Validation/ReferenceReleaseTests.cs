@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests.Validation;
-
 /// <summary>
 /// The OpenXmlValidator caches some items, and at one point cached the documents themselves which we do not want them to do
 /// </summary>

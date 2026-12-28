@@ -3,8 +3,6 @@
 
 using NSubstitute;
 
-namespace OfficeOpenXml.Tests;
-
 public class XmlConvertingReaderTests
 {
     const string translationalNamespaceExample1 = "http://purl.oclc.org/ooxml/descriptions/base";

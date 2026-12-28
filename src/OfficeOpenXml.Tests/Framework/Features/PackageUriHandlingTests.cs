@@ -3,8 +3,6 @@
 
 using NSubstitute;
 
-namespace OfficeOpenXml.Framework.Tests.Features;
-
 public class PackageUriHandlingTests
 {
     [Arguments((int)PackageCapabilities.MalformedUri, false)]

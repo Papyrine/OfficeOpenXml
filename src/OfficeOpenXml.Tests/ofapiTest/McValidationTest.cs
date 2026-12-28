@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// Summary description for McValidationTest
 /// </summary>

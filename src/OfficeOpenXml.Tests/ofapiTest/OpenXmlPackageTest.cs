@@ -2,7 +2,6 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using OfficeOpenXml.Wordprocessing;
-using static OfficeOpenXml.Tests.TestAssets;
 
 #pragma warning disable CS8981
 using a = OfficeOpenXml.Drawing;
@@ -11,8 +10,6 @@ using w = OfficeOpenXml.Wordprocessing;
 using wp = OfficeOpenXml.Drawing.Wordprocessing;
 using x = OfficeOpenXml.Spreadsheet;
 #pragma warning restore CS8981
-
-namespace OfficeOpenXml.Tests;
 
 /// <summary>
 /// Summary description for OpenXmlPackageTest

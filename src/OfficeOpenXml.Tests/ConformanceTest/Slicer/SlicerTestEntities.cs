@@ -5,9 +5,7 @@ using OfficeOpenXml.Spreadsheet;
 using X14 = OfficeOpenXml.Office2010.Excel;
 using X15 = OfficeOpenXml.Office2013.Excel;
 
-namespace OfficeOpenXml.Tests.Slicer;
-
-public class TestEntities
+public class SlicerTestEntities
 {
     // Slicer names
     const string slicer1 = "Slicer_1";

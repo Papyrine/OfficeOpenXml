@@ -2,10 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using OfficeOpenXml.Spreadsheet;
-using static OfficeOpenXml.Tests.TestAssets;
 using X14 = OfficeOpenXml.Office2010.Excel;
-
-namespace OfficeOpenXml.Tests;
 
 /// <summary>
 /// CT_Filters is a sequence of filter [0..*] followed by dateGroupItem [0..*] (ISO/IEC 29500-1 18.3.2.8).

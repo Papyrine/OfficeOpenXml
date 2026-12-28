@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 public class OpenXmlElementFunctionalExtensionsTests
 {
     const string namespaceUriW14 = "http://schemas.microsoft.com/office/word/2010/wordml";

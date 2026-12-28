@@ -3,10 +3,8 @@
 
 using NSubstitute;
 using OfficeOpenXml.Wordprocessing;
-using static OfficeOpenXml.Tests.TestAssets;
+using Spreadsheet = OfficeOpenXml.Spreadsheet;
 using Text = OfficeOpenXml.Wordprocessing.Text;
-
-namespace OfficeOpenXml.Tests;
 
 public class SaveAndCloneTests
 {

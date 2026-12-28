@@ -1,10 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using static OfficeOpenXml.Tests.TestAssets;
-
-namespace OfficeOpenXml.Tests.WorkBookPr;
-
 public class WorkBookPrTest
 {
     [Test]
@@ -12,10 +8,10 @@ public class WorkBookPrTest
     {
         using var stream = GetStream(Generated.WorkbookPr, true);
 
-        _ = new TestEntities(stream);
+        _ = new WorkBookPrTestEntities(stream);
 
-        await TestEntities.EditElements(stream);
-        await TestEntities.VerifyElements(stream);
+        await WorkBookPrTestEntities.EditElements(stream);
+        await WorkBookPrTestEntities.VerifyElements(stream);
     }
 
     [Test]
@@ -23,12 +19,12 @@ public class WorkBookPrTest
     {
         using var stream = GetStream(Generated.WorkbookPr, true);
 
-        var testEntities = new TestEntities(stream);
+        var testEntities = new WorkBookPrTestEntities(stream);
 
         testEntities.DeleteElements(stream);
         await testEntities.VerifyDeleteElements(stream);
 
         testEntities.AddElement(stream);
-        await TestEntities.VerifyAddElements(stream);
+        await WorkBookPrTestEntities.VerifyAddElements(stream);
     }
 }

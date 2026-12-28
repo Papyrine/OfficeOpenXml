@@ -1,10 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using static OfficeOpenXml.Tests.TestAssets;
-
-namespace OfficeOpenXml.Tests.CommentEx;
-
 public class CommentExTest
 {
     /// <summary>
@@ -29,8 +25,8 @@ public class CommentExTest
     {
         using var stream = GetStream(Generated.CommentEx, true);
 
-        TestEntities.EditElements(stream);
-        await TestEntities.VerifyElements(stream);
+        CommentExTestEntities.EditElements(stream);
+        await CommentExTestEntities.VerifyElements(stream);
     }
 
     /// <summary>
@@ -41,7 +37,7 @@ public class CommentExTest
     {
         using var stream = GetStream(Generated.CommentEx, true);
 
-        TestEntities.DeleteElements(stream);
-        await TestEntities.VerifyDeletedElements(stream);
+        CommentExTestEntities.DeleteElements(stream);
+        await CommentExTestEntities.VerifyDeletedElements(stream);
     }
 }

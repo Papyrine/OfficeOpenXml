@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// This is a test class for GroupParticleValidatorTest and is intended
 /// to contain all GroupParticleValidatorTest Unit Tests

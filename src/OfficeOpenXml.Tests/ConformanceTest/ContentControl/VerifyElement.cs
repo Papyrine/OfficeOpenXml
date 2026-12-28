@@ -2,10 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using OfficeOpenXml.Wordprocessing;
-using ConstStr = OfficeOpenXml.Tests.ContentControl.ConstantStrings;
 using W15 = OfficeOpenXml.Office2013.Word;
-
-namespace OfficeOpenXml.Tests.ContentControl;
 
 /// <summary>
 /// To check whether a document has been changed correctly
@@ -28,27 +25,27 @@ public static class VerifyElement
             switch (tag.Val!.Value)
             {
                 // Tag is "Test1.1.1"
-                case ConstStr.TestTagStrings.TagContent01:
+                case TestTagStrings.TagContent01:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    elementNum = sdtBlock.SdtContentBlock!.Descendants<RunStyle>().Count(_ => _.Val == ConstStr.RunStyleValues.Placeholder);
+                    elementNum = sdtBlock.SdtContentBlock!.Descendants<RunStyle>().Count(_ => _.Val == RunStyleValues.Placeholder);
 
                     await Assert.That(elementNum).IsEqualTo(0);
-                    await Assert.That(sdtBlock.SdtContentBlock.InnerText).IsEqualTo(ConstStr.TestStrings.ContentControlString2);
+                    await Assert.That(sdtBlock.SdtContentBlock.InnerText).IsEqualTo(TestStrings.ContentControlString2);
                     break;
 
                 // Tag is "Test1.1.2"
-                case ConstStr.TestTagStrings.TagContent02:
+                case TestTagStrings.TagContent02:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    elementNum = sdtBlock.SdtContentBlock!.Descendants<RunStyle>().Count(_ => _.Val == ConstStr.RunStyleValues.Placeholder);
+                    elementNum = sdtBlock.SdtContentBlock!.Descendants<RunStyle>().Count(_ => _.Val == RunStyleValues.Placeholder);
 
                     await Assert.That(elementNum).IsNotEqualTo(0);
-                    await Assert.That(sdtBlock.SdtContentBlock.InnerText).IsEqualTo(ConstStr.TestStrings.ContentControlString1);
+                    await Assert.That(sdtBlock.SdtContentBlock.InnerText).IsEqualTo(TestStrings.ContentControlString1);
                     break;
 
                 // Tag is "Test1.2.1"
-                case ConstStr.TestTagStrings.TagContent03:
+                case TestTagStrings.TagContent03:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
                     appearance = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().FirstOrDefault();
@@ -59,7 +56,7 @@ public static class VerifyElement
                     break;
 
                 // Tag is "Test1.2.2"
-                case ConstStr.TestTagStrings.TagContent04:
+                case TestTagStrings.TagContent04:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
                     appearance = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().FirstOrDefault();
@@ -70,7 +67,7 @@ public static class VerifyElement
                     break;
 
                 // Tag is "Test1.2.3"
-                case ConstStr.TestTagStrings.TagContent05:
+                case TestTagStrings.TagContent05:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
                     appearance = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().FirstOrDefault();
@@ -83,17 +80,17 @@ public static class VerifyElement
                     break;
 
                 // Tag is "Test1.3.1"
-                case ConstStr.TestTagStrings.TagContent06:
+                case TestTagStrings.TagContent06:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
                     var color = sdtBlock.SdtProperties!.Descendants<W15.Color>().FirstOrDefault();
 
                     await Assert.That(color).IsNotNull();
-                    await Assert.That(color.Val!.Value).IsEqualTo(ConstStr.TestColorValues.TestColor);
+                    await Assert.That(color.Val!.Value).IsEqualTo(TestColorValues.TestColor);
                     break;
 
                 // Tag is "Test1.3.2"
-                case ConstStr.TestTagStrings.TagContent07:
+                case TestTagStrings.TagContent07:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
                     elementNum = sdtBlock.SdtProperties!.Descendants<W15.Color>().Count();
@@ -102,7 +99,7 @@ public static class VerifyElement
                     break;
 
                 // Tag is "Test1.4.1"
-                case ConstStr.TestTagStrings.TagContent08:
+                case TestTagStrings.TagContent08:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
                     elementNum = sdtBlock.SdtProperties!.Descendants<W15.SdtRepeatedSection>().Count();
@@ -111,7 +108,7 @@ public static class VerifyElement
                     break;
 
                 // Tag is "Test1.4.2"
-                case ConstStr.TestTagStrings.TagContent09:
+                case TestTagStrings.TagContent09:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
                     elementNum = sdtBlock.SdtContentBlock!.Descendants<SdtBlock>().First().SdtProperties!.Descendants<W15.SdtRepeatedSectionItem>().Count();
@@ -120,7 +117,7 @@ public static class VerifyElement
                     break;
 
                 // Tag is "Test1.4.3"
-                case ConstStr.TestTagStrings.TagContent10:
+                case TestTagStrings.TagContent10:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
                     var sdtRepeatedSection = sdtBlock.SdtProperties!.Descendants<W15.SdtRepeatedSection>().First();
@@ -129,7 +126,7 @@ public static class VerifyElement
                     break;
 
                 // Tag is "Test1.4.4"
-                case ConstStr.TestTagStrings.TagContent11:
+                case TestTagStrings.TagContent11:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
                     var sectionTitle = sdtBlock.Descendants<W15.SectionTitle>().FirstOrDefault();
 
@@ -138,31 +135,31 @@ public static class VerifyElement
                     break;
 
                 // Tag is "Test1.5.1_1"
-                case ConstStr.TestTagStrings.TagContent12:
+                case TestTagStrings.TagContent12:
                     sdtCell = tag.Ancestors<SdtCell>().First();
 
-                    await Assert.That(sdtCell.InnerText).IsEqualTo(ConstStr.TestStrings.ContentControlCellString1);
+                    await Assert.That(sdtCell.InnerText).IsEqualTo(TestStrings.ContentControlCellString1);
                     break;
 
                 // Tag is "Test1.5.1_2"
-                case ConstStr.TestTagStrings.TagContent13:
+                case TestTagStrings.TagContent13:
                     sdtCell = tag.Ancestors<SdtCell>().First();
 
-                    await Assert.That(sdtCell.InnerText).IsEqualTo(ConstStr.TestStrings.ContentControlCellString2);
+                    await Assert.That(sdtCell.InnerText).IsEqualTo(TestStrings.ContentControlCellString2);
                     break;
 
                 // Tag is "Test1.5.1_3"
-                case ConstStr.TestTagStrings.TagContent14:
+                case TestTagStrings.TagContent14:
                     sdtCell = tag.Ancestors<SdtCell>().First();
 
-                    await Assert.That(sdtCell.InnerText).IsEqualTo(ConstStr.TestStrings.ContentControlCellString3);
+                    await Assert.That(sdtCell.InnerText).IsEqualTo(TestStrings.ContentControlCellString3);
                     break;
 
                 // Tag is "Test1.5.1_4"
-                case ConstStr.TestTagStrings.TagContent15:
+                case TestTagStrings.TagContent15:
                     sdtCell = tag.Ancestors<SdtCell>().First();
 
-                    await Assert.That(sdtCell.InnerText).IsEqualTo(ConstStr.TestStrings.ContentControlCellString4);
+                    await Assert.That(sdtCell.InnerText).IsEqualTo(TestStrings.ContentControlCellString4);
                     break;
 
                 default:

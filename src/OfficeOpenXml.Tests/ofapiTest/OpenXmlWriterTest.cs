@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// This is a test class for OpenXmlPartWriterTest and is intended
 /// to contain all OpenXmlPartWriterTest Unit Tests

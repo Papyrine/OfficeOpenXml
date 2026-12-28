@@ -2,8 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using OfficeOpenXml.Wordprocessing;
-
-namespace OfficeOpenXml.Tests;
+using Spreadsheet = OfficeOpenXml.Spreadsheet;
 
 public class OpenXmlElementEqualityTest
 {

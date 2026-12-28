@@ -1,5 +1,4 @@
 using TUnit.Core.Enums;
-using static OfficeOpenXml.Tests.TestAssets;
 
 namespace Samples;
 

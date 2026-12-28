@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests;
-
 public static class EnumerableExtensions
 {
     /// <summary>Pick the second element from source collection.  If only one, then return the first.</summary>

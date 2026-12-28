@@ -1,7 +1,4 @@
 ﻿using OfficeOpenXml.Spreadsheet;
-using static OfficeOpenXml.Tests.TestAssets;
-
-namespace OfficeOpenXml.Tests;
 
 // System.IO.Packaging can't read a link whose target isn't a URI, so on .NET the target is replaced by a made-up
 // address while the document is open. Whatever is written has to have the target itself.

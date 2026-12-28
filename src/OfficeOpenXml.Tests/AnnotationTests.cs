@@ -1,7 +1,5 @@
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// Annotations are objects of any type attached to elements and parts. One is stored as it is, several in an array.
 /// </summary>

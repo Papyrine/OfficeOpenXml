@@ -1,7 +1,5 @@
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests.Validation.Schema;
-
 /// <summary>
 /// Matches children against each kind of schema wildcard, <c>xsd:any</c>.
 /// </summary>

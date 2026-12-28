@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
 {
     public static IEnumerable<string> GetPowerPointDocuments()

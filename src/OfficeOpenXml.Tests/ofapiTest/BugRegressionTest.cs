@@ -3,9 +3,11 @@
 
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Wordprocessing;
-using static OfficeOpenXml.Tests.TestAssets;
-
-namespace OfficeOpenXml.Tests;
+using Drawing = OfficeOpenXml.Drawing;
+using ExtendedProperties = OfficeOpenXml.ExtendedProperties;
+using Office2010 = OfficeOpenXml.Office2010;
+using Spreadsheet = OfficeOpenXml.Spreadsheet;
+using Wordprocessing = OfficeOpenXml.Wordprocessing;
 
 public class BugRegressionTest : OpenXmlDomTestBase
 {

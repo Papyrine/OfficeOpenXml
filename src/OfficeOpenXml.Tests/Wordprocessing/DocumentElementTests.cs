@@ -1,9 +1,9 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Wordprocessing;
+using OfficeOpenXml.Wordprocessing;
 
-public class DocumentTests
+public class DocumentElementTests
 {
     [Arguments("conformance", "strict", true)]
     [Arguments("conformance", "anything", false)]

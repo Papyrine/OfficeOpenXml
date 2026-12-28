@@ -1,11 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using static OfficeOpenXml.Tests.TestAssets;
 using D = OfficeOpenXml.Drawing;
 using P = OfficeOpenXml.Presentation;
-
-namespace OfficeOpenXml.Tests;
 
 public class PptxTests01
 {

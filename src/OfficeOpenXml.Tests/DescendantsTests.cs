@@ -1,7 +1,5 @@
 using W = OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// The order that <see cref="OpenXmlElement.Descendants()"/> gives elements in, and what it gives when the caller changes
 /// them on the way, as with <c>foreach (var run in body.Descendants&lt;Run&gt;()) run.Remove()</c>.

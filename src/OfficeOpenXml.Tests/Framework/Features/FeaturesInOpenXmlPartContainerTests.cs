@@ -4,8 +4,6 @@
 using NSubstitute;
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Features.Tests;
-
 public class FeaturesInOpenXmlPartContainerTests
 {
     const string relationshipType = "relationshipType";

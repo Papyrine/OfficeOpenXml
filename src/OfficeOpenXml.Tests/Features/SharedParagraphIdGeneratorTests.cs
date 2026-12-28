@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Features;
-
 public class SharedParagraphIdGeneratorTests
 {
     [Test]

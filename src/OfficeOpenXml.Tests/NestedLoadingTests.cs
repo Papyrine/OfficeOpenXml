@@ -1,7 +1,5 @@
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// Elements that are read get the context of their part passed down, and don't each look for it from where they are in
 /// the tree. These read elements that are nested deeply, with everything that uses the context.

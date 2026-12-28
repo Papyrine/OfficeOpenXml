@@ -1,13 +1,11 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using static OfficeOpenXml.Tests.TestAssets;
-
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// Summary description for MarkupCompatibilityTest
 /// </summary>
+using Wordprocessing = OfficeOpenXml.Wordprocessing;
+
 public class MarkupCompatibilityTest : OpenXmlDomTestBase
 {
     #region Private Fields

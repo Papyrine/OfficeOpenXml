@@ -55,6 +55,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scena
 - Tests are TUnit on Microsoft.Testing.Platform, so narrow with `--treenode-filter "/assembly/namespace/class/method"`, not VSTest's `--filter`.
 - TUnit assertions only run when awaited. In callbacks that can't be async, such as event handlers, use `SyncAssert`.
 - TUnit runs all tests in parallel. Mark tests that change shared state with `[NotInParallel]`.
+- Tests aren't in a namespace, so each class needs its own name. The exceptions are `Samples`, which the AOT project and the filter in `docs/Samples.md` use, and `Snippets`. A name such as `Spreadsheet.Cell` needs `using Spreadsheet = OfficeOpenXml.Spreadsheet;`.
 - Snapshot tests use [Verify](https://github.com/VerifyTests/Verify). When a change to the output is intended, review the `*.received.*` files and rename them over the `*.verified.*` ones. Both frameworks normally share one verified file, so drop the `.DotNet11_0` or `.Net4_7` part of the received name.
 - `IsEqualTo` on a collection compares references. To compare the contents, use `IsEquivalentTo(expected, CollectionOrdering.Matching)`. Without the second argument, the order is ignored.
 - Tests write two files in the library, and fail when they were out of date: `buildTransitive/OfficeOpenXml.props` (`AliasPropsTests`) and `Word/SchemaOrder.Table.cs` (`SchemaOrderTests`). Commit the changed file and run the tests again.

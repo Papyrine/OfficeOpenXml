@@ -3,8 +3,6 @@
 
 using NSubstitute;
 
-namespace OfficeOpenXml.Framework.Tests;
-
 public class OpenXmlPartTests
 {
     [Test]

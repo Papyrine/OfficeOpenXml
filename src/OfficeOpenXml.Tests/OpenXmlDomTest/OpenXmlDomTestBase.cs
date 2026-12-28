@@ -3,8 +3,8 @@
 
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Wordprocessing;
-
-namespace OfficeOpenXml.Tests;
+using Presentation = OfficeOpenXml.Presentation;
+using Wordprocessing = OfficeOpenXml.Wordprocessing;
 
 /// <summary>
 /// The OpenXmlDom test framework. It contains help methods for testing OpenXmlDom Classes

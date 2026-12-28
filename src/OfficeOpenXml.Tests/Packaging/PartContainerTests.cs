@@ -1,7 +1,5 @@
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Packaging.Tests;
-
 /// <summary>
 /// Adding, finding and removing parts, relationships and media.
 /// </summary>

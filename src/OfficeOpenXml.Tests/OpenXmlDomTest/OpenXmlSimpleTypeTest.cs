@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 // OpenXmlSimpleType
 //   OfficeOpenXml.EnumValue<T>
 //   OfficeOpenXml.ListValue<T>

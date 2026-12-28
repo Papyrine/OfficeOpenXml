@@ -3,8 +3,6 @@
 
 #pragma warning disable CA1812
 
-namespace OfficeOpenXml.Framework.Tests;
-
 public class PropertyBuilderTests
 {
     [Test]

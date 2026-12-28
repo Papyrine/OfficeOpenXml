@@ -4,8 +4,6 @@
 using OfficeOpenXml.ExtendedProperties;
 using OfficeOpenXml.Vml.Office;
 
-namespace OfficeOpenXml.Tests;
-
 public class AllParticleValidatorTest
 {
     const FileFormatVersions version = FileFormatVersions.Office2007;

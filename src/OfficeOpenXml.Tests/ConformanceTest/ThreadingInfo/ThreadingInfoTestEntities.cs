@@ -4,9 +4,7 @@
 using OfficeOpenXml.Presentation;
 using P15 = OfficeOpenXml.Office2013.PowerPoint;
 
-namespace OfficeOpenXml.Tests.ThreadingInfo;
-
-public class TestEntities
+public class ThreadingInfoTestEntities
 {
     #region Setting values
     readonly int timeZoneBiasValue = 60;
@@ -24,7 +22,7 @@ public class TestEntities
     /// Constructor
     /// Get URI attribute value of CommentExtension
     /// </summary>
-    public TestEntities(Stream stream)
+    public ThreadingInfoTestEntities(Stream stream)
     {
         using var package = PresentationDocument.Open(stream, false);
         // Get Extension Uri value

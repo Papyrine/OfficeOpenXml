@@ -1,8 +1,6 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-namespace OfficeOpenXml.Tests.SimpleTypes;
-
 /// <summary>
 /// <c>HasValue</c> and validation read numbers without exceptions. They have to accept exactly what the
 /// <see cref="XmlConvert"/> method behind <c>Value</c> accepts.

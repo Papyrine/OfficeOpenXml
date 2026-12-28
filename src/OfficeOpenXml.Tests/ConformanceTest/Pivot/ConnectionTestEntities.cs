@@ -4,8 +4,6 @@
 using OfficeOpenXml.Spreadsheet;
 using X15 = OfficeOpenXml.Office2013.Excel;
 
-namespace OfficeOpenXml.Tests.Pivot;
-
 public class ConnectionTestEntities
 {
     string? ConnectionString { get; }

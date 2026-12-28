@@ -3,8 +3,6 @@
 
 using OfficeOpenXml.Wordprocessing;
 
-namespace OfficeOpenXml.Tests;
-
 /// <summary>
 /// This is a test class for OpenXmlReaderTest and is intended
 /// to contain all OpenXmlReaderTest Unit Tests
