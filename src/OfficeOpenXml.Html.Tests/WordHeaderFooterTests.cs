@@ -22,6 +22,19 @@ public class WordHeaderFooterTests
     }
 
     [Test]
+    public async Task SeveralBlocksStayInOrderAheadOfTheSectionProperties()
+    {
+        var body = new Body(new Paragraph(new WRun(new WText("0"))), new SectionProperties());
+
+        WordHtmlConverter.AppendHtml(body, "<p>1</p><p>2</p><p>3</p>");
+        WordHtmlConverter.AppendHtml(body, "");
+        WordHtmlConverter.AppendHtml(body, "<p>4</p><p>5</p>");
+
+        await Assert.That(body.LastChild).IsTypeOf<SectionProperties>();
+        await Assert.That(string.Concat(body.Elements<Paragraph>().Select(_ => _.InnerText))).IsEqualTo("012345");
+    }
+
+    [Test]
     public Task SimpleHeader()
     {
         using var stream = new MemoryStream();

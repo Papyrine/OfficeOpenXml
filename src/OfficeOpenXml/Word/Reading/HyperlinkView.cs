@@ -60,12 +60,12 @@ public readonly struct HyperlinkView
                 return null;
             }
 
-            foreach (var relationship in part.HyperlinkRelationships)
+            // By id, because going through the links of the part took longer for each one the more
+            // there were.
+            if (part.TryGetReferenceRelationship(id, out var relationship) &&
+                relationship is HyperlinkRelationship)
             {
-                if (relationship.Id == id)
-                {
-                    return relationship.Uri.OriginalString;
-                }
+                return relationship.Uri.OriginalString;
             }
 
             return null;

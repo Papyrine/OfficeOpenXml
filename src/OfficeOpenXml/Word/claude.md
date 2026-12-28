@@ -44,7 +44,7 @@ Some elements have no typed property to assign, so `SchemaOrder.Place` looks up 
 They share only the enums and the primitives:
 
 - **Build**: `Document.Create` and `Document.OpenForAppend`, then `Body`, `Paragraph`, `Run`, `Table`, `Row` and `Cell`. Content goes in and nothing comes back out, so these have no properties that list what they contain.
-- **Read**: `DocumentView.Open`, or `DocumentView.Of` a document that is being built, then the `*View` types. They are `readonly struct`s over the elements, with nothing cached and nothing to flush.
+- **Read**: `DocumentView.Open`, or `DocumentView.Of` a document that is being built, then the `*View` types. They are `readonly struct`s over the elements, with nothing cached and nothing to flush. The exception is `StylesView`, a class that remembers the styles it has found, because resolving the formatting of a paragraph looks up several. It checks each one before using it again, so changes to the elements still show.
 
 One type for both would make `Open(...).Body.Paragraphs.First().AddBookmark(...)` compile, although changing existing content isn't supported. `OpenModeTests` checks that the members that would allow it aren't there.
 
@@ -81,6 +81,7 @@ This is also why changing existing content can't be added by flushing a view: re
 - **`OpenXmlPackage.Clone` doesn't copy the core properties**, such as the title and author. `Document.CopyTo` does it by hand.
 - **Characters that XML forbids only fail on `Save`**, with an exception that doesn't say where they are. `XmlChars.Strip` is applied to every string that becomes a `w:t`.
 - **The empty paragraph after a table is provisional.** Two tables in a row are read as one, and a document can't end with a table. `BlockAppender` adds the paragraph, and removes it again if a paragraph is appended next. It never removes one that the caller added. Everything that holds block content appends through it, including `Cell`, which isn't a `BlockContainer`. `TableSeparatorTests` and `NestedTableTests` pin the rules.
+- **Children only know the one after them**, so `InsertBefore`, `PreviousSibling` and removing any child but the first walk from the first child. In something called for each block, that makes a document of twice the size take four times as long. `BlockAppender` remembers the last block for this, and `Body.Insert` checks that it still is, because the caller can change the element. `BlockOrderTests` pins the order.
 - **A cell must contain a paragraph and must not end with a table.** `Cell.Flush` repairs both. `Cell.Container` skips the repair, because the cursor builder writes into the cell after opening it.
 - **`tblLook` isn't valid in a style's `tblPr`**, which is why `TableFormat.ToStyleProperties` exists beside `ToProperties`.
 - **A first-page or even-page header needs a flag** (`titlePg` or `evenAndOddHeaders`), or Word keeps it and never shows it. `Section.AddHeader` sets it. The second one is for the whole document, so it goes in the settings part.

@@ -898,19 +898,27 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     public T? PreviousSibling<T>()
         where T : OpenXmlElement
     {
-        var element = PreviousSibling();
+        // Often the one next to it. Finding that is faster than also checking the type of all the ones before.
+        var nearest = PreviousSibling();
 
-        while (element is not null)
+        if (nearest is null or T)
         {
-            if (element is T t)
-            {
-                return t;
-            }
-
-            element = element.PreviousSibling();
+            return (T?) nearest;
         }
 
-        return null;
+        // Children only know the one after them. So this reads them once from the first and keeps the last match,
+        // where going back one at a time would start from the first again for each.
+        T? previous = null;
+
+        for (var element = Parent!.FirstChild; element is not null && element != nearest; element = element.NextSibling())
+        {
+            if (element is T match)
+            {
+                previous = match;
+            }
+        }
+
+        return previous;
     }
 
     /// <summary>
@@ -995,6 +1003,8 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// <returns></returns>
     public IEnumerable<T> Elements<T>()
         where T : OpenXmlElement
+        // An iterator here would make a foreach a little faster. But LINQ has shortcuts for OfType, and without them
+        // ToList allocates three times as much for many children, and Select followed by ToList takes longer.
         => ChildElements.OfType<T>();
 
     /// <summary>
@@ -1011,12 +1021,45 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     public IEnumerable<T> Descendants<T>()
         where T : OpenXmlElement
     {
-        foreach (var element in Descendants())
+        var element = FirstChild;
+
+        if (element is null)
         {
-            if (element is T elementT)
+            yield break;
+        }
+
+        // The elements between this one and the current one. They are kept, and not found through Parent, so that the
+        // caller can remove the current element: the elements after its parent are then still found.
+        Stack<OpenXmlElement>? ancestors = null;
+
+        while (true)
+        {
+            if (element is T match)
             {
-                yield return elementT;
+                yield return match;
             }
+
+            if (element.FirstChild is { } child)
+            {
+                ancestors ??= new();
+                ancestors.Push(element);
+                element = child;
+                continue;
+            }
+
+            var next = element.NextSibling();
+
+            while (next is null)
+            {
+                if (ancestors is null || ancestors.Count == 0)
+                {
+                    yield break;
+                }
+
+                next = ancestors.Pop().NextSibling();
+            }
+
+            element = next;
         }
     }
 
@@ -1024,45 +1067,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// Enumerates all of the current element's descendants.
     /// </summary>
     /// <returns></returns>
-    public IEnumerable<OpenXmlElement> Descendants()
-    {
-        if (FirstChild is null)
-        {
-            yield break;
-        }
-
-        var root = FirstChild;
-
-        yield return root;
-
-        var stack = new Stack<OpenXmlElement>();
-
-        stack.Push(root);
-
-        while (stack.Count > 0)
-        {
-            var topElement = stack.Peek();
-            var firstChildInTopElement = topElement.FirstChild;
-
-            if (topElement == root && firstChildInTopElement is not null)
-            {
-                root = firstChildInTopElement;
-                stack.Push(root);
-                yield return root;
-            }
-            else
-            {
-                var nextSiblingElement = topElement.NextSibling();
-                stack.Pop();
-                if (nextSiblingElement is not null)
-                {
-                    root = nextSiblingElement;
-                    stack.Push(root);
-                    yield return root;
-                }
-            }
-        }
-    }
+    public IEnumerable<OpenXmlElement> Descendants() => Descendants<OpenXmlElement>();
 
     /// <summary>
     /// Enumerates all of the sibling elements that precede the current element and have the same parent as the current element.
@@ -1302,6 +1307,13 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     public void RemoveAllChildren<T>()
         where T : OpenXmlElement
     {
+        // Only these have children
+        if (this is not OpenXmlCompositeElement parent)
+        {
+            return;
+        }
+
+        OpenXmlElement? previous = null;
         var element = FirstChild;
 
         while (element is not null)
@@ -1310,7 +1322,11 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
             if (element is T)
             {
-                RemoveChild(element);
+                parent.RemoveChild(element, previous);
+            }
+            else
+            {
+                previous = element;
             }
 
             element = next;

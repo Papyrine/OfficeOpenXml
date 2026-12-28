@@ -11,7 +11,11 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 - The compiler now only warns that the result of `RemoveChild` can be null when the child to remove can be. It always did before. `ReplaceChild` on an `OpenXmlElement` never got that warning, and now gets it when the child to replace can be null.
 - `OpenXmlAttribute`, `IdPartPair` and `FeatureEventArgs` are now records, and so are `Color`, `Length`, `Toggle` and `Width` in `OfficeOpenXml.Word`. They compare the same as before. `ToString` of the first three now shows what is in them, such as `w:val="1"` for an attribute. It was the name of the type before.
 - On .NET Framework, `OfficeOpenXml` now depends on the `Microsoft.Bcl.HashCode` package. It had no dependencies there before.
-- `OfficeOpenXml.Html` has no changes of its own.
+- `RemoveAllChildren<T>` and `PreviousSibling<T>` no longer take four times as long for twice as many children. `RemoveAllChildren<T>` no longer calls `RemoveChild` for each child, which only matters to a class that overrides it.
+- `Descendants` and `Descendants<T>` take less time. So does validating a workbook with styled cells: 20,000 of them in 50 sheets took 27% less time than before.
+- In `OfficeOpenXml.Word`, adding a block to a body no longer gets slower with every block. It did after `Body.Section` was used, and when tables and paragraphs took turns. `HyperlinkView.Url` no longer gets slower with more links in the document, and `FormattingResolver` hardly does with more styles.
+- In `OfficeOpenXml.Html`, adding a link no longer gets slower with every link in the document or worksheet. Converting html with 1,000 links to a docx took 4.7 ms, where it was 48.6 ms. The id of a link that was deleted is no longer used again for the next one.
+- Also in `OfficeOpenXml.Html`, appending html to a body with section properties no longer gets slower with every block, and setting html with a line break in a cell takes less time and memory in a workbook with many cell formats.
 
 ## 0.3.0
 

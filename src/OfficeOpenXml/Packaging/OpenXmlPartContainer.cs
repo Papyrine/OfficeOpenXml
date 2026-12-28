@@ -85,14 +85,19 @@ public abstract class OpenXmlPartContainer
     /// <exception cref="KeyNotFoundException">Thrown when there is no ReferenceRelationship with the specified relationship ID.</exception>
     public ReferenceRelationship GetReferenceRelationship(string id)
     {
-        ThrowIfObjectDisposed();
-
-        if (Features.GetRequired<IReferenceRelationshipsFeature>().TryGetRelationship(id, out var existing))
+        if (TryGetReferenceRelationship(id, out var existing))
         {
             return existing;
         }
 
         throw new KeyNotFoundException(ExceptionMessages.NoSpecifiedReferenceRelationship);
+    }
+
+    internal bool TryGetReferenceRelationship(string id, [MaybeNullWhen(false)] out ReferenceRelationship relationship)
+    {
+        ThrowIfObjectDisposed();
+
+        return Features.GetRequired<IReferenceRelationshipsFeature>().TryGetRelationship(id, out relationship);
     }
 
     #endregion

@@ -31,6 +31,38 @@ public class ReadContentTests
         await Assert.That(internalLink.Text).IsEqualTo("see the summary");
     }
 
+    /// <summary>
+    /// A relationship is found by its id, and only a link has an address.
+    /// </summary>
+    [Test]
+    public async Task ALinkWithoutALinkRelationshipHasNoUrl()
+    {
+        using var document = WDocument.Create();
+        document.Body.AddParagraph().AddLink(document, "https://example.org/report", "the report");
+
+        using var stream = new MemoryStream();
+        document.Save(stream);
+        using (var package = WordprocessingDocument.Open(stream, true))
+        {
+            package.MainDocumentPart!.AddExternalRelationship("https://example.org/type", new("https://example.org/other"), "external");
+        }
+
+        using var read = WDocumentView.Open(stream.ToArray());
+        var link = read.Body.Paragraphs.First().Hyperlinks.Single();
+        var element = link.ToOpenXml();
+
+        await Assert.That(link.Url).IsEqualTo("https://example.org/report");
+
+        element.Id = "missing";
+        await Assert.That(link.Url).IsNull();
+
+        element.Id = "external";
+        await Assert.That(link.Url).IsNull();
+
+        element.Id = read.MainPart.GetIdOfPart(read.MainPart.StyleDefinitionsPart!);
+        await Assert.That(link.Url).IsNull();
+    }
+
     [Test]
     public async Task PicturesAreReadable()
     {

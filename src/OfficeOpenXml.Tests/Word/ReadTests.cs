@@ -228,6 +228,38 @@ public class ReadTests
         await Assert.That(grid.Value.Kind).IsEqualTo(WStyleKind.Table);
     }
 
+    /// <summary>
+    /// A style that was found before is remembered, and the styles can be changed through their elements.
+    /// </summary>
+    [Test]
+    public async Task StylesAreFoundAfterTheyChange()
+    {
+        using var read = Read(_ => _.Styles.EnsureBuiltIn(WBuiltInStyle.TableGrid));
+        var grid = read.Styles["TableGrid"]!.Value.ToOpenXml();
+        var root = grid.Parent!;
+
+        // Another id
+        grid.StyleId = "Renamed";
+        await Assert.That(read.Styles["TableGrid"]).IsNull();
+        await Assert.That(read.Styles["Renamed"]!.Value.ToOpenXml()).IsSameReferenceAs(grid);
+
+        // Its id used by another style
+        var other = (OfficeOpenXml.Wordprocessing.Style) grid.CloneNode(true);
+        other.StyleId = "TableGrid";
+        root.AppendChild(other);
+        await Assert.That(read.Styles["TableGrid"]!.Value.ToOpenXml()).IsSameReferenceAs(other);
+
+        // Removed
+        other.Remove();
+        await Assert.That(read.Styles["TableGrid"]).IsNull();
+        await Assert.That(read.Styles.Contains("TableGrid")).IsFalse();
+
+        // All of them replaced
+        read.MainPart.StyleDefinitionsPart!.Styles = new(other);
+        await Assert.That(read.Styles["TableGrid"]!.Value.ToOpenXml()).IsSameReferenceAs(other);
+        await Assert.That(read.Styles["Renamed"]).IsNull();
+    }
+
     [Test]
     public async Task BookmarksAreReadBack()
     {

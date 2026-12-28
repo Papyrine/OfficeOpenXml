@@ -1211,7 +1211,7 @@
         if (!string.IsNullOrEmpty(href) && context.RelationshipPart != null &&
             LinkTarget.TryParseAbsolute(href, out var uri))
         {
-            var rel = context.RelationshipPart.AddHyperlinkRelationship(uri, true, PartRelationshipId.Next(context.RelationshipPart, "rLink"));
+            var relationshipId = PartRelationshipId.AddLink(context.RelationshipPart, uri);
             WrapChildrenInHyperlink(
                 element,
                 newFormat,
@@ -1220,7 +1220,7 @@
                 inPre,
                 new()
                 {
-                    Id = rel.Id
+                    Id = relationshipId
                 });
             return;
         }

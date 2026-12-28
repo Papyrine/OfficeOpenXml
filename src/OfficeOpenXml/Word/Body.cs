@@ -116,15 +116,24 @@ public class Body :
     // sectPr closes the body, so everything else goes in ahead of it. Appending past it produces a
     // document Word repairs, and repairing drops the section setup. Being last is also why only
     // LastChild is checked: GetFirstChild walks every block in the body, once per block inserted.
-    private protected override void Insert(OpenXmlElement child)
+    // So does InsertBefore, to find the block that sectPr comes after, which is nearly always the
+    // one that was appended before. It isn't when the caller has changed the element since.
+    private protected override void Insert(OpenXmlElement child, OpenXmlElement? previous)
     {
-        if (element.LastChild is W.SectionProperties properties)
+        if (element.LastChild is not W.SectionProperties properties)
         {
-            element.InsertBefore(child, properties);
+            element.AppendChild(child);
             return;
         }
 
-        element.AppendChild(child);
+        if (previous?.Parent == element &&
+            previous.NextSibling() == properties)
+        {
+            element.InsertAfter(child, previous);
+            return;
+        }
+
+        element.InsertBefore(child, properties);
     }
 
     Section SectionFor(W.SectionProperties properties) =>

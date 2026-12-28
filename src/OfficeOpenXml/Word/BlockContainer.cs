@@ -6,7 +6,7 @@ namespace OfficeOpenXml.Word;
 /// </summary>
 public abstract class BlockContainer
 {
-    readonly OpenXmlElement container;
+    readonly OpenXmlCompositeElement container;
 
     // Wrappers created through this container, kept so that a flush reaches everything the caller
     // has built. The elements themselves are appended as they are added; what is deferred is only
@@ -19,7 +19,7 @@ public abstract class BlockContainer
     // the override, and is not called until the derived constructor has run.
     readonly BlockAppender blocks;
 
-    private protected BlockContainer(OpenXmlElement container, Document? document)
+    private protected BlockContainer(OpenXmlCompositeElement container, Document? document)
     {
         this.container = container;
         blocks = new(container, Insert);
@@ -105,8 +105,9 @@ public abstract class BlockContainer
         blocks.Append(child);
 
     /// <summary>
-    /// Where new content goes. The body overrides this to keep its section properties last.
+    /// Where new content goes. The body overrides this to keep its section properties last, and
+    /// uses <paramref name="previous"/>, the block that was appended before, to find the place.
     /// </summary>
-    private protected virtual void Insert(OpenXmlElement child) =>
+    private protected virtual void Insert(OpenXmlElement child, OpenXmlElement? previous) =>
         container.AppendChild(child);
 }

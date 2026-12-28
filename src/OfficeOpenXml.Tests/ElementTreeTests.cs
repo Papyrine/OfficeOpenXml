@@ -183,6 +183,135 @@ public class ElementTreeTests
         await Assert.That(parent.ChildElements.Select(_ => _.LocalName)).IsEquivalentTo(["pPr", "hyperlink"]);
     }
 
+    // R is a run, which is removed, and h a hyperlink, which isn't
+    [Arguments("")]
+    [Arguments("h")]
+    [Arguments("R")]
+    [Arguments("RRR")]
+    [Arguments("Rh")]
+    [Arguments("hR")]
+    [Arguments("hRh")]
+    [Arguments("RhR")]
+    [Arguments("RRhhRR")]
+    [Arguments("hhRRhRhhR")]
+    [Test]
+    public async Task RemoveAllChildrenOfTypeAnywhere(string kinds)
+    {
+        var parent = new Paragraph(kinds.Select(_ => _ == 'R' ? (OpenXmlElement) new Run() : new Hyperlink()));
+        var removed = parent.Elements<Run>().ToList();
+        List<OpenXmlElement> kept = [.. parent.Elements<Hyperlink>()];
+
+        parent.RemoveAllChildren<Run>();
+
+        await Assert.That(parent.ChildElements).IsEquivalentTo(kept, CollectionOrdering.Matching);
+        await Assert.That(parent.LastChild).IsSameReferenceAs(kept.LastOrDefault());
+        await Assert.That(removed.All(_ => _.Parent is null && _.NextSibling() is null)).IsTrue();
+
+        // The last child still leads back to the first, so more can be added
+        var added = new Run();
+        parent.AppendChild(added);
+        kept.Add(added);
+        await Assert.That(parent.ChildElements).IsEquivalentTo(kept, CollectionOrdering.Matching);
+    }
+
+    /// <summary>
+    /// Removing several children remembers the one before each, which something that handles the events can remove too.
+    /// </summary>
+    [Test]
+    public async Task RemoveAllChildrenOfTypeWhileOthersAreRemoved()
+    {
+        using var document = WordprocessingDocument.Create(new MemoryStream(), WordprocessingDocumentType.Document);
+        var before = new Hyperlink();
+        var parent = new Paragraph(new Hyperlink(), before, new Run(), new Hyperlink(), new Run());
+        var root = new Document(new Body(parent));
+        document.AddMainDocumentPart().Document = root;
+        var removed = 0;
+
+        root.OpenXmlElementContext!.ElementRemoving += (_, eventArgs) =>
+        {
+            if (eventArgs.Element is Run && before.Parent is not null)
+            {
+                before.Remove();
+            }
+        };
+        root.OpenXmlElementContext.ElementRemoved += (_, _) => removed++;
+
+        parent.RemoveAllChildren<Run>();
+
+        await Assert.That(parent.ChildElements.Select(_ => _.LocalName)).IsEquivalentTo(["hyperlink", "hyperlink"], CollectionOrdering.Matching);
+        await Assert.That(parent.LastChild!.NextSibling()).IsNull();
+        await Assert.That(removed).IsEqualTo(3);
+    }
+
+    [Test]
+    public async Task PreviousSiblingOfType()
+    {
+        var parent = Create("1", "2", "3");
+        var runs = parent.Elements<Run>().ToList();
+        parent.InsertBefore(new Hyperlink(), runs[2]);
+
+        await Assert.That(runs[0].PreviousSibling<Run>()).IsNull();
+        await Assert.That(runs[1].PreviousSibling<Run>()).IsSameReferenceAs(runs[0]);
+        // The nearest one, past an element of another type
+        await Assert.That(runs[2].PreviousSibling<Run>()).IsSameReferenceAs(runs[1]);
+        await Assert.That(runs[2].PreviousSibling<OpenXmlElement>()).IsSameReferenceAs(runs[2].PreviousSibling());
+        // Neither the element itself nor one after it
+        await Assert.That(runs[1].PreviousSibling<Hyperlink>()).IsNull();
+        await Assert.That(parent.PreviousSibling<Paragraph>()).IsNull();
+    }
+
+    /// <summary>
+    /// A removed element no longer knows what came after it, so a loop over its siblings ends there.
+    /// </summary>
+    [Test]
+    public async Task ElementsEndAtAnElementThatIsRemoved()
+    {
+        var parent = Create("1", "2", "3");
+        var read = new List<string>();
+
+        foreach (var run in parent.Elements<Run>())
+        {
+            read.Add(run.RsidRunAddition!.Value!);
+
+            if (read.Count == 2)
+            {
+                run.Remove();
+            }
+        }
+
+        await Assert.That(read).IsEquivalentTo(["1", "2"], CollectionOrdering.Matching);
+        await Assert.That(Names(parent)).IsEqualTo("1 3");
+    }
+
+    /// <summary>
+    /// A loop over descendants goes on after the parent of an element that is removed, and through its own descendants.
+    /// </summary>
+    [Test]
+    public async Task DescendantsGoOnAfterAnElementThatIsRemoved()
+    {
+        var body = new Body(Create("1", "2"), new Paragraph(new Hyperlink(new Run
+        {
+            RsidRunAddition = "3"
+        })), Create("4"));
+        var read = new List<string>();
+
+        foreach (var element in body.Descendants())
+        {
+            if (element is Run run)
+            {
+                read.Add(run.RsidRunAddition!.Value!);
+            }
+
+            if (element is Hyperlink or Run { RsidRunAddition.Value: "1" })
+            {
+                element.Remove();
+            }
+        }
+
+        await Assert.That(read).IsEquivalentTo(["1", "3", "4"], CollectionOrdering.Matching);
+        await Assert.That(body.Descendants<Run>().Select(_ => _.RsidRunAddition!.Value!)).IsEquivalentTo(["2", "4"], CollectionOrdering.Matching);
+    }
+
     [Test]
     public async Task NothingHappensWithoutAnElement()
     {

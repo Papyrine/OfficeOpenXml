@@ -55,6 +55,12 @@ class ValidationContext
     public StateManager State { get; }
 
     /// <summary>
+    /// Gets the parts that constraints refer to, by where their path starts and the path. The value is null when there is
+    /// no such part.
+    /// </summary>
+    internal Dictionary<(OpenXmlPartContainer Start, string Path), OpenXmlPart?> ReferencedParts => field ??= [];
+
+    /// <summary>
     /// Gets used to track MC context.
     /// </summary>
     internal MCContext McContext { get; }

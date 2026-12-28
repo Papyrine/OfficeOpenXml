@@ -161,6 +161,52 @@ public class WordValidationTests
         await Assert.That(first).IsEquivalentTo(["rFooter", "rFootnotes", "rHeader", "rLink", "rLink1"]);
     }
 
+    // The numbering of links goes on from one call to the next, so it has to skip the ids that were
+    // there before the first call and the ones that the caller has added since.
+    [Test]
+    public async Task LinkIdsSkipTheOnesInUse()
+    {
+        using var stream = new MemoryStream();
+        using var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        var main = document.AddMainDocumentPart();
+        var body = new Body();
+        main.Document = new(body);
+        var uri = new Uri("https://example.com/");
+        main.AddHyperlinkRelationship(uri, true, "rLink");
+        main.AddExternalRelationship("https://example.com/type", uri, "rLink2");
+        main.AddNewPart<WordprocessingCommentsPart>("rLink4");
+
+        WordHtmlConverter.AppendHtml(body, Links(3), main);
+        await Assert.That(Ids()).IsEquivalentTo(["rLink1", "rLink3", "rLink5"], CollectionOrdering.Matching);
+
+        WordHtmlConverter.AppendHtml(body, Links(1), main);
+        await Assert.That(Ids()).IsEquivalentTo(["rLink1", "rLink3", "rLink5", "rLink6"], CollectionOrdering.Matching);
+
+        main.AddHyperlinkRelationship(uri, true, "rLink7");
+        main.AddHyperlinkRelationship(uri, true, "rLink9");
+
+        WordHtmlConverter.AppendHtml(body, Links(2), main);
+        await Assert.That(Ids()).IsEquivalentTo(["rLink1", "rLink3", "rLink5", "rLink6", "rLink8", "rLink10"], CollectionOrdering.Matching);
+
+        // ToParagraphs adds them another way
+        body.Append(WordHtmlConverter.ToParagraphs(Links(1), main));
+        await Assert.That(Ids()[^1]).IsEqualTo("rLink11");
+
+        // Every one leads to its own address
+        await Assert.That(body.Descendants<OfficeOpenXml.Wordprocessing.Hyperlink>().Select(_ => main.GetReferenceRelationship(_.Id!.Value!).Uri.AbsolutePath))
+            .IsEquivalentTo(body.Descendants<OfficeOpenXml.Wordprocessing.Hyperlink>().Select(_ => $"/{_.InnerText}").ToList(), CollectionOrdering.Matching);
+
+        // Each part has its own
+        WordHtmlConverter.SetHeader(main, Links(2));
+        await Assert.That(main.HeaderParts.Single().HyperlinkRelationships.Select(_ => _.Id)).IsEquivalentTo(["rLink", "rLink1"]);
+
+        static string Links(int count) =>
+            $"<p>{string.Concat(Enumerable.Range(1, count).Select(_ => $"""<a href="https://example.com/{_}">{_}</a> """))}</p>";
+
+        List<string> Ids() =>
+            body.Descendants<OfficeOpenXml.Wordprocessing.Hyperlink>().Select(_ => _.Id!.Value!).ToList();
+    }
+
     static List<string> RelationshipIds()
     {
         using var stream = new MemoryStream();

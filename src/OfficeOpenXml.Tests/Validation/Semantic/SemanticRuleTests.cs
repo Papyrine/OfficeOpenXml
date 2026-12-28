@@ -464,6 +464,57 @@ public class SemanticRuleTests
     }
 
     /// <summary>
+    /// A part that several others refer to is only looked for once, and again by the next validation.
+    /// </summary>
+    [Test]
+    public async Task ReferencesFromSeveralParts()
+    {
+        using var document = SpreadsheetDocument.Create(new MemoryStream(), SpreadsheetDocumentType.Workbook);
+        var workbook = document.AddWorkbookPart();
+        workbook.Workbook = new(new S.Sheets());
+
+        for (var number = 1u; number <= 3; number++)
+        {
+            var id = $"sheet{number}";
+            var sheet = workbook.AddNewPart<WorksheetPart>(id);
+            workbook.Workbook.Sheets!.AppendChild(new S.Sheet
+            {
+                Name = id,
+                SheetId = number,
+                Id = id
+            });
+            sheet.Worksheet = new(new S.SheetData(new S.Row(
+                new S.Cell
+                {
+                    CellReference = "A1",
+                    StyleIndex = number - 1
+                })));
+        }
+
+        workbook.AddNewPart<WorkbookStylesPart>("styles").Stylesheet = new(
+            new S.Fonts(new S.Font()),
+            new S.Fills(new S.Fill()),
+            new S.Borders(new S.Border()),
+            new S.CellFormats(new S.CellFormat(), new S.CellFormat()));
+
+        var missing = validator.Validate(document)
+            .Where(_ => _.Id == "Sem_MissingIndexedElement")
+            .ToList();
+
+        await Assert.That(missing.Select(_ => _.Part!.Uri.ToString())).IsEquivalentTo(["/xl/worksheets/sheet3.xml"]);
+        await Assert.That(missing[0].RelatedPart).IsSameReferenceAs(workbook.WorkbookStylesPart);
+
+        // Another validation looks for the part again
+        workbook.DeletePart(workbook.WorkbookStylesPart!);
+        missing = validator.Validate(document)
+            .Where(_ => _.Id == "Sem_MissingIndexedElement")
+            .ToList();
+
+        await Assert.That(missing.Count).IsEqualTo(3);
+        await Assert.That(missing.All(_ => _.RelatedPart is null)).IsTrue();
+    }
+
+    /// <summary>
     /// Metadata indexes start at 1, and refer to the blocks in the list for cells or for values.
     /// </summary>
     [Test]

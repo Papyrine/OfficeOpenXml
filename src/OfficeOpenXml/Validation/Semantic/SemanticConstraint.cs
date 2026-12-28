@@ -104,21 +104,36 @@ abstract class SemanticConstraint(SemanticValidationLevel level) : IValidator
             return null;
         }
 
+        // This is asked for every element with the attribute, such as every styled cell, and there are only a few answers.
+        // An absolute path starts at the package, and the others at the part.
+        OpenXmlPartContainer start = path is ['/', ..] ? current.Package : current.Part;
+
+        if (!context.ReferencedParts.TryGetValue((start, path), out var part))
+        {
+            part = FindReferencedPart(current.Package, current.Part, path);
+            context.ReferencedParts.Add((start, path), part);
+        }
+
+        return part;
+    }
+
+    static OpenXmlPart? FindReferencedPart(OpenXmlPackage package, OpenXmlPart current, string path)
+    {
         var parts = path.Split('/');
 
         if (string.IsNullOrEmpty(parts[0]))
         {
-            return GetPartThroughPartPath(current.Package.Parts, parts.Skip(1)); // absolute path
+            return GetPartThroughPartPath(package.Parts, parts.Skip(1)); // absolute path
         }
 
         if (parts[0] == "..")
         {
-            return current.Package
+            return package
                 .GetAllParts()
-                .First(_ => _.Parts.Any(_ => _.OpenXmlPart.PackagePart.Uri == current.Part.PackagePart.Uri));
+                .First(_ => _.Parts.Any(_ => _.OpenXmlPart.PackagePart.Uri == current.PackagePart.Uri));
         }
 
-        return GetPartThroughPartPath(current.Part.Parts, parts); // relative path
+        return GetPartThroughPartPath(current.Parts, parts); // relative path
     }
 
     protected static OpenXmlQualifiedName GetAttributeQualifiedName(OpenXmlElement element, byte attributeID) => element.ParsedState.Attributes[attributeID].Property.QName;

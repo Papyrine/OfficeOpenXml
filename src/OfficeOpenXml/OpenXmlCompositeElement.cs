@@ -422,6 +422,15 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             return null;
         }
 
+        RemoveChild(oldChild, null);
+
+        return oldChild;
+    }
+
+    // Finding the child before the one to remove means reading the children from the first. So a caller that removes
+    // several and already knows it passes it in.
+    internal void RemoveChild(OpenXmlElement oldChild, OpenXmlElement? previous)
+    {
         if (oldChild.Parent != this)
         {
             throw new InvalidOperationException(ExceptionMessages.ElementIsNotChild);
@@ -444,35 +453,23 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
                     throw new InvalidOperationException();
                 }
 
-                var nextNode = oldChild.Next;
-                last.Next = nextNode;
+                last.Next = oldChild.Next;
             }
-        }
-        else if (oldChild == lastChild)
-        {
-            var prevNode = oldChild.PreviousSibling();
-
-            if (prevNode is null)
-            {
-                throw new InvalidOperationException();
-            }
-
-            var next = oldChild.Next;
-            prevNode.Next = next;
-            lastChild = prevNode;
         }
         else
         {
-            var prevNode = oldChild.PreviousSibling();
-
-            if (prevNode is null)
+            // What handled the event can have changed the children, so the one passed in is checked
+            if (previous?.Parent != this || previous.Next != oldChild)
             {
-                throw new InvalidOperationException();
+                previous = oldChild.PreviousSibling() ?? throw new InvalidOperationException();
             }
 
-            var next = oldChild.Next;
+            previous.Next = oldChild.Next;
 
-            prevNode.Next = next;
+            if (oldChild == lastChild)
+            {
+                lastChild = previous;
+            }
         }
 
         oldChild.Next = null;
@@ -481,8 +478,6 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
         MarkChanged();
 
         ElementRemovedEvent(oldChild);
-
-        return oldChild;
     }
 
     /// <summary>

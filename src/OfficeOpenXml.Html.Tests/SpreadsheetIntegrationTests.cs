@@ -427,6 +427,94 @@ public class SpreadsheetIntegrationTests
         await Assert.That(stylesPart.Stylesheet.CellFormats!.Elements<CellFormat>().Count()).IsEqualTo(2);
     }
 
+    // The comparer takes unknown elements as equal, so formats that have them are compared by markup.
+    [Test]
+    public async Task WrapTextComparesUnknownElements()
+    {
+        using var stream = new MemoryStream();
+        using var document = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook);
+        var workbookPart = document.AddWorkbookPart();
+        workbookPart.Workbook = new();
+        var worksheetPart = workbookPart.AddNewPart<WorksheetPart>();
+        var cells = Enumerable.Range(0, 3)
+            .Select(_ => new SpreadsheetCell
+            {
+                CellReference = $"A{_ + 1}",
+                StyleIndex = (uint) _
+            })
+            .ToList();
+        worksheetPart.Worksheet = new(new SheetData(cells.Select(_ => new Row(_))));
+
+        var stylesPart = workbookPart.AddNewPart<WorkbookStylesPart>();
+        stylesPart.Stylesheet = new(
+            new OfficeOpenXml.Spreadsheet.Fonts(new OfficeOpenXml.Spreadsheet.Font()),
+            new Fills(new Fill()),
+            new Borders(new OfficeOpenXml.Spreadsheet.Border()),
+            new CellFormats(new CellFormat(), Format("a", false), Format("b", true)));
+
+        foreach (var cell in cells)
+        {
+            SpreadsheetHtmlConverter.SetCellHtml(cell, "one<br>two", worksheetPart);
+        }
+
+        // The last one wraps already. The others differ from it, and from each other.
+        await Assert.That(cells.Select(_ => _.StyleIndex!.Value)).IsEquivalentTo([3u, 4u, 2u], CollectionOrdering.Matching);
+        var formats = stylesPart.Stylesheet.CellFormats!.Elements<CellFormat>().ToList();
+        await Assert.That(formats.Select(_ => _.InnerText)).IsEquivalentTo(["", "a", "b", "", "a"], CollectionOrdering.Matching);
+
+        static CellFormat Format(string text, bool wrap)
+        {
+            var format = new CellFormat($"""<x:xf xmlns:x="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><x:extLst><x:ext uri="a"><y:z xmlns:y="urn:y">{text}</y:z></x:ext></x:extLst></x:xf>""");
+            if (wrap)
+            {
+                format.Alignment = new()
+                {
+                    WrapText = true
+                };
+                format.ApplyAlignment = true;
+            }
+
+            return format;
+        }
+    }
+
+    // Each cell is its own call, and the numbering of the links goes on from the one before.
+    [Test]
+    public async Task LinksInSeveralCellsGetTheirOwnIds()
+    {
+        using var stream = new MemoryStream();
+        using var document = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook);
+        var workbookPart = document.AddWorkbookPart();
+        workbookPart.Workbook = new();
+
+        var sheets = Enumerable.Range(0, 2).Select(_ => workbookPart.AddNewPart<WorksheetPart>()).ToList();
+        foreach (var sheet in sheets)
+        {
+            sheet.Worksheet = new(new SheetData());
+        }
+
+        // Taking turns, because each sheet has its own numbers
+        for (var i = 1; i <= 3; i++)
+        {
+            foreach (var sheet in sheets)
+            {
+                var cell = new SpreadsheetCell
+                {
+                    CellReference = $"A{i}"
+                };
+                sheet.Worksheet!.GetFirstChild<SheetData>()!.AppendChild(new Row(cell));
+                SpreadsheetHtmlConverter.SetCellHtml(cell, $"""<a href="https://example.com/{i}">{i}</a>""", sheet);
+            }
+        }
+
+        foreach (var sheet in sheets)
+        {
+            var links = sheet.Worksheet!.Descendants<OfficeOpenXml.Spreadsheet.Hyperlink>().ToList();
+            await Assert.That(links.Select(_ => _.Id!.Value!)).IsEquivalentTo(["rLink", "rLink1", "rLink2"], CollectionOrdering.Matching);
+            await Assert.That(links.Select(_ => sheet.GetReferenceRelationship(_.Id!.Value!).Uri.AbsolutePath)).IsEquivalentTo(["/1", "/2", "/3"], CollectionOrdering.Matching);
+        }
+    }
+
     // hyperlinks was inserted straight after sheetData, ahead of the merged cells and everything
     // else the schema puts between the two. Excel reports a sheet ordered like that as damaged.
     [Test]

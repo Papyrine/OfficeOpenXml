@@ -56,7 +56,7 @@ public static class WordHtmlConverter
         {
             hyperlink = new()
             {
-                Id = main.AddHyperlinkRelationship(uri, true, PartRelationshipId.Next(main, "rLink")).Id
+                Id = PartRelationshipId.AddLink(main, uri)
             };
             return true;
         }
@@ -224,9 +224,21 @@ public static class WordHtmlConverter
     {
         if (body.LastChild is SectionProperties sectionProperties)
         {
+            // Inserting before an element walks the body from its first child, so only the first one
+            // is, and the rest go after each other.
+            OpenXmlElement? previous = null;
             foreach (var element in elements)
             {
-                sectionProperties.InsertBeforeSelf(element);
+                if (previous == null)
+                {
+                    sectionProperties.InsertBeforeSelf(element);
+                }
+                else
+                {
+                    previous.InsertAfterSelf(element);
+                }
+
+                previous = element;
             }
 
             return;
