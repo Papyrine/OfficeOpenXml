@@ -63,14 +63,14 @@ None of the test documents has `a14:m`, `a16:rowId` or `a16:colId`, so each need
 
 `docs/Differences.md` has the results of the `Scenarios` benchmarks at `4a5351ce`, and `docs/Streaming.md` those of the streaming benchmarks.
 
-- [ ] **System.IO.Packaging 11 makes editing cost more on .NET 11.** 0.3.0 depends on 10.0.2, and `main` on 11.0.1 since `726ae1e3`. That stays, as decided on 2026-12-28. It is reported as [dotnet/runtime#139947](https://github.com/dotnet/runtime/issues/139947). What is left is to follow that issue, and maybe to avoid the cost here. Measured on 2026-12-28 with the library at `d48065f8` and only the version of the package changed:
+- [ ] **System.IO.Packaging 11 makes editing cost more on .NET 11.** 0.3.0 depends on 10.0.2, and 0.4.0 on 11.0.1. That stays, as decided on 2026-12-28. It is reported as [dotnet/runtime#139947](https://github.com/dotnet/runtime/issues/139947). What is left is to follow that issue, and maybe to avoid the cost here. Measured on 2026-12-28 with the library at `d48065f8` and only the version of the package changed:
   - Updating a cell and saving allocated 18.85 MB with 10.0.2 and 20.41 MB with 11.0.1. Replacing text in a presentation allocated 5.80 MB and 6.13 MB.
   - In a loop with a stopwatch, updating a cell took 42 ms with 10.0.2 and 55 ms with 11.0.1. Nearly all of that was .NET collecting garbage in the background while the sheet was loaded. With `DOTNET_gcConcurrent=0` it took 47 to 49 ms and 49 to 50 ms. The `Scenarios` benchmarks don't show it: `main` with 11.0.1 took as long as `d48065f8` with 10.0.2. For the presentation there was no difference in time.
   - The cause: to not decompress content that is replaced anyway, `ZipStreamManager` in version 11 opens a part that is overwritten with `ZipArchiveEntry.Open(FileAccess.Write)`. That starts with an empty `MemoryStream`, which doubles until the part fits. Version 10 used the buffer that the part was read into. This is from [dotnet/runtime#129698](https://github.com/dotnet/runtime/pull/129698), and the code was still the same on their `main` on 2026-12-28. The new code is only in the net11.0 assembly of the package, and saves time and memory for parts that are only read. Overwriting a part without reading it first allocates more too.
   - A `MemoryStream` that starts with the size of the old content would avoid most of it. That is a change to System.IO.Compression. The issue suggests it.
   - This library could avoid it by overwriting an existing part with `GetStream(FileMode.Open, FileAccess.ReadWrite)` and `SetLength(0)`, where it now uses `FileMode.Create`. That decompresses the old content again, as version 10 did. With System.IO.Packaging alone, reading and overwriting a part of 10 MB took 6.4 ms and allocated 9.8 MB with 10.0.2, 10.5 ms and 32.8 MB with 11.0.1, and 6.5 ms and 9.8 MB with 11.0.1 this way. For 1.5 MB the times were 0.91, 1.09 and 0.93 ms, and it allocated 1.5, 4.1 and 1.5 MB. Not tried in this library.
   - The same change makes `part.GetStream(FileMode.Open, FileAccess.Read)` return a stream that can't seek when the document is open for editing, unless the part isn't compressed or was changed. With 10.0.2 it could. Nothing in this library, Morph, Parchment or Excelsior was found that seeks in one.
-- [ ] **Let others remove their workarounds.** Some code in Morph and Parchment avoids what was slow in upstream's package. It can go once they use a version with the changes above. Both get this library from NuGet, so not before a release. Checked on 2026-12-28, by reading the code:
+- [ ] **Let others remove their workarounds.** Some code in Morph and Parchment avoids what was slow in upstream's package. It can go once they use 0.4.0, which has the changes that make it unnecessary. On 2026-12-29 both still used 0.3.0, and so did Excelsior. The workarounds were found on 2026-12-28, by reading the code:
   - Parchment doesn't call `Save` before it closes a document (`RegisteredDocxTemplate.cs`, `RegisteredMarkdownTemplate.cs`). `ScopeTreeRunner.cs` and `MarkdownTokenBlocks.cs` collect the blocks to remove, and then take them out of each parent in one pass.
   - Morph makes a set of the elements that follow a paragraph in `DocumentOutline.cs`, to not need `PreviousSibling`.
   - `FastDeflate.cs` in Morph is still needed. It lowers the compression of parts that are already in a document, which this library has no option for.
@@ -129,7 +129,7 @@ How to measure, for the next change:
 
 Dependabot is paused here, so these don't arrive on their own.
 
-- [ ] The 11.0 versions of `Microsoft.Bcl.Memory`, `System.Collections.Immutable` and `System.Text.Json` ([#2158]). Not yet. The generator is built with the last two, so it then asks for version 11.0.0.0 of them, and a compiler only has that when it runs on .NET 11. Tried with 11.0.1 on 2026-12-25:
+- [ ] The 11.0 versions of `System.Collections.Immutable` and `System.Text.Json` ([#2158]). Not yet. The generator is built with them, so it then asks for version 11.0.0.0 of them, and a compiler only has that when it runs on .NET 11. Tried with 11.0.1 on 2026-12-25:
   - The library still built, because the SDK in `global.json` runs its compiler on .NET 11.
   - The generator tests failed on both frameworks, on net10.0 with `FileNotFoundException: System.Text.Json, Version=11.0.0.0`. They would have to run on net11.0, or reference the packages themselves. They run on net11.0 now, so that is worth trying again.
   - The compiler of Visual Studio 18.13 has `System.Collections.Immutable` 10.0.10, so it couldn't load the generator. That wasn't run: the Build Tools on this computer can't build .NET projects.
@@ -147,7 +147,7 @@ Dependabot is paused here, so these don't arrive on their own.
 
 Do these in order.
 
-The latest version on NuGet is 0.3.0. 0.1.0, the first, was published on 2026-12-25. Releasing a version is described in the CI section of [claude.md](claude.md).
+The latest version on NuGet is 0.4.0. 0.1.0, the first, was published on 2026-12-25. Releasing a version is described in the CI section of [claude.md](claude.md).
 
 - [ ] **Publish 1.0.0.** Decide on the breaking changes first: section 1, [#1906], [#1941] and [#1860]. This doesn't have to come before the items below.
   - Set the version in `Directory.Build.props` and add it to `changelog.md`. Pushing the tag `1.0.0` publishes it.
@@ -156,7 +156,7 @@ The latest version on NuGet is 0.3.0. 0.1.0, the first, was published on 2026-12
   - A package that was built with 0.x needs a new release if it uses something that 1.0.0 removed or changed.
 - [ ] **Make the repository VerifyTests/Verify.OfficeOpenXml public.** `Verify.OfficeOpenXml` 1.0.0 is on NuGet, but its repository is still internal. Parchment uses it in place of `Verify.OpenXml`, which only accepts documents from `DocumentFormat.OpenXml`.
   - It is a copy of [Verify.OpenXml](https://github.com/VerifyTests/Verify.OpenXml) 2.2.3, so a fix in one is usually needed in the other.
-- [ ] **Decide what happens to OpenXmlKit.** Suggested: now that Parchment has moved, in 9.0.0, deprecate it on NuGet with `OfficeOpenXml` as the replacement, and link to the guide from its readme.
+- [ ] **Link to the upgrade guide from the readme of OpenXmlKit.** All of its versions are deprecated on NuGet, with `OfficeOpenXml` as the replacement and a link to the guide. Its readme on GitHub doesn't mention either. Its repository could also be archived.
 - [ ] **Verify the pages of Parchment's `NaughtyStringsTests` again.** Since Parchment `c5829d3`, these six tests only verify the document, not its page images or page text. Morph 2.0.0 draws characters that a font lacks with fonts installed on the computer, so the pages differed between this computer and CI. Low priority, because the documents are still verified in full.
   - `VerifyOfficeOpenXml.FontDirectory` limits Morph to the fonts in one directory, but it applies to every test, and a font that isn't there throws. So it needs a directory with every font that Parchment's tests use, or a setting for one test in Verify.OfficeOpenXml.
   - Any other test whose text has characters its font lacks can fail on CI in the same way.
