@@ -21,7 +21,12 @@ static class DocumentCommentExtensions
 
     public static void WriteDocumentationComment(this TextWriter writer, DocumentCommentOptions option)
     {
-        if (option.SummaryOnOneLine && option.Summary is {Count: 1} single && single.First() is string summary)
+        if (option is
+            {
+                SummaryOnOneLine: true,
+                Summary: {Count: 1} single
+            } &&
+            single.First() is string summary)
         {
             writer.WriteSummaryLine(summary);
         }

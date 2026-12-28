@@ -7,51 +7,51 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
 {
     public static IEnumerable<string> GetPowerPointDocuments()
     {
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charspptx;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInbyletterpptx;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withShadow_100charsAnimationFlyInallatoncepptx;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withShadow_100charsAnimationFlyInbyletterpptx;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withShadow_100charspptx;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withShadow_200charsAnimationFlyInallatoncepptx;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withShadow_200charspptx;
+        yield return TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charspptx;
+        yield return TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx;
+        yield return TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInbyletterpptx;
+        yield return TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withShadow_100charsAnimationFlyInallatoncepptx;
+        yield return TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withShadow_100charsAnimationFlyInbyletterpptx;
+        yield return TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withShadow_100charspptx;
+        yield return TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withShadow_200charsAnimationFlyInallatoncepptx;
+        yield return TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withShadow_200charspptx;
     }
 
     public static IEnumerable<string> GetSpreadsheetDocuments()
     {
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SharedWorkbook;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SheetData;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SheetViewsFSB;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SST;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.Styles;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.Table;
+        yield return TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SharedWorkbook;
+        yield return TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SheetData;
+        yield return TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SheetViewsFSB;
+        yield return TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SST;
+        yield return TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.Styles;
+        yield return TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.Table;
     }
 
     /// <summary>SheetViewsFSB has no rows, and none of its elements have both attributes and children.</summary>
     public static IEnumerable<string> GetSpreadsheetDocumentsWithRows() =>
-        GetSpreadsheetDocuments().Where(_ => _ != TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SheetViewsFSB);
+        GetSpreadsheetDocuments().Where(_ => _ != TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SheetViewsFSB);
 
     public static IEnumerable<string> GetWordprocessingDocuments()
     {
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AutoSpaceDE;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.Empty;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.Para;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.ParagraphDoc;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.ParagraphAlignment;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.ParagraphLineSpace;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.ParagraphSpaceInLine;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.SectionBreak;
-        yield return TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.Temp;
+        yield return TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd;
+        yield return TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AutoSpaceDE;
+        yield return TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.Empty;
+        yield return TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.Para;
+        yield return TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.ParagraphDoc;
+        yield return TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.ParagraphAlignment;
+        yield return TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.ParagraphLineSpace;
+        yield return TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.ParagraphSpaceInLine;
+        yield return TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.SectionBreak;
+        yield return TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.Temp;
     }
 
     #region Elements
 
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     [Test]
     public async Task DummyObjectForEmptyChildElementsTest(string path)
     {
-        using var file = TestAssets.OpenFile(path, false);
+        using var file = OpenFile(path, false);
         using var package = file.Open(false);
         var part = package.DescendantParts().FirstOrDefault(_ => _.IsReflectable());
         var dom = part!.RootElement;
@@ -68,8 +68,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task AppendArrayPPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await AppendCollectionOnFile(testfile, GetSlidePart, GetSlideTextBody, source, GetSlidePart, GetSlideTextBody, AppendCollectionType.Array);
     }
 
@@ -77,8 +77,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task AppendArrayXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await AppendCollectionOnFile(testfile, GetFirstSheetPart, GetSheetData, source, GetFirstSheetPart, GetSheetData, AppendCollectionType.Array);
     }
 
@@ -86,8 +86,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task AppendIEnumerableTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await AppendCollectionOnFile(testfile, GetMainPart, GetBody, source, GetMainPart, GetAnyComposite, AppendCollectionType.IEnumerable);
     }
 
@@ -95,8 +95,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task AppendIEnumerablePPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await AppendCollectionOnFile(testfile, GetSlidePart, GetSlideTextBody, source, GetSlidePart, GetAnyComposite, AppendCollectionType.IEnumerable);
     }
 
@@ -104,8 +104,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task AppendIEnumerableXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await AppendCollectionOnFile(testfile, GetFirstSheetPart, GetSheetData, source, GetFirstSheetPart, GetSheetData, AppendCollectionType.IEnumerable);
     }
 
@@ -117,8 +117,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task AppendChildTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await PendTestOnFile(testfile, GetMainPart, GetBody, source, GetMainPart, GetBody, PendType.Append);
     }
 
@@ -126,8 +126,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task AppendChildPPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await PendTestOnFile(testfile, GetSlidePart, GetSlideTextBody, source, GetSlidePart, GetSlideTextBody, PendType.Append);
     }
 
@@ -135,8 +135,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task AppendChildXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await PendTestOnFile(testfile, GetFirstSheetPart, GetSheetData, source, GetFirstSheetPart, GetSheetData, PendType.Append);
     }
 
@@ -144,8 +144,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task PreppendChildTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await PendTestOnFile(testfile, GetMainPart, GetBody, source, GetMainPart, GetBody, PendType.Prepend);
     }
 
@@ -153,8 +153,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task PreppendChildPPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await PendTestOnFile(testfile, GetSlidePart, GetSlideTextBody, source, GetSlidePart, GetSlideTextBody, PendType.Prepend);
     }
 
@@ -162,8 +162,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task PreppendChildXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await PendTestOnFile(testfile, GetFirstSheetPart, GetSheetData, source, GetFirstSheetPart, GetSheetData, PendType.Prepend);
     }
 
@@ -175,8 +175,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task InsertBeforeTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await InsertTestOnFile(testfile, GetMainPart, GetBody, source, GetMainPart, GetTextParagraph, GetFirstChild, InsertType.Before);
         await InsertTestOnFile(testfile, GetMainPart, GetBody, source, GetMainPart, GetTextParagraph, GetLastChild, InsertType.Before);
     }
@@ -185,8 +185,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task InsertBeforePPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await InsertTestOnFile(testfile, GetSlidePart, GetSlideTextBody, source, GetSlidePart, GetSlideTextParagraph, GetFirstChild, InsertType.Before);
         await InsertTestOnFile(testfile, GetSlidePart, GetSlideTextBody, source, GetSlidePart, GetSlideTextParagraph, GetLastChild, InsertType.Before);
     }
@@ -195,8 +195,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
     public async Task InsertBeforeXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await InsertTestOnFile(testfile, GetLastSheetPart, GetSheetData, source, GetLastSheetPart, GetSheetDataRow, GetFirstChild, InsertType.Before);
         await InsertTestOnFile(testfile, GetLastSheetPart, GetSheetData, source, GetLastSheetPart, GetSheetDataRow, GetLastChild, InsertType.Before);
     }
@@ -205,8 +205,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task InsertAfterTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await InsertTestOnFile(testfile, GetMainPart, GetBody, source, GetMainPart, GetTextParagraph, GetLastChild, InsertType.After);
         await InsertTestOnFile(testfile, GetMainPart, GetBody, source, GetMainPart, GetTextParagraph, GetFirstChild, InsertType.After);
     }
@@ -215,8 +215,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task InsertAfterPPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await InsertTestOnFile(testfile, GetSlidePart, GetSlideTextBody, source, GetSlidePart, GetSlideTextParagraph, GetFirstChild, InsertType.After);
         await InsertTestOnFile(testfile, GetSlidePart, GetSlideTextBody, source, GetSlidePart, GetSlideTextParagraph, GetLastChild, InsertType.After);
     }
@@ -225,8 +225,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
     public async Task InsertAfterXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await InsertTestOnFile(testfile, GetLastSheetPart, GetSheetData, source, GetLastSheetPart, GetSheetDataRow, GetFirstChild, InsertType.After);
         await InsertTestOnFile(testfile, GetLastSheetPart, GetSheetData, source, GetLastSheetPart, GetSheetDataRow, GetLastChild, InsertType.After);
     }
@@ -239,8 +239,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task InsertAtTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await InsertAtOnFile(testfile, GetMainPart, GetBody, source, GetMainPart, GetTextParagraph, InsertAtPosition.AnyValid);
     }
 
@@ -248,8 +248,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task InsertAtPPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await InsertAtOnFile(testfile, GetSlidePart, GetSlideTextBody, source, GetSlidePart, GetSlideTextParagraph, InsertAtPosition.AnyValid);
         await InsertAtOnFile(testfile, GetSlidePart, GetSlideTextBody, source, GetSlidePart, GetSlideTextParagraph, InsertAtPosition.AsFirst);
         await InsertAtOnFile(testfile, GetSlidePart, GetSlideTextBody, source, GetSlidePart, GetSlideTextParagraph, InsertAtPosition.NextToFirst);
@@ -261,8 +261,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task InsertAtXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await InsertAtOnFile(testfile, GetFirstSheetPart, GetSheetData, source, GetLastSheetPart, GetSheetDataRow, InsertAtPosition.AnyValid);
         await InsertAtOnFile(testfile, GetFirstSheetPart, GetSheetData, source, GetLastSheetPart, GetSheetDataRow, InsertAtPosition.AsFirst);
         await InsertAtOnFile(testfile, GetFirstSheetPart, GetSheetData, source, GetLastSheetPart, GetSheetDataRow, InsertAtPosition.NextToFirst);
@@ -278,8 +278,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task InsertRelativeTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await InsertRelativeOnFile(testfile, GetMainPart, GetBody, source, GetMainPart, GetTextParagraph, InsertRel.AfterSelf);
         await InsertRelativeOnFile(testfile, GetMainPart, GetBody, source, GetMainPart, GetTextParagraph, InsertRel.BeforeSelf);
     }
@@ -288,8 +288,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task InsertRelativePPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await InsertRelativeOnFile(testfile, GetSlidePart, GetSlideTextBody, source, GetSlidePart, GetSlideTextParagraph, InsertRel.AfterSelf);
         await InsertRelativeOnFile(testfile, GetSlidePart, GetSlideTextBody, source, GetSlidePart, GetSlideTextParagraph, InsertRel.BeforeSelf);
     }
@@ -298,8 +298,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task InsertRelativeXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await InsertRelativeOnFile(testfile, GetFirstSheetPart, GetSheetData, source, GetLastSheetPart, GetSheetDataRow, InsertRel.AfterSelf);
         await InsertRelativeOnFile(testfile, GetFirstSheetPart, GetSheetData, source, GetLastSheetPart, GetSheetDataRow, InsertRel.BeforeSelf);
     }
@@ -312,8 +312,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task RemoveAllChildrenTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await RemoveAllChildrenOnFile(testfile, GetMainPart, GetElementWithoutChildren);
         await RemoveAllChildrenOnFile(testfile, GetMainPart, GetElementWithChildren);
     }
@@ -322,8 +322,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task RemoveAllChildrenPPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await RemoveAllChildrenOnFile(testfile, GetSlidePart, GetElementWithChildren);
         await RemoveAllChildrenOnFile(testfile, GetSlidePart, GetElementWithoutChildren);
         await RemoveAllChildrenOnFile(testfile, GetSlidePart, GetFirstChild);
@@ -333,8 +333,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task RemoveAllChildrenXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await RemoveAllChildrenOnFile(testfile, GetLastSheetPart, GetElementWithChildren);
         await RemoveAllChildrenOnFile(testfile, GetLastSheetPart, GetElementWithoutChildren);
         await RemoveAllChildrenOnFile(testfile, GetLastSheetPart, GetFirstChild);
@@ -344,8 +344,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task RemoveAllTypedChildrenTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await RemoveAllTypedChildrenOnFile(testfile, GetMainPart, GetAnyWithLeafAndCompositeChild, typeof(OpenXmlCompositeElement));
     }
 
@@ -353,8 +353,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task RemoveAllTypedChildrenPPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await RemoveAllTypedChildrenOnFile(testfile, GetSlidePart, GetAnyWithLeafAndCompositeChild, typeof(OpenXmlCompositeElement));
         await RemoveAllTypedChildrenOnFile(testfile, GetSlidePart, GetAnyWithLeafAndCompositeChild, typeof(OpenXmlLeafElement));
     }
@@ -363,8 +363,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task RemoveAllTypedChildrenXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await RemoveAllTypedChildrenOnFile(testfile, GetLastSheetPart, GetAnyWithCompositeChild, typeof(OpenXmlCompositeElement));
     }
 
@@ -372,7 +372,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
     public async Task RemoveAllLeafChildrenXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await RemoveAllTypedChildrenOnFile(testfile, GetLastSheetPart, GetAnyWithLeafChild, typeof(OpenXmlLeafElement));
     }
 
@@ -384,8 +384,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task RemoveChildTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await RemoveChildOnFile(testfile, GetMainPart, GetElementWithChildren, GetAnyChild);
     }
 
@@ -393,8 +393,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task RemoveChildPPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await RemoveChildOnFile(testfile, GetSlidePart, GetSlideTextBody, GetFirstChild);
         await RemoveChildOnFile(testfile, GetSlidePart, GetSlideTextBody, GetAnyChild);
         await RemoveChildOnFile(testfile, GetSlidePart, GetSlideTextBody, GetLastChild);
@@ -404,8 +404,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
     public async Task RemoveChildXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await RemoveChildOnFile(testfile, GetLastSheetPart, GetSheetData, GetAnyChild);
     }
 
@@ -417,8 +417,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task RemoveTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await RemoveOnFile(testfile, GetMainPart, GetAnyLeaf);
         await RemoveOnFile(testfile, GetMainPart, GetAnyComposite);
     }
@@ -427,8 +427,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task RemovePPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await RemoveOnFile(testfile, GetSlidePart, GetSlideTextBody);
         await RemoveOnFile(testfile, GetSlidePart, GetAnyLeaf);
         await RemoveOnFile(testfile, GetSlidePart, GetAnyComposite);
@@ -438,8 +438,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task RemoveXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await RemoveOnFile(testfile, GetLastSheetPart, GetSheetData);
         await RemoveOnFile(testfile, GetLastSheetPart, GetAnyLeaf);
         await RemoveOnFile(testfile, GetLastSheetPart, GetAnyComposite);
@@ -453,8 +453,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task ReplaceChildTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await ReplaceChildOnFile(testfile, GetMainPart, GetBody, GetAnyChild, source, GetMainPart, GetAnyChild, typeof(OpenXmlElement));
     }
 
@@ -462,8 +462,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task ReplaceChildPPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await ReplaceChildOnFile(testfile, GetSlidePart, GetSlideTextBody, GetAnyChild, source, GetSlidePart, GetAnyChild, typeof(OpenXmlElement));
         await ReplaceChildOnFile(testfile, GetSlidePart, GetAnyWithLeafAndCompositeChild, GetAnyCompositeChild, source, GetSlidePart, GetAnyChild, typeof(OpenXmlCompositeElement));
         await ReplaceChildOnFile(testfile, GetSlidePart, GetAnyWithLeafAndCompositeChild, GetAnyLeafChild, source, GetSlidePart, GetAnyChild, typeof(OpenXmlLeafElement));
@@ -473,8 +473,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
     public async Task ReplaceChildXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await ReplaceChildOnFile(testfile, GetLastSheetPart, GetSheetData, GetAnyChild, source, GetLastSheetPart, GetAnyChild, typeof(OpenXmlElement));
     }
 
@@ -486,8 +486,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task DummyIEnumerableForExtendedAttributesTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         using var package = testfile.Open(false);
         var part = package.DescendantParts().FirstOrDefault(_ => _.IsReflectable());
         var dom = part!.RootElement;
@@ -505,7 +505,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task GetAttributeTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await GetAttributeOnFile(testfile, GetMainPart, GetElementWithAttributes);
     }
 
@@ -513,7 +513,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task GetAttributePPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await GetAttributeOnFile(testfile, GetSlidePart, GetElementWithAttributes);
     }
 
@@ -521,7 +521,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task GetAttributeXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await GetAttributeOnFile(testfile, GetLastSheetPart, GetElementWithAttributes);
     }
 
@@ -533,7 +533,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task GetAttributesTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await GetAttributesOnFile(testfile, GetMainPart, GetElementWithoutAttributes);
         await GetAttributesOnFile(testfile, GetMainPart, GetElementWithAttributes);
     }
@@ -542,7 +542,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task GetAttributesPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await GetAttributesOnFile(testfile, GetSlidePart, GetElementWithoutAttributes);
         await GetAttributesOnFile(testfile, GetSlidePart, GetElementWithFixedAttributeOnly);
     }
@@ -551,7 +551,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task GetAttributesXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await GetAttributesOnFile(testfile, GetLastSheetPart, GetElementWithoutAttributes);
         await GetAttributesOnFile(testfile, GetLastSheetPart, GetElementWithFixedAttributeOnly);
     }
@@ -564,8 +564,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task SetAttributeTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await SetAttributeOnFile(testfile, GetMainPart, GetAnyParagraph, source, GetMainPart, GetElementWithFixedAttributeOnly, GetExistingAttribute);
     }
 
@@ -573,8 +573,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task SetAttributePPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await SetAttributeOnFile(testfile, GetSlidePart, GetSlideTextParagraph, source, GetSlidePart, GetElementWithFixedAttributeOnly, GetExistingAttribute);
     }
 
@@ -582,8 +582,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task SetAttributeXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await SetAttributeOnFile(testfile, GetLastSheetPart, GetSheetData, source, GetLastSheetPart, GetElementWithFixedAttributeOnly, GetExistingAttribute);
     }
 
@@ -591,8 +591,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task SetAttributesTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await SetAttributesOnFile(testfile, GetMainPart, GetAnyElement, source, GetMainPart, GetElementWithoutAttributes);
         await SetAttributesOnFile(testfile, GetMainPart, GetAnyElement, source, GetMainPart, GetElementWithAttributes);
     }
@@ -601,8 +601,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task SetAttributesPPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await SetAttributesOnFile(testfile, GetSlidePart, GetAnyComposite, source, GetSlidePart, GetElementWithoutAttributes);
         await SetAttributesOnFile(testfile, GetSlidePart, GetAnyComposite, source, GetSlidePart, GetElementWithFixedAttributeOnly);
     }
@@ -611,8 +611,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task SetAttributesXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         await SetAttributesOnFile(testfile, GetLastSheetPart, GetAnyComposite, source, GetLastSheetPart, GetElementWithoutAttributes);
         await SetAttributesOnFile(testfile, GetLastSheetPart, GetAnyComposite, source, GetLastSheetPart, GetElementWithFixedAttributeOnly);
     }
@@ -625,7 +625,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task RemoveAttributeTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await RemoveAttributeOnFile(testfile, GetMainPart, GetElementWithUnsetAttribute, GetNonExistingFixedAttribute);
         await RemoveAttributeOnFile(testfile, GetMainPart, GetElementWithAttributes, GetExistingAttribute);
         AddExtendedAttributeOnFile(testfile, GetMainPart, GetElementWithFixedAttributeOnly);
@@ -637,7 +637,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task RemoveAttributePPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await RemoveAttributeOnFile(testfile, GetSlidePart, GetElementWithFixedAttributeOnly, GetExistingFixedAttribute);
     }
 
@@ -645,7 +645,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task RemoveAttributeXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await RemoveAttributeOnFile(testfile, GetLastSheetPart, GetElementWithFixedAttributeOnly, GetExistingFixedAttribute);
     }
 
@@ -657,7 +657,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task ClearAllAttributesTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await ClearAllAttributesOnFile(testfile, GetMainPart, GetElementWithoutAttributes);
         await ClearAllAttributesOnFile(testfile, GetMainPart, GetElementWithAttributes);
     }
@@ -666,7 +666,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task ClearAllAttributesPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await ClearAllAttributesOnFile(testfile, GetSlidePart, GetElementWithoutAttributes);
         await ClearAllAttributesOnFile(testfile, GetSlidePart, GetElementWithFixedAttributeOnly);
     }
@@ -675,7 +675,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task ClearAllAttributesXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await ClearAllAttributesOnFile(testfile, GetLastSheetPart, GetElementWithoutAttributes);
         await ClearAllAttributesOnFile(testfile, GetLastSheetPart, GetElementWithFixedAttributeOnly);
     }
@@ -688,8 +688,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task AddNamespaceDeclarationTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, false);
+        using var testfile = OpenFile(testPath, true);
         await AddNamespaceDeclarationOnFile(testfile, GetMainPart, GetElementWithNamespaceDeclarations, source, GetAnyOpenXmlPart, GetElementWithNamespaceDeclarations, GetExistingNamespaceDeclaration);
         await AddNamespaceDeclarationOnFile(testfile, GetMainPart, GetElementWithoutNamespaceDeclarations, source, GetAnyOpenXmlPart, GetElementWithNamespaceDeclarations, GetExistingNamespaceDeclaration);
     }
@@ -701,7 +701,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task NamespaceDeclarationsTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await NamespaceDeclarationsOnFile(testfile, GetAnyOpenXmlPart, GetElementWithNamespaceDeclarations);
         await NamespaceDeclarationsOnFile(testfile, GetAnyOpenXmlPart, GetElementWithoutNamespaceDeclarations);
     }
@@ -712,7 +712,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task RemoveNamespaceDeclarationTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await RemoveNamespaceDeclarationOnFile(testfile, GetAnyOpenXmlPart, GetElementWithNamespaceDeclarations, GetExistingNamespaceDeclaration);
         await RemoveNamespaceDeclarationOnFile(testfile, GetAnyOpenXmlPart, GetElementWithNamespaceDeclarations, GetNonExistingNamespaceDeclaration);
         await RemoveNamespaceDeclarationOnFile(testfile, GetAnyOpenXmlPart, GetElementWithoutNamespaceDeclarations, GetNonExistingNamespaceDeclaration);
@@ -725,7 +725,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task GetOuterXmlTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await GetOuterXmlOnFile(testfile, GetMainPart, GetElementWithoutAttributes);
         await GetOuterXmlOnFile(testfile, GetMainPart, GetElementWithoutChildren);
         await GetOuterXmlOnFile(testfile, GetMainPart, GetElementWithChildren);
@@ -736,7 +736,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task GetOuterXmlPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await GetOuterXmlOnFile(testfile, GetSlidePart, GetElementWithoutAttributes);
         await GetOuterXmlOnFile(testfile, GetSlidePart, GetElementWithoutChildren);
         await GetOuterXmlOnFile(testfile, GetSlidePart, GetElementWithChildren);
@@ -747,7 +747,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task GetOuterXmlXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await GetOuterXmlOnFile(testfile, GetLastSheetPart, GetElementWithoutAttributes);
         await GetOuterXmlOnFile(testfile, GetLastSheetPart, GetElementWithoutChildren);
         await GetOuterXmlOnFile(testfile, GetLastSheetPart, GetElementWithChildren);
@@ -757,7 +757,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
     public async Task GetOuterXmlWithAttributesAndChildrenXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await GetOuterXmlOnFile(testfile, GetLastSheetPart, GetElementWithAttributesAndChildren);
     }
 
@@ -769,7 +769,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task CloneTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await CloneOnFile(testfile, GetMainPart, GetElementWithoutChildren);
         await CloneOnFile(testfile, GetMainPart, GetElementWithoutAttributes);
         await CloneOnFile(testfile, GetMainPart, GetElementWithChildren);
@@ -780,7 +780,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task ClonePPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await CloneOnFile(testfile, GetSlidePart, GetElementWithoutChildren);
         await CloneOnFile(testfile, GetSlidePart, GetElementWithoutAttributes);
         await CloneOnFile(testfile, GetSlidePart, GetElementWithChildren);
@@ -791,7 +791,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task CloneXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await CloneOnFile(testfile, GetLastSheetPart, GetElementWithoutChildren);
         await CloneOnFile(testfile, GetLastSheetPart, GetElementWithoutAttributes);
         await CloneOnFile(testfile, GetLastSheetPart, GetElementWithChildren);
@@ -801,15 +801,15 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
     public async Task CloneWithAttributesAndChildrenXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await CloneOnFile(testfile, GetLastSheetPart, GetElementWithAttributesAndChildren);
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.Empty)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.Empty)]
     public async Task CloneNodeFalseTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await CloneNodeFalseOnFile(testfile, GetMainPart, GetElementWithoutAttributes);
         await CloneNodeFalseOnFile(testfile, GetMainPart, GetElementWithAttributesOnly);
         await CloneNodeFalseOnFile(testfile, GetMainPart, GetElementWithoutChildren);
@@ -820,7 +820,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task CloneNodeFalsePPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await CloneNodeFalseOnFile(testfile, GetSlidePart, GetElementWithoutAttributes);
         await CloneNodeFalseOnFile(testfile, GetSlidePart, GetElementWithAttributesOnly);
         await CloneNodeFalseOnFile(testfile, GetSlidePart, GetElementWithoutChildren);
@@ -831,7 +831,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task CloneNodeFalseXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await CloneNodeFalseOnFile(testfile, GetLastSheetPart, GetElementWithoutAttributes);
         await CloneNodeFalseOnFile(testfile, GetLastSheetPart, GetElementWithAttributesOnly);
         await CloneNodeFalseOnFile(testfile, GetLastSheetPart, GetElementWithoutChildren);
@@ -841,7 +841,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
     public async Task CloneNodeFalseWithAttributesAndChildrenXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await CloneNodeFalseOnFile(testfile, GetLastSheetPart, GetElementWithAttributesAndChildren);
     }
 
@@ -853,7 +853,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task GetInnerXmlTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await GetInnerXmlOnFile(testfile, GetMainPart, GetAnyLeaf);
         await GetInnerXmlOnFile(testfile, GetMainPart, GetAnyComposite);
     }
@@ -862,7 +862,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task GetInnerXmlPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await GetInnerXmlOnFile(testfile, GetSlidePart, GetAnyLeaf);
         await GetInnerXmlOnFile(testfile, GetSlidePart, GetAnyComposite);
     }
@@ -871,7 +871,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task GetInnerXmlXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await GetInnerXmlOnFile(testfile, GetLastSheetPart, GetAnyLeaf);
         await GetInnerXmlOnFile(testfile, GetLastSheetPart, GetAnyComposite);
     }
@@ -880,8 +880,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task SetInnerXmlPPTTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charspptx, false);
+        using var testfile = OpenFile(testPath, true);
         await SetInnerXmlOnFile(testfile, GetSlidePart, GetElementWithoutChildren, source, GetSlidePart, GetElementWithAttributesOnly);
         await SetInnerXmlOnFile(testfile, GetSlidePart, GetElementWithoutChildren, source, GetSlidePart, GetElementWithChildren);
         await SetInnerXmlOnFile(testfile, GetSlidePart, GetElementWithChildren, source, GetSlidePart, GetElementWithAttributesAndChildren);
@@ -892,8 +892,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task SetInnerXmlXSLTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook, false);
+        using var testfile = OpenFile(testPath, true);
         // Only elements that can have children accept inner XML
         await RemoveAllChildrenOnFile(testfile, GetLastSheetPart, GetSheetData);
         await SetInnerXmlOnFile(testfile, GetLastSheetPart, GetElementWithoutChildren, source, GetLastSheetPart, GetElementWithAttributesOnly);
@@ -910,7 +910,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task WriteToTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await WriteToOnFile(testfile, GetMainPart, GetElementWithoutAttributes);
         await WriteToOnFile(testfile, GetMainPart, GetElementWithoutChildren);
         await WriteToOnFile(testfile, GetMainPart, GetElementWithChildren);
@@ -921,7 +921,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetPowerPointDocuments))]
     public async Task WriteToPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await WriteToOnFile(testfile, GetSlidePart, GetSlideTextBody);
         await WriteToOnFile(testfile, GetSlidePart, GetElementWithoutChildren);
         await WriteToOnFile(testfile, GetSlidePart, GetElementWithChildren);
@@ -932,7 +932,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocuments))]
     public async Task WriteToXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await WriteToOnFile(testfile, GetLastSheetPart, GetSheetData);
         await WriteToOnFile(testfile, GetLastSheetPart, GetElementWithoutChildren);
         await WriteToOnFile(testfile, GetLastSheetPart, GetElementWithChildren);
@@ -942,7 +942,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetSpreadsheetDocumentsWithRows))]
     public async Task WriteToWithAttributesAndChildrenXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         await WriteToOnFile(testfile, GetLastSheetPart, GetElementWithAttributesAndChildren);
     }
 
@@ -951,11 +951,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     #region Events
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventAppendChildTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getBody4Event = _ => GetBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getBodyNoEvent = _ => GetBody(_).SetEventHandler(InvalidEventHandler);
 
@@ -963,11 +963,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventPreppendChildTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getBody4Event = _ => GetBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getBodyNoEvent = _ => GetBody(_).SetEventHandler(InvalidEventHandler);
 
@@ -975,11 +975,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventAppendArrayTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getBody4Event = _ => GetBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getTextParagraphNoEvent = _ => GetTextParagraph(_).SetEventHandler(InvalidEventHandler);
 
@@ -987,11 +987,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventAppendIEnumerableTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getBody4Event = _ => GetBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getAnyCompositeNoEvent = _ => GetAnyComposite(_).SetEventHandler(InvalidEventHandler);
 
@@ -999,11 +999,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventInsertBeforeTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getBody4Event = _ => GetBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getTextParagraphNoEvent = _ => GetTextParagraph(_).SetEventHandler(InvalidEventHandler);
 
@@ -1012,11 +1012,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventInsertAfterTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getBody4Event = _ => GetBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getTextParagraphNoEvent = _ => GetTextParagraph(_).SetEventHandler(InvalidEventHandler);
 
@@ -1025,11 +1025,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventInsertAtTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getBody4Event = _ => GetBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getTextParagraphNoEvent = _ => GetTextParagraph(_).SetEventHandler(InvalidEventHandler);
 
@@ -1037,11 +1037,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventInsertRelativeTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getBody4Event = _ => GetBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getTextParagraphNoEvent = _ => GetTextParagraph(_).SetEventHandler(InvalidEventHandler);
 
@@ -1050,20 +1050,20 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventRemoveAllChildrenTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithChildren4Event = _ => GetElementWithChildren(_).SetEventHandler(ValidRemoveEventHandler);
 
         await RemoveAllChildrenOnFile(testfile, GetMainPart, getElementWithChildren4Event);
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventRemoveAllTypedChildrenTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getAnyWithLeafAndCompositeElement4Event = _ => GetAnyWithLeafAndCompositeChild(_).SetEventHandler(ValidRemoveEventHandler);
 
         await RemoveAllTypedChildrenOnFile(testfile, GetMainPart, getAnyWithLeafAndCompositeElement4Event, typeof(OpenXmlCompositeElement));
@@ -1071,20 +1071,20 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventRemoveChildTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getBody4Event = _ => GetBody(_).SetEventHandler(ValidRemoveEventHandler);
 
         await RemoveChildOnFile(testfile, GetMainPart, getBody4Event, GetAnyChild);
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventRemoveTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getAnyChild4Event = _ => GetAnyChild(_).SetEventHandler(ValidRemoveEventHandler);
         GetTargetElement getAnyLeaf4Event = _ => GetAnyLeaf(_).SetEventHandler(ValidRemoveEventHandler);
         GetTargetElement getAnyComposite4Event = _ => GetAnyComposite(_).SetEventHandler(ValidRemoveEventHandler);
@@ -1095,11 +1095,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventReplaceChildTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getAnyChild4Event = _ => GetAnyChild(_).SetEventHandler(ValidReplaceEventHandler);
         GetTargetElement getAnyChildNoEvent = _ => GetAnyChild(_).SetEventHandler(InvalidEventHandler);
 
@@ -1107,10 +1107,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventGetAttributeTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithAttributesNoEvent = _ => GetElementWithAttributes(_).SetEventHandler(InvalidEventHandler);
 
         await GetAttributeOnFile(testfile, GetMainPart, getElementWithAttributesNoEvent);
@@ -1120,7 +1120,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task EventGetAttributesTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithoutAttributesNoEvent = _ => GetElementWithoutAttributes(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesNoEvent = _ => GetElementWithAttributes(_).SetEventHandler(InvalidEventHandler);
 
@@ -1132,8 +1132,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task EventSetAttributeTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getAnyCompositeNoEvent = _ => GetAnyComposite(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesNoEvent = _ => GetElementWithAttributes(_).SetEventHandler(InvalidEventHandler);
 
@@ -1144,8 +1144,8 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task EventSetAttributesTest(string testPath)
     {
-        using var source = TestAssets.OpenFile(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.ParagraphDoc, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.ParagraphDoc, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getAnyCompositeNoEvent = _ => GetAnyComposite(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutAttributesNoEvent = _ => GetElementWithoutAttributes(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithFixedAttributeOnlyNoEvent = _ => GetElementWithFixedAttributeOnly(_).SetEventHandler(InvalidEventHandler);
@@ -1160,7 +1160,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task EventRemoveAttributeTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithAttributesNoEvent = _ => GetElementWithAttributes(_).SetEventHandler(InvalidEventHandler);
 
         await RemoveAttributeOnFile(testfile, GetAnyOpenXmlPart, getElementWithAttributesNoEvent, GetExistingAttribute);
@@ -1170,7 +1170,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task EventClearAllAttributesTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithoutAttributesNoEvent = _ => GetElementWithoutAttributes(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithFixedAttributeOnlyNoEvent = _ => GetElementWithFixedAttributeOnly(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithExtendedAttributeOnlyNoEvent = _ => GetElementWithExtendedAttributeOnly(_).SetEventHandler(InvalidEventHandler);
@@ -1188,7 +1188,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task EventGetOuterXmlTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithoutAttributesNoEvent = _ => GetElementWithoutAttributes(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = _ => GetElementWithoutChildren(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithChildrenNoEvent = _ => GetElementWithChildren(_).SetEventHandler(InvalidEventHandler);
@@ -1204,7 +1204,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task EventCloneTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithoutAttributesNoEvent = _ => GetElementWithoutAttributes(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = _ => GetElementWithoutChildren(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithChildrenNoEvent = _ => GetElementWithChildren(_).SetEventHandler(InvalidEventHandler);
@@ -1220,7 +1220,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task EventCloneNodeFalseTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithoutAttributesNoEvent = _ => GetElementWithoutAttributes(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = _ => GetElementWithoutChildren(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesOnlyNoEvent = _ => GetElementWithAttributesOnly(_).SetEventHandler(InvalidEventHandler);
@@ -1236,7 +1236,7 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     [MethodDataSource(nameof(GetWordprocessingDocuments))]
     public async Task EventGetInnerXmlTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getAnyLeafNoEvent = _ => GetAnyLeaf(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getAnyCompositeNoEvent = _ => GetAnyComposite(_).SetEventHandler(InvalidEventHandler);
 
@@ -1245,11 +1245,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventSetInnerXmlTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithAttributesAndChildren4Event = _ => GetElementWithAttributesAndChildren(_).SetEventHandler(ValidReplaceEventHandler);
 
         GetTargetElement getElementWithAttributesAndChildrenNoEvent = _ => GetElementWithAttributesAndChildren(_).SetEventHandler(InvalidEventHandler);
@@ -1258,10 +1258,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     public async Task EventWriteToTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithoutChildrenNoEvent = _ => GetElementWithoutChildren(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithChildrenNoEvent = _ => GetElementWithChildren(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesAndChildrenNoEvent = _ => GetElementWithAttributesAndChildren(_).SetEventHandler(InvalidEventHandler);
@@ -1276,11 +1276,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     #region PPT Events
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventAppendChildPPTTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getSlideTextBody4Event = _ => GetSlideTextBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getSlideTextBodyNoEvent = _ => GetSlideTextBody(_).SetEventHandler(InvalidEventHandler);
 
@@ -1288,11 +1288,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventPreppendChildPPTTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getSlideTextBody4Event = _ => GetSlideTextBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getSlideTextBodyNoEvent = _ => GetSlideTextBody(_).SetEventHandler(InvalidEventHandler);
 
@@ -1300,11 +1300,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventAppendArrayPPTTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getSlideTextBody4Event = _ => GetSlideTextBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getSlideTextParagraphNoEvent = _ => GetSlideTextParagraph(_).SetEventHandler(InvalidEventHandler);
 
@@ -1312,11 +1312,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventAppendIEnumerablePPTTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getSlideTextBody4Event = _ => GetSlideTextBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getAnyCompositeNoEvent = _ => GetAnyComposite(_).SetEventHandler(InvalidEventHandler);
 
@@ -1324,11 +1324,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventInsertBeforePPTTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getSlideTextBody4Event = _ => GetSlideTextBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getSlideTextParagraphNoEvent = _ => GetSlideTextParagraph(_).SetEventHandler(InvalidEventHandler);
 
@@ -1337,11 +1337,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventInsertAfterPPTTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getSlideTextBody4Event = _ => GetSlideTextBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getSlideTextParagraphNoEvent = _ => GetSlideTextParagraph(_).SetEventHandler(InvalidEventHandler);
 
@@ -1350,11 +1350,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventInsertAtPPTTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getSlideTextBody4Event = _ => GetSlideTextBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getSlideTextParagraphNoEvent = _ => GetSlideTextParagraph(_).SetEventHandler(InvalidEventHandler);
 
@@ -1366,11 +1366,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventInertRelativePPTTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getSlideTextBody4Event = _ => GetSlideTextBody(_).SetEventHandler(ValidInsertEventHandler);
         GetTargetElement getSlideTextParagraphNoEvent = _ => GetSlideTextParagraph(_).SetEventHandler(InvalidEventHandler);
 
@@ -1379,10 +1379,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventRemoveAllChildrenPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithoutChildren4Event = _ => GetElementWithoutChildren(_).SetEventHandler(ValidRemoveEventHandler);
         GetTargetElement getElementWithChildren4Event = _ => GetElementWithChildren(_).SetEventHandler(ValidRemoveEventHandler);
 
@@ -1391,10 +1391,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventRemoveAllTypedChildrenPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getAnyWithLeafAndCompositeElement4Event = _ => GetAnyWithLeafAndCompositeChild(_).SetEventHandler(ValidRemoveEventHandler);
 
         await RemoveAllTypedChildrenOnFile(testfile, GetSlidePart, getAnyWithLeafAndCompositeElement4Event, typeof(OpenXmlCompositeElement));
@@ -1402,10 +1402,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventRemoveChildPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getSlideTextBody4Event = _ => GetSlideTextBody(_).SetEventHandler(ValidRemoveEventHandler);
 
         await RemoveChildOnFile(testfile, GetSlidePart, getSlideTextBody4Event, GetFirstChild);
@@ -1414,10 +1414,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventRemovePPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getSlideTextBody4Event = _ => GetSlideTextBody(_).SetEventHandler(ValidRemoveEventHandler);
         GetTargetElement getAnyChild4Event = _ => GetAnyChild(_).SetEventHandler(ValidRemoveEventHandler);
         GetTargetElement getAnyLeaf4Event = _ => GetAnyLeaf(_).SetEventHandler(ValidRemoveEventHandler);
@@ -1430,11 +1430,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventReplaceChildPPTTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getAnyChild4Event = _ => GetAnyChild(_).SetEventHandler(ValidReplaceEventHandler);
         GetTargetElement getAnyLeafChild4Event = _ => GetAnyLeafChild(_).SetEventHandler(ValidReplaceEventHandler);
         GetTargetElement getAnyCompositeChild4Event = _ => GetAnyCompositeChild(_).SetEventHandler(ValidReplaceEventHandler);
@@ -1446,30 +1446,30 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventGetAttributePPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithAttributesNoEvent = _ => GetElementWithAttributes(_).SetEventHandler(InvalidEventHandler);
 
         await GetAttributeOnFile(testfile, GetSlidePart, getElementWithAttributesNoEvent);
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventGetAttributesPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
 
         await GetAttributesOnFile(testfile, GetSlidePart, GetElementWithFixedAttributeOnly);
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventSetAttributePPTTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getAnyCompositeNoEvent = _ => GetAnyComposite(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesNoEvent = _ => GetElementWithAttributes(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithFixedAttributeOnlyNoEvent = _ => GetElementWithFixedAttributeOnly(_).SetEventHandler(InvalidEventHandler);
@@ -1480,11 +1480,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventSetAttributesPPTTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getAnyCompositeNoEvent = _ => GetAnyComposite(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutAttributesNoEvent = _ => GetElementWithoutAttributes(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithFixedAttributeOnlyNoEvent = _ => GetElementWithFixedAttributeOnly(_).SetEventHandler(InvalidEventHandler);
@@ -1494,19 +1494,19 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventRemoveAttributePPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
 
         await RemoveAttributeOnFile(testfile, GetSlidePart, GetElementWithFixedAttributeOnly, GetExistingFixedAttribute);
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventClearAllAttributesPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithoutAttributesNoEvent = _ => GetElementWithoutAttributes(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithFixedAttributeOnlyNoEvent = _ => GetElementWithFixedAttributeOnly(_).SetEventHandler(InvalidEventHandler);
 
@@ -1515,10 +1515,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventGetOuterXmlPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithoutAttributesNoEvent = _ => GetElementWithoutAttributes(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = _ => GetElementWithoutChildren(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithChildrenNoEvent = _ => GetElementWithChildren(_).SetEventHandler(InvalidEventHandler);
@@ -1531,10 +1531,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventClonePPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithoutAttributesNoEvent = _ => GetElementWithoutAttributes(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = _ => GetElementWithoutChildren(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithChildrenNoEvent = _ => GetElementWithChildren(_).SetEventHandler(InvalidEventHandler);
@@ -1547,10 +1547,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventCloneNodeFalsePPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithoutAttributesNoEvent = _ => GetElementWithoutAttributes(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = _ => GetElementWithoutChildren(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithAttributesOnlyNoEvent = _ => GetElementWithAttributesOnly(_).SetEventHandler(InvalidEventHandler);
@@ -1563,21 +1563,21 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventGetInnerXmlPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
 
         await GetInnerXmlOnFile(testfile, GetSlidePart, GetAnyLeaf);
         await GetInnerXmlOnFile(testfile, GetSlidePart, GetAnyComposite);
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventSetInnerXmlPPTTest(string sourcePath, string testPath)
     {
-        using var source = TestAssets.OpenFile(sourcePath, true);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var source = OpenFile(sourcePath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getElementWithoutChildren4Event = _ => GetElementWithoutChildren(_).SetEventHandler(ValidReplaceEventHandler);
         GetTargetElement getElementWithChildren4Event = _ => GetElementWithChildren(_).SetEventHandler(ValidReplaceEventHandler);
         GetTargetElement getElementWithAttributesAndChildren4Event = _ => GetElementWithAttributesAndChildren(_).SetEventHandler(ValidReplaceEventHandler);
@@ -1593,10 +1593,10 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     public async Task EventWriteToPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         GetTargetElement getSlideTextBodyNoEvent = _ => GetSlideTextBody(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithoutChildrenNoEvent = _ => GetElementWithoutChildren(_).SetEventHandler(InvalidEventHandler);
         GetTargetElement getElementWithChildrenNoEvent = _ => GetElementWithChildren(_).SetEventHandler(InvalidEventHandler);
@@ -1619,11 +1619,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
     // Annotations<T>()
     // RemoveAnnotations(Type)
     // RemoveAnnotations<T>()
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     [Test]
     public async Task AnnotationTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         using var target = testfile.Open(true);
         var hostPart = target.MainPart();
 
@@ -1638,11 +1638,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         await AnnotationCollection(hostPart, GetBody);
     }
 
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
     [Test]
     public async Task AnnotationPPTTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         using var target = testfile.Open(true);
         var hostPart = GetSlidePart(target)!;
 
@@ -1657,11 +1657,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         await AnnotationCollection(hostPart, GetSlideTextBody);
     }
 
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SharedWorkbook)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SharedWorkbook)]
     [Test]
     public async Task AnnotationXSLTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         using var target = testfile.Open(true);
         var hostPart = GetLastSheetPart(target)!;
 
@@ -1680,15 +1680,15 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
 
     #region InvalidOperations
 
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd, TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR)]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SharedWorkbook, TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd, TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx, TestDataStorage.V2FxTestFiles.AsSources.Presentation.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SharedWorkbook, TestDataStorage.V2FxTestFiles.AsSources.Spreadsheet.SharedWorkbook)]
     [Test]
     public void AppendArrayWithElementsOnTree(string sourcePath, string testPath) => Assert.ThrowsExactly<InvalidOperationException>(() =>
     {
-        using var sourcefile = TestAssets.OpenFile(sourcePath, true);
+        using var sourcefile = OpenFile(sourcePath, true);
         using var sourcePackage = sourcefile.Open(true);
-        using var testfile = TestAssets.OpenFile(testPath, false);
+        using var testfile = OpenFile(testPath, false);
         using var testPackage = testfile.Open(false);
         var root = sourcePackage.MainPart().RootElement()!;
 
@@ -1701,24 +1701,24 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
 
     #region Bug Regression
 
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.AsSources.Wordprocessing.Complex1NOR, TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     [Test]
     public void Bug242463_SetRootXmlTest(string sourcePath, string testPath)
     {
-        using var sourcefile = TestAssets.OpenFile(sourcePath, false);
+        using var sourcefile = OpenFile(sourcePath, false);
         using var sourcePackage = sourcefile.Open(false);
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         using var testpackage = testfile.Open(true);
         _ = testpackage.MainPart().RootElement();
         var root2 = new Document(sourcePackage.MainPart().RootElement()!.OuterXml);
         root2.Save((MainDocumentPart) testpackage.MainPart());
     }
 
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
     [Test]
     public async Task Bug247894_LoadDocumentTest(string testPath)
     {
-        using var testfile = TestAssets.OpenFile(testPath, true);
+        using var testfile = OpenFile(testPath, true);
         using var testpackage = testfile.Open(true);
         var root = testpackage.MainPart().RootElement();
         var document = await Assert.That(root).IsTypeOf<Document>();
@@ -1726,11 +1726,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         document!.GetPartRootElement()!.Save();
     }
 
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.ForTestCase.Bug242602_SDT_unknown)]
+    [Arguments(TestDataStorage.V2FxTestFiles.ForTestCase.Bug242602_SDT_unknown)]
     [Test]
     public async Task Bug242602_UnknownElement_Text(string path)
     {
-        using var testfile = TestAssets.OpenFile(path, false);
+        using var testfile = OpenFile(path, false);
         using var testpackage = testfile.Open(false);
         var unknowns = testpackage.DescendantParts()
             .Where(_ => _.IsReflectable())
@@ -1745,11 +1745,11 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         }
     }
 
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.ForTestCase.Bug201775_testfile)]
+    [Arguments(TestDataStorage.V2FxTestFiles.ForTestCase.Bug201775_testfile)]
     [Test]
     public void Bug201775_lockedCanvas(string path)
     {
-        using var testfile = TestAssets.OpenFile(path, false);
+        using var testfile = OpenFile(path, false);
         using var package = testfile.Open(false);
         var doc = ((WordprocessingDocument) package).MainDocumentPart!.Document;
 
@@ -1791,13 +1791,13 @@ public class OpenXmlCompositeElementTestClass : OpenXmlDomTestBase
         }
     }
 
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.BugRegression._680607HelloO14)]
+    [Arguments(TestDataStorage.V2FxTestFiles.BugRegression._680607HelloO14)]
     [Test]
 
     // [Description("Office14: 680607")]
     public void Bug680607_SaveOutWord14Beta2File(string path)
     {
-        using var testfile = TestAssets.OpenFile(path, true);
+        using var testfile = OpenFile(path, true);
         using (var package = testfile.Open(true))
         {
             // <w:fonts xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"

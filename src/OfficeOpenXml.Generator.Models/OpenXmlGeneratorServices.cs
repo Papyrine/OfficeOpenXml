@@ -1,7 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using System.Collections.Concurrent;
 using OfficeOpenXml.Generator.Models;
 using OfficeOpenXml.Generator.Schematron;
 
@@ -12,10 +11,11 @@ public class OpenXmlGeneratorServices
     // Hand-written members of the element classes that have the name of a generated class. Inside an element the name
     // means the member, so the class is written with its namespace. The generator can't see hand-written code: a name
     // that is missing here shows as an error in the generated code, such as CS0119 for the Annotation method.
-    static readonly HashSet<string> handWrittenMembers = new(StringComparer.Ordinal)
-    {
-        "Annotation",
-    };
+    static readonly HashSet<string> handWrittenMembers =
+    [
+        with(StringComparer.Ordinal),
+        "Annotation"
+    ];
 
     readonly Dictionary<string, NamespaceInfo> namespacesByPrefix;
     readonly Dictionary<string, NamespaceInfo> namespacesByUri;

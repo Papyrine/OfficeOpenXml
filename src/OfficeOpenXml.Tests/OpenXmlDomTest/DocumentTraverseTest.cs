@@ -205,13 +205,13 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AutoSpaceDE)]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.Empty)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AutoSpaceDE)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.Empty)]
     public async Task TraverseWordDocument(string path)
     {
         // description = " Case ID: 75567, 75568, 75505, 75506, 76083, 76084";
-        using var file = TestAssets.GetStream(path);
+        using var file = GetStream(path);
         using var doc = WordprocessingDocument.Open(file, false);
 
         var body = doc.MainDocumentPart!.Document!.GetFirstChild<Body>()!;
@@ -231,12 +231,12 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SharedWorkbook)]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SheetData)]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SheetViewsFSB)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SharedWorkbook)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SheetData)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Spreadsheet.Smallset.SheetViewsFSB)]
     public async Task TraverseSpreadSheetDocument(string path)
     {
-        using var file = TestAssets.GetStream(path);
+        using var file = GetStream(path);
         using var excel = SpreadsheetDocument.Open(file, false);
         await TestTraverseDown<Sheets>(excel.WorkbookPart!, excel.WorkbookPart!.Workbook!);
 
@@ -256,12 +256,12 @@ public class DocumentTraverseTest : OpenXmlDomTestBase
     }
 
     [Test]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInbyletterpptx)]
-    [Arguments(TestAssets.TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charspptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInallatoncepptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charsAnimationFlyInbyletterpptx)]
+    [Arguments(TestDataStorage.V2FxTestFiles.Presentation.Smallset.Text_withExtrusion_200charspptx)]
     public async Task TraversePPTDocument(string path)
     {
-        using var file = TestAssets.GetStream(path);
+        using var file = GetStream(path);
         using var ppt = PresentationDocument.Open(file, false);
         await TestTraverseDown<SlideIdList>(ppt.PresentationPart!, ppt.PresentationPart!.Presentation!);
 

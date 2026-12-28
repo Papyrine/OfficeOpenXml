@@ -632,8 +632,9 @@ public static class DataModelWriterExtensions
     }
 
     // Words that a comment can add to a name without saying more: "Linked to Source" for sourceLinked
-    static readonly HashSet<string> fillerWords = new(StringComparer.OrdinalIgnoreCase)
-    {
+    static readonly HashSet<string> fillerWords =
+    [
+        with(StringComparer.OrdinalIgnoreCase),
         "a",
         "an",
         "and",
@@ -649,8 +650,8 @@ public static class DataModelWriterExtensions
         "or",
         "the",
         "to",
-        "with",
-    };
+        "with"
+    ];
 
     // The comment of a property for a child element: its tag and namespace, which the name of the property doesn't
     // give. The description in the data is nearly always the name of the property again, or the summary of the class
@@ -866,16 +867,17 @@ public static class DataModelWriterExtensions
     }
 
     // Words that say what an enum is, and nothing about this one
-    static readonly HashSet<string> enumWords = new(StringComparer.OrdinalIgnoreCase)
-    {
+    static readonly HashSet<string> enumWords =
+    [
+        with(StringComparer.OrdinalIgnoreCase),
         "Definition",
         "Enum",
         "Enumeration",
         "Type",
         "Types",
         "Value",
-        "Values",
-    };
+        "Values"
+    ];
 
     // An enum without a summary in the data gets "Defines the X enumeration.", and many of the others have the words
     // of the name: "Text Wrapping Types" for TextWrappingValues.

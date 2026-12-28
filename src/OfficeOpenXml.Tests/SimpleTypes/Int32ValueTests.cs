@@ -109,7 +109,7 @@ public class Int32ValueTests() : OpenXmlComparableSimpleValueTests<int>(
     [Test]
     public async Task ReadsPercentagesOfStrictDocument()
     {
-        using var stream = TestAssets.GetStream(TestAssets.TestFiles.Strict01);
+        using var stream = GetStream(TestFiles.Strict01);
         using var word = WordprocessingDocument.Open(stream, false);
         var tints = word.MainDocumentPart!.ThemePart!.Theme!.Descendants<Drawing.Tint>().ToList();
 

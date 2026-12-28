@@ -190,7 +190,7 @@ public class ElementScenarios
     {
         var count = 0;
 
-        foreach (var cell in sheetData.Descendants<Cell>())
+        foreach (var unused in sheetData.Descendants<Cell>())
         {
             count++;
         }
@@ -208,7 +208,7 @@ public class ElementScenarios
 
         foreach (var paragraph in formattedParagraphs.ChildElements)
         {
-            foreach (var run in paragraph.Descendants<Run>())
+            foreach (var unused in paragraph.Descendants<Run>())
             {
                 count++;
             }

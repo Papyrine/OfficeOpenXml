@@ -507,18 +507,16 @@ public class UnchangedPartTests
     {
         using var stream = CreateDocument();
 
-        using (var document = WordprocessingDocument.Open(stream, true))
-        {
-            var root = document.MainDocumentPart!.Document!;
-            change(root);
-            await Assert.That(root.IsChanged()).IsTrue().Because(name);
+        using var document = WordprocessingDocument.Open(stream, true);
+        var root = document.MainDocumentPart!.Document!;
+        change(root);
+        await Assert.That(root.IsChanged()).IsTrue().Because(name);
 
-            document.Save();
-            await Assert.That(root.IsChanged()).IsFalse().Because(name);
+        document.Save();
+        await Assert.That(root.IsChanged()).IsFalse().Because(name);
 
-            ReadEverything(root);
-            await Assert.That(root.IsChanged()).IsFalse().Because(name);
-        }
+        ReadEverything(root);
+        await Assert.That(root.IsChanged()).IsFalse().Because(name);
     }
 
     [Test]

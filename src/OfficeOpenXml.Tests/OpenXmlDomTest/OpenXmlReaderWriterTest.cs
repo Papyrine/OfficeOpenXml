@@ -405,8 +405,8 @@ public class OpenXmlReaderWriterTest : OpenXmlDomTestBase
     [Test]
     public void Bug247883()
     {
-        using var stream0 = TestAssets.GetStream(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd, true);
-        using var stream1 = TestAssets.GetStream(TestAssets.TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AutoSpaceDE, true);
+        using var stream0 = GetStream(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AdjustRightInd, true);
+        using var stream1 = GetStream(TestDataStorage.V2FxTestFiles.Wordprocessing.Paragraph.AutoSpaceDE, true);
         using var word0 = WordprocessingDocument.Open(stream0, true);
         using var word1 = WordprocessingDocument.Open(stream1, true);
         var doc = word0.MainDocumentPart!.Document;

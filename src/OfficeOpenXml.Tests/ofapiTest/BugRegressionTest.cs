@@ -56,8 +56,8 @@ public class BugRegressionTest : OpenXmlDomTestBase
         await Assert.That(results.First().Id).IsEqualTo("Sch_IncompleteContentExpectingComplex");
         await Assert.That(results.First().Description).EndsWith(":color>.");
 
-        colorScale.Append(new OfficeOpenXml.Spreadsheet.Color());
-        colorScale.Append(new OfficeOpenXml.Spreadsheet.Color());
+        colorScale.Append(new Spreadsheet.Color());
+        colorScale.Append(new Spreadsheet.Color());
         results = validator.Validate(colorScale).ToList();
         await Assert.That(results).IsEmpty();
     }
@@ -350,7 +350,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var element = new OfficeOpenXml.Spreadsheet.OleObject
+        var element = new Spreadsheet.OleObject
         {
             ShapeId = 1,
             // the EmbeddedObjectProperties is only valid in Office2010.
@@ -379,7 +379,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var element = new OfficeOpenXml.Drawing.Wordprocessing.WrapSquare
+        var element = new Drawing.Wordprocessing.WrapSquare
         {
             WrapText = Drawing.Wordprocessing.WrapTextValues.Left,
             DistanceFromLeft = new()
@@ -441,7 +441,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var shape = new OfficeOpenXml.Drawing.Spreadsheet.Shape
+        var shape = new Drawing.Spreadsheet.Shape
         {
             TextBody = new()
         };
@@ -511,7 +511,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         var validator = new OpenXmlValidator(version);
 
         var tl = new Drawing.Charts.Trendline();
-        tl.AppendChild(new OfficeOpenXml.Drawing.Diagrams.ShapeProperties());
+        tl.AppendChild(new Drawing.Diagrams.ShapeProperties());
         var errors = validator.Validate(tl).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().Node).IsSameReferenceAs(tl);
@@ -562,7 +562,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
         var validator = new OpenXmlValidator(version);
 
         // change <xsd:any > to <xsd:any minOccurs=0 in CT_OfficeArtExtension"
-        var ext = new OfficeOpenXml.Drawing.Extension
+        var ext = new Drawing.Extension
         {
             Uri = "test"
         };
@@ -585,7 +585,7 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var element = new OfficeOpenXml.Drawing.Spreadsheet.Shape();
+        var element = new Drawing.Spreadsheet.Shape();
         var errors = validator.Validate(element).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().Description.LastIndexOf(" List of possible elements expected:")).IsEqualTo("The element has incomplete content.".Length);
@@ -597,12 +597,12 @@ public class BugRegressionTest : OpenXmlDomTestBase
     {
         var validator = new OpenXmlValidator(version);
 
-        var element = new OfficeOpenXml.Drawing.Spreadsheet.Shape();
+        var element = new Drawing.Spreadsheet.Shape();
         var errors = validator.Validate(element).ToList();
         await Assert.That(errors).HasSingleItem();
         await Assert.That(errors.First().Description.LastIndexOf(" List of possible elements expected:")).IsEqualTo("The element has incomplete content.".Length);
 
-        element.AppendChild(new OfficeOpenXml.Drawing.Spreadsheet.TextBody());
+        element.AppendChild(new Drawing.Spreadsheet.TextBody());
         var errors2 = validator.Validate(element).ToList();
         await Assert.That(errors2.Count).IsEqualTo(2);
 

@@ -6,7 +6,6 @@ using OfficeOpenXml.Wordprocessing;
 #pragma warning disable CS8981
 using a = OfficeOpenXml.Drawing;
 using pic = OfficeOpenXml.Drawing.Pictures;
-using w = OfficeOpenXml.Wordprocessing;
 using wp = OfficeOpenXml.Drawing.Wordprocessing;
 using x = OfficeOpenXml.Spreadsheet;
 #pragma warning restore CS8981
@@ -139,7 +138,7 @@ public class OpenXmlPackageTest
                             new Run(
                                 new RunProperties(
                                     new NoProof()),
-                                new w.Drawing(
+                                new Drawing(
                                     new wp.Inline(
                                         new wp.Extent
                                         {
@@ -237,7 +236,7 @@ public class OpenXmlPackageTest
             {
                 var firstText = document.MainDocumentPart!.Document!.Descendants<Text>().First();
                 await Assert.That(firstText.Text).IsEqualTo("Hello World");
-                await Assert.That(document.MainDocumentPart.Document.Descendants<w.Drawing>()).HasSingleItem();
+                await Assert.That(document.MainDocumentPart.Document.Descendants<Drawing>()).HasSingleItem();
                 await Assert.That(document.MainDocumentPart.GetPartById("rId6") is ImagePart).IsTrue();
             }
         }

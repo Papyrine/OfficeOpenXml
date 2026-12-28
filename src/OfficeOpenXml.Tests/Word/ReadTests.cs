@@ -289,7 +289,7 @@ public class ReadTests
         await Assert.That(read.Styles["Renamed"]!.Value.ToOpenXml()).IsSameReferenceAs(grid);
 
         // Its id used by another style
-        var other = (OfficeOpenXml.Wordprocessing.Style) grid.CloneNode(true);
+        var other = (W.Style) grid.CloneNode(true);
         other.StyleId = "TableGrid";
         root.AppendChild(other);
         await Assert.That(read.Styles["TableGrid"]!.Value.ToOpenXml()).IsSameReferenceAs(other);

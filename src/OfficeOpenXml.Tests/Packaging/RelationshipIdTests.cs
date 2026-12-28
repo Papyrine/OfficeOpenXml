@@ -1,5 +1,3 @@
-using OfficeOpenXml.Presentation;
-
 /// <summary>
 /// The parts, links, other external relationships and media of a part share their IDs. A part that was added with one
 /// that is in use got no relationship, and no error said so. It was gone when the document was opened again, and so was
@@ -174,6 +172,9 @@ public class RelationshipIdTests
     static List<string> PartNames(MemoryStream stream)
     {
         using var archive = new ZipArchive(new MemoryStream(stream.ToArray()), ZipArchiveMode.Read);
-        return archive.Entries.Select(_ => _.FullName).Order(StringComparer.Ordinal).ToList();
+        return archive.Entries
+            .Select(_ => _.FullName)
+            .Order(StringComparer.Ordinal)
+            .ToList();
     }
 }

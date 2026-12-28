@@ -15,7 +15,8 @@ public sealed record QName(string Prefix, string Name) : IComparable<QName>
         _ => string.Empty,
     };
 
-    public bool Equals(QName other) =>
+    public bool Equals(QName? other) =>
+        other is not null &&
         string.Equals(Prefix, other.Prefix, StringComparison.Ordinal) &&
         string.Equals(Name, other.Name, StringComparison.Ordinal);
 
@@ -35,8 +36,13 @@ public sealed record QName(string Prefix, string Name) : IComparable<QName>
 
     // By ordinal, as everything the generator sorts, so that the generated files don't depend on the culture
     // of the computer. In Danish, "aa" comes after "z".
-    public int CompareTo(QName other)
+    public int CompareTo(QName? other)
     {
+        if (other is null)
+        {
+            return 1;
+        }
+
         var prefix = string.CompareOrdinal(Prefix, other.Prefix);
 
         if (prefix != 0)

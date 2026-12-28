@@ -486,7 +486,10 @@ public class ElementTreeTests
     public async Task ChangesBetweenSearches(int seed)
     {
         var random = new Random(seed);
-        var expected = Enumerable.Range(0, 100).Select(_ => (OpenXmlElement) new Run()).ToList();
+        var expected = Enumerable
+            .Range(0, 100)
+            .Select(OpenXmlElement (_) => new Run())
+            .ToList();
         var parent = new Paragraph(expected);
         var other = new Paragraph(Enumerable.Range(0, 100).Select(_ => new Run()));
 
@@ -496,7 +499,7 @@ public class ElementTreeTests
         for (var i = 0; i < 5000; i++)
         {
             position = random.Next(20) == 0 ? random.Next(expected.Count) : position + random.Next(3) - 1;
-            position = System.Math.Min(System.Math.Max(position, 0), expected.Count - 1);
+            position = Math.Min(Math.Max(position, 0), expected.Count - 1);
             var element = expected[position];
             var before = position == 0 ? null : expected[position - 1];
 
@@ -508,7 +511,7 @@ public class ElementTreeTests
                     await Assert.That(ReferenceEquals(element.PreviousSibling(), before)).IsTrue();
                     break;
                 case 3:
-                    expected.Insert(position, parent.InsertBefore(new Run(), element)!);
+                    expected.Insert(position, parent.InsertBefore(new Run(), element));
                     break;
                 case 4:
                     var added = new Run();

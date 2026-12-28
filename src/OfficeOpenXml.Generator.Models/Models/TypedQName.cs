@@ -6,8 +6,13 @@ namespace OfficeOpenXml.Generator.Models;
 public sealed record TypedQName(QName Type, QName QName) :
     IComparable<TypedQName>
 {
-    public int CompareTo(TypedQName other)
+    public int CompareTo(TypedQName? other)
     {
+        if (other is null)
+        {
+            return 1;
+        }
+
         var first = Type.CompareTo(other.Type);
 
         if (first != 0)

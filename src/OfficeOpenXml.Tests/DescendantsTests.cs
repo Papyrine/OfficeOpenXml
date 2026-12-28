@@ -62,7 +62,7 @@ public class DescendantsTests
     public async Task CanBeEnumeratedAgain()
     {
         var body = Tree();
-        var all = body.Descendants();
+        var all = body.Descendants().ToList();
         var expected = Names(all);
 
         await Assert.That(Names(all)).IsEqualTo(expected);

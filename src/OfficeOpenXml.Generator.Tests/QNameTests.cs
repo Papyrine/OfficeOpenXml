@@ -22,4 +22,15 @@ public class QNameTests
         await Assert.That(larger.CompareTo(smaller)).IsGreaterThan(0);
         await Assert.That(smaller.CompareTo(QName.Parse(first))).IsEqualTo(0);
     }
+
+    [Test]
+    public async Task NullIsNotEqualAndComesFirst()
+    {
+        var name = QName.Parse("s:a");
+        var typed = TypedQName.Parse("s:a/s:b");
+
+        await Assert.That(name.CompareTo(null)).IsGreaterThan(0);
+        await Assert.That(typed.CompareTo(null)).IsGreaterThan(0);
+        await Assert.That(name.Equals((QName?) null)).IsFalse();
+    }
 }

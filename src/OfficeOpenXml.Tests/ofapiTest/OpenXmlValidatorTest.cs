@@ -483,7 +483,7 @@ public class OpenXmlValidatorTest
         //  </xsd:complexType>
 
         // ***** good case ******
-        var element = new OfficeOpenXml.Drawing.Spreadsheet.ColumnId
+        var element = new Drawing.Spreadsheet.ColumnId
         {
             Text = "0"
         };
@@ -1039,7 +1039,7 @@ public class OpenXmlValidatorTest
         // <xsd:element name="ScriptLanguage" type="xsd:nonNegativeInteger">
 
         // ***** good case ******
-        var element = new OfficeOpenXml.Vml.Spreadsheet.ScriptLanguage
+        var element = new Vml.Spreadsheet.ScriptLanguage
         {
             Text = "20"
         };
@@ -1084,7 +1084,7 @@ public class OpenXmlValidatorTest
         // </xsd:complexType>
 
         // ***** good case ******
-        var element = new OfficeOpenXml.Vml.Wordprocessing.TopBorder
+        var element = new Vml.Wordprocessing.TopBorder
         {
             Width = 1
         };
@@ -1670,7 +1670,7 @@ public class OpenXmlValidatorTest
         // </xsd:complexType>
 
         // ***** good case ******
-        var element = new OfficeOpenXml.Drawing.Diagrams.Category
+        var element = new Drawing.Diagrams.Category
         {
             Priority = 1,
             Type = string.Empty
@@ -2560,17 +2560,17 @@ public class OpenXmlValidatorTest
     [Test]
     public async Task DspInDiagramTest()
     {
-        var element = new OfficeOpenXml.Office.Drawing.Drawing
+        var element = new Office.Drawing.Drawing
         {
             ShapeTree = new(
-                                                new OfficeOpenXml.Office.Drawing.GroupShapeNonVisualProperties(
-                                                        new OfficeOpenXml.Office.Drawing.NonVisualDrawingProperties
-                                                        {
-                                                            Id = 0,
-                                                            Name = string.Empty
-                                                        },
-                                                        new OfficeOpenXml.Office.Drawing.NonVisualGroupDrawingShapeProperties()),
-                                                new OfficeOpenXml.Office.Drawing.GroupShapeProperties())
+                new Office.Drawing.GroupShapeNonVisualProperties(
+                    new Office.Drawing.NonVisualDrawingProperties
+                    {
+                        Id = 0,
+                        Name = string.Empty
+                    },
+                    new Office.Drawing.NonVisualGroupDrawingShapeProperties()),
+                new Office.Drawing.GroupShapeProperties())
         };
 
         // ***** good case ******
@@ -2597,10 +2597,10 @@ public class OpenXmlValidatorTest
     /// </summary>
     [Test]
     public void ExpectedExceptionOnValidate2Test() => Assert.ThrowsExactly<InvalidOperationException>(() =>
-                                                               {
-                                                                   var o14Element = new StartBorder();
-                                                                   O12Validator.Validate(o14Element);
-                                                               });
+    {
+        var o14Element = new StartBorder();
+        O12Validator.Validate(o14Element);
+    });
 
     /// <summary>
     /// A test for the O14 schema constraint data.
@@ -2948,8 +2948,8 @@ public class OpenXmlValidatorTest
     public async Task SchemaValidationOnMcAttributeTest()
     {
         var xml = """<w:document xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14" """ +
-                    """xmlns:w14="http://schemas.microsoft.com/office/word/2007/5/30/wordml" """ +
-                    """xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p w14:paraId="017B6C57" w14:editId="32F17AD3" w:rsidR="00A35C47"  /></w:body></w:document>""";
+                  """xmlns:w14="http://schemas.microsoft.com/office/word/2007/5/30/wordml" """ +
+                  """xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p w14:paraId="017B6C57" w14:editId="32F17AD3" w:rsidR="00A35C47"  /></w:body></w:document>""";
 
         var element = new Document(xml);
 
@@ -2968,8 +2968,8 @@ public class OpenXmlValidatorTest
     {
         // the "w14" is a beta namespace in this xml fragment.
         var xml = """<w:document xmlns:w14="http://schemas.microsoft.com/office/word/2007/5/30/wordml" """ +
-            """xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" """ +
-        """xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" mc:Ignorable="w14"><w:body><w:p w:rsidR="00A35C47" w14:paraId="017B6C57" w14:editId="32F17AD3" /></w:body></w:document>""";
+                  """xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" """ +
+                  """xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" mc:Ignorable="w14"><w:body><w:p w:rsidR="00A35C47" w14:paraId="017B6C57" w14:editId="32F17AD3" /></w:body></w:document>""";
 
         var element = new Document(xml);
         var p = (Wordprocessing.Paragraph) element.Body!.FirstChild!;

@@ -9,10 +9,10 @@ public class FlatOpcAndCloningTests
     public async Task DocumentsHaveIdenticalParts()
     {
         // Arrange
-        using var stream = TestAssets.GetStream(TestAssets.TestFiles.HelloWorldDocx);
+        using var stream = GetStream(TestFiles.HelloWorldDocx);
         using var docxDocument = WordprocessingDocument.Open(stream, false);
 
-        using var xml = TestAssets.GetStream(TestAssets.TestFiles.HelloWorldFlatOpc);
+        using var xml = GetStream(TestFiles.HelloWorldFlatOpc);
         using var flatOpcDocument = WordprocessingDocument.FromFlatOpcDocument(XDocument.Load(xml));
 
         // Act
@@ -27,7 +27,7 @@ public class FlatOpcAndCloningTests
     public async Task CanCloneDocxDocument()
     {
         // Arrange
-        using var stream = TestAssets.GetStream(TestAssets.TestFiles.HelloWorldDocx);
+        using var stream = GetStream(TestFiles.HelloWorldDocx);
         using var docxDocument = WordprocessingDocument.Open(stream, false);
 
         // Act and Assert (no exception thrown)
@@ -40,7 +40,7 @@ public class FlatOpcAndCloningTests
     public async Task CanCloneFlatOpcDocument()
     {
         // Arrange
-        using var xml = TestAssets.GetStream(TestAssets.TestFiles.HelloWorldFlatOpc);
+        using var xml = GetStream(TestFiles.HelloWorldFlatOpc);
         using var flatOpcDocument = WordprocessingDocument.FromFlatOpcDocument(XDocument.Load(xml));
 
         // Act and Assert (no exception thrown)
