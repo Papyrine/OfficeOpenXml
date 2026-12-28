@@ -58,7 +58,7 @@ public class WildcardTests
         new AnyParticle(XsdAny.TargetNamespace, 2, 3).ParticleValidator.TryMatch(match, context);
 
         await Assert.That((object)match.Match).IsEqualTo(expected);
-        await Assert.That(match.LastMatchedElement).IsSameReferenceAs(count == 0 ? null : parent.ChildElements[System.Math.Min(count, 3) - 1]);
+        await Assert.That(match.LastMatchedElement).IsSameReferenceAs(count == 0 ? null : parent.ChildElements[Math.Min(count, 3) - 1]);
     }
 
     [Test]

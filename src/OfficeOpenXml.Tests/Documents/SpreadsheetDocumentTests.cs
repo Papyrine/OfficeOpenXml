@@ -4,7 +4,7 @@
 [InheritsTests]
 public class SpreadsheetDocumentTests : DocumentTests<SpreadsheetDocument>
 {
-    protected override string Path => TestAssets.TestDataStorage.V2FxTestFiles.Bvt.PerformanceEng;
+    protected override string Path => TestDataStorage.V2FxTestFiles.Bvt.PerformanceEng;
 
     protected override void AddMainPart(SpreadsheetDocument source) => source.AddWorkbookPart().Workbook = new();
 

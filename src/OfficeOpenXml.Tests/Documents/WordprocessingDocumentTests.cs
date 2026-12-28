@@ -6,7 +6,7 @@ using OfficeOpenXml.Wordprocessing;
 [InheritsTests]
 public class WordprocessingDocumentTests : DocumentTests<WordprocessingDocument>
 {
-    protected override string Path => TestAssets.TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm;
+    protected override string Path => TestDataStorage.V2FxTestFiles.Bvt.Complex2005_12rtm;
 
     protected override void AddMainPart(WordprocessingDocument source) => source.AddMainDocumentPart().Document = new();
 
@@ -47,7 +47,7 @@ public class WordprocessingDocumentTests : DocumentTests<WordprocessingDocument>
     {
         var ns = XNamespace.Get("http://schemas.microsoft.com/office/2006/xmlPackage");
 
-        using var data = TestAssets.GetStream(TestAssets.TestFiles.Svg);
+        using var data = GetStream(TestFiles.Svg);
         using var resultDoc = WordprocessingDocument.Open(data, false);
         var r = resultDoc.ToFlatOpcString();
         var xml = XDocument.Parse(r);

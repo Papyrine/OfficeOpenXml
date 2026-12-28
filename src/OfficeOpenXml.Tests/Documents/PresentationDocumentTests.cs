@@ -4,7 +4,7 @@
 [InheritsTests]
 public class PresentationDocumentTests : DocumentTests<PresentationDocument>
 {
-    protected override string Path => TestAssets.TestDataStorage.V2FxTestFiles.Bvt.O12Typical;
+    protected override string Path => TestDataStorage.V2FxTestFiles.Bvt.O12Typical;
 
     protected override void AddMainPart(PresentationDocument source) => source.AddPresentationPart().Presentation = new();
 

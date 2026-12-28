@@ -54,7 +54,7 @@ public class SharedParagraphIdGeneratorTests
         body2.AddChild(p2);
 
         // Assert
-        await Assert.That(p2.ParagraphId).IsNotEqualTo(p1.ParagraphId);
+        await Assert.That(p2.ParagraphId)!.IsNotEqualTo(p1.ParagraphId);
         await Assert.That(shared.Count).IsEqualTo(2);
     }
 
@@ -94,7 +94,7 @@ public class SharedParagraphIdGeneratorTests
 
         // Assert
         await Assert.That(previousValue).IsNotNull();
-        await Assert.That(p2.ParagraphId).IsNotEqualTo(previousValue);
+        await Assert.That(p2.ParagraphId)!.IsNotEqualTo(previousValue);
         await Assert.That(shared.Count).IsEqualTo(2);
     }
 }
