@@ -29,7 +29,7 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup Condition=" '$(Upstream)' == 'true' ">
-    <Compile Include="Program.cs;Scenarios\*.cs" />
+    <Compile Include="Program.cs;GlobalUsings.cs;Scenarios\*.cs" />
     <PackageReference Include="DocumentFormat.OpenXml" />
   </ItemGroup>
 
