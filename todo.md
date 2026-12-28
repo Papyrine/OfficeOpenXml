@@ -61,9 +61,14 @@ None of the test documents has `a14:m`, `a16:rowId` or `a16:colId`, so each need
 
 ## 4. Performance
 
-`docs/Differences.md` has the results of the `Scenarios` benchmarks at `d48065f8`, and `docs/Streaming.md` those of the streaming benchmarks.
+`docs/Differences.md` has the results of the `Scenarios` benchmarks at `4a5351ce`, and `docs/Streaming.md` those of the streaming benchmarks.
 
-- [ ] **Run the scenarios again.** The tables in `docs/Differences.md` don't have what was improved after `d48065f8`, such as saving each part once, `OpenXmlReader` and validation. Ask first, as described below.
+- [ ] **System.IO.Packaging 11 makes editing cost more on .NET 11.** 0.3.0 depends on 10.0.2, and `main` on 11.0.1 since `726ae1e3`. Decide before 0.4.0 whether to go back. Measured on 2026-12-28 with the library at `d48065f8` and only the version of the package changed:
+  - Updating a cell and saving allocated 18.85 MB with 10.0.2 and 20.41 MB with 11.0.1. Replacing text in a presentation allocated 5.80 MB and 6.13 MB.
+  - In a loop with a stopwatch, updating a cell took 42 ms with 10.0.2 and 55 ms with 11.0.1. Nearly all of that was .NET collecting garbage in the background while the sheet was loaded. With `DOTNET_gcConcurrent=0` it took 47 to 49 ms and 49 to 50 ms. The `Scenarios` benchmarks don't show it: `main` with 11.0.1 took as long as `d48065f8` with 10.0.2. For the presentation there was no difference in time.
+  - The cause: to not decompress content that is replaced anyway, `ZipStreamManager` in version 11 opens a part that is overwritten with `ZipArchiveEntry.Open(FileAccess.Write)`. That starts with an empty `MemoryStream`, which doubles until the part fits. Version 10 used the buffer that the part was read into. This is from [dotnet/runtime#129698](https://github.com/dotnet/runtime/pull/129698), and the code was still the same on their `main` on 2026-12-28. The new code is only in the net11.0 assembly of the package, and saves memory for parts that are only read or only written.
+  - A `MemoryStream` that starts with the size of the old content would avoid most of it. That is a change to System.IO.Compression, so it would have to be suggested to dotnet/runtime. A search there found no issue about it.
+  - The same change makes `part.GetStream(FileMode.Open, FileAccess.Read)` return a stream that can't seek when the document is open for editing, unless the part isn't compressed or was changed. With 10.0.2 it could. Nothing in this library, Morph, Parchment or Excelsior was found that seeks in one.
 - [ ] **Let others remove their workarounds.** Some code in Morph and Parchment avoids what was slow in upstream's package. It can go once they use a version with the changes above. Both get this library from NuGet, so not before a release. Checked on 2026-12-28, by reading the code:
   - Parchment doesn't call `Save` before it closes a document (`RegisteredDocxTemplate.cs`, `RegisteredMarkdownTemplate.cs`). `ScopeTreeRunner.cs` and `MarkdownTokenBlocks.cs` collect the blocks to remove, and then take them out of each parent in one pass.
   - Morph makes a set of the elements that follow a paragraph in `DocumentOutline.cs`, to not need `PreviousSibling`.
@@ -74,7 +79,7 @@ How to measure, for the next change:
 
 - On a computer with fast and slow cores, a process can run on either. On an Intel Core Ultra X7 358H the same benchmark took 763 µs in one process and 227 µs in another. In the same run, another benchmark took twice as long with this library as with upstream's, and 41% less time when both ran on the fast cores. Limit the run to the fast ones, by setting the affinity of the PowerShell session that starts it. The processes it starts get the same: `[Diagnostics.Process]::GetCurrentProcess().ProcessorAffinity = 0xF` for the first four.
 
-- Ask the maintainer before starting a run. All of the scenarios take about 45 minutes, and the computer has to be idle. For one change, only run the scenarios that it affects, with `--filter`. Add `--launchCount 1` for a first look in one process.
+- Ask the maintainer before starting a run. All of the scenarios take about 55 minutes, and the computer has to be idle. For one change, only run the scenarios that it affects, with `--filter`. Add `--launchCount 1` for a first look in one process.
 - Start when the CPU use has been below 10% for half a minute, and log it during the run, for example with `typeperf`. Other builds on the same computer change the results.
 - Each scenario runs in three processes. `*-report-full-compressed.json` has the times of each. Only trust a difference that shows in all three, because processes with the same library differed by up to 12%.
 - Compare the two libraries within one run. In a second run on the same day, the times of upstream's package were up to 10% higher, and its first use in a new process took a quarter of the time.

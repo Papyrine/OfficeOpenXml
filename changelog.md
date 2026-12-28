@@ -26,6 +26,10 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 - In `OfficeOpenXml.Word`, adding a block to a body no longer gets slower with every block. It did after `Body.Section` was used, and when tables and paragraphs took turns. `HyperlinkView.Url` no longer gets slower with more links in the document, and `FormattingResolver` hardly does with more styles.
 - In `OfficeOpenXml.Html`, adding a link no longer gets slower with every link in the document or worksheet. Converting html with 1,000 links to a docx took 4.7 ms, where it was 48.6 ms. The id of a link that was deleted is no longer used again for the next one.
 - Also in `OfficeOpenXml.Html`, appending html to a body with section properties no longer gets slower with every block, and setting html with a line break in a cell takes less time and memory in a workbook with many cell formats.
+- Compared with `DocumentFormat.OpenXml` 3.5.1, reading a document now takes 58% to 80% less time and 18% to 62% less memory, creating one 16% to 26% less time, and validating one 48% less time and 61% less memory. Changing a document and saving it takes 46% less time for Word, 60% for Excel and 9% to 13% for PowerPoint.
+- `OfficeOpenXml` now depends on System.IO.Packaging 11.0.1, where it was 10.0.2. On .NET 11, that version allocates more when a document is changed and saved, by 1.6 MB for a workbook with a sheet of 1.5 MB. Also on .NET 11, when a document is open for editing, `part.GetStream(FileMode.Open, FileAccess.Read)` now usually returns a stream that can't seek, as it already did for a document that is open for reading. Copy it to a `MemoryStream` to seek in it. `part.GetStream()` still returns one that can.
+
+The measurements: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/Differences.md#measurements
 
 ## 0.3.0
 

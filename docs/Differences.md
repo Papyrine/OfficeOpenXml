@@ -104,52 +104,55 @@ No other difference is expected, and [the measurements](#measurements) show no u
 
 ### Measurements
 
-**Reading a document took 42% to 76% less time than with upstream's package, and 16% to 58% less memory. Creating one took 15% to 24% less time and 35% to 42% less memory, and validating one took 29% less time. Changing a document and saving it took 23% to 61% less time, except that adding a slide to a presentation took the same time and memory.**
+**Reading a document took 58% to 80% less time than with upstream's package, and 18% to 62% less memory. Creating one took 16% to 26% less time and 35% to 42% less memory, and 51% less time when `Save` is called before it is closed. Validating one took 48% less time and 61% less memory. Changing a document and saving it took 46% less time for Word, 60% for Excel and 9% to 13% for PowerPoint, which is the only one that allocated more, by 1% to 5%.**
 
 | | Upstream | This fork | Time ratio | Upstream allocated | This fork allocated |
 |---|--:|--:|--:|--:|--:|
 | **Word** | | | | | |
-| Create a document | 0.51 ms | 0.44 ms | **0.85** | 0.49 MB | **0.32 MB** |
-| Read the text | 8.45 ms | 3.60 ms | **0.43** | 3.93 MB | **2.20 MB** |
-| Read the text of 5,000 paragraphs in ten nested tables | 9.10 ms | 2.21 ms | **0.24** | 2.83 MB | **1.28 MB** |
-| Replace text and save | 10.77 ms | 6.24 ms | **0.58** | 5.25 MB | **3.70 MB** |
-| Validate | 28.35 ms | 20.15 ms | **0.71** | 18.08 MB | **15.22 MB** |
+| Create a document | 0.54 ms | 0.40 ms | **0.74** | 0.49 MB | **0.32 MB** |
+| Create a document, call `Save` and close it | 0.90 ms | 0.44 ms | **0.49** | 0.55 MB | **0.34 MB** |
+| Read the text | 8.91 ms | 2.97 ms | **0.33** | 3.93 MB | **1.99 MB** |
+| Read the text of 5,000 paragraphs in ten nested tables | 9.09 ms | 1.84 ms | **0.20** | 2.83 MB | **1.28 MB** |
+| Replace text and save | 10.89 ms | 5.87 ms | **0.54** | 5.25 MB | **3.54 MB** |
+| Validate | 29.45 ms | 15.38 ms | **0.52** | 18.03 MB | **6.96 MB** |
 | **Excel** | | | | | |
-| Create, 10,000 cells | 14.19 ms | 10.78 ms | **0.76** | 8.59 MB | **5.25 MB** |
-| Create with `OpenXmlWriter`, 100,000 cells | 110.31 ms | 91.12 ms | **0.83** | 83.89 MB | **48.72 MB** |
-| Read the cells | 101.97 ms | 27.01 ms | **0.26** | 33.78 MB | **15.21 MB** |
-| Read the cells with `OpenXmlReader` | 49.84 ms | 28.95 ms | **0.58** | 33.31 MB | **14.90 MB** |
-| Read the cells of a workbook that is open for editing | 121.75 ms | 31.29 ms | **0.26** | 40.89 MB | **17.09 MB** |
-| Update a cell and save | 97.66 ms | 37.65 ms | **0.39** | 32.78 MB | **18.91 MB** |
+| Create, 10,000 cells | 13.16 ms | 9.72 ms | **0.74** | 8.59 MB | **5.25 MB** |
+| Create with `OpenXmlWriter`, 100,000 cells | 107.26 ms | 90.53 ms | **0.84** | 83.90 MB | **48.72 MB** |
+| Read the cells | 105.83 ms | 24.00 ms | **0.23** | 33.78 MB | **15.20 MB** |
+| Read the cells with `OpenXmlReader` | 50.68 ms | 21.35 ms | **0.42** | 33.31 MB | **14.74 MB** |
+| Read the cells of a workbook that is open for editing | 120.20 ms | 24.14 ms | **0.20** | 40.89 MB | **15.50 MB** |
+| Update a cell and save | 92.52 ms | 36.95 ms | **0.40** | 32.78 MB | **20.47 MB** |
 | **PowerPoint** | | | | | |
-| Read the text | 3.59 ms | 1.52 ms | **0.42** | 2.81 MB | **2.35 MB** |
-| Replace text and save | 4.07 ms | 3.14 ms | **0.77** | 6.02 MB | 5.80 MB |
-| Add a slide and save | 2.13 ms | 2.08 ms | 0.98 | 5.35 MB | 5.33 MB |
+| Read the text | 3.44 ms | 1.41 ms | **0.41** | 2.81 MB | **2.32 MB** |
+| Replace text and save | 3.86 ms | 3.50 ms | **0.91** | 6.02 MB | 6.10 MB |
+| Add a slide and save | 2.48 ms | 2.17 ms | **0.87** | 5.35 MB | 5.60 MB |
 | **First use in a new process** | | | | | |
-| Create a Word document | 23.71 ms | 23.21 ms | 0.98 | 0.49 MB | **0.32 MB** |
-| Read the text of a Word document | 185.42 ms | 162.88 ms | 0.88 | 3.96 MB | **2.20 MB** |
+| Create a Word document | 23.38 ms | 21.17 ms | **0.91** | 0.49 MB | **0.32 MB** |
+| Read the text of a Word document | 187.56 ms | 148.13 ms | **0.79** | 3.96 MB | **2.01 MB** |
 
-- A time ratio in bold was lower in all three processes. The other differences in time are no larger than those between processes that run the same library. Memory in bold differs by more than 10%.
-- **First use**: creating was faster in 19 of the 20 processes than upstream's median, and reading in all 20.
+- A time ratio is in bold when each process of this fork took less time than every process of upstream's package. For first use, it is when all 20 took less than the median of upstream's package. Memory in bold differs by more than 10%.
+- **Changing and saving** allocates more with System.IO.Packaging 11 than with version 10. This fork ran with 11.0.1, which its package depends on, and upstream's package with 10.0.2, which that one depends on. On .NET 11, version 11 writes a changed part to a new buffer that starts empty and has to grow, where version 10 used the one that the part was read into. With 10.0.2, an earlier version of this fork allocated 5.80 MB for replacing text in a presentation and 18.85 MB for updating a cell. With 11.0.1, the same version allocated 6.13 MB and 20.41 MB.
 
 What is done for nearly every element, so that small costs add up:
 
 | | Upstream | This fork | Time ratio | Upstream allocated | This fork allocated |
 |---|--:|--:|--:|--:|--:|
-| Set five child properties of `RunProperties` | 4,963 ns | 1,034 ns | 0.21 | 13,176 B | 728 B |
-| Create a `Cell` with a `CellValue` | 125 ns | 65 ns | 0.52 | 416 B | 136 B |
-| Get a child property that is set | 93 ns | 11 ns | 0.12 | 384 B | 0 B |
-| Get a child property that isn't set | 95 ns | 14 ns | 0.15 | 320 B | 0 B |
-| `HasAttributes` of a new `Paragraph` | 52 ns | 6 ns | 0.12 | 216 B | 64 B |
-| Build 100 paragraphs with `Append`, one element at a time | 2,970 ns | 2,544 ns | 0.86 | 36,888 B | 20,064 B |
-| Read 1,000 children with `ChildElements[i]` | 762.5 µs | 6.1 µs | 0.01 | 0 B | 8,024 B |
-| Build and write 100 paragraphs | 101.7 µs | 64.8 µs | 0.64 | 141,056 B | 68,192 B |
+| Set five child properties of `RunProperties` | 4,985 ns | 857 ns | 0.17 | 13,176 B | 728 B |
+| Create a `Cell` with a `CellValue` | 121 ns | 63 ns | 0.52 | 416 B | 136 B |
+| Get a child property that is set | 93 ns | 10 ns | 0.11 | 384 B | 0 B |
+| Get a child property that isn't set | 88 ns | 11 ns | 0.13 | 320 B | 0 B |
+| `HasAttributes` of a new `Paragraph` | 50 ns | 6 ns | 0.13 | 216 B | 64 B |
+| Build 100 paragraphs with `Append`, one element at a time | 3,009 ns | 2,523 ns | 0.84 | 36,888 B | 20,064 B |
+| Read 1,000 children with `ChildElements[i]` | 733.1 µs | 5.1 µs | 0.01 | 0 B | 8,024 B |
+| Go through 1,000 children backwards with `PreviousSibling` | 686.7 µs | 6.8 µs | 0.01 | 0 B | 0 B |
+| Insert 1,000 paragraphs before the section properties | 688.4 µs | 12.4 µs | 0.02 | 88,176 B | 64,232 B |
+| Find the 10,000 cells of a sheet with `Descendants<T>` | 309.1 µs | 173.5 µs | 0.56 | 192 B | 144 B |
+| Find the runs of 100 paragraphs with `Descendants<T>` | 12.7 µs | 7.3 µs | 0.57 | 19,200 B | 14,400 B |
+| Build and write 100 paragraphs | 102.5 µs | 64.3 µs | 0.63 | 141,056 B | 68,192 B |
 
 Every time in this table was lower in all three processes. Reading children by index allocates here, because the first read after the children change makes an array of them.
 
-What was improved after that commit isn't in these tables.
-
-Measured on 2026-12-26 with commit `d48065f8`, against `DocumentFormat.OpenXml` 3.5.1 from NuGet. That is upstream's latest release, and doesn't have the 40 later commits that are in this fork. This fork used its net11.0 build and upstream's package its net10.0 build, on .NET 11.0.1, on Windows 11 with an AMD Ryzen 9 5900X. The times are averages over three processes for each library, or 20 for first use. To measure again:
+Measured on 2026-12-28 with commit `4a5351ce`, against `DocumentFormat.OpenXml` 3.5.1 from NuGet. That is upstream's latest release, and doesn't have the 40 later commits that are in this fork. This fork used its net11.0 build and upstream's package its net10.0 build, on .NET 11.0.1, on Windows 11 with an AMD Ryzen 9 5900X. The times are averages over three processes for each library, or 20 for first use. To measure again:
 
 ```bash
 dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scenarios*"
