@@ -96,7 +96,6 @@ Dependabot is paused here, so these don't arrive on their own.
   - Rider 2026.3.2 comes with .NET 10.0.15. Not checked which runtime it runs generators on.
 - [ ] `Microsoft.CodeAnalysis.CSharp` 5.13.0 and later, once `global.json` asks for an SDK that has that compiler. With SDK 11.0.101, which has 5.12.0, the build fails with `CS9057`.
 - [ ] BenchmarkDotNet 0.16.0, once it is released. The benchmarks use preview 2, which they need for .NET 11. Then check whether `OfficeOpenXml.Benchmarks.csproj` still needs its references to `Microsoft.Bcl.AsyncInterfaces` and `Microsoft.CodeAnalysis.CSharp`.
-- [ ] ProjectDefaults 1.0.196. It turns PGO off for test projects, and server GC on, which `OfficeOpenXml.Tests` already has. With PGO off, the tests took 13.4 and 13.0 s, where it was 19.5 and 15.4 s. The project doesn't need its own `ServerGarbageCollection` then.
 - [ ] Turn Dependabot back on. It was only paused until the fork had settled.
   - Remove the two `open-pull-requests-limit: 0` lines from `.github/dependabot.yml`, and the parts for things that are no longer here: `github/gh-aw-actions`, `coverlet.*`, `Microsoft.NET.Test.Sdk` and `Microsoft.Testing.Extensions.*`.
   - Turn on Dependabot security updates in the settings of the repository.
