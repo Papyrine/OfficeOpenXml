@@ -331,7 +331,7 @@ public class DocumentTypeTests
             CollectionOrdering.Matching);
     }
 
-    static Wordprocessing.Paragraph CreateParagraph(string text) =>
+    static Paragraph CreateParagraph(string text) =>
         new(new Wordprocessing.Run(new Wordprocessing.Text(text)));
 
     static VbaProjectPart AddMacros(OpenXmlPartContainer container)

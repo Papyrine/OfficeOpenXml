@@ -64,11 +64,13 @@ public class OpenXmlGeneratorServices
             .ToDictionary(_ => _.e.Type);
         parts = context.Parts
             .ToDictionary(_ => _.Name);
-        fullNames = new(
-            classNames.Values.Select(_ => _.FullName)
+        fullNames =
+        [
+            with(StringComparer.Ordinal),
+            .. classNames.Values.Select(_ => _.FullName)
                 .Concat(enums.Values.Select(_ => $"{_.Item2}.{_.Item1.Name}"))
-                .Concat(prefixToApi.Values.SelectMany(WithParents)),
-            StringComparer.Ordinal);
+                .Concat(prefixToApi.Values.SelectMany(WithParents))
+        ];
 
         DataSource = context;
     }

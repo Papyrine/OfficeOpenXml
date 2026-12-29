@@ -1426,9 +1426,9 @@ public class SchemaCorrectionsTests
     {
         var type = ReadRunProperties().Types.Single(_ => _.Name.ToString() == name);
 
-        await Assert.That(string.Join(", ", type.Children.Select(_ => _.Name!.QName))).IsEqualTo(order);
+        await Assert.That(string.Join(", ", type.Children.Select(_ => _.Name.QName))).IsEqualTo(order);
         await Assert.That(string.Join(", ", type.Elements.Select(_ => _.Name!.QName))).IsEqualTo(order);
-        await Assert.That(type.Children.Single(_ => _.Name!.ToString() == collapsed).PropertyName).IsEqualTo("DefaultCollapsed");
+        await Assert.That(type.Children.Single(_ => _.Name.ToString() == collapsed).PropertyName).IsEqualTo("DefaultCollapsed");
         await Assert.That(Describe(type.Particle!)).Contains("w15:collapsed 0..1 Office2013");
     }
 

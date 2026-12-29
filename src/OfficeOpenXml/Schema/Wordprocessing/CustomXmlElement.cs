@@ -83,6 +83,6 @@ public abstract class CustomXmlElement : OpenXmlCompositeElement
             IsNcName = true
         });
 
-        builder.Particle = Particle.Sequence(0, 1, [Particle.Element(CustomXmlProperties.ElementType, 0, 1)]);
+        builder.Particle = Particle.Sequence(0, 1, [Particle.Element(CustomXmlProperties.ElementType, 0)]);
     }
 }

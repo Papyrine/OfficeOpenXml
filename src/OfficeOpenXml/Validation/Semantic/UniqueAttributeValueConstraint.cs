@@ -7,7 +7,6 @@
 class UniqueAttributeValueConstraint(OpenXmlQualifiedName attribute, bool caseSensitive, OpenXmlQualifiedName? parent) : SemanticConstraint(SemanticValidationLevel.Part)
 {
     readonly OpenXmlQualifiedName attribute = attribute;
-    readonly OpenXmlQualifiedName? parent = parent;
     readonly StringComparer comparer = caseSensitive ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase;
 
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
@@ -84,16 +83,16 @@ class UniqueAttributeValueConstraint(OpenXmlQualifiedName attribute, bool caseSe
 
     OpenXmlElement? GetRoot(OpenXmlElement element)
     {
-        if (!this.parent.HasValue)
+        if (!parent.HasValue)
         {
             return element.GetPart()?.RootElement;
         }
 
-        var parent = this.parent.Value;
+        var parentName = parent.Value;
 
         foreach (var ancestor in element.Ancestors())
         {
-            if (ancestor.QName.Equals(parent))
+            if (ancestor.QName.Equals(parentName))
             {
                 return ancestor;
             }

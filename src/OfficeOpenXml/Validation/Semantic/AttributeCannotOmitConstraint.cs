@@ -3,8 +3,6 @@
 
 class AttributeCannotOmitConstraint(OpenXmlQualifiedName attribute) : SemanticConstraint(SemanticValidationLevel.Element)
 {
-    readonly OpenXmlQualifiedName attribute = attribute;
-
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {
         var element = context.Stack.Current?.Element;
@@ -14,12 +12,12 @@ class AttributeCannotOmitConstraint(OpenXmlQualifiedName attribute) : SemanticCo
             return null;
         }
 
-        if (!TryFindAttribute(element, this.attribute, out var attribute))
+        if (!TryFindAttribute(element, attribute, out var entry))
         {
             return null;
         }
 
-        if (attribute.Value is not null)
+        if (entry.Value is not null)
         {
             return null;
         }
@@ -29,7 +27,7 @@ class AttributeCannotOmitConstraint(OpenXmlQualifiedName attribute) : SemanticCo
             Id = "Sem_MissRequiredAttribute",
             ErrorType = ValidationErrorType.Schema,
             Node = element,
-            Description = SR.Format(ValidationResources.Sch_MissRequiredAttribute, attribute.Property.QName),
+            Description = SR.Format(ValidationResources.Sch_MissRequiredAttribute, entry.Property.QName),
         };
     }
 }

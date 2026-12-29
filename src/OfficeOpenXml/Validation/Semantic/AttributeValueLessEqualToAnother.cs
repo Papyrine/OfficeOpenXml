@@ -6,8 +6,6 @@
 /// </summary>
 class AttributeValueLessEqualToAnother(OpenXmlQualifiedName attribute, OpenXmlQualifiedName otherAttribute, bool canEqual) : SemanticConstraint(SemanticValidationLevel.Element)
 {
-    readonly OpenXmlQualifiedName attribute = attribute;
-
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {
         var element = context.Stack.Current?.Element;
@@ -17,17 +15,17 @@ class AttributeValueLessEqualToAnother(OpenXmlQualifiedName attribute, OpenXmlQu
             return null;
         }
 
-        if (!TryFindAttribute(element, this.attribute, out var attribute))
+        if (!TryFindAttribute(element, attribute, out var entry))
         {
             return null;
         }
 
-        if (attribute.Value is null)
+        if (entry.Value is null)
         {
             return null;
         }
 
-        if (!GetAttrNumVal(attribute.Value, out var val))
+        if (!GetAttrNumVal(entry.Value, out var val))
         {
             return null;
         }
@@ -61,8 +59,8 @@ class AttributeValueLessEqualToAnother(OpenXmlQualifiedName attribute, OpenXmlQu
             Node = element,
             Description = SR.Format(
                 format,
-                attribute.Property.QName,
-                attribute.Value.InnerText,
+                entry.Property.QName,
+                entry.Value.InnerText,
                 other.Property.QName,
                 other.Value.InnerText),
         };

@@ -6,7 +6,6 @@
 /// </summary>
 class IndexReferenceConstraint(OpenXmlQualifiedName attribute, string referencedPart, OpenXmlQualifiedName? referencedElementParent, OpenXmlQualifiedName referencedElement, int indexBase) : SemanticConstraint(SemanticValidationLevel.Package)
 {
-    readonly OpenXmlQualifiedName attribute = attribute;
     readonly OpenXmlQualifiedName? refElementParent = referencedElementParent;
     readonly OpenXmlQualifiedName refElement = referencedElement;
 
@@ -21,18 +20,18 @@ class IndexReferenceConstraint(OpenXmlQualifiedName attribute, string referenced
             return null;
         }
 
-        if (!TryFindAttribute(element, this.attribute, out var attribute))
+        if (!TryFindAttribute(element, attribute, out var entry))
         {
             return null;
         }
 
         // if the attribute is omitted, semantic validation will do nothing
-        if (attribute.Value is null || string.IsNullOrEmpty(attribute.Value.InnerText))
+        if (entry.Value is null || string.IsNullOrEmpty(entry.Value.InnerText))
         {
             return null;
         }
 
-        if (!int.TryParse(attribute.Value, out var index))
+        if (!int.TryParse(entry.Value, out var index))
         {
             return null; // if attribute is not int, schema validation will cover this error.
         }
@@ -54,7 +53,7 @@ class IndexReferenceConstraint(OpenXmlQualifiedName attribute, string referenced
             Description = SR.Format(
                 ValidationResources.Sem_MissingIndexedElement,
                 refElement, element.LocalName,
-                this.attribute,
+                attribute,
                 result.Part is null ? referencedPart : result.Part.PackagePart.Uri.ToString(),
                 index),
         };

@@ -53,7 +53,7 @@ public class PropertyBuilderTests
 
         var attribute = await Assert.That(data.Attributes).HasSingleItem();
 
-        await Assert.That(attribute!.PropertyName).IsEqualTo("Str");
+        await Assert.That(attribute.PropertyName).IsEqualTo("Str");
         await Assert.That(attribute.QName.Name).IsEqualTo("s");
 
         var validators = attribute.Validators.ToList();

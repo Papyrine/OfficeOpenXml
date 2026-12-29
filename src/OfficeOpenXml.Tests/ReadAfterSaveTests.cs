@@ -1,4 +1,3 @@
-using Presentation = OfficeOpenXml.Presentation;
 using Spreadsheet = OfficeOpenXml.Spreadsheet;
 using Wordprocessing = OfficeOpenXml.Wordprocessing;
 

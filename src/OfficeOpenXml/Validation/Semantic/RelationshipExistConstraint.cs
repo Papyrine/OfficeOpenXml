@@ -3,8 +3,6 @@
 
 class RelationshipExistConstraint(OpenXmlQualifiedName attribute) : SemanticConstraint(SemanticValidationLevel.Part)
 {
-    readonly OpenXmlQualifiedName attribute = attribute;
-
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {
         var current = context.Stack.Current;
@@ -21,13 +19,13 @@ class RelationshipExistConstraint(OpenXmlQualifiedName attribute) : SemanticCons
             return null;
         }
 
-        if (!TryFindAttribute(element, this.attribute, out var attribute))
+        if (!TryFindAttribute(element, attribute, out var entry))
         {
             return null;
         }
 
         // if the attribute is omitted, semantic validation will do nothing
-        if (attribute.Value is null || attribute.Value.InnerText.IsNullOrEmpty())
+        if (entry.Value is null || entry.Value.InnerText.IsNullOrEmpty())
         {
             return null;
         }
@@ -37,7 +35,7 @@ class RelationshipExistConstraint(OpenXmlQualifiedName attribute) : SemanticCons
             return null;
         }
 
-        if (current.Part.PackagePart.Relationships.Contains(attribute.Value.InnerText))
+        if (current.Part.PackagePart.Relationships.Contains(entry.Value.InnerText))
         {
             return null;
         }
@@ -49,8 +47,8 @@ class RelationshipExistConstraint(OpenXmlQualifiedName attribute) : SemanticCons
             Node = element,
             Description = SR.Format(
                 ValidationResources.Sem_InvalidRelationshipId,
-                attribute.Value,
-                attribute.Property.QName),
+                entry.Value,
+                entry.Property.QName),
         };
     }
 }

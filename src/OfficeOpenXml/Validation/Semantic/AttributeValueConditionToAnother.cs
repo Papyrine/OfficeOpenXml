@@ -6,9 +6,6 @@
 /// </summary>
 class AttributeValueConditionToAnother(OpenXmlQualifiedName attribute, OpenXmlQualifiedName conditionAttribute, string[] values, string[] otherValues) : SemanticConstraint(SemanticValidationLevel.Element)
 {
-    readonly OpenXmlQualifiedName attribute = attribute;
-    readonly OpenXmlQualifiedName conditionAttribute = conditionAttribute;
-
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {
         var element = context.Stack.Current?.Element;
@@ -18,37 +15,37 @@ class AttributeValueConditionToAnother(OpenXmlQualifiedName attribute, OpenXmlQu
             return null;
         }
 
-        if (!TryFindAttribute(element, this.attribute, out var attribute))
+        if (!TryFindAttribute(element, attribute, out var entry))
         {
             return null;
         }
 
-        if (attribute.Value is null)
+        if (entry.Value is null)
         {
             return null;
         }
 
         foreach (var value in values)
         {
-            if (AttributeValueEquals(attribute.Value, value, false))
+            if (AttributeValueEquals(entry.Value, value, false))
             {
                 return null;
             }
         }
 
-        if (!TryFindAttribute(element, this.conditionAttribute, out var conditionAttribute))
+        if (!TryFindAttribute(element, conditionAttribute, out var condition))
         {
             return null;
         }
 
-        if (conditionAttribute.Value is null)
+        if (condition.Value is null)
         {
             return null;
         }
 
         foreach (var value in otherValues)
         {
-            if (AttributeValueEquals(conditionAttribute.Value, value, false))
+            if (AttributeValueEquals(condition.Value, value, false))
             {
                 var sb = new StringBuilder();
                 sb.Append('\'').Append(values[0]).Append('\'');
@@ -85,9 +82,9 @@ class AttributeValueConditionToAnother(OpenXmlQualifiedName attribute, OpenXmlQu
                     Node = element,
                     Description = SR.Format(
                         ValidationResources.Sem_AttributeValueConditionToAnother,
-                        attribute.Property.QName, attributeValueString,
-                        conditionAttribute.Property.QName, otherAttributeValueString,
-                        attribute.Property.QName, attribute.Value),
+                        entry.Property.QName, attributeValueString,
+                        condition.Property.QName, otherAttributeValueString,
+                        entry.Property.QName, entry.Value),
                 };
             }
         }

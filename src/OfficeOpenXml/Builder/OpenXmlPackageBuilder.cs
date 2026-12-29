@@ -75,23 +75,21 @@ abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
 
     sealed class Factory(Func<TPackage> package, PackageDelegate<TPackage> pipeline) : IPackageFactory<TPackage>
     {
-        readonly Func<TPackage> package = package;
-
         public PackageDelegate<TPackage>? Template { get; set; }
 
         public IPackageFactory<TPackage> New() => new Factory(package, pipeline);
 
         public TPackage Create(IPackageInitializer initializer)
         {
-            var package = this.package();
+            var package1 = package();
 
-            initializer.Initialize(package);
+            initializer.Initialize(package1);
 
-            package.Features.Set<TemplateFeature>(new(Template));
-            pipeline(package);
-            package.Features.Set<TemplateFeature>(null);
+            package1.Features.Set<TemplateFeature>(new(Template));
+            pipeline(package1);
+            package1.Features.Set<TemplateFeature>(null);
 
-            return package;
+            return package1;
         }
     }
 
