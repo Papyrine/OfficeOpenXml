@@ -78,7 +78,9 @@ These are all still in upstream:
 - Every new chart of Excel 16.0 was reported as invalid, for every version. Office writes an extension in it for cells with `#N/A`. The schema files have the type of the element in the extension, `c16r3:dataDisplayOptions16`, for the extension itself. So its `uri` wasn't declared and the element was unknown. The extension is now a `ChartExtension`, where its class was `DataDisplayOptions16`, and has a `Uri`. The value of `c16r3:dispNaAsBlank` is now written as `val`, as Excel does, and no longer as `c16r3:val`. Upstream has the issues [#1877](https://github.com/dotnet/Open-XML-SDK/issues/1877) and [#1218](https://github.com/dotnet/Open-XML-SDK/issues/1218). The types are corrected in the generator, in `SchemaCorrections`. Commit: [`01ce8a10`](https://github.com/Papyrine/OfficeOpenXml/commit/01ce8a10312597f1a1cb7a1fb82769a6eae41b3f).
 - Smart tags had no classes, so everything in a `w:smartTag` was unknown: `Descendants<Run>()` and the reader of `OfficeOpenXml.Word` left out its text, and validation reported it for every version, as well as `w:smartTagType` and `w:doNotEmbedSmartTags` in the settings. Upstream left them out on purpose ([#1813](https://github.com/dotnet/Open-XML-SDK/issues/1813)), but the standard has them, and Word 16.0 reads them and writes them again. 22 of the test documents have smart tags. The classes are listed under [added APIs](#added-apis), and are from `SmartTags` in the generator models. Commit: [`ca7cf273`](https://github.com/Papyrine/OfficeOpenXml/commit/ca7cf273ad8e5027b9fa5fa4748cc0c62ffab14f).
 - The shapes, groups and canvases of a strict Word document were unknown elements, with everything in them, so the paragraphs of a text box couldn't be found. Word writes them as `wp:wsp` there, as in the standard, and as `wps:wsp` in any other document, and only the second has classes. Both are now read as the same classes, and saved with Word's names. What is in them is now validated too, so the percentages that Word writes there are reported, as elsewhere in a strict document. The fix is in `StandardShapes`. Commit: [`439d23fe`](https://github.com/Papyrine/OfficeOpenXml/commit/439d23fe189b14ce0d2a6f53fff8eddd2a29480e).
-- Lengths with a unit, which Word writes in strict documents as in `<w:pgSz w:w="612pt"/>`, couldn't be read where the schema files have a whole number. These are 23 attributes: the page size and margins, tab stops, the default tab stop, the height of a frame or a row, and some measures of tables. `HasValue` was false, `Value` threw a `FormatException`, and validation reported them. They are now read as twips, and the text stays as it is until the value is set. Validation accepts a unit in them since Office 2010. It still reports one in the widths of tables and cells, such as `w:tcW`, whose type is a string. `SchemaCorrections` marks these attributes. Commit: [`48306d6c`](https://github.com/Papyrine/OfficeOpenXml/commit/48306d6c7bba57d18c6c8544781e76d1deda9674).
+- Lengths with a unit, which Word writes in strict documents as in `<w:pgSz w:w="612pt"/>`, couldn't be read where the schema files have a whole number. These are 23 attributes: the page size and margins, tab stops, the default tab stop, the height of a frame or a row, and some measures of tables. `HasValue` was false, `Value` threw a `FormatException`, and validation reported them. They are now read as twips, and the text stays as it is until the value is set. Validation accepts a unit in them since Office 2010. `SchemaCorrections` marks these attributes. Commit: [`48306d6c`](https://github.com/Papyrine/OfficeOpenXml/commit/48306d6c7bba57d18c6c8544781e76d1deda9674).
+- A unit in the width of a table or a cell, in a cell margin or in the space between cells was reported as invalid, although Word writes one in strict documents, as in `<w:tcW w:w="155.80pt" w:type="dxa"/>`. These attributes are strings, so they could be read, but their pattern in the schema files only allows a percentage. The standard allows both. A unit is now valid since Office 2010, as for the other lengths. The type is corrected in the generator, in `SchemaCorrections`.
+- A presentation with a reaction to a comment was reported as invalid for Office 2021 and later. PowerPoint writes the reactions in an extension of the comment, `CommentPropertiesExtension`. The schema files have no `uri` for it, which PowerPoint always writes, and only allow the elements for reactions and tasks in it. PowerPoint 16.0 also keeps extensions that it doesn't know. The class now has a `Uri`, which is required, and can have any element, as the other extensions can. The type is corrected in the generator, in `SchemaCorrections`. This was tested with a reaction, and not with a task.
 - The values `start` and `end` of `w:jc` in a table and of `w:lvlJc`, the alignment of a list's number, couldn't be read, and neither could the anchors `just` and `dist` of `a:bodyPr` and `a:tcPr`. `HasValue` was false, `Value` threw, and validation reported `Sch_AttributeValueDataTypeDetailed`. Word 16.0 writes start and end in strict documents and reads them in any other, and PowerPoint 16.0 reads and writes both anchors. The enums have them now, from `SchemaCorrections`. In a strict document `w:lvlJc` is translated to `left` and `right`, as `w:jc` already was. `OfficeOpenXml.Word` read `end` as left, also for paragraphs and tabs, and now reads it as right. Commit: [`40fa47cc`](https://github.com/Papyrine/OfficeOpenXml/commit/40fa47cc552d352b62efa163499a68166a21170a).
 - PowerPoint's Morph transition, `p159:morph`, and its slide, section and summary zooms had no classes, so they were unknown elements. The new classes are listed under [added APIs](#added-apis). Their types are in `data-additions/`, from Microsoft's documentation, because the schema files don't have these namespaces. Processing markup compatibility for Office 2019 or later now keeps the `mc:Choice` with one of them, where it always took the fallback. Commits: [`87ed230c`](https://github.com/Papyrine/OfficeOpenXml/commit/87ed230ce45f1bdf76f4f89291583f857f99d3a0) and [`cb118ca6`](https://github.com/Papyrine/OfficeOpenXml/commit/cb118ca68d7a845f24ca6efc6c0499841c05ba53).
 - These elements that Office writes were also unknown, because the schema files don't list them for their parent, or don't have them. They were kept when a document was saved. They are now read as their class, from `SchemaCorrections`:
@@ -88,6 +90,8 @@ These are all still in upstream:
   - Whether a pivot table had the current data of its source, which Excel 16.0 also writes for every pivot table, the new class `DataSourceClean`. Commit: [`b4a1fbb3`](https://github.com/Papyrine/OfficeOpenXml/commit/b4a1fbb349946d22a4b58b8c5ba9932fd6fee638).
   - Excel's setting for the icons of data types, the new classes `ShowDataTypeIcons` and `ShowDataTypeIconsCustomSheetView`. Commit: [`2989ed85`](https://github.com/Papyrine/OfficeOpenXml/commit/2989ed859f6fc0db50d75ca9feb3d00f7d794265).
   - The shape properties in a SmartArt layout, `dgm1612:spPr`. Commit: [`311e3adb`](https://github.com/Papyrine/OfficeOpenXml/commit/311e3adb156d6848622c8e41afa1d13e7db208db).
+  - Whether a heading is collapsed when the document is opened, `w15:collapsed`, the class `DefaultCollapsed`. Word 16.0 writes it in every `w:pPr`: those of a paragraph and its properties before a tracked change, a style, a condition of a table style, a list level and the document defaults.
+  - PowerPoint's mark of a placeholder for a Cameo, `p232:phTypeExt`, the class `PlaceholderTypeExtension`.
   - PowerPoint's mark of a narration, `p15:isNarration`, the new class `IsNarration` (upstream's issue [#489](https://github.com/dotnet/Open-XML-SDK/issues/489)). Commit: [`637ab5d2`](https://github.com/Papyrine/OfficeOpenXml/commit/637ab5d2d1f2cafbd6d26bccba3153b84f8e0335).
 - Five validation rules were only the name of an attribute, which makes it required: `w:w` and `w:type` of `w:bottom`, and the ID of `a:hlinkClick`, `a:hlinkHover` and `a:hlinkMouseOver`. The generator kept the `@` in the name, so they never found it and reported nothing. They are left out now, in `SchematronCorrections`, because neither the standard nor Office requires these attributes: Word 16.0 reads a bottom margin without them as it does any other margin, and PowerPoint 16.0 opens a link without an ID. Validation reports the same as before. Commit: [`2df9bd4b`](https://github.com/Papyrine/OfficeOpenXml/commit/2df9bd4b25292c39a440b16320f16fd7f834bb89).
 
@@ -252,6 +256,8 @@ The overloads of `Color.TryParse`, `Color.TryParseArgb` and `XmlChars.Strip` tha
 
 `RunPropertiesBaseStyle`, `StyleRunProperties` and `NumberingSymbolRunProperties` have the same twelve properties for the effects and typography of Word 2010 as `RunProperties`: `Glow`, `Shadow14`, `Reflection`, `TextOutlineEffect`, `FillTextEffect`, `Scene3D`, `Properties3D`, `Ligatures`, `NumberingFormat`, `NumberSpacing`, `StylisticSets` and `ContextualAlternatives`. They also have `Highlight`, and the first two have `RightToLeftText` and `ComplexScript`, which upstream has for the number of a list.
 
+`ParagraphProperties`, `ParagraphPropertiesExtended`, `StyleParagraphProperties`, `PreviousParagraphProperties` and `ParagraphPropertiesBaseStyle` have `DefaultCollapsed`, for a heading that is collapsed when the document is opened. `CommentPropertiesExtension` has a `Uri`.
+
 These classes are for elements that upstream doesn't know, and that Office writes:
 
 - `SmartTagRun`, `SmartTagProperties`, `SmartTagType`, `DoNotEmbedSmartTags` and `SaveSmartTagsAsXml` in `OfficeOpenXml.Wordprocessing`
@@ -275,6 +281,7 @@ These, on the frameworks that are still supported:
 - `PictureOptions` of the series of line, pie, radar, bubble and surface charts, and `Bubble3D` of those of surface charts, in `OfficeOpenXml.Drawing.Charts` and `OfficeOpenXml.Office2013.Drawing.Chart`. The standard doesn't have these elements there, and upstream marks half of the twelve properties as obsolete. A document that has one keeps it when it is saved, as an `OpenXmlUnknownElement`, and validation reports it. This is upstream's pull request [#1906](https://github.com/dotnet/Open-XML-SDK/pull/1906), which isn't merged there. Commit: [`1a06f14a`](https://github.com/Papyrine/OfficeOpenXml/commit/1a06f14a2058dbc647cfb9348039215dc716c9b6).
 - `DataDisplayOptions16` in `OfficeOpenXml.Drawing.Charts` is now `ChartExtension`. [Bug fixes](#bug-fixes) has the reason. The class with that name in `OfficeOpenXml.Office2019.Drawing.Chart` is the element in the extension.
 - `OfficeOpenXml.Linq.C16R3.val`, because that element has `NoNamespace.val`.
+- `PlaceholderExtension` in `OfficeOpenXml.Presentation`. It had no `uri`, nothing was read as this class, and validation reported it wherever it was added. The extension of a placeholder is an `Extension`.
 
 Apart from that, the namespaces and the added APIs, the net10.0 assembly has the same public API as upstream's four net10.0 assemblies together. The net11.0 assembly is built from the same code as the net10.0 one. The net472 assembly has the same as upstream's four net46 assemblies, which are the ones net472 apps get from upstream.
 
@@ -305,20 +312,20 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **7,010** | **7,066** |
+| **This fork: OfficeOpenXml** | **7,011** | **7,066** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 7,794 KB on net472 and 7,850 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 7,795 KB on net472 and 7,850 KB on net10.0. Apps published with native AOT don't include them.
 
 [Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,764 KB on net472 and 7,686 KB on net10.0.
 
 The code that sets up the attributes of the elements is also smaller. It gives the name of each property, where upstream's gives an expression such as `_ => _.Id`, which is compiled to code that creates several objects. There are 8,510 of them.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 1,339 KB on net472 and 1,175 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 1,338 KB on net472 and 1,175 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ### Documentation files
 
@@ -326,7 +333,7 @@ Each assembly comes with an XML file of its documentation comments, which editor
 
 | Documentation file | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml.xml** | **5,780** | **5,826** |
+| **This fork: OfficeOpenXml.xml** | **5,781** | **5,827** |
 | Upstream: all four | 20,013 | 19,990 |
 | DocumentFormat.OpenXml.xml | 13,977 | 13,977 |
 | DocumentFormat.OpenXml.Framework.xml | 536 | 534 |

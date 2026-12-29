@@ -1,4 +1,4 @@
-﻿923 documents, of which 919 open
+﻿925 documents, of which 921 open
 
 # Documents and parts that throw: 7
 
@@ -12,7 +12,7 @@ TestFiles.missingcalcchainpart.xlsx /docMetadata/LabelInfo.xml: InvalidOperation
 
 # Attributes with text that isn't a value: 0
 
-# Elements without a class: 29
+# Elements without a class: 30
 
 <:worksheetEx14> of http://schemas.openxmlformats.org/spreadsheetml/2006/main in <x:ext> OfficeOpenXml.Spreadsheet.WorksheetExtension
   3 in 1 document:
@@ -52,6 +52,10 @@ TestFiles.missingcalcchainpart.xlsx /docMetadata/LabelInfo.xml: InvalidOperation
   8 in 2 documents:
     TestDataStorage.Robustness.OFCAT.00a5888d-6d63-4643-acbb-35c6f317cd75.xlsx
     TestDataStorage.Robustness.OFCAT.00df219f-f99a-4e93-b049-a666df53894c.xlsx
+
+<odd:thing> of urn:odd in <p:ext> OfficeOpenXml.Presentation.CommentPropertiesExtension
+  1 in 1 document:
+    TestFiles.CommentReactions.pptx
 
 <p14:creationId> of http://schemas.microsoft.com/office/powerpoint/2007/7/12/main in <p:ext> OfficeOpenXml.Presentation.CommonSlideDataExtension
   2 in 1 document:

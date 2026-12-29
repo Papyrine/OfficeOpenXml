@@ -40298,7 +40298,12 @@
   },
   {
     "Element": "OfficeOpenXml.Presentation.Extension",
-    "Children": []
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2023/02/main*phTypeExt",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2023/02/main*CT_PlaceholderTypeExtension"
+      }
+    ]
   },
   {
     "Element": "OfficeOpenXml.Presentation.ExtensionList",
@@ -41189,15 +41194,6 @@
       {
         "Name": "http://schemas.openxmlformats.org/presentationml/2006/main*style",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_ShapeStyle"
-      }
-    ]
-  },
-  {
-    "Element": "OfficeOpenXml.Presentation.PlaceholderExtension",
-    "Children": [
-      {
-        "Name": "http://schemas.microsoft.com/office/powerpoint/2023/02/main*phTypeExt",
-        "Type": "http://schemas.microsoft.com/office/powerpoint/2023/02/main*CT_PlaceholderTypeExtension"
       }
     ]
   },
@@ -57228,6 +57224,10 @@
     "Element": "OfficeOpenXml.Wordprocessing.ParagraphProperties",
     "Children": [
       {
+        "Name": "http://schemas.microsoft.com/office/word/2012/wordml*collapsed",
+        "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_OnOff"
+      },
+      {
         "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*adjustRightInd",
         "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_OnOff"
       },
@@ -57377,6 +57377,10 @@
     "Element": "OfficeOpenXml.Wordprocessing.ParagraphPropertiesBaseStyle",
     "Children": [
       {
+        "Name": "http://schemas.microsoft.com/office/word/2012/wordml*collapsed",
+        "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_OnOff"
+      },
+      {
         "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*adjustRightInd",
         "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_OnOff"
       },
@@ -57519,6 +57523,10 @@
   {
     "Element": "OfficeOpenXml.Wordprocessing.ParagraphPropertiesExtended",
     "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2012/wordml*collapsed",
+        "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_OnOff"
+      },
       {
         "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*adjustRightInd",
         "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_OnOff"
@@ -58047,6 +58055,10 @@
   {
     "Element": "OfficeOpenXml.Wordprocessing.PreviousParagraphProperties",
     "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2012/wordml*collapsed",
+        "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_OnOff"
+      },
       {
         "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*adjustRightInd",
         "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_OnOff"
@@ -63134,6 +63146,10 @@
   {
     "Element": "OfficeOpenXml.Wordprocessing.StyleParagraphProperties",
     "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2012/wordml*collapsed",
+        "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_OnOff"
+      },
       {
         "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*adjustRightInd",
         "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_OnOff"

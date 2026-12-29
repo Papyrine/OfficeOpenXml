@@ -35,6 +35,8 @@ static class SchemaCorrections
     static readonly TypedQName listRunProperties = "w:CT_RPrList/w:rPr";
     static readonly TypedQName presetTransition = "p15:CT_PresetTransition/p15:prstTrans";
     static readonly TypedQName isNarration = "p15:CT_IsNarration/p15:isNarration";
+    static readonly TypedQName placeholderExtension = "p:CT_PlaceholderExtension/p:ext";
+    static readonly TypedQName placeholderType = "p232:CT_PlaceholderTypeExtension/p232:phTypeExt";
 
     // The same as the values of paragraphs
     static readonly SchemaEnumFacet[] startAndEnd =
@@ -88,6 +90,12 @@ static class SchemaCorrections
                 ("w:CT_RPrBaseStyleable/w:rPr", AddMissingRunProperties),
                 ("w:CT_RPrStyle/w:rPr", AddMissingRunProperties),
                 (listRunProperties, AddMissingRunProperties),
+                ("w:CT_PPr/w:pPr", AddCollapsed),
+                ("w:CT_PPrBase/w:pPr", AddCollapsed),
+                ("w:CT_PPrBaseStyleable/w:pPr", AddCollapsed),
+                ("w:CT_PPrExtended/w:pPr", AddCollapsed),
+                ("w:CT_PPrStyle/w:pPr", AddCollapsed),
+                ("w:CT_TblWidth/", AllowUnitsInWidths),
             ]
         },
         {
@@ -95,6 +103,8 @@ static class SchemaCorrections
             [
                 ("p:CT_SlideTransition/p:transition", AddMorphToTransitions),
                 ("p:CT_ApplicationNonVisualDrawingPropsExtension/p:ext", AddNarrationToExtensions),
+                ("p:CT_Extension/p:ext", AddElementsToExtensionsOfPresentations),
+                ("p188:CT_CommentPropertiesExtension/p:ext", AllowAnyExtensionOfComments),
             ]
         },
         {
@@ -193,8 +203,8 @@ static class SchemaCorrections
     /// for them are ST_TwipsMeasure, ST_SignedTwipsMeasure and ST_MeasurementOrPercent.
     /// </summary>
     /// <remarks>
-    /// These are all of them. The data has the other attributes with these types as strings, with a pattern for the unit. Only
-    /// w:CT_TblWidth, the width of a table or a cell, has none, so validation still reports a unit there.
+    /// These are all of them. The data has the other attributes with these types as strings, with a pattern for the unit.
+    /// <see cref="AllowUnitsInWidths"/> adds the one that is missing.
     /// Word 16.0 reads a unit in each, and writes one in strict documents, except in w:tblpPr and w:trHeight. In the
     /// standard, m:lMargin and the other lengths of equations can have a unit too, but Word doesn't read it.
     /// </remarks>
@@ -222,6 +232,11 @@ static class SchemaCorrections
         if (schema.TargetNamespace == word)
         {
             MarkLengths(schema);
+        }
+
+        if (schema.TargetNamespace == presentation)
+        {
+            RemoveExtensionOfPlaceholders(schema);
         }
 
         if (schema.TargetNamespace == presentation2013)
@@ -306,7 +321,7 @@ static class SchemaCorrections
     }
 
     /// <summary>
-    /// Gives the types that are renamed or added above their class.
+    /// Gives the types that are renamed or added above their class, and leaves out the class of the one that is removed.
     /// </summary>
     /// <remarks>
     /// A file with the names of classes doesn't say which namespace it is for, so this goes by the types in it. It
@@ -314,6 +329,8 @@ static class SchemaCorrections
     /// </remarks>
     public static StronglyTypedElement[] Apply(StronglyTypedElement[] classes)
     {
+        classes = [.. classes.Where(_ => !placeholderExtension.Equals(_.Name))];
+
         foreach (var element in classes)
         {
             if (renamed.TryGetValue(element.Name, out var name))
@@ -559,6 +576,108 @@ static class SchemaCorrections
             "a16:CT_Identifier/a16:rowId",
             "a16:CT_Identifier/a16:colId");
 
+    /// <remarks>
+    /// The same for p:ext. PowerPoint 16.0 writes this one in the placeholder of a Cameo, its name for the picture of a camera.
+    /// </remarks>
+    static void AddElementsToExtensionsOfPresentations(SchemaType type) =>
+        AddToExtensions(type, placeholderType);
+
+    /// <remarks>
+    /// The data has a type for the extension above, without a uri. No element has a child of that type, so nothing was read as
+    /// its class, and validation reported it wherever it was added.
+    /// </remarks>
+    static void RemoveExtensionOfPlaceholders(SchemaNamespace schema)
+    {
+        var wrong = schema.Types.FirstOrDefault(_ => placeholderExtension.Equals(_.Name));
+
+        if (wrong is not {Attributes: [], Children: [{ } child]} ||
+            !placeholderType.Equals(child.Name) ||
+            schema.Types.Any(type => type.Children.Any(_ => placeholderExtension.Equals(_.Name))))
+        {
+            throw NoLongerMatches(placeholderExtension);
+        }
+
+        schema.Types = [.. schema.Types.Where(_ => _ != wrong)];
+    }
+
+    /// <remarks>
+    /// The data only has the two elements in the extension of a comment, and no uri. In MS-PPTX 2.16.3.3 it is a p:ext as any
+    /// other, which requires the uri and can have any element. PowerPoint 16.0 writes the uri, and keeps the extensions that it
+    /// doesn't know. The properties for the two elements stay.
+    /// </remarks>
+    static void AllowAnyExtensionOfComments(SchemaType type)
+    {
+        if (type is not
+            {
+                Attributes: [],
+                CompositeType: ParticleOrderType.OneSequence,
+                Particle: {Kind: ParticleType.Sequence, Items: [{Name: { } tasks} first, {Name: { } reactions} second]}
+            })
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        type.CompositeType = ParticleOrderType.OneChoice;
+        type.Attributes =
+        [
+            new()
+            {
+                QName = QName.Parse(":uri"),
+                Type = "StringValue",
+                PropertyComments = "URI",
+                Validators =
+                [
+                    new()
+                    {
+                        Name = "RequiredValidator"
+                    },
+                    new()
+                    {
+                        Name = "StringValidator",
+                        Arguments =
+                        [
+                            new()
+                            {
+                                Name = "IsToken",
+                                Type = ArgumentType.Boolean,
+                                Value = "True",
+                            },
+                        ],
+                        IsInitialVersion = true,
+                    },
+                ],
+            },
+        ];
+        type.Particle = new()
+        {
+            Kind = ParticleType.Choice,
+            Items =
+            [
+                new()
+                {
+                    Name = tasks,
+                    InitialVersion = first.InitialVersion,
+                },
+                new()
+                {
+                    Name = reactions,
+                    InitialVersion = second.InitialVersion,
+                },
+                new()
+                {
+                    Kind = ParticleType.Any,
+                    Occurs =
+                    [
+                        new()
+                        {
+                            Max = 1
+                        },
+                    ],
+                },
+            ],
+        };
+    }
+
     static void AddToExtensions(SchemaType type, params TypedQName[] elements)
     {
         if (type is not {Children: [], AdditionalElements: [], Particle.Items: [{Kind: ParticleType.Any}]})
@@ -731,6 +850,101 @@ static class SchemaCorrections
                 Items = [.. elements.Select(_ => Optional(_.Name, version))],
             };
     }
+
+    /// <remarks>
+    /// A heading that is collapsed when the document is opened. The data has the class, but only in a:graphicData, where it
+    /// isn't used. Word 16.0 reads and writes it in every w:pPr: those of a paragraph and its earlier version, a style, a
+    /// condition of a table style, the level of a list and the defaults. It writes it after w:divId and before w:cnfStyle.
+    /// </remarks>
+    static void AddCollapsed(SchemaType type)
+    {
+        TypedQName collapsed = "w:CT_OnOff/w15:collapsed";
+        TypedQName division = "w:CT_NonZeroDecimalNumber/w:divId";
+
+        // Only the w:pPr of a paragraph and of its earlier version have w:divId
+        var previous = type.Elements.Any(_ => division.Equals(_.Name)) ? division : "w:CT_DecimalNumber/w:outlineLvl";
+
+        if (type.Elements.Any(_ => collapsed.Equals(_.Name)) ||
+            type.Particle is not { } particle ||
+            FindParent(particle, previous) is not {Kind: ParticleType.Sequence} parent)
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        InsertChildren(type, previous, Element(collapsed, "DefaultCollapsed"));
+        parent.Items =
+        [
+            .. parent.Items.SelectMany<Particle, Particle>(_ => previous.Equals(_.Name)
+                ? [_, Optional(collapsed, OfficeVersion.Office2013)]
+                : [_]),
+        ];
+
+        static Particle? FindParent(Particle particle, TypedQName name) =>
+            particle.Items.Any(_ => name.Equals(_.Name))
+                ? particle
+                : particle.Items.Select(_ => FindParent(_, name)).FirstOrDefault(_ => _ is not null);
+    }
+
+    /// <remarks>
+    /// The width of a table or a cell, a margin of one, or the space between cells. Its type in the standard is
+    /// ST_MeasurementOrPercent, so it can have a unit too, and Word writes one in strict documents. The data only has a number
+    /// or a percentage, in one union for Office 2010 and another for the later versions.
+    /// </remarks>
+    static void AllowUnitsInWidths(SchemaType type)
+    {
+        if (type.Attributes is not [{QName.Name: "w", Type: "StringValue"} width, {QName.Name: "type"} unit] ||
+            width.Validators is not
+            [
+                {UnionId: null},
+                {UnionId: 0, Version: OfficeVersion.Office2010, Name: "StringValidator", Arguments: [{Value: percentage}]},
+                {UnionId: 0, Version: OfficeVersion.Office2010, Name: "NumberValidator"},
+                {UnionId: 1, Version: OfficeVersion.Office2013, Name: "StringValidator", Arguments: [{Value: percentage}]},
+                {UnionId: 1, Version: OfficeVersion.Office2013, Name: "NumberValidator"},
+            ])
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        type.Attributes =
+        [
+            new()
+            {
+                QName = width.QName,
+                PropertyName = width.PropertyName,
+                Type = width.Type,
+                Version = width.Version,
+                PropertyComments = width.PropertyComments,
+                Validators =
+                [
+                    .. width.Validators,
+                    .. width.Validators
+                        .Where(_ => _.Name == "StringValidator")
+                        .Select(_ => new Validator
+                        {
+                            Name = _.Name,
+                            Arguments =
+                            [
+                                new()
+                                {
+                                    Name = _.Arguments[0].Name,
+                                    Type = _.Arguments[0].Type,
+                                    Value = measure,
+                                },
+                            ],
+                            Version = _.Version,
+                            UnionId = _.UnionId,
+                            IsInitialVersion = _.IsInitialVersion,
+                        }),
+                ],
+            },
+            unit,
+        ];
+    }
+
+    const string percentage = @"-?[0-9]+(\.[0-9]+)?%";
+
+    // As the data has it for the other lengths that can be negative
+    const string measure = @"-?[0-9]+(\.[0-9]+)?(mm|cm|in|pt|pc|pi)";
 
     /// <remarks>
     /// The order matters: the properties have it, and so does the table of OfficeOpenXml.Word.SchemaOrder.

@@ -12923,11 +12923,13 @@ public abstract partial class TableWidthType : OpenXmlLeafElement
             {
                 union.AddValidator(new StringValidator() { Pattern = ("-?[0-9]+(\\.[0-9]+)?%"), Version = (FileFormatVersions.Office2010) });
                 union.AddValidator<Int32Value>(new NumberValidator() { Version = (FileFormatVersions.Office2010) });
+                union.AddValidator(new StringValidator() { Pattern = ("-?[0-9]+(\\.[0-9]+)?(mm|cm|in|pt|pc|pi)"), Version = (FileFormatVersions.Office2010) });
             });
             _.AddUnion(union =>
             {
                 union.AddValidator(new StringValidator() { Pattern = ("-?[0-9]+(\\.[0-9]+)?%"), InitialVersion = (FileFormatVersions.Office2013) });
                 union.AddValidator<Int32Value>(new NumberValidator() { InitialVersion = (FileFormatVersions.Office2013) });
+                union.AddValidator(new StringValidator() { Pattern = ("-?[0-9]+(\\.[0-9]+)?(mm|cm|in|pt|pc|pi)"), InitialVersion = (FileFormatVersions.Office2013) });
             });
         });
         builder.AddAttribute<EnumValue<TableWidthUnitValues>>("w:type", nameof(Type));
@@ -16648,6 +16650,7 @@ public partial class PreviousSectionProperties : OpenXmlCompositeElement
 ///   <item><see cref="Wordprocessing.ContextualSpacing" /> <c>&lt;w:contextualSpacing></c></item>
 ///   <item><see cref="Wordprocessing.MirrorIndents" /> <c>&lt;w:mirrorIndents></c></item>
 ///   <item><see cref="Wordprocessing.SuppressOverlap" /> <c>&lt;w:suppressOverlap></c></item>
+///   <item><see cref="Office2013.Word.DefaultCollapsed" /> <c>&lt;w15:collapsed></c></item>
 ///   <item><see cref="Wordprocessing.ParagraphBorders" /> <c>&lt;w:pBdr></c></item>
 ///   <item><see cref="Wordprocessing.Shading" /> <c>&lt;w:shd></c></item>
 ///   <item><see cref="Wordprocessing.SpacingBetweenLines" /> <c>&lt;w:spacing></c></item>
@@ -16699,6 +16702,7 @@ public partial class ParagraphPropertiesExtended : OpenXmlCompositeElement
         builder.AddChild(ContextualSpacing.ElementType, static () => new ContextualSpacing());
         builder.AddChild(MirrorIndents.ElementType, static () => new MirrorIndents());
         builder.AddChild(SuppressOverlap.ElementType, static () => new SuppressOverlap());
+        builder.AddChild(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType, static () => new OfficeOpenXml.Office2013.Word.DefaultCollapsed());
         builder.AddChild(ParagraphBorders.ElementType, static () => new ParagraphBorders());
         builder.AddChild(Shading.ElementType, static () => new Shading());
         builder.AddChild(SpacingBetweenLines.ElementType, static () => new SpacingBetweenLines());
@@ -16746,6 +16750,7 @@ public partial class ParagraphPropertiesExtended : OpenXmlCompositeElement
                         Particle.Element(OutlineLevel.ElementType, 0, 1)])])]),
             Particle.Sequence([
                 Particle.Element(DivId.ElementType, 0, 1),
+                Particle.Element(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType, 0, 1, version: FileFormatVersions.Office2013),
                 Particle.Element(ConditionalFormatStyle.ElementType, 0, 1)])]);
     }
 
@@ -16844,6 +16849,9 @@ public partial class ParagraphPropertiesExtended : OpenXmlCompositeElement
 
     /// <summary>Represents w:divId</summary>
     public DivId? DivId { get => GetElement(DivId.ElementType) as DivId; set => SetElement(value, DivId.ElementType); }
+
+    /// <summary>Only available in Office 2013 and later. Represents w15:collapsed</summary>
+    public OfficeOpenXml.Office2013.Word.DefaultCollapsed? DefaultCollapsed { get => GetElement(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType) as OfficeOpenXml.Office2013.Word.DefaultCollapsed; set => SetElement(value, OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType); }
 
     /// <summary>Represents w:cnfStyle</summary>
     public ConditionalFormatStyle? ConditionalFormatStyle { get => GetElement(ConditionalFormatStyle.ElementType) as ConditionalFormatStyle; set => SetElement(value, ConditionalFormatStyle.ElementType); }
@@ -21901,6 +21909,7 @@ public partial class RunPropertiesBaseStyle : OpenXmlCompositeElement
 ///   <item><see cref="Wordprocessing.ContextualSpacing" /> <c>&lt;w:contextualSpacing></c></item>
 ///   <item><see cref="Wordprocessing.MirrorIndents" /> <c>&lt;w:mirrorIndents></c></item>
 ///   <item><see cref="Wordprocessing.SuppressOverlap" /> <c>&lt;w:suppressOverlap></c></item>
+///   <item><see cref="Office2013.Word.DefaultCollapsed" /> <c>&lt;w15:collapsed></c></item>
 ///   <item><see cref="Wordprocessing.ParagraphBorders" /> <c>&lt;w:pBdr></c></item>
 ///   <item><see cref="Wordprocessing.Shading" /> <c>&lt;w:shd></c></item>
 ///   <item><see cref="Wordprocessing.SpacingBetweenLines" /> <c>&lt;w:spacing></c></item>
@@ -21949,6 +21958,7 @@ public partial class ParagraphPropertiesBaseStyle : OpenXmlCompositeElement
         builder.AddChild(ContextualSpacing.ElementType, static () => new ContextualSpacing());
         builder.AddChild(MirrorIndents.ElementType, static () => new MirrorIndents());
         builder.AddChild(SuppressOverlap.ElementType, static () => new SuppressOverlap());
+        builder.AddChild(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType, static () => new OfficeOpenXml.Office2013.Word.DefaultCollapsed());
         builder.AddChild(ParagraphBorders.ElementType, static () => new ParagraphBorders());
         builder.AddChild(Shading.ElementType, static () => new Shading());
         builder.AddChild(SpacingBetweenLines.ElementType, static () => new SpacingBetweenLines());
@@ -21988,7 +21998,8 @@ public partial class ParagraphPropertiesBaseStyle : OpenXmlCompositeElement
                     Particle.Element(TextDirection.ElementType, 0, 1),
                     Particle.Element(TextAlignment.ElementType, 0, 1),
                     Particle.Element(TextBoxTightWrap.ElementType, 0, 1),
-                    Particle.Element(OutlineLevel.ElementType, 0, 1)])])]);
+                    Particle.Element(OutlineLevel.ElementType, 0, 1),
+                    Particle.Element(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType, 0, 1, version: FileFormatVersions.Office2013)])])]);
     }
 
     /// <summary>Represents w:keepNext</summary>
@@ -22080,6 +22091,9 @@ public partial class ParagraphPropertiesBaseStyle : OpenXmlCompositeElement
 
     /// <summary>Represents w:outlineLvl</summary>
     public OutlineLevel? OutlineLevel { get => GetElement(OutlineLevel.ElementType) as OutlineLevel; set => SetElement(value, OutlineLevel.ElementType); }
+
+    /// <summary>Only available in Office 2013 and later. Represents w15:collapsed</summary>
+    public OfficeOpenXml.Office2013.Word.DefaultCollapsed? DefaultCollapsed { get => GetElement(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType) as OfficeOpenXml.Office2013.Word.DefaultCollapsed; set => SetElement(value, OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType); }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ParagraphPropertiesBaseStyle>(deep);
 }
@@ -22697,6 +22711,7 @@ public partial class LevelJustification : OpenXmlLeafElement
 ///   <item><see cref="Wordprocessing.ContextualSpacing" /> <c>&lt;w:contextualSpacing></c></item>
 ///   <item><see cref="Wordprocessing.MirrorIndents" /> <c>&lt;w:mirrorIndents></c></item>
 ///   <item><see cref="Wordprocessing.SuppressOverlap" /> <c>&lt;w:suppressOverlap></c></item>
+///   <item><see cref="Office2013.Word.DefaultCollapsed" /> <c>&lt;w15:collapsed></c></item>
 ///   <item><see cref="Wordprocessing.ParagraphBorders" /> <c>&lt;w:pBdr></c></item>
 ///   <item><see cref="Wordprocessing.Shading" /> <c>&lt;w:shd></c></item>
 ///   <item><see cref="Wordprocessing.SpacingBetweenLines" /> <c>&lt;w:spacing></c></item>
@@ -22746,6 +22761,7 @@ public partial class PreviousParagraphProperties : OpenXmlCompositeElement
         builder.AddChild(ContextualSpacing.ElementType, static () => new ContextualSpacing());
         builder.AddChild(MirrorIndents.ElementType, static () => new MirrorIndents());
         builder.AddChild(SuppressOverlap.ElementType, static () => new SuppressOverlap());
+        builder.AddChild(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType, static () => new OfficeOpenXml.Office2013.Word.DefaultCollapsed());
         builder.AddChild(ParagraphBorders.ElementType, static () => new ParagraphBorders());
         builder.AddChild(Shading.ElementType, static () => new Shading());
         builder.AddChild(SpacingBetweenLines.ElementType, static () => new SpacingBetweenLines());
@@ -22789,7 +22805,8 @@ public partial class PreviousParagraphProperties : OpenXmlCompositeElement
                     Particle.Element(TextDirection.ElementType, 0, 1),
                     Particle.Element(TextAlignment.ElementType, 0, 1),
                     Particle.Element(TextBoxTightWrap.ElementType, 0, 1),
-                    Particle.Element(OutlineLevel.ElementType, 0, 1)])])]);
+                    Particle.Element(OutlineLevel.ElementType, 0, 1),
+                    Particle.Element(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType, 0, 1, version: FileFormatVersions.Office2013)])])]);
     }
 
     /// <summary>Represents w:pStyle</summary>
@@ -22884,6 +22901,9 @@ public partial class PreviousParagraphProperties : OpenXmlCompositeElement
 
     /// <summary>Represents w:outlineLvl</summary>
     public OutlineLevel? OutlineLevel { get => GetElement(OutlineLevel.ElementType) as OutlineLevel; set => SetElement(value, OutlineLevel.ElementType); }
+
+    /// <summary>Only available in Office 2013 and later. Represents w15:collapsed</summary>
+    public OfficeOpenXml.Office2013.Word.DefaultCollapsed? DefaultCollapsed { get => GetElement(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType) as OfficeOpenXml.Office2013.Word.DefaultCollapsed; set => SetElement(value, OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType); }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PreviousParagraphProperties>(deep);
 }
@@ -23567,6 +23587,7 @@ public partial class NumberingInstance : OpenXmlCompositeElement
 ///   <item><see cref="Wordprocessing.ContextualSpacing" /> <c>&lt;w:contextualSpacing></c></item>
 ///   <item><see cref="Wordprocessing.MirrorIndents" /> <c>&lt;w:mirrorIndents></c></item>
 ///   <item><see cref="Wordprocessing.SuppressOverlap" /> <c>&lt;w:suppressOverlap></c></item>
+///   <item><see cref="Office2013.Word.DefaultCollapsed" /> <c>&lt;w15:collapsed></c></item>
 ///   <item><see cref="Wordprocessing.ParagraphBorders" /> <c>&lt;w:pBdr></c></item>
 ///   <item><see cref="Wordprocessing.ParagraphPropertiesChange" /> <c>&lt;w:pPrChange></c></item>
 ///   <item><see cref="Wordprocessing.Shading" /> <c>&lt;w:shd></c></item>
@@ -23616,6 +23637,7 @@ public partial class StyleParagraphProperties : OpenXmlCompositeElement
         builder.AddChild(ContextualSpacing.ElementType, static () => new ContextualSpacing());
         builder.AddChild(MirrorIndents.ElementType, static () => new MirrorIndents());
         builder.AddChild(SuppressOverlap.ElementType, static () => new SuppressOverlap());
+        builder.AddChild(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType, static () => new OfficeOpenXml.Office2013.Word.DefaultCollapsed());
         builder.AddChild(ParagraphBorders.ElementType, static () => new ParagraphBorders());
         builder.AddChild(ParagraphPropertiesChange.ElementType, static () => new ParagraphPropertiesChange());
         builder.AddChild(Shading.ElementType, static () => new Shading());
@@ -23657,7 +23679,8 @@ public partial class StyleParagraphProperties : OpenXmlCompositeElement
                         Particle.Element(TextDirection.ElementType, 0, 1),
                         Particle.Element(TextAlignment.ElementType, 0, 1),
                         Particle.Element(TextBoxTightWrap.ElementType, 0, 1),
-                        Particle.Element(OutlineLevel.ElementType, 0, 1)])])]),
+                        Particle.Element(OutlineLevel.ElementType, 0, 1),
+                        Particle.Element(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType, 0, 1, version: FileFormatVersions.Office2013)])])]),
             Particle.Sequence([
                 Particle.Group(0, 1, [
                     Particle.Sequence([
@@ -23753,6 +23776,9 @@ public partial class StyleParagraphProperties : OpenXmlCompositeElement
 
     /// <summary>Represents w:outlineLvl</summary>
     public OutlineLevel? OutlineLevel { get => GetElement(OutlineLevel.ElementType) as OutlineLevel; set => SetElement(value, OutlineLevel.ElementType); }
+
+    /// <summary>Only available in Office 2013 and later. Represents w15:collapsed</summary>
+    public OfficeOpenXml.Office2013.Word.DefaultCollapsed? DefaultCollapsed { get => GetElement(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType) as OfficeOpenXml.Office2013.Word.DefaultCollapsed; set => SetElement(value, OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType); }
 
     /// <summary>Represents w:pPrChange</summary>
     public ParagraphPropertiesChange? ParagraphPropertiesChange { get => GetElement(ParagraphPropertiesChange.ElementType) as ParagraphPropertiesChange; set => SetElement(value, ParagraphPropertiesChange.ElementType); }
@@ -27010,6 +27036,7 @@ public partial class TableRowPropertiesChange : OpenXmlCompositeElement
 ///   <item><see cref="Wordprocessing.ContextualSpacing" /> <c>&lt;w:contextualSpacing></c></item>
 ///   <item><see cref="Wordprocessing.MirrorIndents" /> <c>&lt;w:mirrorIndents></c></item>
 ///   <item><see cref="Wordprocessing.SuppressOverlap" /> <c>&lt;w:suppressOverlap></c></item>
+///   <item><see cref="Office2013.Word.DefaultCollapsed" /> <c>&lt;w15:collapsed></c></item>
 ///   <item><see cref="Wordprocessing.ParagraphBorders" /> <c>&lt;w:pBdr></c></item>
 ///   <item><see cref="Wordprocessing.ParagraphPropertiesChange" /> <c>&lt;w:pPrChange></c></item>
 ///   <item><see cref="Wordprocessing.ParagraphMarkRunProperties" /> <c>&lt;w:rPr></c></item>
@@ -27064,6 +27091,7 @@ public partial class ParagraphProperties : OpenXmlCompositeElement
         builder.AddChild(ContextualSpacing.ElementType, static () => new ContextualSpacing());
         builder.AddChild(MirrorIndents.ElementType, static () => new MirrorIndents());
         builder.AddChild(SuppressOverlap.ElementType, static () => new SuppressOverlap());
+        builder.AddChild(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType, static () => new OfficeOpenXml.Office2013.Word.DefaultCollapsed());
         builder.AddChild(ParagraphBorders.ElementType, static () => new ParagraphBorders());
         builder.AddChild(ParagraphPropertiesChange.ElementType, static () => new ParagraphPropertiesChange());
         builder.AddChild(ParagraphMarkRunProperties.ElementType, static () => new ParagraphMarkRunProperties());
@@ -27115,6 +27143,7 @@ public partial class ParagraphProperties : OpenXmlCompositeElement
                             Particle.Element(OutlineLevel.ElementType, 0, 1)])])]),
                 Particle.Sequence([
                     Particle.Element(DivId.ElementType, 0, 1),
+                    Particle.Element(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType, 0, 1, version: FileFormatVersions.Office2013),
                     Particle.Element(ConditionalFormatStyle.ElementType, 0, 1)])]),
             Particle.Sequence([
                 Particle.Element(ParagraphMarkRunProperties.ElementType, 0, 1),
@@ -27219,6 +27248,9 @@ public partial class ParagraphProperties : OpenXmlCompositeElement
 
     /// <summary>Represents w:divId</summary>
     public DivId? DivId { get => GetElement(DivId.ElementType) as DivId; set => SetElement(value, DivId.ElementType); }
+
+    /// <summary>Only available in Office 2013 and later. Represents w15:collapsed</summary>
+    public OfficeOpenXml.Office2013.Word.DefaultCollapsed? DefaultCollapsed { get => GetElement(OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType) as OfficeOpenXml.Office2013.Word.DefaultCollapsed; set => SetElement(value, OfficeOpenXml.Office2013.Word.DefaultCollapsed.ElementType); }
 
     /// <summary>Represents w:cnfStyle</summary>
     public ConditionalFormatStyle? ConditionalFormatStyle { get => GetElement(ConditionalFormatStyle.ElementType) as ConditionalFormatStyle; set => SetElement(value, ConditionalFormatStyle.ElementType); }

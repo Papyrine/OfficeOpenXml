@@ -33,7 +33,11 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 - New classes for other elements that Office writes: `IsNarration`, `ShowDataTypeIcons`, `ShowDataTypeIconsCustomSheetView` and `DataSourceClean`.
 - More elements are now read as their existing class, where they were an `OpenXmlUnknownElement`: the IDs of the rows and columns of a table in PowerPoint, the shape properties of SmartArt layouts, and Excel's filters with values and dates, rich sort conditions, dynamic arrays and defaults of pivot tables.
 - The shapes, groups and canvases of a strict Word document are now read as the same classes as in any other document. They were an `OpenXmlUnknownElement`, with everything in them. What is in them is now validated too.
+- Headings that are collapsed when a document is opened can now be read and set, with the new property `DefaultCollapsed` of the paragraph properties of a paragraph, a style, a list level and the document defaults. It was an `OpenXmlUnknownElement`.
+- Validating a presentation with a reaction to a comment no longer reports the `uri` of its extension. `CommentPropertiesExtension` now has a `Uri`, and can have any element.
+- PowerPoint's mark of a Cameo placeholder is now read as a `PlaceholderTypeExtension`, where it was an `OpenXmlUnknownElement`. `PlaceholderExtension` is gone, because it was never valid. Use `Extension`.
 - Lengths with a unit, such as `612pt` in the page size of a strict Word document, can now be read where the property is a number. They are twips. `Value` used to throw, and validation reported them.
+- Validation no longer reports a unit in the widths of tables and cells, and in the margins of cells, which Word writes in strict documents.
 - `LevelJustificationValues` and `TableRowAlignmentValues` now have `Start` and `End`, and `TextAnchoringTypeValues` has `Justified` and `Distributed`. Attributes with these had no value and were reported as invalid. In a strict document, the alignment of a list's number is now read as `Left` or `Right`. In `OfficeOpenXml.Word`, `end` is now read as right, where it was left.
 - `OfficeOpenXml.Linq` has the new classes `P159`, `P166`, `PSEZ`, `PSLZ`, `PSUZ`, `XDA`, `XLPDSC`, `XLSDTI` and `XPDL`. `C16R3.val` is gone, because that attribute is `NoNamespace.val`.
 

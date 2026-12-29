@@ -78559,7 +78559,13 @@
    {
     "Key": "Office2021",
     "Value": {
-     "ParticleType": "Sequence"
+     "ChildrenParticles": [
+      {
+       "MinOccurs": 0,
+       "ParticleType": "Any"
+      }
+     ],
+     "ParticleType": "Choice"
     }
    },
    {
@@ -78567,21 +78573,23 @@
     "Value": {
      "ChildrenParticles": [
       {
-       "MinOccurs": 0,
        "Type": {
         "Name": "http://schemas.microsoft.com/office/powerpoint/2022/08/main:taskDetails",
         "Type": "http://schemas.microsoft.com/office/powerpoint/2022/08/main:CT_TaskDetails"
        }
       },
       {
-       "MinOccurs": 0,
        "Type": {
         "Name": "http://schemas.microsoft.com/office/powerpoint/2022/03/main:reactions",
         "Type": "http://schemas.microsoft.com/office/powerpoint/2022/03/main:CT_Reactions"
        }
+      },
+      {
+       "MinOccurs": 0,
+       "ParticleType": "Any"
       }
      ],
-     "ParticleType": "Sequence"
+     "ParticleType": "Choice"
     }
    }
   ]
@@ -80516,7 +80524,13 @@
    {
     "Key": "Office2021",
     "Value": {
-     "ParticleType": "Sequence"
+     "ChildrenParticles": [
+      {
+       "MinOccurs": 0,
+       "ParticleType": "Any"
+      }
+     ],
+     "ParticleType": "Choice"
     }
    },
    {
@@ -80524,21 +80538,23 @@
     "Value": {
      "ChildrenParticles": [
       {
-       "MinOccurs": 0,
        "Type": {
         "Name": "http://schemas.microsoft.com/office/powerpoint/2022/08/main:taskDetails",
         "Type": "http://schemas.microsoft.com/office/powerpoint/2022/08/main:CT_TaskDetails"
        }
       },
       {
-       "MinOccurs": 0,
        "Type": {
         "Name": "http://schemas.microsoft.com/office/powerpoint/2022/03/main:reactions",
         "Type": "http://schemas.microsoft.com/office/powerpoint/2022/03/main:CT_Reactions"
        }
+      },
+      {
+       "MinOccurs": 0,
+       "ParticleType": "Any"
       }
      ],
-     "ParticleType": "Sequence"
+     "ParticleType": "Choice"
     }
    }
   ]
@@ -83066,26 +83082,6 @@
        "Type": {
         "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:extLst",
         "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_ExtensionListModify"
-       }
-      }
-     ],
-     "ParticleType": "Sequence"
-    }
-   }
-  ]
- },
- {
-  "Key": "OfficeOpenXml.Presentation.PlaceholderExtension",
-  "Value": [
-   {
-    "Key": "Microsoft365",
-    "Value": {
-     "ChildrenParticles": [
-      {
-       "MinOccurs": 0,
-       "Type": {
-        "Name": "http://schemas.microsoft.com/office/powerpoint/2023/02/main:phTypeExt",
-        "Type": "http://schemas.microsoft.com/office/powerpoint/2023/02/main:CT_PlaceholderTypeExtension"
        }
       }
      ],
@@ -121088,7 +121084,327 @@
   "Key": "OfficeOpenXml.Wordprocessing.ParagraphProperties",
   "Value": [
    {
-    "Key": "Office2007, Office2010, Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Key": "Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "ChildrenParticles": [
+            {
+             "ChildrenParticles": [
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pStyle",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_String"
+               }
+              }
+             ],
+             "ParticleType": "Sequence"
+            }
+           ],
+           "MinOccurs": 0,
+           "ParticleType": "Group"
+          },
+          {
+           "ChildrenParticles": [
+            {
+             "ChildrenParticles": [
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:keepNext",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:keepLines",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pageBreakBefore",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:framePr",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_FramePr"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:widowControl",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:numPr",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_NumPr"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressLineNumbers",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pBdr",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_PBdr"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:shd",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Shd"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:tabs",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Tabs"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressAutoHyphens",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:kinsoku",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:wordWrap",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:overflowPunct",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:topLinePunct",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:autoSpaceDE",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:autoSpaceDN",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:bidi",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:adjustRightInd",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:snapToGrid",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:spacing",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Spacing"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:ind",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Ind"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:contextualSpacing",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:mirrorIndents",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressOverlap",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:jc",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Jc"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textDirection",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextDirection"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textAlignment",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextAlignment"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textboxTightWrap",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextboxTightWrap"
+               }
+              },
+              {
+               "MinOccurs": 0,
+               "Type": {
+                "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:outlineLvl",
+                "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_DecimalNumber"
+               }
+              }
+             ],
+             "ParticleType": "Sequence"
+            }
+           ],
+           "MinOccurs": 0,
+           "ParticleType": "Group"
+          }
+         ],
+         "ParticleType": "Sequence"
+        },
+        {
+         "ChildrenParticles": [
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:divId",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_NonZeroDecimalNumber"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.microsoft.com/office/word/2012/wordml:collapsed",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:cnfStyle",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Cnf"
+           }
+          }
+         ],
+         "ParticleType": "Sequence"
+        }
+       ],
+       "ParticleType": "Sequence"
+      },
+      {
+       "ChildrenParticles": [
+        {
+         "MinOccurs": 0,
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:rPr",
+          "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_ParaRPr"
+         }
+        },
+        {
+         "MinOccurs": 0,
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:sectPr",
+          "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_SectPr"
+         }
+        },
+        {
+         "ChildrenParticles": [
+          {
+           "ChildrenParticles": [
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pPrChange",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_PPrChange"
+             }
+            }
+           ],
+           "ParticleType": "Sequence"
+          }
+         ],
+         "MinOccurs": 0,
+         "ParticleType": "Group"
+        }
+       ],
+       "ParticleType": "Sequence"
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   },
+   {
+    "Key": "Office2007, Office2010",
     "Value": {
      "ChildrenParticles": [
       {
@@ -121406,7 +121722,243 @@
   "Key": "OfficeOpenXml.Wordprocessing.ParagraphPropertiesBaseStyle",
   "Value": [
    {
-    "Key": "Office2007, Office2010, Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Key": "Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:keepNext",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:keepLines",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pageBreakBefore",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:framePr",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_FramePr"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:widowControl",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:numPr",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_NumPr"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressLineNumbers",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pBdr",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_PBdr"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:shd",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Shd"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:tabs",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Tabs"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressAutoHyphens",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:kinsoku",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:wordWrap",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:overflowPunct",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:topLinePunct",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:autoSpaceDE",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:autoSpaceDN",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:bidi",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:adjustRightInd",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:snapToGrid",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:spacing",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Spacing"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:ind",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Ind"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:contextualSpacing",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:mirrorIndents",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressOverlap",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:jc",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Jc"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textDirection",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextDirection"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textAlignment",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextAlignment"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textboxTightWrap",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextboxTightWrap"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:outlineLvl",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_DecimalNumber"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.microsoft.com/office/word/2012/wordml:collapsed",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          }
+         ],
+         "ParticleType": "Sequence"
+        }
+       ],
+       "MinOccurs": 0,
+       "ParticleType": "Group"
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   },
+   {
+    "Key": "Office2007, Office2010",
     "Value": {
      "ChildrenParticles": [
       {
@@ -121684,7 +122236,285 @@
   "Key": "OfficeOpenXml.Wordprocessing.ParagraphPropertiesExtended",
   "Value": [
    {
-    "Key": "Office2007, Office2010, Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Key": "Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "ChildrenParticles": [
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pStyle",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_String"
+             }
+            }
+           ],
+           "ParticleType": "Sequence"
+          }
+         ],
+         "MinOccurs": 0,
+         "ParticleType": "Group"
+        },
+        {
+         "ChildrenParticles": [
+          {
+           "ChildrenParticles": [
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:keepNext",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:keepLines",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pageBreakBefore",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:framePr",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_FramePr"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:widowControl",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:numPr",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_NumPr"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressLineNumbers",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pBdr",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_PBdr"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:shd",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Shd"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:tabs",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Tabs"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressAutoHyphens",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:kinsoku",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:wordWrap",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:overflowPunct",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:topLinePunct",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:autoSpaceDE",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:autoSpaceDN",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:bidi",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:adjustRightInd",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:snapToGrid",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:spacing",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Spacing"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:ind",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Ind"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:contextualSpacing",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:mirrorIndents",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressOverlap",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:jc",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Jc"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textDirection",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextDirection"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textAlignment",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextAlignment"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textboxTightWrap",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextboxTightWrap"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:outlineLvl",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_DecimalNumber"
+             }
+            }
+           ],
+           "ParticleType": "Sequence"
+          }
+         ],
+         "MinOccurs": 0,
+         "ParticleType": "Group"
+        }
+       ],
+       "ParticleType": "Sequence"
+      },
+      {
+       "ChildrenParticles": [
+        {
+         "MinOccurs": 0,
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:divId",
+          "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_NonZeroDecimalNumber"
+         }
+        },
+        {
+         "MinOccurs": 0,
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/word/2012/wordml:collapsed",
+          "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+         }
+        },
+        {
+         "MinOccurs": 0,
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:cnfStyle",
+          "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Cnf"
+         }
+        }
+       ],
+       "ParticleType": "Sequence"
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   },
+   {
+    "Key": "Office2007, Office2010",
     "Value": {
      "ChildrenParticles": [
       {
@@ -123112,7 +123942,261 @@
   "Key": "OfficeOpenXml.Wordprocessing.PreviousParagraphProperties",
   "Value": [
    {
-    "Key": "Office2007, Office2010, Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Key": "Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pStyle",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_String"
+           }
+          }
+         ],
+         "ParticleType": "Sequence"
+        }
+       ],
+       "MinOccurs": 0,
+       "ParticleType": "Group"
+      },
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:keepNext",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:keepLines",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pageBreakBefore",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:framePr",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_FramePr"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:widowControl",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:numPr",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_NumPr"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressLineNumbers",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pBdr",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_PBdr"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:shd",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Shd"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:tabs",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Tabs"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressAutoHyphens",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:kinsoku",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:wordWrap",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:overflowPunct",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:topLinePunct",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:autoSpaceDE",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:autoSpaceDN",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:bidi",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:adjustRightInd",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:snapToGrid",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:spacing",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Spacing"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:ind",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Ind"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:contextualSpacing",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:mirrorIndents",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressOverlap",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:jc",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Jc"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textDirection",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextDirection"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textAlignment",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextAlignment"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textboxTightWrap",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextboxTightWrap"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:outlineLvl",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_DecimalNumber"
+           }
+          },
+          {
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.microsoft.com/office/word/2012/wordml:collapsed",
+            "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+           }
+          }
+         ],
+         "ParticleType": "Sequence"
+        }
+       ],
+       "MinOccurs": 0,
+       "ParticleType": "Group"
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   },
+   {
+    "Key": "Office2007, Office2010",
     "Value": {
      "ChildrenParticles": [
       {
@@ -141277,7 +142361,271 @@
   "Key": "OfficeOpenXml.Wordprocessing.StyleParagraphProperties",
   "Value": [
    {
-    "Key": "Office2007, Office2010, Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Key": "Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "ChildrenParticles": [
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:keepNext",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:keepLines",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pageBreakBefore",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:framePr",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_FramePr"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:widowControl",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:numPr",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_NumPr"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressLineNumbers",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pBdr",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_PBdr"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:shd",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Shd"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:tabs",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Tabs"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressAutoHyphens",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:kinsoku",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:wordWrap",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:overflowPunct",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:topLinePunct",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:autoSpaceDE",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:autoSpaceDN",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:bidi",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:adjustRightInd",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:snapToGrid",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:spacing",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Spacing"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:ind",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Ind"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:contextualSpacing",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:mirrorIndents",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:suppressOverlap",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:jc",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_Jc"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textDirection",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextDirection"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textAlignment",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextAlignment"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:textboxTightWrap",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_TextboxTightWrap"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:outlineLvl",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_DecimalNumber"
+             }
+            },
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.microsoft.com/office/word/2012/wordml:collapsed",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_OnOff"
+             }
+            }
+           ],
+           "ParticleType": "Sequence"
+          }
+         ],
+         "MinOccurs": 0,
+         "ParticleType": "Group"
+        }
+       ],
+       "ParticleType": "Sequence"
+      },
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "ChildrenParticles": [
+            {
+             "MinOccurs": 0,
+             "Type": {
+              "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:pPrChange",
+              "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main:CT_PPrChange"
+             }
+            }
+           ],
+           "ParticleType": "Sequence"
+          }
+         ],
+         "MinOccurs": 0,
+         "ParticleType": "Group"
+        }
+       ],
+       "ParticleType": "Sequence"
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   },
+   {
+    "Key": "Office2007, Office2010",
     "Value": {
      "ChildrenParticles": [
       {

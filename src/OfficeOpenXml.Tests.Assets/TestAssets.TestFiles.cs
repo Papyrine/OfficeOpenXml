@@ -32,6 +32,17 @@ public partial class TestAssets
 
         public const string Chart = "TestFiles.Chart.xlsx";
 
+        /// <summary>
+        /// Every kind of paragraph properties with w15:collapsed. Written by hand, then saved by Word 16.0.
+        /// </summary>
+        public const string CollapsedHeadings = "TestFiles.CollapsedHeadings.docx";
+
+        /// <summary>
+        /// A comment and a Cameo placeholder that PowerPoint 16.0 created. A reaction to the comment and another extension of it
+        /// were added by hand, and PowerPoint saved it again.
+        /// </summary>
+        public const string CommentReactions = "TestFiles.CommentReactions.pptx";
+
         public const string Comments = "TestFiles.Comments.xlsx";
 
         public const string CommentsDocx = "TestFiles.Comments.docx";

@@ -12,7 +12,6 @@ using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main;
 using OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main;
-using OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main;
 using OfficeOpenXml.Office2010.Drawing;
 using OfficeOpenXml.Office2010.PowerPoint;
 using OfficeOpenXml.Office2013.PowerPoint;
@@ -326,6 +325,12 @@ public partial class CustomShowReference : OpenXmlLeafElement
 }
 
 /// <summary>The p:ext element.</summary>
+/// <remarks>
+/// <para>Child types:</para>
+/// <list type="bullet">
+///   <item><see cref="Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension" /> <c>&lt;p232:phTypeExt></c></item>
+/// </list>
+/// </remarks>
 public partial class Extension : OpenXmlCompositeElement
 {
     internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p, "ext"), new(Ns.p, "CT_Extension"));
@@ -344,6 +349,7 @@ public partial class Extension : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension());
         builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
         {
             _.AddValidator(RequiredValidator.Instance);
@@ -728,6 +734,8 @@ public partial class CommentPropertiesExtension : OpenXmlCompositeElement
 
     public CommentPropertiesExtension(string outerXml) : base(outerXml) { }
 
+    public StringValue? Uri { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
+
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
@@ -735,9 +743,15 @@ public partial class CommentPropertiesExtension : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2021;
         builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main.Reactions.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main.Reactions());
         builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskDetails.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskDetails());
-        builder.Particle = Particle.Sequence([
-            Particle.Element(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskDetails.ElementType, 0, 1, version: FileFormatVersions.Microsoft365),
-            Particle.Element(OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main.Reactions.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)]);
+        builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.Particle = Particle.Choice([
+            Particle.Element(OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main.TaskDetails.ElementType, version: FileFormatVersions.Microsoft365),
+            Particle.Element(OfficeOpenXml.Office.PowerPoint.Y2022.M03.Main.Reactions.ElementType, version: FileFormatVersions.Microsoft365),
+            Particle.Any(0, 1)]);
     }
 
     /// <summary>Only available in Microsoft365 and later. Represents p228:taskDetails</summary>
@@ -10926,44 +10940,6 @@ public partial class SoundAction : OpenXmlCompositeElement
     public EndSoundAction? EndSoundAction { get => GetElement(EndSoundAction.ElementType) as EndSoundAction; set => SetElement(value, EndSoundAction.ElementType); }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SoundAction>(deep);
-}
-
-/// <summary>
-/// <para>This class is available in Microsoft365 and above.</para>
-/// <para>The p:ext element.</para>
-/// </summary>
-/// <remarks>
-/// <para>Child types:</para>
-/// <list type="bullet">
-///   <item><see cref="Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension" /> <c>&lt;p232:phTypeExt></c></item>
-/// </list>
-/// </remarks>
-public partial class PlaceholderExtension : OpenXmlCompositeElement
-{
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p, "ext"), new(Ns.p, "CT_PlaceholderExtension"));
-
-    public PlaceholderExtension() { }
-
-    public PlaceholderExtension(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
-
-    public PlaceholderExtension(params OpenXmlElement[] childElements) : base(childElements) { }
-
-    public PlaceholderExtension(string outerXml) : base(outerXml) { }
-
-    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
-    {
-        base.ConfigureMetadata(builder);
-        builder.SetSchema(ElementType);
-        builder.Availability = FileFormatVersions.Microsoft365;
-        builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension());
-        builder.Particle = Particle.Sequence([
-            Particle.Element(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension.ElementType, 0, 1, version: FileFormatVersions.Microsoft365)]);
-    }
-
-    /// <summary>Represents p232:phTypeExt</summary>
-    public OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension? PlaceholderTypeExtension { get => GetElement(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension.ElementType) as OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension; set => SetElement(value, OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension.ElementType); }
-
-    public override OpenXmlElement CloneNode(bool deep) => CloneImp<PlaceholderExtension>(deep);
 }
 
 public readonly record struct TransitionSlideDirectionValues : IEnumValue, IEnumValueFactory<TransitionSlideDirectionValues>

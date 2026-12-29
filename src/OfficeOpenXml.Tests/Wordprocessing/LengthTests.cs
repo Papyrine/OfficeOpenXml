@@ -228,6 +228,68 @@ public class LengthTests
         await Assert.That(row.GetFirstChild<TableRowHeight>()!.Val!.Value).IsEqualTo(140u);
     }
 
+    /// <summary>
+    /// The schema files only allow a percentage for the width of a table or a cell, a margin and the space between cells. The
+    /// standard also allows a unit, as for the other lengths.
+    /// </summary>
+    [Test]
+    [Arguments(FileFormatVersions.Office2010)]
+    [Arguments(FileFormatVersions.Office2013)]
+    [Arguments(FileFormatVersions.Office2016)]
+    [Arguments(FileFormatVersions.Office2019)]
+    [Arguments(FileFormatVersions.Office2021)]
+    [Arguments(FileFormatVersions.Microsoft365)]
+    public async Task WidthsCanHaveAUnit(FileFormatVersions version)
+    {
+        foreach (var valid in new[] {"5000", "-5000", "50%", "50.5%", "468pt", "467.50pt", "-5.4pt", "1in", "2.54cm", "25.4mm", "6pc", "6pi"})
+        {
+            await Assert.That(Validate(new TableWidth {Width = valid}, version)).IsEmpty();
+            await Assert.That(Validate(new TopMargin {Width = valid}, version)).IsEmpty();
+        }
+
+        foreach (var invalid in new[] {"", "pt", "72px", "72 pt", "72PT", "1,000pt", "auto"})
+        {
+            await Assert.That(Validate(new TableWidth {Width = invalid}, version)).IsEquivalentTo(["Sch_AttributeUnionFailedEx"]);
+        }
+    }
+
+    /// <summary>
+    /// Word 2007 can't open strict documents, so only a number is valid there.
+    /// </summary>
+    [Test]
+    public async Task WidthsForOffice2007AreNumbers()
+    {
+        await Assert.That(Validate(new TableWidth {Width = "5000"}, FileFormatVersions.Office2007)).IsEmpty();
+        await Assert.That(Validate(new TableWidth {Width = "468pt"}, FileFormatVersions.Office2007)).IsEquivalentTo(["Sch_AttributeValueDataTypeDetailed"]);
+    }
+
+    /// <summary>
+    /// Word writes a unit in the width of every table and cell of a strict document.
+    /// </summary>
+    [Test]
+    [Arguments(FileFormatVersions.Office2010)]
+    [Arguments(FileFormatVersions.Office2013)]
+    [Arguments(FileFormatVersions.Microsoft365)]
+    public async Task WidthsInStrictDocumentsAreValid(FileFormatVersions version)
+    {
+        using var stream = GetStream(TestFiles.Strict01);
+        using var document = WordprocessingDocument.Open(stream, false);
+
+        await Assert.That(document.MainDocumentPart!.Document!.Descendants<TableCellWidth>().Any(_ => _.Width!.Value!.EndsWith("pt"))).IsTrue();
+
+        var errors = new OpenXmlValidator(version)
+            .Validate(document)
+            .Where(_ => _.Node is TableWidthType)
+            .Select(_ => $"{_.Id} {_.Path?.XPath}");
+
+        await Assert.That(errors).IsEmpty();
+    }
+
+    static IEnumerable<string> Validate(OpenXmlElement element, FileFormatVersions version) =>
+        new OpenXmlValidator(version)
+            .Validate(element)
+            .Select(_ => _.Id!);
+
     static TabStop Tab(string position) =>
         new Tabs($"""<w:tabs xmlns:w="{main}"><w:tab w:val="left" w:pos="{position}"/></w:tabs>""").GetFirstChild<TabStop>()!;
 

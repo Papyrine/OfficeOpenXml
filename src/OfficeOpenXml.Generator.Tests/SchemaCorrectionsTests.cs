@@ -54,11 +54,22 @@ public class SchemaCorrectionsTests
     const string morph = "p159:CT_MorphTransition/p159:morph";
     const string shapeExtension = "p:CT_ApplicationNonVisualDrawingPropsExtension/p:ext";
     const string isNarration = "p15:CT_IsNarration/p15:isNarration";
+    const string presentationExtension = "p:CT_Extension/p:ext";
+    const string placeholderExtension = "p:CT_PlaceholderExtension/p:ext";
+    const string placeholderType = "p232:CT_PlaceholderTypeExtension/p232:phTypeExt";
+    const string commentExtension = "p188:CT_CommentPropertiesExtension/p:ext";
 
     const string word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
     const string defaultRun = "w:CT_RPrBaseStyleable/w:rPr";
     const string styleRun = "w:CT_RPrStyle/w:rPr";
     const string listRun = "w:CT_RPrList/w:rPr";
+    const string paragraph = "w:CT_PPr/w:pPr";
+    const string earlierParagraph = "w:CT_PPrExtended/w:pPr";
+    const string listParagraph = "w:CT_PPrBase/w:pPr";
+    const string defaultParagraph = "w:CT_PPrBaseStyleable/w:pPr";
+    const string styleParagraph = "w:CT_PPrStyle/w:pPr";
+    const string collapsed = "w:CT_OnOff/w15:collapsed";
+    const string width = "w:CT_TblWidth/";
 
     const string diagram = "http://schemas.openxmlformats.org/drawingml/2006/diagram";
     const string diagramExtension = "dgm:CT_DiagramDefinitionExtension/dgm:ext";
@@ -193,6 +204,33 @@ public class SchemaCorrectionsTests
     // As it is in the schema files, with fewer extensions
     const string shapeExtensionParticle =
         """{ "Kind": "Choice", "Items": [ { "Name": "p14:CT_Media/p14:media", "InitialVersion": "Office2010" }, { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }""";
+
+    // As it is in the schema files
+    const string commentExtensionLeaf =
+        $$"""
+          {
+            "Name": "{{commentExtension}}",
+            "Summary": "",
+            "CompositeType": "OneSequence",
+            "BaseClass": "",
+            "Children": [
+              { "Name": "p228:CT_TaskDetails/p228:taskDetails", "PropertyName": "TaskDetails" },
+              { "Name": "p223:CT_Reactions/p223:reactions", "PropertyName": "Reactions" }
+            ],
+            "Particle": {
+              "Kind": "Sequence",
+              "Items": [
+                { "Name": "p228:CT_TaskDetails/p228:taskDetails", "Occurs": [ { "Max": 1 } ], "InitialVersion": "Microsoft365" },
+                { "Name": "p223:CT_Reactions/p223:reactions", "Occurs": [ { "Max": 1 } ], "InitialVersion": "Microsoft365" }
+              ]
+            }
+          }
+          """;
+
+    // As it is in the schema files
+    const string placeholderParticle = $$"""{ "Kind": "Sequence", "Items": [ { "Name": "{{placeholderType}}", "Occurs": [ { "Max": 1 } ], "InitialVersion": "Microsoft365" } ] }""";
+
+    const string placeholderChildren = $$"""[ { "Name": "{{placeholderType}}", "PropertyName": "PlaceholderTypeExtension" } ]""";
 
     // As it is in the schema files
     const string extensionParticle = """{ "Kind": "Sequence", "Items": [ { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }""";
@@ -1018,7 +1056,7 @@ public class SchemaCorrectionsTests
             }
             """;
 
-        var type = Read(word, [json, .. LengthTypes(), .. SmartTagTypes(), .. new[] {defaultRun, styleRun, listRun}.Select(_ => RunPropertiesType(_, null))]).Types[0];
+        var type = Read(word, [json, .. RunTypes(), .. ParagraphTypes(), widths, .. LengthTypes(), .. SmartTagTypes()]).Types[0];
 
         await Assert.That(type.KnownChildren.Select(_ => _.ToString())).IsEquivalentTo(
             ["w:CT_R/w:r", "w:CT_SdtRun/w:sdt", smartTag],
@@ -1119,6 +1157,134 @@ public class SchemaCorrectionsTests
     }
 
     [Test]
+    public async Task ExtensionsOfPresentationsHaveTheTypeOfPlaceholders()
+    {
+        var types = ReadPresentation().Types;
+        var type = types.Single(_ => _.Name.ToString() == presentationExtension);
+
+        await Assert.That(type.KnownChildren.Select(_ => _.ToString())).IsEquivalentTo([placeholderType]);
+        await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo([$" {placeholderType}"]);
+        await Assert.That(Describe(type.Particle!)).IsEqualTo("Sequence 1..1 (Any 0..1 ())");
+
+        // Nothing had this type
+        await Assert.That(types.Select(_ => _.Name.ToString())).DoesNotContain(placeholderExtension);
+        await Assert.That(ReadClasses((presentationExtension, "Extension"), (placeholderExtension, "PlaceholderExtension"))).IsEquivalentTo([$"{presentationExtension} Extension"]);
+    }
+
+    [Test]
+    public async Task FailsWhenTheExtensionOfPlaceholdersWasCorrected()
+    {
+        string[] others = [Type(transition, transitionParticle, transitionChildren), Type(shapeExtension, shapeExtensionParticle), commentExtensionLeaf, Type(presentationExtension, extensionParticle)];
+        var type = Type(placeholderExtension, placeholderParticle, placeholderChildren);
+
+        string[][] corrected =
+        [
+            // It is gone, has another element, a uri, or a parent
+            [],
+            [type.Replace(placeholderType, "p232:CT_Other/p232:other")],
+            [type.Replace("\"BaseClass\": \"\"", "\"BaseClass\": \"\", \"Attributes\": [ { \"QName\": \":uri\", \"Type\": \"StringValue\", \"PropertyComments\": \"\" } ]")],
+            [type, ListOf("p:CT_PlaceholderExtensionList/p:extLst", placeholderExtension)],
+        ];
+
+        foreach (var types in corrected)
+        {
+            var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(presentation, [.. others, .. types]));
+
+            await Assert.That(exception.Message).Contains(placeholderExtension);
+        }
+    }
+
+    [Test]
+    public async Task ExtensionsOfCommentsHaveAUriAndAnyElement()
+    {
+        var type = ReadPresentation().Types.Single(_ => _.Name.ToString() == commentExtension);
+
+        await Assert.That(Describe(type.Particle!)).IsEqualTo(
+            "Choice 1..1 (p228:taskDetails 1..1 Microsoft365, p223:reactions 1..1 Microsoft365, Any 0..1 ())");
+        await Assert.That(type.CompositeType).IsEqualTo(ParticleOrderType.OneChoice);
+        await Assert.That(type.Children.Select(_ => _.PropertyName!)).IsEquivalentTo(["TaskDetails", "Reactions"], CollectionOrdering.Matching);
+        await Assert.That(type.Attributes.Select(_ => $"{_.QName} {_.PropertyName} {_.Type} {string.Join(", ", _.Validators.Select(validator => validator.Name))}")).IsEquivalentTo(
+            ["uri Uri StringValue RequiredValidator, StringValidator"]);
+    }
+
+    [Test]
+    [Arguments("\"BaseClass\": \"\"", "\"BaseClass\": \"\", \"Attributes\": [ { \"QName\": \":uri\", \"Type\": \"StringValue\", \"PropertyComments\": \"\" } ]")]
+    [Arguments("\"Kind\": \"Sequence\"", "\"Kind\": \"Choice\"")]
+    public async Task FailsWhenExtensionsOfCommentsWereCorrected(string from, string to)
+    {
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => ReadPresentation(comments: commentExtensionLeaf.Replace(from, to)));
+
+        await Assert.That(exception.Message).Contains(commentExtension);
+    }
+
+    [Test]
+    [Arguments(paragraph, "w:outlineLvl, w:divId, w15:collapsed, w:cnfStyle, w:rPr")]
+    [Arguments(earlierParagraph, "w:outlineLvl, w:divId, w15:collapsed, w:cnfStyle")]
+    [Arguments(styleParagraph, "w:outlineLvl, w15:collapsed, w:pPrChange")]
+    [Arguments(listParagraph, "w:outlineLvl, w15:collapsed")]
+    [Arguments(defaultParagraph, "w:outlineLvl, w15:collapsed")]
+    public async Task ParagraphPropertiesCanBeCollapsed(string name, string order)
+    {
+        var type = ReadRunProperties().Types.Single(_ => _.Name.ToString() == name);
+
+        await Assert.That(string.Join(", ", type.Children.Select(_ => _.Name!.QName))).IsEqualTo(order);
+        await Assert.That(string.Join(", ", type.Elements.Select(_ => _.Name!.QName))).IsEqualTo(order);
+        await Assert.That(type.Children.Single(_ => _.Name!.ToString() == collapsed).PropertyName).IsEqualTo("DefaultCollapsed");
+        await Assert.That(Describe(type.Particle!)).Contains("w15:collapsed 0..1 Office2013");
+    }
+
+    [Test]
+    [Arguments(paragraph, "w:CT_Cnf/w:cnfStyle", collapsed)]
+    [Arguments(styleParagraph, "w:CT_PPrChange/w:pPrChange", collapsed)]
+    [Arguments(listParagraph, "w:CT_DecimalNumber/w:outlineLvl", collapsed)]
+    [Arguments(defaultParagraph, "w:CT_DecimalNumber/w:outlineLvl", "w:CT_DecimalNumber/w:other")]
+    [Arguments(earlierParagraph, "CT_PPrExtended", "CT_PPrOther")]
+    public async Task FailsWhenParagraphPropertiesWereCorrected(string name, string from, string to)
+    {
+        string[] types = [.. ParagraphTypes().Select(_ => _.Contains($"\"{name}\"") ? _.Replace(from, to) : _)];
+
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(word, [.. RunTypes(), .. types, widths, .. LengthTypes(), .. SmartTagTypes()]));
+
+        await Assert.That(exception.Message).Contains(name);
+    }
+
+    /// <summary>
+    /// A unit is added to both unions: that of Office 2010 and that of the later versions.
+    /// </summary>
+    [Test]
+    public async Task WidthsCanHaveAUnit()
+    {
+        var type = ReadRunProperties().Types.Single(_ => _.Name.ToString() == width);
+
+        await Assert.That(type.Attributes.Select(_ => $"{_.QName} {_.PropertyName} {_.Type}")).IsEquivalentTo(
+            ["w:w Width StringValue", "w:type Type EnumValue"],
+            CollectionOrdering.Matching);
+
+        var added = type.Attributes[0].Validators
+            .Skip(5)
+            .Select(_ => $"{_.Name} {_.Version} {_.UnionId} {_.IsInitialVersion} {_.Arguments.Single().Name} {_.Arguments.Single().Value}");
+
+        await Assert.That(added).IsEquivalentTo(
+            [
+                @"StringValidator Office2010 0 False Pattern -?[0-9]+(\.[0-9]+)?(mm|cm|in|pt|pc|pi)",
+                @"StringValidator Office2013 1 True Pattern -?[0-9]+(\.[0-9]+)?(mm|cm|in|pt|pc|pi)",
+            ],
+            CollectionOrdering.Matching);
+    }
+
+    [Test]
+    [Arguments("CT_TblWidth", "CT_TblOther")]
+    [Arguments("?%", "?(%|pt)")]
+    [Arguments("StringValue", "Int32Value")]
+    public async Task FailsWhenWidthsWereCorrected(string from, string to)
+    {
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(word, [.. RunTypes(), .. ParagraphTypes(), widths.Replace(from, to), .. LengthTypes(), .. SmartTagTypes()]));
+
+        await Assert.That(exception.Message).Contains(width);
+    }
+
+    [Test]
     public async Task FailsWhenSmartTagsWereAdded()
     {
         // The type
@@ -1216,8 +1382,17 @@ public class SchemaCorrectionsTests
                 Type(extension, extensionParticle),
             ]);
 
-    static SchemaNamespace ReadPresentation(string transitions = transitionParticle, string shapes = shapeExtensionParticle) =>
-        Read(presentation, Type(transition, transitions, transitionChildren), Type(shapeExtension, shapes));
+    static SchemaNamespace ReadPresentation(
+        string transitions = transitionParticle,
+        string shapes = shapeExtensionParticle,
+        string comments = commentExtensionLeaf) =>
+        Read(
+            presentation,
+            Type(transition, transitions, transitionChildren),
+            Type(shapeExtension, shapes),
+            Type(presentationExtension, extensionParticle),
+            Type(placeholderExtension, placeholderParticle, placeholderChildren),
+            comments);
 
     static SchemaNamespace ReadDrawing(string elements, string particle = extensionParticle) =>
         Read(drawingMain, Graphic(elements), Type(drawingExtension, particle));
@@ -1227,11 +1402,69 @@ public class SchemaCorrectionsTests
         Read(
             word,
             [
-                .. new[] {defaultRun, styleRun, listRun}
-                    .Select(_ => RunPropertiesType(_, _ == changed ? change : null)),
+                .. RunTypes(changed, change),
+                .. ParagraphTypes(),
+                widths,
                 .. LengthTypes(),
                 .. SmartTagTypes(),
             ]);
+
+    static IEnumerable<string> RunTypes(string? changed = null, Func<string, string>? change = null) =>
+        new[] {defaultRun, styleRun, listRun}
+            .Select(_ => RunPropertiesType(_, _ == changed ? change : null));
+
+    /// <summary>
+    /// As in the schema files, with only the last elements.
+    /// </summary>
+    static IEnumerable<string> ParagraphTypes()
+    {
+        (string Name, string Property)[] level = [("w:CT_DecimalNumber/w:outlineLvl", "OutlineLevel")];
+        (string Name, string Property)[] division = [("w:CT_NonZeroDecimalNumber/w:divId", "DivId"), ("w:CT_Cnf/w:cnfStyle", "ConditionalFormatStyle")];
+
+        yield return Paragraph(paragraph, Sequence(Sequence(Group(level), Elements(division)), Elements(("w:CT_ParaRPr/w:rPr", "ParagraphMarkRunProperties"))), [.. level, .. division, ("w:CT_ParaRPr/w:rPr", "ParagraphMarkRunProperties")]);
+        yield return Paragraph(earlierParagraph, Sequence(Group(level), Elements(division)), [.. level, .. division]);
+        yield return Paragraph(styleParagraph, Sequence(Sequence(Group(level)), Elements(("w:CT_PPrChange/w:pPrChange", "ParagraphPropertiesChange"))), [.. level, ("w:CT_PPrChange/w:pPrChange", "ParagraphPropertiesChange")]);
+        yield return Paragraph(listParagraph, Sequence(Group(level)), level);
+        yield return Paragraph(defaultParagraph, Sequence(Group(level)), level);
+
+        static string Paragraph(string name, string particle, (string Name, string Property)[] elements) =>
+            Type(name, particle, $"[ {string.Join(", ", elements.Select(_ => $$"""{ "Name": "{{_.Name}}", "PropertyName": "{{_.Property}}" }"""))} ]");
+
+        static string Sequence(params string[] items) =>
+            $$"""{ "Kind": "Sequence", "Items": [ {{string.Join(", ", items)}} ] }""";
+
+        static string Elements(params (string Name, string Property)[] elements) =>
+            Sequence([.. elements.Select(_ => $$"""{ "Name": "{{_.Name}}", "Occurs": [ { "Max": 1 } ] }""")]);
+
+        static string Group((string Name, string Property)[] elements) =>
+            $$"""{ "Kind": "Group", "Occurs": [ { "Max": 1 } ], "Items": [ {{Elements(elements)}} ] }""";
+    }
+
+    // As it is in the schema files
+    const string widths =
+        $$"""
+          {
+            "Name": "{{width}}",
+            "Summary": "",
+            "BaseClass": "OpenXmlLeafElement",
+            "Attributes": [
+              {
+                "QName": "w:w",
+                "PropertyName": "Width",
+                "Type": "StringValue",
+                "PropertyComments": "Table Width Value",
+                "Validators": [
+                  { "Name": "NumberValidator", "Type": "w:ST_DecimalNumber", "Version": "Office2007" },
+                  { "Name": "StringValidator", "Arguments": [ { "Type": "String", "Name": "Pattern", "Value": "-?[0-9]+(\\.[0-9]+)?%" } ], "Version": "Office2010", "UnionId": 0 },
+                  { "Name": "NumberValidator", "Type": "w:ST_DecimalNumber", "Version": "Office2010", "UnionId": 0 },
+                  { "Name": "StringValidator", "Arguments": [ { "Type": "String", "Name": "Pattern", "Value": "-?[0-9]+(\\.[0-9]+)?%" } ], "Version": "Office2013", "UnionId": 1, "IsInitialVersion": true },
+                  { "Name": "NumberValidator", "Type": "w:ST_DecimalNumber", "Version": "Office2013", "UnionId": 1, "IsInitialVersion": true }
+                ]
+              },
+              { "QName": "w:type", "PropertyName": "Type", "Type": "EnumValue", "PropertyComments": "Table Width Type" }
+            ]
+          }
+          """;
 
     /// <summary>
     /// As in the schema files, with fewer elements.
