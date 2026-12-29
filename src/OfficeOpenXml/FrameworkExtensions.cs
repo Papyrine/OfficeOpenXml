@@ -21,7 +21,8 @@ static class FrameworkExtensions
 
     public static MemoryStream CopyToMemoryStream(this OpenXmlPart part)
     {
-        using var stream = part.GetStream(FileMode.Open, FileAccess.Read);
+        // Getting the stream of an empty part unloads its root element, which may not be saved yet
+        using var stream = part.GetStream(FileMode.Open, FileAccess.Read, unloadRootOnChange: false);
         return stream.CopyToMemoryStream();
     }
 }

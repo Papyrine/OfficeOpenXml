@@ -375,6 +375,8 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
 
             var uri = mainPart.Uri;
             var id = GetIdOfPart(mainPart);
+            var rootElement = mainPart.IsRootElementLoaded ? mainPart.PartRootElement : null;
+            var isAsLoaded = rootElement?.IsAsLoaded == true;
 
             // remove the old part
             ChildrenRelationshipParts.Remove(id);
@@ -389,6 +391,13 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
             // copy the stream back
             memoryStream.Position = 0;
             newMainPart.FeedData(memoryStream);
+
+            // Changes that aren't saved yet are only in the elements, so those have to move as well
+            if (rootElement is not null)
+            {
+                newMainPart.SetDomTree(rootElement);
+                rootElement.IsAsLoaded = isAsLoaded;
+            }
 
             // add back all relationships
             foreach (var idPartPair in childParts)

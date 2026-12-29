@@ -1,6 +1,7 @@
 using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Spreadsheet;
 using OfficeOpenXml.Wordprocessing;
+using Wordprocessing = OfficeOpenXml.Wordprocessing;
 
 /// <summary>
 /// The types of document, and the ways to create and open them.
@@ -123,6 +124,75 @@ public class DocumentTypeTests
         using (var document = WordprocessingDocument.Open(stream, false))
         {
             await Assert.That(document.DocumentType).IsEqualTo(WordprocessingDocumentType.Template);
+        }
+    }
+
+    /// <summary>
+    /// The type can be changed before the document is saved, and also while it is created.
+    /// </summary>
+    [Test]
+    public async Task ChangingTheTypeKeepsUnsavedChanges()
+    {
+        using var stream = new MemoryStream();
+        using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
+        {
+            var main = document.AddMainDocumentPart();
+            main.Document = new(new Body(CreateParagraph("created ")));
+            document.ChangeDocumentType(WordprocessingDocumentType.Template);
+        }
+
+        using (var document = WordprocessingDocument.Open(stream, true))
+        {
+            await Assert.That(document.MainDocumentPart!.Document!.InnerText).IsEqualTo("created ");
+
+            var root = document.MainDocumentPart.Document;
+            root.Body!.AppendChild(CreateParagraph("changed before "));
+            document.ChangeDocumentType(WordprocessingDocumentType.Document);
+
+            // The elements that the caller already has still belong to the document
+            await Assert.That(document.MainDocumentPart!.Document).IsSameReferenceAs(root);
+            root.Body!.AppendChild(CreateParagraph("changed after"));
+        }
+
+        using (var document = WordprocessingDocument.Open(stream, false))
+        {
+            await Assert.That(document.DocumentType).IsEqualTo(WordprocessingDocumentType.Document);
+            await Assert.That(document.MainDocumentPart!.Document!.InnerText).IsEqualTo("created changed before changed after");
+        }
+    }
+
+    /// <summary>
+    /// Changing the type doesn't save the elements, so without automatic saving, changes stay out of the file until they
+    /// are saved.
+    /// </summary>
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task ChangingTheTypeWithoutAutoSave(bool save)
+    {
+        using var stream = new MemoryStream();
+        using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
+        {
+            document.AddMainDocumentPart().Document = new(new Body(CreateParagraph("old")));
+        }
+
+        using (var document = WordprocessingDocument.Open(stream, true, new() { AutoSave = false }))
+        {
+            var root = document.MainDocumentPart!.Document!;
+            root.Body!.AppendChild(CreateParagraph(" and new"));
+            document.ChangeDocumentType(WordprocessingDocumentType.Template);
+            await Assert.That(document.MainDocumentPart!.Document!.InnerText).IsEqualTo("old and new");
+
+            if (save)
+            {
+                root.Save();
+            }
+        }
+
+        using (var document = WordprocessingDocument.Open(stream, false))
+        {
+            await Assert.That(document.DocumentType).IsEqualTo(WordprocessingDocumentType.Template);
+            await Assert.That(document.MainDocumentPart!.Document!.InnerText).IsEqualTo(save ? "old and new" : "old");
         }
     }
 
@@ -260,6 +330,9 @@ public class DocumentTypeTests
             ],
             CollectionOrdering.Matching);
     }
+
+    static Wordprocessing.Paragraph CreateParagraph(string text) =>
+        new(new Wordprocessing.Run(new Wordprocessing.Text(text)));
 
     static VbaProjectPart AddMacros(OpenXmlPartContainer container)
     {
