@@ -21496,6 +21496,7 @@ public abstract partial class LongHexNumberType : OpenXmlLeafElement
 ///   <item><see cref="Wordprocessing.Emphasis" /> <c>&lt;w:em></c></item>
 ///   <item><see cref="Wordprocessing.FitText" /> <c>&lt;w:fitText></c></item>
 ///   <item><see cref="Wordprocessing.RunFonts" /> <c>&lt;w:rFonts></c></item>
+///   <item><see cref="Wordprocessing.Highlight" /> <c>&lt;w:highlight></c></item>
 ///   <item><see cref="Wordprocessing.Kern" /> <c>&lt;w:kern></c></item>
 ///   <item><see cref="Wordprocessing.FontSize" /> <c>&lt;w:sz></c></item>
 ///   <item><see cref="Wordprocessing.FontSizeComplexScript" /> <c>&lt;w:szCs></c></item>
@@ -21516,6 +21517,8 @@ public abstract partial class LongHexNumberType : OpenXmlLeafElement
 ///   <item><see cref="Wordprocessing.SnapToGrid" /> <c>&lt;w:snapToGrid></c></item>
 ///   <item><see cref="Wordprocessing.Vanish" /> <c>&lt;w:vanish></c></item>
 ///   <item><see cref="Wordprocessing.WebHidden" /> <c>&lt;w:webHidden></c></item>
+///   <item><see cref="Wordprocessing.RightToLeftText" /> <c>&lt;w:rtl></c></item>
+///   <item><see cref="Wordprocessing.ComplexScript" /> <c>&lt;w:cs></c></item>
 ///   <item><see cref="Wordprocessing.SpecVanish" /> <c>&lt;w:specVanish></c></item>
 ///   <item><see cref="Wordprocessing.Shading" /> <c>&lt;w:shd></c></item>
 ///   <item><see cref="Wordprocessing.Spacing" /> <c>&lt;w:spacing></c></item>
@@ -21560,6 +21563,7 @@ public partial class RunPropertiesBaseStyle : OpenXmlCompositeElement
         builder.AddChild(Emphasis.ElementType, static () => new Emphasis());
         builder.AddChild(FitText.ElementType, static () => new FitText());
         builder.AddChild(RunFonts.ElementType, static () => new RunFonts());
+        builder.AddChild(Highlight.ElementType, static () => new Highlight());
         builder.AddChild(Kern.ElementType, static () => new Kern());
         builder.AddChild(FontSize.ElementType, static () => new FontSize());
         builder.AddChild(FontSizeComplexScript.ElementType, static () => new FontSizeComplexScript());
@@ -21580,6 +21584,8 @@ public partial class RunPropertiesBaseStyle : OpenXmlCompositeElement
         builder.AddChild(SnapToGrid.ElementType, static () => new SnapToGrid());
         builder.AddChild(Vanish.ElementType, static () => new Vanish());
         builder.AddChild(WebHidden.ElementType, static () => new WebHidden());
+        builder.AddChild(RightToLeftText.ElementType, static () => new RightToLeftText());
+        builder.AddChild(ComplexScript.ElementType, static () => new ComplexScript());
         builder.AddChild(SpecVanish.ElementType, static () => new SpecVanish());
         builder.AddChild(Shading.ElementType, static () => new Shading());
         builder.AddChild(Spacing.ElementType, static () => new Spacing());
@@ -21631,12 +21637,19 @@ public partial class RunPropertiesBaseStyle : OpenXmlCompositeElement
                             Particle.Element(FontSizeComplexScript.ElementType, 0, 1)])]),
                     Particle.Group(0, 1, [
                         Particle.Sequence([
+                            Particle.Element(Highlight.ElementType, 0, 1)])]),
+                    Particle.Group(0, 1, [
+                        Particle.Sequence([
                             Particle.Element(Underline.ElementType, 0, 1),
                             Particle.Element(TextEffect.ElementType, 0, 1),
                             Particle.Element(Border.ElementType, 0, 1),
                             Particle.Element(Shading.ElementType, 0, 1),
                             Particle.Element(FitText.ElementType, 0, 1),
                             Particle.Element(VerticalTextAlignment.ElementType, 0, 1)])]),
+                    Particle.Group(0, 1, [
+                        Particle.Sequence([
+                            Particle.Element(RightToLeftText.ElementType, 0, 1),
+                            Particle.Element(ComplexScript.ElementType, 0, 1)])]),
                     Particle.Group(0, 1, [
                         Particle.Sequence([
                             Particle.Element(Emphasis.ElementType, 0, 1),
@@ -21733,6 +21746,9 @@ public partial class RunPropertiesBaseStyle : OpenXmlCompositeElement
     /// <summary>Represents w:szCs</summary>
     public FontSizeComplexScript? FontSizeComplexScript { get => GetElement(FontSizeComplexScript.ElementType) as FontSizeComplexScript; set => SetElement(value, FontSizeComplexScript.ElementType); }
 
+    /// <summary>Represents w:highlight</summary>
+    public Highlight? Highlight { get => GetElement(Highlight.ElementType) as Highlight; set => SetElement(value, Highlight.ElementType); }
+
     /// <summary>Represents w:u</summary>
     public Underline? Underline { get => GetElement(Underline.ElementType) as Underline; set => SetElement(value, Underline.ElementType); }
 
@@ -21750,6 +21766,12 @@ public partial class RunPropertiesBaseStyle : OpenXmlCompositeElement
 
     /// <summary>Represents w:vertAlign</summary>
     public VerticalTextAlignment? VerticalTextAlignment { get => GetElement(VerticalTextAlignment.ElementType) as VerticalTextAlignment; set => SetElement(value, VerticalTextAlignment.ElementType); }
+
+    /// <summary>Represents w:rtl</summary>
+    public RightToLeftText? RightToLeftText { get => GetElement(RightToLeftText.ElementType) as RightToLeftText; set => SetElement(value, RightToLeftText.ElementType); }
+
+    /// <summary>Represents w:cs</summary>
+    public ComplexScript? ComplexScript { get => GetElement(ComplexScript.ElementType) as ComplexScript; set => SetElement(value, ComplexScript.ElementType); }
 
     /// <summary>Represents w:em</summary>
     public Emphasis? Emphasis { get => GetElement(Emphasis.ElementType) as Emphasis; set => SetElement(value, Emphasis.ElementType); }
@@ -22829,6 +22851,7 @@ public partial class PreviousParagraphProperties : OpenXmlCompositeElement
 ///   <item><see cref="Wordprocessing.Emphasis" /> <c>&lt;w:em></c></item>
 ///   <item><see cref="Wordprocessing.FitText" /> <c>&lt;w:fitText></c></item>
 ///   <item><see cref="Wordprocessing.RunFonts" /> <c>&lt;w:rFonts></c></item>
+///   <item><see cref="Wordprocessing.Highlight" /> <c>&lt;w:highlight></c></item>
 ///   <item><see cref="Wordprocessing.Kern" /> <c>&lt;w:kern></c></item>
 ///   <item><see cref="Wordprocessing.FontSize" /> <c>&lt;w:sz></c></item>
 ///   <item><see cref="Wordprocessing.FontSizeComplexScript" /> <c>&lt;w:szCs></c></item>
@@ -22895,6 +22918,7 @@ public partial class NumberingSymbolRunProperties : OpenXmlCompositeElement
         builder.AddChild(Emphasis.ElementType, static () => new Emphasis());
         builder.AddChild(FitText.ElementType, static () => new FitText());
         builder.AddChild(RunFonts.ElementType, static () => new RunFonts());
+        builder.AddChild(Highlight.ElementType, static () => new Highlight());
         builder.AddChild(Kern.ElementType, static () => new Kern());
         builder.AddChild(FontSize.ElementType, static () => new FontSize());
         builder.AddChild(FontSizeComplexScript.ElementType, static () => new FontSizeComplexScript());
@@ -22964,6 +22988,9 @@ public partial class NumberingSymbolRunProperties : OpenXmlCompositeElement
                     Particle.Element(Position.ElementType, 0, 1),
                     Particle.Element(FontSize.ElementType, 0, 1),
                     Particle.Element(FontSizeComplexScript.ElementType, 0, 1)])]),
+            Particle.Group(0, 1, [
+                Particle.Sequence([
+                    Particle.Element(Highlight.ElementType, 0, 1)])]),
             Particle.Group(0, 1, [
                 Particle.Sequence([
                     Particle.Element(Underline.ElementType, 0, 1),
@@ -23071,6 +23098,9 @@ public partial class NumberingSymbolRunProperties : OpenXmlCompositeElement
 
     /// <summary>Represents w:szCs</summary>
     public FontSizeComplexScript? FontSizeComplexScript { get => GetElement(FontSizeComplexScript.ElementType) as FontSizeComplexScript; set => SetElement(value, FontSizeComplexScript.ElementType); }
+
+    /// <summary>Represents w:highlight</summary>
+    public Highlight? Highlight { get => GetElement(Highlight.ElementType) as Highlight; set => SetElement(value, Highlight.ElementType); }
 
     /// <summary>Represents w:u</summary>
     public Underline? Underline { get => GetElement(Underline.ElementType) as Underline; set => SetElement(value, Underline.ElementType); }
@@ -23924,6 +23954,7 @@ public partial class UIPriority : OpenXmlLeafElement
 ///   <item><see cref="Wordprocessing.Emphasis" /> <c>&lt;w:em></c></item>
 ///   <item><see cref="Wordprocessing.FitText" /> <c>&lt;w:fitText></c></item>
 ///   <item><see cref="Wordprocessing.RunFonts" /> <c>&lt;w:rFonts></c></item>
+///   <item><see cref="Wordprocessing.Highlight" /> <c>&lt;w:highlight></c></item>
 ///   <item><see cref="Wordprocessing.Kern" /> <c>&lt;w:kern></c></item>
 ///   <item><see cref="Wordprocessing.FontSize" /> <c>&lt;w:sz></c></item>
 ///   <item><see cref="Wordprocessing.FontSizeComplexScript" /> <c>&lt;w:szCs></c></item>
@@ -23944,6 +23975,8 @@ public partial class UIPriority : OpenXmlLeafElement
 ///   <item><see cref="Wordprocessing.SnapToGrid" /> <c>&lt;w:snapToGrid></c></item>
 ///   <item><see cref="Wordprocessing.Vanish" /> <c>&lt;w:vanish></c></item>
 ///   <item><see cref="Wordprocessing.WebHidden" /> <c>&lt;w:webHidden></c></item>
+///   <item><see cref="Wordprocessing.RightToLeftText" /> <c>&lt;w:rtl></c></item>
+///   <item><see cref="Wordprocessing.ComplexScript" /> <c>&lt;w:cs></c></item>
 ///   <item><see cref="Wordprocessing.SpecVanish" /> <c>&lt;w:specVanish></c></item>
 ///   <item><see cref="Wordprocessing.RunPropertiesChange" /> <c>&lt;w:rPrChange></c></item>
 ///   <item><see cref="Wordprocessing.Shading" /> <c>&lt;w:shd></c></item>
@@ -23989,6 +24022,7 @@ public partial class StyleRunProperties : OpenXmlCompositeElement
         builder.AddChild(Emphasis.ElementType, static () => new Emphasis());
         builder.AddChild(FitText.ElementType, static () => new FitText());
         builder.AddChild(RunFonts.ElementType, static () => new RunFonts());
+        builder.AddChild(Highlight.ElementType, static () => new Highlight());
         builder.AddChild(Kern.ElementType, static () => new Kern());
         builder.AddChild(FontSize.ElementType, static () => new FontSize());
         builder.AddChild(FontSizeComplexScript.ElementType, static () => new FontSizeComplexScript());
@@ -24009,6 +24043,8 @@ public partial class StyleRunProperties : OpenXmlCompositeElement
         builder.AddChild(SnapToGrid.ElementType, static () => new SnapToGrid());
         builder.AddChild(Vanish.ElementType, static () => new Vanish());
         builder.AddChild(WebHidden.ElementType, static () => new WebHidden());
+        builder.AddChild(RightToLeftText.ElementType, static () => new RightToLeftText());
+        builder.AddChild(ComplexScript.ElementType, static () => new ComplexScript());
         builder.AddChild(SpecVanish.ElementType, static () => new SpecVanish());
         builder.AddChild(RunPropertiesChange.ElementType, static () => new RunPropertiesChange());
         builder.AddChild(Shading.ElementType, static () => new Shading());
@@ -24063,12 +24099,19 @@ public partial class StyleRunProperties : OpenXmlCompositeElement
                                     Particle.Element(FontSizeComplexScript.ElementType, 0, 1)])]),
                             Particle.Group(0, 1, [
                                 Particle.Sequence([
+                                    Particle.Element(Highlight.ElementType, 0, 1)])]),
+                            Particle.Group(0, 1, [
+                                Particle.Sequence([
                                     Particle.Element(Underline.ElementType, 0, 1),
                                     Particle.Element(TextEffect.ElementType, 0, 1),
                                     Particle.Element(Border.ElementType, 0, 1),
                                     Particle.Element(Shading.ElementType, 0, 1),
                                     Particle.Element(FitText.ElementType, 0, 1),
                                     Particle.Element(VerticalTextAlignment.ElementType, 0, 1)])]),
+                            Particle.Group(0, 1, [
+                                Particle.Sequence([
+                                    Particle.Element(RightToLeftText.ElementType, 0, 1),
+                                    Particle.Element(ComplexScript.ElementType, 0, 1)])]),
                             Particle.Group(0, 1, [
                                 Particle.Sequence([
                                     Particle.Element(Emphasis.ElementType, 0, 1),
@@ -24168,6 +24211,9 @@ public partial class StyleRunProperties : OpenXmlCompositeElement
     /// <summary>Represents w:szCs</summary>
     public FontSizeComplexScript? FontSizeComplexScript { get => GetElement(FontSizeComplexScript.ElementType) as FontSizeComplexScript; set => SetElement(value, FontSizeComplexScript.ElementType); }
 
+    /// <summary>Represents w:highlight</summary>
+    public Highlight? Highlight { get => GetElement(Highlight.ElementType) as Highlight; set => SetElement(value, Highlight.ElementType); }
+
     /// <summary>Represents w:u</summary>
     public Underline? Underline { get => GetElement(Underline.ElementType) as Underline; set => SetElement(value, Underline.ElementType); }
 
@@ -24185,6 +24231,12 @@ public partial class StyleRunProperties : OpenXmlCompositeElement
 
     /// <summary>Represents w:vertAlign</summary>
     public VerticalTextAlignment? VerticalTextAlignment { get => GetElement(VerticalTextAlignment.ElementType) as VerticalTextAlignment; set => SetElement(value, VerticalTextAlignment.ElementType); }
+
+    /// <summary>Represents w:rtl</summary>
+    public RightToLeftText? RightToLeftText { get => GetElement(RightToLeftText.ElementType) as RightToLeftText; set => SetElement(value, RightToLeftText.ElementType); }
+
+    /// <summary>Represents w:cs</summary>
+    public ComplexScript? ComplexScript { get => GetElement(ComplexScript.ElementType) as ComplexScript; set => SetElement(value, ComplexScript.ElementType); }
 
     /// <summary>Represents w:em</summary>
     public Emphasis? Emphasis { get => GetElement(Emphasis.ElementType) as Emphasis; set => SetElement(value, Emphasis.ElementType); }

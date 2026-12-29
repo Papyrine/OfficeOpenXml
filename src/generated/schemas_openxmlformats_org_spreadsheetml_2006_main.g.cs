@@ -24,6 +24,7 @@ using OfficeOpenXml.Office2013.Excel;
 using OfficeOpenXml.Office2013.ExcelAc;
 using OfficeOpenXml.Office2016.Excel;
 using OfficeOpenXml.Office2019.Excel.CalcFeatures;
+using OfficeOpenXml.Office2021.Excel.ExternalLinks;
 using OfficeOpenXml.Packaging;
 using System;
 using System.Collections.Generic;
@@ -21203,6 +21204,7 @@ public partial class WorkbookExtensionList : OpenXmlCompositeElement
 ///   <item><see cref="Office.SpreadSheetML.Y2023.ExternalCodeService.ExternalCodeService" /> <c>&lt;xlecs:externalCodeService></c></item>
 ///   <item><see cref="Office.SpreadSheetML.Y2025.ExternalCodeService2.ExternalCodeServiceImageAsInput" /> <c>&lt;xlecs2:externalCodeServiceImageAsInput></c></item>
 ///   <item><see cref="Office.SpreadSheetML.Y2024.WorkbookCompatibilityVersion.Version" /> <c>&lt;xlwcv:version></c></item>
+///   <item><see cref="Office2021.Excel.ExternalLinks.ExternalLinksPr" /> <c>&lt;xxlnp:externalLinksPr></c></item>
 /// </list>
 /// </remarks>
 public partial class WorkbookExtension : OpenXmlCompositeElement
@@ -21238,6 +21240,7 @@ public partial class WorkbookExtension : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2023.ExternalCodeService.ExternalCodeService.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2023.ExternalCodeService.ExternalCodeService());
         builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2025.ExternalCodeService2.ExternalCodeServiceImageAsInput.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2025.ExternalCodeService2.ExternalCodeServiceImageAsInput());
         builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2024.WorkbookCompatibilityVersion.Version.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2024.WorkbookCompatibilityVersion.Version());
+        builder.AddChild(OfficeOpenXml.Office2021.Excel.ExternalLinks.ExternalLinksPr.ElementType, static () => new OfficeOpenXml.Office2021.Excel.ExternalLinks.ExternalLinksPr());
         builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
         {
             _.AddValidator(RequiredValidator.Instance);
@@ -21259,6 +21262,7 @@ public partial class WorkbookExtension : OpenXmlCompositeElement
             Particle.Element(OfficeOpenXml.Office.SpreadSheetML.Y2024.WorkbookCompatibilityVersion.Version.ElementType, version: FileFormatVersions.Microsoft365),
             Particle.Element(OfficeOpenXml.Office.SpreadSheetML.Y2025.ExternalCodeService2.ExternalCodeServiceImageAsInput.ElementType, version: FileFormatVersions.Microsoft365),
             Particle.Element(OfficeOpenXml.Office2019.Excel.CalcFeatures.CalcFeatures.ElementType, version: FileFormatVersions.Office2019),
+            Particle.Element(OfficeOpenXml.Office2021.Excel.ExternalLinks.ExternalLinksPr.ElementType, version: FileFormatVersions.Office2021),
             Particle.Any(0, 1)]);
     }
 

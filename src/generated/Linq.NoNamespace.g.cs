@@ -140,6 +140,7 @@ public static partial class NoNamespace
     public static readonly XName autoPageBreaks = "autoPageBreaks";
     public static readonly XName autoPict = "autoPict";
     public static readonly XName autoRecover = "autoRecover";
+    public static readonly XName autoRefresh = "autoRefresh";
     public static readonly XName autoRepublish = "autoRepublish";
     public static readonly XName autoRev = "autoRev";
     public static readonly XName autorotationcenter = "autorotationcenter";

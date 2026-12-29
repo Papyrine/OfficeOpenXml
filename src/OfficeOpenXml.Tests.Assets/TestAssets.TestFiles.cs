@@ -52,6 +52,11 @@ public partial class TestAssets
 
         public const string Excel14 = "TestFiles.excel14.xlsx";
 
+        /// <summary>
+        /// Saved by Excel 16.0 build 20625. It has a link to another workbook that is refreshed periodically.
+        /// </summary>
+        public const string ExternalLinks = "TestFiles.ExternalLinks.xlsx";
+
         public const string Extlst = "TestFiles.extlst.xlsx";
 
         public const string HelloO14 = "TestFiles.HelloO14.docx";
@@ -99,6 +104,12 @@ public partial class TestAssets
         /// Saved by Word 16.0 build 20625. A style and the number of a list have effects such as a glow, and ligatures.
         /// </summary>
         public const string RunEffects = "TestFiles.RunEffects.docx";
+
+        /// <summary>
+        /// Saved by Word 16.0 build 20625. A style, the number of a list and the first row of a table style have a
+        /// highlight, <c>w:rtl</c> and <c>w:cs</c>. The first row also has a glow and ligatures.
+        /// </summary>
+        public const string RunHighlights = "TestFiles.RunHighlights.docx";
 
         public const string SimpleSdt = "TestFiles.simpleSdt.docx";
 

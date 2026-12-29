@@ -22,6 +22,7 @@ static class SchemaCorrections
     static readonly TypedQName securityDescriptor = "xsd:string/x:securityDescriptor";
     static readonly TypedQName diagramExtension = "dgm:CT_DiagramDefinitionExtension/dgm:ext";
     static readonly TypedQName modelExtension = "am3d:CT_Model3DExtension/am3d:ext";
+    static readonly TypedQName listRunProperties = "w:CT_RPrList/w:rPr";
 
     static readonly Dictionary<TypedQName, TypedQName> renamed = new()
     {
@@ -41,7 +42,7 @@ static class SchemaCorrections
                 ("x:CT_Filters/x:filters", MixFiltersAndDates),
                 (protectedRange, GiveProtectedRangesTheirDescriptors),
                 ("x:CT_Workbook/x:workbook", AddRevisionToWorkbooks),
-                ("x:CT_WorkbookExtension/x:ext", AddFeaturesOfCalculation),
+                ("x:CT_WorkbookExtension/x:ext", AddExtensionsOfWorkbooks),
             ]
         },
         {
@@ -50,9 +51,9 @@ static class SchemaCorrections
         {
             word,
             [
-                ("w:CT_RPrBaseStyleable/w:rPr", AddEffectsToRunProperties),
-                ("w:CT_RPrStyle/w:rPr", AddEffectsToRunProperties),
-                ("w:CT_RPrList/w:rPr", AddEffectsToRunProperties),
+                ("w:CT_RPrBaseStyleable/w:rPr", AddMissingRunProperties),
+                ("w:CT_RPrStyle/w:rPr", AddMissingRunProperties),
+                (listRunProperties, AddMissingRunProperties),
             ]
         },
         {
@@ -251,14 +252,15 @@ static class SchemaCorrections
     }
 
     /// <remarks>
-    /// The data has the types of the other extensions of a workbook, but not this one. MS-XLSX 2.2.4.11 lists it.
+    /// The data has the types of the other extensions of a workbook, but not these two. MS-XLSX 2.2.4.11 lists them.
     /// </remarks>
-    static void AddFeaturesOfCalculation(SchemaType type)
+    static void AddExtensionsOfWorkbooks(SchemaType type)
     {
         TypedQName features = "xcalcf:CT_CalcFeatures/xcalcf:calcFeatures";
+        TypedQName links = "xxlnp:CT_ExternalLinksPr/xxlnp:externalLinksPr";
 
         if (type.Particle is not {Kind: ParticleType.Choice, Items: [.., {Kind: ParticleType.Any} any]} particle ||
-            particle.Items.Any(_ => features.Equals(_.Name)))
+            particle.Items.Any(_ => features.Equals(_.Name) || links.Equals(_.Name)))
         {
             throw NoLongerMatches(type.Name);
         }
@@ -266,11 +268,8 @@ static class SchemaCorrections
         type.Children =
         [
             .. type.Children,
-            new()
-            {
-                Name = features,
-                PropertyName = "CalcFeatures",
-            },
+            Element(features, "CalcFeatures"),
+            Element(links, "ExternalLinksPr"),
         ];
         particle.Items =
         [
@@ -279,6 +278,11 @@ static class SchemaCorrections
             {
                 Name = features,
                 InitialVersion = OfficeVersion.Office2019,
+            },
+            new()
+            {
+                Name = links,
+                InitialVersion = OfficeVersion.Office2021,
             },
             any,
         ];
@@ -310,14 +314,19 @@ static class SchemaCorrections
     }
 
     /// <remarks>
-    /// Word 2010 added these to every w:rPr (MS-DOCX 2.2.1), and Word writes them in all of them. The data only has them
-    /// for the w:rPr of a run and of a paragraph, and not for those of the defaults, of a style and of the number of a list.
-    /// The names of the properties are the same as for a run.
+    /// The data has fewer elements for the w:rPr of the defaults and the conditions of table styles, of a style and of the
+    /// number of a list than for that of a run. The names of the properties are the same as for a run.
+    /// <para>
+    /// In the standard they are all the same type, but MS-OI29500 2.1.245, 2.1.248 and 2.1.260 say that Word doesn't allow
+    /// w:highlight, w:rtl and w:cs in them, and 2.1.291 says it of w:highlight for the number of a list. Word 16.0 does: it
+    /// reads them, applies the highlight and writes all three. It doesn't write w:rStyle there, so that is still missing.
+    /// </para>
+    /// <para>
+    /// Word 2010 added the effects and typography to every w:rPr (MS-DOCX 2.2.1), and Word writes them in all of them.
+    /// </para>
     /// </remarks>
-    static void AddEffectsToRunProperties(SchemaType type)
+    static void AddMissingRunProperties(SchemaType type)
     {
-        TypedQName last = "w:CT_OnOff/w:specVanish";
-
         if (type.Particle is not { } particle ||
             type.Elements.Any(_ => _.Name!.QName.Prefix == "w14") ||
             FindGroups(particle) is not { } groups)
@@ -325,29 +334,73 @@ static class SchemaCorrections
             throw NoLongerMatches(type.Name);
         }
 
-        InsertChildren(type, last, [.. textEffects, .. typography]);
-        groups.Items = [.. groups.Items, Group(textEffects), Group(typography)];
+        Insert("w:CT_HpsMeasure/w:szCs", highlight);
+
+        // The data has them for the number of a list
+        if (!listRunProperties.Equals(type.Name))
+        {
+            Insert("w:CT_VerticalAlignRun/w:vertAlign", direction);
+        }
+
+        InsertChildren(type, lastRunProperty, [.. textEffects, .. typography]);
+        groups.Items = [.. groups.Items, EffectGroup(textEffects), EffectGroup(typography)];
 
         // The groups of elements are in groups themselves
-        Particle? FindGroups(Particle particle) =>
-            particle.Items is [.., {Kind: ParticleType.Group, Items: [{Items: [.., {Name: { } name}]}]}] &&
-            name.Equals(last)
+        static Particle? FindGroups(Particle particle) =>
+            particle.Items is [.., { } group] &&
+            EndsWith(group, lastRunProperty)
                 ? particle
                 : particle.Items.Select(FindGroups).FirstOrDefault(_ => _ is not null);
 
-        static Particle Group(SchemaElement[] elements) =>
+        static bool EndsWith(Particle group, TypedQName name) =>
+            group is {Kind: ParticleType.Group, Items: [{Items: [.., {Name: { } last}]}]} &&
+            last.Equals(name);
+
+        void Insert(TypedQName previous, SchemaElement[] elements)
+        {
+            if (elements.Any(added => type.Elements.Any(_ => added.Name.Equals(_.Name))) ||
+                !groups.Items.Any(_ => EndsWith(_, previous)))
+            {
+                throw NoLongerMatches(type.Name);
+            }
+
+            InsertChildren(type, previous, elements);
+            groups.Items =
+            [
+                .. groups.Items.SelectMany<Particle, Particle>(_ => EndsWith(_, previous)
+                    ? [_, OptionalGroup(elements)]
+                    : [_]),
+            ];
+        }
+
+        // As the groups of the data
+        static Particle OptionalGroup(SchemaElement[] elements) =>
+            new()
+            {
+                Kind = ParticleType.Group,
+                Occurs =
+                [
+                    new()
+                    {
+                        Max = 1
+                    },
+                ],
+                Items = [SequenceOf(elements, OfficeVersion.Office2007)],
+            };
+
+        static Particle EffectGroup(SchemaElement[] elements) =>
             new()
             {
                 Kind = ParticleType.Group,
                 InitialVersion = OfficeVersion.Office2010,
-                Items =
-                [
-                    new()
-                    {
-                        Kind = ParticleType.Sequence,
-                        Items = [.. elements.Select(_ => Optional(_.Name, OfficeVersion.Office2010))],
-                    },
-                ],
+                Items = [SequenceOf(elements, OfficeVersion.Office2010)],
+            };
+
+        static Particle SequenceOf(SchemaElement[] elements, OfficeVersion version) =>
+            new()
+            {
+                Kind = ParticleType.Sequence,
+                Items = [.. elements.Select(_ => Optional(_.Name, version))],
             };
     }
 
@@ -365,6 +418,16 @@ static class SchemaCorrections
 
         type.Children = [.. type.Children.Take(count), .. children, .. type.Children.Skip(count)];
     }
+
+    static readonly TypedQName lastRunProperty = "w:CT_OnOff/w:specVanish";
+
+    static readonly SchemaElement[] highlight = [Element("w:CT_Highlight/w:highlight", "Highlight")];
+
+    static readonly SchemaElement[] direction =
+    [
+        Element("w:CT_OnOff/w:rtl", "RightToLeftText"),
+        Element("w:CT_OnOff/w:cs", "ComplexScript"),
+    ];
 
     static readonly SchemaElement[] textEffects =
     [

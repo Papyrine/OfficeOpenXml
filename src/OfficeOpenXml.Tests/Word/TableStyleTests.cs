@@ -89,6 +89,33 @@ public class TableStyleTests
         await Assert.That(exception.Message).Contains("tcW");
     }
 
+    /// <summary>
+    /// The schema files don't have w:highlight for any of these, so it was invalid, and couldn't be read back.
+    /// </summary>
+    [Test]
+    public async Task StylesAndNumbersCanBeHighlighted()
+    {
+        using var document = WDocument.Create();
+        document.Styles.Add(WStyleKind.Paragraph, "Marked").Font.Highlight = WHighlightColor.Green;
+
+        var firstRow = document.Styles.Add(WStyleKind.Table, "Branded").Conditional(WTableStyleArea.FirstRow);
+        firstRow.Font.Highlight = WHighlightColor.Red;
+        firstRow.Font.RightToLeft = true;
+
+        document.Numbering.AddNumbered()[0].Font.Highlight = WHighlightColor.Cyan;
+
+        using var read = WDocumentView.Open(DocumentAssert.IsValid(document));
+
+        await Assert.That(read.Styles["Marked"]!.Value.Font.Highlight).IsEqualTo(WHighlightColor.Green);
+
+        var font = read.Styles["Branded"]!.Value.ConditionalFormats.Single().Font;
+        await Assert.That(font.Highlight).IsEqualTo(WHighlightColor.Red);
+        await Assert.That(font.RightToLeft.IsOn).IsTrue();
+
+        var level = read.Numbering.Single()[0]!;
+        await Assert.That(level.Font.Highlight).IsEqualTo(WHighlightColor.Cyan);
+    }
+
     [Test]
     public async Task ARunOverrideCannotNameAnotherStyle()
     {

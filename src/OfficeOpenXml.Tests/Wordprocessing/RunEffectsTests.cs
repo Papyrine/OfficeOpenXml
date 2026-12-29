@@ -7,6 +7,11 @@ using Word2010 = OfficeOpenXml.Office2010.Word;
 /// a paragraph, and <c>SchemaCorrections</c> in the generator adds them for the defaults, styles and list numbers.
 /// Without that, they were read as unknown elements there, and there were no properties for them.
 /// </summary>
+/// <remarks>
+/// The same goes for w:highlight, w:rtl and w:cs, except that the schema files have the last two for list numbers.
+/// Microsoft's notes on the standard say that Word doesn't allow those that are missing (MS-OI29500 2.1.245, 2.1.248,
+/// 2.1.260 and 2.1.291), but Word 16.0 reads them, applies the highlight and writes them.
+/// </remarks>
 public class RunEffectsTests
 {
     [Test]
@@ -44,6 +49,37 @@ public class RunEffectsTests
     }
 
     [Test]
+    public async Task ReadsTheHighlightsThatWordWrites()
+    {
+        using var stream = GetStream(TestFiles.RunHighlights);
+        using var document = WordprocessingDocument.Open(stream, false);
+
+        var styles = GetStyles(document);
+        var numbering = document.MainDocumentPart!.NumberingDefinitionsPart!.Numbering!;
+
+        var style = styles.Elements<Style>().Single(_ => _.StyleId == "Marks").StyleRunProperties!;
+        await Assert.That(style.Highlight!.Val!.Value).IsEqualTo(HighlightColorValues.Green);
+        await Assert.That(style.RightToLeftText).IsNotNull();
+        await Assert.That(style.ComplexScript).IsNotNull();
+
+        var number = numbering.Descendants<NumberingSymbolRunProperties>().Single(_ => _.Highlight is not null);
+        await Assert.That(number.Highlight!.Val!.Value).IsEqualTo(HighlightColorValues.Cyan);
+        await Assert.That(number.RightToLeftText).IsNotNull();
+        await Assert.That(number.ComplexScript).IsNotNull();
+
+        var firstRow = styles.Descendants<TableStyleProperties>()
+            .Single(_ => _.RunPropertiesBaseStyle?.Highlight is not null)
+            .RunPropertiesBaseStyle!;
+        await Assert.That(firstRow.Highlight!.Val!.Value).IsEqualTo(HighlightColorValues.Red);
+        await Assert.That(firstRow.RightToLeftText).IsNotNull();
+        await Assert.That(firstRow.ComplexScript).IsNotNull();
+        await Assert.That(GetEffects(firstRow)).IsEquivalentTo(["glow", "ligatures"], CollectionOrdering.Matching);
+
+        await Assert.That(styles.Descendants<OpenXmlUnknownElement>()).IsEmpty();
+        await Assert.That(numbering.Descendants<OpenXmlUnknownElement>()).IsEmpty();
+    }
+
+    [Test]
     [Arguments(FileFormatVersions.Office2007)]
     [Arguments(FileFormatVersions.Office2010)]
     [Arguments(FileFormatVersions.Office2013)]
@@ -51,16 +87,96 @@ public class RunEffectsTests
     [Arguments(FileFormatVersions.Office2019)]
     [Arguments(FileFormatVersions.Office2021)]
     [Arguments(FileFormatVersions.Microsoft365)]
-    public async Task DocumentThatWordSavedIsValid(FileFormatVersions version)
+    public async Task DocumentsThatWordSavedAreValid(FileFormatVersions version)
     {
-        using var stream = GetStream(TestFiles.RunEffects);
-        using var document = WordprocessingDocument.Open(stream, false);
+        foreach (var name in new[] {TestFiles.RunEffects, TestFiles.RunHighlights})
+        {
+            using var stream = GetStream(name);
+            using var document = WordprocessingDocument.Open(stream, false);
 
-        var errors = new OpenXmlValidator(version)
-            .Validate(document)
-            .Select(_ => $"{_.Id} {_.Path?.XPath}");
+            // Word writes attributes for the style of a table, which Office 2010 added to these two elements
+            var errors = new OpenXmlValidator(version)
+                .Validate(document)
+                .Where(_ => version != FileFormatVersions.Office2007 || _.Node is not (ConditionalFormatStyle or TableLook))
+                .Select(_ => $"{_.Id} {_.Path?.XPath}");
 
-        await Assert.That(errors).IsEmpty();
+            await Assert.That(errors).IsEmpty();
+        }
+    }
+
+    /// <summary>
+    /// The highlight comes before the underline, and the direction before the emphasis mark, as in a run.
+    /// </summary>
+    [Test]
+    public async Task HighlightAndDirectionAreInOrder()
+    {
+        OpenXmlCompositeElement[] elements =
+        [
+            new RunProperties(),
+            new RunPropertiesBaseStyle(),
+            new StyleRunProperties(),
+            new NumberingSymbolRunProperties(),
+        ];
+
+        foreach (var element in elements)
+        {
+            OpenXmlElement[] children =
+            [
+                new Emphasis
+                {
+                    Val = EmphasisMarkValues.Dot
+                },
+                new ComplexScript(),
+                new RightToLeftText(),
+                new Underline
+                {
+                    Val = UnderlineValues.Single
+                },
+                new Highlight
+                {
+                    Val = HighlightColorValues.Yellow
+                },
+                new FontSizeComplexScript
+                {
+                    Val = "24"
+                },
+            ];
+
+            foreach (var child in children)
+            {
+                element.AddChild(child);
+            }
+
+            await Assert.That(element.ChildElements.Select(_ => _.LocalName))
+                .IsEquivalentTo(["szCs", "highlight", "u", "rtl", "cs", "em"], CollectionOrdering.Matching);
+            await Assert.That(new OpenXmlValidator(FileFormatVersions.Office2007).Validate(element)).IsEmpty();
+        }
+    }
+
+    /// <summary>
+    /// Word drops a w:rStyle in all three, so it stays invalid there although the standard allows it.
+    /// </summary>
+    [Test]
+    public async Task CharacterStylesAreInvalid()
+    {
+        OpenXmlCompositeElement[] elements =
+        [
+            new RunPropertiesBaseStyle(),
+            new StyleRunProperties(),
+            new NumberingSymbolRunProperties(),
+        ];
+
+        foreach (var element in elements)
+        {
+            element.AppendChild(
+                new RunStyle
+                {
+                    Val = "Strong"
+                });
+
+            await Assert.That(new OpenXmlValidator(FileFormatVersions.Microsoft365).Validate(element).Select(_ => _.Id))
+                .IsEquivalentTo(["Sch_InvalidElementContentExpectingComplex"], CollectionOrdering.Matching);
+        }
     }
 
     /// <summary>

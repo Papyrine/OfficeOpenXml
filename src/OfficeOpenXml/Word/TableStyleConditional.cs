@@ -113,7 +113,7 @@ public class TableStyleConditional :
     // or span columns.
 
     static bool AllowedInRun(OpenXmlElement child) =>
-        child is not (W.RunStyle or W.Highlight or W.RightToLeftText);
+        child is not W.RunStyle;
 
     static bool AllowedInParagraph(OpenXmlElement child) =>
         child is not W.ParagraphStyleId;

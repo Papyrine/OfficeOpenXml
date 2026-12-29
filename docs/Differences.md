@@ -64,6 +64,8 @@ These are all still in upstream:
   - In `Workbook`, `xr:revisionPtr`, the class `RevisionPtr`. Only Excel should use it ([Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-xlsx/5082e3cf-b020-4599-b656-3b4207f0470d)), so `Workbook` has no property for it.
   - In `WorkbookExtension`, `xcalcf:calcFeatures`, the class `CalcFeatures` ([Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-xlsx/e29966e2-5baa-4fcf-84c9-082025e1be13)).
   - In the run properties of the document defaults, of a style and of the number of a list, the text effects and typography that Word 2010 added, such as `w14:glow` and `w14:ligatures`. Every `w:rPr` can have these twelve elements ([Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-docx/cdfcbd94-746b-42c4-8a0a-85efd7d24985)), but the schema files only have them for a run and a paragraph. Word 16.0 writes `w14:ligatures` in the defaults of a new document. Commit: [`afa1a8e6`](https://github.com/Papyrine/OfficeOpenXml/commit/afa1a8e613f737afe91eddc12eb18788231f474c).
+- Highlighting of a style, of the document defaults, of the number of a list and of a condition of a table style, such as its first row, was read as `OpenXmlUnknownElement`, because the schema files don't have `w:highlight` for them. The same goes for `w:rtl` and `w:cs`, except for the number of a list. Validating a document with one of these reported `Sch_InvalidElementContentExpectingComplex`, also when Word had saved it. In the standard, the type of all these `w:rPr` is the same. Microsoft's notes say that Word doesn't allow these elements there (for [the defaults](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/9f0ca7a0-5e6a-487e-bb52-2b74d4bb614a), [a style](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/0f36799f-599e-449b-8d9d-cd42c9c6e41f), [a list](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/ffb4a990-b46f-4e38-8db3-96fc13d0b0f6) and [a table style](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/d0244b61-fd96-45f0-ac84-7380d2b6d663)), but Word 16.0 reads them and writes them again, and applies the highlight, which wasn't checked for the number of a list. It doesn't write `w:rStyle` in the defaults, a style or a list, so that is still reported. In `OfficeOpenXml.Word`, `Font.Highlight` of a style or list level was null after reading, what it wrote was reported as invalid, and setting `Highlight` or `RightToLeft` for a condition of a table style threw. The types are corrected in the generator, in `SchemaCorrections`.
+- The setting of Excel for refreshing links to other workbooks, `xxlnp:externalLinksPr`, was read as `OpenXmlUnknownElement`, because the schema files don't list it for `WorkbookExtension` ([Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-xlsx/eaea6a63-3803-4e8c-b1ef-161c5fdbae3b) does). It is an `ExternalLinksPr` now. The type is corrected in the generator, in `SchemaCorrections`.
 
 Because of these, a document can get validation errors here that upstream doesn't report, and the other way around.
 
@@ -193,9 +195,9 @@ The overloads of `Color.TryParse`, `Color.TryParseArgb` and `XmlChars.Strip` tha
 
 `SecurityDescriptor` in `OfficeOpenXml.Spreadsheet` is the element of a protected range in Excel. So `ProtectedRange` is an `OpenXmlCompositeElement` too, where upstream's is an `OpenXmlLeafElement`. `OfficeOpenXml.Linq.X` has its name, `securityDescriptor`.
 
-`RunPropertiesBaseStyle`, `StyleRunProperties` and `NumberingSymbolRunProperties` have the same twelve properties for the effects and typography of Word 2010 as `RunProperties`: `Glow`, `Shadow14`, `Reflection`, `TextOutlineEffect`, `FillTextEffect`, `Scene3D`, `Properties3D`, `Ligatures`, `NumberingFormat`, `NumberSpacing`, `StylisticSets` and `ContextualAlternatives`.
+`RunPropertiesBaseStyle`, `StyleRunProperties` and `NumberingSymbolRunProperties` have the same twelve properties for the effects and typography of Word 2010 as `RunProperties`: `Glow`, `Shadow14`, `Reflection`, `TextOutlineEffect`, `FillTextEffect`, `Scene3D`, `Properties3D`, `Ligatures`, `NumberingFormat`, `NumberSpacing`, `StylisticSets` and `ContextualAlternatives`. They also have `Highlight`, and the first two have `RightToLeftText` and `ComplexScript`, which upstream has for the number of a list.
 
-`OfficeOpenXml.Linq` has the names of the elements and attributes of 3D models, in `AM3D`, `A3DANIM` and `AANIM`, and those of `xr:revisionPtr` and `xcalcf:calcFeatures`, in `XR` and `XCALCF`. Attributes are in `NoNamespace`.
+`OfficeOpenXml.Linq` has the names of the elements and attributes of 3D models, in `AM3D`, `A3DANIM` and `AANIM`, and those of `xr:revisionPtr`, `xcalcf:calcFeatures` and `xxlnp:externalLinksPr`, in `XR`, `XCALCF` and `XXLNP`. Attributes are in `NoNamespace`.
 
 The package also has an MSBuild file, `OfficeOpenXml.props`. It does nothing unless a project sets `OfficeOpenXmlAliases`, which adds [aliases for the types in `OfficeOpenXml.Word`](Word.md#name-collisions).
 
@@ -236,20 +238,20 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **6,957** | **7,010** |
+| **This fork: OfficeOpenXml** | **6,957** | **7,011** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 7,733 KB on net472 and 7,788 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 7,734 KB on net472 and 7,789 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,706 KB on net472 and 7,626 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,707 KB on net472 and 7,627 KB on net10.0.
 
 The code that sets up the attributes of the elements is also smaller. It gives the name of each property, where upstream's gives an expression such as `_ => _.Id`, which is compiled to code that creates several objects. There are 8,510 of them.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 1,392 KB on net472 and 1,231 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 1,392 KB on net472 and 1,230 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ### Documentation files
 
@@ -257,7 +259,7 @@ Each assembly comes with an XML file of its documentation comments, which editor
 
 | Documentation file | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml.xml** | **5,736** | **5,782** |
+| **This fork: OfficeOpenXml.xml** | **5,738** | **5,784** |
 | Upstream: all four | 20,013 | 19,990 |
 | DocumentFormat.OpenXml.xml | 13,977 | 13,977 |
 | DocumentFormat.OpenXml.Framework.xml | 536 | 534 |

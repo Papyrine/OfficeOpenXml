@@ -1,11 +1,13 @@
 using OfficeOpenXml.Office2016.Excel;
 using OfficeOpenXml.Office2019.Excel.CalcFeatures;
+using OfficeOpenXml.Office2021.Excel.ExternalLinks;
 using OfficeOpenXml.Spreadsheet;
 
 /// <summary>
 /// Excel writes an xr:revisionPtr in every workbook, and an xcalcf:calcFeatures in those with functions that need it.
-/// The schema files have their types but no parent for them, which <c>SchemaCorrections</c> in the generator corrects.
-/// Without that, they were read as unknown elements.
+/// An xxlnp:externalLinksPr says whether links to other workbooks are refreshed periodically. The schema files have their
+/// types but no parent for them, which <c>SchemaCorrections</c> in the generator corrects. Without that, they were read
+/// as unknown elements.
 /// </summary>
 public class WorkbookTests
 {
@@ -40,6 +42,21 @@ public class WorkbookTests
         await Assert.That(features.ChildElements.Count).IsEqualTo(features.Elements<CalcFeature>().Count());
         await Assert.That(features.Elements<CalcFeature>().Select(_ => _.Name!.Value)).Contains("microsoft.com:RD");
         await Assert.That(features.CloneNode(true).OuterXml).IsEqualTo(features.OuterXml);
+    }
+
+    [Test]
+    public async Task ReadsTheSettingsForLinksThatExcelWrites()
+    {
+        using var stream = GetStream(TestFiles.ExternalLinks);
+        using var document = SpreadsheetDocument.Open(stream, false);
+
+        var extension = document.WorkbookPart!.Workbook!
+            .Descendants<WorkbookExtension>()
+            .Single(_ => _.Uri == "{FCE6A71B-6B00-49CD-AB44-F6B1AE7CDE65}");
+        var links = extension.Elements<ExternalLinksPr>().Single();
+
+        await Assert.That(links.AutoRefresh!.Value).IsTrue();
+        await Assert.That(links.CloneNode(true).OuterXml).IsEqualTo(links.OuterXml);
     }
 
     /// <summary>
@@ -99,15 +116,18 @@ public class WorkbookTests
     [Arguments(FileFormatVersions.Office2019)]
     [Arguments(FileFormatVersions.Office2021)]
     [Arguments(FileFormatVersions.Microsoft365)]
-    public async Task DocumentThatExcelSavedIsValid(FileFormatVersions version)
+    public async Task DocumentsThatExcelSavedAreValid(FileFormatVersions version)
     {
-        using var stream = GetStream(TestFiles.MixedFilters);
-        using var document = SpreadsheetDocument.Open(stream, false);
+        foreach (var name in new[] {TestFiles.MixedFilters, TestFiles.ExternalLinks})
+        {
+            using var stream = GetStream(name);
+            using var document = SpreadsheetDocument.Open(stream, false);
 
-        var errors = new OpenXmlValidator(version)
-            .Validate(document)
-            .Select(_ => $"{_.Id} {_.Path?.XPath}");
+            var errors = new OpenXmlValidator(version)
+                .Validate(document)
+                .Select(_ => $"{_.Id} {_.Path?.XPath}");
 
-        await Assert.That(errors).IsEmpty();
+            await Assert.That(errors).IsEmpty();
+        }
     }
 }
