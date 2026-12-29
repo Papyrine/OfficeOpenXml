@@ -181,7 +181,8 @@ public class TabStops :
             return TabAlignment.Center;
         }
 
-        if (value == W.TabStopValues.Right)
+        if (value == W.TabStopValues.Right ||
+            value == W.TabStopValues.End)
         {
             return TabAlignment.Right;
         }

@@ -30092,13 +30092,22 @@ public readonly record struct TableRowAlignmentValues : IEnumValue, IEnumValueFa
     private readonly string? _value;
     public TableRowAlignmentValues(string value) => _value = value;
     TableRowAlignmentValues IEnumValueFactory<TableRowAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue is "left" or "center" or "right";
+    bool IEnumValue.IsValid => InternalValue is "left" or "center" or "right" or "start" or "end";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "left";
-    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
+    FileFormatVersions IEnumValue.Version => InternalValue switch
+    {
+        "start" => FileFormatVersions.Office2010,
+        "end" => FileFormatVersions.Office2010,
+        _ => FileFormatVersions.Office2007,
+    };
     public static TableRowAlignmentValues Left => new("left");
     public static TableRowAlignmentValues Center => new("center");
     public static TableRowAlignmentValues Right => new("right");
+    /// <summary>Only available in Office 2010 and later</summary>
+    public static TableRowAlignmentValues Start => new("start");
+    /// <summary>Only available in Office 2010 and later</summary>
+    public static TableRowAlignmentValues End => new("end");
 }
 
 public readonly record struct ViewValues : IEnumValue, IEnumValueFactory<ViewValues>
@@ -31437,16 +31446,25 @@ public readonly record struct LevelJustificationValues : IEnumValue, IEnumValueF
     private readonly string? _value;
     public LevelJustificationValues(string value) => _value = value;
     LevelJustificationValues IEnumValueFactory<LevelJustificationValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue is "left" or "center" or "right";
+    bool IEnumValue.IsValid => InternalValue is "left" or "center" or "right" or "start" or "end";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "left";
-    FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
+    FileFormatVersions IEnumValue.Version => InternalValue switch
+    {
+        "start" => FileFormatVersions.Office2010,
+        "end" => FileFormatVersions.Office2010,
+        _ => FileFormatVersions.Office2007,
+    };
     /// <summary>Align Left</summary>
     public static LevelJustificationValues Left => new("left");
     /// <summary>Align Center</summary>
     public static LevelJustificationValues Center => new("center");
     /// <summary>Align Right</summary>
     public static LevelJustificationValues Right => new("right");
+    /// <summary>Only available in Office 2010 and later</summary>
+    public static LevelJustificationValues Start => new("start");
+    /// <summary>Only available in Office 2010 and later</summary>
+    public static LevelJustificationValues End => new("end");
 }
 
 public readonly record struct ShadingPatternValues : IEnumValue, IEnumValueFactory<ShadingPatternValues>

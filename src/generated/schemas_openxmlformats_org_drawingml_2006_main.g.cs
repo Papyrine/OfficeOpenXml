@@ -18202,7 +18202,7 @@ public readonly record struct TextAnchoringTypeValues : IEnumValue, IEnumValueFa
     private readonly string? _value;
     public TextAnchoringTypeValues(string value) => _value = value;
     TextAnchoringTypeValues IEnumValueFactory<TextAnchoringTypeValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue is "t" or "ctr" or "b";
+    bool IEnumValue.IsValid => InternalValue is "t" or "ctr" or "b" or "just" or "dist";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "t";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -18212,6 +18212,10 @@ public readonly record struct TextAnchoringTypeValues : IEnumValue, IEnumValueFa
     public static TextAnchoringTypeValues Center => new("ctr");
     /// <summary>Represents "b" in the schema</summary>
     public static TextAnchoringTypeValues Bottom => new("b");
+    /// <summary>Represents "just" in the schema</summary>
+    public static TextAnchoringTypeValues Justified => new("just");
+    /// <summary>Represents "dist" in the schema</summary>
+    public static TextAnchoringTypeValues Distributed => new("dist");
 }
 
 /// <summary>Text Auto-number Schemes</summary>

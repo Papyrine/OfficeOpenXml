@@ -44,6 +44,10 @@ public class SchemaCorrectionsTests
     const string modelExtension = "am3d:CT_Model3DExtension/am3d:ext";
     const string modelList = "am3d:CT_Model3DExtensionList/am3d:extLst";
 
+    const string levelAlignment = "w:ST_LevelJustification";
+    const string tableAlignment = "w:ST_TblJc";
+    const string textAnchor = "a:ST_TextAnchoringType";
+
     // As they are in the schema files, with fewer of the elements of Word
     const string runParticle =
         """
@@ -536,6 +540,47 @@ public class SchemaCorrectionsTests
         await Assert.That(ofList.Message).Contains(list);
     }
 
+    [Test]
+    [Arguments(word, levelAlignment, "left, center, right, start Office2010 Start, end Office2010 End")]
+    [Arguments(word, tableAlignment, "left, center, right, start Office2010 Start, end Office2010 End")]
+    [Arguments(drawingMain, textAnchor, "t, ctr, b, just Office2007 Justified, dist Office2007 Distributed")]
+    public async Task EnumsHaveTheirMissingValues(string targetNamespace, string name, string expected)
+    {
+        var schema = targetNamespace == word ? ReadRunProperties() : Read(drawingMain, Graphic(graphicElements));
+        var facets = schema.Enums.Single(_ => _.Type.ToString() == name).Facets;
+        var original = expected.Split([", "], StringSplitOptions.None).Count(_ => !_.Contains(' '));
+        var values = facets.Select((facet, index) => index < original ? facet.Value : $"{facet.Value} {facet.Version} {facet.Name}");
+
+        await Assert.That(string.Join(", ", values)).IsEqualTo(expected);
+    }
+
+    [Test]
+    [Arguments(word, levelAlignment, "left", "start")]
+    [Arguments(word, tableAlignment, "right", "end")]
+    [Arguments(drawingMain, textAnchor, "b", "dist")]
+    public async Task FailsWhenAnEnumWasCorrected(string targetNamespace, string name, string value, string added)
+    {
+        var enums = EnumsOf(targetNamespace);
+        string[] changed =
+        [
+            // The value was added
+            Change(_ => _.Replace($$"""{ "Value": "{{value}}" }""", $$"""{ "Value": "{{value}}" }, { "Value": "{{added}}" }""")),
+
+            // The enum is gone
+            Change(_ => _.Replace(name, "x:ST_Other")),
+        ];
+
+        foreach (var json in changed)
+        {
+            var exception = Assert.ThrowsExactly<InvalidOperationException>(() => ReadWithEnums(targetNamespace, json));
+
+            await Assert.That(exception.Message).Contains(name);
+        }
+
+        string Change(Func<string, string> change) =>
+            string.Join(", ", enums.Select(_ => _.Contains(name) ? change(_) : _));
+    }
+
     /// <summary>
     /// The classes of the types that are renamed keep their names, and the type that is added gets one.
     /// </summary>
@@ -651,9 +696,27 @@ public class SchemaCorrectionsTests
           }
           """;
 
-    static SchemaNamespace Read(string targetNamespace, params string[] types)
+    // The enums that are corrected have to be there too
+    static SchemaNamespace Read(string targetNamespace, params string[] types) =>
+        ReadWithEnums(targetNamespace, string.Join(", ", EnumsOf(targetNamespace)), types);
+
+    /// <summary>
+    /// As they are in the schema files.
+    /// </summary>
+    static string[] EnumsOf(string targetNamespace) =>
+        targetNamespace switch
+        {
+            word => [Enum(levelAlignment, "left", "center", "right"), Enum(tableAlignment, "left", "center", "right")],
+            drawingMain => [Enum(textAnchor, "t", "ctr", "b")],
+            _ => [],
+        };
+
+    static string Enum(string name, params string[] values) =>
+        $$"""{ "Type": "{{name}}", "Name": "Values", "Facets": [ {{string.Join(", ", values.Select(_ => $$"""{ "Value": "{{_}}" }"""))}} ] }""";
+
+    static SchemaNamespace ReadWithEnums(string targetNamespace, string enums, params string[] types)
     {
-        var json = $$"""{ "TargetNamespace": "{{targetNamespace}}", "Types": [ {{string.Join(", ", types)}} ] }""";
+        var json = $$"""{ "TargetNamespace": "{{targetNamespace}}", "Types": [ {{string.Join(", ", types)}} ], "Enums": [ {{enums}} ] }""";
 
         return OpenXmlGeneratorDataSource.Deserialize<SchemaNamespace>(json.ToCharArray())!;
     }

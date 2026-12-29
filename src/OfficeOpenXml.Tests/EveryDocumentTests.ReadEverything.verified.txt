@@ -10,21 +10,11 @@ TestFiles.InvalidDocPropsct.docx: OpenXmlPackageException
 TestFiles.encrypted_pptx.pptx: OpenXmlPackageException
 TestFiles.missingcalcchainpart.xlsx /docMetadata/LabelInfo.xml: InvalidOperationException
 
-# Attributes with text that isn't a value: 14
-
-OfficeOpenXml.Drawing.BodyProperties.Anchor (EnumValue<TextAnchoringTypeValues>)
-  text: dist
-  1 in 1 document:
-    TestDataStorage.O14ISOStrict.PowerPoint.main_bodyPr_anchor_dist.pptx
+# Attributes with text that isn't a value: 12
 
 OfficeOpenXml.Wordprocessing.DefaultTabStop.Val (Int16Value)
   text: 36pt
   1 in 1 document:
-    TestFiles.Strict01.docx
-
-OfficeOpenXml.Wordprocessing.LevelJustification.Val (EnumValue<LevelJustificationValues>)
-  text: end | start
-  36 in 1 document:
     TestFiles.Strict01.docx
 
 OfficeOpenXml.Wordprocessing.PageMargin.Bottom (Int32Value)

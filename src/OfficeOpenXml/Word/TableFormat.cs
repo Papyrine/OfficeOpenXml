@@ -383,7 +383,8 @@ public class TableFormat :
             return TableAlignment.Center;
         }
 
-        if (value == W.TableRowAlignmentValues.Right)
+        if (value == W.TableRowAlignmentValues.Right ||
+            value == W.TableRowAlignmentValues.End)
         {
             return TableAlignment.Right;
         }

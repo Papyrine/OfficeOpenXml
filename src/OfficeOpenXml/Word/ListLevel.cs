@@ -290,7 +290,8 @@ public class ListLevel :
             return ListLevelAlignment.Center;
         }
 
-        if (value == W.LevelJustificationValues.Right)
+        if (value == W.LevelJustificationValues.Right ||
+            value == W.LevelJustificationValues.End)
         {
             return ListLevelAlignment.Right;
         }

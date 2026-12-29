@@ -24,6 +24,21 @@ static class SchemaCorrections
     static readonly TypedQName modelExtension = "am3d:CT_Model3DExtension/am3d:ext";
     static readonly TypedQName listRunProperties = "w:CT_RPrList/w:rPr";
 
+    // The same as the values of paragraphs
+    static readonly SchemaEnumFacet[] startAndEnd =
+    [
+        new()
+        {
+            Value = "start",
+            Version = OfficeVersion.Office2010,
+        },
+        new()
+        {
+            Value = "end",
+            Version = OfficeVersion.Office2010,
+        },
+    ];
+
     static readonly Dictionary<TypedQName, TypedQName> renamed = new()
     {
         {
@@ -82,8 +97,52 @@ static class SchemaCorrections
         },
     };
 
+    /// <summary>
+    /// The enums that are missing values, with the values that the data has for them.
+    /// </summary>
+    /// <remarks>
+    /// The standard has one type for the alignment of paragraphs, tables and the numbers of lists, with start and end. The
+    /// data has a type for each, and only the one of paragraphs has these two. Word 16.0 writes them in strict documents,
+    /// and reads them in any other as left and right.
+    /// <para>
+    /// The anchor of text in a shape or a cell of a table can also be just and dist. PowerPoint 16.0 reads and writes both.
+    /// </para>
+    /// </remarks>
+    static readonly Dictionary<string, (QName Type, string[] Values, SchemaEnumFacet[] Missing)[]> missingValues = new()
+    {
+        {
+            word,
+            [
+                ("w:ST_LevelJustification", ["left", "center", "right"], startAndEnd),
+                ("w:ST_TblJc", ["left", "center", "right"], startAndEnd),
+            ]
+        },
+        {
+            drawingMain,
+            [
+                (
+                    "a:ST_TextAnchoringType",
+                    ["t", "ctr", "b"],
+                    [
+                        new()
+                        {
+                            Value = "just",
+                            Name = "Justified",
+                        },
+                        new()
+                        {
+                            Value = "dist",
+                            Name = "Distributed",
+                        },
+                    ]),
+            ]
+        },
+    };
+
     public static void Apply(SchemaNamespace schema)
     {
+        AddMissingValues(schema);
+
         if (!corrections.TryGetValue(schema.TargetNamespace, out var ofNamespace))
         {
             return;
@@ -110,6 +169,25 @@ static class SchemaCorrections
                     IsLeafText = true,
                 },
             ];
+        }
+    }
+
+    static void AddMissingValues(SchemaNamespace schema)
+    {
+        if (!missingValues.TryGetValue(schema.TargetNamespace, out var ofNamespace))
+        {
+            return;
+        }
+
+        foreach (var (name, values, missing) in ofNamespace)
+        {
+            if (schema.Enums.FirstOrDefault(_ => name.Equals(_.Type)) is not { } found ||
+                !found.Facets.Select(_ => _.Value).SequenceEqual(values))
+            {
+                throw NoLongerMatches(name);
+            }
+
+            found.Facets = [.. found.Facets, .. missing];
         }
     }
 
@@ -659,6 +737,10 @@ static class SchemaCorrections
         return names.Contains(wordFormat.Name) && !names.Contains(drawingFormat.Name);
     }
 
-    static InvalidOperationException NoLongerMatches(TypedQName type) =>
+    static InvalidOperationException NoLongerMatches(TypedQName type) => NoLongerMatches(type.ToString());
+
+    static InvalidOperationException NoLongerMatches(QName type) => NoLongerMatches(type.ToString());
+
+    static InvalidOperationException NoLongerMatches(string type) =>
         new($"The correction of '{type}' in SchemaCorrections no longer matches the schema files. Remove it if the files were corrected.");
 }

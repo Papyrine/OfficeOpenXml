@@ -31,7 +31,8 @@ static class Map
             return ParagraphAlignment.Center;
         }
 
-        if (value == W.JustificationValues.Right)
+        if (value == W.JustificationValues.Right ||
+            value == W.JustificationValues.End)
         {
             return ParagraphAlignment.Right;
         }
