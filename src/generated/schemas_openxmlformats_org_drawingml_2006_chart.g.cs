@@ -1425,7 +1425,6 @@ public partial class Grouping : OpenXmlLeafElement
 ///   <item><see cref="LineSerExtensionList" /> <c>&lt;c:extLst></c></item>
 ///   <item><see cref="Drawing.Charts.Marker" /> <c>&lt;c:marker></c></item>
 ///   <item><see cref="Values" /> <c>&lt;c:val></c></item>
-///   <item><see cref="Drawing.Charts.PictureOptions" /> <c>&lt;c:pictureOptions></c></item>
 ///   <item><see cref="Drawing.Charts.SeriesText" /> <c>&lt;c:tx></c></item>
 ///   <item><see cref="Trendline" /> <c>&lt;c:trendline></c></item>
 ///   <item><see cref="Drawing.Charts.Index" /> <c>&lt;c:idx></c></item>
@@ -1457,7 +1456,6 @@ public partial class LineChartSeries : OpenXmlCompositeElement
         builder.AddChild(LineSerExtensionList.ElementType, static () => new LineSerExtensionList());
         builder.AddChild(Marker.ElementType, static () => new Marker());
         builder.AddChild(Values.ElementType, static () => new Values());
-        builder.AddChild(PictureOptions.ElementType, static () => new PictureOptions());
         builder.AddChild(SeriesText.ElementType, static () => new SeriesText());
         builder.AddChild(Trendline.ElementType, static () => new Trendline());
         builder.AddChild(Index.ElementType, static () => new Index());
@@ -1470,7 +1468,6 @@ public partial class LineChartSeries : OpenXmlCompositeElement
                     Particle.Element(SeriesText.ElementType, 0, 1),
                     Particle.Element(ChartShapeProperties.ElementType, 0, 1)])]),
             Particle.Element(Marker.ElementType, 0, 1),
-            Particle.Element(PictureOptions.ElementType, 0, 1),
             Particle.Element(DataPoint.ElementType, 0, 0),
             Particle.Element(DataLabels.ElementType, 0, 1),
             Particle.Element(Trendline.ElementType, 0, 0),
@@ -1495,9 +1492,6 @@ public partial class LineChartSeries : OpenXmlCompositeElement
 
     /// <summary>Represents c:marker</summary>
     public Marker? Marker { get => GetElement(Marker.ElementType) as Marker; set => SetElement(value, Marker.ElementType); }
-
-    /// <summary>Represents c:pictureOptions</summary>
-    public PictureOptions? PictureOptions { get => GetElement(PictureOptions.ElementType) as PictureOptions; set => SetElement(value, PictureOptions.ElementType); }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineChartSeries>(deep);
 }
@@ -1799,7 +1793,6 @@ public partial class AreaChartSeries : OpenXmlCompositeElement
 ///   <item><see cref="DataLabels" /> <c>&lt;c:dLbls></c></item>
 ///   <item><see cref="DataPoint" /> <c>&lt;c:dPt></c></item>
 ///   <item><see cref="Values" /> <c>&lt;c:val></c></item>
-///   <item><see cref="Drawing.Charts.PictureOptions" /> <c>&lt;c:pictureOptions></c></item>
 ///   <item><see cref="PieSerExtensionList" /> <c>&lt;c:extLst></c></item>
 ///   <item><see cref="Drawing.Charts.SeriesText" /> <c>&lt;c:tx></c></item>
 ///   <item><see cref="Drawing.Charts.Index" /> <c>&lt;c:idx></c></item>
@@ -1828,7 +1821,6 @@ public partial class PieChartSeries : OpenXmlCompositeElement
         builder.AddChild(DataLabels.ElementType, static () => new DataLabels());
         builder.AddChild(DataPoint.ElementType, static () => new DataPoint());
         builder.AddChild(Values.ElementType, static () => new Values());
-        builder.AddChild(PictureOptions.ElementType, static () => new PictureOptions());
         builder.AddChild(PieSerExtensionList.ElementType, static () => new PieSerExtensionList());
         builder.AddChild(SeriesText.ElementType, static () => new SeriesText());
         builder.AddChild(Index.ElementType, static () => new Index());
@@ -1841,7 +1833,6 @@ public partial class PieChartSeries : OpenXmlCompositeElement
                     Particle.Element(Order.ElementType),
                     Particle.Element(SeriesText.ElementType, 0, 1),
                     Particle.Element(ChartShapeProperties.ElementType, 0, 1)])]),
-            Particle.Element(PictureOptions.ElementType, 0, 1),
             Particle.Element(Explosion.ElementType, 0, 1),
             Particle.Element(DataPoint.ElementType, 0, 0),
             Particle.Element(DataLabels.ElementType, 0, 1),
@@ -1862,9 +1853,6 @@ public partial class PieChartSeries : OpenXmlCompositeElement
     /// <summary>Represents c:spPr</summary>
     public ChartShapeProperties? ChartShapeProperties { get => GetElement(ChartShapeProperties.ElementType) as ChartShapeProperties; set => SetElement(value, ChartShapeProperties.ElementType); }
 
-    /// <summary>Represents c:pictureOptions</summary>
-    public PictureOptions? PictureOptions { get => GetElement(PictureOptions.ElementType) as PictureOptions; set => SetElement(value, PictureOptions.ElementType); }
-
     /// <summary>Represents c:explosion</summary>
     public Explosion? Explosion { get => GetElement(Explosion.ElementType) as Explosion; set => SetElement(value, Explosion.ElementType); }
 
@@ -1877,9 +1865,7 @@ public partial class PieChartSeries : OpenXmlCompositeElement
 /// <list type="bullet">
 ///   <item><see cref="Drawing.Charts.ChartShapeProperties" /> <c>&lt;c:spPr></c></item>
 ///   <item><see cref="Drawing.Charts.CategoryAxisData" /> <c>&lt;c:cat></c></item>
-///   <item><see cref="Drawing.Charts.Bubble3D" /> <c>&lt;c:bubble3D></c></item>
 ///   <item><see cref="Drawing.Charts.Values" /> <c>&lt;c:val></c></item>
-///   <item><see cref="Drawing.Charts.PictureOptions" /> <c>&lt;c:pictureOptions></c></item>
 ///   <item><see cref="Drawing.Charts.SeriesText" /> <c>&lt;c:tx></c></item>
 ///   <item><see cref="Drawing.Charts.SurfaceSerExtensionList" /> <c>&lt;c:extLst></c></item>
 ///   <item><see cref="Drawing.Charts.Index" /> <c>&lt;c:idx></c></item>
@@ -1904,9 +1890,7 @@ public partial class SurfaceChartSeries : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(ChartShapeProperties.ElementType, static () => new ChartShapeProperties());
         builder.AddChild(CategoryAxisData.ElementType, static () => new CategoryAxisData());
-        builder.AddChild(Bubble3D.ElementType, static () => new Bubble3D());
         builder.AddChild(Values.ElementType, static () => new Values());
-        builder.AddChild(PictureOptions.ElementType, static () => new PictureOptions());
         builder.AddChild(SeriesText.ElementType, static () => new SeriesText());
         builder.AddChild(SurfaceSerExtensionList.ElementType, static () => new SurfaceSerExtensionList());
         builder.AddChild(Index.ElementType, static () => new Index());
@@ -1918,10 +1902,8 @@ public partial class SurfaceChartSeries : OpenXmlCompositeElement
                     Particle.Element(Order.ElementType),
                     Particle.Element(SeriesText.ElementType, 0, 1),
                     Particle.Element(ChartShapeProperties.ElementType, 0, 1)])]),
-            Particle.Element(PictureOptions.ElementType, 0, 1),
             Particle.Element(CategoryAxisData.ElementType, 0, 1),
             Particle.Element(Values.ElementType, 0, 1),
-            Particle.Element(Bubble3D.ElementType, 0, 1),
             Particle.Element(SurfaceSerExtensionList.ElementType, 0, 1)]);
     }
 
@@ -1937,17 +1919,11 @@ public partial class SurfaceChartSeries : OpenXmlCompositeElement
     /// <summary>Represents c:spPr</summary>
     public ChartShapeProperties? ChartShapeProperties { get => GetElement(ChartShapeProperties.ElementType) as ChartShapeProperties; set => SetElement(value, ChartShapeProperties.ElementType); }
 
-    /// <summary>Represents c:pictureOptions</summary>
-    public PictureOptions? PictureOptions { get => GetElement(PictureOptions.ElementType) as PictureOptions; set => SetElement(value, PictureOptions.ElementType); }
-
     /// <summary>Represents c:cat</summary>
     public CategoryAxisData? CategoryAxisData { get => GetElement(CategoryAxisData.ElementType) as CategoryAxisData; set => SetElement(value, CategoryAxisData.ElementType); }
 
     /// <summary>Represents c:val</summary>
     public Values? Values { get => GetElement(Values.ElementType) as Values; set => SetElement(value, Values.ElementType); }
-
-    /// <summary>Represents c:bubble3D</summary>
-    public Bubble3D? Bubble3D { get => GetElement(Bubble3D.ElementType) as Bubble3D; set => SetElement(value, Bubble3D.ElementType); }
 
     /// <summary>Represents c:extLst</summary>
     public SurfaceSerExtensionList? SurfaceSerExtensionList { get => GetElement(SurfaceSerExtensionList.ElementType) as SurfaceSerExtensionList; set => SetElement(value, SurfaceSerExtensionList.ElementType); }
@@ -8184,7 +8160,6 @@ public partial class RadarStyle : OpenXmlLeafElement
 ///   <item><see cref="DataPoint" /> <c>&lt;c:dPt></c></item>
 ///   <item><see cref="Drawing.Charts.Marker" /> <c>&lt;c:marker></c></item>
 ///   <item><see cref="Values" /> <c>&lt;c:val></c></item>
-///   <item><see cref="Drawing.Charts.PictureOptions" /> <c>&lt;c:pictureOptions></c></item>
 ///   <item><see cref="RadarSerExtensionList" /> <c>&lt;c:extLst></c></item>
 ///   <item><see cref="Drawing.Charts.SeriesText" /> <c>&lt;c:tx></c></item>
 ///   <item><see cref="Drawing.Charts.Index" /> <c>&lt;c:idx></c></item>
@@ -8213,7 +8188,6 @@ public partial class RadarChartSeries : OpenXmlCompositeElement
         builder.AddChild(DataPoint.ElementType, static () => new DataPoint());
         builder.AddChild(Marker.ElementType, static () => new Marker());
         builder.AddChild(Values.ElementType, static () => new Values());
-        builder.AddChild(PictureOptions.ElementType, static () => new PictureOptions());
         builder.AddChild(RadarSerExtensionList.ElementType, static () => new RadarSerExtensionList());
         builder.AddChild(SeriesText.ElementType, static () => new SeriesText());
         builder.AddChild(Index.ElementType, static () => new Index());
@@ -8225,7 +8199,6 @@ public partial class RadarChartSeries : OpenXmlCompositeElement
                     Particle.Element(Order.ElementType),
                     Particle.Element(SeriesText.ElementType, 0, 1),
                     Particle.Element(ChartShapeProperties.ElementType, 0, 1)])]),
-            Particle.Element(PictureOptions.ElementType, 0, 1),
             Particle.Element(Marker.ElementType, 0, 1),
             Particle.Element(DataPoint.ElementType, 0, 0),
             Particle.Element(DataLabels.ElementType, 0, 1),
@@ -8245,9 +8218,6 @@ public partial class RadarChartSeries : OpenXmlCompositeElement
 
     /// <summary>Represents c:spPr</summary>
     public ChartShapeProperties? ChartShapeProperties { get => GetElement(ChartShapeProperties.ElementType) as ChartShapeProperties; set => SetElement(value, ChartShapeProperties.ElementType); }
-
-    /// <summary>Represents c:pictureOptions</summary>
-    public PictureOptions? PictureOptions { get => GetElement(PictureOptions.ElementType) as PictureOptions; set => SetElement(value, PictureOptions.ElementType); }
 
     /// <summary>Represents c:marker</summary>
     public Marker? Marker { get => GetElement(Marker.ElementType) as Marker; set => SetElement(value, Marker.ElementType); }
@@ -8460,7 +8430,6 @@ public partial class Area3DChartExtensionList : OpenXmlCompositeElement
 ///   <item><see cref="ErrorBars" /> <c>&lt;c:errBars></c></item>
 ///   <item><see cref="YValues" /> <c>&lt;c:yVal></c></item>
 ///   <item><see cref="BubbleSize" /> <c>&lt;c:bubbleSize></c></item>
-///   <item><see cref="Drawing.Charts.PictureOptions" /> <c>&lt;c:pictureOptions></c></item>
 ///   <item><see cref="Drawing.Charts.SeriesText" /> <c>&lt;c:tx></c></item>
 ///   <item><see cref="Trendline" /> <c>&lt;c:trendline></c></item>
 ///   <item><see cref="Drawing.Charts.Index" /> <c>&lt;c:idx></c></item>
@@ -8493,7 +8462,6 @@ public partial class BubbleChartSeries : OpenXmlCompositeElement
         builder.AddChild(ErrorBars.ElementType, static () => new ErrorBars());
         builder.AddChild(YValues.ElementType, static () => new YValues());
         builder.AddChild(BubbleSize.ElementType, static () => new BubbleSize());
-        builder.AddChild(PictureOptions.ElementType, static () => new PictureOptions());
         builder.AddChild(SeriesText.ElementType, static () => new SeriesText());
         builder.AddChild(Trendline.ElementType, static () => new Trendline());
         builder.AddChild(Index.ElementType, static () => new Index());
@@ -8505,7 +8473,6 @@ public partial class BubbleChartSeries : OpenXmlCompositeElement
                     Particle.Element(Order.ElementType),
                     Particle.Element(SeriesText.ElementType, 0, 1),
                     Particle.Element(ChartShapeProperties.ElementType, 0, 1)])]),
-            Particle.Element(PictureOptions.ElementType, 0, 1),
             Particle.Element(InvertIfNegative.ElementType, 0, 1),
             Particle.Element(DataPoint.ElementType, 0, 0),
             Particle.Element(DataLabels.ElementType, 0, 1),
@@ -8529,9 +8496,6 @@ public partial class BubbleChartSeries : OpenXmlCompositeElement
 
     /// <summary>Represents c:spPr</summary>
     public ChartShapeProperties? ChartShapeProperties { get => GetElement(ChartShapeProperties.ElementType) as ChartShapeProperties; set => SetElement(value, ChartShapeProperties.ElementType); }
-
-    /// <summary>Represents c:pictureOptions</summary>
-    public PictureOptions? PictureOptions { get => GetElement(PictureOptions.ElementType) as PictureOptions; set => SetElement(value, PictureOptions.ElementType); }
 
     /// <summary>Represents c:invertIfNegative</summary>
     public InvertIfNegative? InvertIfNegative { get => GetElement(InvertIfNegative.ElementType) as InvertIfNegative; set => SetElement(value, InvertIfNegative.ElementType); }

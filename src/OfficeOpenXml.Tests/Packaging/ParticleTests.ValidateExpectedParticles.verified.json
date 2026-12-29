@@ -5446,13 +5446,6 @@
       {
        "MinOccurs": 0,
        "Type": {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_PictureOptions"
-       }
-      },
-      {
-       "MinOccurs": 0,
-       "Type": {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:invertIfNegative",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_Boolean"
        }
@@ -8543,13 +8536,6 @@
        }
       },
       {
-       "MinOccurs": 0,
-       "Type": {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_PictureOptions"
-       }
-      },
-      {
        "MaxOccurs": 0,
        "MinOccurs": 0,
        "Type": {
@@ -9693,13 +9679,6 @@
       {
        "MinOccurs": 0,
        "Type": {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_PictureOptions"
-       }
-      },
-      {
-       "MinOccurs": 0,
-       "Type": {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:explosion",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_UnsignedInt"
        }
@@ -10421,13 +10400,6 @@
         }
        ],
        "ParticleType": "Group"
-      },
-      {
-       "MinOccurs": 0,
-       "Type": {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_PictureOptions"
-       }
       },
       {
        "MinOccurs": 0,
@@ -12127,13 +12099,6 @@
       {
        "MinOccurs": 0,
        "Type": {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_PictureOptions"
-       }
-      },
-      {
-       "MinOccurs": 0,
-       "Type": {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:cat",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_AxDataSource"
        }
@@ -12143,13 +12108,6 @@
        "Type": {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:val",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_NumDataSource"
-       }
-      },
-      {
-       "MinOccurs": 0,
-       "Type": {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:bubble3D",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_Boolean"
        }
       },
       {
@@ -60538,13 +60496,6 @@
       {
        "MinOccurs": 0,
        "Type": {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_PictureOptions"
-       }
-      },
-      {
-       "MinOccurs": 0,
-       "Type": {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:invertIfNegative",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_Boolean"
        }
@@ -61380,13 +61331,6 @@
        }
       },
       {
-       "MinOccurs": 0,
-       "Type": {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_PictureOptions"
-       }
-      },
-      {
        "MaxOccurs": 0,
        "MinOccurs": 0,
        "Type": {
@@ -61537,13 +61481,6 @@
       {
        "MinOccurs": 0,
        "Type": {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_PictureOptions"
-       }
-      },
-      {
-       "MinOccurs": 0,
-       "Type": {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:explosion",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_UnsignedInt"
        }
@@ -61664,13 +61601,6 @@
         }
        ],
        "ParticleType": "Group"
-      },
-      {
-       "MinOccurs": 0,
-       "Type": {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_PictureOptions"
-       }
       },
       {
        "MinOccurs": 0,
@@ -62023,13 +61953,6 @@
       {
        "MinOccurs": 0,
        "Type": {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_PictureOptions"
-       }
-      },
-      {
-       "MinOccurs": 0,
-       "Type": {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:cat",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_AxDataSource"
        }
@@ -62039,13 +61962,6 @@
        "Type": {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:val",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_NumDataSource"
-       }
-      },
-      {
-       "MinOccurs": 0,
-       "Type": {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:bubble3D",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_Boolean"
        }
       },
       {

@@ -45,6 +45,8 @@ public class SchemaCorrectionsTests
     const string summaryZoom = "psuz:CT_SummaryZoom/psuz:summaryZm";
     const string drawingExtension = "a:CT_OfficeArtExtension/a:ext";
     const string layoutShape = "a:CT_ShapeProperties/dgm1612:spPr";
+    const string rowId = "a16:CT_Identifier/a16:rowId";
+    const string columnId = "a16:CT_Identifier/a16:colId";
 
     const string presentation = "http://schemas.openxmlformats.org/presentationml/2006/main";
     const string presentation2013 = "http://schemas.microsoft.com/office/powerpoint/2012/main";
@@ -68,6 +70,9 @@ public class SchemaCorrectionsTests
     const string chartList = "c:CT_ChartExtensionList/c:extLst";
     const string blank = "c16r3:CT_BooleanFalse/c16r3:dispNaAsBlank";
     const string pieExtension = "c:CT_PieChartExtension/c:ext";
+    const string chart2012 = "http://schemas.microsoft.com/office/drawing/2012/chart";
+    const string pictureOptions = "c:CT_PictureOptions/c:pictureOptions";
+    const string bubbles = "c:CT_Boolean/c:bubble3D";
 
     const string model = "http://schemas.microsoft.com/office/drawing/2017/model3d";
     const string modelExtension = "am3d:CT_Model3DExtension/am3d:ext";
@@ -513,7 +518,7 @@ public class SchemaCorrectionsTests
     {
         var types = ReadChart().Types;
 
-        await Assert.That(types.Select(_ => _.Name.ToString())).IsEquivalentTo([chartExtension, chartList, pieExtension], CollectionOrdering.Matching);
+        await Assert.That(types.Take(3).Select(_ => _.Name.ToString())).IsEquivalentTo([chartExtension, chartList, pieExtension], CollectionOrdering.Matching);
         await Assert.That(Describe(types[0].Particle!)).IsEqualTo("Choice 1..1 (c16r3:dataDisplayOptions16 1..1 Office2019, Any 0..1 ())");
         await Assert.That(types[0].Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo(
             ["DataDisplayOptions16 c16r3:CT_DataDisplayOptions16/c16r3:dataDisplayOptions16"]);
@@ -559,31 +564,106 @@ public class SchemaCorrectionsTests
                   """);
     }
 
+    /// <summary>
+    /// Office 2013 removed them from the series of five types of charts.
+    /// </summary>
+    [Test]
+    [Arguments("c:ser")]
+    [Arguments("c15:ser")]
+    public async Task SeriesHaveNoOptionsForPictures(string element)
+    {
+        var types = (element == "c:ser" ? ReadChart() : Read(chart2012, [.. SeriesTypes(element)]))
+            .Types
+            .Where(_ => _.Name.QName.Name == "ser")
+            .ToList();
+
+        await Assert.That(types.Select(_ => _.Name.Type.Name)).IsEquivalentTo(
+            ["CT_LineSer", "CT_PieSer", "CT_RadarSer", "CT_BubbleSer", "CT_SurfaceSer"],
+            CollectionOrdering.Matching);
+
+        foreach (var type in types)
+        {
+            // Only the bubbles still have the second one
+            var expected = type.Name.Type.Name == "CT_BubbleSer"
+                ? "c:idx 1..1 Office2007, c:bubble3D 0..1 Office2007"
+                : "c:idx 1..1 Office2007";
+
+            await Assert.That(Describe(type.Particle!)).IsEqualTo($"Sequence 1..1 ({expected})");
+            await Assert.That(type.Children.Count).IsEqualTo(type.Particle!.Items.Count);
+        }
+    }
+
+    [Test]
+    [Arguments("c:CT_LineSer/c15:ser", pictureOptions)]
+    [Arguments("c:CT_BubbleSer/c15:ser", pictureOptions)]
+    [Arguments("c:CT_SurfaceSer/c15:ser", bubbles)]
+    public async Task FailsWhenSeriesWereCorrected(string name, string removed)
+    {
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(chart2012, [.. SeriesTypes("c15:ser", name, removed)]));
+
+        await Assert.That(exception.Message).Contains(name);
+    }
+
+    /// <summary>
+    /// As in the schema files, with fewer elements. The given type doesn't have one of its elements.
+    /// </summary>
+    static IEnumerable<string> SeriesTypes(string element, string? corrected = null, string? removed = null)
+    {
+        foreach (var type in (string[]) ["CT_LineSer", "CT_PieSer", "CT_RadarSer", "CT_BubbleSer", "CT_SurfaceSer"])
+        {
+            var name = $"c:{type}/{element}";
+            var children = new List<string> {"c:CT_UnsignedInt/c:idx", pictureOptions};
+
+            if (type is "CT_BubbleSer" or "CT_SurfaceSer")
+            {
+                children.Add(bubbles);
+            }
+
+            if (name == corrected)
+            {
+                children.Remove(removed!);
+            }
+
+            var elements = children.Select(_ => $$"""{ "Name": "{{_}}" }""").ToList();
+            var optional = children.Skip(1).Select(_ => $$"""{ "Name": "{{_}}", "Occurs": [ { "Max": 1 } ] }""");
+            var items = string.Join(", ", [elements[0], .. optional]);
+
+            yield return Type(
+                name,
+                $$"""{ "Kind": "Sequence", "Items": [ {{items}} ] }""",
+                $"[ {string.Join(", ", elements)} ]");
+        }
+    }
+
     // As they are in the schema files, without the validators
     static SchemaNamespace ReadChart(string extensionName = wrongChartExtension, string version = "Office2019") =>
         Read(
             chartNamespace,
-            $$"""
-              {
-                "Name": "{{extensionName}}",
-                "Summary": "",
-                "BaseClass": "OpenXmlCompositeElement",
-                "Version": "Office2019",
-                "Children": [ { "Name": "c16r3:CT_BooleanFalse/c16r3:dispNaAsBlank", "PropertyName": "BooleanFalse" } ],
-                "Particle": { "Kind": "Sequence", "Items": [ { "Name": "c16r3:CT_BooleanFalse/c16r3:dispNaAsBlank", "Occurs": [ { "Max": 1 } ], "InitialVersion": "Office2019" } ] }
-              }
-              """,
-            ListOf(chartList, extensionName, version),
-            $$"""
-              {
-                "Name": "{{pieExtension}}",
-                "Summary": "",
-                "BaseClass": "OpenXmlCompositeElement",
-                "Attributes": [ { "QName": ":uri", "Type": "StringValue", "PropertyComments": "URI" } ],
-                "Children": [ { "Name": "c15:CT_FilteredPieSer/c15:filteredPieSeries", "PropertyName": "FilteredPieSeries" } ],
-                "Particle": { "Kind": "Choice", "Items": [ { "Name": "c15:CT_FilteredPieSer/c15:filteredPieSeries", "InitialVersion": "Office2013" }, { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }
-              }
-              """);
+            [
+                $$"""
+                  {
+                    "Name": "{{extensionName}}",
+                    "Summary": "",
+                    "BaseClass": "OpenXmlCompositeElement",
+                    "Version": "Office2019",
+                    "Children": [ { "Name": "c16r3:CT_BooleanFalse/c16r3:dispNaAsBlank", "PropertyName": "BooleanFalse" } ],
+                    "Particle": { "Kind": "Sequence", "Items": [ { "Name": "c16r3:CT_BooleanFalse/c16r3:dispNaAsBlank", "Occurs": [ { "Max": 1 } ], "InitialVersion": "Office2019" } ] }
+                  }
+                  """,
+                ListOf(chartList, extensionName, version),
+                $$"""
+                  {
+                    "Name": "{{pieExtension}}",
+                    "Summary": "",
+                    "BaseClass": "OpenXmlCompositeElement",
+                    "Attributes": [ { "QName": ":uri", "Type": "StringValue", "PropertyComments": "URI" } ],
+                    "Children": [ { "Name": "c15:CT_FilteredPieSer/c15:filteredPieSeries", "PropertyName": "FilteredPieSeries" } ],
+                    "Particle": { "Kind": "Choice", "Items": [ { "Name": "c15:CT_FilteredPieSer/c15:filteredPieSeries", "InitialVersion": "Office2013" }, { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }
+                  }
+                  """,
+                .. SeriesTypes("c:ser"),
+            ]);
 
     [Test]
     public async Task FailsWhenWorkbooksWereCorrected()
@@ -674,12 +754,12 @@ public class SchemaCorrectionsTests
     }
 
     [Test]
-    public async Task ExtensionsOfDrawingsHaveShapesOfLayouts()
+    public async Task ExtensionsOfDrawingsHaveShapesOfLayoutsAndIdsOfTables()
     {
         var type = ReadDrawing(graphicElements).Types.Single(_ => _.Name.ToString() == drawingExtension);
 
-        await Assert.That(type.KnownChildren.Select(_ => _.ToString())).IsEquivalentTo([layoutShape], CollectionOrdering.Matching);
-        await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo([$" {layoutShape}"], CollectionOrdering.Matching);
+        await Assert.That(type.KnownChildren.Select(_ => _.ToString())).IsEquivalentTo([layoutShape, rowId, columnId], CollectionOrdering.Matching);
+        await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo([$" {layoutShape}", $" {rowId}", $" {columnId}"], CollectionOrdering.Matching);
         await Assert.That(Describe(type.Particle!)).IsEqualTo("Sequence 1..1 (Any 0..1 ())");
     }
 

@@ -2975,10 +2975,6 @@
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_UnsignedInt"
       },
       {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_PictureOptions"
-      },
-      {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*spPr",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_ChartShapeProperties"
       },
@@ -4518,10 +4514,6 @@
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_UnsignedInt"
       },
       {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_PictureOptions"
-      },
-      {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*smooth",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_Boolean"
       },
@@ -5128,10 +5120,6 @@
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_UnsignedInt"
       },
       {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_PictureOptions"
-      },
-      {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*spPr",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_ChartShapeProperties"
       },
@@ -5491,10 +5479,6 @@
       {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*order",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_UnsignedInt"
-      },
-      {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_PictureOptions"
       },
       {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*spPr",
@@ -6320,10 +6304,6 @@
     "Element": "OfficeOpenXml.Drawing.Charts.SurfaceChartSeries",
     "Children": [
       {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*bubble3D",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_Boolean"
-      },
-      {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*cat",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_AxDataSource"
       },
@@ -6338,10 +6318,6 @@
       {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*order",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_UnsignedInt"
-      },
-      {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_PictureOptions"
       },
       {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*spPr",
@@ -9190,6 +9166,14 @@
   {
     "Element": "OfficeOpenXml.Drawing.Extension",
     "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/drawing/2014/main*colId",
+        "Type": "http://schemas.microsoft.com/office/drawing/2014/main*CT_Identifier"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/drawing/2014/main*rowId",
+        "Type": "http://schemas.microsoft.com/office/drawing/2014/main*CT_Identifier"
+      },
       {
         "Name": "http://schemas.microsoft.com/office/drawing/2016/12/diagram*spPr",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_ShapeProperties"
@@ -29076,10 +29060,6 @@
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_UnsignedInt"
       },
       {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_PictureOptions"
-      },
-      {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*spPr",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_ChartShapeProperties"
       },
@@ -29493,10 +29473,6 @@
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_UnsignedInt"
       },
       {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_PictureOptions"
-      },
-      {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*smooth",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_Boolean"
       },
@@ -29575,10 +29551,6 @@
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_UnsignedInt"
       },
       {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_PictureOptions"
-      },
-      {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*spPr",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_ChartShapeProperties"
       },
@@ -29639,10 +29611,6 @@
       {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*order",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_UnsignedInt"
-      },
-      {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_PictureOptions"
       },
       {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*spPr",
@@ -29796,10 +29764,6 @@
     "Element": "OfficeOpenXml.Office2013.Drawing.Chart.SurfaceChartSeries",
     "Children": [
       {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*bubble3D",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_Boolean"
-      },
-      {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*cat",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_AxDataSource"
       },
@@ -29814,10 +29778,6 @@
       {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*order",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_UnsignedInt"
-      },
-      {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*pictureOptions",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_PictureOptions"
       },
       {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*spPr",

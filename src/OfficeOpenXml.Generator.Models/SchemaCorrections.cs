@@ -20,6 +20,7 @@ static class SchemaCorrections
     const string model3D = "http://schemas.microsoft.com/office/drawing/2017/model3d";
     const string drawingMain = "http://schemas.openxmlformats.org/drawingml/2006/main";
     const string chart = "http://schemas.openxmlformats.org/drawingml/2006/chart";
+    const string chart2012 = "http://schemas.microsoft.com/office/drawing/2012/chart";
     const string chart2017 = "http://schemas.microsoft.com/office/drawing/2017/03/chart";
     const string word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
     const string presentation = "http://schemas.openxmlformats.org/presentationml/2006/main";
@@ -78,7 +79,7 @@ static class SchemaCorrections
             drawingMain,
             [
                 ("a:CT_GraphicalObjectData/a:graphicData", AddKnownElementsToGraphics),
-                ("a:CT_OfficeArtExtension/a:ext", AddShapesOfLayoutsToExtensions),
+                ("a:CT_OfficeArtExtension/a:ext", AddElementsToExtensionsOfDrawings),
             ]
         },
         {
@@ -98,6 +99,26 @@ static class SchemaCorrections
         },
         {
             drawing2010, [("a14:CT_TextMath/a14:m", GiveMathItsContent)]
+        },
+        {
+            chart,
+            [
+                ("c:CT_LineSer/c:ser", RemovePictureOptions),
+                ("c:CT_PieSer/c:ser", RemovePictureOptions),
+                ("c:CT_RadarSer/c:ser", RemovePictureOptions),
+                ("c:CT_BubbleSer/c:ser", RemovePictureOptions),
+                ("c:CT_SurfaceSer/c:ser", RemovePictureOptionsAndBubbles),
+            ]
+        },
+        {
+            chart2012,
+            [
+                ("c:CT_LineSer/c15:ser", RemovePictureOptions),
+                ("c:CT_PieSer/c15:ser", RemovePictureOptions),
+                ("c:CT_RadarSer/c15:ser", RemovePictureOptions),
+                ("c:CT_BubbleSer/c15:ser", RemovePictureOptions),
+                ("c:CT_SurfaceSer/c15:ser", RemovePictureOptionsAndBubbles),
+            ]
         },
         {
             chart2017, [("c16r3:CT_BooleanFalse/c16r3:dispNaAsBlank", RemovePrefixOfValue)]
@@ -527,11 +548,16 @@ static class SchemaCorrections
             "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIconsCustomSheetView");
 
     /// <remarks>
-    /// The same for a:ext. The data has the type of the element, which is in the shapes of SmartArt layouts
-    /// (MS-ODRAWXML 2.32.1.2). 16 of the 176 layouts of Excel 16.0 have it.
+    /// The same for a:ext. The first is in the shapes of SmartArt layouts (MS-ODRAWXML 2.32.1.2). 16 of the 176 layouts of
+    /// Excel 16.0 have it. PowerPoint writes the other two for every row and column of a table. The data has all three
+    /// elements, and the last two in a:graphicData, where they aren't used.
     /// </remarks>
-    static void AddShapesOfLayoutsToExtensions(SchemaType type) =>
-        AddToExtensions(type, "a:CT_ShapeProperties/dgm1612:spPr");
+    static void AddElementsToExtensionsOfDrawings(SchemaType type) =>
+        AddToExtensions(
+            type,
+            "a:CT_ShapeProperties/dgm1612:spPr",
+            "a16:CT_Identifier/a16:rowId",
+            "a16:CT_Identifier/a16:colId");
 
     static void AddToExtensions(SchemaType type, params TypedQName[] elements)
     {
@@ -877,6 +903,31 @@ static class SchemaCorrections
                 },
             ],
         };
+    }
+
+    /// <remarks>
+    /// The standard only has the picture options for the series of bars and areas, which can be filled with a picture, and
+    /// c:bubble3D for those of bubbles. Upstream's data has them for more, and its issue 1769 says that Office 2013 removed
+    /// them. Upstream marked the properties as obsolete, and removes both in its pull request 1906.
+    /// </remarks>
+    static void RemovePictureOptions(SchemaType type) =>
+        RemoveChildren(type, "c:CT_PictureOptions/c:pictureOptions");
+
+    static void RemovePictureOptionsAndBubbles(SchemaType type) =>
+        RemoveChildren(type, "c:CT_PictureOptions/c:pictureOptions", "c:CT_Boolean/c:bubble3D");
+
+    static void RemoveChildren(SchemaType type, params TypedQName[] names)
+    {
+        if (type.Particle is not {Kind: ParticleType.Sequence} particle ||
+            names.Any(name =>
+                type.Children.All(_ => !name.Equals(_.Name)) ||
+                particle.Items.All(_ => !name.Equals(_.Name))))
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        type.Children = [.. type.Children.Where(_ => !names.Contains(_.Name))];
+        particle.Items = [.. particle.Items.Where(_ => _.Name is null || !names.Contains(_.Name))];
     }
 
     /// <remarks>

@@ -732,6 +732,8 @@ public partial class InverseGamma : OpenXmlLeafElement
 /// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="Office2019.Drawing.Diagram12.ShapeProperties" /> <c>&lt;dgm1612:spPr></c></item>
+///   <item><see cref="Office2016.Drawing.RowIdIdentifier" /> <c>&lt;a16:rowId></c></item>
+///   <item><see cref="Office2016.Drawing.ColIdIdentifier" /> <c>&lt;a16:colId></c></item>
 /// </list>
 /// </remarks>
 public partial class Extension : OpenXmlCompositeElement
@@ -753,6 +755,8 @@ public partial class Extension : OpenXmlCompositeElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Office2019.Drawing.Diagram12.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Diagram12.ShapeProperties());
+        builder.AddChild(OfficeOpenXml.Office2016.Drawing.RowIdIdentifier.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.RowIdIdentifier());
+        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ColIdIdentifier.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ColIdIdentifier());
         builder.AddAttribute<StringValue>("uri", nameof(Uri), new StringValidator() { IsToken = (true) });
         builder.Particle = Particle.Sequence([
             Particle.Any(0, 1)]);

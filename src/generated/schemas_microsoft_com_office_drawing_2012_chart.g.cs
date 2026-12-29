@@ -1308,7 +1308,6 @@ public partial class BarChartSeries : OpenXmlCompositeElement
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.LineSerExtensionList" /> <c>&lt;c:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.Marker" /> <c>&lt;c:marker></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.Values" /> <c>&lt;c:val></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Charts.PictureOptions" /> <c>&lt;c:pictureOptions></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.SeriesText" /> <c>&lt;c:tx></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.Trendline" /> <c>&lt;c:trendline></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.Index" /> <c>&lt;c:idx></c></item>
@@ -1341,7 +1340,6 @@ public partial class LineChartSeries : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Charts.LineSerExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Charts.LineSerExtensionList());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.Marker.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Marker());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.Values.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Values());
-        builder.AddChild(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType, static () => new OfficeOpenXml.Drawing.Charts.PictureOptions());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.SeriesText.ElementType, static () => new OfficeOpenXml.Drawing.Charts.SeriesText());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.Trendline.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Trendline());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.Index.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Index());
@@ -1354,7 +1352,6 @@ public partial class LineChartSeries : OpenXmlCompositeElement
                     Particle.Element(OfficeOpenXml.Drawing.Charts.SeriesText.ElementType, 0, 1),
                     Particle.Element(OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType, 0, 1)])]),
             Particle.Element(OfficeOpenXml.Drawing.Charts.Marker.ElementType, 0, 1),
-            Particle.Element(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType, 0, 1),
             Particle.Element(OfficeOpenXml.Drawing.Charts.DataPoint.ElementType, 0, 0),
             Particle.Element(OfficeOpenXml.Drawing.Charts.DataLabels.ElementType, 0, 1),
             Particle.Element(OfficeOpenXml.Drawing.Charts.Trendline.ElementType, 0, 0),
@@ -1379,11 +1376,6 @@ public partial class LineChartSeries : OpenXmlCompositeElement
 
     /// <summary>Represents c:marker</summary>
     public OfficeOpenXml.Drawing.Charts.Marker? Marker { get => GetElement(OfficeOpenXml.Drawing.Charts.Marker.ElementType) as OfficeOpenXml.Drawing.Charts.Marker; set => SetElement(value, OfficeOpenXml.Drawing.Charts.Marker.ElementType); }
-
-    /// <summary>Represents c:pictureOptions</summary>
-    [Obsolete("Unused property, will be removed in a future version.", false)]
-    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] 
-    public OfficeOpenXml.Drawing.Charts.PictureOptions? PictureOptions { get => GetElement(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType) as OfficeOpenXml.Drawing.Charts.PictureOptions; set => SetElement(value, OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType); }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LineChartSeries>(deep);
 }
@@ -1573,7 +1565,6 @@ public partial class AreaChartSeries : OpenXmlCompositeElement
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.DataLabels" /> <c>&lt;c:dLbls></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.DataPoint" /> <c>&lt;c:dPt></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.Values" /> <c>&lt;c:val></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Charts.PictureOptions" /> <c>&lt;c:pictureOptions></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.PieSerExtensionList" /> <c>&lt;c:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.SeriesText" /> <c>&lt;c:tx></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.Index" /> <c>&lt;c:idx></c></item>
@@ -1603,7 +1594,6 @@ public partial class PieChartSeries : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Charts.DataLabels.ElementType, static () => new OfficeOpenXml.Drawing.Charts.DataLabels());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.DataPoint.ElementType, static () => new OfficeOpenXml.Drawing.Charts.DataPoint());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.Values.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Values());
-        builder.AddChild(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType, static () => new OfficeOpenXml.Drawing.Charts.PictureOptions());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.PieSerExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Charts.PieSerExtensionList());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.SeriesText.ElementType, static () => new OfficeOpenXml.Drawing.Charts.SeriesText());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.Index.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Index());
@@ -1616,7 +1606,6 @@ public partial class PieChartSeries : OpenXmlCompositeElement
                     Particle.Element(OfficeOpenXml.Drawing.Charts.Order.ElementType),
                     Particle.Element(OfficeOpenXml.Drawing.Charts.SeriesText.ElementType, 0, 1),
                     Particle.Element(OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType, 0, 1)])]),
-            Particle.Element(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType, 0, 1),
             Particle.Element(OfficeOpenXml.Drawing.Charts.Explosion.ElementType, 0, 1),
             Particle.Element(OfficeOpenXml.Drawing.Charts.DataPoint.ElementType, 0, 0),
             Particle.Element(OfficeOpenXml.Drawing.Charts.DataLabels.ElementType, 0, 1),
@@ -1636,11 +1625,6 @@ public partial class PieChartSeries : OpenXmlCompositeElement
 
     /// <summary>Represents c:spPr</summary>
     public OfficeOpenXml.Drawing.Charts.ChartShapeProperties? ChartShapeProperties { get => GetElement(OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType) as OfficeOpenXml.Drawing.Charts.ChartShapeProperties; set => SetElement(value, OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType); }
-
-    /// <summary>Represents c:pictureOptions</summary>
-    [Obsolete("Unused property, will be removed in a future version.", false)]
-    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] 
-    public OfficeOpenXml.Drawing.Charts.PictureOptions? PictureOptions { get => GetElement(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType) as OfficeOpenXml.Drawing.Charts.PictureOptions; set => SetElement(value, OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType); }
 
     /// <summary>Represents c:explosion</summary>
     public OfficeOpenXml.Drawing.Charts.Explosion? Explosion { get => GetElement(OfficeOpenXml.Drawing.Charts.Explosion.ElementType) as OfficeOpenXml.Drawing.Charts.Explosion; set => SetElement(value, OfficeOpenXml.Drawing.Charts.Explosion.ElementType); }
@@ -1665,7 +1649,6 @@ public partial class PieChartSeries : OpenXmlCompositeElement
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.ErrorBars" /> <c>&lt;c:errBars></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.YValues" /> <c>&lt;c:yVal></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.BubbleSize" /> <c>&lt;c:bubbleSize></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Charts.PictureOptions" /> <c>&lt;c:pictureOptions></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.SeriesText" /> <c>&lt;c:tx></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.Trendline" /> <c>&lt;c:trendline></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.Index" /> <c>&lt;c:idx></c></item>
@@ -1699,7 +1682,6 @@ public partial class BubbleChartSeries : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Charts.ErrorBars.ElementType, static () => new OfficeOpenXml.Drawing.Charts.ErrorBars());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.YValues.ElementType, static () => new OfficeOpenXml.Drawing.Charts.YValues());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.BubbleSize.ElementType, static () => new OfficeOpenXml.Drawing.Charts.BubbleSize());
-        builder.AddChild(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType, static () => new OfficeOpenXml.Drawing.Charts.PictureOptions());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.SeriesText.ElementType, static () => new OfficeOpenXml.Drawing.Charts.SeriesText());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.Trendline.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Trendline());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.Index.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Index());
@@ -1711,7 +1693,6 @@ public partial class BubbleChartSeries : OpenXmlCompositeElement
                     Particle.Element(OfficeOpenXml.Drawing.Charts.Order.ElementType),
                     Particle.Element(OfficeOpenXml.Drawing.Charts.SeriesText.ElementType, 0, 1),
                     Particle.Element(OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType, 0, 1)])]),
-            Particle.Element(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType, 0, 1),
             Particle.Element(OfficeOpenXml.Drawing.Charts.InvertIfNegative.ElementType, 0, 1),
             Particle.Element(OfficeOpenXml.Drawing.Charts.DataPoint.ElementType, 0, 0),
             Particle.Element(OfficeOpenXml.Drawing.Charts.DataLabels.ElementType, 0, 1),
@@ -1736,11 +1717,6 @@ public partial class BubbleChartSeries : OpenXmlCompositeElement
     /// <summary>Represents c:spPr</summary>
     public OfficeOpenXml.Drawing.Charts.ChartShapeProperties? ChartShapeProperties { get => GetElement(OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType) as OfficeOpenXml.Drawing.Charts.ChartShapeProperties; set => SetElement(value, OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType); }
 
-    /// <summary>Represents c:pictureOptions</summary>
-    [Obsolete("Unused property, will be removed in a future version.", false)]
-    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] 
-    public OfficeOpenXml.Drawing.Charts.PictureOptions? PictureOptions { get => GetElement(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType) as OfficeOpenXml.Drawing.Charts.PictureOptions; set => SetElement(value, OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType); }
-
     /// <summary>Represents c:invertIfNegative</summary>
     public OfficeOpenXml.Drawing.Charts.InvertIfNegative? InvertIfNegative { get => GetElement(OfficeOpenXml.Drawing.Charts.InvertIfNegative.ElementType) as OfficeOpenXml.Drawing.Charts.InvertIfNegative; set => SetElement(value, OfficeOpenXml.Drawing.Charts.InvertIfNegative.ElementType); }
 
@@ -1760,7 +1736,6 @@ public partial class BubbleChartSeries : OpenXmlCompositeElement
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.DataPoint" /> <c>&lt;c:dPt></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.Marker" /> <c>&lt;c:marker></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.Values" /> <c>&lt;c:val></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Charts.PictureOptions" /> <c>&lt;c:pictureOptions></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.RadarSerExtensionList" /> <c>&lt;c:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.SeriesText" /> <c>&lt;c:tx></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.Index" /> <c>&lt;c:idx></c></item>
@@ -1790,7 +1765,6 @@ public partial class RadarChartSeries : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.Charts.DataPoint.ElementType, static () => new OfficeOpenXml.Drawing.Charts.DataPoint());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.Marker.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Marker());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.Values.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Values());
-        builder.AddChild(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType, static () => new OfficeOpenXml.Drawing.Charts.PictureOptions());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.RadarSerExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Charts.RadarSerExtensionList());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.SeriesText.ElementType, static () => new OfficeOpenXml.Drawing.Charts.SeriesText());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.Index.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Index());
@@ -1802,7 +1776,6 @@ public partial class RadarChartSeries : OpenXmlCompositeElement
                     Particle.Element(OfficeOpenXml.Drawing.Charts.Order.ElementType),
                     Particle.Element(OfficeOpenXml.Drawing.Charts.SeriesText.ElementType, 0, 1),
                     Particle.Element(OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType, 0, 1)])]),
-            Particle.Element(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType, 0, 1),
             Particle.Element(OfficeOpenXml.Drawing.Charts.Marker.ElementType, 0, 1),
             Particle.Element(OfficeOpenXml.Drawing.Charts.DataPoint.ElementType, 0, 0),
             Particle.Element(OfficeOpenXml.Drawing.Charts.DataLabels.ElementType, 0, 1),
@@ -1823,11 +1796,6 @@ public partial class RadarChartSeries : OpenXmlCompositeElement
     /// <summary>Represents c:spPr</summary>
     public OfficeOpenXml.Drawing.Charts.ChartShapeProperties? ChartShapeProperties { get => GetElement(OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType) as OfficeOpenXml.Drawing.Charts.ChartShapeProperties; set => SetElement(value, OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType); }
 
-    /// <summary>Represents c:pictureOptions</summary>
-    [Obsolete("Unused property, will be removed in a future version.", false)]
-    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] 
-    public OfficeOpenXml.Drawing.Charts.PictureOptions? PictureOptions { get => GetElement(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType) as OfficeOpenXml.Drawing.Charts.PictureOptions; set => SetElement(value, OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType); }
-
     /// <summary>Represents c:marker</summary>
     public OfficeOpenXml.Drawing.Charts.Marker? Marker { get => GetElement(OfficeOpenXml.Drawing.Charts.Marker.ElementType) as OfficeOpenXml.Drawing.Charts.Marker; set => SetElement(value, OfficeOpenXml.Drawing.Charts.Marker.ElementType); }
 
@@ -1843,9 +1811,7 @@ public partial class RadarChartSeries : OpenXmlCompositeElement
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.ChartShapeProperties" /> <c>&lt;c:spPr></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.CategoryAxisData" /> <c>&lt;c:cat></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Charts.Bubble3D" /> <c>&lt;c:bubble3D></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.Values" /> <c>&lt;c:val></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Charts.PictureOptions" /> <c>&lt;c:pictureOptions></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.SeriesText" /> <c>&lt;c:tx></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.SurfaceSerExtensionList" /> <c>&lt;c:extLst></c></item>
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.Index" /> <c>&lt;c:idx></c></item>
@@ -1871,9 +1837,7 @@ public partial class SurfaceChartSeries : OpenXmlCompositeElement
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddChild(OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType, static () => new OfficeOpenXml.Drawing.Charts.ChartShapeProperties());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.CategoryAxisData.ElementType, static () => new OfficeOpenXml.Drawing.Charts.CategoryAxisData());
-        builder.AddChild(OfficeOpenXml.Drawing.Charts.Bubble3D.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Bubble3D());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.Values.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Values());
-        builder.AddChild(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType, static () => new OfficeOpenXml.Drawing.Charts.PictureOptions());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.SeriesText.ElementType, static () => new OfficeOpenXml.Drawing.Charts.SeriesText());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.SurfaceSerExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Charts.SurfaceSerExtensionList());
         builder.AddChild(OfficeOpenXml.Drawing.Charts.Index.ElementType, static () => new OfficeOpenXml.Drawing.Charts.Index());
@@ -1885,10 +1849,8 @@ public partial class SurfaceChartSeries : OpenXmlCompositeElement
                     Particle.Element(OfficeOpenXml.Drawing.Charts.Order.ElementType),
                     Particle.Element(OfficeOpenXml.Drawing.Charts.SeriesText.ElementType, 0, 1),
                     Particle.Element(OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType, 0, 1)])]),
-            Particle.Element(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType, 0, 1),
             Particle.Element(OfficeOpenXml.Drawing.Charts.CategoryAxisData.ElementType, 0, 1),
             Particle.Element(OfficeOpenXml.Drawing.Charts.Values.ElementType, 0, 1),
-            Particle.Element(OfficeOpenXml.Drawing.Charts.Bubble3D.ElementType, 0, 1),
             Particle.Element(OfficeOpenXml.Drawing.Charts.SurfaceSerExtensionList.ElementType, 0, 1)]);
     }
 
@@ -1904,21 +1866,11 @@ public partial class SurfaceChartSeries : OpenXmlCompositeElement
     /// <summary>Represents c:spPr</summary>
     public OfficeOpenXml.Drawing.Charts.ChartShapeProperties? ChartShapeProperties { get => GetElement(OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType) as OfficeOpenXml.Drawing.Charts.ChartShapeProperties; set => SetElement(value, OfficeOpenXml.Drawing.Charts.ChartShapeProperties.ElementType); }
 
-    /// <summary>Represents c:pictureOptions</summary>
-    [Obsolete("Unused property, will be removed in a future version.", false)]
-    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] 
-    public OfficeOpenXml.Drawing.Charts.PictureOptions? PictureOptions { get => GetElement(OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType) as OfficeOpenXml.Drawing.Charts.PictureOptions; set => SetElement(value, OfficeOpenXml.Drawing.Charts.PictureOptions.ElementType); }
-
     /// <summary>Represents c:cat</summary>
     public OfficeOpenXml.Drawing.Charts.CategoryAxisData? CategoryAxisData { get => GetElement(OfficeOpenXml.Drawing.Charts.CategoryAxisData.ElementType) as OfficeOpenXml.Drawing.Charts.CategoryAxisData; set => SetElement(value, OfficeOpenXml.Drawing.Charts.CategoryAxisData.ElementType); }
 
     /// <summary>Represents c:val</summary>
     public OfficeOpenXml.Drawing.Charts.Values? Values { get => GetElement(OfficeOpenXml.Drawing.Charts.Values.ElementType) as OfficeOpenXml.Drawing.Charts.Values; set => SetElement(value, OfficeOpenXml.Drawing.Charts.Values.ElementType); }
-
-    /// <summary>Represents c:bubble3D</summary>
-    [Obsolete("Unused property, will be removed in a future version.", false)]
-    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] 
-    public OfficeOpenXml.Drawing.Charts.Bubble3D? Bubble3D { get => GetElement(OfficeOpenXml.Drawing.Charts.Bubble3D.ElementType) as OfficeOpenXml.Drawing.Charts.Bubble3D; set => SetElement(value, OfficeOpenXml.Drawing.Charts.Bubble3D.ElementType); }
 
     /// <summary>Represents c:extLst</summary>
     public OfficeOpenXml.Drawing.Charts.SurfaceSerExtensionList? SurfaceSerExtensionList { get => GetElement(OfficeOpenXml.Drawing.Charts.SurfaceSerExtensionList.ElementType) as OfficeOpenXml.Drawing.Charts.SurfaceSerExtensionList; set => SetElement(value, OfficeOpenXml.Drawing.Charts.SurfaceSerExtensionList.ElementType); }

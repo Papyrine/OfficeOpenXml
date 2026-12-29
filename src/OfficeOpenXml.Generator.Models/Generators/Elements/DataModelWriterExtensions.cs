@@ -21,12 +21,6 @@ public static class DataModelWriterExtensions
         public const string EditorBrowsableNever = "[System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)] ";
     }
 
-    static readonly List<string> obsoletePropertyWarnList =
-    [
-        AttributeStrings.ObsoletePropertyWarn,
-        AttributeStrings.EditorBrowsableNever,
-    ];
-
     static readonly List<string> obsoleteClassErrorList =
     [
         AttributeStrings.ObsoleteClassWarn,
@@ -61,7 +55,7 @@ public static class DataModelWriterExtensions
             //              In the json metadata:
             //                    For child elements, this comes from "Name": "c:CT_PictureOptions/c:pictureOptions",
             //              "c:CT_PictureOptions/c:pictureOptions",
-            //              obsoletePropertyWarnList
+            //              obsoleteChildWarnList
             //        },
             //        {
             //              This is an example obsoleting a child attribute (property in C#)
@@ -72,49 +66,6 @@ public static class DataModelWriterExtensions
             //        },
             //  }
             // },
-            {
-                "c:CT_BubbleSer/c15:ser", new()
-                {
-                    {
-                        "c:CT_PictureOptions/c:pictureOptions", obsoletePropertyWarnList
-                    },
-                }
-            },
-            {
-                "c:CT_LineSer/c15:ser", new()
-                {
-                    {
-                        "c:CT_PictureOptions/c:pictureOptions", obsoletePropertyWarnList
-                    },
-                }
-            },
-            {
-                "c:CT_PieSer/c15:ser", new()
-                {
-                    {
-                        "c:CT_PictureOptions/c:pictureOptions", obsoletePropertyWarnList
-                    },
-                }
-            },
-            {
-                "c:CT_RadarSer/c15:ser", new()
-                {
-                    {
-                        "c:CT_PictureOptions/c:pictureOptions", obsoletePropertyWarnList
-                    },
-                }
-            },
-            {
-                "c:CT_SurfaceSer/c15:ser", new()
-                {
-                    {
-                        "c:CT_PictureOptions/c:pictureOptions", obsoletePropertyWarnList
-                    },
-                    {
-                        "c:CT_Boolean/c:bubble3D", obsoletePropertyWarnList
-                    },
-                }
-            },
             {
                 "xlpda:CT_PivotCacheDynamicArray/xlpda:pivotCacheDynamicArray", new()
                 {
