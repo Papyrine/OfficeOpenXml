@@ -91,9 +91,12 @@ static class PackageUriHandlingExtensions
 
         while (reader.Read())
         {
-            if (reader.NodeType == XmlNodeType.Element &&
-                reader.HasAttributes &&
-                reader.LocalName == relationshipTagName &&
+            if (reader is
+                {
+                    NodeType: XmlNodeType.Element,
+                    HasAttributes: true,
+                    LocalName: relationshipTagName
+                } &&
                 string.Equals(reader.GetAttribute(targetModeAttributeName), nameof(TargetMode.External), StringComparison.Ordinal) &&
                 IsMalformed(reader.GetAttribute(targetAttributeName) ?? string.Empty))
             {

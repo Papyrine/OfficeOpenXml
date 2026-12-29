@@ -404,7 +404,7 @@ public class OpenXmlWriterTest
     {
         var body = new Body(
             new Paragraph(new Run(new Text("a & b"))),
-            new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!--note-->"),
+            new OpenXmlMiscNode(XmlNodeType.Comment, "<!--note-->"),
             new Paragraph());
 
         await Assert.That(await WriteAsync(body)).IsEqualTo(Write(body));
@@ -476,13 +476,13 @@ public class OpenXmlWriterTest
         public override void Write(ReadOnlySpan<byte> buffer) =>
             Write(buffer.ToArray(), 0, buffer.Length);
 
-        public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
+        public override Task WriteAsync(byte[] buffer, int offset, int count, Cancel cancel)
         {
             base.Write(buffer, offset, count);
             return Task.CompletedTask;
         }
 
-        public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
+        public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, Cancel cancel = default)
         {
             base.Write(buffer.ToArray(), 0, buffer.Length);
             return default;

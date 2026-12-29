@@ -288,7 +288,7 @@ public class LengthTests
     static IEnumerable<string> Validate(OpenXmlElement element, FileFormatVersions version) =>
         new OpenXmlValidator(version)
             .Validate(element)
-            .Select(_ => _.Id!);
+            .Select(_ => _.Id);
 
     static TabStop Tab(string position) =>
         new Tabs($"""<w:tabs xmlns:w="{main}"><w:tab w:val="left" w:pos="{position}"/></w:tabs>""").GetFirstChild<TabStop>()!;

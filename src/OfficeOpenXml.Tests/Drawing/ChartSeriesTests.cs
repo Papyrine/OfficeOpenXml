@@ -60,5 +60,5 @@ public class ChartSeriesTests
     }
 
     static List<string> Validate(OpenXmlElement element) =>
-        [.. new OpenXmlValidator(FileFormatVersions.Office2013).Validate(element).Select(_ => _.Id!)];
+        [.. new OpenXmlValidator(FileFormatVersions.Office2013).Validate(element).Select(_ => _.Id)];
 }
