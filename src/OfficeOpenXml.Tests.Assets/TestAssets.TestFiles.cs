@@ -30,6 +30,8 @@ public partial class TestAssets
 
         public const string Basicspreadsheet = "TestFiles.basicspreadsheet.xlsx";
 
+        public const string Chart = "TestFiles.Chart.xlsx";
+
         public const string Comments = "TestFiles.Comments.xlsx";
 
         public const string CommentsDocx = "TestFiles.Comments.docx";

@@ -29,7 +29,7 @@ public class SchemaType
 
     public OfficeVersion Version { get; init; }
 
-    public IReadOnlyList<SchemaAttribute> Attributes { get; init; } = [];
+    public IReadOnlyList<SchemaAttribute> Attributes { get; set; } = [];
 
     /// <summary>
     /// Attributes that are a whole number of twips, and that can also be a length with a unit. The data doesn't have this.

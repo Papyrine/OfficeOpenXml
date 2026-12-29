@@ -15,5 +15,4 @@ public static partial class C16R3
 
     public static readonly XName dataDisplayOptions16 = c16r3 + "dataDisplayOptions16";
     public static readonly XName dispNaAsBlank = c16r3 + "dispNaAsBlank";
-    public static readonly XName val = c16r3 + "val";
 }

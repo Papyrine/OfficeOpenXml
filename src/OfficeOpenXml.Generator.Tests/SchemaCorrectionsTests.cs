@@ -59,6 +59,13 @@ public class SchemaCorrectionsTests
     const string diagramExtension = "dgm:CT_DiagramDefinitionExtension/dgm:ext";
     const string diagramList = "dgm:CT_DiagramDefinitionExtensionList/dgm:extLst";
 
+    const string chartNamespace = "http://schemas.openxmlformats.org/drawingml/2006/chart";
+    const string wrongChartExtension = "c16r3:CT_DataDisplayOptions16/c:ext";
+    const string chartExtension = "c:CT_ChartExtension/c:ext";
+    const string chartList = "c:CT_ChartExtensionList/c:extLst";
+    const string blank = "c16r3:CT_BooleanFalse/c16r3:dispNaAsBlank";
+    const string pieExtension = "c:CT_PieChartExtension/c:ext";
+
     const string model = "http://schemas.microsoft.com/office/drawing/2017/model3d";
     const string modelExtension = "am3d:CT_Model3DExtension/am3d:ext";
     const string modelList = "am3d:CT_Model3DExtensionList/am3d:extLst";
@@ -465,6 +472,86 @@ public class SchemaCorrectionsTests
 
         await Assert.That(exception.Message).Contains(pivotExtension);
     }
+
+    /// <summary>
+    /// The type had the child of the element that belongs in it, no uri, and only existed since Office 2019.
+    /// </summary>
+    [Test]
+    public async Task ExtensionsOfChartsHaveTheElementAndAnyOther()
+    {
+        var types = ReadChart().Types;
+
+        await Assert.That(types.Select(_ => _.Name.ToString())).IsEquivalentTo([chartExtension, chartList, pieExtension], CollectionOrdering.Matching);
+        await Assert.That(Describe(types[0].Particle!)).IsEqualTo("Choice 1..1 (c16r3:dataDisplayOptions16 1..1 Office2019, Any 0..1 ())");
+        await Assert.That(types[0].Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo(
+            ["DataDisplayOptions16 c16r3:CT_DataDisplayOptions16/c16r3:dataDisplayOptions16"]);
+        await Assert.That(types[0].Attributes.Select(_ => _.QName.Name)).IsEquivalentTo(["uri"]);
+        await Assert.That(types[0].Version).IsEqualTo(OfficeVersion.Office2007);
+        await Assert.That(Describe(types[1].Particle!)).IsEqualTo("Sequence 1..1 (c:ext 0..0 Office2007)");
+        await Assert.That(types[1].Children.Select(_ => _.Name.ToString())).IsEquivalentTo([chartExtension]);
+    }
+
+    [Test]
+    public async Task FailsWhenExtensionsOfChartsWereCorrected()
+    {
+        var ofExtension = Assert.ThrowsExactly<InvalidOperationException>(() => ReadChart(extensionName: chartExtension));
+        await Assert.That(ofExtension.Message).Contains(chartList);
+
+        var ofList = Assert.ThrowsExactly<InvalidOperationException>(() => ReadChart(version: "Office2007"));
+        await Assert.That(ofList.Message).Contains(chartList);
+    }
+
+    [Test]
+    public async Task ValueOfBlankCellsHasNoPrefix()
+    {
+        var value = ReadBlank("c16r3:val").Types.Single().Attributes.Single();
+
+        await Assert.That(value.QName.ToString()).IsEqualTo("val");
+        await Assert.That($"{value.PropertyName} {value.Type} {value.Version} {value.Validators.Count}").IsEqualTo("Val BooleanValue Office2019 1");
+
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => ReadBlank(":val"));
+        await Assert.That(exception.Message).Contains(blank);
+
+        static SchemaNamespace ReadBlank(string attribute) =>
+            Read(
+                "http://schemas.microsoft.com/office/drawing/2017/03/chart",
+                $$"""
+                  {
+                    "Name": "{{blank}}",
+                    "Summary": "",
+                    "BaseClass": "OpenXmlLeafElement",
+                    "IsLeafElement": true,
+                    "Version": "Office2019",
+                    "Attributes": [ { "QName": "{{attribute}}", "Type": "BooleanValue", "Version": "Office2019", "PropertyComments": "val", "Validators": [ { "Name": "OfficeVersionValidator" } ] } ]
+                  }
+                  """);
+    }
+
+    // As they are in the schema files, without the validators
+    static SchemaNamespace ReadChart(string extensionName = wrongChartExtension, string version = "Office2019") =>
+        Read(
+            chartNamespace,
+            $$"""
+              {
+                "Name": "{{extensionName}}",
+                "Summary": "",
+                "BaseClass": "OpenXmlCompositeElement",
+                "Version": "Office2019",
+                "Children": [ { "Name": "c16r3:CT_BooleanFalse/c16r3:dispNaAsBlank", "PropertyName": "BooleanFalse" } ],
+                "Particle": { "Kind": "Sequence", "Items": [ { "Name": "c16r3:CT_BooleanFalse/c16r3:dispNaAsBlank", "Occurs": [ { "Max": 1 } ], "InitialVersion": "Office2019" } ] }
+              }
+              """,
+            ListOf(chartList, extensionName, version),
+            $$"""
+              {
+                "Name": "{{pieExtension}}",
+                "Summary": "",
+                "BaseClass": "OpenXmlCompositeElement",
+                "Attributes": [ { "QName": ":uri", "Type": "StringValue", "PropertyComments": "URI" } ],
+                "Children": [ { "Name": "c15:CT_FilteredPieSer/c15:filteredPieSeries", "PropertyName": "FilteredPieSeries" } ],
+                "Particle": { "Kind": "Choice", "Items": [ { "Name": "c15:CT_FilteredPieSer/c15:filteredPieSeries", "InitialVersion": "Office2013" }, { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }
+              }
+              """);
 
     [Test]
     public async Task FailsWhenWorkbooksWereCorrected()
@@ -951,6 +1038,13 @@ public class SchemaCorrectionsTests
                 "dgm:CT_DiagramDefinitionExtension/a:ext First",
                 "am3d:CT_Model3DExtension/a:ext Second",
                 $"{diagramList} Third",
+            ],
+            CollectionOrdering.Matching);
+
+        await Assert.That(ReadClasses((wrongChartExtension, "DataDisplayOptions16"), (chartList, "ChartExtensionList"))).IsEquivalentTo(
+            [
+                $"{chartExtension} ChartExtension",
+                $"{chartList} ChartExtensionList",
             ],
             CollectionOrdering.Matching);
 

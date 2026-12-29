@@ -3261,11 +3261,20 @@
     ]
   },
   {
+    "Element": "OfficeOpenXml.Drawing.Charts.ChartExtension",
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/drawing/2017/03/chart*dataDisplayOptions16",
+        "Type": "http://schemas.microsoft.com/office/drawing/2017/03/chart*CT_DataDisplayOptions16"
+      }
+    ]
+  },
+  {
     "Element": "OfficeOpenXml.Drawing.Charts.ChartExtensionList",
     "Children": [
       {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*ext",
-        "Type": "http://schemas.microsoft.com/office/drawing/2017/03/chart*CT_DataDisplayOptions16"
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_ChartExtension"
       }
     ]
   },
@@ -3567,15 +3576,6 @@
   {
     "Element": "OfficeOpenXml.Drawing.Charts.Data",
     "Children": []
-  },
-  {
-    "Element": "OfficeOpenXml.Drawing.Charts.DataDisplayOptions16",
-    "Children": [
-      {
-        "Name": "http://schemas.microsoft.com/office/drawing/2017/03/chart*dispNaAsBlank",
-        "Type": "http://schemas.microsoft.com/office/drawing/2017/03/chart*CT_BooleanFalse"
-      }
-    ]
   },
   {
     "Element": "OfficeOpenXml.Drawing.Charts.DataLabel",

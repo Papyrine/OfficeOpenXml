@@ -19,6 +19,8 @@ static class SchemaCorrections
     const string diagram = "http://schemas.openxmlformats.org/drawingml/2006/diagram";
     const string model3D = "http://schemas.microsoft.com/office/drawing/2017/model3d";
     const string drawingMain = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    const string chart = "http://schemas.openxmlformats.org/drawingml/2006/chart";
+    const string chart2017 = "http://schemas.microsoft.com/office/drawing/2017/03/chart";
     const string word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
     const string presentation = "http://schemas.openxmlformats.org/presentationml/2006/main";
     const string presentation2013 = "http://schemas.microsoft.com/office/powerpoint/2012/main";
@@ -27,6 +29,8 @@ static class SchemaCorrections
     static readonly TypedQName securityDescriptor = "xsd:string/x:securityDescriptor";
     static readonly TypedQName diagramExtension = "dgm:CT_DiagramDefinitionExtension/dgm:ext";
     static readonly TypedQName modelExtension = "am3d:CT_Model3DExtension/am3d:ext";
+    static readonly TypedQName wrongChartExtension = "c16r3:CT_DataDisplayOptions16/c:ext";
+    static readonly TypedQName chartExtension = "c:CT_ChartExtension/c:ext";
     static readonly TypedQName listRunProperties = "w:CT_RPrList/w:rPr";
     static readonly TypedQName presetTransition = "p15:CT_PresetTransition/p15:prstTrans";
     static readonly TypedQName isNarration = "p15:CT_IsNarration/p15:isNarration";
@@ -93,6 +97,9 @@ static class SchemaCorrections
         },
         {
             drawing2010, [("a14:CT_TextMath/a14:m", GiveMathItsContent)]
+        },
+        {
+            chart2017, [("c16r3:CT_BooleanFalse/c16r3:dispNaAsBlank", RemovePrefixOfValue)]
         },
         {
             math,
@@ -199,6 +206,11 @@ static class SchemaCorrections
             schema.Types = [.. schema.Types, CreateNarration(schema)];
         }
 
+        if (schema.TargetNamespace == chart)
+        {
+            ReplaceExtensionOfCharts(schema);
+        }
+
         if (!corrections.TryGetValue(schema.TargetNamespace, out var ofNamespace))
         {
             return;
@@ -284,6 +296,11 @@ static class SchemaCorrections
             if (renamed.TryGetValue(element.Name, out var name))
             {
                 element.Name = name;
+            }
+            else if (wrongChartExtension.Equals(element.Name))
+            {
+                element.Name = chartExtension;
+                element.ClassName = "ChartExtension";
             }
         }
 
@@ -783,6 +800,97 @@ static class SchemaCorrections
                 },
             ],
         };
+    }
+
+    /// <remarks>
+    /// The data has the type of c16r3:dataDisplayOptions16 for the extension of c:chart. So the extension couldn't have the uri
+    /// that the standard requires, and not that element either, only its child. In MS-ODRAWXML 5.31 it is an element of its
+    /// own, and Office writes it in an extension of every new chart. The data has the extensions of the types of charts right:
+    /// a choice of the elements that Microsoft added and any other.
+    /// </remarks>
+    static void ReplaceExtensionOfCharts(SchemaNamespace schema)
+    {
+        TypedQName listName = "c:CT_ChartExtensionList/c:extLst";
+
+        var list = schema.Types.FirstOrDefault(_ => listName.Equals(_.Name));
+        var wrong = schema.Types.FirstOrDefault(_ => wrongChartExtension.Equals(_.Name));
+        var ofPieCharts = schema.Types.FirstOrDefault(_ => _.Name.ToString() == "c:CT_PieChartExtension/c:ext");
+
+        if (wrong is not {Attributes: [], Particle: {Kind: ParticleType.Sequence, Items.Count: 1}} ||
+            ofPieCharts is not {Attributes: [{QName.Name: "uri"}], Particle: {Kind: ParticleType.Choice, Items: [.., {Kind: ParticleType.Any} any]}} ||
+            list is not {Children: [{PropertyName: null} child], Particle: {Kind: ParticleType.Sequence, Items: [{InitialVersion: OfficeVersion.Office2019} item]}} ||
+            !wrongChartExtension.Equals(child.Name) ||
+            !wrongChartExtension.Equals(item.Name))
+        {
+            throw NoLongerMatches(listName);
+        }
+
+        var options = Element("c16r3:CT_DataDisplayOptions16/c16r3:dataDisplayOptions16", "DataDisplayOptions16");
+        var extension = new SchemaType
+        {
+            Name = chartExtension,
+            Summary = "Extension of a chart.",
+            BaseClass = wrong.BaseClass,
+            Attributes = ofPieCharts.Attributes,
+            Children = [options],
+            Particle = new()
+            {
+                Kind = ParticleType.Choice,
+                Items =
+                [
+                    new()
+                    {
+                        Name = options.Name,
+                        InitialVersion = OfficeVersion.Office2019,
+                    },
+                    any,
+                ],
+            },
+        };
+
+        schema.Types = [.. schema.Types.Select(_ => _ == wrong ? extension : _)];
+        list.Children =
+        [
+            new()
+            {
+                Name = chartExtension
+            },
+        ];
+        list.Particle = new()
+        {
+            Kind = ParticleType.Sequence,
+            Items =
+            [
+                new()
+                {
+                    Name = chartExtension,
+                    Occurs = item.Occurs,
+                },
+            ],
+        };
+    }
+
+    /// <remarks>
+    /// The data has c16r3:val, as the schema in MS-ODRAWXML 5.31 says. Excel 16.0 writes val, and reads both.
+    /// </remarks>
+    static void RemovePrefixOfValue(SchemaType type)
+    {
+        if (type.Attributes is not [{QName: {Prefix: "c16r3", Name: "val"}} value])
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        type.Attributes =
+        [
+            new()
+            {
+                QName = QName.Parse(":val"),
+                Type = value.Type,
+                Version = value.Version,
+                PropertyComments = value.PropertyComments,
+                Validators = value.Validators,
+            },
+        ];
     }
 
     /// <remarks>

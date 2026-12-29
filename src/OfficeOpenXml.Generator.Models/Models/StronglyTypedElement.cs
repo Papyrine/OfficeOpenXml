@@ -7,7 +7,7 @@ public class StronglyTypedElement
 {
     public required TypedQName Name { get; set; }
 
-    public required string ClassName { get; init; }
+    public required string ClassName { get; set; }
 
     public string? PartClassName { get; init; }
 }

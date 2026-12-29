@@ -6097,10 +6097,45 @@
   ]
  },
  {
-  "Key": "OfficeOpenXml.Drawing.Charts.ChartExtensionList",
+  "Key": "OfficeOpenXml.Drawing.Charts.ChartExtension",
   "Value": [
    {
     "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/drawing/2017/03/chart:dataDisplayOptions16",
+        "Type": "http://schemas.microsoft.com/office/drawing/2017/03/chart:CT_DataDisplayOptions16"
+       }
+      },
+      {
+       "MinOccurs": 0,
+       "ParticleType": "Any"
+      }
+     ],
+     "ParticleType": "Choice"
+    }
+   },
+   {
+    "Key": "Office2007, Office2010, Office2013, Office2016",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "MinOccurs": 0,
+       "ParticleType": "Any"
+      }
+     ],
+     "ParticleType": "Choice"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Drawing.Charts.ChartExtensionList",
+  "Value": [
+   {
+    "Key": "Office2007, Office2010, Office2013, Office2016, Office2019, Office2021, Microsoft365",
     "Value": {
      "ChildrenParticles": [
       {
@@ -6108,16 +6143,10 @@
        "MinOccurs": 0,
        "Type": {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:ext",
-        "Type": "http://schemas.microsoft.com/office/drawing/2017/03/chart:CT_DataDisplayOptions16"
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_ChartExtension"
        }
       }
      ],
-     "ParticleType": "Sequence"
-    }
-   },
-   {
-    "Key": "Office2007, Office2010, Office2013, Office2016",
-    "Value": {
      "ParticleType": "Sequence"
     }
    }
@@ -6865,26 +6894,6 @@
        "Type": {
         "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart:ext",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart:CT_DLblsExtension"
-       }
-      }
-     ],
-     "ParticleType": "Sequence"
-    }
-   }
-  ]
- },
- {
-  "Key": "OfficeOpenXml.Drawing.Charts.DataDisplayOptions16",
-  "Value": [
-   {
-    "Key": "Office2019, Office2021, Microsoft365",
-    "Value": {
-     "ChildrenParticles": [
-      {
-       "MinOccurs": 0,
-       "Type": {
-        "Name": "http://schemas.microsoft.com/office/drawing/2017/03/chart:dispNaAsBlank",
-        "Type": "http://schemas.microsoft.com/office/drawing/2017/03/chart:CT_BooleanFalse"
        }
       }
      ],

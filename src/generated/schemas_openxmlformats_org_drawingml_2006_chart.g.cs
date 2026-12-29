@@ -26,7 +26,6 @@ file static class Ns
 {
     public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
     public const string c = "http://schemas.openxmlformats.org/drawingml/2006/chart";
-    public const string c16r3 = "http://schemas.microsoft.com/office/drawing/2017/03/chart";
     public const string cdr = "http://schemas.openxmlformats.org/drawingml/2006/chartDrawing";
     public const string xsd = "http://www.w3.org/2001/XMLSchema";
 }
@@ -10209,42 +10208,43 @@ public partial class SurfaceSerExtension : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<SurfaceSerExtension>(deep);
 }
 
-/// <summary>
-/// <para>This class is available in Office 2019 and above.</para>
-/// <para>The c:ext element.</para>
-/// </summary>
+/// <summary>The c:ext element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="Office2019.Drawing.Chart.BooleanFalse" /> <c>&lt;c16r3:dispNaAsBlank></c></item>
+///   <item><see cref="Office2019.Drawing.Chart.DataDisplayOptions16" /> <c>&lt;c16r3:dataDisplayOptions16></c></item>
 /// </list>
 /// </remarks>
-public partial class DataDisplayOptions16 : OpenXmlCompositeElement
+public partial class ChartExtension : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.c, "ext"), new(Ns.c16r3, "CT_DataDisplayOptions16"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.c, "ext"), new(Ns.c, "CT_ChartExtension"));
 
-    public DataDisplayOptions16() { }
+    public ChartExtension() { }
 
-    public DataDisplayOptions16(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
+    public ChartExtension(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
 
-    public DataDisplayOptions16(params OpenXmlElement[] childElements) : base(childElements) { }
+    public ChartExtension(params OpenXmlElement[] childElements) : base(childElements) { }
 
-    public DataDisplayOptions16(string outerXml) : base(outerXml) { }
+    public ChartExtension(string outerXml) : base(outerXml) { }
+
+    public StringValue? Uri { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.Availability = FileFormatVersions.Office2019;
-        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse());
-        builder.Particle = Particle.Sequence([
-            Particle.Element(OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse.ElementType, 0, 1, version: FileFormatVersions.Office2019)]);
+        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Chart.DataDisplayOptions16.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Chart.DataDisplayOptions16());
+        builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsToken = (true) });
+        });
+        builder.Particle = Particle.Choice([
+            Particle.Element(OfficeOpenXml.Office2019.Drawing.Chart.DataDisplayOptions16.ElementType, version: FileFormatVersions.Office2019),
+            Particle.Any(0, 1)]);
     }
 
-    /// <summary>Represents c16r3:dispNaAsBlank</summary>
-    public OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse? BooleanFalse { get => GetElement(OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse.ElementType) as OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse; set => SetElement(value, OfficeOpenXml.Office2019.Drawing.Chart.BooleanFalse.ElementType); }
-
-    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataDisplayOptions16>(deep);
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<ChartExtension>(deep);
 }
 
 /// <summary>
@@ -10705,7 +10705,7 @@ public partial class DisplayBlanksAs : OpenXmlLeafElement
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="DataDisplayOptions16" /> <c>&lt;c:ext></c></item>
+///   <item><see cref="ChartExtension" /> <c>&lt;c:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class ChartExtensionList : OpenXmlCompositeElement
@@ -10724,9 +10724,9 @@ public partial class ChartExtensionList : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddChild(DataDisplayOptions16.ElementType, static () => new DataDisplayOptions16());
+        builder.AddChild(ChartExtension.ElementType, static () => new ChartExtension());
         builder.Particle = Particle.Sequence([
-            Particle.Element(DataDisplayOptions16.ElementType, 0, 0, version: FileFormatVersions.Office2019)]);
+            Particle.Element(ChartExtension.ElementType, 0, 0)]);
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ChartExtensionList>(deep);

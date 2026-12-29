@@ -67,7 +67,7 @@ public partial class BooleanFalse : OpenXmlLeafElement
 {
     internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.c16r3, "dispNaAsBlank"), new(Ns.c16r3, "CT_BooleanFalse"));
 
-    /// <summary>Only available in Office 2019 and later. Represents c16r3:val in the schema</summary>
+    /// <summary>Only available in Office 2019 and later</summary>
     public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
@@ -75,7 +75,7 @@ public partial class BooleanFalse : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2019;
-        builder.AddAttribute<BooleanValue>("c16r3:val", nameof(Val), new OfficeVersionValidator(FileFormatVersions.Office2019));
+        builder.AddAttribute<BooleanValue>("val", nameof(Val), new OfficeVersionValidator(FileFormatVersions.Office2019));
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BooleanFalse>(deep);
