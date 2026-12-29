@@ -461,11 +461,80 @@ public class OpenXmlPartWriter : OpenXmlWriter
     {
         ThrowIfObjectDisposed();
 
-        await WriteStartElementAsync(elementObject).ConfigureAwait(true);
-
-        await WriteEndElementAsync().ConfigureAwait(true);
+        await WriteAllAsync(elementObject).ConfigureAwait(true);
 
         isLeafTextElementStart = false;
+    }
+
+    // Writes the same as OpenXmlElement.WriteTo, which isn't async
+    async Task WriteAllAsync(OpenXmlElement element)
+    {
+        // A comment, or an element that wasn't parsed yet
+        if (element is OpenXmlMiscNode || !element.XmlParsed)
+        {
+            await xmlWriter.WriteRawAsync(element.RawOuterXml).ConfigureAwait(true);
+            return;
+        }
+
+        var elementUri = element.NamespaceUri;
+        await xmlWriter.WriteStartElementAsync(GetPrefix(element, elementUri), element.LocalName, elementUri).ConfigureAwait(true);
+
+        if (element is OpenXmlPartRootElement root)
+        {
+            foreach (var item in root.GetNamespacesToAdd())
+            {
+                await xmlWriter.WriteAttributeStringAsync(OpenXmlElementContext.XmlnsPrefix, item.Key, OpenXmlElementContext.XmlnsUri, item.Value).ConfigureAwait(true);
+            }
+        }
+
+        foreach (var item in element.NamespaceDeclarations)
+        {
+            await xmlWriter.WriteAttributeStringAsync(OpenXmlElementContext.XmlnsPrefix, item.Key, OpenXmlElementContext.XmlnsUri, item.Value).ConfigureAwait(true);
+        }
+
+        foreach (var attribute in element.GetAttributes())
+        {
+            var uri = attribute.NamespaceUri;
+            var prefix = uri.Length == 0 ? null : xmlWriter.LookupPrefix(uri);
+            if (prefix.IsNullOrEmpty())
+            {
+                prefix = attribute.Prefix;
+            }
+
+            await xmlWriter.WriteAttributeStringAsync(prefix, attribute.LocalName, uri, XmlText.Get(attribute.Value, elementUri)).ConfigureAwait(true);
+        }
+
+        // A leaf element that was read with children has them in the shadow element
+        var content = element is OpenXmlLeafElement {ShadowElement: { } shadow} ? shadow : element;
+        if (content.HasChildren)
+        {
+            foreach (var child in content.ChildElements)
+            {
+                await WriteAllAsync(child).ConfigureAwait(true);
+            }
+        }
+        else if (content is OpenXmlLeafTextElement or OpenXmlUnknownElement)
+        {
+            await xmlWriter.WriteStringAsync(XmlText.Get(content.InnerText, content)).ConfigureAwait(true);
+        }
+
+        await xmlWriter.WriteEndElementAsync().ConfigureAwait(true);
+    }
+
+    string? GetPrefix(OpenXmlElement element, string uri)
+    {
+        if (element is OpenXmlUnknownElement)
+        {
+            return element.Prefix;
+        }
+
+        var prefix = element.LookupPrefixLocal(uri);
+        if (prefix.IsNullOrEmpty())
+        {
+            prefix = xmlWriter.LookupPrefix(uri);
+        }
+
+        return prefix.IsNullOrEmpty() ? element.Prefix : prefix;
     }
 
     /// <summary>

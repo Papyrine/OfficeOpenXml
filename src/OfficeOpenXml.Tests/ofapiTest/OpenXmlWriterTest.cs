@@ -396,6 +396,99 @@ public class OpenXmlWriterTest
         await Assert.That(xml).IsEqualTo("""<?xml version="1.0" encoding="utf-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body /></w:document>""");
     }
 
+    /// <summary>
+    /// It only wrote the start and end of the element, so its children and its text were lost.
+    /// </summary>
+    [Test]
+    public async Task WriteElementAsync_WritesWhatIsInTheElement()
+    {
+        var body = new Body(
+            new Paragraph(new Run(new Text("a & b"))),
+            new OpenXmlMiscNode(System.Xml.XmlNodeType.Comment, "<!--note-->"),
+            new Paragraph());
+
+        await Assert.That(await WriteAsync(body)).IsEqualTo(Write(body));
+        await Assert.That(await WriteAsync(new Text("text"))).IsEqualTo(Write(new Text("text")));
+    }
+
+    [Test]
+    [Arguments(TestFiles.Strict01)]
+    [Arguments(TestFiles.SmartTags)]
+    [Arguments(TestFiles.Mcdoc)]
+    [Arguments(TestFiles.Svg)]
+    public async Task WriteElementAsync_WritesTheSameAsWriteElement(string name)
+    {
+        using var stream = GetStream(name);
+        using var document = WordprocessingDocument.Open(stream, false);
+        var part = document.MainDocumentPart!;
+
+        foreach (var root in new OpenXmlElement?[] {part.Document, part.StyleDefinitionsPart?.Styles, part.DocumentSettingsPart?.Settings})
+        {
+            if (root is not null)
+            {
+                await Assert.That(await WriteAsync(root)).IsEqualTo(Write(root));
+            }
+        }
+    }
+
+    static string Write(OpenXmlElement element)
+    {
+        using var stream = new MemoryStream();
+        using (var writer = OpenXmlWriter.Create(stream))
+        {
+            writer.WriteElement(element);
+        }
+
+        return Encoding.UTF8.GetString(stream.ToArray());
+    }
+
+    static async Task<string> WriteAsync(OpenXmlElement element)
+    {
+        // Nothing is written in another way than with the async methods, until it is closed
+        using var stream = new AsyncOnlyStream();
+        var settings = new OpenXmlPartWriterSettings
+        {
+            Async = true
+        };
+        using (var writer = new OpenXmlPartWriter(stream, settings))
+        {
+            await writer.WriteElementAsync(element);
+            stream.AllowSync = true;
+        }
+
+        return Encoding.UTF8.GetString(stream.ToArray());
+    }
+
+    sealed class AsyncOnlyStream : MemoryStream
+    {
+        public bool AllowSync { get; set; }
+
+        public override void Write(byte[] buffer, int offset, int count)
+        {
+            if (!AllowSync)
+            {
+                throw new InvalidOperationException("Written without async");
+            }
+
+            base.Write(buffer, offset, count);
+        }
+
+        public override void Write(ReadOnlySpan<byte> buffer) =>
+            Write(buffer.ToArray(), 0, buffer.Length);
+
+        public override Task WriteAsync(byte[] buffer, int offset, int count, CancellationToken cancellationToken)
+        {
+            base.Write(buffer, offset, count);
+            return Task.CompletedTask;
+        }
+
+        public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            base.Write(buffer.ToArray(), 0, buffer.Length);
+            return default;
+        }
+    }
+
     [Test]
     public async Task WriteElementAsync_ShouldWriteSelfClosingElement()
     {

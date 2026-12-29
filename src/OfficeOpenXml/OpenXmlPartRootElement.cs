@@ -318,7 +318,11 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
             xmlWriter.WriteStartElement(prefix, LocalName, NamespaceUri);
 
             // fix bug #225919, write out all namespace into to root
-            WriteNamespaceAtributes(xmlWriter);
+            foreach (var item in GetNamespacesToAdd())
+            {
+                xmlWriter.WriteAttributeString(OpenXmlElementContext.XmlnsPrefix, item.Key, OpenXmlElementContext.XmlnsUri, item.Value);
+            }
+
             WriteAttributesTo(xmlWriter);
 
             if (HasChildren || !string.IsNullOrEmpty(InnerText))
@@ -337,7 +341,10 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
         }
     }
 
-    void WriteNamespaceAtributes(XmlWriter xmlWrite)
+    /// <summary>
+    /// The declarations of the elements in this one that are also written on this one, when it doesn't have them.
+    /// </summary>
+    internal IEnumerable<KeyValuePair<string, string>> GetNamespacesToAdd()
     {
         // Without any declarations here none are added, so there is no need to look for others
         if (WriteAllNamespaceOnRoot && NamespaceDeclField is not null)
@@ -365,7 +372,7 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
                     if (string.IsNullOrEmpty(LookupPrefixLocal(namespacePair.Value)) &&
                         string.IsNullOrEmpty(LookupNamespaceLocal(namespacePair.Key)))
                     {
-                        xmlWrite.WriteAttributeString(OpenXmlElementContext.XmlnsPrefix, namespacePair.Key, OpenXmlElementContext.XmlnsUri, namespacePair.Value);
+                        yield return namespacePair;
                     }
                 }
             }
