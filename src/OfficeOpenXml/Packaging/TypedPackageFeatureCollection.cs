@@ -98,10 +98,18 @@ abstract class TypedPackageFeatureCollection<TDocumentType, TMainPart>(OpenXmlPa
         if (!AllowsMacros(newType))
         {
             MainPart.DeletePartsRecursivelyOfTypeBase<VbaProjectPart>();
+            RemoveOtherMacros(MainPart);
         }
     }
 
     protected abstract bool AllowsMacros(TDocumentType type);
+
+    /// <summary>
+    /// Removes macros that are not in a VBA project.
+    /// </summary>
+    protected virtual void RemoveOtherMacros(TMainPart mainPart)
+    {
+    }
 
     protected abstract string RelationshipType { get; }
 

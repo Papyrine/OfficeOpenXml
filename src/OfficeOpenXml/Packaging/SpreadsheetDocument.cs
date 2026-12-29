@@ -447,6 +447,8 @@ public partial class SpreadsheetDocument
         protected override bool AllowsMacros(SpreadsheetDocumentType type) =>
             type is SpreadsheetDocumentType.MacroEnabledWorkbook or SpreadsheetDocumentType.MacroEnabledTemplate or SpreadsheetDocumentType.AddIn;
 
+        protected override void RemoveOtherMacros(WorkbookPart mainPart) => MacroSheets.Remove(mainPart);
+
         public override string? GetContentType(SpreadsheetDocumentType type) => type switch
         {
             SpreadsheetDocumentType.Workbook => "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
