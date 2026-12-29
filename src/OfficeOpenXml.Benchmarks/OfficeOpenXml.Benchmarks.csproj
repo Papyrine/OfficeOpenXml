@@ -2,6 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
+    <!-- Only the scenarios, on .NET Framework -->
+    <TargetFramework Condition=" '$(NetFramework)' == 'true' ">net472</TargetFramework>
     <OutputType>Exe</OutputType>
     <!-- Benchmarks can't be static -->
     <NoWarn>$(NoWarn);CA1822</NoWarn>
@@ -15,10 +17,13 @@
   </ItemGroup>
 
   <ItemGroup Condition=" '$(Upstream)' != 'true' ">
+    <ProjectReference Include="..\OfficeOpenXml\OfficeOpenXml.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition=" '$(Upstream)' != 'true' and '$(NetFramework)' != 'true' ">
     <!-- The generator needs later ones than BenchmarkDotNet -->
     <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
-    <ProjectReference Include="..\OfficeOpenXml\OfficeOpenXml.csproj" />
     <ProjectReference Include="..\OfficeOpenXml.Generator\OfficeOpenXml.Generator.csproj" />
     <ProjectReference Include="..\OfficeOpenXml.Generator.Models\OfficeOpenXml.Generator.Models.csproj" />
   </ItemGroup>
@@ -26,11 +31,20 @@
   <!-- Only the scenarios, on upstream's package. BenchmarkDotNet builds this for ComparisonConfig -->
   <PropertyGroup Condition=" '$(Upstream)' == 'true' ">
     <DefineConstants>$(DefineConstants);UPSTREAM</DefineConstants>
-    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup Condition=" '$(Upstream)' == 'true' ">
-    <Compile Include="Program.cs;GlobalUsings.cs;Scenarios\*.cs" />
     <PackageReference Include="DocumentFormat.OpenXml" />
+  </ItemGroup>
+
+  <PropertyGroup Condition=" '$(Upstream)' == 'true' or '$(NetFramework)' == 'true' ">
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup Condition=" '$(Upstream)' == 'true' or '$(NetFramework)' == 'true' ">
+    <Compile Include="Program.cs;GlobalUsings.cs;Scenarios\*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition=" '$(NetFramework)' == 'true' ">
+    <PackageReference Include="Polyfill" PrivateAssets="all" />
+    <Reference Include="WindowsBase" />
   </ItemGroup>
 
   <!-- The generator's input. The folders are the types that SourceGenerator.targets gives the files -->

@@ -22,8 +22,15 @@ public class ComparisonConfig : ManualConfig
 
     protected ComparisonConfig(Job job)
     {
+#if NETFRAMEWORK
+        // The projects that BenchmarkDotNet builds don't get the argument that this one was built with
+        var framework = new MsBuildArgument("/p:NetFramework=true");
+        AddJob(job.WithId("Upstream").WithArguments([new MsBuildArgument("/p:Upstream=true"), framework]).AsBaseline());
+        AddJob(job.WithId("Fork").WithArguments([framework]));
+#else
         AddJob(job.WithId("Upstream").WithArguments([new MsBuildArgument("/p:Upstream=true")]).AsBaseline());
         AddJob(job.WithId("Fork"));
+#endif
         HideColumns(Column.Arguments);
     }
 }

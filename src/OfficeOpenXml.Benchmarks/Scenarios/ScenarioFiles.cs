@@ -16,7 +16,7 @@ static class ScenarioFiles
     public static MemoryStream ToEditableStream(byte[] file)
     {
         var stream = new MemoryStream();
-        stream.Write(file);
+        stream.Write(file, 0, file.Length);
         stream.Position = 0;
         return stream;
     }
