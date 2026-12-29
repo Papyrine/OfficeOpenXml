@@ -36,6 +36,8 @@ public class SchemaCorrectionsTests
     const string sectionZoom = "psez:CT_SectionZoom/psez:sectionZm";
     const string slideZoom = "pslz:CT_SlideZoom/pslz:sldZm";
     const string summaryZoom = "psuz:CT_SummaryZoom/psuz:summaryZm";
+    const string drawingExtension = "a:CT_OfficeArtExtension/a:ext";
+    const string layoutShape = "a:CT_ShapeProperties/dgm1612:spPr";
 
     const string presentation = "http://schemas.openxmlformats.org/presentationml/2006/main";
     const string transition = "p:CT_SlideTransition/p:transition";
@@ -480,7 +482,7 @@ public class SchemaCorrectionsTests
     [Test]
     public async Task GraphicsHaveChartsModelsAndZooms()
     {
-        var type = Read(drawingMain, Graphic(graphicElements)).Types.Single();
+        var type = ReadDrawing(graphicElements).Types.Single(_ => _.Name.ToString() == graphicData);
 
         await Assert.That(type.AdditionalElements.Select(_ => _.ToString())).IsEquivalentTo(
             [
@@ -505,9 +507,29 @@ public class SchemaCorrectionsTests
     [Arguments($"""[ "{slideZoom}" ]""")]
     public async Task FailsWhenGraphicsWereCorrected(string elements)
     {
-        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(drawingMain, Graphic(elements)));
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => ReadDrawing(elements));
 
         await Assert.That(exception.Message).Contains(graphicData);
+    }
+
+    [Test]
+    public async Task ExtensionsOfDrawingsHaveShapesOfLayouts()
+    {
+        var type = ReadDrawing(graphicElements).Types.Single(_ => _.Name.ToString() == drawingExtension);
+
+        await Assert.That(type.KnownChildren.Select(_ => _.ToString())).IsEquivalentTo([layoutShape], CollectionOrdering.Matching);
+        await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo([$" {layoutShape}"], CollectionOrdering.Matching);
+        await Assert.That(Describe(type.Particle!)).IsEqualTo("Sequence 1..1 (Any 0..1 ())");
+    }
+
+    [Test]
+    public async Task FailsWhenExtensionsOfDrawingsWereCorrected()
+    {
+        const string corrected = $$"""{ "Kind": "Choice", "Items": [ { "Name": "{{layoutShape}}" }, { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }""";
+
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => ReadDrawing(graphicElements, corrected));
+
+        await Assert.That(exception.Message).Contains(drawingExtension);
     }
 
     [Test]
@@ -634,7 +656,7 @@ public class SchemaCorrectionsTests
     [Arguments(drawingMain, textAnchor, "t, ctr, b, just Office2007 Justified, dist Office2007 Distributed")]
     public async Task EnumsHaveTheirMissingValues(string targetNamespace, string name, string expected)
     {
-        var schema = targetNamespace == word ? ReadRunProperties() : Read(drawingMain, Graphic(graphicElements));
+        var schema = targetNamespace == word ? ReadRunProperties() : ReadDrawing(graphicElements);
         var facets = schema.Enums.Single(_ => _.Type.ToString() == name).Facets;
         var original = expected.Split([", "], StringSplitOptions.None).Count(_ => !_.Contains(' '));
         var values = facets.Select((facet, index) => index < original ? facet.Value : $"{facet.Value} {facet.Version} {facet.Name}");
@@ -910,6 +932,9 @@ public class SchemaCorrectionsTests
                 Type(workbookExtension, workbookExtensionParticle),
                 Type(extension, extensionParticle),
             ]);
+
+    static SchemaNamespace ReadDrawing(string elements, string particle = extensionParticle) =>
+        Read(drawingMain, Graphic(elements), Type(drawingExtension, particle));
 
     // The types with lengths and those around smart tags have to be there too
     static SchemaNamespace ReadRunProperties(string? changed = null, Func<string, string>? change = null) =>

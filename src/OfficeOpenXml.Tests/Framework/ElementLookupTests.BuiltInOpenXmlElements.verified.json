@@ -9189,7 +9189,12 @@
   },
   {
     "Element": "OfficeOpenXml.Drawing.Extension",
-    "Children": []
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/drawing/2016/12/diagram*spPr",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_ShapeProperties"
+      }
+    ]
   },
   {
     "Element": "OfficeOpenXml.Drawing.ExtensionList",

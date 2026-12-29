@@ -31,6 +31,28 @@ public class DrawingExtensionTests
             .IsEquivalentTo([typeof(Diagram12.TextListStyleType), typeof(NumberDiagramInfoList)]);
     }
 
+    /// <summary>
+    /// These are in the a:ext of any other list. The schema files have the element, but not that it can be there.
+    /// </summary>
+    [Test]
+    public async Task ReadsTheShapesOfALayoutThatExcelWrites()
+    {
+        using var stream = GetStream(TestFiles.SmartArtShapes);
+        using var document = SpreadsheetDocument.Open(stream, false);
+        var layout = GetLayouts(document).Single();
+
+        await Assert.That(layout.Descendants<OpenXmlUnknownElement>()).IsEmpty();
+
+        var properties = layout.Descendants<Diagram12.ShapeProperties>().ToList();
+
+        await Assert.That(properties.Count).IsEqualTo(3);
+        await Assert.That(properties.Select(_ => _.Parent)).All(_ => _ is A.Extension { Uri.Value: "{B698B0E9-8C71-41B9-8309-B3DCBF30829C}" });
+        await Assert.That(properties.Select(_ => _.Parent!.Parent!.Parent)).All(_ => _ is Shape);
+        await Assert.That(properties[0].GetFirstChild<A.GradientFill>()!.GradientStopList!.Elements<A.GradientStop>().Count()).IsEqualTo(2);
+        await Assert.That(Validate(layout)).IsEmpty();
+        await Assert.That(layout.CloneNode(true).OuterXml).IsEqualTo(layout.OuterXml);
+    }
+
     [Test]
     public async Task CloneIsTheSame()
     {

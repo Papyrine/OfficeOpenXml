@@ -120,6 +120,12 @@ public partial class TestAssets
         public const string SmartArtExtensions = "TestFiles.SmartArtExtensions.xlsx";
 
         /// <summary>
+        /// Saved by Excel 16.0 build 20625. It has a diagram with the layout Bullet Timeline, whose shapes have properties in
+        /// an extension.
+        /// </summary>
+        public const string SmartArtShapes = "TestFiles.SmartArtShapes.xlsx";
+
+        /// <summary>
         /// Saved by Word 16.0 build 20625. It has the smart tags of a document that was made by hand, as Word 2003 and 2007
         /// wrote them.
         /// </summary>

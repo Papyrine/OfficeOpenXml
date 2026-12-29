@@ -728,6 +728,12 @@ public partial class InverseGamma : OpenXmlLeafElement
 }
 
 /// <summary>The a:ext element.</summary>
+/// <remarks>
+/// <para>Child types:</para>
+/// <list type="bullet">
+///   <item><see cref="Office2019.Drawing.Diagram12.ShapeProperties" /> <c>&lt;dgm1612:spPr></c></item>
+/// </list>
+/// </remarks>
 public partial class Extension : OpenXmlCompositeElement
 {
     internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a, "ext"), new(Ns.a, "CT_OfficeArtExtension"));
@@ -746,6 +752,7 @@ public partial class Extension : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Diagram12.ShapeProperties.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Diagram12.ShapeProperties());
         builder.AddAttribute<StringValue>("uri", nameof(Uri), new StringValidator() { IsToken = (true) });
         builder.Particle = Particle.Sequence([
             Particle.Any(0, 1)]);

@@ -66,7 +66,11 @@ static class SchemaCorrections
             ]
         },
         {
-            drawingMain, [("a:CT_GraphicalObjectData/a:graphicData", AddKnownElementsToGraphics)]
+            drawingMain,
+            [
+                ("a:CT_GraphicalObjectData/a:graphicData", AddKnownElementsToGraphics),
+                ("a:CT_OfficeArtExtension/a:ext", AddShapesOfLayoutsToExtensions),
+            ]
         },
         {
             word,
@@ -433,14 +437,24 @@ static class SchemaCorrections
     /// missing for x:filterColumn and x:sortState, although the data has the elements that are in it (MS-XLSX 2.2.4.12). Excel
     /// writes a filter with values and dates like that.
     /// </remarks>
-    static void AddRichFiltersToExtensions(SchemaType type)
+    static void AddRichFiltersToExtensions(SchemaType type) =>
+        AddToExtensions(type, "xlrd2:CT_RichFilterColumn/xlrd2:filterColumn", "xlrd2:CT_RichSortCondition/xlrd2:richSortCondition");
+
+    /// <remarks>
+    /// The same for a:ext. The data has the type of the element, which is in the shapes of SmartArt layouts
+    /// (MS-ODRAWXML 2.32.1.2). 16 of the 176 layouts of Excel 16.0 have it.
+    /// </remarks>
+    static void AddShapesOfLayoutsToExtensions(SchemaType type) =>
+        AddToExtensions(type, "a:CT_ShapeProperties/dgm1612:spPr");
+
+    static void AddToExtensions(SchemaType type, params TypedQName[] elements)
     {
         if (type is not {Children: [], AdditionalElements: [], Particle.Items: [{Kind: ParticleType.Any}]})
         {
             throw NoLongerMatches(type.Name);
         }
 
-        AddKnownElements(type, "xlrd2:CT_RichFilterColumn/xlrd2:filterColumn", "xlrd2:CT_RichSortCondition/xlrd2:richSortCondition");
+        AddKnownElements(type, elements);
     }
 
     /// <remarks>
