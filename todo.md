@@ -26,7 +26,7 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 
 ## 1. Decisions
 
-- [ ] **Offer fixes to upstream.** Upstream still has the bugs that `docs/Differences.md` lists as fixed here. Drafts for four reports were written on 2026-12-29, each with a program that shows the bug with `DocumentFormat.OpenXml` 3.5.1: the lost text of comments (`780e4400`), the lost edits to list values (`9861f6f4`), the crash in `HexBinaryValue.Create` (`bbbcf72e`) and the lost content with `WriteElementAsync` (`387e4cd7`). Their repository had no issue or pull request for any of them. Nothing is posted, which is for the maintainer to decide. The other fixes weren't searched for.
+- [ ] **Offer more fixes to upstream.** Upstream still has the bugs that `docs/Differences.md` lists as fixed here. Four are reported, on 2026-12-29: the lost text of comments ([#2182](https://github.com/dotnet/Open-XML-SDK/issues/2182)), the lost edits to list values ([#2183](https://github.com/dotnet/Open-XML-SDK/issues/2183)), the lost content with `WriteElementAsync` ([#2184](https://github.com/dotnet/Open-XML-SDK/issues/2184)) and the crash in `HexBinaryValue.Create` ([#2185](https://github.com/dotnet/Open-XML-SDK/issues/2185)). Follow those first. Whether they already have an issue wasn't checked for all of the others.
 
 ## 2. Bug fixes
 
