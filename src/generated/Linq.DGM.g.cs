@@ -38,7 +38,6 @@ public static partial class DGM
     public static readonly XName dir = dgm + "dir";
     public static readonly XName effectClrLst = dgm + "effectClrLst";
     public static readonly XName @else = dgm + "else";
-    public static readonly XName ext = dgm + "ext";
     public static readonly XName extLst = dgm + "extLst";
     public static readonly XName fillClrLst = dgm + "fillClrLst";
     public static readonly XName forEach = dgm + "forEach";

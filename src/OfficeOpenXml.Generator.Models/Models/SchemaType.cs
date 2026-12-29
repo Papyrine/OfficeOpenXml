@@ -5,7 +5,7 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class SchemaType
 {
-    public required TypedQName Name { get; init; }
+    public required TypedQName Name { get; set; }
 
     public required string Summary { get; init; }
 

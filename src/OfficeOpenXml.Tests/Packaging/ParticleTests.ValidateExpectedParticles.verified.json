@@ -14998,7 +14998,7 @@
        "MaxOccurs": 0,
        "MinOccurs": 0,
        "Type": {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/diagram:ext",
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:ext",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/diagram:CT_DiagramDefinitionExtension"
        }
       }
@@ -75073,7 +75073,7 @@
        "MaxOccurs": 0,
        "MinOccurs": 0,
        "Type": {
-        "Name": "http://schemas.microsoft.com/office/drawing/2017/model3d:ext",
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:ext",
         "Type": "http://schemas.microsoft.com/office/drawing/2017/model3d:CT_Model3DExtension"
        }
       }
@@ -92422,6 +92422,27 @@
        "Type": {
         "Name": "http://schemas.openxmlformats.org/spreadsheetml/2006/main:ext",
         "Type": "http://schemas.openxmlformats.org/spreadsheetml/2006/main:CT_pivotTableDefinitionExtension"
+       }
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Spreadsheet.ProtectedRange",
+  "Value": [
+   {
+    "Key": "Office2007, Office2010, Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "MaxOccurs": 0,
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/spreadsheetml/2006/main:securityDescriptor",
+        "Type": "http://www.w3.org/2001/XMLSchema:string"
        }
       }
      ],

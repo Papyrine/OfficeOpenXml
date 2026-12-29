@@ -46,6 +46,10 @@ public record OpenXmlGeneratorDataSource
         {
             SchemaCorrections.Apply(schema);
         }
+        else if (result is StronglyTypedElement[] classes)
+        {
+            result = (T) (object) SchemaCorrections.Apply(classes);
+        }
 
         return result;
     }

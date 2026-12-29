@@ -17,6 +17,17 @@ public class SchemaCorrectionsTests
     const string run = "m:CT_R/m:r";
     const string control = "m:CT_CtrlPr/m:ctrlPr";
 
+    const string protectedRange = "x:CT_ProtectedRange/x:protectedRange";
+    const string securityDescriptor = "xsd:string/x:securityDescriptor";
+
+    const string diagram = "http://schemas.openxmlformats.org/drawingml/2006/diagram";
+    const string diagramExtension = "dgm:CT_DiagramDefinitionExtension/dgm:ext";
+    const string diagramList = "dgm:CT_DiagramDefinitionExtensionList/dgm:extLst";
+
+    const string model = "http://schemas.microsoft.com/office/drawing/2017/model3d";
+    const string modelExtension = "am3d:CT_Model3DExtension/am3d:ext";
+    const string modelList = "am3d:CT_Model3DExtensionList/am3d:extLst";
+
     // As they are in the schema files, with fewer of the elements of Word
     const string runParticle =
         """
@@ -46,6 +57,9 @@ public class SchemaCorrectionsTests
 
     // As it is in the schema files
     const string leaf = $$"""{ "Name": "{{math}}", "Summary": "", "BaseClass": "OpenXmlLeafElement", "IsLeafElement": true }""";
+
+    // As it is in the schema files, without its attributes
+    const string protectedRangeLeaf = $$"""{ "Name": "{{protectedRange}}", "Summary": "", "BaseClass": "OpenXmlLeafElement", "IsLeafElement": true }""";
 
     // As it is in the schema files
     const string choice =
@@ -82,7 +96,7 @@ public class SchemaCorrectionsTests
     [Test]
     public async Task FiltersCanHaveValuesAndThenDates()
     {
-        var type = Read(spreadsheet, Type(filters, choice)).Types.Single();
+        var type = ReadSpreadsheet(Type(filters, choice)).Types[0];
 
         await Assert.That(Describe(type.Particle!)).IsEqualTo(
             "Sequence 1..1 (Choice 0..1 (x14:filter 0..0 Office2010, x:filter 0..0 Office2007), x:dateGroupItem 0..0 Office2007)");
@@ -102,7 +116,7 @@ public class SchemaCorrectionsTests
     [Test]
     public async Task CorrectedFiltersAreTheSameAsCorrectedData()
     {
-        var corrected = Read(spreadsheet, Type(filters, choice)).Types.Single();
+        var corrected = ReadSpreadsheet(Type(filters, choice)).Types[0];
         var data = Read("http://sample.org/main", Type(filters, sequence)).Types.Single();
 
         await Assert.That(Describe(corrected.Particle!)).IsEqualTo(Describe(data.Particle!));
@@ -120,7 +134,7 @@ public class SchemaCorrectionsTests
     [Test]
     public async Task OtherTypesAreLeftAlone()
     {
-        var types = Read(spreadsheet, Type(filters, choice), Type("x:CT_Other/x:other", choice)).Types;
+        var types = ReadSpreadsheet(Type(filters, choice), Type("x:CT_Other/x:other", choice)).Types;
 
         await Assert.That(Describe(types[0].Particle!)).StartsWith("Sequence");
         await Assert.That(Describe(types[1].Particle!)).StartsWith("Choice");
@@ -132,7 +146,7 @@ public class SchemaCorrectionsTests
     [Test]
     public async Task FailsWhenTheDataWasCorrected()
     {
-        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(spreadsheet, Type(filters, sequence)));
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => ReadSpreadsheet(Type(filters, sequence)));
 
         await Assert.That(exception.Message).Contains(filters);
         await Assert.That(exception.Message).Contains(nameof(SchemaCorrections));
@@ -141,7 +155,7 @@ public class SchemaCorrectionsTests
     [Test]
     public async Task FailsWhenTheTypeIsGone()
     {
-        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(spreadsheet, Type("x:CT_Other/x:other", choice)));
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => ReadSpreadsheet(Type("x:CT_Other/x:other", choice)));
 
         await Assert.That(exception.Message).Contains(filters);
     }
@@ -149,7 +163,7 @@ public class SchemaCorrectionsTests
     [Test]
     public async Task FailsWhenTheTypeHasNoParticle()
     {
-        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(spreadsheet, $$"""{ "Name": "{{filters}}", "Summary": "", "BaseClass": "" }"""));
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => ReadSpreadsheet($$"""{ "Name": "{{filters}}", "Summary": "", "BaseClass": "" }"""));
 
         await Assert.That(exception.Message).Contains(filters);
     }
@@ -239,8 +253,119 @@ public class SchemaCorrectionsTests
         await Assert.That(exception.Message).Contains(name);
     }
 
+    [Test]
+    public async Task ProtectedRangesHaveDescriptors()
+    {
+        var types = Read(spreadsheet, Type(filters, choice), protectedRangeLeaf).Types;
+
+        await Assert.That(types.Select(_ => _.Name.ToString()))
+            .IsEquivalentTo([filters, protectedRange, securityDescriptor], CollectionOrdering.Matching);
+
+        var range = types[1];
+        await Assert.That(Describe(range.Particle!)).IsEqualTo("Sequence 1..1 (x:securityDescriptor 0..0 Office2007)");
+        await Assert.That(range.IsLeafElement).IsFalse();
+        await Assert.That(range.BaseClass).IsEqualTo("OpenXmlCompositeElement");
+
+        // Without a property, because there can be many, and the attribute has one with that name
+        await Assert.That(range.Children.Select(_ => $"{_.PropertyName} {_.Name}"))
+            .IsEquivalentTo([$" {securityDescriptor}"], CollectionOrdering.Matching);
+
+        await Assert.That(types[2].BaseClass).IsEqualTo("OpenXmlLeafTextElement");
+        await Assert.That(types[2].IsLeafText).IsTrue();
+    }
+
+    [Test]
+    public async Task FailsWhenProtectedRangesWereCorrected()
+    {
+        const string descriptors = $$"""{ "Kind": "Sequence", "Items": [ { "Name": "{{securityDescriptor}}", "Occurs": [ {} ] } ] }""";
+
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(spreadsheet, Type(filters, choice), Type(protectedRange, descriptors)));
+
+        await Assert.That(exception.Message).Contains(protectedRange);
+    }
+
+    /// <summary>
+    /// The type and its list are renamed together. How often it occurs and its version stay as they are.
+    /// </summary>
+    [Test]
+    [Arguments(diagram, diagramExtension, diagramList, "Office2007")]
+    [Arguments(model, modelExtension, modelList, "Office2019")]
+    public async Task ExtensionsAreInTheDrawingNamespace(string targetNamespace, string extension, string list, string version)
+    {
+        var types = Read(targetNamespace, Type(extension, choice), ListOf(list, extension, version)).Types;
+        var expected = $"{extension.Split('/')[0]}/a:ext";
+
+        await Assert.That(types.Select(_ => _.Name.ToString())).IsEquivalentTo([expected, list], CollectionOrdering.Matching);
+        await Assert.That(types[1].Children.Single().Name.ToString()).IsEqualTo(expected);
+        await Assert.That(types[1].Particle!.Items.Single().Name!.ToString()).IsEqualTo(expected);
+        await Assert.That(Describe(types[1].Particle!)).IsEqualTo($"Sequence 1..1 (a:ext 0..0 {version})");
+    }
+
+    [Test]
+    [Arguments(diagram, diagramExtension, diagramList)]
+    [Arguments(model, modelExtension, modelList)]
+    public async Task FailsWhenExtensionsWereCorrected(string targetNamespace, string extension, string list)
+    {
+        var corrected = $"{extension.Split('/')[0]}/a:ext";
+
+        var ofExtension = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(targetNamespace, Type(corrected, choice), ListOf(list, corrected)));
+        await Assert.That(ofExtension.Message).Contains(extension);
+
+        var ofList = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(targetNamespace, Type(extension, choice), ListOf(list, corrected)));
+        await Assert.That(ofList.Message).Contains(list);
+    }
+
+    /// <summary>
+    /// The classes of the types that are renamed keep their names, and the type that is added gets one.
+    /// </summary>
+    [Test]
+    public async Task CorrectedTypesHaveClasses()
+    {
+        await Assert.That(ReadClasses((protectedRange, "ProtectedRange"), (filters, "Filters"))).IsEquivalentTo(
+            [
+                $"{protectedRange} ProtectedRange",
+                $"{filters} Filters",
+                $"{securityDescriptor} SecurityDescriptor",
+            ],
+            CollectionOrdering.Matching);
+
+        await Assert.That(ReadClasses((diagramExtension, "First"), (modelExtension, "Second"), (diagramList, "Third"))).IsEquivalentTo(
+            [
+                "dgm:CT_DiagramDefinitionExtension/a:ext First",
+                "am3d:CT_Model3DExtension/a:ext Second",
+                $"{diagramList} Third",
+            ],
+            CollectionOrdering.Matching);
+    }
+
     static string Type(string name, string particle) =>
         $$"""{ "Name": "{{name}}", "Summary": "", "BaseClass": "", "Particle": {{particle}} }""";
+
+    static string ListOf(string name, string item, string version = "Office2007") =>
+        $$"""
+          {
+            "Name": "{{name}}",
+            "Summary": "",
+            "BaseClass": "",
+            "Children": [ { "Name": "{{item}}" } ],
+            "Particle": { "Kind": "Sequence", "Items": [ { "Name": "{{item}}", "Occurs": [ {} ], "InitialVersion": "{{version}}" } ] }
+          }
+          """;
+
+    static IEnumerable<string> ReadClasses(params (string Name, string ClassName)[] classes)
+    {
+        var json = $"[ {string.Join(", ", classes.Select(_ => $$"""{ "Name": "{{_.Name}}", "ClassName": "{{_.ClassName}}" }"""))} ]";
+
+        return OpenXmlGeneratorDataSource.Deserialize<StronglyTypedElement[]>(json.ToCharArray())!
+            .Select(_ => $"{_.Name} {_.ClassName}");
+    }
+
+    // The type that is corrected after the filters has to be there too
+    static SchemaNamespace ReadSpreadsheet(params string[] types) =>
+        Read(spreadsheet, [.. types, protectedRangeLeaf]);
 
     static SchemaNamespace Read(string targetNamespace, params string[] types)
     {

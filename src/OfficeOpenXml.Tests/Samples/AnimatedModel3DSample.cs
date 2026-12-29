@@ -229,12 +229,12 @@ public static class AnimatedModel3DSample
                                         RVer = "16.0.8326"
                                     },
                                     new OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtensionList(
-                                        new OfficeOpenXml.Drawing.Extension(
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtension(
                                             embeddedAnimation)
                                         {
                                             Uri = "{9A65AA19-BECB-4387-8358-8AD5134E1D82}"
                                         },
-                                        new OfficeOpenXml.Drawing.Extension(
+                                        new OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtension(
                                             model3dPosterFrame)
                                         {
                                             Uri = "{E9DE012E-A134-456F-84FE-255F9AAD75C6}"

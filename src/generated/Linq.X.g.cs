@@ -307,6 +307,7 @@ public static partial class X
     public static readonly XName scenarios = x + "scenarios";
     public static readonly XName Schema = x + "Schema";
     public static readonly XName scheme = x + "scheme";
+    public static readonly XName securityDescriptor = x + "securityDescriptor";
     public static readonly XName selection = x + "selection";
     public static readonly XName serverFormat = x + "serverFormat";
     public static readonly XName serverFormats = x + "serverFormats";

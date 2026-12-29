@@ -44,12 +44,12 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 `data/` has to stay the same as upstream's, so these can't be ported as edits to it. Add each to `SchemaCorrections` in `src/OfficeOpenXml.Generator.Models`, as the one for the filters of Excel:
 
 - A correction first checks that the data is still wrong in the way it expects, and throws when it isn't. That fails the build, so it is noticed when upstream fixes the data.
-- It only changes the schema files. [#1860] also needs a class name from `data/typed`, which `SchemaCorrections` can't give yet.
+- It can also rename a type, or add one and give it a class, as for the `x:securityDescriptor` of a protected range. The names of the classes are in `data/typed`.
 - After changing the generator, build and commit `src/generated/` and the `*.verified.json` files.
 - Check with the Office application what it reads and writes, where there is one to check with. For the filters, Microsoft's notes on the standard say that Excel wants values or dates, but Excel 16.0 reads and writes both in one list.
 
 - [ ] **Remove obsolete chart properties ([#1906]).** `pictureOptions` and `bubble3D` were removed from five chart series types in Office 2013. Also remove their entries from `DataModelWriterExtensions`. Breaking after 1.0.0.
-- [ ] **IDs of PowerPoint table rows and columns ([#1860]).** `a16:rowId` and `a16:colId` load as `OpenXmlUnknownElement`. Lowest priority, because nothing is lost. It also changes `data/typed`, so that needs correcting too.
+- [ ] **IDs of PowerPoint table rows and columns ([#1860]).** `a16:rowId` and `a16:colId` load as `OpenXmlUnknownElement`. Lowest priority, because nothing is lost. It also changes `data/typed`, which `SchemaCorrections` can do too.
 - [ ] **A rule for bottom cell margins never runs.** Lowest priority. Seven rules are generated with the `@` still in the name, such as `new AttributeCannotOmitConstraint(builder.CreateQName("@w:type"))`, so they don't find the attribute and report nothing. They come from the five tests in `data/schematrons.json` that are only an attribute name.
   - Only `BottomMargin` is affected: a missing `w:type` or `w:w` isn't reported (only checked on net10.0). `BottomBorder` gets the same two rules, but doesn't have those attributes. The three for hyperlinks have the wrong name as well, `@a:id` and not `@r:id`, but a missing `r:id` is already reported by another rule.
   - The other margins don't have such a rule, so it may be better to leave them out in `SchematronCorrections` than to fix them. A fix makes some documents fail that pass today.
@@ -87,7 +87,10 @@ How to measure, for the next change:
 
 ## 5. Investigations
 
-- [ ] **Other elements that are missing children.** Upstream [suspected](https://github.com/dotnet/Open-XML-SDK/issues/1033) that `a14:m`, which is fixed here, isn't the only one. The test documents can't answer that: 884 of the 888 open, and none of them reports `Sch_InvalidChildinLeafElement` when validated for Microsoft 365 (2026-12-25). Compare the elements without children in `data/schemas` with the schemas that Microsoft publishes instead. Read the text next to each schema too: the schema of `a14:m` only has one of the three children that the text allows and PowerPoint writes.
+- [ ] **Elements in Microsoft's schemas that have no class.** Found on 2026-12-29 by comparing `data/schemas` with ISO 29500 and Microsoft's specifications. That was done to answer upstream's [question](https://github.com/dotnet/Open-XML-SDK/issues/1033) whether `a14:m` is the only element that is missing its children. `x:protectedRange` was the only other one, and both are fixed. About 200 elements have no published type to compare with. Those below have no class, so they load as `OpenXmlUnknownElement`, which keeps them. Check each with Office first:
+  - 18 top-level elements, such as PowerPoint's Morph transition (`p159:morph`) and Zoom (`sectionZm`, `sldZm`, `summaryZm`), and Python in Excel (`python`). Only Morph was tried, and validation reports it.
+  - `dgm1612:spPr` in the `a:ext` of a SmartArt shape. 16 of the 176 layouts in Excel 16.0 have it. Validation accepts it, because any element can be in that extension.
+  - `cx:dashboard` in `cx:chartSpace`, which wasn't tried, and `x15:timelinePivotFilter`, which Excel didn't write for a pivot table with a timeline.
 - [ ] **Values of strict documents that can't be read.** Reading every attribute of every test document on 2026-12-25 found 14 that have text but where `HasValue` is false. The snapshot of `EveryDocumentTests` lists them. All are in two strict documents, which Word 2013 and PowerPoint 2010 saved. Each needs a decision like the one for `50%`:
   - Lengths with a unit, where the type is a whole number. `Strict01.docx` has them in 11 attributes: `w:defaultTabStop/@w:val` (`36pt`), all seven of `w:pgMar` (`72pt`), `w:pgSz/@w:w` and `@w:h` (`612pt`), `w:tab/@w:pos` (`467.50pt`) and `w:tblInd/@w:w` (`0pt`). They could be read as twips, as `50%` is read as 1000ths of a percent. The types are `Int32Value`, `UInt32Value` and `Int16Value`.
   - `w:lvlJc/@w:val` with `start` and `end`, 36 times in `Strict01.docx`. `LevelJustificationValues` only has `left`, `center` and `right`. `JustificationValues` has all five.
@@ -96,8 +99,8 @@ How to measure, for the next change:
 - [ ] **Elements that Office writes but that load as `OpenXmlUnknownElement`.** The same scan found 37 kinds, which the snapshot of `EveryDocumentTests` lists with their documents. Most are in documents that are invalid on purpose, or that a beta version of Office saved. These eight look like gaps. For the first five there is a class, but the parent doesn't list it as a child. [#1860] in section 3 is the same kind of gap.
   - `cx:chart` in `a:graphicData`: the kinds of chart that Office 2016 added. In 11 documents, such as `Of16-01.docx`. `c:chart` is listed.
   - `am3d:model3d` in `a:graphicData`: 3D models, in `3dtestdash.pptx` and `3dtestdot.pptx`.
-  - `xr:revisionPtr` in `x:workbook`: in 3 documents, such as `MixedFilters.xlsx`, which Excel 16.0 saved.
-  - `xcalcf:calcFeatures` in the `x:ext` of a workbook: in `missingcalcchainpart.xlsx`.
+  - `xr:revisionPtr` in `x:workbook`: in 5 documents, such as `MixedFilters.xlsx`, which Excel 16.0 saved.
+  - `xcalcf:calcFeatures` in the `x:ext` of a workbook: in 3 documents, such as `missingcalcchainpart.xlsx`.
   - `w14:ligatures` in the `w:rPr` of `w:rPrDefault`: in `HelloWorld.docx`, which Word 16.0 saved. The `w:rPr` of a run lists it.
   - `wp:wsp` in `a:graphicData`: Word 2013 saves the shapes of a strict document in the namespace of `wp`, and those of other documents as `wps:wsp`. 13 in `Strict01.docx`.
   - `xlrd2:filterColumn` in the `x:ext` of `x:filterColumn`: Excel 16.0 writes it when a column is filtered by a value and a year through its object model. No test document has it.

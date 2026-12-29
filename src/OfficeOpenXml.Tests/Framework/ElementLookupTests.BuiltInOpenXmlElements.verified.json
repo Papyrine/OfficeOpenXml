@@ -7837,7 +7837,7 @@
     "Element": "OfficeOpenXml.Drawing.Diagrams.DiagramDefinitionExtensionList",
     "Children": [
       {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/diagram*ext",
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*ext",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/diagram*CT_DiagramDefinitionExtension"
       }
     ]
@@ -37012,7 +37012,7 @@
     "Element": "OfficeOpenXml.Office2019.Drawing.Model3D.Model3DExtensionList",
     "Children": [
       {
-        "Name": "http://schemas.microsoft.com/office/drawing/2017/model3d*ext",
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*ext",
         "Type": "http://schemas.microsoft.com/office/drawing/2017/model3d*CT_Model3DExtension"
       }
     ]
@@ -45571,7 +45571,12 @@
   },
   {
     "Element": "OfficeOpenXml.Spreadsheet.ProtectedRange",
-    "Children": []
+    "Children": [
+      {
+        "Name": "http://schemas.openxmlformats.org/spreadsheetml/2006/main*securityDescriptor",
+        "Type": "http://www.w3.org/2001/XMLSchema*string"
+      }
+    ]
   },
   {
     "Element": "OfficeOpenXml.Spreadsheet.ProtectedRanges",
@@ -46069,6 +46074,10 @@
   },
   {
     "Element": "OfficeOpenXml.Spreadsheet.Schema",
+    "Children": []
+  },
+  {
+    "Element": "OfficeOpenXml.Spreadsheet.SecurityDescriptor",
     "Children": []
   },
   {

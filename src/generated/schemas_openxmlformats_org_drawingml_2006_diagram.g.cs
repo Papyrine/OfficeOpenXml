@@ -3662,7 +3662,7 @@ public partial class PtExtensionList : OpenXmlCompositeElement
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PtExtensionList>(deep);
 }
 
-/// <summary>The dgm:ext element.</summary>
+/// <summary>The a:ext element.</summary>
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
@@ -3672,7 +3672,7 @@ public partial class PtExtensionList : OpenXmlCompositeElement
 /// </remarks>
 public partial class DiagramDefinitionExtension : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.dgm, "ext"), new(Ns.dgm, "CT_DiagramDefinitionExtension"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a, "ext"), new(Ns.dgm, "CT_DiagramDefinitionExtension"));
 
     public DiagramDefinitionExtension() { }
 
@@ -3833,7 +3833,7 @@ public abstract partial class SampleDataType : OpenXmlCompositeElement
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="DiagramDefinitionExtension" /> <c>&lt;dgm:ext></c></item>
+///   <item><see cref="DiagramDefinitionExtension" /> <c>&lt;a:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class DiagramDefinitionExtensionList : OpenXmlCompositeElement

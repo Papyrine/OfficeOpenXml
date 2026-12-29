@@ -5,7 +5,7 @@ namespace OfficeOpenXml.Generator.Models;
 
 public class StronglyTypedElement
 {
-    public required TypedQName Name { get; init; }
+    public required TypedQName Name { get; set; }
 
     public required string ClassName { get; init; }
 

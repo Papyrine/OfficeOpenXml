@@ -57,6 +57,8 @@ These are all still in upstream:
 - ISO Strict has other names and values for some attributes, which are translated when they are read. In text, as in `new Indentation(xml)`, `OuterXml` and `InnerXml`, and with `OpenXmlReader`, attributes were translated even if they weren't strict. So `<w:ind w:left="10"/>` set `Start` and not `Left`, and was written as `w:start="10"`. A `w:jc` with the value `start` became `left`. They are now only translated when their namespace is a strict one. An attribute without a namespace can't tell, so it is still translated. The fix is in `XmlConvertingReader`. Commit: [`9a8ae06b`](https://github.com/Papyrine/OfficeOpenXml/commit/9a8ae06b77244f13928d387c8fea1059ae3479dc).
 - A part that was added with a relationship ID that was already in use was lost without an error. A link, an external relationship or media can have the ID as well as a part. `AddNewPart` only looked at other parts, and `AddImagePart`, `AddPart`, `CreateRelationshipToPart` and `AddExtendedPart` at nothing. The part was there until the document was closed, and was gone when it was opened again. When another part had the ID, that one couldn't be found by it until then. Changing the ID of a part with `ChangeIdOfPart` to that of a link lost the part too. All of them now throw an `ArgumentException`, and add nothing to the document. The fix is in `OpenXmlPartContainer`. Commit: [`4a5351ce`](https://github.com/Papyrine/OfficeOpenXml/commit/4a5351ce9563faa6f92f6c86d78bc34823cb3e44).
 - Equations in PowerPoint couldn't be read. The schema files have no children for their element, `a14:m`, so `ChildElements` was empty and `InnerText` left the equation out. `CloneNode` lost it, also when a whole slide was cloned. Validating for Office 2010 reported `Sch_InvalidChildinLeafElement` for each one. Opening and saving a document kept them. `TextMath` now has one child: `m:oMath` or `m:oMathPara` in a paragraph, or `m:mathPr` in the properties of a presentation. PowerPoint writes all three, and [Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/853b19c7-68a9-4f9a-a2ae-5e6cb0d02e62) allows them. For the format of the text, in `m:r` and `m:ctrlPr`, the schema files only have the `w:rPr` that Word writes. The `a:rPr` that PowerPoint writes is now allowed there as well. Upstream's pull request [#1941](https://github.com/dotnet/Open-XML-SDK/pull/1941), which isn't merged there, only adds `m:oMath`. The types are corrected in the generator, in `SchemaCorrections`. Commit: [`5fee8591`](https://github.com/Papyrine/OfficeOpenXml/commit/5fee85915fd1a58f4ef5ec5cfedcf2d7fb130077).
+- Who can edit a protected range in Excel was missing for strict workbooks. Excel writes this security descriptor as an element of `x:protectedRange` there, and as an attribute in any other workbook. The schema files only have the attribute. So `SecurityDescriptor` was null, `CloneNode` lost the element, also when a whole worksheet was cloned, and validating reported `Sch_InvalidChildinLeafElement`. Opening and saving a workbook kept it. `ProtectedRange` can now have elements of the new class `SecurityDescriptor`. Its property with that name is still the attribute, so look at both to find out who can edit a range. Excel 16.0 also reads the element in a workbook that isn't strict. If there are several, it uses the first ([Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/91bb957f-bae6-45d7-a45f-8dcbf898ad70)). The type is corrected in the generator, in `SchemaCorrections`.
+- Validating a document with SmartArt could report `Sch_InvalidElementContentExpectingComplex` for the extensions of its layout, `dgm:extLst`. Their element is `a:ext` in the standard and in what Office writes, but `dgm:ext` in the schema files. 23 of the 176 layouts in Excel 16.0 have one. What was in it was read as `OpenXmlUnknownElement`, and `DiagramDefinitionExtension` was written as `dgm:ext`. The extension of a 3D model, `Model3DExtension`, had the same mistake with `am3d:ext`. It is also `a:ext` now, which was only checked with [Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/6c414e62-4825-4100-9ca1-88fefc5fb699) and not with a document. Both classes are in the same namespace as before. The types are corrected in the generator, in `SchemaCorrections`.
 
 Because of these, a document can get validation errors here that upstream doesn't report, and the other way around.
 
@@ -184,11 +186,16 @@ The overloads of `Color.TryParse`, `Color.TryParseArgb` and `XmlChars.Strip` tha
 
 `TextMath`, the element of an equation in PowerPoint, has the properties `OfficeMath`, `MathParagraph` and `MathProperties`. It is an `OpenXmlCompositeElement`, where upstream's is an `OpenXmlLeafElement`. The `Run` of an equation has `DrawingRunProperties`. [Bug fixes](#bug-fixes) has the reason.
 
+`SecurityDescriptor` in `OfficeOpenXml.Spreadsheet` is the element of a protected range in Excel. So `ProtectedRange` is an `OpenXmlCompositeElement` too, where upstream's is an `OpenXmlLeafElement`. `OfficeOpenXml.Linq.X` has its name, `securityDescriptor`.
+
 The package also has an MSBuild file, `OfficeOpenXml.props`. It does nothing unless a project sets `OfficeOpenXmlAliases`, which adds [aliases for the types in `OfficeOpenXml.Word`](Word.md#name-collisions).
 
 ## Removed APIs
 
-One, on the frameworks that are still supported: the constructor of `ValidationErrorInfo` is now internal. Its properties can only be set by the library, so an instance made elsewhere was always empty, and its `Id` was null although its type says it can't be.
+Two, on the frameworks that are still supported:
+
+- The constructor of `ValidationErrorInfo` is now internal. Its properties can only be set by the library, so an instance made elsewhere was always empty, and its `Id` was null although its type says it can't be.
+- `OfficeOpenXml.Linq.DGM` doesn't have `ext`, because SmartArt doesn't have that element. Use `A.ext`.
 
 Apart from that, the namespaces and the added APIs, the net10.0 assembly has the same public API as upstream's four net10.0 assemblies together. The net11.0 assembly is built from the same code as the net10.0 one. The net472 assembly has the same as upstream's four net46 assemblies, which are the ones net472 apps get from upstream.
 
@@ -226,9 +233,9 @@ Release build sizes in KB, built with the same settings and without debugging sy
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 7,721 KB on net472 and 7,776 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 7,722 KB on net472 and 7,776 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,694 KB on net472 and 7,614 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,694 KB on net472 and 7,615 KB on net10.0.
 
 The code that sets up the attributes of the elements is also smaller. It gives the name of each property, where upstream's gives an expression such as `_ => _.Id`, which is compiled to code that creates several objects. There are 8,510 of them.
 

@@ -1,4 +1,4 @@
-﻿905 documents, of which 901 open
+﻿907 documents, of which 903 open
 
 # Documents and parts that throw: 7
 
@@ -254,14 +254,18 @@ OfficeOpenXml.Wordprocessing.TableIndentation.Width (Int32Value)
     Generated.Pivot.xlsx
 
 <xcalcf:calcFeatures> of http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures in <x:ext> OfficeOpenXml.Spreadsheet.WorkbookExtension
-  1 in 1 document:
+  3 in 3 documents:
+    TestFiles.SmartArtExtensions.xlsx
+    TestFiles.StrictProtectedRange.xlsx
     TestFiles.missingcalcchainpart.xlsx
 
 <xr:revisionPtr> of http://schemas.microsoft.com/office/spreadsheetml/2014/revision in <x:workbook> OfficeOpenXml.Spreadsheet.Workbook
-  3 in 3 documents:
+  5 in 5 documents:
     TestFiles.MixedFilters.xlsx
+    TestFiles.SmartArtExtensions.xlsx
+    TestFiles.StrictProtectedRange.xlsx
     TestFiles.malformed_uri_long.xlsx
-    TestFiles.missingcalcchainpart.xlsx
+    and 1 more
 
 <xsd:schema> of http://www.w3.org/2001/XMLSchema in <x:Schema> OfficeOpenXml.Spreadsheet.Schema
   2 in 1 document:

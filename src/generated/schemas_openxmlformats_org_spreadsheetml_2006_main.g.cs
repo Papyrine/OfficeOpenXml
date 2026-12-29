@@ -33,6 +33,7 @@ file static class Ns
 {
     public const string x = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
     public const string xdr = "http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing";
+    public const string xsd = "http://www.w3.org/2001/XMLSchema";
 }
 
 /// <summary>The x:ext element.</summary>
@@ -10337,9 +10338,23 @@ public partial class Scenario : OpenXmlCompositeElement
 }
 
 /// <summary>The x:protectedRange element.</summary>
-public partial class ProtectedRange : OpenXmlLeafElement
+/// <remarks>
+/// <para>Child types:</para>
+/// <list type="bullet">
+///   <item><see cref="Spreadsheet.SecurityDescriptor" /> <c>&lt;x:securityDescriptor></c></item>
+/// </list>
+/// </remarks>
+public partial class ProtectedRange : OpenXmlCompositeElement
 {
     internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.x, "protectedRange"), new(Ns.x, "CT_ProtectedRange"));
+
+    public ProtectedRange() { }
+
+    public ProtectedRange(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
+
+    public ProtectedRange(params OpenXmlElement[] childElements) : base(childElements) { }
+
+    public ProtectedRange(string outerXml) : base(outerXml) { }
 
     public HexBinaryValue? Password { get => GetAttribute<HexBinaryValue>(); set => SetAttribute(value); }
 
@@ -10362,6 +10377,7 @@ public partial class ProtectedRange : OpenXmlLeafElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.Spreadsheet.SecurityDescriptor.ElementType, static () => new OfficeOpenXml.Spreadsheet.SecurityDescriptor());
         builder.AddAttribute<HexBinaryValue>("password", nameof(Password), new StringValidator() { Length = (2L) });
         builder.AddAttribute<StringValue>("algorithmName", nameof(AlgorithmName));
         builder.AddAttribute<Base64BinaryValue>("hashValue", nameof(HashValue));
@@ -10370,6 +10386,8 @@ public partial class ProtectedRange : OpenXmlLeafElement
         builder.AddAttribute<ListValue<StringValue>>("sqref", nameof(SequenceOfReferences), RequiredValidator.Instance);
         builder.AddAttribute<StringValue>("name", nameof(Name), RequiredValidator.Instance);
         builder.AddAttribute<StringValue>("securityDescriptor", nameof(SecurityDescriptor));
+        builder.Particle = Particle.Sequence([
+            Particle.Element(OfficeOpenXml.Spreadsheet.SecurityDescriptor.ElementType, 0, 0)]);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:name"), true, builder.CreateQName("x:protectedRanges")));
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:name"), 1, 255) { Application = ApplicationType.Word });
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:sqref"), 1, true, double.PositiveInfinity, true));
@@ -21237,6 +21255,29 @@ public partial class WorkbookExtension : OpenXmlCompositeElement
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WorkbookExtension>(deep);
+}
+
+/// <summary>The x:securityDescriptor element.</summary>
+public partial class SecurityDescriptor : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.x, "securityDescriptor"), new(Ns.xsd, "string"));
+
+    public SecurityDescriptor() { }
+
+    public SecurityDescriptor(string text) : base(text) { }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SecurityDescriptor>(deep);
 }
 
 public readonly record struct FilterOperatorValues : IEnumValue, IEnumValueFactory<FilterOperatorValues>

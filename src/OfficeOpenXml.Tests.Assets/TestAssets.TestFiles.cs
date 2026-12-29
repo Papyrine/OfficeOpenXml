@@ -97,11 +97,22 @@ public partial class TestAssets
 
         public const string SimpleSdt = "TestFiles.simpleSdt.docx";
 
+        /// <summary>
+        /// Saved by Excel 16.0 build 20625. It has two diagrams, whose layouts have an extension: Icon Circle Label List has
+        /// the style of a list in it, and Numbered Title List the format of its numbers.
+        /// </summary>
+        public const string SmartArtExtensions = "TestFiles.SmartArtExtensions.xlsx";
+
         public const string Svg = "TestFiles.svg.docx";
 
         public const string Spreadsheet = "TestFiles.Spreadsheet.xlsx";
 
         public const string Strict01 = "TestFiles.Strict01.docx";
+
+        /// <summary>
+        /// Saved by Excel 16.0 build 20625 as a strict workbook. It has a protected range that everyone but guests can edit.
+        /// </summary>
+        public const string StrictProtectedRange = "TestFiles.StrictProtectedRange.xlsx";
 
         public const string Vmldrawingroot = "TestFiles.vmldrawingroot.xlsx";
 

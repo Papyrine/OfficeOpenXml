@@ -38,22 +38,22 @@ public class OpenXmlGeneratorServices
         prefixToApi = context.TypedNamespaces.ToDictionary(_ => _.Prefix, _ => _.Namespace);
         namespacesByPrefix = context.KnownNamespaces.ToDictionary(_ => _.Prefix);
         namespacesByUri = context.KnownNamespaces.ToDictionary(_ => _.Uri);
-        classNames = context.TypedClasses.ToDictionary(_ => _.Name, _ => (_.ClassName, GetFullName(_)));
         schematrons = context.Schematrons.ToLookup(_ => _.Context);
 
         targetNamespaces = context.Namespaces
             .SelectMany(_ => _.Types.Select(type => (type, _.TargetNamespace)))
             .ToDictionary(_ => _.type, _ => _.TargetNamespace);
+        types = context.Namespaces
+            .SelectMany(_ => _.Types)
+            .Where(_ => !_.IsAbstract)
+            .ToDictionary(_ => _.Name);
+        classNames = context.TypedClasses.ToDictionary(_ => _.Name, _ => (_.ClassName, GetFullName(_)));
 
         // Abstract types too, which FindType leaves out
         typesByClassName = targetNamespaces.Keys
             .Where(_ => classNames.ContainsKey(_.Name))
             .ToLookup(_ => classNames[_.Name].Name, StringComparer.Ordinal);
 
-        types = context.Namespaces
-            .SelectMany(_ => _.Types)
-            .Where(_ => !_.IsAbstract)
-            .ToDictionary(_ => _.Name);
         partLookup = context.TypedClasses
             .Where(_ => _.PartClassName != null)
             .ToLookup(_ => (_.Name.Type, _.Name.QName.Name))
@@ -325,6 +325,14 @@ public class OpenXmlGeneratorServices
     string GetFullName(StronglyTypedElement element)
     {
         var name = element.Name;
+
+        // The class is written with the others of its schema file. The element can have another prefix than the file:
+        // the items of an extension list are a:ext, also where the types of the list and its items are in another file.
+        if (types.TryGetValue(name, out var type))
+        {
+            return $"{GetNamespaceApi(targetNamespaces[type])}.{element.ClassName}";
+        }
+
         var prefix = string.IsNullOrEmpty(name.QName.Prefix) ? name.Type.Prefix : name.QName.Prefix;
 
         return $"{prefixToApi[prefix]}.{element.ClassName}";

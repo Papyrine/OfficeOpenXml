@@ -7,6 +7,10 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 - Equations in PowerPoint can now be read. `TextMath`, the `a14:m` element, had no children, so `CloneNode` lost the equation, also when a whole slide was cloned. Validating a document with equations reported `Sch_InvalidChildinLeafElement`. Opening and saving a document kept them.
 - `TextMath` now derives from `OpenXmlCompositeElement`, where it was `OpenXmlLeafElement`. The equation is in `OfficeMath` or `MathParagraph`, and the math settings of a presentation are in `MathProperties`. `InnerText` of a paragraph or slide now includes the text of its equations.
 - The format of the text in these equations, `a:rPr`, is a `RunProperties` from `OfficeOpenXml.Drawing`. The `Run` of an equation has it in the new property `DrawingRunProperties`. `RunProperties` still has the format that Word writes.
+- Who can edit a protected range in Excel can now be read from a strict workbook. Excel writes it as an element there, which `ProtectedRange` didn't have. So `CloneNode` lost it, also when a whole worksheet was cloned, and validating reported `Sch_InvalidChildinLeafElement`. Opening and saving a workbook kept it.
+- `ProtectedRange` now derives from `OpenXmlCompositeElement`, where it was `OpenXmlLeafElement`. The element has the new class `SecurityDescriptor`. The property `SecurityDescriptor` is still the attribute, which Excel writes in workbooks that aren't strict.
+- Validating a document with SmartArt no longer reports `Sch_InvalidElementContentExpectingComplex` for an extension of its layout. The extension is now a `DiagramDefinitionExtension`, where it was an `OpenXmlUnknownElement`.
+- `DiagramDefinitionExtension` and `Model3DExtension`, the extension of a 3D model, are now written as `a:ext`. They were `dgm:ext` and `am3d:ext`, which aren't in the standard. An element with one of these names is now read as an `OpenXmlUnknownElement`, and `OfficeOpenXml.Linq.DGM` no longer has `ext`.
 
 ## 0.4.0
 

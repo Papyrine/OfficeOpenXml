@@ -1,7 +1,8 @@
 using OfficeOpenXml.Generator.Models;
 
 /// <summary>
-/// Corrects types that are wrong in the schema files, which are kept the same as upstream's.
+/// Corrects types that are wrong in the schema files, and the names of their classes, which are in files of their own.
+/// Both are kept the same as upstream's.
 /// </summary>
 /// <remarks>
 /// Every correction first checks that the data is still wrong in the way it expects, and throws when it isn't.
@@ -12,11 +13,32 @@ static class SchemaCorrections
     const string spreadsheet = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
     const string drawing2010 = "http://schemas.microsoft.com/office/drawing/2010/main";
     const string math = "http://schemas.openxmlformats.org/officeDocument/2006/math";
+    const string diagram = "http://schemas.openxmlformats.org/drawingml/2006/diagram";
+    const string model3D = "http://schemas.microsoft.com/office/drawing/2017/model3d";
+
+    static readonly TypedQName protectedRange = "x:CT_ProtectedRange/x:protectedRange";
+    static readonly TypedQName securityDescriptor = "xsd:string/x:securityDescriptor";
+    static readonly TypedQName diagramExtension = "dgm:CT_DiagramDefinitionExtension/dgm:ext";
+    static readonly TypedQName modelExtension = "am3d:CT_Model3DExtension/am3d:ext";
+
+    static readonly Dictionary<TypedQName, TypedQName> renamed = new()
+    {
+        {
+            diagramExtension, "dgm:CT_DiagramDefinitionExtension/a:ext"
+        },
+        {
+            modelExtension, "am3d:CT_Model3DExtension/a:ext"
+        },
+    };
 
     static readonly Dictionary<string, (TypedQName Type, Action<SchemaType> Correct)[]> corrections = new()
     {
         {
-            spreadsheet, [("x:CT_Filters/x:filters", MixFiltersAndDates)]
+            spreadsheet,
+            [
+                ("x:CT_Filters/x:filters", MixFiltersAndDates),
+                (protectedRange, GiveProtectedRangesTheirDescriptors),
+            ]
         },
         {
             drawing2010, [("a14:CT_TextMath/a14:m", GiveMathItsContent)]
@@ -26,6 +48,20 @@ static class SchemaCorrections
             [
                 ("m:CT_R/m:r", FormatMathRunsInDrawings),
                 ("m:CT_CtrlPr/m:ctrlPr", FormatMathControlsInDrawings),
+            ]
+        },
+        {
+            diagram,
+            [
+                (diagramExtension, RenameExtension),
+                ("dgm:CT_DiagramDefinitionExtensionList/dgm:extLst", RenameExtensionsInList),
+            ]
+        },
+        {
+            model3D,
+            [
+                (modelExtension, RenameExtension),
+                ("am3d:CT_Model3DExtensionList/am3d:extLst", RenameExtensionsInList),
             ]
         },
     };
@@ -43,6 +79,55 @@ static class SchemaCorrections
 
             correct(type);
         }
+
+        if (schema.TargetNamespace == spreadsheet)
+        {
+            schema.Types =
+            [
+                .. schema.Types,
+                new()
+                {
+                    Name = securityDescriptor,
+                    Summary = "Security Descriptor.",
+                    BaseClass = "OpenXmlLeafTextElement",
+                    IsDerived = true,
+                    IsLeafText = true,
+                },
+            ];
+        }
+    }
+
+    /// <summary>
+    /// Gives the types that are renamed or added above their class.
+    /// </summary>
+    /// <remarks>
+    /// A file with the names of classes doesn't say which namespace it is for, so this goes by the types in it. It
+    /// doesn't need checks: a type without a class, or with two, fails the build.
+    /// </remarks>
+    public static StronglyTypedElement[] Apply(StronglyTypedElement[] classes)
+    {
+        foreach (var element in classes)
+        {
+            if (renamed.TryGetValue(element.Name, out var name))
+            {
+                element.Name = name;
+            }
+        }
+
+        if (!classes.Any(_ => protectedRange.Equals(_.Name)))
+        {
+            return classes;
+        }
+
+        return
+        [
+            .. classes,
+            new()
+            {
+                Name = securityDescriptor,
+                ClassName = "SecurityDescriptor",
+            },
+        ];
     }
 
     /// <remarks>
@@ -80,6 +165,80 @@ static class SchemaCorrections
                     Items = [items[0], items[1]],
                 },
                 items[2],
+            ],
+        };
+    }
+
+    /// <remarks>
+    /// The data has a leaf element with the descriptor in an attribute, as in the first edition of the standard. The
+    /// later ones have elements too. Excel writes one in a strict workbook, and an attribute in any other. There can be
+    /// many elements, but Excel only uses the first (MS-OI29500 2.1.648).
+    /// </remarks>
+    static void GiveProtectedRangesTheirDescriptors(SchemaType type)
+    {
+        if (type is not {IsLeafElement: true, BaseClass: "OpenXmlLeafElement", Children: [], Particle: null})
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        type.IsLeafElement = false;
+        type.BaseClass = "OpenXmlCompositeElement";
+        type.Children =
+        [
+            new()
+            {
+                Name = securityDescriptor,
+            },
+        ];
+        type.Particle = new()
+        {
+            Kind = ParticleType.Sequence,
+            Items =
+            [
+                new()
+                {
+                    Name = securityDescriptor,
+                    Occurs = [new()],
+                },
+            ],
+        };
+    }
+
+    /// <remarks>
+    /// The items of these lists have the namespace of the list in the data. In the standard, and in MS-ODRAWXML 5.29
+    /// for the list of a 3D model, the lists are CT_OfficeArtExtensionList. Its items are a:ext, which Office writes.
+    /// </remarks>
+    static void RenameExtension(SchemaType type) =>
+        type.Name = renamed[type.Name];
+
+    static void RenameExtensionsInList(SchemaType type)
+    {
+        if (type.Children is not [{PropertyName: null} child] ||
+            type.Particle is not {Kind: ParticleType.Sequence, Items: [{Kind: ParticleType.Element} item]} ||
+            !child.Name.Equals(item.Name) ||
+            !renamed.TryGetValue(child.Name, out var name))
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        type.Children =
+        [
+            new()
+            {
+                Name = name
+            },
+        ];
+        type.Particle = new()
+        {
+            Kind = ParticleType.Sequence,
+            Items =
+            [
+                new()
+                {
+                    Name = name,
+                    Occurs = item.Occurs,
+                    InitialVersion = item.InitialVersion,
+                },
             ],
         };
     }

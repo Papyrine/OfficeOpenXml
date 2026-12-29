@@ -824,7 +824,7 @@ public partial class ColorType : OpenXmlCompositeElement
 
 /// <summary>
 /// <para>This class is available in Office 2019 and above.</para>
-/// <para>The am3d:ext element.</para>
+/// <para>The a:ext element.</para>
 /// </summary>
 /// <remarks>
 /// <para>Child types:</para>
@@ -835,7 +835,7 @@ public partial class ColorType : OpenXmlCompositeElement
 /// </remarks>
 public partial class Model3DExtension : OpenXmlCompositeElement
 {
-    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.am3d, "ext"), new(Ns.am3d, "CT_Model3DExtension"));
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.a, "ext"), new(Ns.am3d, "CT_Model3DExtension"));
 
     public Model3DExtension() { }
 
@@ -1164,7 +1164,7 @@ public partial class Model3DRaster : OpenXmlCompositeElement
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
-///   <item><see cref="Model3DExtension" /> <c>&lt;am3d:ext></c></item>
+///   <item><see cref="Model3DExtension" /> <c>&lt;a:ext></c></item>
 /// </list>
 /// </remarks>
 public partial class Model3DExtensionList : OpenXmlCompositeElement
