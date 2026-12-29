@@ -113,7 +113,7 @@ public abstract class OpenXmlLeafTextElement : OpenXmlLeafElement
         else
         {
             // nothing to write
-            w.WriteString(Text);
+            w.WriteString(XmlText.Get(Text, this));
         }
     }
 

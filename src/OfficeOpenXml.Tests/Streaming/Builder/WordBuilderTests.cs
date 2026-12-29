@@ -126,9 +126,9 @@ public class WordBuilderTests
         var exception = await Assert.ThrowsExactlyAsync<ArgumentException>(async () =>
         {
             await using var word = new StreamingWordDocumentBuilder(stream, leaveOpen: true);
-            word.AddHeader(new(new Paragraph(new Run(new Text("bad\u0001")))));
+            word.AddHeader(new(new Paragraph(new Run(new Text("bad").MakeUnwritable()))));
         });
 
-        await Assert.That(exception!.Message).Contains("0x01");
+        await Assert.That(exception!.Message).Contains("bad name");
     }
 }

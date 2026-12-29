@@ -221,43 +221,43 @@ abstract class PackageFeatureBase : IPackage,
     string? IPackageProperties.Title
     {
         get => Package.PackageProperties.Title;
-        set => Package.PackageProperties.Title = value;
+        set => Package.PackageProperties.Title = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Subject
     {
         get => Package.PackageProperties.Subject;
-        set => Package.PackageProperties.Subject = value;
+        set => Package.PackageProperties.Subject = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Creator
     {
         get => Package.PackageProperties.Creator;
-        set => Package.PackageProperties.Creator = value;
+        set => Package.PackageProperties.Creator = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Keywords
     {
         get => Package.PackageProperties.Keywords;
-        set => Package.PackageProperties.Keywords = value;
+        set => Package.PackageProperties.Keywords = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Description
     {
         get => Package.PackageProperties.Description;
-        set => Package.PackageProperties.Description = value;
+        set => Package.PackageProperties.Description = XmlText.Remove(value);
     }
 
     string? IPackageProperties.LastModifiedBy
     {
         get => Package.PackageProperties.LastModifiedBy;
-        set => Package.PackageProperties.LastModifiedBy = value;
+        set => Package.PackageProperties.LastModifiedBy = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Revision
     {
         get => Package.PackageProperties.Revision;
-        set => Package.PackageProperties.Revision = value;
+        set => Package.PackageProperties.Revision = XmlText.Remove(value);
     }
 
     DateTime? IPackageProperties.LastPrinted
@@ -281,37 +281,37 @@ abstract class PackageFeatureBase : IPackage,
     string? IPackageProperties.Category
     {
         get => Package.PackageProperties.Category;
-        set => Package.PackageProperties.Category = value;
+        set => Package.PackageProperties.Category = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Identifier
     {
         get => Package.PackageProperties.Identifier;
-        set => Package.PackageProperties.Identifier = value;
+        set => Package.PackageProperties.Identifier = XmlText.Remove(value);
     }
 
     string? IPackageProperties.ContentType
     {
         get => Package.PackageProperties.ContentType;
-        set => Package.PackageProperties.ContentType = value;
+        set => Package.PackageProperties.ContentType = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Language
     {
         get => Package.PackageProperties.Language;
-        set => Package.PackageProperties.Language = value;
+        set => Package.PackageProperties.Language = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Version
     {
         get => Package.PackageProperties.Version;
-        set => Package.PackageProperties.Version = value;
+        set => Package.PackageProperties.Version = XmlText.Remove(value);
     }
 
     string? IPackageProperties.ContentStatus
     {
         get => Package.PackageProperties.ContentStatus;
-        set => Package.PackageProperties.ContentStatus = value;
+        set => Package.PackageProperties.ContentStatus = XmlText.Remove(value);
     }
 
     sealed class PackagePart(PackageFeatureBase package, System.IO.Packaging.PackagePart part) : IPackagePart
@@ -420,7 +420,7 @@ abstract class PackageFeatureBase : IPackage,
             // After the package was opened again, it reads the relationships again before it changes them
             Feature.RunReading(Uri);
 
-            var relationship = new PackageRelationshipBuilder(Uri, CreateRelationshipInternal(targetUri, targetMode, relationshipType, id));
+            var relationship = new PackageRelationshipBuilder(Uri, CreateRelationshipInternal(XmlText.GetTarget(targetUri), targetMode, relationshipType, id));
             Relationships.Add(relationship.Id, relationship);
 #if NETFRAMEWORK
             Feature.addedRelationships.Add(Uri);

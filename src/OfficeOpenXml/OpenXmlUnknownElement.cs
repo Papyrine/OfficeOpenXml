@@ -158,7 +158,7 @@ public class OpenXmlUnknownElement : OpenXmlCompositeElement
         }
         else
         {
-            w.WriteString(Text);
+            w.WriteString(XmlText.Get(Text, this));
         }
     }
 

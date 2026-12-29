@@ -11,6 +11,9 @@ public class OpenXmlPartWriter : OpenXmlWriter
     readonly XmlWriter xmlWriter;
     bool isLeafTextElementStart; // default is false
 
+    // Of the element that was started last. Attributes and text are only written right after that
+    string elementNamespace = "";
+
     // private Stack<OpenXmlElement> elementStack;
 
     /// <summary>
@@ -160,7 +163,8 @@ public class OpenXmlPartWriter : OpenXmlWriter
 
         ThrowIfObjectDisposed();
 
-        xmlWriter.WriteStartElement(elementReader.Prefix, elementReader.LocalName, elementReader.NamespaceUri);
+        elementNamespace = elementReader.NamespaceUri;
+        xmlWriter.WriteStartElement(elementReader.Prefix, elementReader.LocalName, elementNamespace);
 
         if (namespaceDeclarations is not null)
         {
@@ -175,7 +179,7 @@ public class OpenXmlPartWriter : OpenXmlWriter
             // write attributes
             foreach (var attribute in attributes)
             {
-                xmlWriter.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, attribute.Value);
+                xmlWriter.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, XmlText.Get(attribute.Value, elementNamespace));
             }
         }
 
@@ -202,7 +206,8 @@ public class OpenXmlPartWriter : OpenXmlWriter
 
         ThrowIfObjectDisposed();
 
-        xmlWriter.WriteStartElement(elementObject.Prefix, elementObject.LocalName, elementObject.NamespaceUri);
+        elementNamespace = elementObject.NamespaceUri;
+        xmlWriter.WriteStartElement(elementObject.Prefix, elementObject.LocalName, elementNamespace);
 
         // What GetAttributes returns, without the list. This is called for every row and cell of a worksheet.
         elementObject.WriteAttributeStrings(xmlWriter);
@@ -239,7 +244,8 @@ public class OpenXmlPartWriter : OpenXmlWriter
 
         ThrowIfObjectDisposed();
 
-        xmlWriter.WriteStartElement(elementObject.Prefix, elementObject.LocalName, elementObject.NamespaceUri);
+        elementNamespace = elementObject.NamespaceUri;
+        xmlWriter.WriteStartElement(elementObject.Prefix, elementObject.LocalName, elementNamespace);
 
         if (namespaceDeclarations is not null)
         {
@@ -254,7 +260,7 @@ public class OpenXmlPartWriter : OpenXmlWriter
             // write attributes
             foreach (var attribute in attributes)
             {
-                xmlWriter.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, attribute.Value);
+                xmlWriter.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, XmlText.Get(attribute.Value, elementNamespace));
             }
         }
 
@@ -290,7 +296,7 @@ public class OpenXmlPartWriter : OpenXmlWriter
 
         if (isLeafTextElementStart)
         {
-            xmlWriter.WriteString(text);
+            xmlWriter.WriteString(XmlText.Get(text, elementNamespace));
         }
         else
         {
@@ -361,14 +367,15 @@ public class OpenXmlPartWriter : OpenXmlWriter
 
         ThrowIfObjectDisposed();
 
-        await xmlWriter.WriteStartElementAsync(elementObject.Prefix, elementObject.LocalName, elementObject.NamespaceUri).ConfigureAwait(true);
+        elementNamespace = elementObject.NamespaceUri;
+        await xmlWriter.WriteStartElementAsync(elementObject.Prefix, elementObject.LocalName, elementNamespace).ConfigureAwait(true);
 
         if (elementObject.HasAttributes)
         {
             // write attributes
             foreach (var attribute in elementObject.GetAttributes())
             {
-                await xmlWriter.WriteAttributeStringAsync(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, attribute.Value).ConfigureAwait(true);
+                await xmlWriter.WriteAttributeStringAsync(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, XmlText.Get(attribute.Value, elementNamespace)).ConfigureAwait(true);
             }
         }
 
@@ -404,7 +411,8 @@ public class OpenXmlPartWriter : OpenXmlWriter
 
         ThrowIfObjectDisposed();
 
-        await xmlWriter.WriteStartElementAsync(elementObject.Prefix, elementObject.LocalName, elementObject.NamespaceUri).ConfigureAwait(true);
+        elementNamespace = elementObject.NamespaceUri;
+        await xmlWriter.WriteStartElementAsync(elementObject.Prefix, elementObject.LocalName, elementNamespace).ConfigureAwait(true);
 
         if (namespaceDeclarations is not null)
         {
@@ -419,7 +427,7 @@ public class OpenXmlPartWriter : OpenXmlWriter
             // write attributes
             foreach (var attribute in attributes)
             {
-                await xmlWriter.WriteAttributeStringAsync(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, attribute.Value).ConfigureAwait(true);
+                await xmlWriter.WriteAttributeStringAsync(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, XmlText.Get(attribute.Value, elementNamespace)).ConfigureAwait(true);
             }
         }
 
@@ -470,7 +478,7 @@ public class OpenXmlPartWriter : OpenXmlWriter
 
         if (isLeafTextElementStart)
         {
-            return xmlWriter.WriteStringAsync(text);
+            return xmlWriter.WriteStringAsync(XmlText.Get(text, elementNamespace));
         }
 
         throw new InvalidOperationException(ExceptionMessages.InvalidWriteStringCall);

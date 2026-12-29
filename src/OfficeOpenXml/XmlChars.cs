@@ -16,18 +16,14 @@ namespace OfficeOpenXml;
 /// <remarks>
 /// Most C0 controls, unpaired surrogates and the two non-characters cannot appear in an XML
 /// document at all. Nothing rejects them on the way in — <c>new Text("\u0001")</c> is a perfectly
-/// ordinary object — so a value carrying one travels all the way to <c>Save</c> and throws there,
-/// with nothing to say which of the document's strings was at fault. Text that came from a user, a
-/// database or an HTML entity is exactly where they come from.
+/// ordinary object. Text that came from a user, a database or an HTML entity is exactly where they
+/// come from.
 /// <para>
-/// This is applied to every string the build API turns into a <c>w:t</c>, so a caller never has to
-/// know. It is public because the same problem arises in any other part written from the same
-/// data, and because a caller that assembles elements through the escape hatch has to do it
-/// itself.
-/// </para>
-/// <para>
-/// Microsoft's SDK has an issue about escaping them with the OOXML <c>_xHHHH_</c> convention
-/// instead: https://github.com/dotnet/Open-XML-SDK/issues/1532.
+/// Elements that are saved or written do not need this: their text and attributes are written
+/// without these characters, or with Excel's <c>_x0001_</c> in place of them in the elements of
+/// Excel. Before 0.5.0 that threw. The build API applies this to every string it turns into a
+/// <c>w:t</c>, so there the element already has the text that is written. It is public for text that
+/// is written in another way, such as a custom XML part, and for removing them in Excel as well.
 /// </para>
 /// </remarks>
 public static class XmlChars

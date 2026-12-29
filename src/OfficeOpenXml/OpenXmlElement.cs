@@ -605,7 +605,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
                 var qname = attribute.Property.QName;
 
                 resolver ??= NamespaceResolver;
-                xmlWriter.WriteAttributeString(resolver.LookupPrefix(qname.Namespace.Uri) ?? string.Empty, qname.Name, qname.Namespace.Uri, attribute.InnerText);
+                xmlWriter.WriteAttributeString(resolver.LookupPrefix(qname.Namespace.Uri) ?? string.Empty, qname.Name, qname.Namespace.Uri, XmlText.Get(attribute.InnerText, this));
             }
         }
 
@@ -613,7 +613,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
         {
             foreach (var attribute in ExtendedAttributesField)
             {
-                xmlWriter.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, attribute.Value);
+                xmlWriter.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, XmlText.Get(attribute.Value, this));
             }
         }
 
@@ -626,7 +626,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
             foreach (var attribute in markupCompatibilityAttributes)
             {
-                xmlWriter.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, attribute.Value);
+                xmlWriter.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, XmlText.Get(attribute.Value, this));
             }
         }
     }
@@ -1500,14 +1500,14 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
                     }
 
                     xmlWriter.WriteStartAttribute(prefix, attribute.Property.QName.Name, ns);
-                    xmlWriter.WriteString(attribute.InnerText);
+                    xmlWriter.WriteString(XmlText.Get(attribute.InnerText, this));
                     xmlWriter.WriteEndAttribute();
                 }
             }
 
             foreach (var attribute in ExtendedAttributes)
             {
-                xmlWriter.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, attribute.Value);
+                xmlWriter.WriteAttributeString(attribute.Prefix, attribute.LocalName, attribute.NamespaceUri, XmlText.Get(attribute.Value, this));
             }
 
             WriteMCAttribute(xmlWriter);

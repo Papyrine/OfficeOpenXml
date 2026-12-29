@@ -39,7 +39,7 @@ public class FailureTests
             Use(
                 new StreamingWordDocumentBuilder(target),
                 async,
-                _ => _.WriteDocument(new(new W.Body(new W.Paragraph(new W.Run(new W.Text("bad\u0001"))))))));
+                _ => _.WriteDocument(new(new W.Body(new W.Paragraph(new W.Run(new W.Text("bad").MakeUnwritable())))))));
 
         await Assert.That(target.IsDisposed).IsTrue();
     }
@@ -131,7 +131,7 @@ public class FailureTests
         await using var writer = StreamingDocument.CreateWord(stream);
 
         Assert.ThrowsExactly<ArgumentException>(() =>
-            writer.WritePart(documentUri, documentType, new W.Document(new W.Body(new W.Paragraph(new W.Run(new W.Text("\u0001")))))));
+            writer.WritePart(documentUri, documentType, new W.Document(new W.Body(new W.Paragraph(new W.Run(new W.Text("bad").MakeUnwritable()))))));
 
         Assert.ThrowsExactly<InvalidOperationException>(() =>
             writer.WritePart(new("/word/styles.xml", UriKind.Relative), "type", new W.Styles()));

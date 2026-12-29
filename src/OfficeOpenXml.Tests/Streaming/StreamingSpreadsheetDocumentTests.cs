@@ -309,7 +309,7 @@ public class StreamingSpreadsheetDocumentTests
         {
             await using var streaming = new StreamingSpreadsheetDocument(stream, leaveOpen: true, bufferSize: 1024);
             // Cannot be saved, and must not take the place of the exception that is on its way.
-            streaming.Document.AddWorkbookPart().Workbook = new(new DefinedNames(new DefinedName("\u0001")));
+            streaming.Document.AddWorkbookPart().Workbook = new(new DefinedNames(new DefinedName("bad").MakeUnwritable()));
             try
             {
                 await WriteRows(streaming.StartWorksheet(streaming.Document.WorkbookPart!.AddNewPart<WorksheetPart>()), RowsThatThrow());
@@ -334,8 +334,10 @@ public class StreamingSpreadsheetDocumentTests
         using var stream = new MemoryStream();
         await using var streaming = new StreamingSpreadsheetDocument(stream);
         var worksheet = streaming.StartWorksheet(AddWorksheet(streaming.Document), holdRows);
+        var row = TextRow("bad");
+        row.GetFirstChild<Cell>()!.MakeUnwritable();
 
-        await Assert.ThrowsExactlyAsync<ArgumentException>(async () => await worksheet.WriteRowAsync(TextRow("bad\u0001")));
+        await Assert.ThrowsExactlyAsync<ArgumentException>(async () => await worksheet.WriteRowAsync(row));
 
         // Half a row has been written, so there is nothing to carry on with.
         await Assert.ThrowsExactlyAsync<InvalidOperationException>(async () => await worksheet.WriteRowAsync(TextRow("good")));

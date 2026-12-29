@@ -367,7 +367,7 @@ public sealed class OpenXmlPackageWriter :
             writer.WriteStartElement("Relationship");
             writer.WriteAttributeString("Id", relationship.Id);
             writer.WriteAttributeString("Type", relationship.RelationshipType);
-            writer.WriteAttributeString("Target", relationship.TargetUri.OriginalString);
+            writer.WriteAttributeString("Target", XmlText.GetTarget(relationship.TargetUri).OriginalString);
 
             if (relationship.TargetMode == TargetMode.External)
             {
