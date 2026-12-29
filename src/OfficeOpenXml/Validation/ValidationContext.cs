@@ -118,4 +118,31 @@ class ValidationContext
 
         AddError(error);
     }
+
+    internal ValidationErrorInfo ComposeSchemaValidationError(OpenXmlElement? element, OpenXmlElement? child, string messageId, params object?[] args)
+        => ComposeValidationError(ValidationErrorType.Schema, element, child, messageId, args);
+
+    internal ValidationErrorInfo ComposeMcValidationError(OpenXmlElement? element, string messageId, params object?[] args)
+        => ComposeValidationError(ValidationErrorType.MarkupCompatibility, element, null, messageId, args);
+
+    ValidationErrorInfo ComposeValidationError(ValidationErrorType errorType, OpenXmlElement? element, OpenXmlElement? child, string messageId, object?[] args)
+    {
+        var message = ValidationResources.ResourceManager.GetString(messageId, CultureInfo.CurrentCulture);
+
+        var description = message switch
+        {
+            null => SR.Format(ExceptionMessages.UnknownError, messageId),
+            _ => SR.Format(message, args),
+        };
+
+        return new()
+        {
+            ErrorType = errorType,
+            Part = Stack.Current?.Part,
+            Node = element,
+            Id = messageId,
+            RelatedNode = child,
+            Description = description,
+        };
+    }
 }

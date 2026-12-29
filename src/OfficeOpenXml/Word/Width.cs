@@ -87,11 +87,14 @@ public readonly record struct Width
     /// <summary>
     /// A readable form, for logs and debugging rather than for the file.
     /// </summary>
-    public override string ToString() =>
-        Unit switch
+    public override string ToString()
+    {
+        var asString = Value.ToString("0.##", CultureInfo.InvariantCulture);
+        return Unit switch
         {
-            WidthUnit.Percent => Value.ToString("0.##", CultureInfo.InvariantCulture) + "%",
-            WidthUnit.Absolute => Value.ToString("0.##", CultureInfo.InvariantCulture) + "pt",
+            WidthUnit.Percent => asString + "%",
+            WidthUnit.Absolute => asString + "pt",
             _ => "auto"
         };
+    }
 }

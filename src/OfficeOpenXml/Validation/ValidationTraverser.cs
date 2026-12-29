@@ -73,7 +73,7 @@ static class ValidationTraverser
             mcContext.PushMCAttributes2(element);
             stack.Push(null);
 
-            if (element.IsStrongTypedElement())
+            if (element is not (AlternateContent or AlternateContentChoice or AlternateContentFallback or OpenXmlUnknownElement or OpenXmlMiscNode))
             {
                 // only call validate on elements that defined in the format.
                 if (version.AtLeast(element.InitialVersion))
@@ -90,7 +90,7 @@ static class ValidationTraverser
                     stack.Push(child);
                 }
             }
-            else if (element.IsUnknown())
+            else if (element is OpenXmlUnknownElement)
             {
                 // TODO: Issue: all types are weak types now, need to change the Framework to load strong typed elements!!!
                 if (mcContext.IsProcessContent(element))
@@ -102,11 +102,11 @@ static class ValidationTraverser
                     }
                 }
             }
-            else if (element.IsAlternateContent())
+            else if (element is AlternateContent alternateContent)
             {
                 yield return element;
 
-                var selectedContent = mcContext.GetContentFromACBlock((AlternateContent)element, version);
+                var selectedContent = mcContext.GetContentFromACBlock(alternateContent, version);
 
                 if (selectedContent is not null)
                 {
@@ -116,7 +116,7 @@ static class ValidationTraverser
                     }
                 }
             }
-            else if (element.IsMiscNode())
+            else if (element is OpenXmlMiscNode)
             {
                 // non-element node
                 // just skip

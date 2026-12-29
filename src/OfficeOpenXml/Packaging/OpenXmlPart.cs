@@ -258,6 +258,13 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
         return stream;
     }
 
+    internal MemoryStream CopyToMemoryStream()
+    {
+        // Getting the stream of an empty part unloads its root element, which may not be saved yet
+        using var stream = GetStream(FileMode.Open, FileAccess.Read, unloadRootOnChange: false);
+        return stream.CopyToMemoryStream();
+    }
+
     /// <summary>
     /// Feeds data into the part stream.
     /// The stream of the part will be truncated at first.

@@ -83,6 +83,21 @@ public class PartContainerTests
             .IsEquivalentTo(["PresentationPart", "SlideMasterPart", "SlideLayoutPart", "SlidePart"]);
     }
 
+    /// <summary>
+    /// A part of the package itself, such as a thumbnail, can also belong to another part.
+    /// </summary>
+    [Test]
+    public async Task GetAllPartsReturnsEachPartOnce()
+    {
+        using var document = CreateDocument(new MemoryStream());
+        var main = document.MainDocumentPart!;
+        var shared = document.AddExtendedPart("urn:shared", "text/plain", ".txt");
+        main.AddPart(shared, "shared");
+        var header = main.AddNewPart<HeaderPart>();
+
+        await Assert.That(document.GetAllParts()).IsEquivalentTo(new OpenXmlPart[] { main, shared, header }, CollectionOrdering.Matching);
+    }
+
     [Test]
     public async Task GetParentParts()
     {

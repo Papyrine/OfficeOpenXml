@@ -22,11 +22,9 @@ class SchemaTypeValidator
         Debug.Assert(theElement is not OpenXmlUnknownElement);
         Debug.Assert(theElement is not OpenXmlMiscNode);
 
-        if (theElement.IsReservedElement())
+        if (theElement is AlternateContent or AlternateContentChoice or AlternateContentFallback or OpenXmlUnknownElement or OpenXmlMiscNode)
         {
-            // MiscElement, UnknownElement,
-            // AlternateContent, AlternateContentChoice, AlternateContentFallback
-            if (theElement.IsAlternateContent())
+            if (theElement is AlternateContent)
             {
                 AlternateContentValidator.Validate(validationContext);
             }

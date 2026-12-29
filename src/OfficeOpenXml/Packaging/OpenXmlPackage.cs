@@ -88,7 +88,7 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
 
     internal void LoadAllParts()
     {
-        foreach (var part in this.GetAllParts())
+        foreach (var part in GetAllParts())
         {
             // Force it to load
             _ = part.ChildrenRelationshipParts.Count;
@@ -96,6 +96,43 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     }
 
     #region public methods
+
+    /// <summary>
+    /// Traverse parts in the <see cref="OpenXmlPackage"/> by breadth-first. Each part is returned once.
+    /// </summary>
+    public IEnumerable<OpenXmlPart> GetAllParts()
+    {
+        var visited = new HashSet<OpenXmlPart>();
+        var queue = new Queue<OpenXmlPart>();
+
+        // Enqueue child parts of the package.
+        foreach (var idPartPair in Parts)
+        {
+            var item = idPartPair.OpenXmlPart;
+
+            if (visited.Add(item))
+            {
+                queue.Enqueue(item);
+            }
+        }
+
+        while (queue.Count > 0)
+        {
+            var part = queue.Dequeue();
+
+            yield return part;
+
+            foreach (var subIdPartPair in part.Parts)
+            {
+                var item = subIdPartPair.OpenXmlPart;
+
+                if (visited.Add(item))
+                {
+                    queue.Enqueue(item);
+                }
+            }
+        }
+    }
 
     /// <summary>
     /// Adds the specified part to the document.
@@ -289,7 +326,7 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
 
             saveFeature?.Save(this);
 
-            foreach (var part in this.GetAllParts())
+            foreach (var part in GetAllParts())
             {
                 saveFeature?.Save(part);
 
@@ -495,7 +532,7 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
             }
 
             // for each part in the package, check the DataPartReferenceRelationships.
-            foreach (var openXmlPart in this.GetAllParts())
+            foreach (var openXmlPart in GetAllParts())
             {
                 foreach (var dataPartReferenceRelationship in openXmlPart.DataPartReferenceRelationships)
                 {

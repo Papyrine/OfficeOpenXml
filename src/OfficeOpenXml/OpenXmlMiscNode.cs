@@ -35,12 +35,15 @@ public class OpenXmlMiscNode : OpenXmlElement
 
             case XmlNodeType.Document:
             case XmlNodeType.DocumentFragment:
-            case XmlNodeType.DocumentType: // not allowed when DtdProcessing = DtdProcessing.Prohibit
+            // not allowed when DtdProcessing = DtdProcessing.Prohibit
+            case XmlNodeType.DocumentType:
             case XmlNodeType.EndElement:
             case XmlNodeType.EndEntity:
-            case XmlNodeType.Entity: // not allowed when DtdProcessing = DtdProcessing.Prohibit
+            // not allowed when DtdProcessing = DtdProcessing.Prohibit
+            case XmlNodeType.Entity:
             case XmlNodeType.EntityReference:
-            case XmlNodeType.Notation: // not allowed when DtdProcessing = DtdProcessing.Prohibit
+            // not allowed when DtdProcessing = DtdProcessing.Prohibit
+            case XmlNodeType.Notation:
             case XmlNodeType.None:
                 throw new ArgumentOutOfRangeException(nameof(nodeType));
         }
