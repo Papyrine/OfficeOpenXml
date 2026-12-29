@@ -171,10 +171,8 @@ public class OpenXmlPartTest
         stream.Seek(0, SeekOrigin.Begin);
 
         // System.Xml.XmlException occurs while opening
-        using (var wordDocument = WordprocessingDocument.Open(stream, true))
-        {
-            await Assert.That(wordDocument.MainDocumentPart!.HyperlinkRelationships).HasSingleItem();
-        }
+        using var wordDocument = WordprocessingDocument.Open(stream, true);
+        await Assert.That(wordDocument.MainDocumentPart!.HyperlinkRelationships).HasSingleItem();
     }
 
     /// <summary>

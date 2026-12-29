@@ -852,26 +852,24 @@ public class OpenXmlElementTest
         memStream.Flush();
         memStream.Seek(0, SeekOrigin.Begin);
 
-        using (var reader = new WordprocessingDocumentPartReader(memStream))
-        {
-            // <w:document>
-            reader.Read();
-            await Assert.That(reader.NamespaceDeclarations).HasSingleItem();
+        using var reader = new WordprocessingDocumentPartReader(memStream);
+        // <w:document>
+        reader.Read();
+        await Assert.That(reader.NamespaceDeclarations).HasSingleItem();
 
-            // <w:body>
-            reader.Read();
-            await Assert.That(reader.NamespaceDeclarations).HasSingleItem();
+        // <w:body>
+        reader.Read();
+        await Assert.That(reader.NamespaceDeclarations).HasSingleItem();
 
-            // <w:p>
-            reader.ReadFirstChild();
-            await Assert.That(reader.ElementType.Name).EndsWith("Paragraph");
-            await Assert.That(reader.NamespaceDeclarations).IsEmpty();
+        // <w:p>
+        reader.ReadFirstChild();
+        await Assert.That(reader.ElementType.Name).EndsWith("Paragraph");
+        await Assert.That(reader.NamespaceDeclarations).IsEmpty();
 
-            // <w:p>
-            reader.ReadNextSibling();
-            await Assert.That(reader.ElementType.Name).EndsWith("Table");
-            await Assert.That(reader.NamespaceDeclarations).HasSingleItem();
-        }
+        // <w:p>
+        reader.ReadNextSibling();
+        await Assert.That(reader.ElementType.Name).EndsWith("Table");
+        await Assert.That(reader.NamespaceDeclarations).HasSingleItem();
     }
 
     /// <summary>

@@ -2433,41 +2433,37 @@ public class OpenXmlValidatorTest
 
             stream.Flush();
 
-            using (var loadedDoc = WordprocessingDocument.Open(stream, false))
-            {
-                var items = validator.Validate(loadedDoc).ToList();
-                await Assert.That(items).Count().IsEqualTo(2);
-                await Assert.That(items[0].Part).IsSameReferenceAs(loadedDoc.MainDocumentPart);
-                await Assert.That(items[0].RelatedPart).IsSameReferenceAs(loadedDoc.MainDocumentPart);
-                await Assert.That(items[0].Id).IsEqualTo("Pkg_PartIsNotAllowed");
-                await Assert.That(items[0].Path!.PartUri!.ToString()).IsEqualTo("/word/document.xml");
-                await Assert.That(items[0].Description).IsEqualTo("The package/part 'MainDocumentPart{/word/document.xml}' cannot have a relationship that targets part 'MainDocumentPart{/word/document.xml}'.");
-                await Assert.That(items[1].Part).IsSameReferenceAs(loadedDoc.MainDocumentPart);
-                await Assert.That(items[1].Id).IsEqualTo("Pkg_OnlyOnePartAllowed");
-                await Assert.That(items[1].Path!.PartUri!.ToString()).IsEqualTo("/word/document.xml");
-                await Assert.That(items[1].Description).IsEqualTo("The package/part 'MainDocumentPart{/word/document.xml}' can only have one instance of relationship that targets part 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments'.");
-            }
+            using var loadedDoc = WordprocessingDocument.Open(stream, false);
+            var items = validator.Validate(loadedDoc).ToList();
+            await Assert.That(items).Count().IsEqualTo(2);
+            await Assert.That(items[0].Part).IsSameReferenceAs(loadedDoc.MainDocumentPart);
+            await Assert.That(items[0].RelatedPart).IsSameReferenceAs(loadedDoc.MainDocumentPart);
+            await Assert.That(items[0].Id).IsEqualTo("Pkg_PartIsNotAllowed");
+            await Assert.That(items[0].Path!.PartUri!.ToString()).IsEqualTo("/word/document.xml");
+            await Assert.That(items[0].Description).IsEqualTo("The package/part 'MainDocumentPart{/word/document.xml}' cannot have a relationship that targets part 'MainDocumentPart{/word/document.xml}'.");
+            await Assert.That(items[1].Part).IsSameReferenceAs(loadedDoc.MainDocumentPart);
+            await Assert.That(items[1].Id).IsEqualTo("Pkg_OnlyOnePartAllowed");
+            await Assert.That(items[1].Path!.PartUri!.ToString()).IsEqualTo("/word/document.xml");
+            await Assert.That(items[1].Description).IsEqualTo("The package/part 'MainDocumentPart{/word/document.xml}' can only have one instance of relationship that targets part 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments'.");
         }
 
         using (var stream = new MemoryStream())
         {
-            using (var pptdoc = PresentationDocument.Create(stream, PresentationDocumentType.Presentation))
-            {
-                var presettationPart = pptdoc.AddPresentationPart();
-                presettationPart.Presentation = new();
-                presettationPart.Presentation.Save();
+            using var pptdoc = PresentationDocument.Create(stream, PresentationDocumentType.Presentation);
+            var presettationPart = pptdoc.AddPresentationPart();
+            presettationPart.Presentation = new();
+            presettationPart.Presentation.Save();
 
-                // must have a SlideMasterPart.
-                var errors = validator.Validate(pptdoc).ToList();
-                await Assert.That(errors.Count).IsEqualTo(2);
-                var first = errors.First();
+            // must have a SlideMasterPart.
+            var errors = validator.Validate(pptdoc).ToList();
+            await Assert.That(errors.Count).IsEqualTo(2);
+            var first = errors.First();
 
-                await Assert.That(first.Part).IsSameReferenceAs(presettationPart);
-                await Assert.That(first.RelatedPart).IsNull();
-                await Assert.That(first.Id).IsEqualTo("Pkg_RequiredPartDoNotExist");
-                await Assert.That(first.Path!.PartUri!.ToString()).IsEqualTo("/ppt/presentation.xml");
-                await Assert.That(first.Description).IsEqualTo("A required part 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster' is missing.");
-            }
+            await Assert.That(first.Part).IsSameReferenceAs(presettationPart);
+            await Assert.That(first.RelatedPart).IsNull();
+            await Assert.That(first.Id).IsEqualTo("Pkg_RequiredPartDoNotExist");
+            await Assert.That(first.Path!.PartUri!.ToString()).IsEqualTo("/ppt/presentation.xml");
+            await Assert.That(first.Description).IsEqualTo("A required part 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster' is missing.");
         }
     }
 
@@ -2480,33 +2476,31 @@ public class OpenXmlValidatorTest
         var log = new ValidationLog();
         using (var stream = new MemoryStream())
         {
-            using (var wordDoc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
+            using var wordDoc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+            var mainPart = wordDoc.AddMainDocumentPart();
+            mainPart.Document = new();
+            mainPart.Document.Save();
+
+            var commentsPart = mainPart.AddNewPart<WordprocessingCommentsPart>();
+            var comments = new Comments();
+
+            using (var sw = new StreamWriter(commentsPart.GetStream()))
             {
-                var mainPart = wordDoc.AddMainDocumentPart();
-                mainPart.Document = new();
-                mainPart.Document.Save();
-
-                var commentsPart = mainPart.AddNewPart<WordprocessingCommentsPart>();
-                var comments = new Comments();
-
-                using (var sw = new StreamWriter(commentsPart.GetStream()))
-                {
-                    sw.WriteLine("""<w:comments xmlns:w="{0}" ><w:comment></w:comment></w:comments>""", comments.NamespaceUri);
-                }
-
-                var validator = new OpenXmlValidator();
-                log.Validate(validator, commentsPart);
-
-                commentsPart.UnloadRootElement();
-
-                using (var sw = new StreamWriter(commentsPart.GetStream()))
-                {
-                    sw.WriteLine("""<w:comments xmlns:w="{0}" ><w:commentX><invalid></w:comment></w:comments>""", comments.NamespaceUri);
-                }
-
-                var errors = log.Validate(validator, commentsPart);
-                await Assert.That(errors.First().Path!.PartUri!.ToString()).IsEqualTo("/word/comments.xml");
+                sw.WriteLine("""<w:comments xmlns:w="{0}" ><w:comment></w:comment></w:comments>""", comments.NamespaceUri);
             }
+
+            var validator = new OpenXmlValidator();
+            log.Validate(validator, commentsPart);
+
+            commentsPart.UnloadRootElement();
+
+            using (var sw = new StreamWriter(commentsPart.GetStream()))
+            {
+                sw.WriteLine("""<w:comments xmlns:w="{0}" ><w:commentX><invalid></w:comment></w:comments>""", comments.NamespaceUri);
+            }
+
+            var errors = log.Validate(validator, commentsPart);
+            await Assert.That(errors.First().Path!.PartUri!.ToString()).IsEqualTo("/word/comments.xml");
         }
 
         await Verify(log.ToString());

@@ -22,10 +22,8 @@ public class SaveAndCloneTests
             // clean up the temp package.
         }
 
-        using (var dest = WordprocessingDocument.Open(file.Path, false))
-        {
-            await PackageAssert.NotEqual(source, dest);
-        }
+        using var dest = WordprocessingDocument.Open(file.Path, false);
+        await PackageAssert.NotEqual(source, dest);
     }
 
     [Test]
@@ -96,12 +94,10 @@ public class SaveAndCloneTests
             }
 
             // Clone source again.
-            using (var clone4 = source.Clone())
-            {
-                var body4 = clone4.MainDocumentPart!.Document!.Body;
-                body4!.GetFirstChild<Paragraph>()!
-                    .InsertBeforeSelf(new Paragraph(new Run(new Text("Clone 4"))));
-            }
+            using var clone4 = source.Clone();
+            var body4 = clone4.MainDocumentPart!.Document!.Body;
+            body4!.GetFirstChild<Paragraph>()!
+                .InsertBeforeSelf(new Paragraph(new Run(new Text("Clone 4"))));
         });
     }
 
@@ -156,11 +152,9 @@ public class SaveAndCloneTests
                 .InsertBeforeSelf(new Paragraph(new Run(new Text("Changes."))));
             thirdClone.Package.Save();
 
-            using (var tempFile = TemporaryFile.Create())
+            using var tempFile = TemporaryFile.Create();
+            using (clone.Clone(tempFile.Path))
             {
-                using (clone.Clone(tempFile.Path))
-                {
-                }
             }
         });
     }
@@ -178,10 +172,8 @@ public class SaveAndCloneTests
 
         ms.Position = 0;
 
-        using (var destination = WordprocessingDocument.Open(ms, true))
-        {
-            await PackageAssert.Equal(source, destination);
-        }
+        using var destination = WordprocessingDocument.Open(ms, true);
+        await PackageAssert.Equal(source, destination);
     }
 
     [Test]
@@ -197,10 +189,8 @@ public class SaveAndCloneTests
 
         ms.Position = 0;
 
-        using (var destination = SpreadsheetDocument.Open(ms, true))
-        {
-            await PackageAssert.Equal(source, destination);
-        }
+        using var destination = SpreadsheetDocument.Open(ms, true);
+        await PackageAssert.Equal(source, destination);
     }
 
     [Test]
@@ -216,10 +206,8 @@ public class SaveAndCloneTests
 
         ms.Position = 0;
 
-        using (var destination = PresentationDocument.Open(ms, true))
-        {
-            await PackageAssert.Equal(source, destination);
-        }
+        using var destination = PresentationDocument.Open(ms, true);
+        await PackageAssert.Equal(source, destination);
     }
 
     public enum CloneTarget
@@ -375,10 +363,8 @@ public class SaveAndCloneTests
         {
         }
 
-        using (var dest = WordprocessingDocument.Open(tempFile.Path, false))
-        {
-            await PackageAssert.Equal(source, dest);
-        }
+        using var dest = WordprocessingDocument.Open(tempFile.Path, false);
+        await PackageAssert.Equal(source, dest);
     }
 
     [Arguments(true)]
@@ -438,10 +424,8 @@ public class SaveAndCloneTests
         {
         }
 
-        using (var dest = SpreadsheetDocument.Open(tempFile.Path, false))
-        {
-            await PackageAssert.Equal(source, dest);
-        }
+        using var dest = SpreadsheetDocument.Open(tempFile.Path, false);
+        await PackageAssert.Equal(source, dest);
     }
 
     [Test]
@@ -454,10 +438,8 @@ public class SaveAndCloneTests
         {
         }
 
-        using (var dest = PresentationDocument.Open(tempFile.Path, false))
-        {
-            await PackageAssert.Equal(source, dest);
-        }
+        using var dest = PresentationDocument.Open(tempFile.Path, false);
+        await PackageAssert.Equal(source, dest);
     }
 
     [Test]
@@ -472,10 +454,8 @@ public class SaveAndCloneTests
 
         memoryStream.Position = 0;
 
-        using (var dest = WordprocessingDocument.Open(memoryStream, false))
-        {
-            await PackageAssert.Equal(source, dest);
-        }
+        using var dest = WordprocessingDocument.Open(memoryStream, false);
+        await PackageAssert.Equal(source, dest);
     }
 
     [Test]
@@ -490,10 +470,8 @@ public class SaveAndCloneTests
 
         memoryStream.Position = 0;
 
-        using (var dest = SpreadsheetDocument.Open(memoryStream, false))
-        {
-            await PackageAssert.Equal(source, dest);
-        }
+        using var dest = SpreadsheetDocument.Open(memoryStream, false);
+        await PackageAssert.Equal(source, dest);
     }
 
     [Test]
@@ -508,10 +486,8 @@ public class SaveAndCloneTests
 
         memoryStream.Position = 0;
 
-        using (var dest = PresentationDocument.Open(memoryStream, false))
-        {
-            await PackageAssert.Equal(source, dest);
-        }
+        using var dest = PresentationDocument.Open(memoryStream, false);
+        await PackageAssert.Equal(source, dest);
     }
 
     [Test]

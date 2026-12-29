@@ -73,14 +73,12 @@ public class OpenXmlMiscNode : OpenXmlElement
                 DtdProcessing = DtdProcessing.Prohibit, // set to prohibit explicitly for security fix
             };
 
-            using (var xmlReader = XmlConvertingReaderFactory.Create(stringReader, Features.GetNamespaceResolver(), settings))
-            {
-                xmlReader.Read();
+            using var xmlReader = XmlConvertingReaderFactory.Create(stringReader, Features.GetNamespaceResolver(), settings);
+            xmlReader.Read();
 
-                if (xmlReader.NodeType != nodeType)
-                {
-                    throw new ArgumentException(ExceptionMessages.InvalidOuterXmlForMiscNode);
-                }
+            if (xmlReader.NodeType != nodeType)
+            {
+                throw new ArgumentException(ExceptionMessages.InvalidOuterXmlForMiscNode);
             }
         }
 
@@ -119,11 +117,9 @@ public class OpenXmlMiscNode : OpenXmlElement
                             DtdProcessing = DtdProcessing.Prohibit,
                         };
 
-                        using (var xmlReader = XmlConvertingReaderFactory.Create(stringReader, Features.GetNamespaceResolver(), settings))
-                        {
-                            xmlReader.Read();
-                            localName = xmlReader.LocalName;
-                        }
+                        using var xmlReader = XmlConvertingReaderFactory.Create(stringReader, Features.GetNamespaceResolver(), settings);
+                        xmlReader.Read();
+                        localName = xmlReader.LocalName;
                     }
 
                     break;

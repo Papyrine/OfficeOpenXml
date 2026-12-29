@@ -76,10 +76,8 @@ public class ConditionalFormatStyleTests
             {
                 await Assert.That(reader.Read()).IsTrue();
 
-                using (var converting = new XmlConvertingReader(reader, new OpenXmlNamespaceResolver(), true))
-                {
-                    element.LoadAttributes(converting, context: null);
-                }
+                using var converting = new XmlConvertingReader(reader, new OpenXmlNamespaceResolver(), true);
+                element.LoadAttributes(converting, context: null);
             }
 
             var attribute2 = await Assert.That(element.GetAttributes()).HasSingleItem();

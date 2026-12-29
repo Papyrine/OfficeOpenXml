@@ -194,18 +194,16 @@ public abstract partial class DocumentTests<T>
         {
             var part = package.MainPart();
 
-            using (var stream = part.GetStream())
-            using (var msPart = new MemoryStream())
-            {
-                stream.CopyTo(msPart);
-                var bytes = msPart.ToArray();
+            using var stream = part.GetStream();
+            using var msPart = new MemoryStream();
+            stream.CopyTo(msPart);
+            var bytes = msPart.ToArray();
 
-                await Assert.That(bytes).IsNotEmpty();
+            await Assert.That(bytes).IsNotEmpty();
 
-                var preamble = Encoding.UTF8.GetPreamble();
+            var preamble = Encoding.UTF8.GetPreamble();
 
-                await Assert.That(preamble.Where((b, i) => b == bytes[i])).IsEmpty();
-            }
+            await Assert.That(preamble.Where((b, i) => b == bytes[i])).IsEmpty();
         }
     }
 }
