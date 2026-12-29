@@ -11,6 +11,11 @@ abstract class AttributeMetadata
 
     public abstract ReadOnlyArray<IValidator> Validators { get; }
 
+    /// <summary>
+    /// Gets or sets a value indicating whether the attribute is a length, which can have a unit.
+    /// </summary>
+    public bool AllowsUnit { get; set; }
+
     public abstract OpenXmlSimpleType CreateNew();
 
     public abstract Type Type { get; }

@@ -126,6 +126,12 @@ public partial class TestAssets
         public const string Strict01 = "TestFiles.Strict01.docx";
 
         /// <summary>
+        /// Saved by Word 16.0 build 20625 as a strict document. It has the lengths that are a whole number in the schema
+        /// files, most of them in points.
+        /// </summary>
+        public const string StrictLengths = "TestFiles.StrictLengths.docx";
+
+        /// <summary>
         /// Saved by Excel 16.0 build 20625 as a strict workbook. It has a protected range that everyone but guests can edit.
         /// </summary>
         public const string StrictProtectedRange = "TestFiles.StrictProtectedRange.xlsx";

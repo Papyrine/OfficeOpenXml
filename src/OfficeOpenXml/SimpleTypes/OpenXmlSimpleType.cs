@@ -19,7 +19,11 @@ public abstract class OpenXmlSimpleType : ICloneable
     /// Initializes a new instance of the OpenXmlSimpleType class.
     /// </summary>
     /// <param name="source">The source OpenXmlSimpleType.</param>
-    protected OpenXmlSimpleType(OpenXmlSimpleType source) => TextValue = source.TextValue;
+    protected OpenXmlSimpleType(OpenXmlSimpleType source)
+    {
+        TextValue = source.TextValue;
+        AllowsUnit = source.AllowsUnit;
+    }
 
     /// <summary>
     /// Gets or sets the internal raw text value.
@@ -38,9 +42,11 @@ public abstract class OpenXmlSimpleType : ICloneable
     // They are in one field, because with more of them a value of 4 bytes would make this 8 bytes larger.
     int state = SaveNumber.Current << flagBits;
 
-    const int flagBits = 2;
+    const int flagBits = 3;
+    const int flags = (1 << flagBits) - 1;
     const int innerValueFlag = 1;
     const int itemsHandedOutFlag = 2;
+    const int allowsUnitFlag = 4;
 
     /// <summary>
     /// Gets whether this was changed since the save with the given number. A value doesn't know its element, so this is
@@ -71,6 +77,16 @@ public abstract class OpenXmlSimpleType : ICloneable
         set => SetFlag(innerValueFlag, value);
     }
 
+    /// <summary>
+    /// Gets or sets a value indicating whether the text can be a length with a unit, such as 72pt, which is read as a
+    /// number of twips. A value doesn't know its attribute, so the attributes that are lengths set this.
+    /// </summary>
+    internal bool AllowsUnit
+    {
+        get => GetFlag(allowsUnitFlag);
+        set => SetFlag(allowsUnitFlag, value);
+    }
+
     // Threads that only read can set the value from the text at the same time. Whoever sees the flag has to see what was
     // stored before it was set.
     bool GetFlag(int flag) => (Volatile.Read(ref state) & flag) != 0;
@@ -83,7 +99,7 @@ public abstract class OpenXmlSimpleType : ICloneable
 
     internal void MarkAsLoaded() => SetNumber(SaveNumber.Loaded);
 
-    void SetNumber(int number) => state = (number << flagBits) | (state & (innerValueFlag | itemsHandedOutFlag));
+    void SetNumber(int number) => state = (number << flagBits) | (state & flags);
 
     /// <summary>
     /// Gets or sets the inner XML text.

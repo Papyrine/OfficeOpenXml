@@ -139,9 +139,39 @@ static class SchemaCorrections
         },
     };
 
+    /// <summary>
+    /// The attributes that are a whole number of twips in the data, and that the standard also allows a unit for. Its types
+    /// for them are ST_TwipsMeasure, ST_SignedTwipsMeasure and ST_MeasurementOrPercent.
+    /// </summary>
+    /// <remarks>
+    /// These are all of them. The data has the other attributes with these types as strings, with a pattern for the unit.
+    /// Word 16.0 reads a unit in each, and writes one in strict documents, except in w:tblpPr and w:trHeight. In the
+    /// standard, m:lMargin and the other lengths of equations can have a unit too, but Word doesn't read it.
+    /// </remarks>
+    static readonly (TypedQName Type, QName[] Attributes)[] lengths =
+    [
+        ("w:CT_FramePr/w:framePr", ["w:h"]),
+        ("w:CT_TabStop/w:tab", ["w:pos"]),
+        ("w:CT_FitText/w:fitText", ["w:val"]),
+        ("w:CT_TblWidthDxaNil/", ["w:w"]),
+        ("w:CT_TblWidthShort/w:tblInd", ["w:w"]),
+        ("w:CT_TblPPr/w:tblpPr", ["w:leftFromText", "w:rightFromText", "w:topFromText", "w:bottomFromText", "w:tblpX", "w:tblpY"]),
+        ("w:CT_Height/w:trHeight", ["w:val"]),
+        ("w:CT_PageSz/w:pgSz", ["w:w", "w:h"]),
+        ("w:CT_PageMar/w:pgMar", ["w:top", "w:right", "w:bottom", "w:left", "w:header", "w:footer", "w:gutter"]),
+
+        // The attribute is in the base type, which w:bookFoldPrintingSheets has too. That is a number of pages.
+        ("w:CT_NonNegativeShort/w:defaultTabStop", ["w:val"]),
+    ];
+
     public static void Apply(SchemaNamespace schema)
     {
         AddMissingValues(schema);
+
+        if (schema.TargetNamespace == word)
+        {
+            MarkLengths(schema);
+        }
 
         if (!corrections.TryGetValue(schema.TargetNamespace, out var ofNamespace))
         {
@@ -170,6 +200,29 @@ static class SchemaCorrections
                 },
             ];
         }
+    }
+
+    static void MarkLengths(SchemaNamespace schema)
+    {
+        foreach (var (name, names) in lengths)
+        {
+            var type = Find(name);
+
+            // The type of an element can have its attributes in an abstract type without a name
+            var attributes = type.Attributes.Count == 0 && type.IsDerived
+                ? Find(new(name.Type, QName.Parse(""))).Attributes
+                : type.Attributes;
+
+            if (names.Any(length => attributes.FirstOrDefault(_ => length.Equals(_.QName)) is not {Type: "Int16Value" or "Int32Value" or "UInt32Value"}))
+            {
+                throw NoLongerMatches(name);
+            }
+
+            type.Lengths = names;
+        }
+
+        SchemaType Find(TypedQName name) =>
+            schema.Types.FirstOrDefault(_ => name.Equals(_.Name)) ?? throw NoLongerMatches(name);
     }
 
     static void AddMissingValues(SchemaNamespace schema)

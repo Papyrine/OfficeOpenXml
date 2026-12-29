@@ -49,6 +49,7 @@ class ElementMetadata : IElementMetadata
         List<ElementFactory>? children;
         List<IValidator>? constraints;
         OpenXmlSchemaType type;
+        string[] lengths = [];
 
         /// <summary>
         /// Adds an attribute. The property is given by its name, and not as an expression such as <c>_ => _.Id</c>. An
@@ -76,6 +77,11 @@ class ElementMetadata : IElementMetadata
 
             Add(attribute);
         }
+
+        /// <summary>
+        /// Lets attributes that were added as a whole number be a length with a unit, such as 72pt.
+        /// </summary>
+        public void AllowUnits(params string[] names) => lengths = [.. lengths, .. names];
 
         public void AddConstraint(SemanticConstraint constraint)
         {
@@ -127,6 +133,11 @@ class ElementMetadata : IElementMetadata
             for (var i = 0; i < attributes.Length; i++)
             {
                 attributes[i] = this.attributes[i].Build();
+            }
+
+            foreach (var length in lengths)
+            {
+                attributes[AttributeCollection.IndexOf(attributes, CreateQName(length))].AllowsUnit = true;
             }
 
             return attributes;

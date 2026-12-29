@@ -4171,6 +4171,7 @@ public partial class FrameProperties : OpenXmlLeafElement
         builder.AddAttribute<EnumValue<VerticalAlignmentValues>>("w:yAlign", nameof(YAlign));
         builder.AddAttribute<EnumValue<HeightRuleValues>>("w:hRule", nameof(HeightType));
         builder.AddAttribute<OnOffValue>("w:anchorLock", nameof(AnchorLock));
+        builder.AllowUnits("w:h");
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FrameProperties>(deep);
@@ -6800,6 +6801,7 @@ public partial class FitText : OpenXmlLeafElement
             _.AddValidator(new NumberValidator() { MaxInclusive = (31680L) });
         });
         builder.AddAttribute<Int32Value>("w:id", nameof(Id));
+        builder.AllowUnits("w:val");
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<FitText>(deep);
@@ -13470,6 +13472,7 @@ public partial class TableRowHeight : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.AddAttribute<UInt32Value>("w:val", nameof(Val), new NumberValidator() { MaxInclusive = (31680L) });
         builder.AddAttribute<EnumValue<HeightRuleValues>>("w:hRule", nameof(HeightType));
+        builder.AllowUnits("w:val");
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TableRowHeight>(deep);
@@ -13542,6 +13545,7 @@ public partial class TablePositionProperties : OpenXmlLeafElement
         builder.AddAttribute<Int32Value>("w:tblpX", nameof(TablePositionX), new NumberValidator() { MinInclusive = (-31680L), MaxInclusive = (31680L) });
         builder.AddAttribute<EnumValue<VerticalAlignmentValues>>("w:tblpYSpec", nameof(TablePositionYAlignment));
         builder.AddAttribute<Int32Value>("w:tblpY", nameof(TablePositionY), new NumberValidator() { MinInclusive = (-31680L), MaxInclusive = (31680L) });
+        builder.AllowUnits("w:leftFromText", "w:rightFromText", "w:topFromText", "w:bottomFromText", "w:tblpX", "w:tblpY");
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TablePositionProperties>(deep);
@@ -13628,6 +13632,7 @@ public partial class TableIndentation : OpenXmlLeafElement
         builder.SetSchema(ElementType);
         builder.AddAttribute<Int32Value>("w:w", nameof(Width));
         builder.AddAttribute<EnumValue<TableWidthUnitValues>>("w:type", nameof(Type));
+        builder.AllowUnits("w:w");
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TableIndentation>(deep);
@@ -14066,6 +14071,7 @@ public partial class PageSize : OpenXmlLeafElement
         builder.AddAttribute<UInt32Value>("w:h", nameof(Height), new NumberValidator() { MaxInclusive = (31680L) });
         builder.AddAttribute<EnumValue<PageOrientationValues>>("w:orient", nameof(Orient));
         builder.AddAttribute<UInt16Value>("w:code", nameof(Code));
+        builder.AllowUnits("w:w", "w:h");
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PageSize>(deep);
@@ -14108,6 +14114,7 @@ public partial class PageMargin : OpenXmlLeafElement
         builder.AddAttribute<UInt32Value>("w:header", nameof(Header), new NumberValidator() { MaxInclusive = (31680L) });
         builder.AddAttribute<UInt32Value>("w:footer", nameof(Footer), new NumberValidator() { MaxInclusive = (31680L) });
         builder.AddAttribute<UInt32Value>("w:gutter", nameof(Gutter), new NumberValidator() { MaxInclusive = (31680L) });
+        builder.AllowUnits("w:top", "w:right", "w:bottom", "w:left", "w:header", "w:footer", "w:gutter");
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<PageMargin>(deep);
@@ -17402,6 +17409,7 @@ public partial class TabStop : OpenXmlLeafElement
             _.AddValidator(RequiredValidator.Instance);
             _.AddValidator(new NumberValidator() { MinInclusive = (-31680L), MaxInclusive = (31680L) });
         });
+        builder.AllowUnits("w:pos");
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<TabStop>(deep);
@@ -26679,6 +26687,7 @@ public abstract partial class TableWidthDxaNilType : OpenXmlLeafElement
             _.AddValidator(new NumberValidator() { MinInclusive = (0L) });
         });
         builder.AddAttribute<EnumValue<TableWidthValues>>("w:type", nameof(Type), RequiredValidator.Instance);
+        builder.AllowUnits("w:w");
     }
 }
 
@@ -28260,6 +28269,7 @@ public partial class DefaultTabStop : NonNegativeShortType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
+        builder.AllowUnits("w:val");
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DefaultTabStop>(deep);

@@ -482,6 +482,13 @@ public static class DataModelWriterExtensions
                 writer.WriteLine(");");
             }
 
+            if (containingType.Lengths.Count > 0)
+            {
+                writer.Write("builder.AllowUnits(");
+                writer.WriteJoin(", ", containingType.Lengths.Select(_ => $"\"{_}\""));
+                writer.WriteLine(");");
+            }
+
             if (containingType.Particle is not null)
             {
                 writer.Write("builder.Particle = ");

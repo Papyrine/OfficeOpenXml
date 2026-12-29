@@ -16,9 +16,9 @@ static class SaveNumber
     /// </summary>
     public const int First = 1;
 
-    // Values keep two flags in the same int. This is half of what that leaves, so that threads that get here at the same
+    // Values keep three flags in the same int. This is half of what that leaves, so that threads that get here at the same
     // time can't exceed it.
-    const int limit = int.MaxValue / 8;
+    const int limit = int.MaxValue / 16;
 
     static int current = First;
 
@@ -26,7 +26,7 @@ static class SaveNumber
 
     /// <summary>
     /// Starts the next number. Values that were changed before this have an earlier one. Returns false when there are no
-    /// numbers left, which is after 268 million saves. Parts can't tell then that they were saved.
+    /// numbers left, which is after 134 million saves. Parts can't tell then that they were saved.
     /// </summary>
     public static bool TryStartNext(out int number)
     {

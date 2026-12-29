@@ -70,7 +70,8 @@ sealed class NumberValidator : VersionedValidator, INameProvider
 
         var id = current.IsAttribute ? "Sch_AttributeValueDataTypeDetailed" : "Sch_ElementValueDataTypeDetailed";
 
-        if (!current.Value.IsValid)
+        if (!current.Value.IsValid &&
+            !IsLength(current.Value, context.FileFormat))
         {
             if (string.IsNullOrEmpty(current.Value.InnerText))
             {
@@ -141,6 +142,15 @@ sealed class NumberValidator : VersionedValidator, INameProvider
             }
         }
     }
+
+    // The schema files have this pattern since Office 2010 for lengths that are strings, such as the indentation of a
+    // paragraph. In the standard, those that are numbers here have the same types.
+    static bool IsLength(OpenXmlSimpleType value, FileFormatVersions version) =>
+        value is {AllowsUnit: true, HasValue: true, InnerText: { } text} &&
+        version.AtLeast(FileFormatVersions.Office2010) &&
+        isLength(text);
+
+    static readonly Func<string, bool> isLength = SchemaPattern.Find(@"-?[0-9]+(\.[0-9]+)?(mm|cm|in|pt|pc|pi)");
 
     // Getting it takes longer than the checks, so it is only done for an error
     static string GetDescription(ValidationElement current) => current.IsAttribute ? ValidationResources.Sch_AttributeValueDataTypeDetailed : ValidationResources.Sch_ElementValueDataTypeDetailed;

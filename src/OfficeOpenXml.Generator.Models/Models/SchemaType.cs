@@ -31,6 +31,11 @@ public class SchemaType
 
     public IReadOnlyList<SchemaAttribute> Attributes { get; init; } = [];
 
+    /// <summary>
+    /// Attributes that are a whole number of twips, and that can also be a length with a unit. The data doesn't have this.
+    /// </summary>
+    public IReadOnlyList<QName> Lengths { get; set; } = [];
+
     public IReadOnlyList<SchemaElement> Children { get; set; } = [];
 
     public IReadOnlyList<TypedQName> AdditionalElements { get; set; } = [];

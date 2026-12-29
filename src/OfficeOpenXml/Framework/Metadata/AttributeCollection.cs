@@ -108,7 +108,7 @@ readonly struct AttributeCollection(ReadOnlyArray<AttributeMetadata> tags, objec
                         return (OpenXmlSimpleType?) current;
                     }
 
-                    var created = Property.CreateNew();
+                    var created = CreateNew();
                     created.InnerText = text;
 
                     // The text is what was loaded, or it was set in a way that marked the element as changed. So a
@@ -123,7 +123,16 @@ readonly struct AttributeCollection(ReadOnlyArray<AttributeMetadata> tags, objec
                 }
             }
 
-            set => collection.data[index] = value;
+            set
+            {
+                if (value is not null &&
+                    Property.AllowsUnit)
+                {
+                    value.AllowsUnit = true;
+                }
+
+                collection.data[index] = value;
+            }
         }
 
         /// <summary>
@@ -152,7 +161,7 @@ readonly struct AttributeCollection(ReadOnlyArray<AttributeMetadata> tags, objec
                 else
                 {
                     // An attribute without text still needs a value, to be written
-                    collection.data[index] = Property.CreateNew();
+                    collection.data[index] = CreateNew();
                 }
             }
         }
@@ -161,5 +170,17 @@ readonly struct AttributeCollection(ReadOnlyArray<AttributeMetadata> tags, objec
         /// Gets the text or the value, whichever the attribute has now.
         /// </summary>
         public object? RawValue => collection.data[index];
+
+        OpenXmlSimpleType CreateNew()
+        {
+            var created = Property.CreateNew();
+
+            if (Property.AllowsUnit)
+            {
+                created.AllowsUnit = true;
+            }
+
+            return created;
+        }
     }
 }

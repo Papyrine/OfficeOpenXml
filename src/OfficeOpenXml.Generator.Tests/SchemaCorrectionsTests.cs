@@ -48,6 +48,22 @@ public class SchemaCorrectionsTests
     const string tableAlignment = "w:ST_TblJc";
     const string textAnchor = "a:ST_TextAnchoringType";
 
+    const string nonNegativeShort = "w:CT_NonNegativeShort/";
+
+    static readonly (string Name, string Type, string[] Attributes)[] lengths =
+    [
+        ("w:CT_FramePr/w:framePr", "UInt32Value", ["w:h"]),
+        ("w:CT_TabStop/w:tab", "Int32Value", ["w:pos"]),
+        ("w:CT_FitText/w:fitText", "UInt32Value", ["w:val"]),
+        ("w:CT_TblWidthDxaNil/", "Int16Value", ["w:w"]),
+        ("w:CT_TblWidthShort/w:tblInd", "Int32Value", ["w:w"]),
+        ("w:CT_TblPPr/w:tblpPr", "Int16Value", ["w:leftFromText", "w:rightFromText", "w:topFromText", "w:bottomFromText", "w:tblpX", "w:tblpY"]),
+        ("w:CT_Height/w:trHeight", "UInt32Value", ["w:val"]),
+        ("w:CT_PageSz/w:pgSz", "UInt32Value", ["w:w", "w:h"]),
+        ("w:CT_PageMar/w:pgMar", "UInt32Value", ["w:top", "w:right", "w:bottom", "w:left", "w:header", "w:footer", "w:gutter"]),
+        ($"{nonNegativeShort}w:defaultTabStop", "Int16Value", ["w:val"]),
+    ];
+
     // As they are in the schema files, with fewer of the elements of Word
     const string runParticle =
         """
@@ -582,6 +598,37 @@ public class SchemaCorrectionsTests
     }
 
     /// <summary>
+    /// The attribute of w:defaultTabStop is in its base type. The other element with that type has a number of pages.
+    /// </summary>
+    [Test]
+    public async Task LengthsAreMarked()
+    {
+        var marked = ReadRunProperties().Types
+            .Where(_ => _.Lengths.Count > 0)
+            .Select(_ => $"{_.Name}: {string.Join(", ", _.Lengths)}");
+
+        await Assert.That(marked).IsEquivalentTo(
+            lengths.Select(_ => $"{_.Name}: {string.Join(", ", _.Attributes)}"),
+            CollectionOrdering.Matching);
+    }
+
+    [Test]
+    [Arguments("w:CT_TabStop/w:tab", "CT_TabStop")]
+    [Arguments("w:CT_TabStop/w:tab", "w:pos")]
+    [Arguments("w:CT_TabStop/w:tab", "Int32Value")]
+    [Arguments(nonNegativeShort, "CT_NonNegativeShort")]
+    [Arguments(nonNegativeShort, "Int16Value")]
+    public async Task FailsWhenALengthWasCorrected(string name, string renamed)
+    {
+        string[] types = [.. LengthTypes().Select(_ => _.Contains($"\"{name}\"") ? _.Replace(renamed, $"{renamed}2") : _)];
+
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(word, types));
+
+        // The base type is only looked for when the type itself has no attributes
+        await Assert.That(exception.Message).Contains(name.TrimEnd('/'));
+    }
+
+    /// <summary>
     /// The classes of the types that are renamed keep their names, and the type that is added gets one.
     /// </summary>
     [Test]
@@ -637,13 +684,38 @@ public class SchemaCorrectionsTests
                 Type(workbookExtension, workbookExtensionParticle),
             ]);
 
+    // The types with lengths have to be there too
     static SchemaNamespace ReadRunProperties(string? changed = null, Func<string, string>? change = null) =>
         Read(
             word,
             [
                 .. new[] {defaultRun, styleRun, listRun}
                     .Select(_ => RunPropertiesType(_, _ == changed ? change : null)),
+                .. LengthTypes(),
             ]);
+
+    /// <summary>
+    /// As in the schema files, with only the attributes that are lengths, and one type for all of an element's.
+    /// </summary>
+    static IEnumerable<string> LengthTypes()
+    {
+        foreach (var (name, type, attributes) in lengths)
+        {
+            if (name.StartsWith(nonNegativeShort))
+            {
+                yield return Attributes(nonNegativeShort, type, attributes);
+                yield return $$"""{ "Name": "{{name}}", "Summary": "", "BaseClass": "NonNegativeShortType", "IsDerived": true }""";
+                yield return $$"""{ "Name": "{{nonNegativeShort}}w:bookFoldPrintingSheets", "Summary": "", "BaseClass": "NonNegativeShortType", "IsDerived": true }""";
+            }
+            else
+            {
+                yield return Attributes(name, type, attributes);
+            }
+        }
+
+        static string Attributes(string name, string type, string[] attributes) =>
+            $$"""{ "Name": "{{name}}", "Summary": "", "BaseClass": "", "Attributes": [ {{string.Join(", ", attributes.Select(_ => $$"""{ "QName": "{{_}}", "Type": "{{type}}", "PropertyComments": "" }"""))}} ] }""";
+    }
 
     /// <summary>
     /// As in the schema files, with fewer elements in each group.

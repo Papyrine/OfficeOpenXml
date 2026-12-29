@@ -65,7 +65,7 @@ public abstract class OpenXmlSimpleValue<T> : OpenXmlSimpleType
     {
         get
         {
-            if (!InnerValue.HasValue && ShouldParse(TextValue) && TryParse(TextValue, out var parsed))
+            if (!InnerValue.HasValue && ShouldParse(TextValue) && TryParse(GetNumber(TextValue), out var parsed))
             {
                 InnerValue = parsed;
             }
@@ -83,7 +83,7 @@ public abstract class OpenXmlSimpleValue<T> : OpenXmlSimpleType
         {
             if (!InnerValue.HasValue && InnerText is not null && ShouldParse(InnerText))
             {
-                InnerValue = Parse(InnerText);
+                InnerValue = Parse(GetNumber(InnerText));
             }
 
             return InnerValue!.Value;
@@ -121,6 +121,16 @@ public abstract class OpenXmlSimpleValue<T> : OpenXmlSimpleType
     }
 
     private protected virtual bool ShouldParse(string? value) => !string.IsNullOrEmpty(value);
+
+    // What is parsed: the text, or the number of twips of a length with a unit. The text itself stays as it is, so
+    // reading the value doesn't change what is saved.
+    [return: NotNullIfNotNull(nameof(text))]
+    string? GetNumber(string? text) =>
+        AllowsUnit &&
+        text is not null &&
+        UnitLength.TryGetTwips(text, out var twips)
+            ? twips
+            : text;
 
     private protected virtual void ValidateSet(T value)
     {
