@@ -1,6 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System.Runtime.ExceptionServices;
+
 sealed class PartRelationshipsFeature(OpenXmlPartContainer owner) :
     IPartRelationshipsFeature,
     IReferenceRelationshipsFeature
@@ -109,85 +111,106 @@ sealed class PartRelationshipsFeature(OpenXmlPartContainer owner) :
 
         var openXmlPackage = owner.InternalOpenXmlPackage;
         var sourcePart = owner as OpenXmlPart;
-        var partLookup = LoadedParts;
 
         referenceRelationships = [with(StringComparer.Ordinal)];
         parts = [with(StringComparer.Ordinal)];
 
         var relationships = sourcePart?.Relationships ?? openXmlPackage.Relationships;
 
+        // A relationship that can't be loaded doesn't keep the others from being loaded. This is only done once, so they would
+        // be missing without an error for whoever goes on after the exception.
+        ExceptionDispatchInfo? failure = null;
         foreach (var relationship in relationships)
         {
-            if (relationship.RelationshipType == HyperlinkRelationship.RelationshipTypeConst)
+            try
             {
-                // Fix bug #517956 - both internal and external hyperlinks should be loaded as HyperlinkRelationship.
-                referenceRelationships.Add(relationship.Id, new HyperlinkRelationship(relationship.TargetUri, relationship.TargetMode == TargetMode.External, relationship.Id)
+                Load(relationship, openXmlPackage, sourcePart, parts, referenceRelationships);
+            }
+            catch (Exception exception)
+            {
+                failure ??= ExceptionDispatchInfo.Capture(exception);
+            }
+        }
+
+        failure?.Throw();
+    }
+
+    void Load(
+        IPackageRelationship relationship,
+        OpenXmlPackage openXmlPackage,
+        OpenXmlPart? sourcePart,
+        Dictionary<string, OpenXmlPart> parts,
+        Dictionary<string, ReferenceRelationship> referenceRelationships)
+    {
+        if (relationship.RelationshipType == HyperlinkRelationship.RelationshipTypeConst)
+        {
+            // Fix bug #517956 - both internal and external hyperlinks should be loaded as HyperlinkRelationship.
+            referenceRelationships.Add(relationship.Id, new HyperlinkRelationship(relationship.TargetUri, relationship.TargetMode == TargetMode.External, relationship.Id)
+            {
+                Container = owner
+            });
+        }
+        else
+        {
+            if (relationship.TargetMode == TargetMode.Internal)
+            {
+                if (!relationship.TargetUri.ToString().Equals("NULL", StringComparison.OrdinalIgnoreCase))
                 {
-                    Container = owner
-                });
+                    // Resolve the Relationship Target Uri
+                    //   so the Document Part can be retrieved.
+
+                    // when sourcePart is null, use the package root as sourceUri.
+                    var sourceUri = sourcePart is null ? new("/", UriKind.Relative) : sourcePart.Uri;
+                    var uriTarget = PackUriHelper.ResolvePartUri(sourceUri, relationship.TargetUri);
+
+                    var partLookup = LoadedParts;
+                    if (partLookup.TryGetPart(uriTarget, out var child))
+                    {
+                        // shared part, already loaded
+
+                        // shared part should have same relationship type
+                        if (child.RelationshipType != relationship.RelationshipType)
+                        {
+                            throw new OpenXmlPackageException(ExceptionMessages.SamePartWithDifferentRelationshipType);
+                        }
+
+                        Add(parts, relationship.Id, child);
+                    }
+                    else if (DataPartReferenceRelationship.IsDataPartReferenceRelationship(relationship.RelationshipType))
+                    {
+                        var loaded = LoadedDataParts;
+
+                        if (!loaded.TryGetDataPart(uriTarget, out var dataPart))
+                        {
+                            // Load the part as MediaDataPart.
+                            var packagePart = openXmlPackage.Package.GetPart(uriTarget);
+                            dataPart = new MediaDataPart(openXmlPackage, packagePart);
+                            loaded.Add(dataPart);
+                        }
+
+                        // Already loaded data part. Create reference relationship.
+                        var referenceRelationship = DataPartReferenceRelationship.Create(owner, dataPart, relationship.RelationshipType, relationship.Id);
+                        referenceRelationships.Add(relationship.Id, referenceRelationship);
+                    }
+                    else
+                    {
+                        child = CreateOpenXmlPart(relationship.RelationshipType);
+                        child.MCSettings = openXmlPackage.MarkupCompatibilityProcessSettings;
+
+                        // Throws when there is no such part, so it is only added to the loaded parts after that
+                        child.Load(openXmlPackage, sourcePart, uriTarget, relationship.Id);
+                        partLookup.Add(uriTarget, child);
+
+                        Add(parts, relationship.Id, child);
+                    }
+                }
             }
             else
             {
-                if (relationship.TargetMode == TargetMode.Internal)
+                referenceRelationships.Add(relationship.Id, new ExternalRelationship(relationship.TargetUri, relationship.RelationshipType, relationship.Id)
                 {
-                    if (!relationship.TargetUri.ToString().Equals("NULL", StringComparison.OrdinalIgnoreCase))
-                    {
-                        // Resolve the Relationship Target Uri
-                        //   so the Document Part can be retrieved.
-
-                        // when sourcePart is null, use the package root as sourceUri.
-                        var sourceUri = sourcePart is null ? new("/", UriKind.Relative) : sourcePart.Uri;
-                        var uriTarget = PackUriHelper.ResolvePartUri(sourceUri, relationship.TargetUri);
-
-                        if (partLookup.TryGetPart(uriTarget, out var child))
-                        {
-                            // shared part, already loaded
-
-                            // shared part should have same relationship type
-                            if (child.RelationshipType != relationship.RelationshipType)
-                            {
-                                throw new OpenXmlPackageException(ExceptionMessages.SamePartWithDifferentRelationshipType);
-                            }
-
-                            Add(parts, relationship.Id, child);
-                        }
-                        else if (DataPartReferenceRelationship.IsDataPartReferenceRelationship(relationship.RelationshipType))
-                        {
-                            var loaded = LoadedDataParts;
-
-                            if (!loaded.TryGetDataPart(uriTarget, out var dataPart))
-                            {
-                                // Load the part as MediaDataPart.
-                                var packagePart = openXmlPackage.Package.GetPart(uriTarget);
-                                dataPart = new MediaDataPart(openXmlPackage, packagePart);
-                                loaded.Add(dataPart);
-                            }
-
-                            // Already loaded data part. Create reference relationship.
-                            var referenceRelationship = DataPartReferenceRelationship.Create(owner, dataPart, relationship.RelationshipType, relationship.Id);
-                            referenceRelationships.Add(relationship.Id, referenceRelationship);
-                        }
-                        else
-                        {
-                            child = CreateOpenXmlPart(relationship.RelationshipType);
-                            child.MCSettings = openXmlPackage.MarkupCompatibilityProcessSettings;
-
-                            // add it to loaded part list
-                            partLookup.Add(uriTarget, child);
-
-                            child.Load(openXmlPackage, sourcePart, uriTarget, relationship.Id);
-
-                            Add(parts, relationship.Id, child);
-                        }
-                    }
-                }
-                else
-                {
-                    referenceRelationships.Add(relationship.Id, new ExternalRelationship(relationship.TargetUri, relationship.RelationshipType, relationship.Id)
-                    {
-                        Container = owner
-                    });
-                }
+                    Container = owner
+                });
             }
         }
     }

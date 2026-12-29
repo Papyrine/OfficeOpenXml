@@ -322,6 +322,87 @@ public class OpenXmlPackageTests
         await Assert.That(spd).IsNotNull();
     }
 
+    // The relationships are only loaded once. So whoever goes on after the exception has to get all the others then,
+    // because nothing tells them that some are missing.
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task MissingPartKeepsNoOthersFromLoading(bool isEditable)
+    {
+        using var stream = CreateWordDocumentWithoutImage(isInHeader: false);
+
+        using (var document = WordprocessingDocument.Open(stream, isEditable))
+        {
+            var main = document.MainDocumentPart!;
+            var exception = Assert.ThrowsExactly<InvalidOperationException>(() => _ = main.Document);
+            await Assert.That(exception.Message).Contains("image");
+
+            await Assert.That(main.Document!.Body).IsNotNull();
+            await CheckParts(main);
+
+            using var copy = new MemoryStream();
+            using var clone = document.Clone(copy);
+            await CheckParts(clone.MainDocumentPart!);
+        }
+
+        static async Task CheckParts(MainDocumentPart main)
+        {
+            await Assert.That(main.Parts.Select(_ => _.RelationshipId)).IsEquivalentTo(["first", "header", "last"]);
+            await Assert.That(main.HyperlinkRelationships.Single().Id).IsEqualTo("link");
+            await Assert.That(main.ExternalRelationships.Single().Id).IsEqualTo("external");
+        }
+    }
+
+    // The second of the two parts that refer to it got a part for it, and everything that used that part threw
+    [Test]
+    public async Task MissingPartOfTwoPartsIsMissingInBoth()
+    {
+        using var stream = CreateWordDocumentWithoutImage(isInHeader: true);
+        using var document = WordprocessingDocument.Open(stream, false);
+
+        var main = document.MainDocumentPart!;
+        Assert.ThrowsExactly<InvalidOperationException>(() => _ = main.Parts.Count());
+
+        var header = main.HeaderParts.Single();
+        Assert.ThrowsExactly<InvalidOperationException>(() => _ = header.Parts.Count());
+        await Assert.That(header.Parts).IsEmpty();
+        await Assert.That(document.GetAllParts().Select(_ => _.ContentType).Where(_ => _.StartsWith("image"))).IsEmpty();
+    }
+
+    // The main part, and maybe also the header, refers to an image that isn't in the package
+    static MemoryStream CreateWordDocumentWithoutImage(bool isInHeader)
+    {
+        var stream = new MemoryStream();
+        string image;
+        using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
+        {
+            var main = document.AddMainDocumentPart();
+            main.Document = new(new Body());
+            main.AddNewPart<StyleDefinitionsPart>("first").Styles = new();
+            var imagePart = main.AddImagePart(ImagePartType.Png, "image");
+            imagePart.FeedData(new MemoryStream([1, 2, 3]));
+            image = imagePart.Uri.OriginalString.TrimStart('/');
+            var header = main.AddNewPart<HeaderPart>("header");
+            header.Header = new();
+            if (isInHeader)
+            {
+                header.AddPart(imagePart, "image");
+            }
+
+            main.AddNewPart<FooterPart>("last").Footer = new();
+            main.AddHyperlinkRelationship(new("http://localhost/"), true, "link");
+            main.AddExternalRelationship("urn:external", new("http://localhost/"), "external");
+        }
+
+        using (var zip = new ZipArchive(stream, ZipArchiveMode.Update, leaveOpen: true))
+        {
+            zip.GetEntry(image)!.Delete();
+        }
+
+        stream.Position = 0;
+        return stream;
+    }
+
     [Test]
     public async Task IsEncryptedOfficeFile_ReturnsTrue_ForEncryptedFile()
     {
