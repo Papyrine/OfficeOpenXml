@@ -6,6 +6,12 @@ interface IRelationshipFilterFeature
     void AddFilter(Action<PackageRelationshipBuilder> action);
 
     /// <summary>
+    /// Adds an action that is called with the target of each relationship before it is created. When it throws,
+    /// nothing is added.
+    /// </summary>
+    void AddCreating(Action<Uri> action);
+
+    /// <summary>
     /// Adds an action that is called for each relationship that is created, after it has been added.
     /// </summary>
     void AddCreated(Action<PackageRelationshipBuilder> action);

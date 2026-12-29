@@ -88,6 +88,8 @@ static class OpenXmlPackageBuilderExtensions
 
             if (compatLevel == CompatibilityLevel.Version_2_20)
             {
+                package.RejectReplacedTargets();
+
                 // Before v3.0, all parts were eagerly loaded
                 package.LoadAllParts();
             }

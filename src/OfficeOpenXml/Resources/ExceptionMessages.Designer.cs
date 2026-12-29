@@ -524,6 +524,15 @@ internal class ExceptionMessages {
     }
     
     /// <summary>
+    ///   Looks up a localized string similar to The target &apos;{0}&apos; of a relationship isn&apos;t a valid URI. A package with CompatibilityLevel.Version_2_20 can&apos;t have such a target, but one with a later level can..
+    /// </summary>
+    internal static string MalformedUriNotSupported {
+        get {
+            return ResourceManager.GetString("MalformedUriNotSupported", resourceCulture);
+        }
+    }
+    
+    /// <summary>
     ///   Looks up a localized string similar to An Audio / Video part shall not have implicit or explicit relationships to other parts defined by Open XML Standard..
     /// </summary>
     internal static string MediaDataPartShouldNotReferenceOtherParts {

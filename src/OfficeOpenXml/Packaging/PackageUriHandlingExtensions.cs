@@ -47,6 +47,19 @@ static class PackageUriHandlingExtensions
         return features;
     }
 
+    // For a package that doesn't replace such targets. It doesn't put them back either, so one that another package
+    // replaced would be written with the address that was made up for it, and be lost.
+    public static void RejectReplacedTargets(this OpenXmlPackage package) =>
+        package.Features
+            .GetRequired<IRelationshipFilterFeature>()
+            .AddCreating(_ =>
+            {
+                if (_ is RewrittenUri uri)
+                {
+                    throw new OpenXmlPackageException(SR.Format(ExceptionMessages.MalformedUriNotSupported, uri.Target));
+                }
+            });
+
     enum Targets
     {
         // Replaces each target that isn't a URI with an address that is one

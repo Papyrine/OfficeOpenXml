@@ -114,14 +114,27 @@ public static class CloneableExtensions
     /// <param name="openSettings">The advanced settings for opening a document.</param>
     /// <returns>The cloned document.</returns>
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, string path, bool isEditable, OpenSettings? openSettings)
-        where TPackage : OpenXmlPackage =>
-        openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
-              .Create()
-              .UseSettings(openSettings ?? new())
-              .Build()
-              .Open(path, PackageOpenMode.Create)
-              .CopyFrom(openXmlPackage)
-              .Reload(isEditable);
+        where TPackage : OpenXmlPackage
+    {
+        var clone = openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
+            .Create()
+            .UseSettings(openSettings ?? new())
+            .Build()
+            .Open(path, PackageOpenMode.Create);
+
+        try
+        {
+            return clone
+                .CopyFrom(openXmlPackage)
+                .Reload(isEditable);
+        }
+        catch
+        {
+            // The file would stay open until the clone was finalized
+            clone.Dispose();
+            throw;
+        }
+    }
 
     /// <summary>
     /// Creates a clone of this OpenXml package, opened on the specified instance

@@ -13,6 +13,7 @@ abstract class PackageFeatureBase : IPackage,
 {
     RelationshipCollection? relationships;
     Action<PackageRelationshipBuilder>? relationshipFilter;
+    Action<Uri>? relationshipCreating;
     Action<PackageRelationshipBuilder>? relationshipCreated;
     Action<Uri>? relationshipsReading;
     Dictionary<Uri, PackagePart>? parts;
@@ -188,6 +189,11 @@ abstract class PackageFeatureBase : IPackage,
 
     void IRelationshipFilterFeature.AddFilter(Action<PackageRelationshipBuilder> action)
         => relationshipFilter += action;
+
+    internal void RunCreating(Uri targetUri) => relationshipCreating?.Invoke(targetUri);
+
+    void IRelationshipFilterFeature.AddCreating(Action<Uri> action)
+        => relationshipCreating += action;
 
     internal void RunCreated(PackageRelationshipBuilder relationship) => relationshipCreated?.Invoke(relationship);
 
@@ -408,6 +414,7 @@ abstract class PackageFeatureBase : IPackage,
 
         public IPackageRelationship Create(Uri targetUri, TargetMode targetMode, string relationshipType, string? id = null)
         {
+            Feature.RunCreating(targetUri);
             Load();
 
             // After the package was opened again, it reads the relationships again before it changes them

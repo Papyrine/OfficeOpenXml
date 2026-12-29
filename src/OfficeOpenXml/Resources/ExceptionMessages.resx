@@ -405,6 +405,9 @@
   <data name="MalformedUri" xml:space="preserve">
     <value>The package contains malformed URI relationships. Please ensure the package is opened with a stream (that is seekable) or a file path to have the SDK automatically handle these scenarios.</value>
   </data>
+  <data name="MalformedUriNotSupported" xml:space="preserve">
+    <value>The target '{0}' of a relationship isn't a valid URI. A package with CompatibilityLevel.Version_2_20 can't have such a target, but one with a later level can.</value>
+  </data>
   <data name="FailedToOpenPackage" xml:space="preserve">
     <value>Package could not be opened for stream. See inner exception for details and be aware that there are behavior differences in stream support between .NET Framework and Core.</value>
   </data>

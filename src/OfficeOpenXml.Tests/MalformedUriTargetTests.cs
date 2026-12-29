@@ -179,6 +179,79 @@ public class MalformedUriTargetTests
         await Assert.That(ExternalTargets(stream.ToArray())).IsEquivalentTo([target, added], CollectionOrdering.Matching);
     }
 
+    static readonly OpenSettings olderLevel = new() {CompatibilityLevel = CompatibilityLevel.Version_2_20};
+
+    // A document with this level doesn't replace such targets, and doesn't put them back. The clone got the made-up
+    // address, and kept it.
+    [Test]
+    public async Task CloningToAnOlderCompatibilityLevelThrows()
+    {
+        using var source = GetStream(TestFiles.Malformed_uri_xlsx);
+        using var document = SpreadsheetDocument.Open(source, isEditable: false);
+        using var file = TemporaryFile.Create();
+        using var packageStream = new MemoryStream();
+        using var package = Package.Open(packageStream, FileMode.Create);
+
+        OpenXmlPackageException[] exceptions =
+        [
+            Assert.ThrowsExactly<OpenXmlPackageException>(() => document.Clone(new MemoryStream(), true, olderLevel)),
+            Assert.ThrowsExactly<OpenXmlPackageException>(() => document.Clone(file.Path, true, olderLevel)),
+            Assert.ThrowsExactly<OpenXmlPackageException>(() => document.Clone(package, olderLevel)),
+        ];
+
+        foreach (var exception in exceptions)
+        {
+            await Assert.That(exception.Message).Contains($"'{target}'");
+        }
+
+        // The file isn't in use anymore
+        File.Delete(file.Path);
+    }
+
+    [Test]
+    public async Task CloningToAnOlderCompatibilityLevelWithoutTheLink()
+    {
+        using var source = GetStream(TestFiles.Malformed_uri_xlsx, isEditable: true);
+        using var stream = new MemoryStream();
+
+        using (var document = SpreadsheetDocument.Open(source, isEditable: true))
+        {
+            var worksheetPart = document.WorkbookPart!.WorksheetParts.Single();
+
+            worksheetPart.DeleteReferenceRelationship(worksheetPart.HyperlinkRelationships.Single());
+            worksheetPart.AddHyperlinkRelationship(new(added), true);
+            document.Clone(stream, true, olderLevel).Dispose();
+        }
+
+        await Assert.That(ExternalTargets(stream.ToArray())).IsEquivalentTo([added], CollectionOrdering.Matching);
+    }
+
+    // Nothing is added, so the document can still be used and saved
+    [Test]
+    public async Task CopyingTheLinkToAnOlderCompatibilityLevelThrows()
+    {
+        using var source = GetStream(TestFiles.Malformed_uri_xlsx);
+        using var document = SpreadsheetDocument.Open(source, isEditable: false);
+        var uri = document.WorkbookPart!.WorksheetParts.Single().HyperlinkRelationships.Single().Uri;
+
+        using var stream = (MemoryStream) GetStream(TestFiles.Basicspreadsheet, isEditable: true);
+
+        using (var other = SpreadsheetDocument.Open(stream, isEditable: true, olderLevel))
+        {
+            var worksheetPart = other.WorkbookPart!.WorksheetParts.First();
+
+            Assert.ThrowsExactly<OpenXmlPackageException>(() => worksheetPart.AddHyperlinkRelationship(uri, true));
+            Assert.ThrowsExactly<OpenXmlPackageException>(() => worksheetPart.AddExternalRelationship("https://example.com/type", uri));
+
+            await Assert.That(worksheetPart.HyperlinkRelationships).IsEmpty();
+            await Assert.That(worksheetPart.ExternalRelationships).IsEmpty();
+
+            worksheetPart.AddHyperlinkRelationship(new(added), true);
+        }
+
+        await Assert.That(ExternalTargets(stream.ToArray())).IsEquivalentTo([added], CollectionOrdering.Matching);
+    }
+
     // Saving puts the target back. Before the next change to the relationships, the package has to get the
     // address again that it can read.
     [Test]
