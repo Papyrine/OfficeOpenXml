@@ -31,6 +31,6 @@ public class QNameTests
 
         await Assert.That(name.CompareTo(null)).IsGreaterThan(0);
         await Assert.That(typed.CompareTo(null)).IsGreaterThan(0);
-        await Assert.That(name.Equals((QName?) null)).IsFalse();
+        await Assert.That(name.Equals(null)).IsFalse();
     }
 }
