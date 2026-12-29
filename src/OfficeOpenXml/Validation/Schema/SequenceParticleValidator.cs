@@ -18,7 +18,7 @@ class SequenceParticleValidator : CompositeParticleValidator
     /// </summary>
     /// <param name="particleMatchInfo"></param>
     /// <param name="validationContext">The context information for validation.</param>
-    public override void TryMatchOnce(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
+    public override void TryMatchOnce(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
         Debug.Assert(particleMatchInfo.StartElement is not OpenXmlMiscNode);
 
@@ -46,7 +46,7 @@ class SequenceParticleValidator : CompositeParticleValidator
             // Use Reset() instead of new() to avoid heavy memory allocation and GC.
             childMatchInfo.Reset(next);
 
-            childConstraint.ParticleValidator.TryMatch(childMatchInfo, validationContext);
+            childConstraint.ParticleValidator.TryMatch(ref childMatchInfo, validationContext);
 
             // if the childMatchInfo.StartElement is changed, it means this method of this object is called more than once on the stack.
             Debug.Assert(childMatchInfo.StartElement == next);

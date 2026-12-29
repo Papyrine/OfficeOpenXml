@@ -27,7 +27,7 @@ class ElementParticle : ParticleConstraint, IParticleValidator
     internal override IParticleValidator ParticleValidator => this;
 
     /// <inheritdoc/>
-    public void TryMatchOnce(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
+    public void TryMatchOnce(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
         if (!IsMatch(particleMatchInfo.StartElement))
         {
@@ -43,7 +43,7 @@ class ElementParticle : ParticleConstraint, IParticleValidator
     }
 
     /// <inheritdoc/>
-    public void TryMatch(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
+    public void TryMatch(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
         if (!IsMatch(particleMatchInfo.StartElement))
         {

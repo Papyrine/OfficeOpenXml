@@ -47,7 +47,7 @@ abstract class CompositeParticleValidator(CompositeParticle particleConstraint) 
 
         var particleMatchInfo = new ParticleMatchInfo(child);
 
-        TryMatch(particleMatchInfo, validationContext);
+        TryMatch(ref particleMatchInfo, validationContext);
 
         switch (particleMatchInfo.Match)
         {
@@ -87,11 +87,11 @@ abstract class CompositeParticleValidator(CompositeParticle particleConstraint) 
     /// </summary>
     /// <param name="particleMatchInfo"></param>
     /// <param name="validationContext">The context information for validation.</param>
-    public override void TryMatch(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
+    public override void TryMatch(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
         if (ParticleConstraint.MaxOccurs == 1)
         {
-            TryMatchOnce(particleMatchInfo, validationContext);
+            TryMatchOnce(ref particleMatchInfo, validationContext);
         }
         else
         {
@@ -104,7 +104,7 @@ abstract class CompositeParticleValidator(CompositeParticle particleConstraint) 
             {
                 // Use Reset() instead of new() to avoid heavy memory allocation and GC.
                 childMatchInfo.Reset(next);
-                TryMatchOnce(childMatchInfo, validationContext);
+                TryMatchOnce(ref childMatchInfo, validationContext);
 
                 // if the childMatchInfo.StartElement is changed, it means this method of this object is called more than once on the stack.
                 Debug.Assert(childMatchInfo.StartElement == next);
@@ -222,7 +222,7 @@ abstract class CompositeParticleValidator(CompositeParticle particleConstraint) 
             child = validationContext.GetFirstChildMc();
             validationContext.CollectExpectedChildren = true;
             particleMatchInfo.Reset(child);
-            TryMatch(particleMatchInfo, validationContext);
+            TryMatch(ref particleMatchInfo, validationContext);
             validationContext.CollectExpectedChildren = false;
 
 #if DEBUG

@@ -32,7 +32,7 @@ class AnyParticleValidator : IParticleValidator
     /// </summary>
     /// <param name="particleMatchInfo"></param>
     /// <param name="validationContext">The context information for validation.</param>
-    public virtual void TryMatchOnce(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
+    public virtual void TryMatchOnce(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
         var element = particleMatchInfo.StartElement;
 
@@ -94,13 +94,13 @@ class AnyParticleValidator : IParticleValidator
     /// </summary>
     /// <param name="particleMatchInfo"></param>
     /// <param name="validationContext">The context information for validation.</param>
-    public void TryMatch(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
+    public void TryMatch(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
         Debug.Assert(particleMatchInfo.StartElement is not OpenXmlMiscNode);
 
         if (ParticleConstraint.MaxOccurs == 1)
         {
-            TryMatchOnce(particleMatchInfo, validationContext);
+            TryMatchOnce(ref particleMatchInfo, validationContext);
         }
         else
         {
@@ -112,7 +112,7 @@ class AnyParticleValidator : IParticleValidator
             while (next is not null && ParticleConstraint.MaxOccursGreaterThan(matchCount))
             {
                 nextParticleMatchInfo = new(next);
-                TryMatchOnce(nextParticleMatchInfo, validationContext);
+                TryMatchOnce(ref nextParticleMatchInfo, validationContext);
 
                 if (nextParticleMatchInfo.Match == ParticleMatch.Nomatch)
                 {

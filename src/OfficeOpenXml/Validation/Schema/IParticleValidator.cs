@@ -11,14 +11,14 @@ interface IParticleValidator
     /// </summary>
     /// <param name="particleMatchInfo"></param>
     /// <param name="validationContext">The context information for validation.</param>
-    void TryMatchOnce(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext);
+    void TryMatchOnce(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext);
 
     /// <summary>
     /// Try match the particle,
     /// </summary>
     /// <param name="particleMatchInfo"></param>
     /// <param name="validationContext">The context information for validation.</param>
-    void TryMatch(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext);
+    void TryMatch(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext);
 
     /// <summary>
     /// Get the required elements - elements which minOccurs > 0.

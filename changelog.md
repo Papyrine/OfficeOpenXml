@@ -40,6 +40,7 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 - Validation no longer reports a unit in the widths of tables and cells, and in the margins of cells, which Word writes in strict documents.
 - `LevelJustificationValues` and `TableRowAlignmentValues` now have `Start` and `End`, and `TextAnchoringTypeValues` has `Justified` and `Distributed`. Attributes with these had no value and were reported as invalid. In a strict document, the alignment of a list's number is now read as `Left` or `Right`. In `OfficeOpenXml.Word`, `end` is now read as right, where it was left.
 - `OfficeOpenXml.Linq` has the new classes `P159`, `P166`, `PSEZ`, `PSLZ`, `PSUZ`, `XDA`, `XLPDSC`, `XLSDTI` and `XPDL`. `C16R3.val` is gone, because that attribute is `NoNamespace.val`.
+- Validating a Word document takes 10% less time than before and allocates a third less memory. Compared with `DocumentFormat.OpenXml` 3.5.1, it now takes 51% less time and 75% less memory.
 
 ## 0.4.0
 

@@ -24,7 +24,7 @@ abstract class ParticleValidator : IParticleValidator
     /// </summary>
     /// <param name="particleMatchInfo"></param>
     /// <param name="validationContext">The context information for validation.</param>
-    public virtual void TryMatchOnce(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
+    public virtual void TryMatchOnce(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
         particleMatchInfo.Match = ParticleMatch.Nomatch;
         return;
@@ -35,7 +35,7 @@ abstract class ParticleValidator : IParticleValidator
     /// </summary>
     /// <param name="particleMatchInfo"></param>
     /// <param name="validationContext">The context information for validation.</param>
-    public virtual void TryMatch(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
+    public virtual void TryMatch(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
         particleMatchInfo.Match = ParticleMatch.Nomatch;
         return;

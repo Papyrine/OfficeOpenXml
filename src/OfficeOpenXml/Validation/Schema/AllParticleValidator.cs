@@ -44,12 +44,12 @@ class AllParticleValidator : CompositeParticleValidator
     /// </summary>
     /// <param name="particleMatchInfo"></param>
     /// <param name="validationContext">The context information for validation.</param>
-    public override void TryMatch(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
+    public override void TryMatch(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
         // maxOccurs of xsd:any can only be 1
         Debug.Assert(ParticleConstraint.MaxOccurs == 1);
 
-        TryMatchOnce(particleMatchInfo, validationContext);
+        TryMatchOnce(ref particleMatchInfo, validationContext);
     }
 
     /// <summary>
@@ -60,7 +60,7 @@ class AllParticleValidator : CompositeParticleValidator
     /// <remarks>
     /// xsd:all can only contain xsd:element children and maxOccurs of each children can only be 1
     /// </remarks>
-    public override void TryMatchOnce(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
+    public override void TryMatchOnce(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
         Debug.Assert(particleMatchInfo.StartElement is not OpenXmlMiscNode);
 

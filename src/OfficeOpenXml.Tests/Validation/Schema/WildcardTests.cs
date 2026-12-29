@@ -29,7 +29,7 @@ public class WildcardTests
             var match = new ParticleMatchInfo(child);
             var context = new ValidationContext(new OpenXmlNamespaceResolver());
 
-            new AnyParticle((XsdAny)any, 1, 1).ParticleValidator.TryMatch(match, context);
+            new AnyParticle((XsdAny)any, 1, 1).ParticleValidator.TryMatch(ref match, context);
 
             return match.Match == ParticleMatch.Matched;
         }
@@ -55,7 +55,7 @@ public class WildcardTests
         var match = new ParticleMatchInfo(parent.FirstChild!);
         var context = new ValidationContext(new OpenXmlNamespaceResolver());
         context.Stack.Push(element: parent);
-        new AnyParticle(XsdAny.TargetNamespace, 2, 3).ParticleValidator.TryMatch(match, context);
+        new AnyParticle(XsdAny.TargetNamespace, 2, 3).ParticleValidator.TryMatch(ref match, context);
 
         await Assert.That((object)match.Match).IsEqualTo(expected);
         await Assert.That(match.LastMatchedElement).IsSameReferenceAs(count == 0 ? null : parent.ChildElements[Math.Min(count, 3) - 1]);

@@ -129,6 +129,7 @@ These are changed in the API that both have:
 - **`CloneNode`** copies the attributes and the metadata of each element directly. Opening the Word documents and cloning each body five times took 62 ms, where it was 75 ms before and 163 ms with upstream's package. Commit: [`9a8ae06b`](https://github.com/Papyrine/OfficeOpenXml/commit/9a8ae06b77244f13928d387c8fea1059ae3479dc).
 - **`OpenXmlReader`** only reads the attributes of an element, and the content of one that can't have children, when something asks for them. `LoadCurrentElement` returns such an element itself, where it used to return a copy. Going through a worksheet of 50,000 cells took 19.8 ms and allocated 6.9 MB, where it was 27.6 ms and 11.2 MB before, and 44.8 ms and 21.4 MB with upstream's package. Loading each row of it took 26.2 ms, where it was 31.1 ms before and 55.5 ms with upstream's package. The reader also opens its part only for reading. The changes are in `OpenXmlPartReader`. Commit: [`9a8ae06b`](https://github.com/Papyrine/OfficeOpenXml/commit/9a8ae06b77244f13928d387c8fea1059ae3479dc).
 - **Validating attributes and children** does less when there is nothing to report. Attributes that aren't set are skipped, the description of a type is only looked up for an error, and an element without markup compatibility attributes needs no delegate and no stack. Validating the documents took 249 ms for Word, 150 ms for PowerPoint and 45.6 ms for Excel, where it was 297 ms, 182 ms and 53.4 ms before, and 477 ms, 318 ms and 89.5 ms with upstream's package. For Word it allocated 128 MB, where it was 172 MB before and at least 220 MB with upstream's package. The changes are in `SchemaTypeValidator`, `NumberValidator`, `StringValidator`, `ElementParticle`, `ValidationTraverser` and `MCContext`. Commit: [`9a8ae06b`](https://github.com/Papyrine/OfficeOpenXml/commit/9a8ae06b77244f13928d387c8fea1059ae3479dc).
+- **Validating children** keeps what a particle of the schema matched in a struct, `ParticleMatchInfo`. It was a class, and nearly every particle that was tried created one. They were 35% of what validating a Word document allocated. Validating it took 10% less time than before and allocated a third less: 14.1 ms and 4.54 MB, where it is 28.8 ms and 18.08 MB with upstream's package.
 - **Properties that get or set a child** take less time when there are many children. Children of the same type that follow each other are compared once. For a paragraph with 256 runs, reading `ParagraphProperties` when there is none took 0.26 µs, where it was 0.40 µs before and 5.9 µs with upstream's package. Setting it took 9.5 µs, where it was 88 µs before and 745 µs with upstream's package. The changes are in `ParticleCollection`, `ParticleExtensions` and `CompiledParticle`. Commit: [`9a8ae06b`](https://github.com/Papyrine/OfficeOpenXml/commit/9a8ae06b77244f13928d387c8fea1059ae3479dc).
 - **Opening and closing a document with many parts** copies less. The relationships of each part are only read into an `XDocument` when one of them has a target that .NET can't read as a URI, and what to call when the document is closed is in a list, where adding to it used to copy all that was there. The documents have too few parts for a difference that can be measured. The changes are in `PackageUriHandlingExtensions` and `PackageFeatureCollection`. Commit: [`9a8ae06b`](https://github.com/Papyrine/OfficeOpenXml/commit/9a8ae06b77244f13928d387c8fea1059ae3479dc).
 - **The first use of each element class** in a process does less to set up its attributes. The property of each was given as an expression, such as `_ => _.Id`, and creating one takes several objects. Now it is given by its name. Creating a first small Word document took 70.3 ms and allocated 332 KB, where it was 73.7 ms and 574 KB before, and 77.3 ms and 609 KB with upstream's package. Validating it as well took 96.5 ms and allocated 497 KB, where it was 100.1 ms and 727 KB before, and 104.6 ms and 917 KB with upstream's package. Setting up all 4,119 classes took 559 ms and allocated 10.2 MB, where it was 1,053 ms and 62.9 MB before, and 1,145 ms and 64.2 MB with upstream's package. The fix is in `ElementMetadata.Builder`. Commit: [`2eabef6e`](https://github.com/Papyrine/OfficeOpenXml/commit/2eabef6ea653205f2ad27b1a36b424b72e2a3f9c).
@@ -143,7 +144,7 @@ No other difference is expected, and [the measurements](#measurements) show no u
 
 ### Measurements
 
-**Reading a document took 58% to 80% less time than with upstream's package, and 18% to 62% less memory. Creating one took 16% to 26% less time and 35% to 42% less memory, and 51% less time when `Save` is called before it is closed. Validating one took 48% less time and 61% less memory. Changing a document and saving it took 46% less time for Word, 60% for Excel and 9% to 13% for PowerPoint, which is the only one that allocated more, by 1% to 5%.**
+**Reading a document took 58% to 80% less time than with upstream's package, and 18% to 62% less memory. Creating one took 16% to 26% less time and 35% to 42% less memory, and 51% less time when `Save` is called before it is closed. Validating one took 51% less time and 75% less memory. Changing a document and saving it took 46% less time for Word, 60% for Excel and 9% to 13% for PowerPoint, which is the only one that allocated more, by 1% to 5%.**
 
 | | Upstream | This fork | Time ratio | Upstream allocated | This fork allocated |
 |---|--:|--:|--:|--:|--:|
@@ -153,7 +154,7 @@ No other difference is expected, and [the measurements](#measurements) show no u
 | Read the text | 8.91 ms | 2.97 ms | **0.33** | 3.93 MB | **1.99 MB** |
 | Read the text of 5,000 paragraphs in ten nested tables | 9.09 ms | 1.84 ms | **0.20** | 2.83 MB | **1.28 MB** |
 | Replace text and save | 10.89 ms | 5.87 ms | **0.54** | 5.25 MB | **3.54 MB** |
-| Validate | 29.45 ms | 15.38 ms | **0.52** | 18.03 MB | **6.96 MB** |
+| Validate | 28.81 ms | 14.06 ms | **0.49** | 18.08 MB | **4.54 MB** |
 | **Excel** | | | | | |
 | Create, 10,000 cells | 13.16 ms | 9.72 ms | **0.74** | 8.59 MB | **5.25 MB** |
 | Create with `OpenXmlWriter`, 100,000 cells | 107.26 ms | 90.53 ms | **0.84** | 83.90 MB | **48.72 MB** |
@@ -191,7 +192,7 @@ What is done for nearly every element, so that small costs add up:
 
 Every time in this table was lower in all three processes. Reading children by index allocates here, because the first read after the children change makes an array of them.
 
-Measured on 2026-12-28 with commit `4a5351ce`, against `DocumentFormat.OpenXml` 3.5.1 from NuGet. That is upstream's latest release, and doesn't have the 40 later commits that are in this fork. This fork used its net11.0 build and upstream's package its net10.0 build, on .NET 11.0.1, on Windows 11 with an AMD Ryzen 9 5900X. The times are averages over three processes for each library, or 20 for first use. To measure again:
+Measured on 2026-12-28 with commit `4a5351ce`, against `DocumentFormat.OpenXml` 3.5.1 from NuGet. That is upstream's latest release, and doesn't have the 40 later commits that are in this fork. This fork used its net11.0 build and upstream's package its net10.0 build, on .NET 11.0.1, on Windows 11 with an AMD Ryzen 9 5900X. The times are averages over three processes for each library, or 20 for first use. Validating was measured again on 2026-12-29, after `ParticleMatchInfo` became a struct. To measure again:
 
 ```bash
 dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scenarios*"
@@ -199,7 +200,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scena
 
 ### Measurements on .NET Framework
 
-**Every scenario took less time than with upstream's package: 45% to 76% less for reading a document, 42% less for validating one and 13% to 51% less for creating one. Changing a document and saving it took 37% less time for Word, 49% for Excel and 2% to 14% for PowerPoint.**
+**Every scenario took less time than with upstream's package: 45% to 76% less for reading a document, 44% less for validating one and 13% to 51% less for creating one. Changing a document and saving it took 37% less time for Word, 49% for Excel and 2% to 14% for PowerPoint.**
 
 | | Upstream | This fork | Time ratio | Upstream allocated | This fork allocated |
 |---|--:|--:|--:|--:|--:|
@@ -209,7 +210,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scena
 | Read the text | 19.79 ms | 7.08 ms | 0.36 | 4.40 MB | 2.24 MB |
 | Read the text of 5,000 paragraphs in ten nested tables | 17.26 ms | 4.66 ms | 0.27 | 2.98 MB | 1.33 MB |
 | Replace text and save | 32.23 ms | 20.37 ms | 0.63 | 5.35 MB | 3.73 MB |
-| Validate | 65.87 ms | 38.36 ms | 0.58 | 24.99 MB | 7.51 MB |
+| Validate | 62.97 ms | 34.95 ms | 0.56 | 24.99 MB | 5.08 MB |
 | **Excel** | | | | | |
 | Create, 10,000 cells | 31.77 ms | 22.74 ms | 0.72 | 8.73 MB | 5.37 MB |
 | Create with `OpenXmlWriter`, 100,000 cells | 238.71 ms | 208.79 ms | 0.87 | 90.23 MB | 54.26 MB |
@@ -224,7 +225,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scena
 
 The twelve benchmarks of single elements took 23% to 99% less time.
 
-Measured on 2026-12-29 with commit [`387e4cd7`](https://github.com/Papyrine/OfficeOpenXml/commit/387e4cd7dcfe4ed4dbf5c960825eff4593e7957b), on .NET Framework 4.8 and the same computer. This is from one process for each library, so it is less certain than the tables above, and first use wasn't measured. To measure again:
+Measured on 2026-12-29 with commit [`387e4cd7`](https://github.com/Papyrine/OfficeOpenXml/commit/387e4cd7dcfe4ed4dbf5c960825eff4593e7957b), on .NET Framework 4.8 and the same computer. This is from one process for each library, so it is less certain than the tables above, and first use wasn't measured. Validating was measured again on the same day, after `ParticleMatchInfo` became a struct. To measure again:
 
 ```bash
 dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -p:NetFramework=true --artifacts-path <another folder> -- --filter "*Scenarios*" --launchCount 1

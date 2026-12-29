@@ -4,23 +4,18 @@
 /// <summary>
 /// Information about particle match.
 /// </summary>
+/// <remarks>
+/// A struct, because validation needs one for nearly every particle that it tries. The validators write their result to
+/// it, so always pass it by reference.
+/// </remarks>
 [DebuggerDisplay("Match={Match}")]
-class ParticleMatchInfo
+struct ParticleMatchInfo
 {
     /// <summary>
     /// Initializes a new instance of the ParticleMatchInfo.
     /// </summary>
-    internal ParticleMatchInfo() => Match = ParticleMatch.Nomatch;
-
-    /// <summary>
-    /// Initializes a new instance of the ParticleMatchInfo.
-    /// </summary>
     /// <param name="startElement"></param>
-    internal ParticleMatchInfo(OpenXmlElement startElement)
-    {
-        Match = ParticleMatch.Nomatch;
-        StartElement = startElement;
-    }
+    internal ParticleMatchInfo(OpenXmlElement startElement) => StartElement = startElement;
 
     /// <summary>
     /// Gets or sets particle match result.
@@ -36,14 +31,6 @@ class ParticleMatchInfo
     /// Gets or sets the last element matched by the particle match.
     /// </summary>
     internal OpenXmlElement? LastMatchedElement { get; set; }
-
-    /// <summary>
-    /// Gets or sets message on match error
-    /// </summary>
-    /// <remarks>
-    /// TODO: how can this be decoupled from the validator?
-    /// </remarks>
-    internal string? ErrorMessage { get; set; }
 
     /// <summary>
     /// Gets the element type ids of expected children.
@@ -79,7 +66,6 @@ class ParticleMatchInfo
         StartElement = startElement;
         Match = ParticleMatch.Nomatch;
         LastMatchedElement = null;
-        ErrorMessage = null;
         expectedChildren?.Clear();
     }
 }

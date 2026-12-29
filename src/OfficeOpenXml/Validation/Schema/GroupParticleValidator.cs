@@ -35,7 +35,7 @@ class GroupParticleValidator : CompositeParticleValidator
     /// </summary>
     /// <param name="particleMatchInfo"></param>
     /// <param name="validationContext">The context information for validation.</param>
-    public override void TryMatchOnce(ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
+    public override void TryMatchOnce(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
         Debug.Assert(particleMatchInfo.StartElement is not OpenXmlMiscNode);
 
@@ -46,6 +46,6 @@ class GroupParticleValidator : CompositeParticleValidator
 
         Debug.Assert(childParticle.ParticleType is ParticleType.All or ParticleType.Choice or ParticleType.Sequence);
 
-        childParticle.ParticleValidator?.TryMatch(particleMatchInfo, validationContext);
+        childParticle.ParticleValidator?.TryMatch(ref particleMatchInfo, validationContext);
     }
 }

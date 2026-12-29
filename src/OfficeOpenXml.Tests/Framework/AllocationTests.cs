@@ -274,6 +274,24 @@ public class AllocationTests
         await Assert.That(match.ExpectedChildren.Count).IsEqualTo(0);
     }
 
+    [Test]
+    public async Task MatchingValidChildrenDoesNotAllocate()
+    {
+        // Validation created an object for nearly every particle that it tried, to hold what it matched
+        var cell = new TableCell(new TableCellProperties(), new Paragraph(new ParagraphProperties(), new Run(new Text("a")), new Run(new Break())));
+        var table = new Table(new TableProperties(), new TableGrid(new GridColumn()), new TableRow(cell), new TableRow(cell.CloneNode(true)));
+
+        foreach (var element in table.Descendants<OpenXmlCompositeElement>().Prepend(table).Where(_ => _.HasChildren))
+        {
+            var context = new ValidationContext(new OpenXmlNamespaceResolver());
+            context.Stack.Push(element: element);
+            var validator = (ParticleValidator)context.GetParticleConstraint()!.ParticleValidator!;
+
+            await Assert.That(Allocated(() => validator.Validate(context))).IsEqualTo(0).Because(element.LocalName);
+            await Assert.That(context.Errors).IsEmpty();
+        }
+    }
+
     // More cells than Allocated makes calls, so that each call gets a cell that wasn't used yet
     static Cell[] ReadCells(string cell)
     {
