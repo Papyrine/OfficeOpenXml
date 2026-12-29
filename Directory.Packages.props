@@ -22,7 +22,7 @@
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="ObjectLayoutInspector" Version="0.2.0" />
     <PackageVersion Include="Polyfill" Version="12.2.0" />
-    <PackageVersion Include="ProjectDefaults" Version="1.0.196" />
+    <PackageVersion Include="ProjectDefaults" Version="1.0.197" />
     <PackageVersion Include="ProjectFiles" Version="1.8.2" />
     <!-- Has to be the version of SkiaSharp that Morph.Skia uses, which only comes with the Windows and macOS libraries -->
     <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
@@ -31,7 +31,7 @@
     <PackageVersion Include="System.Collections.Immutable" Version="10.0.10" Pinned="true" />
     <PackageVersion Include="System.IO.Packaging" Version="11.0.1" />
     <PackageVersion Include="System.Text.Json" Version="10.0.16" Pinned="true" />
-    <PackageVersion Include="TUnit" Version="1.95.10" />
+    <PackageVersion Include="TUnit" Version="1.96.0" />
     <PackageVersion Include="Verify.OfficeOpenXml" Version="1.0.0" />
     <PackageVersion Include="Verify.SourceGenerators" Version="2.5.0" />
     <PackageVersion Include="Verify.TUnit" Version="33.9.4" />
