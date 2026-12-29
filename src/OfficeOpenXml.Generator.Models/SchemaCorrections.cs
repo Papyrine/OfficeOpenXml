@@ -172,7 +172,8 @@ static class SchemaCorrections
     /// for them are ST_TwipsMeasure, ST_SignedTwipsMeasure and ST_MeasurementOrPercent.
     /// </summary>
     /// <remarks>
-    /// These are all of them. The data has the other attributes with these types as strings, with a pattern for the unit.
+    /// These are all of them. The data has the other attributes with these types as strings, with a pattern for the unit. Only
+    /// w:CT_TblWidth, the width of a table or a cell, has none, so validation still reports a unit there.
     /// Word 16.0 reads a unit in each, and writes one in strict documents, except in w:tblpPr and w:trHeight. In the
     /// standard, m:lMargin and the other lengths of equations can have a unit too, but Word doesn't read it.
     /// </remarks>
