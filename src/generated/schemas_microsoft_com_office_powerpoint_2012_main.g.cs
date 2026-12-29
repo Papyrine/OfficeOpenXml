@@ -443,3 +443,26 @@ public partial class ExtendedGuide : OpenXmlCompositeElement
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ExtendedGuide>(deep);
 }
+
+/// <summary>
+/// <para>Whether the shape is a narration.</para>
+/// <para>This class is available in Office 2013 and above.</para>
+/// <para>The p15:isNarration element.</para>
+/// </summary>
+public partial class IsNarration : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.p15, "isNarration"), new(Ns.p15, "CT_IsNarration"));
+
+    /// <summary>Whether the shape is a narration, false by default. Only available in Office 2013 and later</summary>
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2013;
+        builder.AddAttribute<BooleanValue>("val", nameof(Val));
+    }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<IsNarration>(deep);
+}

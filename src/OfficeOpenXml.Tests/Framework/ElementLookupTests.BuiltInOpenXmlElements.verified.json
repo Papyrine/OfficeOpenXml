@@ -32533,6 +32533,10 @@
     ]
   },
   {
+    "Element": "OfficeOpenXml.Office2013.PowerPoint.IsNarration",
+    "Children": []
+  },
+  {
     "Element": "OfficeOpenXml.Office2013.PowerPoint.NotesGuideList",
     "Children": [
       {
@@ -39379,6 +39383,10 @@
       {
         "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main*modId",
         "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main*CT_RandomId"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2012/main*isNarration",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2012/main*CT_IsNarration"
       }
     ]
   },

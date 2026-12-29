@@ -79464,7 +79464,7 @@
   "Key": "OfficeOpenXml.Presentation.ApplicationNonVisualDrawingPropertiesExtension",
   "Value": [
    {
-    "Key": "Office2010, Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Key": "Office2013, Office2016, Office2019, Office2021, Microsoft365",
     "Value": {
      "ChildrenParticles": [
       {
@@ -79480,6 +79480,12 @@
        }
       },
       {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2012/main:isNarration",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2012/main:CT_IsNarration"
+       }
+      },
+      {
        "MinOccurs": 0,
        "ParticleType": "Any"
       }
@@ -79491,6 +79497,30 @@
     "Key": "Office2007",
     "Value": {
      "ChildrenParticles": [
+      {
+       "MinOccurs": 0,
+       "ParticleType": "Any"
+      }
+     ],
+     "ParticleType": "Choice"
+    }
+   },
+   {
+    "Key": "Office2010",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:media",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main:CT_Media"
+       }
+      },
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:modId",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main:CT_RandomId"
+       }
+      },
       {
        "MinOccurs": 0,
        "ParticleType": "Any"

@@ -147,6 +147,11 @@ public partial class TestAssets
         public const string Zoom = "TestFiles.Zoom.pptx";
 
         /// <summary>
+        /// Saved by PowerPoint 16.0 build 20625. One of the shapes is marked as a narration.
+        /// </summary>
+        public const string Narration = "TestFiles.Narration.pptx";
+
+        /// <summary>
         /// Saved by Excel 16.0 build 20625. One column is filtered on two values and on a year of dates, with
         /// <c>Range.AutoFilter</c>.
         /// </summary>

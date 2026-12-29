@@ -17,6 +17,7 @@ public static partial class P15
     public static readonly XName clr = p15 + "clr";
     public static readonly XName extLst = p15 + "extLst";
     public static readonly XName guide = p15 + "guide";
+    public static readonly XName isNarration = p15 + "isNarration";
     public static readonly XName notesGuideLst = p15 + "notesGuideLst";
     public static readonly XName parentCm = p15 + "parentCm";
     public static readonly XName presenceInfo = p15 + "presenceInfo";

@@ -8960,6 +8960,7 @@ public partial class ApplicationNonVisualDrawingPropertiesExtensionList : OpenXm
 /// <list type="bullet">
 ///   <item><see cref="Office2010.PowerPoint.Media" /> <c>&lt;p14:media></c></item>
 ///   <item><see cref="Office2010.PowerPoint.ModificationId" /> <c>&lt;p14:modId></c></item>
+///   <item><see cref="Office2013.PowerPoint.IsNarration" /> <c>&lt;p15:isNarration></c></item>
 /// </list>
 /// </remarks>
 public partial class ApplicationNonVisualDrawingPropertiesExtension : OpenXmlCompositeElement
@@ -8982,6 +8983,7 @@ public partial class ApplicationNonVisualDrawingPropertiesExtension : OpenXmlCom
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Office2010.PowerPoint.Media.ElementType, static () => new OfficeOpenXml.Office2010.PowerPoint.Media());
         builder.AddChild(OfficeOpenXml.Office2010.PowerPoint.ModificationId.ElementType, static () => new OfficeOpenXml.Office2010.PowerPoint.ModificationId());
+        builder.AddChild(OfficeOpenXml.Office2013.PowerPoint.IsNarration.ElementType, static () => new OfficeOpenXml.Office2013.PowerPoint.IsNarration());
         builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
         {
             _.AddValidator(RequiredValidator.Instance);
@@ -8990,6 +8992,7 @@ public partial class ApplicationNonVisualDrawingPropertiesExtension : OpenXmlCom
         builder.Particle = Particle.Choice([
             Particle.Element(OfficeOpenXml.Office2010.PowerPoint.Media.ElementType, version: FileFormatVersions.Office2010),
             Particle.Element(OfficeOpenXml.Office2010.PowerPoint.ModificationId.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeOpenXml.Office2013.PowerPoint.IsNarration.ElementType, version: FileFormatVersions.Office2013),
             Particle.Any(0, 1)]);
     }
 

@@ -21,12 +21,15 @@ static class SchemaCorrections
     const string drawingMain = "http://schemas.openxmlformats.org/drawingml/2006/main";
     const string word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
     const string presentation = "http://schemas.openxmlformats.org/presentationml/2006/main";
+    const string presentation2013 = "http://schemas.microsoft.com/office/powerpoint/2012/main";
 
     static readonly TypedQName protectedRange = "x:CT_ProtectedRange/x:protectedRange";
     static readonly TypedQName securityDescriptor = "xsd:string/x:securityDescriptor";
     static readonly TypedQName diagramExtension = "dgm:CT_DiagramDefinitionExtension/dgm:ext";
     static readonly TypedQName modelExtension = "am3d:CT_Model3DExtension/am3d:ext";
     static readonly TypedQName listRunProperties = "w:CT_RPrList/w:rPr";
+    static readonly TypedQName presetTransition = "p15:CT_PresetTransition/p15:prstTrans";
+    static readonly TypedQName isNarration = "p15:CT_IsNarration/p15:isNarration";
 
     // The same as the values of paragraphs
     static readonly SchemaEnumFacet[] startAndEnd =
@@ -81,7 +84,11 @@ static class SchemaCorrections
             ]
         },
         {
-            presentation, [("p:CT_SlideTransition/p:transition", AddMorphToTransitions)]
+            presentation,
+            [
+                ("p:CT_SlideTransition/p:transition", AddMorphToTransitions),
+                ("p:CT_ApplicationNonVisualDrawingPropsExtension/p:ext", AddNarrationToExtensions),
+            ]
         },
         {
             drawing2010, [("a14:CT_TextMath/a14:m", GiveMathItsContent)]
@@ -186,6 +193,11 @@ static class SchemaCorrections
             MarkLengths(schema);
         }
 
+        if (schema.TargetNamespace == presentation2013)
+        {
+            schema.Types = [.. schema.Types, CreateNarration(schema)];
+        }
+
         if (!corrections.TryGetValue(schema.TargetNamespace, out var ofNamespace))
         {
             return;
@@ -274,21 +286,25 @@ static class SchemaCorrections
             }
         }
 
-        if (!classes.Any(_ => protectedRange.Equals(_.Name)))
+        if (classes.Any(_ => protectedRange.Equals(_.Name)))
         {
-            return [.. classes, .. SmartTags.ClassesFor(classes)];
+            return [.. classes, Class(securityDescriptor, "SecurityDescriptor")];
         }
 
-        return
-        [
-            .. classes,
-            new()
-            {
-                Name = securityDescriptor,
-                ClassName = "SecurityDescriptor",
-            },
-        ];
+        if (classes.Any(_ => presetTransition.Equals(_.Name)))
+        {
+            return [.. classes, Class(isNarration, "IsNarration")];
+        }
+
+        return [.. classes, .. SmartTags.ClassesFor(classes)];
     }
+
+    public static StronglyTypedElement Class(TypedQName name, string className) =>
+        new()
+        {
+            Name = name,
+            ClassName = className,
+        };
 
     /// <remarks>
     /// The data has a choice of x14:filter*, x:filter* and x:dateGroupItem*, so one list can't have values and dates.
@@ -398,36 +414,67 @@ static class SchemaCorrections
     /// <remarks>
     /// The data has the types of the other extensions of a workbook, but not these two. MS-XLSX 2.2.4.11 lists them.
     /// </remarks>
-    static void AddExtensionsOfWorkbooks(SchemaType type)
-    {
-        TypedQName features = "xcalcf:CT_CalcFeatures/xcalcf:calcFeatures";
-        TypedQName links = "xxlnp:CT_ExternalLinksPr/xxlnp:externalLinksPr";
+    static void AddExtensionsOfWorkbooks(SchemaType type) =>
+        AddToChoice(
+            type,
+            ("xcalcf:CT_CalcFeatures/xcalcf:calcFeatures", "CalcFeatures", OfficeVersion.Office2019),
+            ("xxlnp:CT_ExternalLinksPr/xxlnp:externalLinksPr", "ExternalLinksPr", OfficeVersion.Office2021));
 
+    /// <remarks>
+    /// PowerPoint marks what it records for the narration of a slide with this, in p:nvPr (MS-PPTX 2.2.14). The data has neither
+    /// the element nor its type.
+    /// </remarks>
+    static void AddNarrationToExtensions(SchemaType type) =>
+        AddToChoice(type, (isNarration, "IsNarration", OfficeVersion.Office2013));
+
+    static SchemaType CreateNarration(SchemaNamespace schema)
+    {
+        if (schema.Types.Any(_ => isNarration.Equals(_.Name)))
+        {
+            throw NoLongerMatches(isNarration);
+        }
+
+        return new()
+        {
+            Name = isNarration,
+            Summary = "Whether the shape is a narration.",
+            BaseClass = "OpenXmlLeafElement",
+            IsLeafElement = true,
+            Version = OfficeVersion.Office2013,
+            Attributes =
+            [
+                new()
+                {
+                    QName = QName.Parse(":val"),
+                    PropertyName = "Val",
+                    Type = "BooleanValue",
+                    PropertyComments = "Whether the shape is a narration, false by default",
+                    Version = OfficeVersion.Office2013,
+                },
+            ],
+        };
+    }
+
+    /// <remarks>
+    /// For an extension that has a type of its own: a choice of the elements that the data has for it, and any other.
+    /// </remarks>
+    static void AddToChoice(SchemaType type, params (TypedQName Name, string Property, OfficeVersion Version)[] elements)
+    {
         if (type.Particle is not {Kind: ParticleType.Choice, Items: [.., {Kind: ParticleType.Any} any]} particle ||
-            particle.Items.Any(_ => features.Equals(_.Name) || links.Equals(_.Name)))
+            particle.Items.Any(item => elements.Any(_ => _.Name.Equals(item.Name))))
         {
             throw NoLongerMatches(type.Name);
         }
 
-        type.Children =
-        [
-            .. type.Children,
-            Element(features, "CalcFeatures"),
-            Element(links, "ExternalLinksPr"),
-        ];
+        type.Children = [.. type.Children, .. elements.Select(_ => Element(_.Name, _.Property))];
         particle.Items =
         [
             .. particle.Items.Take(particle.Items.Count - 1),
-            new()
+            .. elements.Select(_ => new Particle
             {
-                Name = features,
-                InitialVersion = OfficeVersion.Office2019,
-            },
-            new()
-            {
-                Name = links,
-                InitialVersion = OfficeVersion.Office2021,
-            },
+                Name = _.Name,
+                InitialVersion = _.Version,
+            }),
             any,
         ];
     }
@@ -504,17 +551,16 @@ static class SchemaCorrections
     static void AddMorphToTransitions(SchemaType type)
     {
         TypedQName morph = "p159:CT_MorphTransition/p159:morph";
-        TypedQName last = "p15:CT_PresetTransition/p15:prstTrans";
 
-        if (type.Particle is not {Kind: ParticleType.Sequence, Items: [{Kind: ParticleType.Choice, Items: [.., {Name: { } name}]} transitions, ..]} ||
-            !last.Equals(name))
+        if (type.Particle is not {Kind: ParticleType.Sequence, Items: [{Kind: ParticleType.Choice, Items: [.., {Name: { } last}]} transitions, ..]} ||
+            !presetTransition.Equals(last))
         {
             throw NoLongerMatches(type.Name);
         }
 
         InsertChildren(
             type,
-            last,
+            presetTransition,
             new SchemaElement
             {
                 Name = morph,

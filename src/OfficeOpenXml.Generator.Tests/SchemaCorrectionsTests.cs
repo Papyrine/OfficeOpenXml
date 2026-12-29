@@ -40,8 +40,11 @@ public class SchemaCorrectionsTests
     const string layoutShape = "a:CT_ShapeProperties/dgm1612:spPr";
 
     const string presentation = "http://schemas.openxmlformats.org/presentationml/2006/main";
+    const string presentation2013 = "http://schemas.microsoft.com/office/powerpoint/2012/main";
     const string transition = "p:CT_SlideTransition/p:transition";
     const string morph = "p159:CT_MorphTransition/p159:morph";
+    const string shapeExtension = "p:CT_ApplicationNonVisualDrawingPropsExtension/p:ext";
+    const string isNarration = "p15:CT_IsNarration/p15:isNarration";
 
     const string word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
     const string defaultRun = "w:CT_RPrBaseStyleable/w:rPr";
@@ -160,6 +163,10 @@ public class SchemaCorrectionsTests
 
     const string transitionChildren =
         """[ { "Name": "p:CT_InOutTransition/p:zoom" }, { "Name": "p15:CT_PresetTransition/p15:prstTrans" }, { "Name": "p:CT_TransitionSoundAction/p:sndAc" } ]""";
+
+    // As it is in the schema files, with fewer extensions
+    const string shapeExtensionParticle =
+        """{ "Kind": "Choice", "Items": [ { "Name": "p14:CT_Media/p14:media", "InitialVersion": "Office2010" }, { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }""";
 
     // As it is in the schema files
     const string extensionParticle = """{ "Kind": "Sequence", "Items": [ { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }""";
@@ -831,7 +838,7 @@ public class SchemaCorrectionsTests
     [Test]
     public async Task TransitionsHaveMorph()
     {
-        var type = Read(presentation, Type(transition, transitionParticle, transitionChildren)).Types.Single();
+        var type = ReadPresentation().Types.Single(_ => _.Name.ToString() == transition);
 
         await Assert.That(Describe(type.Particle!)).IsEqualTo(
             "Sequence 1..1 (Choice 0..1 (p:zoom 1..1 Office2007, p15:prstTrans 1..1 Office2013, p159:morph 1..1 Office2019), p:sndAc 0..1 Office2007)");
@@ -846,9 +853,35 @@ public class SchemaCorrectionsTests
         var corrected = transitionParticle.Replace("\"Office2013\" }", $"\"Office2013\" }}, {{ \"Name\": \"{morph}\" }}");
 
         var exception = Assert.ThrowsExactly<InvalidOperationException>(
-            () => Read(presentation, Type(transition, corrected, transitionChildren)));
+            () => ReadPresentation(transitions: corrected));
 
         await Assert.That(exception.Message).Contains(transition);
+    }
+
+    [Test]
+    public async Task ShapesOfPresentationsCanBeNarrations()
+    {
+        var extension = ReadPresentation().Types.Single(_ => _.Name.ToString() == shapeExtension);
+
+        await Assert.That(Describe(extension.Particle!)).IsEqualTo(
+            "Choice 1..1 (p14:media 1..1 Office2010, p15:isNarration 1..1 Office2013, Any 0..1 ())");
+        await Assert.That(extension.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo([$"IsNarration {isNarration}"], CollectionOrdering.Matching);
+
+        var type = Read(presentation2013, Type("p15:CT_PresetTransition/p15:prstTrans", choice)).Types[1];
+
+        await Assert.That($"{type.Name} {type.BaseClass} {type.Version} {type.IsLeafElement}").IsEqualTo($"{isNarration} OpenXmlLeafElement Office2013 True");
+        await Assert.That(type.Attributes.Select(_ => $"{_.QName} {_.PropertyName} {_.Type}")).IsEquivalentTo(["val Val BooleanValue"], CollectionOrdering.Matching);
+    }
+
+    [Test]
+    public async Task FailsWhenNarrationsWereAdded()
+    {
+        var ofExtension = Assert.ThrowsExactly<InvalidOperationException>(
+            () => ReadPresentation(shapes: shapeExtensionParticle.Replace("p14:CT_Media/p14:media", isNarration)));
+        await Assert.That(ofExtension.Message).Contains(shapeExtension);
+
+        var ofType = Assert.ThrowsExactly<InvalidOperationException>(() => Read(presentation2013, Type(isNarration, choice)));
+        await Assert.That(ofType.Message).Contains(isNarration);
     }
 
     [Test]
@@ -884,6 +917,13 @@ public class SchemaCorrectionsTests
                 "dgm:CT_DiagramDefinitionExtension/a:ext First",
                 "am3d:CT_Model3DExtension/a:ext Second",
                 $"{diagramList} Third",
+            ],
+            CollectionOrdering.Matching);
+
+        await Assert.That(ReadClasses(("p15:CT_PresetTransition/p15:prstTrans", "PresetTransition"))).IsEquivalentTo(
+            [
+                "p15:CT_PresetTransition/p15:prstTrans PresetTransition",
+                $"{isNarration} IsNarration",
             ],
             CollectionOrdering.Matching);
 
@@ -932,6 +972,9 @@ public class SchemaCorrectionsTests
                 Type(workbookExtension, workbookExtensionParticle),
                 Type(extension, extensionParticle),
             ]);
+
+    static SchemaNamespace ReadPresentation(string transitions = transitionParticle, string shapes = shapeExtensionParticle) =>
+        Read(presentation, Type(transition, transitions, transitionChildren), Type(shapeExtension, shapes));
 
     static SchemaNamespace ReadDrawing(string elements, string particle = extensionParticle) =>
         Read(drawingMain, Graphic(elements), Type(drawingExtension, particle));

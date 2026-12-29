@@ -29,11 +29,11 @@ static class SmartTags
 
     static readonly StronglyTypedElement[] classes =
     [
-        Class(smartTag, "SmartTagRun"),
-        Class(properties, "SmartTagProperties"),
-        Class(tagType, "SmartTagType"),
-        Class(doNotEmbed, "DoNotEmbedSmartTags"),
-        Class(saveAsXml, "SaveSmartTagsAsXml"),
+        SchemaCorrections.Class(smartTag, "SmartTagRun"),
+        SchemaCorrections.Class(properties, "SmartTagProperties"),
+        SchemaCorrections.Class(tagType, "SmartTagType"),
+        SchemaCorrections.Class(doNotEmbed, "DoNotEmbedSmartTags"),
+        SchemaCorrections.Class(saveAsXml, "SaveSmartTagsAsXml"),
     ];
 
     /// <remarks>
@@ -274,13 +274,6 @@ static class SmartTags
             PropertyName = property,
             Type = "StringValue",
             PropertyComments = comments,
-        };
-
-    static StronglyTypedElement Class(TypedQName name, string className) =>
-        new()
-        {
-            Name = name,
-            ClassName = className,
         };
 
     static Particle Sequence(params Particle[] items) =>
