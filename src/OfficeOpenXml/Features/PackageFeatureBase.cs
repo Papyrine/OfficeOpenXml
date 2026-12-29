@@ -1,6 +1,10 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+#if NETFRAMEWORK
+using System.IO.IsolatedStorage;
+#endif
+
 abstract class PackageFeatureBase : IPackage,
     IPackageFeature,
     IRelationshipFilterFeature,
@@ -12,6 +16,11 @@ abstract class PackageFeatureBase : IPackage,
     Action<PackageRelationshipBuilder>? relationshipCreated;
     Action<Uri>? relationshipsReading;
     Dictionary<Uri, PackagePart>? parts;
+
+#if NETFRAMEWORK
+    // The parts, or "/" for the package, that got relationships since the last save
+    readonly HashSet<Uri> addedRelationships = [];
+#endif
 
     protected abstract Package Package { get; }
 
@@ -67,7 +76,77 @@ abstract class PackageFeatureBase : IPackage,
 
     bool IPackage.PartExists(Uri partUri) => Package.PartExists(partUri);
 
-    void IPackage.Save() => Package.Flush();
+    void IPackage.Save()
+    {
+        Package.Flush();
+
+#if NETFRAMEWORK
+        FinishSaving();
+#endif
+    }
+
+#if NETFRAMEWORK
+    // After Flush, the package of .NET Framework can still have the end of the compressed data of a part in memory,
+    // and only write it when it is closed. The archive has the length of that part already, so reading it fails.
+    // This makes it write the rest, without closing it:
+    // - The stream that it writes relationships to stays open, and the end is only there once a stream is closed.
+    //   Reading the relationships adds it.
+    // - A part whose stream was flushed and then closed, as an XmlWriter does, is complete in memory. The package
+    //   doesn't notice that this still has to be written, and the same goes for [Content_Types].xml. It does after
+    //   writing to any part, even if that is nothing. The relationships of the package aren't written again.
+    void FinishSaving()
+    {
+        // The parts of any other package can't be read
+        if (Package.FileOpenAccess != FileAccess.ReadWrite)
+        {
+            return;
+        }
+
+        foreach (var uri in addedRelationships)
+        {
+            if (MayNeedIsolatedStorage(uri) && !hasIsolatedStorage.Value)
+            {
+                continue;
+            }
+
+            using var stream = OpenRelationships(uri, FileAccess.Read);
+            stream?.ReadByte();
+        }
+
+        addedRelationships.Clear();
+
+        using var packageRelationships = OpenRelationships(OpenXmlPackage.Uri, FileAccess.Write);
+        packageRelationships?.Write([], 0, 0);
+    }
+
+    // Reading more than about 9 MB of relationships moves them to isolated storage. An AppDomain that doesn't have it
+    // would throw, and the document couldn't be closed either (docs/IsolatedStorage.md). Those relationships can only be
+    // read after closing the document, which doesn't need the storage. An address can be long, so this starts early.
+    bool MayNeedIsolatedStorage(Uri source) =>
+        parts is not null &&
+        parts.TryGetValue(source, out var part) &&
+        part.Relationships.Count > 1000;
+
+    static readonly Lazy<bool> hasIsolatedStorage = new(() =>
+    {
+        try
+        {
+            using var store = IsolatedStorageFile.GetUserStoreForDomain();
+            return true;
+        }
+        catch (IsolatedStorageException)
+        {
+            return false;
+        }
+    });
+
+    // Null when there are no relationships, because then there is no part for them either
+    Stream? OpenRelationships(Uri source, FileAccess access)
+    {
+        var uri = PackUriHelper.GetRelationshipPartUri(source);
+        return Package.PartExists(uri) ? Package.GetPart(uri).GetStream(FileMode.Open, access) : null;
+    }
+#endif
 
     public IPackagePart CreatePart(Uri partUri, string contentType, CompressionOption compressionOption) => GetOrCreatePart(Package.CreatePart(partUri, contentType, compressionOption));
 
@@ -336,6 +415,9 @@ abstract class PackageFeatureBase : IPackage,
 
             var relationship = new PackageRelationshipBuilder(Uri, CreateRelationshipInternal(targetUri, targetMode, relationshipType, id));
             Relationships.Add(relationship.Id, relationship);
+#if NETFRAMEWORK
+            Feature.addedRelationships.Add(Uri);
+#endif
             Feature.RunCreated(relationship);
             return relationship;
         }

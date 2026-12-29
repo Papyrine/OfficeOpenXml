@@ -15,6 +15,7 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 - `RunPropertiesBaseStyle`, `StyleRunProperties` and `NumberingSymbolRunProperties` now have the same properties for these effects as `RunProperties`. Adding one of the effects or a `RevisionPtr` is no longer reported as `Sch_InvalidElementContentExpectingComplex`.
 - Highlighting of a style, the document defaults, the number of a list and a condition of a table style can now be read, in the new property `Highlight` of the same three classes. It was an `OpenXmlUnknownElement`, and was reported as `Sch_InvalidElementContentExpectingComplex`. The same goes for `RightToLeftText` and `ComplexScript`, which the number of a list already had.
 - In `OfficeOpenXml.Word`, `Font.Highlight` of a style or list level is no longer null after reading. `Highlight` and `RightToLeft` can now be set for a condition of a table style, such as its first row, where that used to throw.
+- On .NET Framework, what `Save` writes can now be read before the document is closed. Parts of a new document were incomplete until then, and so were parts of an opened one that got their first relationship or were replaced without reading them.
 - `OfficeOpenXml.Linq` now has the names of these elements and their attributes. `NoNamespace.documentID`, an attribute of ink, is now `documentID_`, because the new `documentId` only differs from it in case.
 
 ## 0.4.0

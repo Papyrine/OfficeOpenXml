@@ -16,6 +16,8 @@ System.IO.IsolatedStorage.IsolatedStorageException: Unable to determine the iden
 
 It doesn't happen on .NET, which keeps the parts in memory.
 
+In such an `AppDomain`, the relationships of a part that has more than 1,000 of them, such as links, are only complete after the document is closed. Until then, what `Save` wrote can't be read.
+
 
 ## Workaround
 
