@@ -6,7 +6,7 @@ What is left to do in this repository. It comes from five places:
 - The work on saving, allocations, streaming and [the guide for upgrading from OpenXmlKit](docs/UpgradeFromOpenXmlKit.md). Items without a pull request number are mostly from that.
 - Comparing the speed with upstream's package, and the earlier work on the generator, tests, CI and releases. These items were added later on 2026-12-25 and checked with commit `9e17832d`.
 - Opening every test document and reading all of it, on 2026-12-25 with commit `d5444535`. That gave four of the items in section 5. It also led to the bugs with link targets that aren't URIs, which are fixed except for the case in section 2. `EveryDocumentTests` in `src/OfficeOpenXml.Tests` now does that reading as a test, and its snapshot lists what couldn't be read.
-- Profiling the test suite of [Morph](https://github.com/Papyrine/Morph), which uses this library, on 2026-12-28. What it gave for section 4 is done except for one item, and those that name it in sections 5, 6 and 8 are left. The code that they name was checked with commit `5e70a44a`.
+- Profiling the test suite of [Morph](https://github.com/Papyrine/Morph), which uses this library, on 2026-12-28. What it gave for section 4 is done, and the items that name it in sections 5, 6 and 8 are left. The code that they name was checked with commit `5e70a44a`.
 
 The bugs in section 3 were reproduced again on 2026-12-25 with commit `e55d85a5`, on net10.0 and net472 unless an item says otherwise. The upstream pull requests themselves were not run, so their speed and memory numbers are their authors' claims.
 
@@ -67,11 +67,6 @@ None of the test documents has `a16:rowId` or `a16:colId`, so they need a new on
   - A `MemoryStream` that starts with the size of the old content would avoid most of it. That is a change to System.IO.Compression. The issue suggests it.
   - This library could avoid it by overwriting an existing part with `GetStream(FileMode.Open, FileAccess.ReadWrite)` and `SetLength(0)`, where it now uses `FileMode.Create`. That decompresses the old content again, as version 10 did. With System.IO.Packaging alone, reading and overwriting a part of 10 MB took 6.4 ms and allocated 9.8 MB with 10.0.2, 10.5 ms and 32.8 MB with 11.0.1, and 6.5 ms and 9.8 MB with 11.0.1 this way. For 1.5 MB the times were 0.91, 1.09 and 0.93 ms, and it allocated 1.5, 4.1 and 1.5 MB. Not tried in this library.
   - The same change makes `part.GetStream(FileMode.Open, FileAccess.Read)` return a stream that can't seek when the document is open for editing, unless the part isn't compressed or was changed. With 10.0.2 it could. Nothing in this library, Morph, Parchment or Excelsior was found that seeks in one.
-- [ ] **Let others remove their workarounds.** Some code in Morph and Parchment avoids what was slow in upstream's package. It can go once they use 0.4.0, which has the changes that make it unnecessary. On 2026-12-29 both still used 0.3.0, and so did Excelsior. The workarounds were found on 2026-12-28, by reading the code:
-  - Parchment doesn't call `Save` before it closes a document (`RegisteredDocxTemplate.cs`, `RegisteredMarkdownTemplate.cs`). `ScopeTreeRunner.cs` and `MarkdownTokenBlocks.cs` collect the blocks to remove, and then take them out of each parent in one pass.
-  - Morph makes a set of the elements that follow a paragraph in `DocumentOutline.cs`, to not need `PreviousSibling`.
-  - `FastDeflate.cs` in Morph is still needed. It lowers the compression of parts that are already in a document, which this library has no option for.
-- [ ] **Ship the package precompiled (ReadyToRun)?** Up to 3.5 s of the 200 s that Morph's tests take on 16 cores, but the assembly grows from 9.3 to 24.9 MB, with one for each platform. It only helps until the JIT has optimized the code. Suggested: no, because an app that needs it can publish with `PublishReadyToRun`, which also precompiles the app itself.
 
 How to measure, for the next change:
 
