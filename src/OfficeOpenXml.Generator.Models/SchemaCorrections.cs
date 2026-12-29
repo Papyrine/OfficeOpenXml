@@ -58,6 +58,7 @@ static class SchemaCorrections
                 (protectedRange, GiveProtectedRangesTheirDescriptors),
                 ("x:CT_Workbook/x:workbook", AddRevisionToWorkbooks),
                 ("x:CT_WorkbookExtension/x:ext", AddExtensionsOfWorkbooks),
+                ("x:CT_Extension/x:ext", AddRichFiltersToExtensions),
             ]
         },
         {
@@ -420,6 +421,37 @@ static class SchemaCorrections
     }
 
     /// <remarks>
+    /// Any element can be in this x:ext, and the types that Microsoft extended have one of their own in the data. That is
+    /// missing for x:filterColumn and x:sortState, although the data has the elements that are in it (MS-XLSX 2.2.4.12). Excel
+    /// writes a filter with values and dates like that.
+    /// </remarks>
+    static void AddRichFiltersToExtensions(SchemaType type)
+    {
+        if (type is not {Children: [], AdditionalElements: [], Particle.Items: [{Kind: ParticleType.Any}]})
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        AddKnownElements(type, "xlrd2:CT_RichFilterColumn/xlrd2:filterColumn", "xlrd2:CT_RichSortCondition/xlrd2:richSortCondition");
+    }
+
+    /// <remarks>
+    /// For a type that can have any element, so its particle doesn't change. They don't get properties.
+    /// </remarks>
+    static void AddKnownElements(SchemaType type, params TypedQName[] elements)
+    {
+        type.AdditionalElements = [.. type.AdditionalElements, .. elements];
+        type.Children =
+        [
+            .. type.Children,
+            .. elements.Select(_ => new SchemaElement
+            {
+                Name = _
+            }),
+        ];
+    }
+
+    /// <remarks>
     /// Any element can be in a:graphicData, so the data has a list of those that are read as their class. The charts that
     /// Office 2016 added and 3D models aren't in it, although it has the older charts, c:chart.
     /// </remarks>
@@ -433,15 +465,7 @@ static class SchemaCorrections
             throw NoLongerMatches(type.Name);
         }
 
-        type.AdditionalElements = [.. type.AdditionalElements, .. missing];
-        type.Children =
-        [
-            .. type.Children,
-            .. missing.Select(_ => new SchemaElement
-            {
-                Name = _
-            }),
-        ];
+        AddKnownElements(type, missing);
     }
 
     /// <remarks>

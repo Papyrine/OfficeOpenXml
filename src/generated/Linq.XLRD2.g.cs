@@ -15,14 +15,22 @@ public static partial class XLRD2
 
     public static readonly XName a = xlrd2 + "a";
     public static readonly XName arrayData = xlrd2 + "arrayData";
+    public static readonly XName customFilter = xlrd2 + "customFilter";
+    public static readonly XName customFilters = xlrd2 + "customFilters";
+    public static readonly XName dateGroupItem = xlrd2 + "dateGroupItem";
     public static readonly XName dxfs = xlrd2 + "dxfs";
+    public static readonly XName dynamicFilter = xlrd2 + "dynamicFilter";
     public static readonly XName extLst = xlrd2 + "extLst";
+    public static readonly XName filter = xlrd2 + "filter";
+    public static readonly XName filterColumn = xlrd2 + "filterColumn";
+    public static readonly XName filters = xlrd2 + "filters";
     public static readonly XName flag = xlrd2 + "flag";
     public static readonly XName global = xlrd2 + "global";
     public static readonly XName k = xlrd2 + "k";
     public static readonly XName key = xlrd2 + "key";
     public static readonly XName keyFlags = xlrd2 + "keyFlags";
     public static readonly XName richProperties = xlrd2 + "richProperties";
+    public static readonly XName richSortCondition = xlrd2 + "richSortCondition";
     public static readonly XName richStyles = xlrd2 + "richStyles";
     public static readonly XName richStyleSheet = xlrd2 + "richStyleSheet";
     public static readonly XName rPr = xlrd2 + "rPr";
@@ -35,6 +43,7 @@ public static partial class XLRD2
     public static readonly XName spbData = xlrd2 + "spbData";
     public static readonly XName spbStructures = xlrd2 + "spbStructures";
     public static readonly XName supportingPropertyBags = xlrd2 + "supportingPropertyBags";
+    public static readonly XName top10 = xlrd2 + "top10";
     public static readonly XName type = xlrd2 + "type";
     public static readonly XName types = xlrd2 + "types";
     public static readonly XName v = xlrd2 + "v";

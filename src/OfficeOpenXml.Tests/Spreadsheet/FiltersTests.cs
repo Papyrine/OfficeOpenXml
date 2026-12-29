@@ -2,6 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using OfficeOpenXml.Spreadsheet;
+using RichData2 = OfficeOpenXml.Office2019.Excel.RichData2;
 using X14 = OfficeOpenXml.Office2010.Excel;
 
 /// <summary>
@@ -127,6 +128,68 @@ public class FiltersTests
             .Select(_ => $"{_.Id} {_.Path?.XPath}");
 
         await Assert.That(errors).IsEmpty();
+    }
+
+    /// <summary>
+    /// The column was filtered with <c>Range.AutoFilter</c>. Excel then writes the same list in an extension, whose element
+    /// had no parent in the schema files, and was an unknown one.
+    /// </summary>
+    [Test]
+    public async Task ExcelCanWriteThemInAnExtension()
+    {
+        using var stream = GetStream(TestFiles.RichFilters);
+        using var document = SpreadsheetDocument.Open(stream, false);
+        var worksheet = document.WorkbookPart!.WorksheetParts.Single().Worksheet!;
+
+        await Assert.That(worksheet.Descendants<OpenXmlUnknownElement>()).IsEmpty();
+
+        var column = worksheet.Descendants<FilterColumn>().Single();
+        await Assert.That(column.Filters).IsNull();
+
+        var filters = column.GetFirstChild<ExtensionList>()!.GetFirstChild<Extension>()!.GetFirstChild<RichData2.RichFilterColumn>()!.RichFilters!;
+        await Assert.That(filters.Elements<RichData2.RichFilter>().Select(_ => _.Val!.Value!)).IsEquivalentTo(["7", "apple"], CollectionOrdering.Matching);
+        await Assert.That(filters.Elements<RichData2.RichDateGroupItem>().Single().Year!.Value).IsEqualTo((ushort) 2020);
+    }
+
+    /// <summary>
+    /// Excel reads this one and writes it again.
+    /// </summary>
+    [Test]
+    public async Task SortStateCanHaveARichCondition()
+    {
+        var sort = new SortState(
+            """
+            <sortState ref="A2:A7" xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+              <extLst>
+                <ext uri="{0FC57C36-975A-43D2-8416-536B9B585D1B}" xmlns:xlrd2="http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2">
+                  <xlrd2:richSortCondition ref="A2:A7" richSortKey="Price"/>
+                </ext>
+              </extLst>
+            </sortState>
+            """);
+
+        await Assert.That(sort.Descendants<RichData2.RichSortCondition>().Single().Reference!.Value).IsEqualTo("A2:A7");
+    }
+
+    /// <summary>
+    /// Any element is still allowed in an extension, for every version.
+    /// </summary>
+    [Test]
+    [Arguments(FileFormatVersions.Office2007)]
+    [Arguments(FileFormatVersions.Office2016)]
+    [Arguments(FileFormatVersions.Microsoft365)]
+    public async Task ExtensionIsValid(FileFormatVersions version)
+    {
+        using var stream = GetStream(TestFiles.RichFilters);
+        using var document = SpreadsheetDocument.Open(stream, false);
+
+        await Assert.That(new OpenXmlValidator(version)
+            .Validate(document)
+            .Select(_ => $"{_.Id} {_.Path?.XPath}")).IsEmpty();
+
+        var extension = new Extension("<ext uri=\"a\" xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\"><other xmlns=\"http://sample.org\"/></ext>");
+        await Assert.That(extension.FirstChild).IsTypeOf<OpenXmlUnknownElement>();
+        await Assert.That(new OpenXmlValidator(version).Validate(extension)).IsEmpty();
     }
 
     static Filter CreateFilter(string value) =>

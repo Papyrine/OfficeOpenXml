@@ -40,6 +40,13 @@ file static class Ns
 }
 
 /// <summary>The x:ext element.</summary>
+/// <remarks>
+/// <para>Child types:</para>
+/// <list type="bullet">
+///   <item><see cref="Office2019.Excel.RichData2.RichFilterColumn" /> <c>&lt;xlrd2:filterColumn></c></item>
+///   <item><see cref="Office2019.Excel.RichData2.RichSortCondition" /> <c>&lt;xlrd2:richSortCondition></c></item>
+/// </list>
+/// </remarks>
 public partial class Extension : OpenXmlCompositeElement
 {
     internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.x, "ext"), new(Ns.x, "CT_Extension"));
@@ -58,6 +65,8 @@ public partial class Extension : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichFilterColumn.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichFilterColumn());
+        builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichSortCondition.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichSortCondition());
         builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
         {
             _.AddValidator(RequiredValidator.Instance);

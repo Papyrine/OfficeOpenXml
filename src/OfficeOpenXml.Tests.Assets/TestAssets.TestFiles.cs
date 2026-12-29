@@ -123,6 +123,12 @@ public partial class TestAssets
 
         public const string Spreadsheet = "TestFiles.Spreadsheet.xlsx";
 
+        /// <summary>
+        /// Saved by Excel 16.0 build 20625. One column is filtered on two values and on a year of dates, with
+        /// <c>Range.AutoFilter</c>.
+        /// </summary>
+        public const string RichFilters = "TestFiles.RichFilters.xlsx";
+
         public const string Strict01 = "TestFiles.Strict01.docx";
 
         /// <summary>

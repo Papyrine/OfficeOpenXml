@@ -25,6 +25,9 @@ public class SchemaCorrectionsTests
     const string workbookExtension = "x:CT_WorkbookExtension/x:ext";
     const string features = "xcalcf:CT_CalcFeatures/xcalcf:calcFeatures";
     const string links = "xxlnp:CT_ExternalLinksPr/xxlnp:externalLinksPr";
+    const string extension = "x:CT_Extension/x:ext";
+    const string richFilter = "xlrd2:CT_RichFilterColumn/xlrd2:filterColumn";
+    const string richSort = "xlrd2:CT_RichSortCondition/xlrd2:richSortCondition";
 
     const string drawingMain = "http://schemas.openxmlformats.org/drawingml/2006/main";
     const string graphicData = "a:CT_GraphicalObjectData/a:graphicData";
@@ -121,6 +124,9 @@ public class SchemaCorrectionsTests
           ]
         }
         """;
+
+    // As it is in the schema files
+    const string extensionParticle = """{ "Kind": "Sequence", "Items": [ { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }""";
 
     // As it is in the schema files, with fewer of its elements
     const string graphicElements = """[ "c:CT_RelId/c:chart", "dgm:CT_RelIds/dgm:relIds" ]""";
@@ -332,7 +338,7 @@ public class SchemaCorrectionsTests
         var types = ReadSpreadsheet(Type(filters, choice)).Types;
 
         await Assert.That(types.Select(_ => _.Name.ToString()))
-            .IsEquivalentTo([filters, protectedRange, workbook, workbookExtension, securityDescriptor], CollectionOrdering.Matching);
+            .IsEquivalentTo([filters, protectedRange, workbook, workbookExtension, extension, securityDescriptor], CollectionOrdering.Matching);
 
         var range = types[1];
         await Assert.That(Describe(range.Particle!)).IsEqualTo("Sequence 1..1 (x:securityDescriptor 0..0 Office2007)");
@@ -343,8 +349,8 @@ public class SchemaCorrectionsTests
         await Assert.That(range.Children.Select(_ => $"{_.PropertyName} {_.Name}"))
             .IsEquivalentTo([$" {securityDescriptor}"], CollectionOrdering.Matching);
 
-        await Assert.That(types[4].BaseClass).IsEqualTo("OpenXmlLeafTextElement");
-        await Assert.That(types[4].IsLeafText).IsTrue();
+        await Assert.That(types[5].BaseClass).IsEqualTo("OpenXmlLeafTextElement");
+        await Assert.That(types[5].IsLeafText).IsTrue();
     }
 
     [Test]
@@ -407,6 +413,34 @@ public class SchemaCorrectionsTests
                     Type(workbookExtension, workbookExtensionParticle.Replace("x14:CT_SlicerCaches/x14:slicerCaches", added))));
             await Assert.That(ofExtension.Message).Contains(workbookExtension);
         }
+    }
+
+    [Test]
+    public async Task ExtensionsHaveRichFilters()
+    {
+        var type = ReadSpreadsheet(Type(filters, choice)).Types.Single(_ => _.Name.ToString() == extension);
+
+        await Assert.That(type.KnownChildren.Select(_ => _.ToString())).IsEquivalentTo([richFilter, richSort], CollectionOrdering.Matching);
+        await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}"))
+            .IsEquivalentTo([$" {richFilter}", $" {richSort}"], CollectionOrdering.Matching);
+        await Assert.That(Describe(type.Particle!)).IsEqualTo("Sequence 1..1 (Any 0..1 ())");
+    }
+
+    [Test]
+    public async Task FailsWhenExtensionsWereCorrected()
+    {
+        const string corrected = $$"""{ "Kind": "Choice", "Items": [ { "Name": "{{richFilter}}" }, { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }""";
+
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(
+                spreadsheet,
+                Type(filters, choice),
+                protectedRangeLeaf,
+                Type(workbook, workbookParticle, workbookChildren),
+                Type(workbookExtension, workbookExtensionParticle),
+                Type(extension, corrected)));
+
+        await Assert.That(exception.Message).Contains(extension);
     }
 
     [Test]
@@ -682,6 +716,7 @@ public class SchemaCorrectionsTests
                 protectedRangeLeaf,
                 Type(workbook, workbookParticle, workbookChildren),
                 Type(workbookExtension, workbookExtensionParticle),
+                Type(extension, extensionParticle),
             ]);
 
     // The types with lengths have to be there too

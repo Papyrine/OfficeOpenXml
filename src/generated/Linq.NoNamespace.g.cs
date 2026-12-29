@@ -924,6 +924,7 @@ public static partial class NoNamespace
     public static readonly XName keepAlive = "keepAlive";
     public static readonly XName keepChangeHistory = "keepChangeHistory";
     public static readonly XName kern = "kern";
+    public static readonly XName key = "key";
     public static readonly XName keyAttribute = "keyAttribute";
     public static readonly XName keytip = "keytip";
     public static readonly XName kumimoji = "kumimoji";
@@ -1134,6 +1135,7 @@ public static partial class NoNamespace
     public static readonly XName noChangeAspect = "noChangeAspect";
     public static readonly XName noChangeShapeType = "noChangeShapeType";
     public static readonly XName noCrop = "noCrop";
+    public static readonly XName nodata = "nodata";
     public static readonly XName node_number = "node-number";
     public static readonly XName nodePh = "nodePh";
     public static readonly XName nodeType = "nodeType";

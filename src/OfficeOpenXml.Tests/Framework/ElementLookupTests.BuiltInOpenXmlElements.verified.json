@@ -43815,7 +43815,16 @@
   },
   {
     "Element": "OfficeOpenXml.Spreadsheet.Extension",
-    "Children": []
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2*filterColumn",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2*CT_RichFilterColumn"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2*richSortCondition",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2*CT_RichSortCondition"
+      }
+    ]
   },
   {
     "Element": "OfficeOpenXml.Spreadsheet.ExtensionList",
