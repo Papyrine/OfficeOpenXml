@@ -27,11 +27,6 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 ## 1. Decisions
 
 - [ ] **Offer more fixes to upstream.** Upstream still has the bugs that `docs/Differences.md` lists as fixed here. Four are reported, on 2026-12-29: the lost text of comments ([#2182](https://github.com/dotnet/Open-XML-SDK/issues/2182)), the lost edits to list values ([#2183](https://github.com/dotnet/Open-XML-SDK/issues/2183)), the lost content with `WriteElementAsync` ([#2184](https://github.com/dotnet/Open-XML-SDK/issues/2184)) and the crash in `HexBinaryValue.Create` ([#2185](https://github.com/dotnet/Open-XML-SDK/issues/2185)). Follow those first. Whether they already have an issue wasn't checked for all of the others.
-- [ ] **Whether validation should check the version of an enum value.** It doesn't, so a value that Office 2010 added is accepted for Office 2007. Upstream does the same. Tried on 2026-12-29 and left out:
-  - 15 enums have values of a later version, such as `start` of `w:jc`, `d` of `x:c/@t` and 50 preset colours. They are all from Office 2010, except three names of compatibility settings. So the check would only matter for Office 2007.
-  - That is the default of `OpenXmlValidator`. Whoever doesn't pass a version would get an error for each cell with a date, which `CellValidationTest` expects to be valid.
-  - The names of compatibility settings can't be checked this way. Word 16.0 writes `useWord2013TrackBottomHyphenation` in a new document, and opens one with a made-up name. No other value of a later version was reported in the 917 test documents.
-  - It would make more sense if the default were the newest version. That is a breaking change.
 
 ## 2. Bug fixes
 
@@ -143,6 +138,10 @@ The latest version on NuGet is 0.4.0. 0.1.0, the first, was published on 2026-12
 - Faster XML writing: writing a worksheet's elements took about as long as copying the same XML with .NET's own `XmlReader` and `XmlWriter`.
 - `Descendants` with an array of structs in place of its `Stack<OpenXmlElement>`, which avoids a type check for each element that has children. It took 11% to 15% less time than the version in `3931ee4b`, but needs a type of its own for about 0.1% of Morph's test run.
 - More structs in place of classes. In the 27 scenarios that were profiled, `ParticleMatchInfo` was the only internal class with a large share of the memory, and it is a struct now. The rest is mostly strings, arrays, elements and values such as `StringValue`. Elements and values can't be structs, because they need inheritance, and because a change to one has to be seen everywhere it is used.
+- Checking the version of an enum value in validation. A value that Office 2010 added, such as `start` of `w:jc` or `d` of `x:c/@t`, is accepted for Office 2007, as it is upstream. Tried on 2026-12-29 and left out:
+  - 15 enums have values of a later version. They are all from Office 2010, except three names of compatibility settings, so the check would only matter for Office 2007.
+  - That is the default of `OpenXmlValidator`. Whoever doesn't pass a version would get an error for each cell with a date, which `CellValidationTest` expects to be valid.
+  - The names of compatibility settings can't be checked this way. Word 16.0 writes `useWord2013TrackBottomHyphenation` in a new document, and opens one with a made-up name. No other value of a later version was reported in the 917 test documents.
 - `AggressiveOptimization` on the methods that load and save elements. Loading took 27% less time before the JIT had optimized the code, but 7.5% more afterwards.
 - An async reader ([#2075], [#1910]). Neither can be ported: [#2075] still loads leaf elements synchronously, so it can block on a slow stream, and [#1910] is an unfinished draft. It would need its own design, and nobody asked for it.
 - An option that keeps the default namespace of a root element ([#2180]). Saving `<workbook xmlns="...">` still gives `<x:workbook xmlns:x="...">`, which means the same. Parts that weren't changed keep their exact content.
