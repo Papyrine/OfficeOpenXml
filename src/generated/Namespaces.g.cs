@@ -181,6 +181,7 @@ internal partial class OpenXmlNamespaceResolver
         { "http://schemas.microsoft.com/office/spreadsheetml/2019/extlinksprops", "xxlnp" },
         { "http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "xxpim" },
         { "http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo", "xxpvi" },
+        { "http://schemas.microsoft.com/office/powerpoint/2015/09/main", "p159" },
     };
 
     private readonly Dictionary<string, string> _prefixToUrl = new()
@@ -353,6 +354,7 @@ internal partial class OpenXmlNamespaceResolver
         { "xxlnp", "http://schemas.microsoft.com/office/spreadsheetml/2019/extlinksprops" },
         { "xxpim", "http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020" },
         { "xxpvi", "http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo" },
+        { "p159", "http://schemas.microsoft.com/office/powerpoint/2015/09/main" },
     };
 
     private readonly Dictionary<string, FileFormatVersions> _prefixToVersion = new()
@@ -525,5 +527,6 @@ internal partial class OpenXmlNamespaceResolver
         { "xxlnp", FileFormatVersions.Office2021 },
         { "xxpim", FileFormatVersions.Office2021 },
         { "xxpvi", FileFormatVersions.Microsoft365 },
+        { "p159", FileFormatVersions.Office2019 },
     };
 }

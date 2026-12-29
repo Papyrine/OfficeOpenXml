@@ -85032,7 +85032,287 @@
   "Key": "OfficeOpenXml.Presentation.Transition",
   "Value": [
    {
-    "Key": "Office2013, Office2016, Office2019, Office2021, Microsoft365",
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "ChildrenParticles": [
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:blinds",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_OrientationTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:checker",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_OrientationTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:circle",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_Empty"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:dissolve",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_Empty"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:comb",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_OrientationTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:cover",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_EightDirectionTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:cut",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_OptionalBlackTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:diamond",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_Empty"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:fade",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_OptionalBlackTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:newsflash",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_Empty"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:plus",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_Empty"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:pull",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_EightDirectionTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:push",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_SideDirectionTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:random",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_Empty"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:randomBar",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_OrientationTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:split",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_SplitTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:strips",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_CornerDirectionTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:wedge",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_Empty"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:wheel",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_WheelTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:wipe",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_SideDirectionTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:zoom",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_InOutTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:flash",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_Empty"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:vortex",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_SideDirectionTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:switch",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main:CT_LeftRightDirectionTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:flip",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main:CT_LeftRightDirectionTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:ripple",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main:CT_RippleTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:glitter",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main:CT_GlitterTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:honeycomb",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_Empty"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:prism",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main:CT_PrismTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:doors",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_OrientationTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:window",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_OrientationTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:shred",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main:CT_ShredTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:ferris",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main:CT_LeftRightDirectionTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:flythrough",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main:CT_FlyThroughTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:warp",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_InOutTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:gallery",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main:CT_LeftRightDirectionTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:conveyor",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main:CT_LeftRightDirectionTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:pan",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_SideDirectionTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:reveal",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2010/main:CT_RevealTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2010/main:wheelReverse",
+          "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_WheelTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2012/main:prstTrans",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2012/main:CT_PresetTransition"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2015/09/main:morph",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2015/09/main:CT_MorphTransition"
+         }
+        }
+       ],
+       "MinOccurs": 0,
+       "ParticleType": "Choice"
+      },
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:sndAc",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_TransitionSoundAction"
+       }
+      },
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:extLst",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_ExtensionListModify"
+       }
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   },
+   {
+    "Key": "Office2013, Office2016",
     "Value": {
      "ChildrenParticles": [
       {

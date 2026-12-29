@@ -1,0 +1,14 @@
+<Project>
+  <!--
+    Schemas that Microsoft published, and that data/ doesn't have. They are in files of their own, because data/ is kept
+    the same as upstream's. The files have the same format, with upstream's namespaces.
+    When upstream adds one of these, the generator fails because of a key that is there twice. Remove the files here then.
+  -->
+  <ItemGroup>
+    <OpenXmlDataNamespace Include="$(MSBuildThisFileDirectory)additional-namespaces.json" />
+    <OpenXmlDataSchema Include="$(MSBuildThisFileDirectory)schemas/*.json" />
+    <OpenXmlDataTypedNamespace Include="$(MSBuildThisFileDirectory)typed/additional-namespaces.json" />
+    <OpenXmlDataTypedSchema Include="$(MSBuildThisFileDirectory)typed/*.json" />
+    <OpenXmlDataTypedSchema Remove="@(OpenXmlDataTypedNamespace)" />
+  </ItemGroup>
+</Project>

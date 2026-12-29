@@ -6,7 +6,7 @@ using OfficeOpenXml.Generator.Models;
 using OfficeOpenXml.Generator.Schematron;
 
 /// <summary>
-/// The files in data/. The project embeds them, with the type that SourceGenerator.targets gives each file as its folder.
+/// The files in data/ and data-additions/. The project embeds them, with the type that SourceGenerator.targets gives each file as its folder.
 /// </summary>
 static class GeneratorData
 {

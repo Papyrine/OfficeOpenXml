@@ -34,6 +34,10 @@ public class SchemaCorrectionsTests
     const string chart = "cx:CT_RelId/cx:chart";
     const string model3D = "am3d:CT_Model3D/am3d:model3d";
 
+    const string presentation = "http://schemas.openxmlformats.org/presentationml/2006/main";
+    const string transition = "p:CT_SlideTransition/p:transition";
+    const string morph = "p159:CT_MorphTransition/p159:morph";
+
     const string word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
     const string defaultRun = "w:CT_RPrBaseStyleable/w:rPr";
     const string styleRun = "w:CT_RPrStyle/w:rPr";
@@ -129,6 +133,28 @@ public class SchemaCorrectionsTests
           ]
         }
         """;
+
+    // As it is in the schema files, with fewer transitions
+    const string transitionParticle =
+        """
+        {
+          "Kind": "Sequence",
+          "Items": [
+            {
+              "Kind": "Choice",
+              "Occurs": [ { "Max": 1 } ],
+              "Items": [
+                { "Name": "p:CT_InOutTransition/p:zoom" },
+                { "Name": "p15:CT_PresetTransition/p15:prstTrans", "InitialVersion": "Office2013" }
+              ]
+            },
+            { "Name": "p:CT_TransitionSoundAction/p:sndAc", "Occurs": [ { "Max": 1 } ] }
+          ]
+        }
+        """;
+
+    const string transitionChildren =
+        """[ { "Name": "p:CT_InOutTransition/p:zoom" }, { "Name": "p15:CT_PresetTransition/p15:prstTrans" }, { "Name": "p:CT_TransitionSoundAction/p:sndAc" } ]""";
 
     // As it is in the schema files
     const string extensionParticle = """{ "Kind": "Sequence", "Items": [ { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }""";
@@ -768,6 +794,32 @@ public class SchemaCorrectionsTests
         var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(word, [.. types, .. LengthTypes()]));
 
         await Assert.That(exception.Message).Contains(name);
+    }
+
+    /// <summary>
+    /// Its type is in data-additions/.
+    /// </summary>
+    [Test]
+    public async Task TransitionsHaveMorph()
+    {
+        var type = Read(presentation, Type(transition, transitionParticle, transitionChildren)).Types.Single();
+
+        await Assert.That(Describe(type.Particle!)).IsEqualTo(
+            "Sequence 1..1 (Choice 0..1 (p:zoom 1..1 Office2007, p15:prstTrans 1..1 Office2013, p159:morph 1..1 Office2019), p:sndAc 0..1 Office2007)");
+        await Assert.That(type.Children.Select(_ => _.Name.QName.ToString())).IsEquivalentTo(
+            ["p:zoom", "p15:prstTrans", "p159:morph", "p:sndAc"],
+            CollectionOrdering.Matching);
+    }
+
+    [Test]
+    public async Task FailsWhenTransitionsWereCorrected()
+    {
+        var corrected = transitionParticle.Replace("\"Office2013\" }", $"\"Office2013\" }}, {{ \"Name\": \"{morph}\" }}");
+
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(presentation, Type(transition, corrected, transitionChildren)));
+
+        await Assert.That(exception.Message).Contains(transition);
     }
 
     [Test]

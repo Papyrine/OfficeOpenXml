@@ -35,6 +35,7 @@
 
   <!-- The generator's input. The folders are the types that SourceGenerator.targets gives the files -->
   <Import Project="..\..\data\OpenXmlData.targets" />
+  <Import Project="..\..\data-additions\OpenXmlDataAdditions.targets" />
   <ItemGroup>
     <EmbeddedResource Include="@(OpenXmlDataNamespace)" LogicalName="Namespace/%(Filename)%(Extension)" Visible="false" />
     <EmbeddedResource Include="@(OpenXmlDataSchematron)" LogicalName="Schematron/%(Filename)%(Extension)" Visible="false" />

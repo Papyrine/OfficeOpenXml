@@ -1208,6 +1208,7 @@ public static partial class NoNamespace
     public static readonly XName opacity = "opacity";
     public static readonly XName @operator = "operator";
     public static readonly XName optimizeMemory = "optimizeMemory";
+    public static readonly XName option = "option";
     public static readonly XName organizeInFolders = "organizeInFolders";
     public static readonly XName orient = "orient";
     public static readonly XName orientation = "orientation";

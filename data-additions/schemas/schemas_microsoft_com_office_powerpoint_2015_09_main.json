@@ -1,0 +1,51 @@
+{
+  "TargetNamespace": "http://schemas.microsoft.com/office/powerpoint/2015/09/main",
+  "Types": [
+    {
+      "Name": "p159:CT_MorphTransition/p159:morph",
+      "ClassName": "MorphTransition",
+      "Summary": "Morph Transition.",
+      "BaseClass": "OpenXmlLeafElement",
+      "IsLeafElement": true,
+      "Version": "Office2019",
+      "Attributes": [
+        {
+          "QName": ":option",
+          "PropertyName": "Option",
+          "Type": "EnumValue<DocumentFormat.OpenXml.Office2019.Presentation.MorphOptionValues>",
+          "Version": "Office2019",
+          "PropertyComments": "What moves from one slide to the next",
+          "Validators": [
+            {
+              "Name": "RequiredValidator"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "Enums": [
+    {
+      "Type": "p159:ST_TransitionMorphOption",
+      "Name": "MorphOptionValues",
+      "Facets": [
+        {
+          "Name": "ByObject",
+          "Version": "Office2019",
+          "Value": "byObject"
+        },
+        {
+          "Name": "ByWord",
+          "Version": "Office2019",
+          "Value": "byWord"
+        },
+        {
+          "Name": "ByCharacter",
+          "Version": "Office2019",
+          "Value": "byChar"
+        }
+      ],
+      "Version": "Office2019"
+    }
+  ]
+}

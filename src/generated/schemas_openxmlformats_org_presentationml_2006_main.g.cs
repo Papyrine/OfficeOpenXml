@@ -16,6 +16,7 @@ using OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main;
 using OfficeOpenXml.Office2010.Drawing;
 using OfficeOpenXml.Office2010.PowerPoint;
 using OfficeOpenXml.Office2013.PowerPoint;
+using OfficeOpenXml.Office2019.Presentation;
 using OfficeOpenXml.Office2021.PowerPoint.Comment;
 using OfficeOpenXml.Packaging;
 using System;
@@ -7699,6 +7700,7 @@ public partial class OleObjectLink : OpenXmlCompositeElement
 ///   <item><see cref="Office2010.PowerPoint.RippleTransition" /> <c>&lt;p14:ripple></c></item>
 ///   <item><see cref="Office2010.PowerPoint.ShredTransition" /> <c>&lt;p14:shred></c></item>
 ///   <item><see cref="Office2013.PowerPoint.PresetTransition" /> <c>&lt;p15:prstTrans></c></item>
+///   <item><see cref="Office2019.Presentation.MorphTransition" /> <c>&lt;p159:morph></c></item>
 /// </list>
 /// </remarks>
 public partial class Transition : OpenXmlCompositeElement
@@ -7772,6 +7774,7 @@ public partial class Transition : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.PowerPoint.RippleTransition.ElementType, static () => new OfficeOpenXml.Office2010.PowerPoint.RippleTransition());
         builder.AddChild(OfficeOpenXml.Office2010.PowerPoint.ShredTransition.ElementType, static () => new OfficeOpenXml.Office2010.PowerPoint.ShredTransition());
         builder.AddChild(OfficeOpenXml.Office2013.PowerPoint.PresetTransition.ElementType, static () => new OfficeOpenXml.Office2013.PowerPoint.PresetTransition());
+        builder.AddChild(OfficeOpenXml.Office2019.Presentation.MorphTransition.ElementType, static () => new OfficeOpenXml.Office2019.Presentation.MorphTransition());
         builder.AddAttribute<EnumValue<TransitionSpeedValues>>("spd", nameof(Speed), new StringValidator() { IsToken = (true) });
         builder.AddAttribute<StringValue>("p14:dur", nameof(Duration), new OfficeVersionValidator(FileFormatVersions.Office2010));
         builder.AddAttribute<BooleanValue>("advClick", nameof(AdvanceOnClick));
@@ -7823,7 +7826,8 @@ public partial class Transition : OpenXmlCompositeElement
                 Particle.Element(OfficeOpenXml.Office2010.PowerPoint.PanTransition.ElementType, version: FileFormatVersions.Office2010),
                 Particle.Element(OfficeOpenXml.Office2010.PowerPoint.RevealTransition.ElementType, version: FileFormatVersions.Office2010),
                 Particle.Element(OfficeOpenXml.Office2010.PowerPoint.WheelReverseTransition.ElementType, version: FileFormatVersions.Office2010),
-                Particle.Element(OfficeOpenXml.Office2013.PowerPoint.PresetTransition.ElementType, version: FileFormatVersions.Office2013)]),
+                Particle.Element(OfficeOpenXml.Office2013.PowerPoint.PresetTransition.ElementType, version: FileFormatVersions.Office2013),
+                Particle.Element(OfficeOpenXml.Office2019.Presentation.MorphTransition.ElementType, version: FileFormatVersions.Office2019)]),
             Particle.Element(SoundAction.ElementType, 0, 1),
             Particle.Element(ExtensionListWithModification.ElementType, 0, 1)]);
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("p:advTm"), 0, true, 2147483647, true) { Application = ApplicationType.PowerPoint });

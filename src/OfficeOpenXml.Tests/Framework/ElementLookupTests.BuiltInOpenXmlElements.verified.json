@@ -37871,6 +37871,10 @@
     "Children": []
   },
   {
+    "Element": "OfficeOpenXml.Office2019.Presentation.MorphTransition",
+    "Children": []
+  },
+  {
     "Element": "OfficeOpenXml.Office2019.Presentation.ReadonlyRecommended",
     "Children": []
   },
@@ -42227,6 +42231,10 @@
       {
         "Name": "http://schemas.microsoft.com/office/powerpoint/2012/main*prstTrans",
         "Type": "http://schemas.microsoft.com/office/powerpoint/2012/main*CT_PresetTransition"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2015/09/main*morph",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2015/09/main*CT_MorphTransition"
       },
       {
         "Name": "http://schemas.openxmlformats.org/presentationml/2006/main*blinds",

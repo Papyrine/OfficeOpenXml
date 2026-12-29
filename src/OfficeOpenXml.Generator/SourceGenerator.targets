@@ -1,5 +1,6 @@
 ﻿<Project>
   <Import Project="$(MSBuildThisFileDirectory)../../data/OpenXmlData.targets" />
+  <Import Project="$(MSBuildThisFileDirectory)../../data-additions/OpenXmlDataAdditions.targets" />
   <ItemGroup>
     <OoxGenerator Include="$(MSBuildThisFileDirectory)OfficeOpenXml.Generator.csproj" />
     <OoxGenerator Include="$(MSBuildThisFileDirectory)../OfficeOpenXml.Generator.Models/OfficeOpenXml.Generator.Models.csproj" />

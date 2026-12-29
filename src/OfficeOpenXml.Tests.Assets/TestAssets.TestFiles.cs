@@ -130,6 +130,11 @@ public partial class TestAssets
         public const string Spreadsheet = "TestFiles.Spreadsheet.xlsx";
 
         /// <summary>
+        /// Saved by PowerPoint 16.0 build 20625. Each slide has the Morph transition with another option.
+        /// </summary>
+        public const string Morph = "TestFiles.Morph.pptx";
+
+        /// <summary>
         /// Saved by Excel 16.0 build 20625. One column is filtered on two values and on a year of dates, with
         /// <c>Range.AutoFilter</c>.
         /// </summary>

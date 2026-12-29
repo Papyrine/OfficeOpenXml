@@ -7,6 +7,9 @@ using OfficeOpenXml.Generator.Models;
 /// <remarks>
 /// Every correction first checks that the data is still wrong in the way it expects, and throws when it isn't.
 /// That fails the build, so a correction gets removed once upstream corrects the data.
+/// <para>
+/// The types of a namespace that the schema files don't have are in data-additions/. Their parents are corrected here.
+/// </para>
 /// </remarks>
 static class SchemaCorrections
 {
@@ -17,6 +20,7 @@ static class SchemaCorrections
     const string model3D = "http://schemas.microsoft.com/office/drawing/2017/model3d";
     const string drawingMain = "http://schemas.openxmlformats.org/drawingml/2006/main";
     const string word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    const string presentation = "http://schemas.openxmlformats.org/presentationml/2006/main";
 
     static readonly TypedQName protectedRange = "x:CT_ProtectedRange/x:protectedRange";
     static readonly TypedQName securityDescriptor = "xsd:string/x:securityDescriptor";
@@ -71,6 +75,9 @@ static class SchemaCorrections
                 ("w:CT_RPrStyle/w:rPr", AddMissingRunProperties),
                 (listRunProperties, AddMissingRunProperties),
             ]
+        },
+        {
+            presentation, [("p:CT_SlideTransition/p:transition", AddMorphToTransitions)]
         },
         {
             drawing2010, [("a14:CT_TextMath/a14:m", GiveMathItsContent)]
@@ -467,6 +474,38 @@ static class SchemaCorrections
         }
 
         AddKnownElements(type, missing);
+    }
+
+    /// <remarks>
+    /// The data has the transitions that PowerPoint 2010 and 2013 added. The one after those is Morph (MS-PPTX 2.2.1).
+    /// </remarks>
+    static void AddMorphToTransitions(SchemaType type)
+    {
+        TypedQName morph = "p159:CT_MorphTransition/p159:morph";
+        TypedQName last = "p15:CT_PresetTransition/p15:prstTrans";
+
+        if (type.Particle is not {Kind: ParticleType.Sequence, Items: [{Kind: ParticleType.Choice, Items: [.., {Name: { } name}]} transitions, ..]} ||
+            !last.Equals(name))
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        InsertChildren(
+            type,
+            last,
+            new SchemaElement
+            {
+                Name = morph,
+            });
+        transitions.Items =
+        [
+            .. transitions.Items,
+            new()
+            {
+                Name = morph,
+                InitialVersion = OfficeVersion.Office2019,
+            },
+        ];
     }
 
     /// <remarks>
