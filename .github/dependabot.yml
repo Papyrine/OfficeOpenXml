@@ -1,9 +1,11 @@
+version: 2
 updates:
-- directory: /
+- package-ecosystem: nuget
+  # Where the solution is. Dependabot doesn't look for it in the folders below
+  directory: /src
+  schedule:
+    interval: daily
   groups:
-    analyzers:
-      patterns:
-      - Microsoft.CodeAnalysis*
     benchmarks:
       patterns:
       - BenchmarkDotNet*
@@ -16,19 +18,18 @@ updates:
       patterns:
       - TUnit*
       - NSubstitute
-      - coverlet.*
-      - Microsoft.NET.Test.Sdk
-      - Microsoft.Testing.Extensions.*
-      - NuGet.*
-  open-pull-requests-limit: 0 # Paused. Remove this line to resume version updates.
-  package-ecosystem: nuget
-  schedule:
-    interval: daily
-- directory: /
   ignore:
-  - dependency-name: "github/gh-aw-actions" # Managed by gh aw compile. Version-locked to the gh-aw compiler; do not bump.
-  open-pull-requests-limit: 0 # Paused. Remove this line to resume version updates.
-  package-ecosystem: github-actions
+  # The generator is built with these, so they can't be newer than the compiler of the SDK in global.json (CS9057)
+  - dependency-name: Microsoft.CodeAnalysis.CSharp
+  - dependency-name: Microsoft.CodeAnalysis.Analyzers
+  # The generator is built with these too, and a compiler only has the major version of the .NET that it runs on
+  - dependency-name: System.Collections.Immutable
+    update-types: ["version-update:semver-major"]
+  - dependency-name: System.Text.Json
+    update-types: ["version-update:semver-major"]
+  # Has to be the version of SkiaSharp that Morph.Skia uses, so change it together with that
+  - dependency-name: SkiaSharp.NativeAssets.Linux.NoDependencies
+- package-ecosystem: github-actions
+  directory: /
   schedule:
     interval: daily
-version: 2

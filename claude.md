@@ -158,7 +158,8 @@ The schema has regular expressions as text, but the library doesn't use `Regex`,
 
 ## CI
 
-- Upstream's workflows for signing, code coverage, CodeQL and agents are removed, and Dependabot is paused in `.github/dependabot.yml`.
+- Upstream's workflows for signing, code coverage, CodeQL and agents are removed.
+- Dependabot looks for packages in `src`, because it only finds a solution that is directly in its folder. `.github/dependabot.yml` ignores the versions that would break the build, such as a compiler newer than the one of the SDK.
 - Pushing a tag such as `1.2.3` builds that version, and publishes it to nuget.org if everything passes and the tag is on `main`. `milestone-release.yml` creates the GitHub release for the tag, and lists the issues of the milestone with the same name in it. It is the same file as in the sibling repos.
 - Don't bring in upstream's tags, because a tag here means a release of this package. `git fetch upstream --no-tags` keeps them out of the clone.
 - Build tests Release on Windows (net472 and net11.0) and Ubuntu (net11.0), plus one Debug job on Windows because the library's assertions only run in Debug. The Ubuntu job also regenerates `src/generated/` and checks that nothing changed, so it is the only one that tests the generator's output and not the committed files, and the Windows Release job uploads the package. TUnit writes the test results to the summary of each run, and snapshots that don't match are uploaded.

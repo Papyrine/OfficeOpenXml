@@ -87,7 +87,7 @@ How to measure, for the next change:
 
 ## 6. Dependencies
 
-Dependabot is paused here, so these don't arrive on their own.
+Dependabot proposes new versions, except the ones that `.github/dependabot.yml` ignores. That includes the first two items, so remove their rules there when they are done.
 
 - [ ] The 11.0 versions of `System.Collections.Immutable` and `System.Text.Json` ([#2158]). Not yet. The generator is built with them, so it then asks for version 11.0.0.0 of them, and a compiler only has that when it runs on .NET 11. Tried with 11.0.1 on 2026-12-25:
   - The library still built, because the SDK in `global.json` runs its compiler on .NET 11.
@@ -96,11 +96,7 @@ Dependabot is paused here, so these don't arrive on their own.
   - Rider 2026.3.2 comes with .NET 10.0.15. Not checked which runtime it runs generators on.
 - [ ] `Microsoft.CodeAnalysis.CSharp` 5.13.0 and later, once `global.json` asks for an SDK that has that compiler. With SDK 11.0.101, which has 5.12.0, the build fails with `CS9057`.
 - [ ] BenchmarkDotNet 0.16.0, once it is released. The benchmarks use preview 2, which they need for .NET 11. Then check whether `OfficeOpenXml.Benchmarks.csproj` still needs its references to `Microsoft.Bcl.AsyncInterfaces` and `Microsoft.CodeAnalysis.CSharp`.
-- [ ] Turn Dependabot back on. It was only paused until the fork had settled.
-  - Remove the two `open-pull-requests-limit: 0` lines from `.github/dependabot.yml`, and the parts for things that are no longer here: `github/gh-aw-actions`, `coverlet.*`, `Microsoft.NET.Test.Sdk` and `Microsoft.Testing.Extensions.*`.
-  - Turn on Dependabot security updates in the settings of the repository.
-  - It may skip the versions in the five pull requests that were closed on 2026-12-24, until there are newer ones.
-  - It will propose the versions in the first two items of this section, which break the build or the generator tests. Add `ignore` rules for them, or expect those pull requests to fail.
+- [ ] Turn on Dependabot security updates in the settings of the repository. They are off, and the file only has the version updates.
 
 ## 7. Release and other packages
 
