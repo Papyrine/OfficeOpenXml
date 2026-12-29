@@ -44152,6 +44152,10 @@
     "Element": "OfficeOpenXml.Spreadsheet.Extension",
     "Children": [
       {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray*dynamicArrayProperties",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray*CT_DynamicArrayProperties"
+      },
+      {
         "Name": "http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2*filterColumn",
         "Type": "http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2*CT_RichFilterColumn"
       },
@@ -45909,6 +45913,10 @@
       {
         "Name": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main*pivotTableUISettings",
         "Type": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main*CT_PivotTableUISettings"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2016/pivotdefaultlayout*pivotTableDefinition16",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2016/pivotdefaultlayout*CT_PivotTableDefinition16"
       },
       {
         "Name": "http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo*pivotVersionInfo",

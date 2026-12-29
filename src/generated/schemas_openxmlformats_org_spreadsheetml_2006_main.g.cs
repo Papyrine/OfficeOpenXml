@@ -24,6 +24,7 @@ using OfficeOpenXml.Office2013.Excel;
 using OfficeOpenXml.Office2013.ExcelAc;
 using OfficeOpenXml.Office2016.Excel;
 using OfficeOpenXml.Office2019.Excel.CalcFeatures;
+using OfficeOpenXml.Office2019.Excel.PivotDefaultLayout;
 using OfficeOpenXml.Office2021.Excel.ExternalLinks;
 using OfficeOpenXml.Packaging;
 using System;
@@ -43,6 +44,7 @@ file static class Ns
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
+///   <item><see cref="Office2019.Excel.DynamicArray.DynamicArrayProperties" /> <c>&lt;xda:dynamicArrayProperties></c></item>
 ///   <item><see cref="Office2019.Excel.RichData2.RichFilterColumn" /> <c>&lt;xlrd2:filterColumn></c></item>
 ///   <item><see cref="Office2019.Excel.RichData2.RichSortCondition" /> <c>&lt;xlrd2:richSortCondition></c></item>
 ///   <item><see cref="Office.SpreadSheetML.Y2023.ShowDataTypeIcons.ShowDataTypeIcons" /> <c>&lt;xlsdti:showDataTypeIcons></c></item>
@@ -67,6 +69,7 @@ public partial class Extension : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.Office2019.Excel.DynamicArray.DynamicArrayProperties.ElementType, static () => new OfficeOpenXml.Office2019.Excel.DynamicArray.DynamicArrayProperties());
         builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichFilterColumn.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichFilterColumn());
         builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichSortCondition.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichSortCondition());
         builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2023.ShowDataTypeIcons.ShowDataTypeIcons.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2023.ShowDataTypeIcons.ShowDataTypeIcons());
@@ -19765,6 +19768,7 @@ public partial class PivotTableDefinitionExtensionList : OpenXmlCompositeElement
 ///   <item><see cref="Office2010.Excel.PivotTableDefinition" /> <c>&lt;x14:pivotTableDefinition></c></item>
 ///   <item><see cref="Office2013.Excel.PivotTableData" /> <c>&lt;x15:pivotTableData></c></item>
 ///   <item><see cref="Office2013.Excel.PivotTableUISettings" /> <c>&lt;x15:pivotTableUISettings></c></item>
+///   <item><see cref="Office2019.Excel.PivotDefaultLayout.PivotTableDefinition16" /> <c>&lt;xpdl:pivotTableDefinition16></c></item>
 ///   <item><see cref="Office.SpreadSheetML.Y2022.PivotVersionInfo.PivotVersionInfo" /> <c>&lt;xxpvi:pivotVersionInfo></c></item>
 /// </list>
 /// </remarks>
@@ -19789,6 +19793,7 @@ public partial class PivotTableDefinitionExtension : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Excel.PivotTableDefinition.ElementType, static () => new OfficeOpenXml.Office2010.Excel.PivotTableDefinition());
         builder.AddChild(OfficeOpenXml.Office2013.Excel.PivotTableData.ElementType, static () => new OfficeOpenXml.Office2013.Excel.PivotTableData());
         builder.AddChild(OfficeOpenXml.Office2013.Excel.PivotTableUISettings.ElementType, static () => new OfficeOpenXml.Office2013.Excel.PivotTableUISettings());
+        builder.AddChild(OfficeOpenXml.Office2019.Excel.PivotDefaultLayout.PivotTableDefinition16.ElementType, static () => new OfficeOpenXml.Office2019.Excel.PivotDefaultLayout.PivotTableDefinition16());
         builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.PivotVersionInfo.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.PivotVersionInfo());
         builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
         {
@@ -19800,6 +19805,7 @@ public partial class PivotTableDefinitionExtension : OpenXmlCompositeElement
             Particle.Element(OfficeOpenXml.Office2013.Excel.PivotTableData.ElementType, version: FileFormatVersions.Office2013),
             Particle.Element(OfficeOpenXml.Office2013.Excel.PivotTableUISettings.ElementType, version: FileFormatVersions.Office2013),
             Particle.Element(OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.PivotVersionInfo.ElementType, version: FileFormatVersions.Microsoft365),
+            Particle.Element(OfficeOpenXml.Office2019.Excel.PivotDefaultLayout.PivotTableDefinition16.ElementType, version: FileFormatVersions.Office2019),
             Particle.Any(0, 1)]);
     }
 

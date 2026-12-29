@@ -1,4 +1,5 @@
 using OfficeOpenXml.Office.SpreadSheetML.Y2026.PivotDataSourceClean;
+using OfficeOpenXml.Office2019.Excel.PivotDefaultLayout;
 using OfficeOpenXml.Spreadsheet;
 
 /// <summary>
@@ -25,6 +26,24 @@ public class PivotCacheTests
 
         await Assert.That(clean.Text).IsEqualTo("1");
         await Assert.That(((PivotCacheDefinitionExtension)clean.Parent!).Uri!.Value).IsEqualTo(uri);
+    }
+
+    /// <summary>
+    /// Excel 16.0 writes this for every pivot table. The schema files have the element, but not that it can be there.
+    /// </summary>
+    [Test]
+    public async Task ReadsTheDefaultsOfAPivotTable()
+    {
+        using var stream = GetStream(TestFiles.PivotTable);
+        using var document = SpreadsheetDocument.Open(stream, false);
+        var table = document.WorkbookPart!.WorksheetParts.SelectMany(_ => _.PivotTableParts).Single().PivotTableDefinition!;
+
+        await Assert.That(table.Descendants<OpenXmlUnknownElement>()).IsEmpty();
+
+        var defaults = table.Descendants<PivotTableDefinition16>().Single();
+
+        await Assert.That(((PivotTableDefinitionExtension)defaults.Parent!).Uri!.Value).IsEqualTo("{747A6164-185A-40DC-8AA5-F01512510D54}");
+        await Assert.That(defaults.EnabledSubtotalsDefault).IsNull();
     }
 
     [Test]

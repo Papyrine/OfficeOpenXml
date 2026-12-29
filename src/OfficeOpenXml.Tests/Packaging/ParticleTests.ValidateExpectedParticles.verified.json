@@ -93294,7 +93294,43 @@
   "Key": "OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtension",
   "Value": [
    {
-    "Key": "Office2013, Office2016, Office2019, Office2021",
+    "Key": "Office2019, Office2021",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:pivotTableDefinition",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2009/9/main:CT_PivotTableDefinition"
+       }
+      },
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main:pivotTableData",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main:CT_PivotTableData"
+       }
+      },
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main:pivotTableUISettings",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main:CT_PivotTableUISettings"
+       }
+      },
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2016/pivotdefaultlayout:pivotTableDefinition16",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2016/pivotdefaultlayout:CT_PivotTableDefinition16"
+       }
+      },
+      {
+       "MinOccurs": 0,
+       "ParticleType": "Any"
+      }
+     ],
+     "ParticleType": "Choice"
+    }
+   },
+   {
+    "Key": "Office2013, Office2016",
     "Value": {
      "ChildrenParticles": [
       {
@@ -93379,6 +93415,12 @@
        "Type": {
         "Name": "http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo:pivotVersionInfo",
         "Type": "http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo:CT_PivotVersionInfo"
+       }
+      },
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2016/pivotdefaultlayout:pivotTableDefinition16",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2016/pivotdefaultlayout:CT_PivotTableDefinition16"
        }
       },
       {

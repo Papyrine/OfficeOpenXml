@@ -70,7 +70,8 @@ static class SchemaCorrections
                 ("x:CT_Workbook/x:workbook", AddRevisionToWorkbooks),
                 ("x:CT_WorkbookExtension/x:ext", AddExtensionsOfWorkbooks),
                 ("x:CT_PivotCacheDefinitionExtension/x:ext", AddCleanDataSourcesToExtensions),
-                ("x:CT_Extension/x:ext", AddFiltersAndIconsToExtensions),
+                ("x:CT_pivotTableDefinitionExtension/x:ext", AddDefaultsToPivotTables),
+                ("x:CT_Extension/x:ext", AddElementsToExtensions),
             ]
         },
         {
@@ -445,6 +446,12 @@ static class SchemaCorrections
         AddToChoice(type, ("xsd:boolean/xlpdsc:dataSourceClean", "DataSourceClean", OfficeVersion.Microsoft365));
 
     /// <remarks>
+    /// The data has the type, but not that it is in this extension (MS-XLSX 2.2.4.5). Excel 16.0 writes it for every pivot table.
+    /// </remarks>
+    static void AddDefaultsToPivotTables(SchemaType type) =>
+        AddToChoice(type, ("xpdl:CT_PivotTableDefinition16/xpdl:pivotTableDefinition16", "PivotTableDefinition16", OfficeVersion.Office2019));
+
+    /// <remarks>
     /// PowerPoint marks what it records for the narration of a slide with this, in p:nvPr (MS-PPTX 2.2.14). The data has neither
     /// the element nor its type.
     /// </remarks>
@@ -506,14 +513,15 @@ static class SchemaCorrections
     /// <remarks>
     /// Any element can be in this x:ext, and the types that Microsoft extended have one of their own in the data. That is
     /// missing for x:filterColumn and x:sortState, although the data has the elements that are in it (MS-XLSX 2.2.4.12). Excel
-    /// writes a filter with values and dates like that. The icons are in x:sheetView and x:customSheetView, and their types are
-    /// in data-additions/.
+    /// writes a filter with values and dates like that. The dynamic arrays are in x:bk of x:futureMetadata, and Excel writes one
+    /// when a formula is spilled. The icons are in x:sheetView and x:customSheetView, and their types are in data-additions/.
     /// </remarks>
-    static void AddFiltersAndIconsToExtensions(SchemaType type) =>
+    static void AddElementsToExtensions(SchemaType type) =>
         AddToExtensions(
             type,
             "xlrd2:CT_RichFilterColumn/xlrd2:filterColumn",
             "xlrd2:CT_RichSortCondition/xlrd2:richSortCondition",
+            "xda:CT_DynamicArrayProperties/xda:dynamicArrayProperties",
             "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIcons",
             "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIconsCustomSheetView");
 

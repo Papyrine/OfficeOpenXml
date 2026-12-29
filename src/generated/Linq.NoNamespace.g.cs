@@ -557,6 +557,7 @@ public static partial class NoNamespace
     public static readonly XName emptyCellReference = "emptyCellReference";
     public static readonly XName enabled = "enabled";
     public static readonly XName enableDrill = "enableDrill";
+    public static readonly XName EnabledSubtotalsDefault = "EnabledSubtotalsDefault";
     public static readonly XName enableEdit = "enableEdit";
     public static readonly XName enableFieldProperties = "enableFieldProperties";
     public static readonly XName enableFormatConditionsCalculation = "enableFormatConditionsCalculation";
@@ -607,6 +608,8 @@ public static partial class NoNamespace
     public static readonly XName fadeDir = "fadeDir";
     public static readonly XName fallbackImg = "fallbackImg";
     public static readonly XName fc = "fc";
+    public static readonly XName fCollapsed = "fCollapsed";
+    public static readonly XName fDynamic = "fDynamic";
     public static readonly XName featureList = "featureList";
     public static readonly XName fi = "fi";
     public static readonly XName field = "field";
@@ -870,6 +873,7 @@ public static partial class NoNamespace
     public static readonly XName insertBeforeMso = "insertBeforeMso";
     public static readonly XName insertBeforeQ = "insertBeforeQ";
     public static readonly XName insertBlankRow = "insertBlankRow";
+    public static readonly XName InsertBlankRowDefault = "InsertBlankRowDefault";
     public static readonly XName insertColumns = "insertColumns";
     public static readonly XName insertHyperlinks = "insertHyperlinks";
     public static readonly XName insertPageBreak = "insertPageBreak";
@@ -1730,6 +1734,7 @@ public static partial class NoNamespace
     public static readonly XName subtotal = "subtotal";
     public static readonly XName subtotalCaption = "subtotalCaption";
     public static readonly XName subtotalHiddenItems = "subtotalHiddenItems";
+    public static readonly XName SubtotalsOnTopDefault = "SubtotalsOnTopDefault";
     public static readonly XName subtotalTop = "subtotalTop";
     public static readonly XName suggestedSigner = "suggestedSigner";
     public static readonly XName suggestedSigner2 = "suggestedSigner2";
