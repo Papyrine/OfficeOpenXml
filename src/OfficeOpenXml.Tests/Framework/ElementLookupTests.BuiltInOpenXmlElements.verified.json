@@ -3420,6 +3420,10 @@
         "Type": "http://schemas.microsoft.com/office/drawing/2007/8/2/chart*CT_SketchOptions"
       },
       {
+        "Name": "http://schemas.microsoft.com/office/drawing/2012/chart*pivotOptions",
+        "Type": "http://schemas.microsoft.com/office/drawing/2007/8/2/chart*CT_PivotOptions"
+      },
+      {
         "Name": "http://schemas.microsoft.com/office/drawing/2012/chart*pivotSource",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_PivotSource"
       }
@@ -29283,6 +29287,26 @@
     ]
   },
   {
+    "Element": "OfficeOpenXml.Office2013.Drawing.Chart.DropZoneCategories",
+    "Children": []
+  },
+  {
+    "Element": "OfficeOpenXml.Office2013.Drawing.Chart.DropZoneData",
+    "Children": []
+  },
+  {
+    "Element": "OfficeOpenXml.Office2013.Drawing.Chart.DropZoneFilter",
+    "Children": []
+  },
+  {
+    "Element": "OfficeOpenXml.Office2013.Drawing.Chart.DropZoneSeries",
+    "Children": []
+  },
+  {
+    "Element": "OfficeOpenXml.Office2013.Drawing.Chart.DropZonesVisible",
+    "Children": []
+  },
+  {
     "Element": "OfficeOpenXml.Office2013.Drawing.Chart.ExceptionForSave",
     "Children": []
   },
@@ -29379,6 +29403,10 @@
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_SurfaceSer"
       }
     ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2013.Drawing.Chart.FormatId",
+    "Children": []
   },
   {
     "Element": "OfficeOpenXml.Office2013.Drawing.Chart.Formula",
@@ -29565,21 +29593,50 @@
     ]
   },
   {
+    "Element": "OfficeOpenXml.Office2013.Drawing.Chart.PivotOptions",
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/drawing/2012/chart*dropZoneCategories",
+        "Type": "http://schemas.microsoft.com/office/drawing/2007/8/2/chart*CT_BooleanFalse"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/drawing/2012/chart*dropZoneData",
+        "Type": "http://schemas.microsoft.com/office/drawing/2007/8/2/chart*CT_BooleanFalse"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/drawing/2012/chart*dropZoneFilter",
+        "Type": "http://schemas.microsoft.com/office/drawing/2007/8/2/chart*CT_BooleanFalse"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/drawing/2012/chart*dropZoneSeries",
+        "Type": "http://schemas.microsoft.com/office/drawing/2007/8/2/chart*CT_BooleanFalse"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/drawing/2012/chart*dropZonesVisible",
+        "Type": "http://schemas.microsoft.com/office/drawing/2007/8/2/chart*CT_BooleanFalse"
+      }
+    ]
+  },
+  {
     "Element": "OfficeOpenXml.Office2013.Drawing.Chart.PivotSource",
     "Children": [
       {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*extLst",
-        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_ExtensionList"
-      },
-      {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*fmtId",
+        "Name": "http://schemas.microsoft.com/office/drawing/2012/chart*fmtId",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_UnsignedInt"
       },
       {
-        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*name",
+        "Name": "http://schemas.microsoft.com/office/drawing/2012/chart*name",
         "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*ST_Xstring"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/chart*extLst",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/chart*CT_ExtensionList"
       }
     ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2013.Drawing.Chart.PivotTableName",
+    "Children": []
   },
   {
     "Element": "OfficeOpenXml.Office2013.Drawing.Chart.RadarChartSeries",
@@ -39359,6 +39416,18 @@
       {
         "Name": "http://schemas.microsoft.com/office/powerpoint/2012/main*isNarration",
         "Type": "http://schemas.microsoft.com/office/powerpoint/2012/main*CT_IsNarration"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2015/main*designElem",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2015/main*CT_DesignElement"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2018/4/main*classification",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2018/4/main*CT_ClassificationOutcome"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2020/02/main*designPr",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2020/02/main*CT_DesignerDrawingProps"
       }
     ]
   },
@@ -40299,6 +40368,10 @@
   {
     "Element": "OfficeOpenXml.Presentation.Extension",
     "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2017/3/main*tracksInfo",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2017/3/main*CT_TracksInfo"
+      },
       {
         "Name": "http://schemas.microsoft.com/office/powerpoint/2023/02/main*phTypeExt",
         "Type": "http://schemas.microsoft.com/office/powerpoint/2023/02/main*CT_PlaceholderTypeExtension"
@@ -41352,6 +41425,10 @@
       {
         "Name": "http://schemas.microsoft.com/office/powerpoint/2012/main*chartTrackingRefBased",
         "Type": "http://schemas.microsoft.com/office/powerpoint/2012/main*CT_ChartTrackingRefBased"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2017/10/main*readonlyRecommended",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2017/10/main*CT_ReadonlyRecommended"
       }
     ]
   },
@@ -44108,6 +44185,10 @@
     "Element": "OfficeOpenXml.Spreadsheet.Extension",
     "Children": [
       {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2014/11/main*modelTimeGroupings",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2014/11/main*CT_ModelTimeGroupings"
+      },
+      {
         "Name": "http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray*dynamicArrayProperties",
         "Type": "http://schemas.microsoft.com/office/spreadsheetml/2017/dynamicarray*CT_DynamicArrayProperties"
       },
@@ -45865,6 +45946,10 @@
       {
         "Name": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main*pivotTableData",
         "Type": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main*CT_PivotTableData"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main*pivotTableServerFormats",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main*CT_PivotTableServerFormats"
       },
       {
         "Name": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main*pivotTableUISettings",

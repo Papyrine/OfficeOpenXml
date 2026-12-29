@@ -11,6 +11,7 @@
 using OfficeOpenXml;
 using OfficeOpenXml.Drawing;
 using OfficeOpenXml.Drawing.Charts;
+using OfficeOpenXml.Office2010.Drawing.Charts;
 using OfficeOpenXml.Packaging;
 using System;
 using System.Collections.Generic;
@@ -22,6 +23,7 @@ file static class Ns
 {
     public const string a = "http://schemas.openxmlformats.org/drawingml/2006/main";
     public const string c = "http://schemas.openxmlformats.org/drawingml/2006/chart";
+    public const string c14 = "http://schemas.microsoft.com/office/drawing/2007/8/2/chart";
     public const string c15 = "http://schemas.microsoft.com/office/drawing/2012/chart";
     public const string xsd = "http://www.w3.org/2001/XMLSchema";
 }
@@ -34,8 +36,8 @@ file static class Ns
 /// <para>Child types:</para>
 /// <list type="bullet">
 ///   <item><see cref="OfficeOpenXml.Drawing.Charts.ExtensionList" /> <c>&lt;c:extLst></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Charts.FormatId" /> <c>&lt;c:fmtId></c></item>
-///   <item><see cref="OfficeOpenXml.Drawing.Charts.PivotTableName" /> <c>&lt;c:name></c></item>
+///   <item><see cref="Office2013.Drawing.Chart.FormatId" /> <c>&lt;c15:fmtId></c></item>
+///   <item><see cref="Office2013.Drawing.Chart.PivotTableName" /> <c>&lt;c15:name></c></item>
 /// </list>
 /// </remarks>
 public partial class PivotSource : OpenXmlCompositeElement
@@ -56,19 +58,19 @@ public partial class PivotSource : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
         builder.AddChild(OfficeOpenXml.Drawing.Charts.ExtensionList.ElementType, static () => new OfficeOpenXml.Drawing.Charts.ExtensionList());
-        builder.AddChild(OfficeOpenXml.Drawing.Charts.FormatId.ElementType, static () => new OfficeOpenXml.Drawing.Charts.FormatId());
-        builder.AddChild(OfficeOpenXml.Drawing.Charts.PivotTableName.ElementType, static () => new OfficeOpenXml.Drawing.Charts.PivotTableName());
+        builder.AddChild(FormatId.ElementType, static () => new FormatId());
+        builder.AddChild(PivotTableName.ElementType, static () => new PivotTableName());
         builder.Particle = Particle.Sequence([
-            Particle.Element(OfficeOpenXml.Drawing.Charts.PivotTableName.ElementType),
-            Particle.Element(OfficeOpenXml.Drawing.Charts.FormatId.ElementType),
+            Particle.Element(PivotTableName.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(FormatId.ElementType, version: FileFormatVersions.Office2013),
             Particle.Element(OfficeOpenXml.Drawing.Charts.ExtensionList.ElementType, 0, 1)]);
     }
 
-    /// <summary>Represents c:name</summary>
-    public OfficeOpenXml.Drawing.Charts.PivotTableName? PivotTableName { get => GetElement(OfficeOpenXml.Drawing.Charts.PivotTableName.ElementType) as OfficeOpenXml.Drawing.Charts.PivotTableName; set => SetElement(value, OfficeOpenXml.Drawing.Charts.PivotTableName.ElementType); }
+    /// <summary>Pivot Name. Represents c15:name</summary>
+    public PivotTableName? PivotTableName { get => GetElement(PivotTableName.ElementType) as PivotTableName; set => SetElement(value, PivotTableName.ElementType); }
 
-    /// <summary>Represents c:fmtId</summary>
-    public OfficeOpenXml.Drawing.Charts.FormatId? FormatId { get => GetElement(OfficeOpenXml.Drawing.Charts.FormatId.ElementType) as OfficeOpenXml.Drawing.Charts.FormatId; set => SetElement(value, OfficeOpenXml.Drawing.Charts.FormatId.ElementType); }
+    /// <summary>Represents c15:fmtId</summary>
+    public FormatId? FormatId { get => GetElement(FormatId.ElementType) as FormatId; set => SetElement(value, FormatId.ElementType); }
 
     /// <summary>Chart Extensibility. Represents c:extLst</summary>
     public OfficeOpenXml.Drawing.Charts.ExtensionList? ExtensionList { get => GetElement(OfficeOpenXml.Drawing.Charts.ExtensionList.ElementType) as OfficeOpenXml.Drawing.Charts.ExtensionList; set => SetElement(value, OfficeOpenXml.Drawing.Charts.ExtensionList.ElementType); }
@@ -84,9 +86,10 @@ public partial class NumberingFormat : OpenXmlLeafElement
 {
     internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.c15, "numFmt"), new(Ns.c, "CT_NumFmt"));
 
-    /// <summary>Number Format Code</summary>
+    /// <summary>Number Format Code. Represents c:formatCode in the schema</summary>
     public StringValue? FormatCode { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
 
+    /// <summary>Represents c:sourceLinked in the schema</summary>
     public BooleanValue? SourceLinked { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
 
     internal override void ConfigureMetadata(ElementMetadata.Builder builder)
@@ -94,8 +97,8 @@ public partial class NumberingFormat : OpenXmlLeafElement
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
         builder.Availability = FileFormatVersions.Office2013;
-        builder.AddAttribute<StringValue>("formatCode", nameof(FormatCode), RequiredValidator.Instance);
-        builder.AddAttribute<BooleanValue>("sourceLinked", nameof(SourceLinked));
+        builder.AddAttribute<StringValue>("c:formatCode", nameof(FormatCode), RequiredValidator.Instance);
+        builder.AddAttribute<BooleanValue>("c:sourceLinked", nameof(SourceLinked));
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NumberingFormat>(deep);
@@ -2274,4 +2277,231 @@ public partial class DataLabelFieldTableEntry : OpenXmlCompositeElement
     public DataLabelFieldTableCache? DataLabelFieldTableCache { get => GetElement(DataLabelFieldTableCache.ElementType) as DataLabelFieldTableCache; set => SetElement(value, DataLabelFieldTableCache.ElementType); }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<DataLabelFieldTableEntry>(deep);
+}
+
+/// <summary>
+/// <para>This class is available in Office 2013 and above.</para>
+/// <para>The c15:name element.</para>
+/// </summary>
+public partial class PivotTableName : OpenXmlLeafTextElement
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.c15, "name"), new(Ns.c, "ST_Xstring"));
+
+    public PivotTableName() { }
+
+    public PivotTableName(string text) : base(text) { }
+
+    internal override OpenXmlSimpleType InnerTextToValue(string text)
+    {
+        return new StringValue { InnerText = text };
+    }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2013;
+    }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<PivotTableName>(deep);
+}
+
+/// <summary>
+/// <para>This class is available in Office 2013 and above.</para>
+/// <para>The c15:fmtId element.</para>
+/// </summary>
+public partial class FormatId : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.c15, "fmtId"), new(Ns.c, "CT_UnsignedInt"));
+
+    /// <summary>Integer Value</summary>
+    public UInt32Value? Val { get => GetAttribute<UInt32Value>(); set => SetAttribute(value); }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2013;
+        builder.AddAttribute<UInt32Value>("val", nameof(Val), RequiredValidator.Instance);
+    }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<FormatId>(deep);
+}
+
+/// <summary>
+/// <para>The buttons that a pivot chart shows for its fields.</para>
+/// <para>This class is available in Office 2013 and above.</para>
+/// <para>The c15:pivotOptions element.</para>
+/// </summary>
+/// <remarks>
+/// <para>Child types:</para>
+/// <list type="bullet">
+///   <item><see cref="Office2013.Drawing.Chart.DropZoneFilter" /> <c>&lt;c15:dropZoneFilter></c></item>
+///   <item><see cref="Office2013.Drawing.Chart.DropZoneCategories" /> <c>&lt;c15:dropZoneCategories></c></item>
+///   <item><see cref="Office2013.Drawing.Chart.DropZoneData" /> <c>&lt;c15:dropZoneData></c></item>
+///   <item><see cref="Office2013.Drawing.Chart.DropZoneSeries" /> <c>&lt;c15:dropZoneSeries></c></item>
+///   <item><see cref="Office2013.Drawing.Chart.DropZonesVisible" /> <c>&lt;c15:dropZonesVisible></c></item>
+/// </list>
+/// </remarks>
+public partial class PivotOptions : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.c15, "pivotOptions"), new(Ns.c14, "CT_PivotOptions"));
+
+    public PivotOptions() { }
+
+    public PivotOptions(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
+
+    public PivotOptions(params OpenXmlElement[] childElements) : base(childElements) { }
+
+    public PivotOptions(string outerXml) : base(outerXml) { }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2013;
+        builder.AddChild(DropZoneFilter.ElementType, static () => new DropZoneFilter());
+        builder.AddChild(DropZoneCategories.ElementType, static () => new DropZoneCategories());
+        builder.AddChild(DropZoneData.ElementType, static () => new DropZoneData());
+        builder.AddChild(DropZoneSeries.ElementType, static () => new DropZoneSeries());
+        builder.AddChild(DropZonesVisible.ElementType, static () => new DropZonesVisible());
+        builder.Particle = Particle.Sequence([
+            Particle.Element(DropZoneFilter.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(DropZoneCategories.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(DropZoneData.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(DropZoneSeries.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(DropZonesVisible.ElementType, 0, 1, version: FileFormatVersions.Office2013)]);
+    }
+
+    /// <summary>Represents c15:dropZoneFilter</summary>
+    public DropZoneFilter? DropZoneFilter { get => GetElement(DropZoneFilter.ElementType) as DropZoneFilter; set => SetElement(value, DropZoneFilter.ElementType); }
+
+    /// <summary>Represents c15:dropZoneCategories</summary>
+    public DropZoneCategories? DropZoneCategories { get => GetElement(DropZoneCategories.ElementType) as DropZoneCategories; set => SetElement(value, DropZoneCategories.ElementType); }
+
+    /// <summary>Represents c15:dropZoneData</summary>
+    public DropZoneData? DropZoneData { get => GetElement(DropZoneData.ElementType) as DropZoneData; set => SetElement(value, DropZoneData.ElementType); }
+
+    /// <summary>Represents c15:dropZoneSeries</summary>
+    public DropZoneSeries? DropZoneSeries { get => GetElement(DropZoneSeries.ElementType) as DropZoneSeries; set => SetElement(value, DropZoneSeries.ElementType); }
+
+    /// <summary>Represents c15:dropZonesVisible</summary>
+    public DropZonesVisible? DropZonesVisible { get => GetElement(DropZonesVisible.ElementType) as DropZonesVisible; set => SetElement(value, DropZonesVisible.ElementType); }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<PivotOptions>(deep);
+}
+
+/// <summary>
+/// <para>Whether the chart shows these buttons.</para>
+/// <para>This class is available in Office 2013 and above.</para>
+/// <para>The c15:dropZoneFilter element.</para>
+/// </summary>
+public partial class DropZoneFilter : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.c15, "dropZoneFilter"), new(Ns.c14, "CT_BooleanFalse"));
+
+    /// <summary>Whether to show them, false by default</summary>
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2013;
+        builder.AddAttribute<BooleanValue>("val", nameof(Val));
+    }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DropZoneFilter>(deep);
+}
+
+/// <summary>
+/// <para>Whether the chart shows these buttons.</para>
+/// <para>This class is available in Office 2013 and above.</para>
+/// <para>The c15:dropZoneCategories element.</para>
+/// </summary>
+public partial class DropZoneCategories : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.c15, "dropZoneCategories"), new(Ns.c14, "CT_BooleanFalse"));
+
+    /// <summary>Whether to show them, false by default</summary>
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2013;
+        builder.AddAttribute<BooleanValue>("val", nameof(Val));
+    }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DropZoneCategories>(deep);
+}
+
+/// <summary>
+/// <para>Whether the chart shows these buttons.</para>
+/// <para>This class is available in Office 2013 and above.</para>
+/// <para>The c15:dropZoneData element.</para>
+/// </summary>
+public partial class DropZoneData : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.c15, "dropZoneData"), new(Ns.c14, "CT_BooleanFalse"));
+
+    /// <summary>Whether to show them, false by default</summary>
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2013;
+        builder.AddAttribute<BooleanValue>("val", nameof(Val));
+    }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DropZoneData>(deep);
+}
+
+/// <summary>
+/// <para>Whether the chart shows these buttons.</para>
+/// <para>This class is available in Office 2013 and above.</para>
+/// <para>The c15:dropZoneSeries element.</para>
+/// </summary>
+public partial class DropZoneSeries : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.c15, "dropZoneSeries"), new(Ns.c14, "CT_BooleanFalse"));
+
+    /// <summary>Whether to show them, false by default</summary>
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2013;
+        builder.AddAttribute<BooleanValue>("val", nameof(Val));
+    }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DropZoneSeries>(deep);
+}
+
+/// <summary>
+/// <para>Whether the chart shows any of the buttons.</para>
+/// <para>This class is available in Office 2013 and above.</para>
+/// <para>The c15:dropZonesVisible element.</para>
+/// </summary>
+public partial class DropZonesVisible : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.c15, "dropZonesVisible"), new(Ns.c14, "CT_BooleanFalse"));
+
+    /// <summary>Whether to show them, false by default</summary>
+    public BooleanValue? Val { get => GetAttribute<BooleanValue>(); set => SetAttribute(value); }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.Availability = FileFormatVersions.Office2013;
+        builder.AddAttribute<BooleanValue>("val", nameof(Val));
+    }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DropZonesVisible>(deep);
 }

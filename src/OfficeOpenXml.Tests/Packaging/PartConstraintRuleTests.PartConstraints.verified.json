@@ -3987,6 +3987,13 @@
         "MinOccursIsNonZero": false,
         "MaxOccursGreatThanOne": false,
         "FileFormat": "Microsoft365"
+      },
+      {
+        "RelationshipType": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/pivotTable",
+        "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.pivotTable+xml",
+        "MinOccursIsNonZero": false,
+        "MaxOccursGreatThanOne": true,
+        "FileFormat": "Office2007"
       }
     ]
   },

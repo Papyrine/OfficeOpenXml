@@ -1,4 +1,4 @@
-﻿925 documents, of which 921 open
+﻿927 documents, of which 923 open
 
 # Documents and parts that throw: 7
 
@@ -12,7 +12,7 @@ TestFiles.missingcalcchainpart.xlsx /docMetadata/LabelInfo.xml: InvalidOperation
 
 # Attributes with text that isn't a value: 0
 
-# Elements without a class: 30
+# Elements without a class: 31
 
 <:worksheetEx14> of http://schemas.openxmlformats.org/spreadsheetml/2006/main in <x:ext> OfficeOpenXml.Spreadsheet.WorksheetExtension
   3 in 1 document:
@@ -29,6 +29,10 @@ TestFiles.missingcalcchainpart.xlsx /docMetadata/LabelInfo.xml: InvalidOperation
 <a:tblStyle> of http://schemas.openxmlformats.org/drawingml/2006/main in <mc:Fallback> OfficeOpenXml.AlternateContentFallback
   1 in 1 document:
     TestFiles.mcppt.pptx
+
+<c16:pivotOptions16> of http://schemas.microsoft.com/office/drawing/2014/chart in <c:ext> OfficeOpenXml.Drawing.Charts.ChartSpaceExtension
+  1 in 1 document:
+    TestFiles.DataModel.xlsx
 
 <cx:chartDataIntentionallyChanged> of http://schemas.microsoft.com/office/drawing/2014/chartex in <cx:chartSpace> OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartSpace
   1 in 1 document:

@@ -56,6 +56,8 @@ public partial class WorkbookPart : OpenXmlPart,
 
     public IEnumerable<PivotTableCacheDefinitionPart> PivotTableCacheDefinitionParts => GetPartsOfType<PivotTableCacheDefinitionPart>();
 
+    public IEnumerable<PivotTablePart> PivotTableParts => GetPartsOfType<PivotTablePart>();
+
     public IEnumerable<RdArrayPart> RdArrayParts => GetPartsOfType<RdArrayPart>();
 
     public IEnumerable<RdRichValuePart> RdRichValueParts => GetPartsOfType<RdRichValuePart>();
@@ -159,6 +161,7 @@ public partial class WorkbookPart : OpenXmlPart,
             { "http://schemas.microsoft.com/office/2017/06/relationships/rdRichValueTypes", "application/vnd.ms-excel.rdrichvaluetypes+xml", false, true, FileFormatVersions.Office2019 },
             { "http://schemas.microsoft.com/office/2020/07/relationships/rdRichValueWebImage", "application/vnd.ms-excel.rdrichvaluewebimage+xml", false, false, FileFormatVersions.Office2021 },
             { "http://schemas.microsoft.com/office/2022/11/relationships/FeaturePropertyBag", "application/vnd.ms-excel.featurepropertybag+xml", false, false, FileFormatVersions.Microsoft365 },
+            { "http://schemas.openxmlformats.org/officeDocument/2006/relationships/pivotTable", "application/vnd.openxmlformats-officedocument.spreadsheetml.pivotTable+xml", false, true, FileFormatVersions.Office2007 },
         };
         bool IPartConstraintFeature.TryGetRule(string relationshipId, out PartConstraintRule rule) => _partConstraints.TryGetRule(relationshipId, out rule);
         IEnumerable<PartConstraintRule> IPartConstraintFeature.Rules => _partConstraints.Rules;

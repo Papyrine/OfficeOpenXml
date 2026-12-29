@@ -24,6 +24,11 @@ public static partial class C15
     public static readonly XName dlblFieldTableCache = c15 + "dlblFieldTableCache";
     public static readonly XName dlblFTEntry = c15 + "dlblFTEntry";
     public static readonly XName dlblRangeCache = c15 + "dlblRangeCache";
+    public static readonly XName dropZoneCategories = c15 + "dropZoneCategories";
+    public static readonly XName dropZoneData = c15 + "dropZoneData";
+    public static readonly XName dropZoneFilter = c15 + "dropZoneFilter";
+    public static readonly XName dropZoneSeries = c15 + "dropZoneSeries";
+    public static readonly XName dropZonesVisible = c15 + "dropZonesVisible";
     public static readonly XName explosion = c15 + "explosion";
     public static readonly XName f = c15 + "f";
     public static readonly XName filteredAreaSeries = c15 + "filteredAreaSeries";
@@ -36,6 +41,7 @@ public static partial class C15
     public static readonly XName filteredScatterSeries = c15 + "filteredScatterSeries";
     public static readonly XName filteredSeriesTitle = c15 + "filteredSeriesTitle";
     public static readonly XName filteredSurfaceSeries = c15 + "filteredSurfaceSeries";
+    public static readonly XName fmtId = c15 + "fmtId";
     public static readonly XName formulaRef = c15 + "formulaRef";
     public static readonly XName fullRef = c15 + "fullRef";
     public static readonly XName invertIfNegative = c15 + "invertIfNegative";
@@ -43,7 +49,9 @@ public static partial class C15
     public static readonly XName leaderLines = c15 + "leaderLines";
     public static readonly XName levelRef = c15 + "levelRef";
     public static readonly XName marker = c15 + "marker";
+    public static readonly XName name = c15 + "name";
     public static readonly XName numFmt = c15 + "numFmt";
+    public static readonly XName pivotOptions = c15 + "pivotOptions";
     public static readonly XName pivotSource = c15 + "pivotSource";
     public static readonly XName ser = c15 + "ser";
     public static readonly XName showDataLabelsRange = c15 + "showDataLabelsRange";

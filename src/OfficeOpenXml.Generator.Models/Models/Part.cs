@@ -29,7 +29,7 @@ public class Part
 
     public required PartPaths Paths { get; init; }
 
-    public IReadOnlyList<PartChild> Children { get; init; } = [];
+    public IReadOnlyList<PartChild> Children { get; set; } = [];
 
     public IEnumerable<PartChild> GetPartConstraints() => Children.Where(_ => !_.IsDataPartReference);
 

@@ -73,7 +73,7 @@ static class SchemaCorrections
                 ("x:CT_Workbook/x:workbook", AddRevisionToWorkbooks),
                 ("x:CT_WorkbookExtension/x:ext", AddExtensionsOfWorkbooks),
                 ("x:CT_PivotCacheDefinitionExtension/x:ext", AddCleanDataSourcesToExtensions),
-                ("x:CT_pivotTableDefinitionExtension/x:ext", AddDefaultsToPivotTables),
+                ("x:CT_pivotTableDefinitionExtension/x:ext", AddElementsToExtensionsOfPivotTables),
                 ("x:CT_Extension/x:ext", AddElementsToExtensions),
             ]
         },
@@ -102,7 +102,8 @@ static class SchemaCorrections
             presentation,
             [
                 ("p:CT_SlideTransition/p:transition", AddMorphToTransitions),
-                ("p:CT_ApplicationNonVisualDrawingPropsExtension/p:ext", AddNarrationToExtensions),
+                ("p:CT_ApplicationNonVisualDrawingPropsExtension/p:ext", AddElementsToExtensionsOfShapes),
+                ("p:CT_PresentationPropertiesExtension/p:ext", AddReadOnlyToExtensions),
                 ("p:CT_Extension/p:ext", AddElementsToExtensionsOfPresentations),
                 ("p188:CT_CommentPropertiesExtension/p:ext", AllowAnyExtensionOfComments),
             ]
@@ -322,6 +323,8 @@ static class SchemaCorrections
             ReplaceExtensionOfCharts(schema);
         }
 
+        PivotCharts.Correct(schema);
+
         if (!corrections.TryGetValue(schema.TargetNamespace, out var ofNamespace))
         {
             return;
@@ -427,7 +430,7 @@ static class SchemaCorrections
             return [.. classes, Class(isNarration, "IsNarration")];
         }
 
-        return [.. classes, .. SmartTags.ClassesFor(classes)];
+        return [.. classes, .. SmartTags.ClassesFor(classes), .. PivotCharts.ClassesFor(classes)];
     }
 
     public static StronglyTypedElement Class(TypedQName name, string className) =>
@@ -558,17 +561,35 @@ static class SchemaCorrections
         AddToChoice(type, ("xsd:boolean/xlpdsc:dataSourceClean", "DataSourceClean", OfficeVersion.Microsoft365));
 
     /// <remarks>
-    /// The data has the type, but not that it is in this extension (MS-XLSX 2.2.4.5). Excel 16.0 writes it for every pivot table.
+    /// The data has the types, but not that they are in this extension (MS-XLSX 2.2.4.5). Excel 16.0 writes the formats for a
+    /// chart directly on the data model, when a measure has one, and the other element for every pivot table.
     /// </remarks>
-    static void AddDefaultsToPivotTables(SchemaType type) =>
-        AddToChoice(type, ("xpdl:CT_PivotTableDefinition16/xpdl:pivotTableDefinition16", "PivotTableDefinition16", OfficeVersion.Office2019));
+    static void AddElementsToExtensionsOfPivotTables(SchemaType type) =>
+        AddToChoice(
+            type,
+            ("x15:CT_PivotTableServerFormats/x15:pivotTableServerFormats", "PivotTableServerFormats", OfficeVersion.Office2013),
+            ("xpdl:CT_PivotTableDefinition16/xpdl:pivotTableDefinition16", "PivotTableDefinition16", OfficeVersion.Office2019));
 
     /// <remarks>
-    /// PowerPoint marks what it records for the narration of a slide with this, in p:nvPr (MS-PPTX 2.2.14). The data has neither
-    /// the element nor its type.
+    /// These are in p:nvPr. PowerPoint marks what it records for the narration of a slide with the first (MS-PPTX 2.2.14). The
+    /// data has neither that element nor its type. It has the types of the others, without a parent (2.2.17 to 2.2.19): what
+    /// the designer of PowerPoint added, and the headers, footers and watermarks for the classification of a document.
+    /// PowerPoint 16.0 reads and writes them, and refuses a file where they have a value that isn't valid.
     /// </remarks>
-    static void AddNarrationToExtensions(SchemaType type) =>
-        AddToChoice(type, (isNarration, "IsNarration", OfficeVersion.Office2013));
+    static void AddElementsToExtensionsOfShapes(SchemaType type) =>
+        AddToChoice(
+            type,
+            (isNarration, "IsNarration", OfficeVersion.Office2013),
+            ("p16:CT_DesignElement/p16:designElem", "DesignElement", OfficeVersion.Office2016),
+            ("p184:CT_ClassificationOutcome/p184:classification", "ClassificationOutcome", OfficeVersion.Office2019),
+            ("p202:CT_DesignerDrawingProps/p202:designPr", "DesignerDrawingProps", OfficeVersion.Office2021));
+
+    /// <remarks>
+    /// The data has the type, but not that it is in this extension (MS-PPTX 2.2.16). With it, PowerPoint 16.0 recommends to open
+    /// the presentation as read-only.
+    /// </remarks>
+    static void AddReadOnlyToExtensions(SchemaType type) =>
+        AddToChoice(type, ("p1710:CT_ReadonlyRecommended/p1710:readonlyRecommended", "ReadonlyRecommended", OfficeVersion.Office2019));
 
     static SchemaType CreateNarration(SchemaNamespace schema)
     {
@@ -627,6 +648,7 @@ static class SchemaCorrections
     /// missing for x:filterColumn and x:sortState, although the data has the elements that are in it (MS-XLSX 2.2.4.12). Excel
     /// writes a filter with values and dates like that. The dynamic arrays are in x:bk of x:futureMetadata, and Excel writes one
     /// when a formula is spilled. The icons are in x:sheetView and x:customSheetView, and their types are in data-additions/.
+    /// The last is in x15:dataModel (MS-XLSX 2.2.4.11), and Excel writes it when the dates of a data model are grouped.
     /// </remarks>
     static void AddElementsToExtensions(SchemaType type) =>
         AddToExtensions(
@@ -635,7 +657,8 @@ static class SchemaCorrections
             "xlrd2:CT_RichSortCondition/xlrd2:richSortCondition",
             "xda:CT_DynamicArrayProperties/xda:dynamicArrayProperties",
             "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIcons",
-            "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIconsCustomSheetView");
+            "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIconsCustomSheetView",
+            "x16:CT_ModelTimeGroupings/x16:modelTimeGroupings");
 
     /// <remarks>
     /// The same for a:ext. The first is in the shapes of SmartArt layouts (MS-ODRAWXML 2.32.1.2). 16 of the 176 layouts of
@@ -650,10 +673,14 @@ static class SchemaCorrections
             "a16:CT_Identifier/a16:colId");
 
     /// <remarks>
-    /// The same for p:ext. PowerPoint 16.0 writes this one in the placeholder of a Cameo, its name for the picture of a camera.
+    /// The same for p:ext. PowerPoint 16.0 writes the first in the placeholder of a Cameo, its name for the picture of a camera.
+    /// The other is in p14:media, and has the captions of a video or a sound (MS-PPTX 2.2.4.1).
     /// </remarks>
     static void AddElementsToExtensionsOfPresentations(SchemaType type) =>
-        AddToExtensions(type, placeholderType);
+        AddToExtensions(
+            type,
+            placeholderType,
+            "p173:CT_TracksInfo/p173:tracksInfo");
 
     /// <remarks>
     /// The data has a type for the extension above, without a uri. No element has a child of that type, so nothing was read as
@@ -1064,14 +1091,14 @@ static class SchemaCorrections
         Element("w14:CT_OnOff/w14:cntxtAlts", "ContextualAlternatives"),
     ];
 
-    static SchemaElement Element(TypedQName name, string property) =>
+    public static SchemaElement Element(TypedQName name, string property) =>
         new()
         {
             Name = name,
             PropertyName = property,
         };
 
-    static Particle Optional(TypedQName name, OfficeVersion version) =>
+    public static Particle Optional(TypedQName name, OfficeVersion version) =>
         new()
         {
             Name = name,

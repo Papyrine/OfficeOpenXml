@@ -11201,6 +11201,7 @@ public partial class ChartSpaceExtensionList : OpenXmlCompositeElement
 /// <list type="bullet">
 ///   <item><see cref="Office2013.Drawing.Chart.PivotSource" /> <c>&lt;c15:pivotSource></c></item>
 ///   <item><see cref="Office2010.Drawing.Charts.PivotOptions" /> <c>&lt;c14:pivotOptions></c></item>
+///   <item><see cref="Office2013.Drawing.Chart.PivotOptions" /> <c>&lt;c15:pivotOptions></c></item>
 ///   <item><see cref="Office2010.Drawing.Charts.SketchOptions" /> <c>&lt;c14:sketchOptions></c></item>
 /// </list>
 /// </remarks>
@@ -11224,6 +11225,7 @@ public partial class ChartSpaceExtension : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Office2013.Drawing.Chart.PivotSource.ElementType, static () => new OfficeOpenXml.Office2013.Drawing.Chart.PivotSource());
         builder.AddChild(OfficeOpenXml.Office2010.Drawing.Charts.PivotOptions.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.Charts.PivotOptions());
+        builder.AddChild(OfficeOpenXml.Office2013.Drawing.Chart.PivotOptions.ElementType, static () => new OfficeOpenXml.Office2013.Drawing.Chart.PivotOptions());
         builder.AddChild(OfficeOpenXml.Office2010.Drawing.Charts.SketchOptions.ElementType, static () => new OfficeOpenXml.Office2010.Drawing.Charts.SketchOptions());
         builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
         {
@@ -11233,8 +11235,11 @@ public partial class ChartSpaceExtension : OpenXmlCompositeElement
         builder.Particle = Particle.Choice([
             Particle.Element(OfficeOpenXml.Office2010.Drawing.Charts.PivotOptions.ElementType, version: FileFormatVersions.Office2010),
             Particle.Element(OfficeOpenXml.Office2010.Drawing.Charts.SketchOptions.ElementType, version: FileFormatVersions.Office2010),
-            Particle.Element(OfficeOpenXml.Office2013.Drawing.Chart.PivotSource.ElementType, version: FileFormatVersions.Office2013),
-            Particle.Any(0, 1)]);
+            Particle.Group(1, 1, version: FileFormatVersions.Office2013, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Office2013.Drawing.Chart.PivotSource.ElementType, version: FileFormatVersions.Office2013),
+                    Particle.Element(OfficeOpenXml.Office2013.Drawing.Chart.PivotOptions.ElementType, 0, 1, version: FileFormatVersions.Office2013)])]),
+            Particle.Any(0, 0)]);
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<ChartSpaceExtension>(deep);

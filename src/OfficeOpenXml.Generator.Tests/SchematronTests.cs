@@ -50,6 +50,7 @@ public class SchematronTests
             "@x:cm < count(document('Part:/WorkbookPart/CellMetadataPart')//x:cellMetadata) + 0",
             "@x:vm < count(document('Part:/WorkbookPart/CellMetadataPart')//x:valueMetadata) + 0",
             "@x:s < count(document('Part:/WorkbookPart/WorkbookStylesPart')//x:cellStyle) + 0",
+            "@x:type >= 1 and @x:type <= 8",
         ];
 
         return VerifyConstraints(rules);

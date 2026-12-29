@@ -297,6 +297,8 @@ public static partial class NoNamespace
     public static readonly XName cols = "cols";
     public static readonly XName column = "column";
     public static readonly XName columnCount = "columnCount";
+    public static readonly XName columnId = "columnId";
+    public static readonly XName columnName = "columnName";
     public static readonly XName columns = "columns";
     public static readonly XName columnSort = "columnSort";
     public static readonly XName columnWidthPercent = "columnWidthPercent";
@@ -495,6 +497,7 @@ public static partial class NoNamespace
     public static readonly XName displayEmptyCellsAs = "displayEmptyCellsAs";
     public static readonly XName displayFolder = "displayFolder";
     public static readonly XName displayHidden = "displayHidden";
+    public static readonly XName displayLoc = "displayLoc";
     public static readonly XName displayName = "displayName";
     public static readonly XName displayXAxis = "displayXAxis";
     public static readonly XName dist = "dist";
@@ -550,6 +553,7 @@ public static partial class NoNamespace
     public static readonly XName edited = "edited";
     public static readonly XName editPage = "editPage";
     public static readonly XName editVal = "editVal";
+    public static readonly XName edtDesignElem = "edtDesignElem";
     public static readonly XName embeddedDataId = "embeddedDataId";
     public static readonly XName embeddedHtml = "embeddedHtml";
     public static readonly XName embedTrueTypeFonts = "embedTrueTypeFonts";
@@ -909,6 +913,7 @@ public static partial class NoNamespace
     public static readonly XName isNarration = "isNarration";
     public static readonly XName isoCountryCode = "isoCountryCode";
     public static readonly XName isPhoto = "isPhoto";
+    public static readonly XName isSelected = "isSelected";
     public static readonly XName issignatureline = "issignatureline";
     public static readonly XName isSignatureLine_ = "isSignatureLine";
     public static readonly XName item = "item";
@@ -1765,6 +1770,7 @@ public static partial class NoNamespace
     public static readonly XName tableBorderDxfId = "tableBorderDxfId";
     public static readonly XName tableColumnId = "tableColumnId";
     public static readonly XName tableId = "tableId";
+    public static readonly XName tableName = "tableName";
     public static readonly XName tableType = "tableType";
     public static readonly XName tabRatio = "tabRatio";
     public static readonly XName tabSelected = "tabSelected";

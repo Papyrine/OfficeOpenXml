@@ -30,6 +30,12 @@ public partial class TestAssets
 
         public const string Basicspreadsheet = "TestFiles.basicspreadsheet.xlsx";
 
+        /// <summary>
+        /// Saved by PowerPoint 16.0 build 20625, after the elements were added by hand. A sound has captions, a shape has the
+        /// marks of the designer and of a classification, and the presentation is recommended to be opened as read-only.
+        /// </summary>
+        public const string CaptionsAndDesigner = "TestFiles.CaptionsAndDesigner.pptx";
+
         public const string Chart = "TestFiles.Chart.xlsx";
 
         /// <summary>
@@ -52,6 +58,12 @@ public partial class TestAssets
         public const string Complex2010docx = "TestFiles.complex2010.docx";
 
         public const string DataBoundContentControls = "TestFiles.Data-Bound-Content-Controls.docx";
+
+        /// <summary>
+        /// Saved by Excel 16.0 build 20625. It has a pivot table on a data model, whose dates are grouped, and a pivot chart
+        /// without a pivot table on a worksheet. The data model itself, which isn't XML, was removed.
+        /// </summary>
+        public const string DataModel = "TestFiles.DataModel.xlsx";
 
         public const string Document = "TestFiles.Document.docx";
 

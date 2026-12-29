@@ -15,8 +15,10 @@ using OfficeOpenXml.Office.PowerPoint.Y2022.M08.Main;
 using OfficeOpenXml.Office2010.Drawing;
 using OfficeOpenXml.Office2010.PowerPoint;
 using OfficeOpenXml.Office2013.PowerPoint;
+using OfficeOpenXml.Office2016.Presentation;
 using OfficeOpenXml.Office2019.Presentation;
 using OfficeOpenXml.Office2021.PowerPoint.Comment;
+using OfficeOpenXml.Office2021.PowerPoint.Designer;
 using OfficeOpenXml.Packaging;
 using System;
 using System.Collections.Generic;
@@ -328,6 +330,7 @@ public partial class CustomShowReference : OpenXmlLeafElement
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
+///   <item><see cref="Office2019.Presentation.TracksInfo" /> <c>&lt;p173:tracksInfo></c></item>
 ///   <item><see cref="Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension" /> <c>&lt;p232:phTypeExt></c></item>
 /// </list>
 /// </remarks>
@@ -349,6 +352,7 @@ public partial class Extension : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.Office2019.Presentation.TracksInfo.ElementType, static () => new OfficeOpenXml.Office2019.Presentation.TracksInfo());
         builder.AddChild(OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension.ElementType, static () => new OfficeOpenXml.Office.PowerPoint.Y2023.M02.Main.PlaceholderTypeExtension());
         builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
         {
@@ -8975,6 +8979,9 @@ public partial class ApplicationNonVisualDrawingPropertiesExtensionList : OpenXm
 ///   <item><see cref="Office2010.PowerPoint.Media" /> <c>&lt;p14:media></c></item>
 ///   <item><see cref="Office2010.PowerPoint.ModificationId" /> <c>&lt;p14:modId></c></item>
 ///   <item><see cref="Office2013.PowerPoint.IsNarration" /> <c>&lt;p15:isNarration></c></item>
+///   <item><see cref="Office2016.Presentation.DesignElement" /> <c>&lt;p16:designElem></c></item>
+///   <item><see cref="Office2019.Presentation.ClassificationOutcome" /> <c>&lt;p184:classification></c></item>
+///   <item><see cref="Office2021.PowerPoint.Designer.DesignerDrawingProps" /> <c>&lt;p202:designPr></c></item>
 /// </list>
 /// </remarks>
 public partial class ApplicationNonVisualDrawingPropertiesExtension : OpenXmlCompositeElement
@@ -8998,6 +9005,9 @@ public partial class ApplicationNonVisualDrawingPropertiesExtension : OpenXmlCom
         builder.AddChild(OfficeOpenXml.Office2010.PowerPoint.Media.ElementType, static () => new OfficeOpenXml.Office2010.PowerPoint.Media());
         builder.AddChild(OfficeOpenXml.Office2010.PowerPoint.ModificationId.ElementType, static () => new OfficeOpenXml.Office2010.PowerPoint.ModificationId());
         builder.AddChild(OfficeOpenXml.Office2013.PowerPoint.IsNarration.ElementType, static () => new OfficeOpenXml.Office2013.PowerPoint.IsNarration());
+        builder.AddChild(OfficeOpenXml.Office2016.Presentation.DesignElement.ElementType, static () => new OfficeOpenXml.Office2016.Presentation.DesignElement());
+        builder.AddChild(OfficeOpenXml.Office2019.Presentation.ClassificationOutcome.ElementType, static () => new OfficeOpenXml.Office2019.Presentation.ClassificationOutcome());
+        builder.AddChild(OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerDrawingProps.ElementType, static () => new OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerDrawingProps());
         builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
         {
             _.AddValidator(RequiredValidator.Instance);
@@ -9007,6 +9017,9 @@ public partial class ApplicationNonVisualDrawingPropertiesExtension : OpenXmlCom
             Particle.Element(OfficeOpenXml.Office2010.PowerPoint.Media.ElementType, version: FileFormatVersions.Office2010),
             Particle.Element(OfficeOpenXml.Office2010.PowerPoint.ModificationId.ElementType, version: FileFormatVersions.Office2010),
             Particle.Element(OfficeOpenXml.Office2013.PowerPoint.IsNarration.ElementType, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeOpenXml.Office2016.Presentation.DesignElement.ElementType, version: FileFormatVersions.Office2016),
+            Particle.Element(OfficeOpenXml.Office2019.Presentation.ClassificationOutcome.ElementType, version: FileFormatVersions.Office2019),
+            Particle.Element(OfficeOpenXml.Office2021.PowerPoint.Designer.DesignerDrawingProps.ElementType, version: FileFormatVersions.Office2021),
             Particle.Any(0, 1)]);
     }
 
@@ -10222,6 +10235,7 @@ public partial class PresentationPropertiesExtensionList : OpenXmlCompositeEleme
 ///   <item><see cref="Office2010.PowerPoint.DefaultImageDpi" /> <c>&lt;p14:defaultImageDpi></c></item>
 ///   <item><see cref="Office2010.PowerPoint.DiscardImageEditData" /> <c>&lt;p14:discardImageEditData></c></item>
 ///   <item><see cref="Office2013.PowerPoint.ChartTrackingReferenceBased" /> <c>&lt;p15:chartTrackingRefBased></c></item>
+///   <item><see cref="Office2019.Presentation.ReadonlyRecommended" /> <c>&lt;p1710:readonlyRecommended></c></item>
 /// </list>
 /// </remarks>
 public partial class PresentationPropertiesExtension : OpenXmlCompositeElement
@@ -10246,6 +10260,7 @@ public partial class PresentationPropertiesExtension : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.PowerPoint.DefaultImageDpi.ElementType, static () => new OfficeOpenXml.Office2010.PowerPoint.DefaultImageDpi());
         builder.AddChild(OfficeOpenXml.Office2010.PowerPoint.DiscardImageEditData.ElementType, static () => new OfficeOpenXml.Office2010.PowerPoint.DiscardImageEditData());
         builder.AddChild(OfficeOpenXml.Office2013.PowerPoint.ChartTrackingReferenceBased.ElementType, static () => new OfficeOpenXml.Office2013.PowerPoint.ChartTrackingReferenceBased());
+        builder.AddChild(OfficeOpenXml.Office2019.Presentation.ReadonlyRecommended.ElementType, static () => new OfficeOpenXml.Office2019.Presentation.ReadonlyRecommended());
         builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
         {
             _.AddValidator(RequiredValidator.Instance);
@@ -10256,6 +10271,7 @@ public partial class PresentationPropertiesExtension : OpenXmlCompositeElement
             Particle.Element(OfficeOpenXml.Office2010.PowerPoint.DefaultImageDpi.ElementType, version: FileFormatVersions.Office2010),
             Particle.Element(OfficeOpenXml.Office2010.Drawing.TextMath.ElementType, version: FileFormatVersions.Office2013),
             Particle.Element(OfficeOpenXml.Office2013.PowerPoint.ChartTrackingReferenceBased.ElementType, version: FileFormatVersions.Office2010),
+            Particle.Element(OfficeOpenXml.Office2019.Presentation.ReadonlyRecommended.ElementType, version: FileFormatVersions.Office2019),
             Particle.Any(0, 1)]);
     }
 

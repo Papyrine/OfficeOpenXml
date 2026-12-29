@@ -44,6 +44,7 @@ file static class Ns
 /// <remarks>
 /// <para>Child types:</para>
 /// <list type="bullet">
+///   <item><see cref="Office2016.ExcelAc.ModelTimeGroupings" /> <c>&lt;x16:modelTimeGroupings></c></item>
 ///   <item><see cref="Office2019.Excel.DynamicArray.DynamicArrayProperties" /> <c>&lt;xda:dynamicArrayProperties></c></item>
 ///   <item><see cref="Office2019.Excel.RichData2.RichFilterColumn" /> <c>&lt;xlrd2:filterColumn></c></item>
 ///   <item><see cref="Office2019.Excel.RichData2.RichSortCondition" /> <c>&lt;xlrd2:richSortCondition></c></item>
@@ -69,6 +70,7 @@ public partial class Extension : OpenXmlCompositeElement
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.Office2016.ExcelAc.ModelTimeGroupings.ElementType, static () => new OfficeOpenXml.Office2016.ExcelAc.ModelTimeGroupings());
         builder.AddChild(OfficeOpenXml.Office2019.Excel.DynamicArray.DynamicArrayProperties.ElementType, static () => new OfficeOpenXml.Office2019.Excel.DynamicArray.DynamicArrayProperties());
         builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichFilterColumn.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichFilterColumn());
         builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichSortCondition.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichSortCondition());
@@ -3539,7 +3541,7 @@ public partial class Connection : OpenXmlCompositeElement
             Particle.Element(Parameters.ElementType, 0, 1),
             Particle.Element(ConnectionExtensionList.ElementType, 0, 1)]);
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:name"), true, null));
-        builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:type"), 1, true, 8, true));
+        builder.AddConstraint(new AttributeValueSetConstraint(builder.CreateQName("x:type"), true, new string[] { "1", "2", "3", "4", "5", "6", "7", "8", "100", "101", "102", "103" }));
         builder.AddConstraint(new UniqueAttributeValueConstraint(builder.CreateQName("x:id"), true, null));
         builder.AddConstraint(new AttributeValueRangeConstraint(builder.CreateQName("x:interval"), double.NegativeInfinity, true, 32767, true) { Application = ApplicationType.Excel });
         builder.AddConstraint(new AttributeValueLengthConstraint(builder.CreateQName("x:name"), 1, 255) { Application = ApplicationType.Excel });
@@ -19767,6 +19769,7 @@ public partial class PivotTableDefinitionExtensionList : OpenXmlCompositeElement
 /// <list type="bullet">
 ///   <item><see cref="Office2010.Excel.PivotTableDefinition" /> <c>&lt;x14:pivotTableDefinition></c></item>
 ///   <item><see cref="Office2013.Excel.PivotTableData" /> <c>&lt;x15:pivotTableData></c></item>
+///   <item><see cref="Office2013.Excel.PivotTableServerFormats" /> <c>&lt;x15:pivotTableServerFormats></c></item>
 ///   <item><see cref="Office2013.Excel.PivotTableUISettings" /> <c>&lt;x15:pivotTableUISettings></c></item>
 ///   <item><see cref="Office2019.Excel.PivotDefaultLayout.PivotTableDefinition16" /> <c>&lt;xpdl:pivotTableDefinition16></c></item>
 ///   <item><see cref="Office.SpreadSheetML.Y2022.PivotVersionInfo.PivotVersionInfo" /> <c>&lt;xxpvi:pivotVersionInfo></c></item>
@@ -19792,6 +19795,7 @@ public partial class PivotTableDefinitionExtension : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Office2010.Excel.PivotTableDefinition.ElementType, static () => new OfficeOpenXml.Office2010.Excel.PivotTableDefinition());
         builder.AddChild(OfficeOpenXml.Office2013.Excel.PivotTableData.ElementType, static () => new OfficeOpenXml.Office2013.Excel.PivotTableData());
+        builder.AddChild(OfficeOpenXml.Office2013.Excel.PivotTableServerFormats.ElementType, static () => new OfficeOpenXml.Office2013.Excel.PivotTableServerFormats());
         builder.AddChild(OfficeOpenXml.Office2013.Excel.PivotTableUISettings.ElementType, static () => new OfficeOpenXml.Office2013.Excel.PivotTableUISettings());
         builder.AddChild(OfficeOpenXml.Office2019.Excel.PivotDefaultLayout.PivotTableDefinition16.ElementType, static () => new OfficeOpenXml.Office2019.Excel.PivotDefaultLayout.PivotTableDefinition16());
         builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.PivotVersionInfo.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.PivotVersionInfo());
@@ -19805,6 +19809,7 @@ public partial class PivotTableDefinitionExtension : OpenXmlCompositeElement
             Particle.Element(OfficeOpenXml.Office2013.Excel.PivotTableData.ElementType, version: FileFormatVersions.Office2013),
             Particle.Element(OfficeOpenXml.Office2013.Excel.PivotTableUISettings.ElementType, version: FileFormatVersions.Office2013),
             Particle.Element(OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.PivotVersionInfo.ElementType, version: FileFormatVersions.Microsoft365),
+            Particle.Element(OfficeOpenXml.Office2013.Excel.PivotTableServerFormats.ElementType, version: FileFormatVersions.Office2013),
             Particle.Element(OfficeOpenXml.Office2019.Excel.PivotDefaultLayout.PivotTableDefinition16.ElementType, version: FileFormatVersions.Office2019),
             Particle.Any(0, 1)]);
     }

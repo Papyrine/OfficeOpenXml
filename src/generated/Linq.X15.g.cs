@@ -46,10 +46,12 @@ public static partial class X15
     public static readonly XName pivotTableReference = x15 + "pivotTableReference";
     public static readonly XName pivotTableReferences = x15 + "pivotTableReferences";
     public static readonly XName pivotTables = x15 + "pivotTables";
+    public static readonly XName pivotTableServerFormats = x15 + "pivotTableServerFormats";
     public static readonly XName pivotTableUISettings = x15 + "pivotTableUISettings";
     public static readonly XName queryTable = x15 + "queryTable";
     public static readonly XName rangePr = x15 + "rangePr";
     public static readonly XName selection = x15 + "selection";
+    public static readonly XName serverFormat = x15 + "serverFormat";
     public static readonly XName slicerCacheHideItemsWithNoData = x15 + "slicerCacheHideItemsWithNoData";
     public static readonly XName slicerCacheOlapLevelName = x15 + "slicerCacheOlapLevelName";
     public static readonly XName slicerCachePivotTables = x15 + "slicerCachePivotTables";

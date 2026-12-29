@@ -50,6 +50,10 @@ public record OpenXmlGeneratorDataSource
         {
             result = (T) (object) SchemaCorrections.Apply(classes);
         }
+        else if (result is Part part)
+        {
+            PartCorrections.Apply(part);
+        }
 
         return result;
     }

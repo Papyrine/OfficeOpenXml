@@ -7,7 +7,7 @@ What is left to do in this repository. It comes from six places:
 - Comparing the speed with upstream's package, and the earlier work on the generator, tests, CI and releases. These items were added later on 2026-12-25 and checked with commit `9e17832d`.
 - Opening every test document and reading all of it, on 2026-12-25 with commit `d5444535`. What it gave is done. `EveryDocumentTests` in `src/OfficeOpenXml.Tests` now does that reading as a test, and its snapshot lists what couldn't be read.
 - Profiling the test suite of [Morph](https://github.com/Papyrine/Morph), which uses this library, on 2026-12-28. What it gave for section 4 is done, and the items that name it in sections 5, 6 and 8 are left. The code that they name was checked with commit `5e70a44a`.
-- Comparing the schema files with ISO 29500 and Microsoft's specifications, and trying what differed with Office 16.0, on 2026-12-29 up to commit `e613b33e`. That gave the first seven items of section 5.
+- Comparing the schema files with ISO 29500 and Microsoft's specifications, and trying what differed with Office 16.0, on 2026-12-29 up to commit `e613b33e`. What is left of it is in sections 3 and 5.
 
 The upstream pull requests themselves were not run, so their speed and memory numbers are their authors' claims.
 
@@ -41,7 +41,9 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 - After changing the generator, build and commit `src/generated/` and the `*.verified.json` files.
 - Check with the Office application what it reads and writes, where there is one to check with. For the filters, Microsoft's notes on the standard say that Excel wants values or dates, but Excel 16.0 reads and writes both in one list.
 
-Nothing is planned. Section 5 has what isn't known yet.
+- [ ] **The other options of a pivot chart, `c16:pivotOptions16`.** Excel 16.0 writes it in an extension of the chart, `c:chartSpace`, with the uri `{E28EC0CA-F0BB-4C9C-879D-F8772B89E7AC}`. The schema files have its class, but only for `a:graphicData`, so it is an `OpenXmlUnknownElement`. `DataModel.xlsx` in the test documents has one.
+
+Section 5 has what isn't known yet.
 
 ## 4. Performance
 
@@ -67,8 +69,6 @@ How to measure, for the next change:
   - `python`, `p1510:revInfo`, `pc:chgInfo` and `pc226:cmChg` are the roots of parts, so each needs a class for its part too. Python wasn't tried, because Excel runs it in Microsoft's cloud. The other three are written when several people edit a presentation.
   - `x15:timelinePivotFilter`: Excel 16.0 opened one that was written by hand and dropped it. Nothing is known to write `cx:dashboard`.
   - Not tried: `formatcode2`, `actions` of ink, `commentEntityInfo`, `xne:ref`, and `definedNames` and `macrosheet` of excel/2008/2.
-- [ ] **Classes that no parent has.** So their elements load as `OpenXmlUnknownElement`.
-  - Not tried with Office: `p173:tracksInfo`, `p1710:readonlyRecommended`, `p202:designPr`, `p184:classification`, `p16:designElem`, `aanim:animPr`, `a16:cxnDERefs`, `x15:pivotTableServerFormats`, `x15:survey`, `x16:modelTimeGroupings`, `xlpcalc:*`, `xlpds:pivotCacheDataSource` and `c16:literalDataChart`.
 - [ ] **Units in DrawingML.** The standard also allows a unit in 28 attributes such as `a:off/@x`. No strict test document has one, and it isn't known whether PowerPoint reads them.
 - [ ] **Why the whole generator gained less than its stages.** Low priority, because it only affects building this repository. `302ae0aa` made the stages about 34 ms faster together, but a full run only 16 ms (from 196 to 181 ms). It may be garbage collection. Those were measured on .NET 10 with an older compiler, so measure both versions again: `--filter "*Generator*"`.
 
@@ -127,6 +127,9 @@ The latest version on NuGet is 0.4.0. 0.1.0, the first, was published on 2026-12
 - 16 values of enums that are in the standard but not here. Tried on 2026-12-29 with Office 16.0, next to a valid and a made-up value. The seven values that Office keeps were added.
   - Office doesn't open a file with `none` of `c:scatterStyle` or `auto` of `c:splitType` (tried in Excel), `prompt` of `x:connection/@credentials`, or `custom` of the three `crypt` attributes of `p:modifyVerifier`.
   - It reads these like a made-up value, and doesn't write them back: `inside` and `outside` of `m:mcJc`, `inline`, `inside` and `outside` of `m:baseJc` (both tried in Word), `saka` of `x:filters/@calendarType`, `lin` and `other` of `x:textPr/@fileType`, and `earth3` and `custom` of page borders.
+- Six more classes that no parent has, so their elements would load as `OpenXmlUnknownElement`. Tried on 2026-12-29 with Office 16.0. The seven that Office writes or reads were added.
+  - `aanim:animPr`, `a16:cxnDERefs`, `c16:literalDataChart`, `xlpcalc:*` and `xlpds:pivotCacheDataSource`: Microsoft's documents don't say where they belong. Office didn't write them for an animated picture, a connector, a chart with literal values or a pivot table on a spilled formula.
+  - `x15:survey` is the root of a part, so it needs a class for that part and not a parent. Excel copies the part without reading it, also when it isn't valid.
 - `AggressiveOptimization` on the methods that load and save elements. Loading took 27% less time before the JIT had optimized the code, but 7.5% more afterwards.
 - An async reader ([#2075], [#1910]). Neither can be ported: [#2075] still loads leaf elements synchronously, so it can block on a slow stream, and [#1910] is an unfinished draft. It would need its own design, and nobody asked for it.
 - An option that keeps the default namespace of a root element ([#2180]). Saving `<workbook xmlns="...">` still gives `<x:workbook xmlns:x="...">`, which means the same. Parts that weren't changed keep their exact content.

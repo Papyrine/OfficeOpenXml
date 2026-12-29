@@ -195,6 +195,7 @@ public static partial class C
     public static readonly XName size = c + "size";
     public static readonly XName sizeRepresents = c + "sizeRepresents";
     public static readonly XName smooth = c + "smooth";
+    public static readonly XName sourceLinked = c + "sourceLinked";
     public static readonly XName splitPos = c + "splitPos";
     public static readonly XName splitType = c + "splitType";
     public static readonly XName spPr = c + "spPr";

@@ -14,11 +14,14 @@ static class SchematronCorrections
 
     // Metadata indexes start at 1, and are for the bk elements in the list. These rules count the lists.
     // Styles of cells are in cellXfs. The named styles are in cellStyle.
+    // The type of a connection is 1 to 8 in the standard. A data model has the types 100 to 103 too (MS-XLSX 2.6.91), and
+    // Excel writes 102 for a table of the same workbook.
     internal static readonly Dictionary<string, string> Tests = new()
     {
         { $"@x:cm < {metadata}x:cellMetadata) + 0", $"@x:cm < {metadata}x:cellMetadata/x:bk) + 1" },
         { $"@x:vm < {metadata}x:valueMetadata) + 0", $"@x:vm < {metadata}x:valueMetadata/x:bk) + 1" },
         { $"@x:s < {styles}x:cellStyle) + 0", $"@x:s < {styles}x:cellXfs/x:xf) + 0" },
+        { "@x:type >= 1 and @x:type <= 8", string.Join(" or ", ((int[]) [1, 2, 3, 4, 5, 6, 7, 8, 100, 101, 102, 103]).Select(_ => $"@x:type = {_}")) },
     };
 
     // These are only the name of an attribute, which means that it is required. The standard has all of them as optional.

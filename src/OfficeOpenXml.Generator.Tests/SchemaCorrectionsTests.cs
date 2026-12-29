@@ -35,6 +35,8 @@ public class SchemaCorrectionsTests
     const string dynamicArray = "xda:CT_DynamicArrayProperties/xda:dynamicArrayProperties";
     const string icons = "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIcons";
     const string iconsOfView = "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIconsCustomSheetView";
+    const string timeGroupings = "x16:CT_ModelTimeGroupings/x16:modelTimeGroupings";
+    const string serverFormats = "x15:CT_PivotTableServerFormats/x15:pivotTableServerFormats";
 
     const string drawingMain = "http://schemas.openxmlformats.org/drawingml/2006/main";
     const string graphicData = "a:CT_GraphicalObjectData/a:graphicData";
@@ -54,6 +56,12 @@ public class SchemaCorrectionsTests
     const string morph = "p159:CT_MorphTransition/p159:morph";
     const string shapeExtension = "p:CT_ApplicationNonVisualDrawingPropsExtension/p:ext";
     const string isNarration = "p15:CT_IsNarration/p15:isNarration";
+    const string designElement = "p16:CT_DesignElement/p16:designElem";
+    const string classification = "p184:CT_ClassificationOutcome/p184:classification";
+    const string designer = "p202:CT_DesignerDrawingProps/p202:designPr";
+    const string propertiesExtension = "p:CT_PresentationPropertiesExtension/p:ext";
+    const string readOnly = "p1710:CT_ReadonlyRecommended/p1710:readonlyRecommended";
+    const string tracks = "p173:CT_TracksInfo/p173:tracksInfo";
     const string presentationExtension = "p:CT_Extension/p:ext";
     const string placeholderExtension = "p:CT_PlaceholderExtension/p:ext";
     const string placeholderType = "p232:CT_PlaceholderTypeExtension/p232:phTypeExt";
@@ -82,6 +90,10 @@ public class SchemaCorrectionsTests
     const string blank = "c16r3:CT_BooleanFalse/c16r3:dispNaAsBlank";
     const string pieExtension = "c:CT_PieChartExtension/c:ext";
     const string chart2012 = "http://schemas.microsoft.com/office/drawing/2012/chart";
+    const string chartSpaceExtension = "c:CT_ChartSpaceExtension/c:ext";
+    const string pivotSource = "c:CT_PivotSource/c15:pivotSource";
+    const string pivotOptions = "c14:CT_PivotOptions/c15:pivotOptions";
+    const string numberFormat = "c:CT_NumFmt/c15:numFmt";
     const string pictureOptions = "c:CT_PictureOptions/c:pictureOptions";
     const string bubbles = "c:CT_Boolean/c:bubble3D";
 
@@ -209,6 +221,9 @@ public class SchemaCorrectionsTests
     // As it is in the schema files, with fewer extensions
     const string shapeExtensionParticle =
         """{ "Kind": "Choice", "Items": [ { "Name": "p14:CT_Media/p14:media", "InitialVersion": "Office2010" }, { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }""";
+
+    const string propertiesExtensionParticle =
+        """{ "Kind": "Choice", "Items": [ { "Name": "p15:CT_ChartTrackingRefBased/p15:chartTrackingRefBased", "InitialVersion": "Office2010" }, { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }""";
 
     // As it is in the schema files
     const string commentExtensionLeaf =
@@ -528,17 +543,20 @@ public class SchemaCorrectionsTests
     }
 
     [Test]
-    public async Task ExtensionsOfPivotTablesHaveTheirDefaults()
+    public async Task ExtensionsOfPivotTablesHaveFormatsAndDefaults()
     {
         var type = ReadSpreadsheet(Type(filters, choice)).Types.Single(_ => _.Name.ToString() == pivotTableExtension);
 
         await Assert.That(Describe(type.Particle!)).IsEqualTo(
-            "Choice 1..1 (x15:pivotTableData 1..1 Office2013, xpdl:pivotTableDefinition16 1..1 Office2019, Any 0..1 ())");
-        await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo([$"PivotTableDefinition16 {pivotDefaults}"], CollectionOrdering.Matching);
+            "Choice 1..1 (x15:pivotTableData 1..1 Office2013, x15:pivotTableServerFormats 1..1 Office2013, xpdl:pivotTableDefinition16 1..1 Office2019, Any 0..1 ())");
+        await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}"))
+            .IsEquivalentTo([$"PivotTableServerFormats {serverFormats}", $"PivotTableDefinition16 {pivotDefaults}"], CollectionOrdering.Matching);
     }
 
     [Test]
-    public async Task FailsWhenExtensionsOfPivotTablesWereCorrected()
+    [Arguments(pivotDefaults)]
+    [Arguments(serverFormats)]
+    public async Task FailsWhenExtensionsOfPivotTablesWereCorrected(string added)
     {
         var exception = Assert.ThrowsExactly<InvalidOperationException>(
             () => Read(
@@ -548,7 +566,7 @@ public class SchemaCorrectionsTests
                 Type(workbook, workbookParticle, workbookChildren),
                 Type(workbookExtension, workbookExtensionParticle),
                 Type(pivotExtension, pivotExtensionParticle),
-                Type(pivotTableExtension, pivotTableExtensionParticle.Replace("x15:CT_PivotTableData/x15:pivotTableData", pivotDefaults))));
+                Type(pivotTableExtension, pivotTableExtensionParticle.Replace("x15:CT_PivotTableData/x15:pivotTableData", added))));
 
         await Assert.That(exception.Message).Contains(pivotTableExtension);
     }
@@ -615,7 +633,7 @@ public class SchemaCorrectionsTests
     [Arguments("c15:ser")]
     public async Task SeriesHaveNoOptionsForPictures(string element)
     {
-        var types = (element == "c:ser" ? ReadChart() : Read(chart2012, [.. SeriesTypes(element)]))
+        var types = (element == "c:ser" ? ReadChart() : Read(chart2012, [.. SeriesTypes(element), .. PivotTypes()]))
             .Types
             .Where(_ => _.Name.QName.Name == "ser")
             .ToList();
@@ -643,10 +661,122 @@ public class SchemaCorrectionsTests
     public async Task FailsWhenSeriesWereCorrected(string name, string removed)
     {
         var exception = Assert.ThrowsExactly<InvalidOperationException>(
-            () => Read(chart2012, [.. SeriesTypes("c15:ser", name, removed)]));
+            () => Read(chart2012, [.. SeriesTypes("c15:ser", name, removed), .. PivotTypes()]));
 
         await Assert.That(exception.Message).Contains(name);
     }
+
+    /// <summary>
+    /// The options follow the source, and Excel doesn't read the source when its children are in c:.
+    /// </summary>
+    [Test]
+    public async Task ChartsHaveTheSourceAndTheOptionsOfPivotCharts()
+    {
+        var extension = ReadChart().Types.Single(_ => _.Name.ToString() == chartSpaceExtension);
+        var group = extension.Particle!.Items[1];
+
+        await Assert.That(Describe(extension.Particle)).IsEqualTo(
+            "Choice 1..1 (c14:sketchOptions 1..1 Office2010, Group 1..1 (Sequence 1..1 (c15:pivotSource 1..1 Office2013, c15:pivotOptions 0..1 Office2013)), Any 0..0 ())");
+        await Assert.That(group.InitialVersion).IsEqualTo(OfficeVersion.Office2013);
+        await Assert.That(extension.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo(
+            ["SketchOptions c14:CT_SketchOptions/c14:sketchOptions", $"PivotSource {pivotSource}", $"PivotOptions2013 {pivotOptions}"],
+            CollectionOrdering.Matching);
+
+        var types = Read(chart2012, [.. SeriesTypes("c15:ser"), .. PivotTypes()]).Types;
+        var source = types.Single(_ => _.Name.ToString() == pivotSource);
+
+        await Assert.That(Describe(source.Particle!)).IsEqualTo("Sequence 1..1 (c15:name 1..1 Office2013, c15:fmtId 1..1 Office2013, c:extLst 0..1 Office2007)");
+        await Assert.That(source.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo(
+            ["PivotTableName c:ST_Xstring/c15:name", "FormatId c:CT_UnsignedInt/c15:fmtId", "ExtensionList c:CT_ExtensionList/c:extLst"],
+            CollectionOrdering.Matching);
+
+        var options = types.Single(_ => _.Name.ToString() == pivotOptions);
+
+        await Assert.That(Describe(options.Particle!)).IsEqualTo(
+            "Sequence 1..1 (c15:dropZoneFilter 0..1 Office2013, c15:dropZoneCategories 0..1 Office2013, c15:dropZoneData 0..1 Office2013, c15:dropZoneSeries 0..1 Office2013, c15:dropZonesVisible 0..1 Office2013)");
+
+        // Every child of the new types has a type in the same namespace
+        await Assert.That(options.Children.Concat(source.Children.Take(2)).Select(_ => _.Name.ToString()).Except(types.Select(_ => _.Name.ToString()))).IsEmpty();
+    }
+
+    [Test]
+    public async Task NumberFormatsOfPivotChartsHaveAPrefix()
+    {
+        var type = Read(chart2012, [.. SeriesTypes("c15:ser"), .. PivotTypes()])
+            .Types
+            .Single(_ => _.Name.ToString() == numberFormat);
+
+        await Assert.That(type.Attributes.Select(_ => $"{_.QName} {_.PropertyName} {_.Type} {_.PropertyComments} {_.Validators.Count}")).IsEquivalentTo(
+            ["c:formatCode FormatCode StringValue Code 1", "c:sourceLinked SourceLinked BooleanValue Linked 0"],
+            CollectionOrdering.Matching);
+    }
+
+    /// <summary>
+    /// The children of the source are in c15:, an attribute has a prefix, or the options are there.
+    /// </summary>
+    [Test]
+    [Arguments("/c:name", "/c15:name", pivotSource)]
+    [Arguments("/c:fmtId", "/c15:fmtId", pivotSource)]
+    [Arguments(":formatCode", "c:formatCode", numberFormat)]
+    [Arguments(pivotSource, pivotOptions, pivotOptions)]
+    public async Task FailsWhenPivotChartsWereCorrected(string from, string to, string expected)
+    {
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(chart2012, [.. SeriesTypes("c15:ser"), .. PivotTypes().Select(_ => _.Replace(from, to))]));
+
+        await Assert.That(exception.Message).Contains(expected);
+    }
+
+    [Test]
+    public async Task FailsWhenTheOptionsOfPivotChartsWereAdded()
+    {
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(
+            () => ReadChart(chartSpace: chartSpaceParticle.Replace(pivotSource, pivotOptions)));
+
+        await Assert.That(exception.Message).Contains(chartSpaceExtension);
+    }
+
+    [Test]
+    public async Task WorkbooksHavePivotTables()
+    {
+        var part = ReadPart("WorkbookPart", "WorksheetPart");
+
+        await Assert.That(part.Children.Select(_ => $"{_.Name} {_.ApiName} {_.MaxOccursGreatThanOne} {_.MinOccursIsNonZero}"))
+            .IsEquivalentTo(["WorksheetPart Parts False False", "PivotTablePart PivotTableParts True False"], CollectionOrdering.Matching);
+
+        await Assert.That(ReadPart("WorksheetPart", "PivotTablePart").Children.Count).IsEqualTo(1);
+
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => ReadPart("WorkbookPart", "PivotTablePart"));
+
+        await Assert.That(exception.Message).Contains("WorkbookPart");
+    }
+
+    static Part ReadPart(string name, string child)
+    {
+        var json = $$"""{ "Name": "{{name}}", "Base": "OpenXmlPart", "RelationshipType": "type", "Paths": { "General": "path" }, "Children": [ { "Name": "{{child}}", "ApiName": "Parts" } ] }""";
+
+        return OpenXmlGeneratorDataSource.Deserialize<Part>(json.ToCharArray())!;
+    }
+
+    // As they are in the schema files, without the validators of the text
+    static string[] PivotTypes() =>
+    [
+        Type(
+            pivotSource,
+            """{ "Kind": "Sequence", "Items": [ { "Name": "c:ST_Xstring/c:name" }, { "Name": "c:CT_UnsignedInt/c:fmtId" }, { "Name": "c:CT_ExtensionList/c:extLst", "Occurs": [ { "Max": 1 } ] } ] }""",
+            """[ { "Name": "c:ST_Xstring/c:name", "PropertyName": "PivotTableName" }, { "Name": "c:CT_UnsignedInt/c:fmtId", "PropertyName": "FormatId" }, { "Name": "c:CT_ExtensionList/c:extLst", "PropertyName": "ExtensionList" } ]"""),
+        $$"""
+          {
+            "Name": "{{numberFormat}}",
+            "Summary": "",
+            "BaseClass": "OpenXmlLeafElement",
+            "Attributes": [
+              { "QName": ":formatCode", "PropertyName": "FormatCode", "Type": "StringValue", "PropertyComments": "Code", "Validators": [ { "Name": "RequiredValidator" } ] },
+              { "QName": ":sourceLinked", "PropertyName": "SourceLinked", "Type": "BooleanValue", "PropertyComments": "Linked" }
+            ]
+          }
+          """,
+    ];
 
     /// <summary>
     /// As in the schema files, with fewer elements. The given type doesn't have one of its elements.
@@ -680,7 +810,7 @@ public class SchemaCorrectionsTests
     }
 
     // As they are in the schema files, without the validators
-    static SchemaNamespace ReadChart(string extensionName = wrongChartExtension, string version = "Office2019") =>
+    static SchemaNamespace ReadChart(string extensionName = wrongChartExtension, string version = "Office2019", string chartSpace = chartSpaceParticle) =>
         Read(
             chartNamespace,
             [
@@ -705,8 +835,20 @@ public class SchemaCorrectionsTests
                     "Particle": { "Kind": "Choice", "Items": [ { "Name": "c15:CT_FilteredPieSer/c15:filteredPieSeries", "InitialVersion": "Office2013" }, { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }
                   }
                   """,
+                Type(
+                    chartSpaceExtension,
+                    chartSpace,
+                    $$"""[ { "Name": "c14:CT_SketchOptions/c14:sketchOptions", "PropertyName": "SketchOptions" }, { "Name": "{{pivotSource}}", "PropertyName": "PivotSource" } ]"""),
                 .. SeriesTypes("c:ser"),
             ]);
+
+    const string chartSpaceParticle =
+        $$"""
+          { "Kind": "Choice", "Items": [
+            { "Name": "c14:CT_SketchOptions/c14:sketchOptions", "InitialVersion": "Office2010" },
+            { "Name": "{{pivotSource}}", "InitialVersion": "Office2013" },
+            { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }
+          """;
 
     [Test]
     public async Task FailsWhenWorkbooksWereCorrected()
@@ -734,13 +876,13 @@ public class SchemaCorrectionsTests
     }
 
     [Test]
-    public async Task ExtensionsHaveRichFiltersArraysAndIcons()
+    public async Task ExtensionsHaveRichFiltersArraysIconsAndGroupings()
     {
         var type = ReadSpreadsheet(Type(filters, choice)).Types.Single(_ => _.Name.ToString() == extension);
 
-        await Assert.That(type.KnownChildren.Select(_ => _.ToString())).IsEquivalentTo([dynamicArray, richFilter, richSort, icons, iconsOfView], CollectionOrdering.Matching);
+        await Assert.That(type.KnownChildren.Select(_ => _.ToString())).IsEquivalentTo([timeGroupings, dynamicArray, richFilter, richSort, icons, iconsOfView], CollectionOrdering.Matching);
         await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}"))
-            .IsEquivalentTo([$" {richFilter}", $" {richSort}", $" {dynamicArray}", $" {icons}", $" {iconsOfView}"], CollectionOrdering.Matching);
+            .IsEquivalentTo([$" {richFilter}", $" {richSort}", $" {dynamicArray}", $" {icons}", $" {iconsOfView}", $" {timeGroupings}"], CollectionOrdering.Matching);
         await Assert.That(Describe(type.Particle!)).IsEqualTo("Sequence 1..1 (Any 0..1 ())");
     }
 
@@ -1152,13 +1294,15 @@ public class SchemaCorrectionsTests
     }
 
     [Test]
-    public async Task ShapesOfPresentationsCanBeNarrations()
+    public async Task ShapesOfPresentationsHaveNarrationsAndMarksOfTheDesigner()
     {
         var extension = ReadPresentation().Types.Single(_ => _.Name.ToString() == shapeExtension);
 
         await Assert.That(Describe(extension.Particle!)).IsEqualTo(
-            "Choice 1..1 (p14:media 1..1 Office2010, p15:isNarration 1..1 Office2013, Any 0..1 ())");
-        await Assert.That(extension.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo([$"IsNarration {isNarration}"], CollectionOrdering.Matching);
+            "Choice 1..1 (p14:media 1..1 Office2010, p15:isNarration 1..1 Office2013, p16:designElem 1..1 Office2016, p184:classification 1..1 Office2019, p202:designPr 1..1 Office2021, Any 0..1 ())");
+        await Assert.That(extension.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo(
+            [$"IsNarration {isNarration}", $"DesignElement {designElement}", $"ClassificationOutcome {classification}", $"DesignerDrawingProps {designer}"],
+            CollectionOrdering.Matching);
 
         var type = Read(presentation2013, Type("p15:CT_PresetTransition/p15:prstTrans", choice)).Types[1];
 
@@ -1178,13 +1322,40 @@ public class SchemaCorrectionsTests
     }
 
     [Test]
-    public async Task ExtensionsOfPresentationsHaveTheTypeOfPlaceholders()
+    [Arguments(designElement)]
+    [Arguments(classification)]
+    [Arguments(designer)]
+    public async Task FailsWhenExtensionsOfShapesWereCorrected(string added)
+    {
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(
+            () => ReadPresentation(shapes: shapeExtensionParticle.Replace("p14:CT_Media/p14:media", added)));
+
+        await Assert.That(exception.Message).Contains(shapeExtension);
+    }
+
+    [Test]
+    public async Task PropertiesOfPresentationsCanRecommendReadOnly()
+    {
+        var extension = ReadPresentation().Types.Single(_ => _.Name.ToString() == propertiesExtension);
+
+        await Assert.That(Describe(extension.Particle!)).IsEqualTo(
+            "Choice 1..1 (p15:chartTrackingRefBased 1..1 Office2010, p1710:readonlyRecommended 1..1 Office2019, Any 0..1 ())");
+        await Assert.That(extension.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo([$"ReadonlyRecommended {readOnly}"]);
+
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(
+            () => ReadPresentation(properties: propertiesExtensionParticle.Replace("p15:CT_ChartTrackingRefBased/p15:chartTrackingRefBased", readOnly)));
+
+        await Assert.That(exception.Message).Contains(propertiesExtension);
+    }
+
+    [Test]
+    public async Task ExtensionsOfPresentationsHaveTheTypeOfPlaceholdersAndCaptions()
     {
         var types = ReadPresentation().Types;
         var type = types.Single(_ => _.Name.ToString() == presentationExtension);
 
-        await Assert.That(type.KnownChildren.Select(_ => _.ToString())).IsEquivalentTo([placeholderType]);
-        await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo([$" {placeholderType}"]);
+        await Assert.That(type.KnownChildren.Select(_ => _.ToString())).IsEquivalentTo([tracks, placeholderType], CollectionOrdering.Matching);
+        await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo([$" {placeholderType}", $" {tracks}"], CollectionOrdering.Matching);
         await Assert.That(Describe(type.Particle!)).IsEqualTo("Sequence 1..1 (Any 0..1 ())");
 
         // Nothing had this type
@@ -1195,7 +1366,14 @@ public class SchemaCorrectionsTests
     [Test]
     public async Task FailsWhenTheExtensionOfPlaceholdersWasCorrected()
     {
-        string[] others = [Type(transition, transitionParticle, transitionChildren), Type(shapeExtension, shapeExtensionParticle), commentExtensionLeaf, Type(presentationExtension, extensionParticle)];
+        string[] others =
+        [
+            Type(transition, transitionParticle, transitionChildren),
+            Type(shapeExtension, shapeExtensionParticle),
+            Type(propertiesExtension, propertiesExtensionParticle),
+            commentExtensionLeaf,
+            Type(presentationExtension, extensionParticle),
+        ];
         var type = Type(placeholderExtension, placeholderParticle, placeholderChildren);
 
         string[][] corrected =
@@ -1355,6 +1533,20 @@ public class SchemaCorrectionsTests
             ],
             CollectionOrdering.Matching);
 
+        await Assert.That(ReadClasses((pivotSource, "PivotSource"))).IsEquivalentTo(
+            [
+                $"{pivotSource} PivotSource",
+                "c:ST_Xstring/c15:name PivotTableName",
+                "c:CT_UnsignedInt/c15:fmtId FormatId",
+                $"{pivotOptions} PivotOptions",
+                "c14:CT_BooleanFalse/c15:dropZoneFilter DropZoneFilter",
+                "c14:CT_BooleanFalse/c15:dropZoneCategories DropZoneCategories",
+                "c14:CT_BooleanFalse/c15:dropZoneData DropZoneData",
+                "c14:CT_BooleanFalse/c15:dropZoneSeries DropZoneSeries",
+                "c14:CT_BooleanFalse/c15:dropZonesVisible DropZonesVisible",
+            ],
+            CollectionOrdering.Matching);
+
         await Assert.That(ReadClasses((customXml, "CustomXmlRun"))).IsEquivalentTo(
             [
                 $"{customXml} CustomXmlRun",
@@ -1406,11 +1598,13 @@ public class SchemaCorrectionsTests
     static SchemaNamespace ReadPresentation(
         string transitions = transitionParticle,
         string shapes = shapeExtensionParticle,
+        string properties = propertiesExtensionParticle,
         string comments = commentExtensionLeaf) =>
         Read(
             presentation,
             Type(transition, transitions, transitionChildren),
             Type(shapeExtension, shapes),
+            Type(propertiesExtension, properties),
             Type(presentationExtension, extensionParticle),
             Type(placeholderExtension, placeholderParticle, placeholderChildren),
             comments);

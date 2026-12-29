@@ -95,6 +95,11 @@ These are all still in upstream:
   - Whether a heading is collapsed when the document is opened, `w15:collapsed`, the class `DefaultCollapsed`. Word 16.0 writes it in every `w:pPr`: those of a paragraph and its properties before a tracked change, a style, a condition of a table style, a list level and the document defaults. Commit: [`9a1be3f6`](https://github.com/Papyrine/OfficeOpenXml/commit/9a1be3f6ba33c1403634dbde9a86947848401b7b).
   - PowerPoint's mark of a placeholder for a Cameo, `p232:phTypeExt`, the class `PlaceholderTypeExtension`. Commit: [`9a1be3f6`](https://github.com/Papyrine/OfficeOpenXml/commit/9a1be3f6ba33c1403634dbde9a86947848401b7b).
   - PowerPoint's mark of a narration, `p15:isNarration`, the new class `IsNarration` (upstream's issue [#489](https://github.com/dotnet/Open-XML-SDK/issues/489)). Commit: [`637ab5d2`](https://github.com/Papyrine/OfficeOpenXml/commit/637ab5d2d1f2cafbd6d26bccba3153b84f8e0335).
+  - The grouped dates of Excel's data model, `x16:modelTimeGroupings`, and the formats that a pivot table gets from its server, `x15:pivotTableServerFormats`, the classes `ModelTimeGroupings` and `PivotTableServerFormats`.
+  - The captions of a video or sound in PowerPoint, `p173:tracksInfo`, whether to recommend opening a presentation as read-only, `p1710:readonlyRecommended`, and what is marked in a shape by the designer, `p16:designElem` and `p202:designPr`, and by a classification, `p184:classification`. The classes are `TracksInfo`, `ReadonlyRecommended`, `DesignElement`, `DesignerDrawingProps` and `ClassificationOutcome`. PowerPoint 16.0 wasn't seen writing these by itself. It reads them and writes them again, and refuses a file with a wrong value in one.
+- A pivot chart without a pivot table on a worksheet, such as one directly on the data model, was reported as invalid, and Excel ignored one that was written with the classes. The schema files have the name and the format of its source, `c15:pivotSource`, in the namespace `c`, but Excel 16.0 writes and only reads `c15:name` and `c15:fmtId`. With the others the chart is no longer a pivot chart. They have the attributes of `c15:numFmt` without a prefix, where Excel writes `c:formatCode` and `c:sourceLinked` and ignores the format otherwise. And they don't have `c15:pivotOptions`, which Excel writes after the source. The types are corrected in the generator, in `PivotCharts`.
+- The pivot table of such a chart belongs to the workbook, but only a worksheet could have one, so validation reported it. `WorkbookPart` now has `PivotTableParts`. The part is corrected in the generator, in `PartCorrections`.
+- Validation reported the types 100 to 103 of a connection, `x:connection/@type`, which are for the sources of a data model. Excel 16.0 writes 102 for a table of the same workbook. The rule from the schema files only allows 1 to 8, and is corrected in `SchematronCorrections`.
 - Five validation rules were only the name of an attribute, which makes it required: `w:w` and `w:type` of `w:bottom`, and the ID of `a:hlinkClick`, `a:hlinkHover` and `a:hlinkMouseOver`. The generator kept the `@` in the name, so they never found it and reported nothing. They are left out now, in `SchematronCorrections`, because neither the standard nor Office requires these attributes: Word 16.0 reads a bottom margin without them as it does any other margin, and PowerPoint 16.0 opens a link without an ID. Validation reports the same as before. Commit: [`2df9bd4b`](https://github.com/Papyrine/OfficeOpenXml/commit/2df9bd4b25292c39a440b16320f16fd7f834bb89).
 - `GetAllParts` returned a part twice when both the package and another part refer to it. The same went for the references of such a part to media, in `GetDataPartReferenceRelationships`. The fix is in `OpenXmlPackage`. Commit: [`7b0e6f80`](https://github.com/Papyrine/OfficeOpenXml/commit/7b0e6f8093d0a2dbdb6c37423ba6e44830cd40a1).
 
@@ -268,6 +273,9 @@ These classes are for elements that upstream doesn't know, and that Office write
 - `MorphTransition`, `SlideZoom`, `SectionZoom`, `SummaryZoom` and what is in them in `OfficeOpenXml.Office2019.Presentation`
 - `IsNarration`, `ShowDataTypeIcons`, `ShowDataTypeIconsCustomSheetView` and `DataSourceClean`
 - `ChartExtension` in `OfficeOpenXml.Drawing.Charts`
+- `PivotOptions` and what is in it, `PivotTableName` and `FormatId` in `OfficeOpenXml.Office2013.Drawing.Chart`
+
+`WorkbookPart` has `PivotTableParts`.
 
 More enums have the values of the standard:
 
@@ -292,6 +300,7 @@ These, on the frameworks that are still supported:
 - `OfficeOpenXml.Linq.NoNamespace.documentID`, an attribute of ink, is now `documentID_`. `xr:revisionPtr` has a `documentId`, and of two names that only differ in case, one gets a `_`. `NoNamespace.ID_` is another.
 - `PictureOptions` of the series of line, pie, radar, bubble and surface charts, and `Bubble3D` of those of surface charts, in `OfficeOpenXml.Drawing.Charts` and `OfficeOpenXml.Office2013.Drawing.Chart`. The standard doesn't have these elements there, and upstream marks half of the twelve properties as obsolete. A document that has one keeps it when it is saved, as an `OpenXmlUnknownElement`, and validation reports it. This is upstream's pull request [#1906](https://github.com/dotnet/Open-XML-SDK/pull/1906), which isn't merged there. Commit: [`1a06f14a`](https://github.com/Papyrine/OfficeOpenXml/commit/1a06f14a2058dbc647cfb9348039215dc716c9b6).
 - `DataDisplayOptions16` in `OfficeOpenXml.Drawing.Charts` is now `ChartExtension`. [Bug fixes](#bug-fixes) has the reason. The class with that name in `OfficeOpenXml.Office2019.Drawing.Chart` is the element in the extension.
+- `PivotTableName` and `FormatId` of `PivotSource` in `OfficeOpenXml.Office2013.Drawing.Chart` have the classes with these names in the same namespace as their types, where upstream's are from `OfficeOpenXml.Drawing.Charts`. [Bug fixes](#bug-fixes) has the reason.
 - `OfficeOpenXml.Linq.C16R3.val`, because that element has `NoNamespace.val`.
 - `OpenXmlPackageExtensions` in `OfficeOpenXml.Packaging`. Its only method, `GetAllParts`, is now a member of `OpenXmlPackage`, so `package.GetAllParts()` compiles without a change.
 - `PlaceholderExtension` in `OfficeOpenXml.Presentation`. It had no `uri`, nothing was read as this class, and validation reported it wherever it was added. The extension of a placeholder is an `Extension`. Commit: [`9a1be3f6`](https://github.com/Papyrine/OfficeOpenXml/commit/9a1be3f6ba33c1403634dbde9a86947848401b7b).
@@ -325,20 +334,20 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **7,011** | **7,066** |
+| **This fork: OfficeOpenXml** | **7,017** | **7,072** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 7,795 KB on net472 and 7,850 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 7,802 KB on net472 and 7,857 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,764 KB on net472 and 7,686 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,771 KB on net472 and 7,693 KB on net10.0.
 
 The code that sets up the attributes of the elements is also smaller. It gives the name of each property, where upstream's gives an expression such as `_ => _.Id`, which is compiled to code that creates several objects. There are 8,510 of them.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 1,338 KB on net472 and 1,175 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 1,332 KB on net472 and 1,169 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ### Documentation files
 
@@ -346,7 +355,7 @@ Each assembly comes with an XML file of its documentation comments, which editor
 
 | Documentation file | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml.xml** | **5,781** | **5,827** |
+| **This fork: OfficeOpenXml.xml** | **5,788** | **5,834** |
 | Upstream: all four | 20,013 | 19,990 |
 | DocumentFormat.OpenXml.xml | 13,977 | 13,977 |
 | DocumentFormat.OpenXml.Framework.xml | 536 | 534 |
