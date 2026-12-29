@@ -20,6 +20,21 @@ public class SchemaCorrectionsTests
     const string protectedRange = "x:CT_ProtectedRange/x:protectedRange";
     const string securityDescriptor = "xsd:string/x:securityDescriptor";
 
+    const string workbook = "x:CT_Workbook/x:workbook";
+    const string revision = "xr:CT_RevisionPtr/xr:revisionPtr";
+    const string workbookExtension = "x:CT_WorkbookExtension/x:ext";
+    const string features = "xcalcf:CT_CalcFeatures/xcalcf:calcFeatures";
+
+    const string drawingMain = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    const string graphicData = "a:CT_GraphicalObjectData/a:graphicData";
+    const string chart = "cx:CT_RelId/cx:chart";
+    const string model3D = "am3d:CT_Model3D/am3d:model3d";
+
+    const string word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    const string defaultRun = "w:CT_RPrBaseStyleable/w:rPr";
+    const string styleRun = "w:CT_RPrStyle/w:rPr";
+    const string listRun = "w:CT_RPrList/w:rPr";
+
     const string diagram = "http://schemas.openxmlformats.org/drawingml/2006/diagram";
     const string diagramExtension = "dgm:CT_DiagramDefinitionExtension/dgm:ext";
     const string diagramList = "dgm:CT_DiagramDefinitionExtensionList/dgm:extLst";
@@ -60,6 +75,85 @@ public class SchemaCorrectionsTests
 
     // As it is in the schema files, without its attributes
     const string protectedRangeLeaf = $$"""{ "Name": "{{protectedRange}}", "Summary": "", "BaseClass": "OpenXmlLeafElement", "IsLeafElement": true }""";
+
+    // As it is in the schema files, with fewer of its elements
+    const string workbookParticle =
+        """
+        {
+          "Kind": "Sequence",
+          "Items": [
+            { "Name": "x:CT_WorkbookPr/x:workbookPr", "Occurs": [ { "Max": 1 } ] },
+            { "Name": "x15ac:CT_AbsolutePath/x15ac:absPath", "Occurs": [ { "Max": 1 } ], "InitialVersion": "Office2013" },
+            { "Name": "x:CT_WorkbookProtection/x:workbookProtection", "Occurs": [ { "Max": 1 } ] }
+          ]
+        }
+        """;
+
+    // As it is in the schema files, with fewer of its elements
+    const string workbookExtensionParticle =
+        """
+        {
+          "Kind": "Choice",
+          "Items": [
+            { "Name": "x14:CT_SlicerCaches/x14:slicerCaches", "InitialVersion": "Office2010" },
+            { "Kind": "Any", "Namespace": "##other" }
+          ]
+        }
+        """;
+
+    // As it is in the schema files, with fewer of its elements
+    const string graphicElements = """[ "c:CT_RelId/c:chart", "dgm:CT_RelIds/dgm:relIds" ]""";
+
+    const string workbookChildren =
+        """
+        [
+          { "Name": "x:CT_WorkbookPr/x:workbookPr", "PropertyName": "WorkbookProperties" },
+          { "Name": "x15ac:CT_AbsolutePath/x15ac:absPath", "PropertyName": "AbsolutePath" },
+          { "Name": "x:CT_WorkbookProtection/x:workbookProtection", "PropertyName": "WorkbookProtection" }
+        ]
+        """;
+
+    // As it is in the schema files for a style, with fewer of its elements
+    const string runPropertiesParticle =
+        """
+        {
+          "Kind": "Sequence",
+          "Items": [
+            {
+              "Kind": "Group",
+              "Items": [
+                {
+                  "Kind": "Sequence",
+                  "Items": [
+                    {
+                      "Kind": "Group",
+                      "Items": [
+                        {
+                          "Kind": "Sequence",
+                          "Items": [
+                            { "Name": "w:CT_OnOff/w:b", "Occurs": [ { "Max": 1 } ] },
+                            { "Name": "w:CT_OnOff/w:specVanish", "Occurs": [ { "Max": 1 } ] }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            { "Kind": "Group", "Occurs": [ { "Max": 1 } ], "Items": [ { "Kind": "Sequence", "Items": [ { "Name": "w:CT_RPrChange/w:rPrChange", "Occurs": [ { "Max": 1 } ] } ] } ] }
+          ]
+        }
+        """;
+
+    const string runPropertiesChildren =
+        """
+        [
+          { "Name": "w:CT_OnOff/w:b", "PropertyName": "Bold" },
+          { "Name": "w:CT_OnOff/w:specVanish", "PropertyName": "SpecVanish" },
+          { "Name": "w:CT_RPrChange/w:rPrChange", "PropertyName": "RunPropertiesChange" }
+        ]
+        """;
 
     // As it is in the schema files
     const string choice =
@@ -256,10 +350,10 @@ public class SchemaCorrectionsTests
     [Test]
     public async Task ProtectedRangesHaveDescriptors()
     {
-        var types = Read(spreadsheet, Type(filters, choice), protectedRangeLeaf).Types;
+        var types = ReadSpreadsheet(Type(filters, choice)).Types;
 
         await Assert.That(types.Select(_ => _.Name.ToString()))
-            .IsEquivalentTo([filters, protectedRange, securityDescriptor], CollectionOrdering.Matching);
+            .IsEquivalentTo([filters, protectedRange, workbook, workbookExtension, securityDescriptor], CollectionOrdering.Matching);
 
         var range = types[1];
         await Assert.That(Describe(range.Particle!)).IsEqualTo("Sequence 1..1 (x:securityDescriptor 0..0 Office2007)");
@@ -270,8 +364,8 @@ public class SchemaCorrectionsTests
         await Assert.That(range.Children.Select(_ => $"{_.PropertyName} {_.Name}"))
             .IsEquivalentTo([$" {securityDescriptor}"], CollectionOrdering.Matching);
 
-        await Assert.That(types[2].BaseClass).IsEqualTo("OpenXmlLeafTextElement");
-        await Assert.That(types[2].IsLeafText).IsTrue();
+        await Assert.That(types[4].BaseClass).IsEqualTo("OpenXmlLeafTextElement");
+        await Assert.That(types[4].IsLeafText).IsTrue();
     }
 
     [Test]
@@ -283,6 +377,138 @@ public class SchemaCorrectionsTests
             () => Read(spreadsheet, Type(filters, choice), Type(protectedRange, descriptors)));
 
         await Assert.That(exception.Message).Contains(protectedRange);
+    }
+
+    [Test]
+    public async Task WorkbooksHaveRevisions()
+    {
+        var type = ReadSpreadsheet(Type(filters, choice)).Types.Single(_ => _.Name.ToString() == workbook);
+
+        await Assert.That(Describe(type.Particle!)).IsEqualTo(
+            "Sequence 1..1 (x:workbookPr 0..1 Office2007, x15ac:absPath 0..1 Office2013, xr:revisionPtr 0..1 Office2016, x:workbookProtection 0..1 Office2007)");
+        await Assert.That(type.Children.Select(_ => _.Name.QName.ToString()))
+            .IsEquivalentTo(["x:workbookPr", "x15ac:absPath", "xr:revisionPtr", "x:workbookProtection"], CollectionOrdering.Matching);
+
+        // Without a property, because it is only for Excel
+        await Assert.That(type.Children[2].PropertyName).IsNull();
+    }
+
+    [Test]
+    public async Task ExtensionsOfWorkbooksHaveFeatures()
+    {
+        var type = ReadSpreadsheet(Type(filters, choice)).Types.Single(_ => _.Name.ToString() == workbookExtension);
+
+        // Before the one that is any element
+        await Assert.That(Describe(type.Particle!)).IsEqualTo(
+            "Choice 1..1 (x14:slicerCaches 1..1 Office2010, xcalcf:calcFeatures 1..1 Office2019, Any 1..1 ())");
+        await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}"))
+            .IsEquivalentTo([$"CalcFeatures {features}"], CollectionOrdering.Matching);
+    }
+
+    [Test]
+    public async Task FailsWhenWorkbooksWereCorrected()
+    {
+        var ofWorkbook = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(
+                spreadsheet,
+                Type(filters, choice),
+                protectedRangeLeaf,
+                Type(workbook, workbookParticle.Replace("x:CT_WorkbookPr/x:workbookPr", revision), workbookChildren),
+                Type(workbookExtension, workbookExtensionParticle)));
+        await Assert.That(ofWorkbook.Message).Contains(workbook);
+
+        var ofExtension = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(
+                spreadsheet,
+                Type(filters, choice),
+                protectedRangeLeaf,
+                Type(workbook, workbookParticle, workbookChildren),
+                Type(workbookExtension, workbookExtensionParticle.Replace("x14:CT_SlicerCaches/x14:slicerCaches", features))));
+        await Assert.That(ofExtension.Message).Contains(workbookExtension);
+    }
+
+    [Test]
+    public async Task GraphicsHaveChartsAndModels()
+    {
+        var type = Read(drawingMain, Graphic(graphicElements)).Types.Single();
+
+        await Assert.That(type.AdditionalElements.Select(_ => _.ToString())).IsEquivalentTo(
+            [
+                "c:CT_RelId/c:chart",
+                "dgm:CT_RelIds/dgm:relIds",
+                chart,
+                model3D,
+            ],
+            CollectionOrdering.Matching);
+        await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}"))
+            .IsEquivalentTo([$" {chart}", $" {model3D}"], CollectionOrdering.Matching);
+        await Assert.That(Describe(type.Particle!)).IsEqualTo("Sequence 1..1 (Any 0..0 ())");
+    }
+
+    [Test]
+    [Arguments("[]")]
+    [Arguments($"""[ "{chart}" ]""")]
+    [Arguments($"""[ "{model3D}" ]""")]
+    public async Task FailsWhenGraphicsWereCorrected(string elements)
+    {
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(drawingMain, Graphic(elements)));
+
+        await Assert.That(exception.Message).Contains(graphicData);
+    }
+
+    [Test]
+    [Arguments(defaultRun)]
+    [Arguments(styleRun)]
+    [Arguments(listRun)]
+    public async Task RunPropertiesHaveEffects(string name)
+    {
+        var type = ReadRunProperties().Types.Single(_ => _.Name.ToString() == name);
+
+        await Assert.That(Describe(type.Particle!)).IsEqualTo(
+            "Sequence 1..1 (Group 1..1 (Sequence 1..1 (" +
+            "Group 1..1 (Sequence 1..1 (w:b 0..1 Office2007, w:specVanish 0..1 Office2007)), " +
+            "Group 1..1 (Sequence 1..1 (w14:glow 0..1 Office2010, w14:shadow 0..1 Office2010, w14:reflection 0..1 Office2010, " +
+            "w14:textOutline 0..1 Office2010, w14:textFill 0..1 Office2010, w14:scene3d 0..1 Office2010, w14:props3d 0..1 Office2010)), " +
+            "Group 1..1 (Sequence 1..1 (w14:ligatures 0..1 Office2010, w14:numForm 0..1 Office2010, w14:numSpacing 0..1 Office2010, " +
+            "w14:stylisticSets 0..1 Office2010, w14:cntxtAlts 0..1 Office2010)))), " +
+            "Group 0..1 (Sequence 1..1 (w:rPrChange 0..1 Office2007)))");
+
+        await Assert.That(type.Children.Select(_ => _.PropertyName!)).IsEquivalentTo(
+            [
+                "Bold",
+                "SpecVanish",
+                "Glow",
+                "Shadow14",
+                "Reflection",
+                "TextOutlineEffect",
+                "FillTextEffect",
+                "Scene3D",
+                "Properties3D",
+                "Ligatures",
+                "NumberingFormat",
+                "NumberSpacing",
+                "StylisticSets",
+                "ContextualAlternatives",
+                "RunPropertiesChange",
+            ],
+            CollectionOrdering.Matching);
+    }
+
+    [Test]
+    [Arguments(defaultRun)]
+    [Arguments(styleRun)]
+    [Arguments(listRun)]
+    public async Task FailsWhenRunPropertiesWereCorrected(string name)
+    {
+        var withEffect = runPropertiesParticle.Replace("w:CT_OnOff/w:b", "w14:CT_Ligatures/w14:ligatures");
+        var withoutLast = runPropertiesParticle.Replace("w:CT_OnOff/w:specVanish", "w:CT_OnOff/w:oMath");
+
+        foreach (var particle in new[] {withEffect, withoutLast})
+        {
+            var exception = Assert.ThrowsExactly<InvalidOperationException>(() => ReadRunProperties(name, particle));
+
+            await Assert.That(exception.Message).Contains(name);
+        }
     }
 
     /// <summary>
@@ -341,8 +567,8 @@ public class SchemaCorrectionsTests
             CollectionOrdering.Matching);
     }
 
-    static string Type(string name, string particle) =>
-        $$"""{ "Name": "{{name}}", "Summary": "", "BaseClass": "", "Particle": {{particle}} }""";
+    static string Type(string name, string particle, string children = "[]") =>
+        $$"""{ "Name": "{{name}}", "Summary": "", "BaseClass": "", "Children": {{children}}, "Particle": {{particle}} }""";
 
     static string ListOf(string name, string item, string version = "Office2007") =>
         $$"""
@@ -363,9 +589,35 @@ public class SchemaCorrectionsTests
             .Select(_ => $"{_.Name} {_.ClassName}");
     }
 
-    // The type that is corrected after the filters has to be there too
+    // The types that are corrected after the filters have to be there too
     static SchemaNamespace ReadSpreadsheet(params string[] types) =>
-        Read(spreadsheet, [.. types, protectedRangeLeaf]);
+        Read(
+            spreadsheet,
+            [
+                .. types,
+                protectedRangeLeaf,
+                Type(workbook, workbookParticle, workbookChildren),
+                Type(workbookExtension, workbookExtensionParticle),
+            ]);
+
+    static SchemaNamespace ReadRunProperties(string? changed = null, string particle = runPropertiesParticle) =>
+        Read(
+            word,
+            [
+                .. new[] {defaultRun, styleRun, listRun}
+                    .Select(_ => Type(_, _ == changed ? particle : runPropertiesParticle, runPropertiesChildren)),
+            ]);
+
+    static string Graphic(string elements) =>
+        $$"""
+          {
+            "Name": "{{graphicData}}",
+            "Summary": "",
+            "BaseClass": "",
+            "AdditionalElements": {{elements}},
+            "Particle": { "Kind": "Sequence", "Items": [ { "Kind": "Any", "Occurs": [ {} ] } ] }
+          }
+          """;
 
     static SchemaNamespace Read(string targetNamespace, params string[] types)
     {

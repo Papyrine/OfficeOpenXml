@@ -11,6 +11,9 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 - `ProtectedRange` now derives from `OpenXmlCompositeElement`, where it was `OpenXmlLeafElement`. The element has the new class `SecurityDescriptor`. The property `SecurityDescriptor` is still the attribute, which Excel writes in workbooks that aren't strict.
 - Validating a document with SmartArt no longer reports `Sch_InvalidElementContentExpectingComplex` for an extension of its layout. The extension is now a `DiagramDefinitionExtension`, where it was an `OpenXmlUnknownElement`.
 - `DiagramDefinitionExtension` and `Model3DExtension`, the extension of a 3D model, are now written as `a:ext`. They were `dgm:ext` and `am3d:ext`, which aren't in the standard. An element with one of these names is now read as an `OpenXmlUnknownElement`, and `OfficeOpenXml.Linq.DGM` no longer has `ext`.
+- Some elements that Office writes are now read as their class, where they were an `OpenXmlUnknownElement`. Code that looks for them as unknown elements has to change. They are the kinds of chart that Office 2016 added (`RelId`) and 3D models (`Model3D`) in `GraphicData`, `RevisionPtr` in `Workbook`, `CalcFeatures` in `WorkbookExtension`, and the text effects and typography of Word 2010, such as `Glow` and `Ligatures`, in the run properties of the document defaults, a style and the number of a list.
+- `RunPropertiesBaseStyle`, `StyleRunProperties` and `NumberingSymbolRunProperties` now have the same properties for these effects as `RunProperties`. Adding one of the effects or a `RevisionPtr` is no longer reported as `Sch_InvalidElementContentExpectingComplex`.
+- `OfficeOpenXml.Linq` now has the names of these elements and their attributes. `NoNamespace.documentID`, an attribute of ink, is now `documentID_`, because the new `documentId` only differs from it in case.
 
 ## 0.4.0
 

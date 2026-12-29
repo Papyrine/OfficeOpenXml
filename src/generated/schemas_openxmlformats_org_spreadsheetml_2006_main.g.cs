@@ -22,6 +22,8 @@ using OfficeOpenXml.Office.SpreadSheetML.Y2025.ExternalCodeService2;
 using OfficeOpenXml.Office2010.Excel;
 using OfficeOpenXml.Office2013.Excel;
 using OfficeOpenXml.Office2013.ExcelAc;
+using OfficeOpenXml.Office2016.Excel;
+using OfficeOpenXml.Office2019.Excel.CalcFeatures;
 using OfficeOpenXml.Packaging;
 using System;
 using System.Collections.Generic;
@@ -2343,6 +2345,7 @@ public partial class VolatileTypes : OpenXmlPartRootElement
 ///   <item><see cref="Spreadsheet.WorkbookProperties" /> <c>&lt;x:workbookPr></c></item>
 ///   <item><see cref="Spreadsheet.WorkbookProtection" /> <c>&lt;x:workbookProtection></c></item>
 ///   <item><see cref="Office2013.ExcelAc.AbsolutePath" /> <c>&lt;x15ac:absPath></c></item>
+///   <item><see cref="Office2016.Excel.RevisionPtr" /> <c>&lt;xr:revisionPtr></c></item>
 /// </list>
 /// </remarks>
 public partial class Workbook : OpenXmlPartRootElement
@@ -2381,12 +2384,14 @@ public partial class Workbook : OpenXmlPartRootElement
         builder.AddChild(WorkbookProperties.ElementType, static () => new WorkbookProperties());
         builder.AddChild(WorkbookProtection.ElementType, static () => new WorkbookProtection());
         builder.AddChild(OfficeOpenXml.Office2013.ExcelAc.AbsolutePath.ElementType, static () => new OfficeOpenXml.Office2013.ExcelAc.AbsolutePath());
+        builder.AddChild(OfficeOpenXml.Office2016.Excel.RevisionPtr.ElementType, static () => new OfficeOpenXml.Office2016.Excel.RevisionPtr());
         builder.AddAttribute<EnumValue<ConformanceClass>>("conformance", nameof(Conformance));
         builder.Particle = Particle.Sequence([
             Particle.Element(FileVersion.ElementType, 0, 1),
             Particle.Element(FileSharing.ElementType, 0, 1),
             Particle.Element(WorkbookProperties.ElementType, 0, 1),
             Particle.Element(OfficeOpenXml.Office2013.ExcelAc.AbsolutePath.ElementType, 0, 1, version: FileFormatVersions.Office2013),
+            Particle.Element(OfficeOpenXml.Office2016.Excel.RevisionPtr.ElementType, 0, 1, version: FileFormatVersions.Office2016),
             Particle.Element(WorkbookProtection.ElementType, 0, 1),
             Particle.Element(BookViews.ElementType, 0, 1),
             Particle.Element(Sheets.ElementType),
@@ -21194,6 +21199,7 @@ public partial class WorkbookExtensionList : OpenXmlCompositeElement
 ///   <item><see cref="Office2013.Excel.PivotTableReferences" /> <c>&lt;x15:pivotTableReferences></c></item>
 ///   <item><see cref="Office2013.Excel.TimelineCacheReferences" /> <c>&lt;x15:timelineCacheRefs></c></item>
 ///   <item><see cref="Office2013.Excel.WorkbookProperties" /> <c>&lt;x15:workbookPr></c></item>
+///   <item><see cref="Office2019.Excel.CalcFeatures.CalcFeatures" /> <c>&lt;xcalcf:calcFeatures></c></item>
 ///   <item><see cref="Office.SpreadSheetML.Y2023.ExternalCodeService.ExternalCodeService" /> <c>&lt;xlecs:externalCodeService></c></item>
 ///   <item><see cref="Office.SpreadSheetML.Y2025.ExternalCodeService2.ExternalCodeServiceImageAsInput" /> <c>&lt;xlecs2:externalCodeServiceImageAsInput></c></item>
 ///   <item><see cref="Office.SpreadSheetML.Y2024.WorkbookCompatibilityVersion.Version" /> <c>&lt;xlwcv:version></c></item>
@@ -21228,6 +21234,7 @@ public partial class WorkbookExtension : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2013.Excel.PivotTableReferences.ElementType, static () => new OfficeOpenXml.Office2013.Excel.PivotTableReferences());
         builder.AddChild(OfficeOpenXml.Office2013.Excel.TimelineCacheReferences.ElementType, static () => new OfficeOpenXml.Office2013.Excel.TimelineCacheReferences());
         builder.AddChild(OfficeOpenXml.Office2013.Excel.WorkbookProperties.ElementType, static () => new OfficeOpenXml.Office2013.Excel.WorkbookProperties());
+        builder.AddChild(OfficeOpenXml.Office2019.Excel.CalcFeatures.CalcFeatures.ElementType, static () => new OfficeOpenXml.Office2019.Excel.CalcFeatures.CalcFeatures());
         builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2023.ExternalCodeService.ExternalCodeService.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2023.ExternalCodeService.ExternalCodeService());
         builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2025.ExternalCodeService2.ExternalCodeServiceImageAsInput.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2025.ExternalCodeService2.ExternalCodeServiceImageAsInput());
         builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2024.WorkbookCompatibilityVersion.Version.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2024.WorkbookCompatibilityVersion.Version());
@@ -21251,6 +21258,7 @@ public partial class WorkbookExtension : OpenXmlCompositeElement
             Particle.Element(OfficeOpenXml.Office.SpreadSheetML.Y2023.ExternalCodeService.ExternalCodeService.ElementType, version: FileFormatVersions.Microsoft365),
             Particle.Element(OfficeOpenXml.Office.SpreadSheetML.Y2024.WorkbookCompatibilityVersion.Version.ElementType, version: FileFormatVersions.Microsoft365),
             Particle.Element(OfficeOpenXml.Office.SpreadSheetML.Y2025.ExternalCodeService2.ExternalCodeServiceImageAsInput.ElementType, version: FileFormatVersions.Microsoft365),
+            Particle.Element(OfficeOpenXml.Office2019.Excel.CalcFeatures.CalcFeatures.ElementType, version: FileFormatVersions.Office2019),
             Particle.Any(0, 1)]);
     }
 

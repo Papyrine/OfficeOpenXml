@@ -10090,6 +10090,10 @@
         "Type": "http://schemas.microsoft.com/office/drawing/2014/chart*CT_ChartUniqueID"
       },
       {
+        "Name": "http://schemas.microsoft.com/office/drawing/2014/chartex*chart",
+        "Type": "http://schemas.microsoft.com/office/drawing/2014/chartex*CT_RelId"
+      },
+      {
         "Name": "http://schemas.microsoft.com/office/drawing/2014/main*colId",
         "Type": "http://schemas.microsoft.com/office/drawing/2014/main*CT_Identifier"
       },
@@ -10136,6 +10140,10 @@
       {
         "Name": "http://schemas.microsoft.com/office/drawing/2017/decorative*decorative",
         "Type": "http://schemas.microsoft.com/office/drawing/2017/decorative*CT_Decorative"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/drawing/2017/model3d*model3d",
+        "Type": "http://schemas.microsoft.com/office/drawing/2017/model3d*CT_Model3D"
       },
       {
         "Name": "http://schemas.microsoft.com/office/drawing/2018/hyperlinkcolor*hlinkClr",
@@ -46883,6 +46891,10 @@
         "Type": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/ac*CT_AbsolutePath"
       },
       {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2014/revision*revisionPtr",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2014/revision*CT_RevisionPtr"
+      },
+      {
         "Name": "http://schemas.openxmlformats.org/spreadsheetml/2006/main*bookViews",
         "Type": "http://schemas.openxmlformats.org/spreadsheetml/2006/main*CT_BookViews"
       },
@@ -46998,6 +47010,10 @@
       {
         "Name": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main*workbookPr",
         "Type": "http://schemas.microsoft.com/office/spreadsheetml/2010/11/main*CT_WorkbookPr"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures*calcFeatures",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures*CT_CalcFeatures"
       },
       {
         "Name": "http://schemas.microsoft.com/office/spreadsheetml/2023/externalCodeService*externalCodeService",
@@ -56042,6 +56058,54 @@
     "Element": "OfficeOpenXml.Wordprocessing.NumberingSymbolRunProperties",
     "Children": [
       {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*cntxtAlts",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_OnOff"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*glow",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Glow"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*ligatures",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Ligatures"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*numForm",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_NumForm"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*numSpacing",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_NumSpacing"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*props3d",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Props3D"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*reflection",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Reflection"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*scene3d",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Scene3D"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*shadow",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Shadow"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*stylisticSets",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_StylisticSets"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*textFill",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_FillTextEffect"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*textOutline",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_TextOutlineEffect"
+      },
+      {
         "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*b",
         "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_OnOff"
       },
@@ -59265,6 +59329,54 @@
     "Element": "OfficeOpenXml.Wordprocessing.RunPropertiesBaseStyle",
     "Children": [
       {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*cntxtAlts",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_OnOff"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*glow",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Glow"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*ligatures",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Ligatures"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*numForm",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_NumForm"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*numSpacing",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_NumSpacing"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*props3d",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Props3D"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*reflection",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Reflection"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*scene3d",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Scene3D"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*shadow",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Shadow"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*stylisticSets",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_StylisticSets"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*textFill",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_FillTextEffect"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*textOutline",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_TextOutlineEffect"
+      },
+      {
         "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*b",
         "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_OnOff"
       },
@@ -62481,6 +62593,54 @@
   {
     "Element": "OfficeOpenXml.Wordprocessing.StyleRunProperties",
     "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*cntxtAlts",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_OnOff"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*glow",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Glow"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*ligatures",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Ligatures"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*numForm",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_NumForm"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*numSpacing",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_NumSpacing"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*props3d",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Props3D"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*reflection",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Reflection"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*scene3d",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Scene3D"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*shadow",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_Shadow"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*stylisticSets",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_StylisticSets"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*textFill",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_FillTextEffect"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/word/2010/wordml*textOutline",
+        "Type": "http://schemas.microsoft.com/office/word/2010/wordml*CT_TextOutlineEffect"
+      },
       {
         "Name": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*b",
         "Type": "http://schemas.openxmlformats.org/wordprocessingml/2006/main*CT_OnOff"

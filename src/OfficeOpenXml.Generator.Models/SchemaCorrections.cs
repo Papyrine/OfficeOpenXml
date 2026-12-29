@@ -15,6 +15,8 @@ static class SchemaCorrections
     const string math = "http://schemas.openxmlformats.org/officeDocument/2006/math";
     const string diagram = "http://schemas.openxmlformats.org/drawingml/2006/diagram";
     const string model3D = "http://schemas.microsoft.com/office/drawing/2017/model3d";
+    const string drawingMain = "http://schemas.openxmlformats.org/drawingml/2006/main";
+    const string word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
 
     static readonly TypedQName protectedRange = "x:CT_ProtectedRange/x:protectedRange";
     static readonly TypedQName securityDescriptor = "xsd:string/x:securityDescriptor";
@@ -38,6 +40,19 @@ static class SchemaCorrections
             [
                 ("x:CT_Filters/x:filters", MixFiltersAndDates),
                 (protectedRange, GiveProtectedRangesTheirDescriptors),
+                ("x:CT_Workbook/x:workbook", AddRevisionToWorkbooks),
+                ("x:CT_WorkbookExtension/x:ext", AddFeaturesOfCalculation),
+            ]
+        },
+        {
+            drawingMain, [("a:CT_GraphicalObjectData/a:graphicData", AddChartsAndModelsToGraphics)]
+        },
+        {
+            word,
+            [
+                ("w:CT_RPrBaseStyleable/w:rPr", AddEffectsToRunProperties),
+                ("w:CT_RPrStyle/w:rPr", AddEffectsToRunProperties),
+                ("w:CT_RPrList/w:rPr", AddEffectsToRunProperties),
             ]
         },
         {
@@ -203,6 +218,194 @@ static class SchemaCorrections
             ],
         };
     }
+
+    /// <remarks>
+    /// The data has the type of xr:revisionPtr, but no parent for it. Excel writes it after x15ac:absPath. It doesn't get a
+    /// property, because it is only for Excel: others must ignore it (MS-XLSX 2.4.72).
+    /// </remarks>
+    static void AddRevisionToWorkbooks(SchemaType type)
+    {
+        TypedQName revision = "xr:CT_RevisionPtr/xr:revisionPtr";
+        TypedQName path = "x15ac:CT_AbsolutePath/x15ac:absPath";
+
+        if (type.Particle is not {Kind: ParticleType.Sequence} particle ||
+            particle.Items.Any(_ => revision.Equals(_.Name)) ||
+            !particle.Items.Any(_ => path.Equals(_.Name)))
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        InsertChildren(
+            type,
+            path,
+            new SchemaElement
+            {
+                Name = revision,
+            });
+        particle.Items =
+        [
+            .. particle.Items.SelectMany<Particle, Particle>(_ => path.Equals(_.Name)
+                ? [_, Optional(revision, OfficeVersion.Office2016)]
+                : [_]),
+        ];
+    }
+
+    /// <remarks>
+    /// The data has the types of the other extensions of a workbook, but not this one. MS-XLSX 2.2.4.11 lists it.
+    /// </remarks>
+    static void AddFeaturesOfCalculation(SchemaType type)
+    {
+        TypedQName features = "xcalcf:CT_CalcFeatures/xcalcf:calcFeatures";
+
+        if (type.Particle is not {Kind: ParticleType.Choice, Items: [.., {Kind: ParticleType.Any} any]} particle ||
+            particle.Items.Any(_ => features.Equals(_.Name)))
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        type.Children =
+        [
+            .. type.Children,
+            new()
+            {
+                Name = features,
+                PropertyName = "CalcFeatures",
+            },
+        ];
+        particle.Items =
+        [
+            .. particle.Items.Take(particle.Items.Count - 1),
+            new()
+            {
+                Name = features,
+                InitialVersion = OfficeVersion.Office2019,
+            },
+            any,
+        ];
+    }
+
+    /// <remarks>
+    /// Any element can be in a:graphicData, so the data has a list of those that are read as their class. The charts that
+    /// Office 2016 added and 3D models aren't in it, although it has the older charts, c:chart.
+    /// </remarks>
+    static void AddChartsAndModelsToGraphics(SchemaType type)
+    {
+        TypedQName[] missing = ["cx:CT_RelId/cx:chart", "am3d:CT_Model3D/am3d:model3d"];
+
+        if (type.AdditionalElements.Count == 0 ||
+            type.AdditionalElements.Intersect(missing).Any())
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        type.AdditionalElements = [.. type.AdditionalElements, .. missing];
+        type.Children =
+        [
+            .. type.Children,
+            .. missing.Select(_ => new SchemaElement
+            {
+                Name = _
+            }),
+        ];
+    }
+
+    /// <remarks>
+    /// Word 2010 added these to every w:rPr (MS-DOCX 2.2.1), and Word writes them in all of them. The data only has them
+    /// for the w:rPr of a run and of a paragraph, and not for those of the defaults, of a style and of the number of a list.
+    /// The names of the properties are the same as for a run.
+    /// </remarks>
+    static void AddEffectsToRunProperties(SchemaType type)
+    {
+        TypedQName last = "w:CT_OnOff/w:specVanish";
+
+        if (type.Particle is not { } particle ||
+            type.Elements.Any(_ => _.Name!.QName.Prefix == "w14") ||
+            FindGroups(particle) is not { } groups)
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        InsertChildren(type, last, [.. textEffects, .. typography]);
+        groups.Items = [.. groups.Items, Group(textEffects), Group(typography)];
+
+        // The groups of elements are in groups themselves
+        Particle? FindGroups(Particle particle) =>
+            particle.Items is [.., {Kind: ParticleType.Group, Items: [{Items: [.., {Name: { } name}]}]}] &&
+            name.Equals(last)
+                ? particle
+                : particle.Items.Select(FindGroups).FirstOrDefault(_ => _ is not null);
+
+        static Particle Group(SchemaElement[] elements) =>
+            new()
+            {
+                Kind = ParticleType.Group,
+                InitialVersion = OfficeVersion.Office2010,
+                Items =
+                [
+                    new()
+                    {
+                        Kind = ParticleType.Sequence,
+                        Items = [.. elements.Select(_ => Optional(_.Name, OfficeVersion.Office2010))],
+                    },
+                ],
+            };
+    }
+
+    /// <remarks>
+    /// The order matters: the properties have it, and so does the table of OfficeOpenXml.Word.SchemaOrder.
+    /// </remarks>
+    static void InsertChildren(SchemaType type, TypedQName previous, params SchemaElement[] children)
+    {
+        var count = type.Children.TakeWhile(_ => !previous.Equals(_.Name)).Count() + 1;
+
+        if (count > type.Children.Count)
+        {
+            throw NoLongerMatches(type.Name);
+        }
+
+        type.Children = [.. type.Children.Take(count), .. children, .. type.Children.Skip(count)];
+    }
+
+    static readonly SchemaElement[] textEffects =
+    [
+        Element("w14:CT_Glow/w14:glow", "Glow"),
+        Element("w14:CT_Shadow/w14:shadow", "Shadow14"),
+        Element("w14:CT_Reflection/w14:reflection", "Reflection"),
+        Element("w14:CT_TextOutlineEffect/w14:textOutline", "TextOutlineEffect"),
+        Element("w14:CT_FillTextEffect/w14:textFill", "FillTextEffect"),
+        Element("w14:CT_Scene3D/w14:scene3d", "Scene3D"),
+        Element("w14:CT_Props3D/w14:props3d", "Properties3D"),
+    ];
+
+    static readonly SchemaElement[] typography =
+    [
+        Element("w14:CT_Ligatures/w14:ligatures", "Ligatures"),
+        Element("w14:CT_NumForm/w14:numForm", "NumberingFormat"),
+        Element("w14:CT_NumSpacing/w14:numSpacing", "NumberSpacing"),
+        Element("w14:CT_StylisticSets/w14:stylisticSets", "StylisticSets"),
+        Element("w14:CT_OnOff/w14:cntxtAlts", "ContextualAlternatives"),
+    ];
+
+    static SchemaElement Element(TypedQName name, string property) =>
+        new()
+        {
+            Name = name,
+            PropertyName = property,
+        };
+
+    static Particle Optional(TypedQName name, OfficeVersion version) =>
+        new()
+        {
+            Name = name,
+            InitialVersion = version,
+            Occurs =
+            [
+                new()
+                {
+                    Max = 1
+                },
+            ],
+        };
 
     /// <remarks>
     /// The items of these lists have the namespace of the list in the data. In the standard, and in MS-ODRAWXML 5.29

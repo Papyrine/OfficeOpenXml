@@ -26,5 +26,5 @@ public class Particle
 
     public OfficeVersion InitialVersion { get; init; }
 
-    public IReadOnlyList<Particle> Items { get; init; } = [];
+    public IReadOnlyList<Particle> Items { get; set; } = [];
 }

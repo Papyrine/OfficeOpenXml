@@ -21524,6 +21524,18 @@ public abstract partial class LongHexNumberType : OpenXmlLeafElement
 ///   <item><see cref="Wordprocessing.CharacterScale" /> <c>&lt;w:w></c></item>
 ///   <item><see cref="Wordprocessing.Underline" /> <c>&lt;w:u></c></item>
 ///   <item><see cref="Wordprocessing.VerticalTextAlignment" /> <c>&lt;w:vertAlign></c></item>
+///   <item><see cref="Office2010.Word.FillTextEffect" /> <c>&lt;w14:textFill></c></item>
+///   <item><see cref="Office2010.Word.Glow" /> <c>&lt;w14:glow></c></item>
+///   <item><see cref="Office2010.Word.Ligatures" /> <c>&lt;w14:ligatures></c></item>
+///   <item><see cref="Office2010.Word.NumberingFormat" /> <c>&lt;w14:numForm></c></item>
+///   <item><see cref="Office2010.Word.NumberSpacing" /> <c>&lt;w14:numSpacing></c></item>
+///   <item><see cref="Office2010.Word.ContextualAlternatives" /> <c>&lt;w14:cntxtAlts></c></item>
+///   <item><see cref="Office2010.Word.Properties3D" /> <c>&lt;w14:props3d></c></item>
+///   <item><see cref="Office2010.Word.Reflection" /> <c>&lt;w14:reflection></c></item>
+///   <item><see cref="Office2010.Word.Scene3D" /> <c>&lt;w14:scene3d></c></item>
+///   <item><see cref="Office2010.Word.Shadow" /> <c>&lt;w14:shadow></c></item>
+///   <item><see cref="Office2010.Word.StylisticSets" /> <c>&lt;w14:stylisticSets></c></item>
+///   <item><see cref="Office2010.Word.TextOutlineEffect" /> <c>&lt;w14:textOutline></c></item>
 /// </list>
 /// </remarks>
 public partial class RunPropertiesBaseStyle : OpenXmlCompositeElement
@@ -21576,6 +21588,18 @@ public partial class RunPropertiesBaseStyle : OpenXmlCompositeElement
         builder.AddChild(CharacterScale.ElementType, static () => new CharacterScale());
         builder.AddChild(Underline.ElementType, static () => new Underline());
         builder.AddChild(VerticalTextAlignment.ElementType, static () => new VerticalTextAlignment());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.FillTextEffect.ElementType, static () => new OfficeOpenXml.Office2010.Word.FillTextEffect());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Glow.ElementType, static () => new OfficeOpenXml.Office2010.Word.Glow());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Ligatures.ElementType, static () => new OfficeOpenXml.Office2010.Word.Ligatures());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.NumberingFormat.ElementType, static () => new OfficeOpenXml.Office2010.Word.NumberingFormat());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.NumberSpacing.ElementType, static () => new OfficeOpenXml.Office2010.Word.NumberSpacing());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.ContextualAlternatives.ElementType, static () => new OfficeOpenXml.Office2010.Word.ContextualAlternatives());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Properties3D.ElementType, static () => new OfficeOpenXml.Office2010.Word.Properties3D());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Reflection.ElementType, static () => new OfficeOpenXml.Office2010.Word.Reflection());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Scene3D.ElementType, static () => new OfficeOpenXml.Office2010.Word.Scene3D());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Shadow.ElementType, static () => new OfficeOpenXml.Office2010.Word.Shadow());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.StylisticSets.ElementType, static () => new OfficeOpenXml.Office2010.Word.StylisticSets());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.TextOutlineEffect.ElementType, static () => new OfficeOpenXml.Office2010.Word.TextOutlineEffect());
         builder.Particle = Particle.Sequence([
             Particle.Group(0, 1, [
                 Particle.Sequence([
@@ -21618,7 +21642,23 @@ public partial class RunPropertiesBaseStyle : OpenXmlCompositeElement
                             Particle.Element(Emphasis.ElementType, 0, 1),
                             Particle.Element(Languages.ElementType, 0, 1),
                             Particle.Element(EastAsianLayout.ElementType, 0, 1),
-                            Particle.Element(SpecVanish.ElementType, 0, 1)])])])])]);
+                            Particle.Element(SpecVanish.ElementType, 0, 1)])]),
+                    Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                        Particle.Sequence([
+                            Particle.Element(OfficeOpenXml.Office2010.Word.Glow.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                            Particle.Element(OfficeOpenXml.Office2010.Word.Shadow.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                            Particle.Element(OfficeOpenXml.Office2010.Word.Reflection.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                            Particle.Element(OfficeOpenXml.Office2010.Word.TextOutlineEffect.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                            Particle.Element(OfficeOpenXml.Office2010.Word.FillTextEffect.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                            Particle.Element(OfficeOpenXml.Office2010.Word.Scene3D.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                            Particle.Element(OfficeOpenXml.Office2010.Word.Properties3D.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                    Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                        Particle.Sequence([
+                            Particle.Element(OfficeOpenXml.Office2010.Word.Ligatures.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                            Particle.Element(OfficeOpenXml.Office2010.Word.NumberingFormat.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                            Particle.Element(OfficeOpenXml.Office2010.Word.NumberSpacing.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                            Particle.Element(OfficeOpenXml.Office2010.Word.StylisticSets.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                            Particle.Element(OfficeOpenXml.Office2010.Word.ContextualAlternatives.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])])])]);
     }
 
     /// <summary>Represents w:rFonts</summary>
@@ -21722,6 +21762,42 @@ public partial class RunPropertiesBaseStyle : OpenXmlCompositeElement
 
     /// <summary>Represents w:specVanish</summary>
     public SpecVanish? SpecVanish { get => GetElement(SpecVanish.ElementType) as SpecVanish; set => SetElement(value, SpecVanish.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:glow</summary>
+    public OfficeOpenXml.Office2010.Word.Glow? Glow { get => GetElement(OfficeOpenXml.Office2010.Word.Glow.ElementType) as OfficeOpenXml.Office2010.Word.Glow; set => SetElement(value, OfficeOpenXml.Office2010.Word.Glow.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:shadow</summary>
+    public OfficeOpenXml.Office2010.Word.Shadow? Shadow14 { get => GetElement(OfficeOpenXml.Office2010.Word.Shadow.ElementType) as OfficeOpenXml.Office2010.Word.Shadow; set => SetElement(value, OfficeOpenXml.Office2010.Word.Shadow.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:reflection</summary>
+    public OfficeOpenXml.Office2010.Word.Reflection? Reflection { get => GetElement(OfficeOpenXml.Office2010.Word.Reflection.ElementType) as OfficeOpenXml.Office2010.Word.Reflection; set => SetElement(value, OfficeOpenXml.Office2010.Word.Reflection.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:textOutline</summary>
+    public OfficeOpenXml.Office2010.Word.TextOutlineEffect? TextOutlineEffect { get => GetElement(OfficeOpenXml.Office2010.Word.TextOutlineEffect.ElementType) as OfficeOpenXml.Office2010.Word.TextOutlineEffect; set => SetElement(value, OfficeOpenXml.Office2010.Word.TextOutlineEffect.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:textFill</summary>
+    public OfficeOpenXml.Office2010.Word.FillTextEffect? FillTextEffect { get => GetElement(OfficeOpenXml.Office2010.Word.FillTextEffect.ElementType) as OfficeOpenXml.Office2010.Word.FillTextEffect; set => SetElement(value, OfficeOpenXml.Office2010.Word.FillTextEffect.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:scene3d</summary>
+    public OfficeOpenXml.Office2010.Word.Scene3D? Scene3D { get => GetElement(OfficeOpenXml.Office2010.Word.Scene3D.ElementType) as OfficeOpenXml.Office2010.Word.Scene3D; set => SetElement(value, OfficeOpenXml.Office2010.Word.Scene3D.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:props3d</summary>
+    public OfficeOpenXml.Office2010.Word.Properties3D? Properties3D { get => GetElement(OfficeOpenXml.Office2010.Word.Properties3D.ElementType) as OfficeOpenXml.Office2010.Word.Properties3D; set => SetElement(value, OfficeOpenXml.Office2010.Word.Properties3D.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:ligatures</summary>
+    public OfficeOpenXml.Office2010.Word.Ligatures? Ligatures { get => GetElement(OfficeOpenXml.Office2010.Word.Ligatures.ElementType) as OfficeOpenXml.Office2010.Word.Ligatures; set => SetElement(value, OfficeOpenXml.Office2010.Word.Ligatures.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:numForm</summary>
+    public OfficeOpenXml.Office2010.Word.NumberingFormat? NumberingFormat { get => GetElement(OfficeOpenXml.Office2010.Word.NumberingFormat.ElementType) as OfficeOpenXml.Office2010.Word.NumberingFormat; set => SetElement(value, OfficeOpenXml.Office2010.Word.NumberingFormat.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:numSpacing</summary>
+    public OfficeOpenXml.Office2010.Word.NumberSpacing? NumberSpacing { get => GetElement(OfficeOpenXml.Office2010.Word.NumberSpacing.ElementType) as OfficeOpenXml.Office2010.Word.NumberSpacing; set => SetElement(value, OfficeOpenXml.Office2010.Word.NumberSpacing.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:stylisticSets</summary>
+    public OfficeOpenXml.Office2010.Word.StylisticSets? StylisticSets { get => GetElement(OfficeOpenXml.Office2010.Word.StylisticSets.ElementType) as OfficeOpenXml.Office2010.Word.StylisticSets; set => SetElement(value, OfficeOpenXml.Office2010.Word.StylisticSets.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:cntxtAlts</summary>
+    public OfficeOpenXml.Office2010.Word.ContextualAlternatives? ContextualAlternatives { get => GetElement(OfficeOpenXml.Office2010.Word.ContextualAlternatives.ElementType) as OfficeOpenXml.Office2010.Word.ContextualAlternatives; set => SetElement(value, OfficeOpenXml.Office2010.Word.ContextualAlternatives.ElementType); }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<RunPropertiesBaseStyle>(deep);
 }
@@ -22783,6 +22859,18 @@ public partial class PreviousParagraphProperties : OpenXmlCompositeElement
 ///   <item><see cref="Wordprocessing.CharacterScale" /> <c>&lt;w:w></c></item>
 ///   <item><see cref="Wordprocessing.Underline" /> <c>&lt;w:u></c></item>
 ///   <item><see cref="Wordprocessing.VerticalTextAlignment" /> <c>&lt;w:vertAlign></c></item>
+///   <item><see cref="Office2010.Word.FillTextEffect" /> <c>&lt;w14:textFill></c></item>
+///   <item><see cref="Office2010.Word.Glow" /> <c>&lt;w14:glow></c></item>
+///   <item><see cref="Office2010.Word.Ligatures" /> <c>&lt;w14:ligatures></c></item>
+///   <item><see cref="Office2010.Word.NumberingFormat" /> <c>&lt;w14:numForm></c></item>
+///   <item><see cref="Office2010.Word.NumberSpacing" /> <c>&lt;w14:numSpacing></c></item>
+///   <item><see cref="Office2010.Word.ContextualAlternatives" /> <c>&lt;w14:cntxtAlts></c></item>
+///   <item><see cref="Office2010.Word.Properties3D" /> <c>&lt;w14:props3d></c></item>
+///   <item><see cref="Office2010.Word.Reflection" /> <c>&lt;w14:reflection></c></item>
+///   <item><see cref="Office2010.Word.Scene3D" /> <c>&lt;w14:scene3d></c></item>
+///   <item><see cref="Office2010.Word.Shadow" /> <c>&lt;w14:shadow></c></item>
+///   <item><see cref="Office2010.Word.StylisticSets" /> <c>&lt;w14:stylisticSets></c></item>
+///   <item><see cref="Office2010.Word.TextOutlineEffect" /> <c>&lt;w14:textOutline></c></item>
 /// </list>
 /// </remarks>
 public partial class NumberingSymbolRunProperties : OpenXmlCompositeElement
@@ -22837,6 +22925,18 @@ public partial class NumberingSymbolRunProperties : OpenXmlCompositeElement
         builder.AddChild(CharacterScale.ElementType, static () => new CharacterScale());
         builder.AddChild(Underline.ElementType, static () => new Underline());
         builder.AddChild(VerticalTextAlignment.ElementType, static () => new VerticalTextAlignment());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.FillTextEffect.ElementType, static () => new OfficeOpenXml.Office2010.Word.FillTextEffect());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Glow.ElementType, static () => new OfficeOpenXml.Office2010.Word.Glow());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Ligatures.ElementType, static () => new OfficeOpenXml.Office2010.Word.Ligatures());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.NumberingFormat.ElementType, static () => new OfficeOpenXml.Office2010.Word.NumberingFormat());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.NumberSpacing.ElementType, static () => new OfficeOpenXml.Office2010.Word.NumberSpacing());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.ContextualAlternatives.ElementType, static () => new OfficeOpenXml.Office2010.Word.ContextualAlternatives());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Properties3D.ElementType, static () => new OfficeOpenXml.Office2010.Word.Properties3D());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Reflection.ElementType, static () => new OfficeOpenXml.Office2010.Word.Reflection());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Scene3D.ElementType, static () => new OfficeOpenXml.Office2010.Word.Scene3D());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Shadow.ElementType, static () => new OfficeOpenXml.Office2010.Word.Shadow());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.StylisticSets.ElementType, static () => new OfficeOpenXml.Office2010.Word.StylisticSets());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.TextOutlineEffect.ElementType, static () => new OfficeOpenXml.Office2010.Word.TextOutlineEffect());
         builder.Particle = Particle.Sequence([
             Particle.Group(0, 1, [
                 Particle.Sequence([
@@ -22881,7 +22981,23 @@ public partial class NumberingSymbolRunProperties : OpenXmlCompositeElement
                     Particle.Element(Emphasis.ElementType, 0, 1),
                     Particle.Element(Languages.ElementType, 0, 1),
                     Particle.Element(EastAsianLayout.ElementType, 0, 1),
-                    Particle.Element(SpecVanish.ElementType, 0, 1)])])]);
+                    Particle.Element(SpecVanish.ElementType, 0, 1)])]),
+            Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Office2010.Word.Glow.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                    Particle.Element(OfficeOpenXml.Office2010.Word.Shadow.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                    Particle.Element(OfficeOpenXml.Office2010.Word.Reflection.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                    Particle.Element(OfficeOpenXml.Office2010.Word.TextOutlineEffect.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                    Particle.Element(OfficeOpenXml.Office2010.Word.FillTextEffect.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                    Particle.Element(OfficeOpenXml.Office2010.Word.Scene3D.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                    Particle.Element(OfficeOpenXml.Office2010.Word.Properties3D.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+            Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                Particle.Sequence([
+                    Particle.Element(OfficeOpenXml.Office2010.Word.Ligatures.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                    Particle.Element(OfficeOpenXml.Office2010.Word.NumberingFormat.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                    Particle.Element(OfficeOpenXml.Office2010.Word.NumberSpacing.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                    Particle.Element(OfficeOpenXml.Office2010.Word.StylisticSets.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                    Particle.Element(OfficeOpenXml.Office2010.Word.ContextualAlternatives.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])]);
     }
 
     /// <summary>Represents w:rFonts</summary>
@@ -22991,6 +23107,42 @@ public partial class NumberingSymbolRunProperties : OpenXmlCompositeElement
 
     /// <summary>Represents w:specVanish</summary>
     public SpecVanish? SpecVanish { get => GetElement(SpecVanish.ElementType) as SpecVanish; set => SetElement(value, SpecVanish.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:glow</summary>
+    public OfficeOpenXml.Office2010.Word.Glow? Glow { get => GetElement(OfficeOpenXml.Office2010.Word.Glow.ElementType) as OfficeOpenXml.Office2010.Word.Glow; set => SetElement(value, OfficeOpenXml.Office2010.Word.Glow.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:shadow</summary>
+    public OfficeOpenXml.Office2010.Word.Shadow? Shadow14 { get => GetElement(OfficeOpenXml.Office2010.Word.Shadow.ElementType) as OfficeOpenXml.Office2010.Word.Shadow; set => SetElement(value, OfficeOpenXml.Office2010.Word.Shadow.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:reflection</summary>
+    public OfficeOpenXml.Office2010.Word.Reflection? Reflection { get => GetElement(OfficeOpenXml.Office2010.Word.Reflection.ElementType) as OfficeOpenXml.Office2010.Word.Reflection; set => SetElement(value, OfficeOpenXml.Office2010.Word.Reflection.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:textOutline</summary>
+    public OfficeOpenXml.Office2010.Word.TextOutlineEffect? TextOutlineEffect { get => GetElement(OfficeOpenXml.Office2010.Word.TextOutlineEffect.ElementType) as OfficeOpenXml.Office2010.Word.TextOutlineEffect; set => SetElement(value, OfficeOpenXml.Office2010.Word.TextOutlineEffect.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:textFill</summary>
+    public OfficeOpenXml.Office2010.Word.FillTextEffect? FillTextEffect { get => GetElement(OfficeOpenXml.Office2010.Word.FillTextEffect.ElementType) as OfficeOpenXml.Office2010.Word.FillTextEffect; set => SetElement(value, OfficeOpenXml.Office2010.Word.FillTextEffect.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:scene3d</summary>
+    public OfficeOpenXml.Office2010.Word.Scene3D? Scene3D { get => GetElement(OfficeOpenXml.Office2010.Word.Scene3D.ElementType) as OfficeOpenXml.Office2010.Word.Scene3D; set => SetElement(value, OfficeOpenXml.Office2010.Word.Scene3D.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:props3d</summary>
+    public OfficeOpenXml.Office2010.Word.Properties3D? Properties3D { get => GetElement(OfficeOpenXml.Office2010.Word.Properties3D.ElementType) as OfficeOpenXml.Office2010.Word.Properties3D; set => SetElement(value, OfficeOpenXml.Office2010.Word.Properties3D.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:ligatures</summary>
+    public OfficeOpenXml.Office2010.Word.Ligatures? Ligatures { get => GetElement(OfficeOpenXml.Office2010.Word.Ligatures.ElementType) as OfficeOpenXml.Office2010.Word.Ligatures; set => SetElement(value, OfficeOpenXml.Office2010.Word.Ligatures.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:numForm</summary>
+    public OfficeOpenXml.Office2010.Word.NumberingFormat? NumberingFormat { get => GetElement(OfficeOpenXml.Office2010.Word.NumberingFormat.ElementType) as OfficeOpenXml.Office2010.Word.NumberingFormat; set => SetElement(value, OfficeOpenXml.Office2010.Word.NumberingFormat.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:numSpacing</summary>
+    public OfficeOpenXml.Office2010.Word.NumberSpacing? NumberSpacing { get => GetElement(OfficeOpenXml.Office2010.Word.NumberSpacing.ElementType) as OfficeOpenXml.Office2010.Word.NumberSpacing; set => SetElement(value, OfficeOpenXml.Office2010.Word.NumberSpacing.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:stylisticSets</summary>
+    public OfficeOpenXml.Office2010.Word.StylisticSets? StylisticSets { get => GetElement(OfficeOpenXml.Office2010.Word.StylisticSets.ElementType) as OfficeOpenXml.Office2010.Word.StylisticSets; set => SetElement(value, OfficeOpenXml.Office2010.Word.StylisticSets.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:cntxtAlts</summary>
+    public OfficeOpenXml.Office2010.Word.ContextualAlternatives? ContextualAlternatives { get => GetElement(OfficeOpenXml.Office2010.Word.ContextualAlternatives.ElementType) as OfficeOpenXml.Office2010.Word.ContextualAlternatives; set => SetElement(value, OfficeOpenXml.Office2010.Word.ContextualAlternatives.ElementType); }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<NumberingSymbolRunProperties>(deep);
 }
@@ -23801,6 +23953,18 @@ public partial class UIPriority : OpenXmlLeafElement
 ///   <item><see cref="Wordprocessing.CharacterScale" /> <c>&lt;w:w></c></item>
 ///   <item><see cref="Wordprocessing.Underline" /> <c>&lt;w:u></c></item>
 ///   <item><see cref="Wordprocessing.VerticalTextAlignment" /> <c>&lt;w:vertAlign></c></item>
+///   <item><see cref="Office2010.Word.FillTextEffect" /> <c>&lt;w14:textFill></c></item>
+///   <item><see cref="Office2010.Word.Glow" /> <c>&lt;w14:glow></c></item>
+///   <item><see cref="Office2010.Word.Ligatures" /> <c>&lt;w14:ligatures></c></item>
+///   <item><see cref="Office2010.Word.NumberingFormat" /> <c>&lt;w14:numForm></c></item>
+///   <item><see cref="Office2010.Word.NumberSpacing" /> <c>&lt;w14:numSpacing></c></item>
+///   <item><see cref="Office2010.Word.ContextualAlternatives" /> <c>&lt;w14:cntxtAlts></c></item>
+///   <item><see cref="Office2010.Word.Properties3D" /> <c>&lt;w14:props3d></c></item>
+///   <item><see cref="Office2010.Word.Reflection" /> <c>&lt;w14:reflection></c></item>
+///   <item><see cref="Office2010.Word.Scene3D" /> <c>&lt;w14:scene3d></c></item>
+///   <item><see cref="Office2010.Word.Shadow" /> <c>&lt;w14:shadow></c></item>
+///   <item><see cref="Office2010.Word.StylisticSets" /> <c>&lt;w14:stylisticSets></c></item>
+///   <item><see cref="Office2010.Word.TextOutlineEffect" /> <c>&lt;w14:textOutline></c></item>
 /// </list>
 /// </remarks>
 public partial class StyleRunProperties : OpenXmlCompositeElement
@@ -23854,6 +24018,18 @@ public partial class StyleRunProperties : OpenXmlCompositeElement
         builder.AddChild(CharacterScale.ElementType, static () => new CharacterScale());
         builder.AddChild(Underline.ElementType, static () => new Underline());
         builder.AddChild(VerticalTextAlignment.ElementType, static () => new VerticalTextAlignment());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.FillTextEffect.ElementType, static () => new OfficeOpenXml.Office2010.Word.FillTextEffect());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Glow.ElementType, static () => new OfficeOpenXml.Office2010.Word.Glow());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Ligatures.ElementType, static () => new OfficeOpenXml.Office2010.Word.Ligatures());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.NumberingFormat.ElementType, static () => new OfficeOpenXml.Office2010.Word.NumberingFormat());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.NumberSpacing.ElementType, static () => new OfficeOpenXml.Office2010.Word.NumberSpacing());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.ContextualAlternatives.ElementType, static () => new OfficeOpenXml.Office2010.Word.ContextualAlternatives());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Properties3D.ElementType, static () => new OfficeOpenXml.Office2010.Word.Properties3D());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Reflection.ElementType, static () => new OfficeOpenXml.Office2010.Word.Reflection());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Scene3D.ElementType, static () => new OfficeOpenXml.Office2010.Word.Scene3D());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.Shadow.ElementType, static () => new OfficeOpenXml.Office2010.Word.Shadow());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.StylisticSets.ElementType, static () => new OfficeOpenXml.Office2010.Word.StylisticSets());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.TextOutlineEffect.ElementType, static () => new OfficeOpenXml.Office2010.Word.TextOutlineEffect());
         builder.Particle = Particle.Sequence([
             Particle.Group(0, 1, [
                 Particle.Sequence([
@@ -23898,7 +24074,23 @@ public partial class StyleRunProperties : OpenXmlCompositeElement
                                     Particle.Element(Emphasis.ElementType, 0, 1),
                                     Particle.Element(Languages.ElementType, 0, 1),
                                     Particle.Element(EastAsianLayout.ElementType, 0, 1),
-                                    Particle.Element(SpecVanish.ElementType, 0, 1)])])])]),
+                                    Particle.Element(SpecVanish.ElementType, 0, 1)])]),
+                            Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                                Particle.Sequence([
+                                    Particle.Element(OfficeOpenXml.Office2010.Word.Glow.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                    Particle.Element(OfficeOpenXml.Office2010.Word.Shadow.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                    Particle.Element(OfficeOpenXml.Office2010.Word.Reflection.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                    Particle.Element(OfficeOpenXml.Office2010.Word.TextOutlineEffect.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                    Particle.Element(OfficeOpenXml.Office2010.Word.FillTextEffect.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                    Particle.Element(OfficeOpenXml.Office2010.Word.Scene3D.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                    Particle.Element(OfficeOpenXml.Office2010.Word.Properties3D.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                            Particle.Group(1, 1, version: FileFormatVersions.Office2010, [
+                                Particle.Sequence([
+                                    Particle.Element(OfficeOpenXml.Office2010.Word.Ligatures.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                    Particle.Element(OfficeOpenXml.Office2010.Word.NumberingFormat.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                    Particle.Element(OfficeOpenXml.Office2010.Word.NumberSpacing.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                    Particle.Element(OfficeOpenXml.Office2010.Word.StylisticSets.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                    Particle.Element(OfficeOpenXml.Office2010.Word.ContextualAlternatives.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])])]),
                     Particle.Group(0, 1, [
                         Particle.Sequence([
                             Particle.Element(RunPropertiesChange.ElementType, 0, 1)])])])])]);
@@ -24005,6 +24197,42 @@ public partial class StyleRunProperties : OpenXmlCompositeElement
 
     /// <summary>Represents w:specVanish</summary>
     public SpecVanish? SpecVanish { get => GetElement(SpecVanish.ElementType) as SpecVanish; set => SetElement(value, SpecVanish.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:glow</summary>
+    public OfficeOpenXml.Office2010.Word.Glow? Glow { get => GetElement(OfficeOpenXml.Office2010.Word.Glow.ElementType) as OfficeOpenXml.Office2010.Word.Glow; set => SetElement(value, OfficeOpenXml.Office2010.Word.Glow.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:shadow</summary>
+    public OfficeOpenXml.Office2010.Word.Shadow? Shadow14 { get => GetElement(OfficeOpenXml.Office2010.Word.Shadow.ElementType) as OfficeOpenXml.Office2010.Word.Shadow; set => SetElement(value, OfficeOpenXml.Office2010.Word.Shadow.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:reflection</summary>
+    public OfficeOpenXml.Office2010.Word.Reflection? Reflection { get => GetElement(OfficeOpenXml.Office2010.Word.Reflection.ElementType) as OfficeOpenXml.Office2010.Word.Reflection; set => SetElement(value, OfficeOpenXml.Office2010.Word.Reflection.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:textOutline</summary>
+    public OfficeOpenXml.Office2010.Word.TextOutlineEffect? TextOutlineEffect { get => GetElement(OfficeOpenXml.Office2010.Word.TextOutlineEffect.ElementType) as OfficeOpenXml.Office2010.Word.TextOutlineEffect; set => SetElement(value, OfficeOpenXml.Office2010.Word.TextOutlineEffect.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:textFill</summary>
+    public OfficeOpenXml.Office2010.Word.FillTextEffect? FillTextEffect { get => GetElement(OfficeOpenXml.Office2010.Word.FillTextEffect.ElementType) as OfficeOpenXml.Office2010.Word.FillTextEffect; set => SetElement(value, OfficeOpenXml.Office2010.Word.FillTextEffect.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:scene3d</summary>
+    public OfficeOpenXml.Office2010.Word.Scene3D? Scene3D { get => GetElement(OfficeOpenXml.Office2010.Word.Scene3D.ElementType) as OfficeOpenXml.Office2010.Word.Scene3D; set => SetElement(value, OfficeOpenXml.Office2010.Word.Scene3D.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:props3d</summary>
+    public OfficeOpenXml.Office2010.Word.Properties3D? Properties3D { get => GetElement(OfficeOpenXml.Office2010.Word.Properties3D.ElementType) as OfficeOpenXml.Office2010.Word.Properties3D; set => SetElement(value, OfficeOpenXml.Office2010.Word.Properties3D.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:ligatures</summary>
+    public OfficeOpenXml.Office2010.Word.Ligatures? Ligatures { get => GetElement(OfficeOpenXml.Office2010.Word.Ligatures.ElementType) as OfficeOpenXml.Office2010.Word.Ligatures; set => SetElement(value, OfficeOpenXml.Office2010.Word.Ligatures.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:numForm</summary>
+    public OfficeOpenXml.Office2010.Word.NumberingFormat? NumberingFormat { get => GetElement(OfficeOpenXml.Office2010.Word.NumberingFormat.ElementType) as OfficeOpenXml.Office2010.Word.NumberingFormat; set => SetElement(value, OfficeOpenXml.Office2010.Word.NumberingFormat.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:numSpacing</summary>
+    public OfficeOpenXml.Office2010.Word.NumberSpacing? NumberSpacing { get => GetElement(OfficeOpenXml.Office2010.Word.NumberSpacing.ElementType) as OfficeOpenXml.Office2010.Word.NumberSpacing; set => SetElement(value, OfficeOpenXml.Office2010.Word.NumberSpacing.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:stylisticSets</summary>
+    public OfficeOpenXml.Office2010.Word.StylisticSets? StylisticSets { get => GetElement(OfficeOpenXml.Office2010.Word.StylisticSets.ElementType) as OfficeOpenXml.Office2010.Word.StylisticSets; set => SetElement(value, OfficeOpenXml.Office2010.Word.StylisticSets.ElementType); }
+
+    /// <summary>Only available in Office 2010 and later. Represents w14:cntxtAlts</summary>
+    public OfficeOpenXml.Office2010.Word.ContextualAlternatives? ContextualAlternatives { get => GetElement(OfficeOpenXml.Office2010.Word.ContextualAlternatives.ElementType) as OfficeOpenXml.Office2010.Word.ContextualAlternatives; set => SetElement(value, OfficeOpenXml.Office2010.Word.ContextualAlternatives.ElementType); }
 
     /// <summary>Represents w:rPrChange</summary>
     public RunPropertiesChange? RunPropertiesChange { get => GetElement(RunPropertiesChange.ElementType) as RunPropertiesChange; set => SetElement(value, RunPropertiesChange.ElementType); }

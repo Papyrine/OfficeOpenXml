@@ -18,6 +18,7 @@
     <PackageReference Include="TUnit" />
     <PackageReference Include="Verify.TUnit" />
     <ProjectReference Include="..\OfficeOpenXml\OfficeOpenXml.csproj" />
+    <ProjectReference Include="..\OfficeOpenXml.Generator.Models\OfficeOpenXml.Generator.Models.csproj" />
     <ProjectReference Include="..\OfficeOpenXml.Tests.Assets\OfficeOpenXml.Tests.Assets.csproj" />
   </ItemGroup>
 

@@ -1,4 +1,4 @@
-﻿907 documents, of which 903 open
+﻿908 documents, of which 904 open
 
 # Documents and parts that throw: 7
 
@@ -82,7 +82,7 @@ OfficeOpenXml.Wordprocessing.TableIndentation.Width (Int32Value)
   1 in 1 document:
     TestFiles.Strict01.docx
 
-# Elements without a class: 38
+# Elements without a class: 33
 
 <:worksheetEx14> of http://schemas.openxmlformats.org/spreadsheetml/2006/main in <x:ext> OfficeOpenXml.Spreadsheet.WorksheetExtension
   3 in 1 document:
@@ -99,19 +99,6 @@ OfficeOpenXml.Wordprocessing.TableIndentation.Width (Int32Value)
 <a:tblStyle> of http://schemas.openxmlformats.org/drawingml/2006/main in <mc:Fallback> OfficeOpenXml.AlternateContentFallback
   1 in 1 document:
     TestFiles.mcppt.pptx
-
-<am3d:model3d> of http://schemas.microsoft.com/office/drawing/2017/model3d in <a:graphicData> OfficeOpenXml.Drawing.GraphicData
-  2 in 2 documents:
-    TestFiles.3dtestdash.pptx
-    TestFiles.3dtestdot.pptx
-
-<cx:chart> of http://schemas.microsoft.com/office/drawing/2014/chartex in <a:graphicData> OfficeOpenXml.Drawing.GraphicData
-  11 in 11 documents:
-    TestFiles.Of16-01.docx
-    TestFiles.Of16-01.pptx
-    TestFiles.Of16-02.docx
-    TestFiles.Of16-02.pptx
-    and 7 more
 
 <cx:chartDataIntentionallyChanged> of http://schemas.microsoft.com/office/drawing/2014/chartex in <cx:chartSpace> OfficeOpenXml.Office2016.Drawing.ChartDrawing.ChartSpace
   1 in 1 document:
@@ -181,10 +168,6 @@ OfficeOpenXml.Wordprocessing.TableIndentation.Width (Int32Value)
     TestDataStorage.v2FxTestFiles.wordprocessing.protected.partial protected.docx
     TestDataStorage.v2FxTestFiles.wordprocessing.protected.write protected.docx
 
-<w14:ligatures> of http://schemas.microsoft.com/office/word/2010/wordml in <w:rPr> OfficeOpenXml.Wordprocessing.RunPropertiesBaseStyle
-  1 in 1 document:
-    TestFiles.HelloWorld.docx
-
 <w14:no> of http://schemas.microsoft.com/office/word/2008/9/16/wordprocessingDrawing in <x:si> OfficeOpenXml.Spreadsheet.SharedStringItem
   1 in 1 document:
     TestFiles.MCExecl.xlsx
@@ -252,20 +235,6 @@ OfficeOpenXml.Wordprocessing.TableIndentation.Width (Int32Value)
 <x15:workbookPr15> of http://schemas.microsoft.com/office/spreadsheetml/2010/11/main in <x:ext> OfficeOpenXml.Spreadsheet.WorkbookExtension
   1 in 1 document:
     Generated.Pivot.xlsx
-
-<xcalcf:calcFeatures> of http://schemas.microsoft.com/office/spreadsheetml/2018/calcfeatures in <x:ext> OfficeOpenXml.Spreadsheet.WorkbookExtension
-  3 in 3 documents:
-    TestFiles.SmartArtExtensions.xlsx
-    TestFiles.StrictProtectedRange.xlsx
-    TestFiles.missingcalcchainpart.xlsx
-
-<xr:revisionPtr> of http://schemas.microsoft.com/office/spreadsheetml/2014/revision in <x:workbook> OfficeOpenXml.Spreadsheet.Workbook
-  5 in 5 documents:
-    TestFiles.MixedFilters.xlsx
-    TestFiles.SmartArtExtensions.xlsx
-    TestFiles.StrictProtectedRange.xlsx
-    TestFiles.malformed_uri_long.xlsx
-    and 1 more
 
 <xsd:schema> of http://www.w3.org/2001/XMLSchema in <x:Schema> OfficeOpenXml.Spreadsheet.Schema
   2 in 1 document:

@@ -59,6 +59,11 @@ These are all still in upstream:
 - Equations in PowerPoint couldn't be read. The schema files have no children for their element, `a14:m`, so `ChildElements` was empty and `InnerText` left the equation out. `CloneNode` lost it, also when a whole slide was cloned. Validating for Office 2010 reported `Sch_InvalidChildinLeafElement` for each one. Opening and saving a document kept them. `TextMath` now has one child: `m:oMath` or `m:oMathPara` in a paragraph, or `m:mathPr` in the properties of a presentation. PowerPoint writes all three, and [Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/853b19c7-68a9-4f9a-a2ae-5e6cb0d02e62) allows them. For the format of the text, in `m:r` and `m:ctrlPr`, the schema files only have the `w:rPr` that Word writes. The `a:rPr` that PowerPoint writes is now allowed there as well. Upstream's pull request [#1941](https://github.com/dotnet/Open-XML-SDK/pull/1941), which isn't merged there, only adds `m:oMath`. The types are corrected in the generator, in `SchemaCorrections`. Commit: [`5fee8591`](https://github.com/Papyrine/OfficeOpenXml/commit/5fee85915fd1a58f4ef5ec5cfedcf2d7fb130077).
 - Who can edit a protected range in Excel was missing for strict workbooks. Excel writes this security descriptor as an element of `x:protectedRange` there, and as an attribute in any other workbook. The schema files only have the attribute. So `SecurityDescriptor` was null, `CloneNode` lost the element, also when a whole worksheet was cloned, and validating reported `Sch_InvalidChildinLeafElement`. Opening and saving a workbook kept it. `ProtectedRange` can now have elements of the new class `SecurityDescriptor`. Its property with that name is still the attribute, so look at both to find out who can edit a range. Excel 16.0 also reads the element in a workbook that isn't strict. If there are several, it uses the first ([Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-oi29500/91bb957f-bae6-45d7-a45f-8dcbf898ad70)). The type is corrected in the generator, in `SchemaCorrections`. Commit: [`dde5362f`](https://github.com/Papyrine/OfficeOpenXml/commit/dde5362fdcf7008ae61fbd63a8a0bade715baa91).
 - Validating a document with SmartArt could report `Sch_InvalidElementContentExpectingComplex` for the extensions of its layout, `dgm:extLst`. Their element is `a:ext` in the standard and in what Office writes, but `dgm:ext` in the schema files. 23 of the 176 layouts in Excel 16.0 have one. What was in it was read as `OpenXmlUnknownElement`, and `DiagramDefinitionExtension` was written as `dgm:ext`. The extension of a 3D model, `Model3DExtension`, had the same mistake with `am3d:ext`. It is also `a:ext` now, which was only checked with [Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/6c414e62-4825-4100-9ca1-88fefc5fb699) and not with a document. Both classes are in the same namespace as before. The types are corrected in the generator, in `SchemaCorrections`. Commit: [`dde5362f`](https://github.com/Papyrine/OfficeOpenXml/commit/dde5362fdcf7008ae61fbd63a8a0bade715baa91).
+- Some elements that Office writes were read as `OpenXmlUnknownElement`, although there is a class for them, because the schema files don't list them for their parent. They were kept, also when they were cloned. Adding a `RevisionPtr` or one of the effects in the last item with its class was reported as `Sch_InvalidElementContentExpectingComplex`. The types are corrected in the generator, in `SchemaCorrections`. The parents now have:
+  - In `GraphicData`, the kinds of chart that Office 2016 added (`cx:chart`, the class `RelId`) and 3D models (`am3d:model3d`, the class `Model3D`).
+  - In `Workbook`, `xr:revisionPtr`, the class `RevisionPtr`. Only Excel should use it ([Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-xlsx/5082e3cf-b020-4599-b656-3b4207f0470d)), so `Workbook` has no property for it.
+  - In `WorkbookExtension`, `xcalcf:calcFeatures`, the class `CalcFeatures` ([Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-xlsx/e29966e2-5baa-4fcf-84c9-082025e1be13)).
+  - In the run properties of the document defaults, of a style and of the number of a list, the text effects and typography that Word 2010 added, such as `w14:glow` and `w14:ligatures`. Every `w:rPr` can have these twelve elements ([Microsoft's documentation](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-docx/cdfcbd94-746b-42c4-8a0a-85efd7d24985)), but the schema files only have them for a run and a paragraph. Word 16.0 writes `w14:ligatures` in the defaults of a new document.
 
 Because of these, a document can get validation errors here that upstream doesn't report, and the other way around.
 
@@ -188,14 +193,19 @@ The overloads of `Color.TryParse`, `Color.TryParseArgb` and `XmlChars.Strip` tha
 
 `SecurityDescriptor` in `OfficeOpenXml.Spreadsheet` is the element of a protected range in Excel. So `ProtectedRange` is an `OpenXmlCompositeElement` too, where upstream's is an `OpenXmlLeafElement`. `OfficeOpenXml.Linq.X` has its name, `securityDescriptor`.
 
+`RunPropertiesBaseStyle`, `StyleRunProperties` and `NumberingSymbolRunProperties` have the same twelve properties for the effects and typography of Word 2010 as `RunProperties`: `Glow`, `Shadow14`, `Reflection`, `TextOutlineEffect`, `FillTextEffect`, `Scene3D`, `Properties3D`, `Ligatures`, `NumberingFormat`, `NumberSpacing`, `StylisticSets` and `ContextualAlternatives`.
+
+`OfficeOpenXml.Linq` has the names of the elements and attributes of 3D models, in `AM3D`, `A3DANIM` and `AANIM`, and those of `xr:revisionPtr` and `xcalcf:calcFeatures`, in `XR` and `XCALCF`. Attributes are in `NoNamespace`.
+
 The package also has an MSBuild file, `OfficeOpenXml.props`. It does nothing unless a project sets `OfficeOpenXmlAliases`, which adds [aliases for the types in `OfficeOpenXml.Word`](Word.md#name-collisions).
 
 ## Removed APIs
 
-Two, on the frameworks that are still supported:
+Three, on the frameworks that are still supported:
 
 - The constructor of `ValidationErrorInfo` is now internal. Its properties can only be set by the library, so an instance made elsewhere was always empty, and its `Id` was null although its type says it can't be.
 - `OfficeOpenXml.Linq.DGM` doesn't have `ext`, because SmartArt doesn't have that element. Use `A.ext`.
+- `OfficeOpenXml.Linq.NoNamespace.documentID`, an attribute of ink, is now `documentID_`. `xr:revisionPtr` has a `documentId`, and of two names that only differ in case, one gets a `_`. `NoNamespace.ID_` is another.
 
 Apart from that, the namespaces and the added APIs, the net10.0 assembly has the same public API as upstream's four net10.0 assemblies together. The net11.0 assembly is built from the same code as the net10.0 one. The net472 assembly has the same as upstream's four net46 assemblies, which are the ones net472 apps get from upstream.
 
@@ -226,20 +236,20 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **6,946** | **7,000** |
+| **This fork: OfficeOpenXml** | **6,957** | **7,010** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 7,722 KB on net472 and 7,776 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 7,733 KB on net472 and 7,788 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,694 KB on net472 and 7,615 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,706 KB on net472 and 7,626 KB on net10.0.
 
 The code that sets up the attributes of the elements is also smaller. It gives the name of each property, where upstream's gives an expression such as `_ => _.Id`, which is compiled to code that creates several objects. There are 8,510 of them.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 1,403 KB on net472 and 1,241 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 1,392 KB on net472 and 1,231 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ### Documentation files
 
@@ -247,7 +257,7 @@ Each assembly comes with an XML file of its documentation comments, which editor
 
 | Documentation file | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml.xml** | **5,723** | **5,769** |
+| **This fork: OfficeOpenXml.xml** | **5,736** | **5,782** |
 | Upstream: all four | 20,013 | 19,990 |
 | DocumentFormat.OpenXml.xml | 13,977 | 13,977 |
 | DocumentFormat.OpenXml.Framework.xml | 536 | 534 |

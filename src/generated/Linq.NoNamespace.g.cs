@@ -85,7 +85,9 @@ public static partial class NoNamespace
     public static readonly XName and = "and";
     public static readonly XName ang = "ang";
     public static readonly XName angle = "angle";
+    public static readonly XName angularRad = "angularRad";
     public static readonly XName animBg = "animBg";
+    public static readonly XName animId = "animId";
     public static readonly XName annotation = "annotation";
     public static readonly XName Append = "Append";
     public static readonly XName apply = "apply";
@@ -120,6 +122,7 @@ public static partial class NoNamespace
     public static readonly XName attribution = "attribution";
     public static readonly XName author = "author";
     public static readonly XName authorId = "authorId";
+    public static readonly XName auto = "auto";
     public static readonly XName autoApply = "autoApply";
     public static readonly XName autoCompressPictures = "autoCompressPictures";
     public static readonly XName autoDelete = "autoDelete";
@@ -146,8 +149,11 @@ public static partial class NoNamespace
     public static readonly XName autoUpdate = "autoUpdate";
     public static readonly XName autoUpdateAnimBg = "autoUpdateAnimBg";
     public static readonly XName avgSubtotal = "avgSubtotal";
+    public static readonly XName ax = "ax";
     public static readonly XName axis = "axis";
     public static readonly XName axisPosition = "axisPosition";
+    public static readonly XName ay = "ay";
+    public static readonly XName az = "az";
     public static readonly XName b = "b";
     public static readonly XName backdepth = "backdepth";
     public static readonly XName background = "background";
@@ -499,7 +505,8 @@ public static partial class NoNamespace
     public static readonly XName divId = "divId";
     public static readonly XName dn = "dn";
     public static readonly XName dockstate = "dockstate";
-    public static readonly XName documentID = "documentID";
+    public static readonly XName documentID_ = "documentID";
+    public static readonly XName documentId = "documentId";
     public static readonly XName done = "done";
     public static readonly XName @double = "double";
     public static readonly XName dpi = "dpi";
@@ -1399,6 +1406,7 @@ public static partial class NoNamespace
     public static readonly XName restart = "restart";
     public static readonly XName rev = "rev";
     public static readonly XName reverse = "reverse";
+    public static readonly XName revIDLastSave = "revIDLastSave";
     public static readonly XName revisionId = "revisionId";
     public static readonly XName revisionsAlgorithmName = "revisionsAlgorithmName";
     public static readonly XName revisionsHashValue = "revisionsHashValue";
@@ -1418,6 +1426,7 @@ public static partial class NoNamespace
     public static readonly XName right = "right";
     public static readonly XName rightToLeft = "rightToLeft";
     public static readonly XName rIns = "rIns";
+    public static readonly XName rName = "rName";
     public static readonly XName RootElement = "RootElement";
     public static readonly XName rot = "rot";
     public static readonly XName rotate = "rotate";
@@ -1442,6 +1451,7 @@ public static partial class NoNamespace
     public static readonly XName rtl = "rtl";
     public static readonly XName rtlCol = "rtlCol";
     public static readonly XName rupBuild = "rupBuild";
+    public static readonly XName rVer = "rVer";
     public static readonly XName s = "s";
     public static readonly XName saltData = "saltData";
     public static readonly XName saltValue = "saltValue";
@@ -1661,6 +1671,7 @@ public static partial class NoNamespace
     public static readonly XName splitAll = "splitAll";
     public static readonly XName splitFirst = "splitFirst";
     public static readonly XName spokes = "spokes";
+    public static readonly XName spotAng = "spotAng";
     public static readonly XName sqlType = "sqlType";
     public static readonly XName sqref = "sqref";
     public static readonly XName src = "src";
@@ -1881,6 +1892,7 @@ public static partial class NoNamespace
     public static readonly XName viewedRegionType = "viewedRegionType";
     public static readonly XName viewpoint = "viewpoint";
     public static readonly XName viewpointorigin = "viewpointorigin";
+    public static readonly XName viewportSz = "viewportSz";
     public static readonly XName visibility = "visibility";
     public static readonly XName visible = "visible";
     public static readonly XName visualTotals = "visualTotals";

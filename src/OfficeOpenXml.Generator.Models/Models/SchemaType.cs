@@ -33,7 +33,7 @@ public class SchemaType
 
     public IReadOnlyList<SchemaElement> Children { get; set; } = [];
 
-    public IReadOnlyList<TypedQName> AdditionalElements { get; init; } = [];
+    public IReadOnlyList<TypedQName> AdditionalElements { get; set; } = [];
 
     public IReadOnlyList<TypedQName> KnownChildren => field ??=
     [

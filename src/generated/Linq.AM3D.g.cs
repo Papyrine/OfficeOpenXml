@@ -13,5 +13,35 @@ public static partial class AM3D
 {
     public static readonly XNamespace am3d = "http://schemas.microsoft.com/office/drawing/2017/model3d";
 
+    public static readonly XName ambientLight = am3d + "ambientLight";
+    public static readonly XName attrSrcUrl = am3d + "attrSrcUrl";
+    public static readonly XName blip = am3d + "blip";
+    public static readonly XName camera = am3d + "camera";
     public static readonly XName clr = am3d + "clr";
+    public static readonly XName dirLight = am3d + "dirLight";
+    public static readonly XName extLst = am3d + "extLst";
+    public static readonly XName illuminance = am3d + "illuminance";
+    public static readonly XName intensity = am3d + "intensity";
+    public static readonly XName lookAt = am3d + "lookAt";
+    public static readonly XName meterPerModelUnit = am3d + "meterPerModelUnit";
+    public static readonly XName model3d = am3d + "model3d";
+    public static readonly XName objViewport = am3d + "objViewport";
+    public static readonly XName orthographic = am3d + "orthographic";
+    public static readonly XName perspective = am3d + "perspective";
+    public static readonly XName pos = am3d + "pos";
+    public static readonly XName postTrans = am3d + "postTrans";
+    public static readonly XName preTrans = am3d + "preTrans";
+    public static readonly XName ptLight = am3d + "ptLight";
+    public static readonly XName raster = am3d + "raster";
+    public static readonly XName rot = am3d + "rot";
+    public static readonly XName scale = am3d + "scale";
+    public static readonly XName spotLight = am3d + "spotLight";
+    public static readonly XName spPr = am3d + "spPr";
+    public static readonly XName sx = am3d + "sx";
+    public static readonly XName sy = am3d + "sy";
+    public static readonly XName sz = am3d + "sz";
+    public static readonly XName trans = am3d + "trans";
+    public static readonly XName unkLight = am3d + "unkLight";
+    public static readonly XName up = am3d + "up";
+    public static readonly XName winViewport = am3d + "winViewport";
 }

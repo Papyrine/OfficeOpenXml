@@ -95,6 +95,11 @@ public partial class TestAssets
 
         public const string Revision___NameCommentChange = "TestFiles.Revision_NameCommentChange.xlsx";
 
+        /// <summary>
+        /// Saved by Word 16.0 build 20625. A style and the number of a list have effects such as a glow, and ligatures.
+        /// </summary>
+        public const string RunEffects = "TestFiles.RunEffects.docx";
+
         public const string SimpleSdt = "TestFiles.simpleSdt.docx";
 
         /// <summary>

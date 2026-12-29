@@ -7938,6 +7938,7 @@ public partial class GraphicFrameLocks : OpenXmlCompositeElement
 ///   <item><see cref="Office2019.Drawing.HyperLinkColor.HyperlinkColor" /> <c>&lt;ahyp:hlinkClr></c></item>
 ///   <item><see cref="Office.Drawing.Y2022.ImageFormula.ImageFormula" /> <c>&lt;aif:imageFormula></c></item>
 ///   <item><see cref="Office2021.Drawing.Livefeed.LiveFeedProperties" /> <c>&lt;alf:liveFeedProps></c></item>
+///   <item><see cref="Office2019.Drawing.Model3D.Model3D" /> <c>&lt;am3d:model3d></c></item>
 ///   <item><see cref="Office.Drawing.Y2021.OEmbed.OEmbedShared" /> <c>&lt;aoe:oembedShared></c></item>
 ///   <item><see cref="Office2021.Drawing.SketchyShapes.LineSketchStyleProperties" /> <c>&lt;ask:lineSketchStyleProps></c></item>
 ///   <item><see cref="Office.Drawing.Y2021.ScriptLink.ScriptLink" /> <c>&lt;asl:scriptLink></c></item>
@@ -7988,6 +7989,7 @@ public partial class GraphicFrameLocks : OpenXmlCompositeElement
 ///   <item><see cref="Drawing.LegacyCompatibility.LegacyDrawing" /> <c>&lt;comp:legacyDrawing></c></item>
 ///   <item><see cref="Office2013.Drawing.ChartStyle.ChartStyle" /> <c>&lt;cs:chartStyle></c></item>
 ///   <item><see cref="Office2013.Drawing.ChartStyle.ColorStyle" /> <c>&lt;cs:colorStyle></c></item>
+///   <item><see cref="Office2016.Drawing.ChartDrawing.RelId" /> <c>&lt;cx:chart></c></item>
 ///   <item><see cref="Drawing.Diagrams.ColorsDefinition" /> <c>&lt;dgm:colorsDef></c></item>
 ///   <item><see cref="Drawing.Diagrams.ColorsDefinitionHeader" /> <c>&lt;dgm:colorsDefHdr></c></item>
 ///   <item><see cref="Drawing.Diagrams.ColorsDefinitionHeaderList" /> <c>&lt;dgm:colorsDefHdrLst></c></item>
@@ -8308,6 +8310,7 @@ public partial class GraphicData : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2019.Drawing.HyperLinkColor.HyperlinkColor.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.HyperLinkColor.HyperlinkColor());
         builder.AddChild(OfficeOpenXml.Office.Drawing.Y2022.ImageFormula.ImageFormula.ElementType, static () => new OfficeOpenXml.Office.Drawing.Y2022.ImageFormula.ImageFormula());
         builder.AddChild(OfficeOpenXml.Office2021.Drawing.Livefeed.LiveFeedProperties.ElementType, static () => new OfficeOpenXml.Office2021.Drawing.Livefeed.LiveFeedProperties());
+        builder.AddChild(OfficeOpenXml.Office2019.Drawing.Model3D.Model3D.ElementType, static () => new OfficeOpenXml.Office2019.Drawing.Model3D.Model3D());
         builder.AddChild(OfficeOpenXml.Office.Drawing.Y2021.OEmbed.OEmbedShared.ElementType, static () => new OfficeOpenXml.Office.Drawing.Y2021.OEmbed.OEmbedShared());
         builder.AddChild(OfficeOpenXml.Office2021.Drawing.SketchyShapes.LineSketchStyleProperties.ElementType, static () => new OfficeOpenXml.Office2021.Drawing.SketchyShapes.LineSketchStyleProperties());
         builder.AddChild(OfficeOpenXml.Office.Drawing.Y2021.ScriptLink.ScriptLink.ElementType, static () => new OfficeOpenXml.Office.Drawing.Y2021.ScriptLink.ScriptLink());
@@ -8358,6 +8361,7 @@ public partial class GraphicData : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Drawing.LegacyCompatibility.LegacyDrawing.ElementType, static () => new OfficeOpenXml.Drawing.LegacyCompatibility.LegacyDrawing());
         builder.AddChild(OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartStyle.ElementType, static () => new OfficeOpenXml.Office2013.Drawing.ChartStyle.ChartStyle());
         builder.AddChild(OfficeOpenXml.Office2013.Drawing.ChartStyle.ColorStyle.ElementType, static () => new OfficeOpenXml.Office2013.Drawing.ChartStyle.ColorStyle());
+        builder.AddChild(OfficeOpenXml.Office2016.Drawing.ChartDrawing.RelId.ElementType, static () => new OfficeOpenXml.Office2016.Drawing.ChartDrawing.RelId());
         builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ColorsDefinition.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ColorsDefinition());
         builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ColorsDefinitionHeader.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ColorsDefinitionHeader());
         builder.AddChild(OfficeOpenXml.Drawing.Diagrams.ColorsDefinitionHeaderList.ElementType, static () => new OfficeOpenXml.Drawing.Diagrams.ColorsDefinitionHeaderList());

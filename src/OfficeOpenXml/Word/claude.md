@@ -33,7 +33,7 @@ Some elements have no typed property to assign, so `SchemaOrder.Place` looks up 
 - An element whose schema type is a choice has no typed children. `sectPr` is one, because header and footer references repeat.
 - The generator stops adding typed properties partway through a long sequence. `w:settings` has 103 children and typed properties for the first 21.
 
-`SchemaOrder.Table.cs` is written by `SchemaOrderTests.ShippedTableIsUpToDate`, from the schemas in `data/`. `TheTableAgreesWithTheTypedProperties` compares it with where the typed properties put each child.
+`SchemaOrder.Table.cs` is written by `SchemaOrderTests.ShippedTableIsUpToDate`, from the schemas in `data/`. It reads them with the generator's code, so that `SchemaCorrections` applies to the table too. `TheTableAgreesWithTheTypedProperties` compares it with where the typed properties put each child.
 
 - Containers that inherit children from another element are left out, because their bases aren't all in the schema data. `Place` appends to a container that isn't in the table.
 - `Place` positions the child it is given. It doesn't sort the ones that are already there.

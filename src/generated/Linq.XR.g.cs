@@ -15,4 +15,5 @@ public static partial class XR
 
     public static readonly XName dxf = xr + "dxf";
     public static readonly XName @is = xr + "is";
+    public static readonly XName revisionPtr = xr + "revisionPtr";
 }
