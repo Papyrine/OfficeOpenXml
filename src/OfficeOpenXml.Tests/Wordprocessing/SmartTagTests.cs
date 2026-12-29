@@ -1,4 +1,3 @@
-using OfficeOpenXml.Word;
 using OfficeOpenXml.Wordprocessing;
 using Math = OfficeOpenXml.Math;
 using Paragraph = OfficeOpenXml.Wordprocessing.Paragraph;
@@ -69,7 +68,7 @@ public class SmartTagTests
     public async Task ViewsHaveTheText()
     {
         using var stream = GetStream(TestFiles.SmartTags);
-        using var document = DocumentView.Open(stream);
+        using var document = WDocumentView.Open(stream);
 
         await Assert.That(document.Body.Paragraphs.Select(_ => _.Text)).IsEquivalentTo(
             ["before Paris after", "on May 2004", "Ann", "inside", "inserted"],

@@ -250,7 +250,6 @@ public class PartContainerTests
     {
         var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
         document.AddMainDocumentPart().Document = new(new Body());
-
         return document;
     }
 }

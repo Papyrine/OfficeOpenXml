@@ -1,4 +1,3 @@
-using OfficeOpenXml.Office2013.Word;
 using OfficeOpenXml.Wordprocessing;
 
 /// <summary>

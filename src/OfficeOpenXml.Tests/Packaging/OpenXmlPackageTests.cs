@@ -330,20 +330,17 @@ public class OpenXmlPackageTests
     public async Task MissingPartKeepsNoOthersFromLoading(bool isEditable)
     {
         using var stream = CreateWordDocumentWithoutImage(isInHeader: false);
+        using var document = WordprocessingDocument.Open(stream, isEditable);
+        var main = document.MainDocumentPart!;
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => _ = main.Document);
+        await Assert.That(exception.Message).Contains("image");
 
-        using (var document = WordprocessingDocument.Open(stream, isEditable))
-        {
-            var main = document.MainDocumentPart!;
-            var exception = Assert.ThrowsExactly<InvalidOperationException>(() => _ = main.Document);
-            await Assert.That(exception.Message).Contains("image");
+        await Assert.That(main.Document!.Body).IsNotNull();
+        await CheckParts(main);
 
-            await Assert.That(main.Document!.Body).IsNotNull();
-            await CheckParts(main);
-
-            using var copy = new MemoryStream();
-            using var clone = document.Clone(copy);
-            await CheckParts(clone.MainDocumentPart!);
-        }
+        using var copy = new MemoryStream();
+        using var clone = document.Clone(copy);
+        await CheckParts(clone.MainDocumentPart!);
 
         static async Task CheckParts(MainDocumentPart main)
         {

@@ -6,9 +6,6 @@
 /// </summary>
 class AttributeRequiredConditionToValue(OpenXmlQualifiedName requiredAttribute, OpenXmlQualifiedName conditionAttribute, string value) : SemanticConstraint(SemanticValidationLevel.Element)
 {
-    readonly OpenXmlQualifiedName requiredAttribute = requiredAttribute;
-    readonly OpenXmlQualifiedName conditionAttribute = conditionAttribute;
-
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {
         var element = context.Stack.Current?.Element;
@@ -18,27 +15,27 @@ class AttributeRequiredConditionToValue(OpenXmlQualifiedName requiredAttribute, 
             return null;
         }
 
-        if (!TryFindAttribute(element, this.requiredAttribute, out var requiredAttribute))
+        if (!TryFindAttribute(element, requiredAttribute, out var requiredEntry))
         {
             return null;
         }
 
-        if (requiredAttribute.Value is not null)
+        if (requiredEntry.Value is not null)
         {
             return null;
         }
 
-        if (!TryFindAttribute(element, this.conditionAttribute, out var conditionAttribute))
+        if (!TryFindAttribute(element, conditionAttribute, out var condition))
         {
             return null;
         }
 
-        if (conditionAttribute.Value is null)
+        if (condition.Value is null)
         {
             return null;
         }
 
-        if (AttributeValueEquals(conditionAttribute.Value, value, false))
+        if (AttributeValueEquals(condition.Value, value, false))
         {
             return new()
             {
@@ -47,8 +44,8 @@ class AttributeRequiredConditionToValue(OpenXmlQualifiedName requiredAttribute, 
                 Node = element,
                 Description = SR.Format(
                     ValidationResources.Sem_AttributeRequiredConditionToValue,
-                    requiredAttribute.Property.QName,
-                    conditionAttribute.Property.QName,
+                    requiredEntry.Property.QName,
+                    condition.Property.QName,
                     value),
             };
         }

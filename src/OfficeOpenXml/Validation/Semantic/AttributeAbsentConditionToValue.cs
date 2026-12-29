@@ -6,9 +6,6 @@
 /// </summary>
 class AttributeAbsentConditionToValue(OpenXmlQualifiedName absentAttribute, OpenXmlQualifiedName conditionAttribute, params string[] values) : SemanticConstraint(SemanticValidationLevel.Element)
 {
-    readonly OpenXmlQualifiedName absentAttribute = absentAttribute;
-    readonly OpenXmlQualifiedName conditionAttribute = conditionAttribute;
-
     public override ValidationErrorInfo? ValidateCore(ValidationContext context)
     {
         var element = context.Stack.Current?.Element;
@@ -18,29 +15,29 @@ class AttributeAbsentConditionToValue(OpenXmlQualifiedName absentAttribute, Open
             return null;
         }
 
-        if (!TryFindAttribute(element, this.absentAttribute, out var absentAttribute))
+        if (!TryFindAttribute(element, absentAttribute, out var absent))
         {
             return null;
         }
 
-        if (absentAttribute.Value is null)
+        if (absent.Value is null)
         {
             return null;
         }
 
-        if (!TryFindAttribute(element, this.conditionAttribute, out var conditionAttribute))
+        if (!TryFindAttribute(element, conditionAttribute, out var condition))
         {
             return null;
         }
 
-        if (conditionAttribute.Value is null)
+        if (condition.Value is null)
         {
             return null;
         }
 
         foreach (var value in values)
         {
-            if (AttributeValueEquals(conditionAttribute.Value, value, false))
+            if (AttributeValueEquals(condition.Value, value, false))
             {
                 var sb = new StringBuilder();
                 sb.Append('\'').Append(values[0]).Append('\'');
@@ -63,8 +60,8 @@ class AttributeAbsentConditionToValue(OpenXmlQualifiedName absentAttribute, Open
                     Node = element,
                     Description = SR.Format(
                         ValidationResources.Sem_AttributeAbsentConditionToValue,
-                        absentAttribute.Property.QName,
-                        conditionAttribute.Property.QName,
+                        absent.Property.QName,
+                        condition.Property.QName,
                         valueString),
                 };
             }
