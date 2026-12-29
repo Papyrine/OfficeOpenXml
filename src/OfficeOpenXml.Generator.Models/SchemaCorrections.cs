@@ -965,15 +965,15 @@ static class SchemaCorrections
     /// </remarks>
     static void AllowUnitsInWidths(SchemaType type)
     {
-        if (type.Attributes is not [{QName.Name: "w", Type: "StringValue"} width, {QName.Name: "type"} unit] ||
-            width.Validators is not
-            [
-                {UnionId: null},
-                {UnionId: 0, Version: OfficeVersion.Office2010, Name: "StringValidator", Arguments: [{Value: percentage}]},
-                {UnionId: 0, Version: OfficeVersion.Office2010, Name: "NumberValidator"},
-                {UnionId: 1, Version: OfficeVersion.Office2013, Name: "StringValidator", Arguments: [{Value: percentage}]},
-                {UnionId: 1, Version: OfficeVersion.Office2013, Name: "NumberValidator"},
-            ])
+        if (type.Attributes is not [{QName.Name: "w", Type: "StringValue", Validators:
+                [
+                    {UnionId: null},
+                    {UnionId: 0, Version: OfficeVersion.Office2010, Name: "StringValidator", Arguments: [{Value: percentage}]},
+                    {UnionId: 0, Version: OfficeVersion.Office2010, Name: "NumberValidator"},
+                    {UnionId: 1, Version: OfficeVersion.Office2013, Name: "StringValidator", Arguments: [{Value: percentage}]},
+                    {UnionId: 1, Version: OfficeVersion.Office2013, Name: "NumberValidator"},
+                ]
+            } width, {QName.Name: "type"} unit])
         {
             throw NoLongerMatches(type.Name);
         }

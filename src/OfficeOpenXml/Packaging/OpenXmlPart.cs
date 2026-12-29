@@ -634,10 +634,10 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
             base.Write(buffer, offset, count);
         }
 
-        public override Task WriteAsync(byte[] buffer, int offset, int count, Cancel cancellationToken)
+        public override Task WriteAsync(byte[] buffer, int offset, int count, Cancel cancel)
         {
             NotifyOfWrite();
-            return base.WriteAsync(buffer, offset, count, cancellationToken);
+            return base.WriteAsync(buffer, offset, count, cancel);
         }
 
 #if NET
@@ -647,10 +647,10 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
             base.Write(buffer);
         }
 
-        public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, Cancel cancellationToken = default)
+        public override ValueTask WriteAsync(ReadOnlyMemory<byte> buffer, Cancel cancel = default)
         {
             NotifyOfWrite();
-            return base.WriteAsync(buffer, cancellationToken);
+            return base.WriteAsync(buffer, cancel);
         }
 #endif
 

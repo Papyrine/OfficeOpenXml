@@ -80,6 +80,6 @@ public class PivotCacheTests
 
         await Assert.That(list.OuterXml).Contains($"<xlpdsc:dataSourceClean xmlns:xlpdsc=\"http://schemas.microsoft.com/office/spreadsheetml/2026/pivotDataSourceClean\">{value}</xlpdsc:dataSourceClean>");
         await Assert.That(new PivotCacheDefinitionExtensionList(list.OuterXml).Descendants<DataSourceClean>().Single().Text).IsEqualTo(value);
-        await Assert.That(new OpenXmlValidator(FileFormatVersions.Microsoft365).Validate(list).Select(_ => _.Id!)).IsEquivalentTo(expected);
+        await Assert.That(new OpenXmlValidator(FileFormatVersions.Microsoft365).Validate(list).Select(_ => _.Id)).IsEquivalentTo(expected);
     }
 }

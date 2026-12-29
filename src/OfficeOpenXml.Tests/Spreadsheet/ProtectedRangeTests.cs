@@ -115,5 +115,5 @@ public class ProtectedRangeTests
     static IEnumerable<string> Validate(OpenXmlElement element) =>
         new OpenXmlValidator(FileFormatVersions.Microsoft365)
             .Validate(element)
-            .Select(_ => _.Id!);
+            .Select(_ => _.Id);
 }

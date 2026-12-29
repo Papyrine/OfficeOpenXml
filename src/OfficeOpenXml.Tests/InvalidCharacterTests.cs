@@ -111,7 +111,7 @@ public class InvalidCharacterTests
     public async Task AreRemovedFromShapesInExcel()
     {
         await Assert.That(new A.Text(text).OuterXml).Contains($">{removed}<");
-        await Assert.That(new OfficeOpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties
+        await Assert.That(new A.Spreadsheet.NonVisualDrawingProperties
         {
             Id = 1,
             Name = "a\u0002b"
@@ -304,8 +304,8 @@ public class InvalidCharacterTests
         using var reopened = WordprocessingDocument.Open(stream, false);
         var saved = reopened.PackageProperties;
 
-        await Assert.That(new string?[] {saved.Title, saved.Subject, saved.Creator, saved.Keywords, saved.Description, saved.LastModifiedBy, saved.Category, saved.Identifier, saved.ContentStatus}.Distinct())
-            .IsEquivalentTo(new string?[] {removed});
+        await Assert.That(new[] {saved.Title, saved.Subject, saved.Creator, saved.Keywords, saved.Description, saved.LastModifiedBy, saved.Category, saved.Identifier, saved.ContentStatus}.Distinct())
+            .IsEquivalentTo([removed]);
         await Assert.That($"{saved.Language} {saved.Revision} {saved.Version}").IsEqualTo("en 1 2");
     }
 
