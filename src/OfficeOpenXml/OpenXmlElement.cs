@@ -1864,7 +1864,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
         if ((resolver ?? NamespaceResolver).IsKnown(qname.Namespace))
         {
-            newElement = ElementFactory(qname);
+            newElement = ElementFactory(qname) ?? StandardShapes.Create(this, qname);
 
             // try AlternateContent
             if (newElement is null && AlternateContent.ElementQName.Equals(qname))

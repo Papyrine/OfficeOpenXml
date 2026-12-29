@@ -1,4 +1,4 @@
-﻿911 documents, of which 907 open
+﻿912 documents, of which 908 open
 
 # Documents and parts that throw: 7
 
@@ -12,7 +12,7 @@ TestFiles.missingcalcchainpart.xlsx /docMetadata/LabelInfo.xml: InvalidOperation
 
 # Attributes with text that isn't a value: 0
 
-# Elements without a class: 33
+# Elements without a class: 32
 
 <:worksheetEx14> of http://schemas.openxmlformats.org/spreadsheetml/2006/main in <x:ext> OfficeOpenXml.Spreadsheet.WorksheetExtension
   3 in 1 document:
@@ -149,10 +149,6 @@ TestFiles.missingcalcchainpart.xlsx /docMetadata/LabelInfo.xml: InvalidOperation
     TestDataStorage.v2FxTestFiles.ForTestCase.footnote.docx
     TestDataStorage.v2FxTestFiles.bvt.complex2005_12rtm.docx
     and 18 more
-
-<wp:wsp> of http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing in <a:graphicData> OfficeOpenXml.Drawing.GraphicData
-  13 in 1 document:
-    TestFiles.Strict01.docx
 
 <wps:wsp> of http://schemas.microsoft.com/office/word/2008/6/28/wordprocessingShape in <a:graphicData> OfficeOpenXml.Drawing.GraphicData
   1 in 1 document:

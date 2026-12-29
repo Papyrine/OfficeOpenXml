@@ -136,6 +136,12 @@ public partial class TestAssets
         /// </summary>
         public const string StrictProtectedRange = "TestFiles.StrictProtectedRange.xlsx";
 
+        /// <summary>
+        /// Saved by Word 16.0 build 20625 as a strict document. It has a text box, a group with a group in it, and a canvas
+        /// with a group, and each shape has a text.
+        /// </summary>
+        public const string StrictShapes = "TestFiles.StrictShapes.docx";
+
         public const string Vmldrawingroot = "TestFiles.vmldrawingroot.xlsx";
 
         public const string UnknownElement = "TestFiles.UnknownElement.docx";
