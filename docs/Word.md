@@ -244,9 +244,9 @@ out solid.
 Each of these is a way to produce a document that opens wrong.
 
 - **Characters XML forbids.** Most C0 controls and unpaired surrogates cannot appear in an XML
-  document at all, and they are not escaped — `Save` throws, naming none of the text that carried
-  them. Every string the build API turns into a `w:t` goes through `XmlChars.Strip`
-  first, and that is public for anything writing parts of its own.
+  document at all. Every string the build API turns into a `w:t` goes through `XmlChars.Strip`
+  first, so the element has the text that is written, and that is public for anything writing parts
+  of its own. Saving leaves out any that were added in another way.
 - **A `MemoryStream` over a byte array is not expandable**, so the obvious
   `Document.OpenForAppend(new MemoryStream(bytes))` fails on the first write with a message that
   never mentions the array. `OpenForAppend(byte[])` exists so a template loaded from bytes just

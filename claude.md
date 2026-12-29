@@ -50,6 +50,9 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Clone
 
 # Common uses of the library, compared with upstream's package
 dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scenarios*"
+
+# The same on .NET Framework
+dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -p:NetFramework=true --artifacts-path <another folder> -- --filter "*Scenarios*"
 ```
 
 - Tests are TUnit on Microsoft.Testing.Platform, so narrow with `--treenode-filter "/assembly/namespace/class/method"`, not VSTest's `--filter`.
@@ -62,7 +65,7 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scena
 - `EveryDocumentTests` opens every test document and reads all of it. Its snapshot lists what couldn't be read, so adding a test document changes it, and so can a change to the schema. It also fails when reading a document changed its file.
 - For tests that validate something in several steps, record the results with `ValidationLog` and verify them once at the end.
 - `src/OfficeOpenXml.Generator.Tests` covers both generator projects. It runs the generator on the small made-up schema in `SampleData.cs`.
-- The benchmarks in `Scenarios` run the same code on this library and on the `DocumentFormat.OpenXml` package. `ComparisonConfig` builds the project a second time with `Upstream=true`, which leaves out everything else. So those files can only use what both libraries have.
+- The benchmarks in `Scenarios` run the same code on this library and on the `DocumentFormat.OpenXml` package. `ComparisonConfig` builds the project a second time with `Upstream=true`, which leaves out everything else. So those files can only use what both libraries have. They also have to compile for net472, where `NetFramework=true` builds only them.
 - BenchmarkDotNet reports what was allocated, not what stays in memory. `dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- retained` prints what a loaded worksheet keeps. For upstream's package, add `-p:Upstream=true --artifacts-path` with another folder, because the two builds can't share one.
 - The `Generator*` benchmarks run the generator on the real files in `data/`. A build with `-p:Regenerate=true` runs it once for each target framework, and every measurement starts with newly read models, so that caching in them isn't mistaken for a speedup.
 - Building needs the .NET 11 SDK, because the MarkdownSnippets build task only runs on it.
@@ -130,6 +133,8 @@ Opening a document runs a middleware-style pipeline of `Use(...)` steps that set
 ### Saving
 
 Saving only writes the parts whose root element `IsChanged`, so a change that isn't noticed is lost. Everything that changes an element has to call `MarkChanged`. A value such as `cell.StyleIndex` can be changed without its element knowing, and elements in two documents can share one. So everything that sets the value of an `OpenXmlSimpleType` calls its `MarkChanged`, which stores the current `SaveNumber`, and each part looks for values with the number of its last save or a later one. After a root element was saved to its own part, it counts as unchanged again. The items of a `ListValue` don't know their list either, so once it has handed them out, it compares them with its text. Add each new way to change an element to `UnchangedPartTests`.
+
+Text can have characters that XML doesn't allow, such as `\u0002`, and an `XmlWriter` throws for them. So everything that writes text or an attribute of an element gets it from `XmlText.Get`, which writes them as `_x0002_` in the elements of Excel and leaves them out elsewhere, as Office does.
 
 ### Validation
 

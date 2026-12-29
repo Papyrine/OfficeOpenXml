@@ -1,14 +1,15 @@
 # Todo
 
-What is left to do in this repository. It comes from five places:
+What is left to do in this repository. It comes from six places:
 
 - Reviewing the open pull requests of [dotnet/Open-XML-SDK](https://github.com/dotnet/Open-XML-SDK/pulls) on 2026-12-24. All 49 were read and compared with this fork, which already has everything on upstream's `main` up to `431ab05c`.
 - The work on saving, allocations, streaming and [the guide for upgrading from OpenXmlKit](docs/UpgradeFromOpenXmlKit.md). Items without a pull request number are mostly from that.
 - Comparing the speed with upstream's package, and the earlier work on the generator, tests, CI and releases. These items were added later on 2026-12-25 and checked with commit `9e17832d`.
-- Opening every test document and reading all of it, on 2026-12-25 with commit `d5444535`. That gave four of the items in section 5. It also led to the bugs with link targets that aren't URIs, which are fixed except for the case in section 2. `EveryDocumentTests` in `src/OfficeOpenXml.Tests` now does that reading as a test, and its snapshot lists what couldn't be read.
+- Opening every test document and reading all of it, on 2026-12-25 with commit `d5444535`. What it gave is done. `EveryDocumentTests` in `src/OfficeOpenXml.Tests` now does that reading as a test, and its snapshot lists what couldn't be read.
 - Profiling the test suite of [Morph](https://github.com/Papyrine/Morph), which uses this library, on 2026-12-28. What it gave for section 4 is done, and the items that name it in sections 5, 6 and 8 are left. The code that they name was checked with commit `5e70a44a`.
+- Comparing the schema files with ISO 29500 and Microsoft's specifications, and trying what differed with Office 16.0, on 2026-12-29 up to commit `e613b33e`. That gave the first seven items of section 5.
 
-The bugs in section 3 were reproduced again on 2026-12-25 with commit `e55d85a5`, on net10.0 and net472 unless an item says otherwise. The upstream pull requests themselves were not run, so their speed and memory numbers are their authors' claims.
+The upstream pull requests themselves were not run, so their speed and memory numbers are their authors' claims.
 
 For every item:
 
@@ -21,23 +22,17 @@ For every item:
   jb cleanupcode src/OfficeOpenXml.slnx --no-build --toolset-path="C:/Program Files/dotnet/sdk/<version>/MSBuild.dll" --profile="Built-in: Reformat Code" --include="<path relative to src>"
   ```
 
-Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`. Each bug has a snippet in [Reproductions](#reproductions), and [Reviewed commits](#reviewed-commits) lists the version of each pull request that this is based on.
+Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`. [Reviewed commits](#reviewed-commits) lists the version of each pull request that this is based on.
 
 ## 1. Decisions
 
-- [ ] **Invalid XML characters ([#2064]).** Saving text that contains one, such as `\u0002`, throws an `ArgumentException`. Should saving remove them by default, only when asked, or not at all? Suggested: by default, using the existing `XmlChars` and not the pull request's own sanitizer. The downside is that characters disappear without an error. Decide before 1.0.0, because it changes what saving does.
-- [ ] **Default namespaces ([#2180]).** Saving `<workbook xmlns="...">` turns it into `<x:workbook xmlns:x="...">`. Should `OpenSettings.PreserveDefaultNamespace` be added, and should it be on by default? Matters less than it did, because parts that weren't changed now keep their exact content. Suggested: decide before 1.0.0, if it would be on by default. The work in section 4 that changed the same code is done, so nothing holds this up. The bug it exposed, a root element that ignored its own prefix, is fixed and didn't need this decision.
-- [ ] **Breaking schema changes.** Take [#1906] and [#1860] before 1.0.0, or not at all? Suggested: take both, in that order. [#1906] is well defined, and nothing is lost without [#1860].
-- [ ] **Offer fixes to upstream.** Upstream still has the bugs that `docs/Differences.md` lists as fixed here. Should they be reported, or sent as pull requests? Suggested: start with the lost text of comments (`780e4400`) and the lost edits to list values, because both lose data without an error. `docs/Differences.md` links the commit of each. A search on 2026-12-25 found no issue or pull request for those two, or for the crash in `HexBinaryValue.Create`. The other fixes weren't searched for.
+- [ ] **Offer fixes to upstream.** Upstream still has the bugs that `docs/Differences.md` lists as fixed here. Drafts for four reports were written on 2026-12-29, each with a program that shows the bug with `DocumentFormat.OpenXml` 3.5.1: the lost text of comments (`780e4400`), the lost edits to list values (`9861f6f4`), the crash in `HexBinaryValue.Create` (`bbbcf72e`) and the lost content with `WriteElementAsync` (`387e4cd7`). Their repository had no issue or pull request for any of them. Nothing is posted, which is for the maintainer to decide. The other fixes weren't searched for.
 
 ## 2. Bug fixes
 
-[docs/Differences.md](docs/Differences.md) lists the fixes with their commits, and section 5 has what they left open. One case of a fixed bug is left, found on 2026-12-25.
+[docs/Differences.md](docs/Differences.md) lists the fixes with their commits, and section 5 has what they left open.
 
-- [ ] **A clone with an older compatibility level gets made-up link targets.** Lowest priority. When a relationship has a target that can't be read as a URI, such as `mailto:one@`, the library replaces it with `rewritten://` and a GUID while the document is open, and puts it back before the document is written. `Clone` with `CompatibilityLevel.Version_2_20` in its `OpenSettings` writes the made-up address to the clone, where it stays. Only checked on net10.0, with commit `d5ca3f2c`.
-  - A package with that level doesn't replace such targets: `UseDefaultBehaviorAndLockBuilder` in `Builder/OpenXmlPackageBuilderExtensions.cs` only calls `EnableUriHandling` from 3.0. It can't open a document that has one either, which throws an `OpenXmlPackageException`. So the clone can't be given the target while it is open.
-  - Throwing when such a link is added to it may be the answer. `Created` in `Packaging/PackageUriHandlingExtensions.cs` is where a package that does replace them is told about a replaced target that it is given.
-  - The replacing happens on .NET Framework too: the tests in `src/OfficeOpenXml.Tests/MalformedUriTargetTests.cs` failed on net472 before the fix, as on net10.0.
+- [ ] **A clone doesn't keep the settings that it was given.** Lowest priority, found on 2026-12-29. `Clone(stream, isEditable, openSettings)` with `AutoSave = false` gives a document whose `AutoSave` is true, because `CopyFrom` replaces its settings with those of the document that it copies. Upstream does the same.
 
 ## 3. Schema fixes
 
@@ -48,24 +43,19 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 - After changing the generator, build and commit `src/generated/` and the `*.verified.json` files.
 - Check with the Office application what it reads and writes, where there is one to check with. For the filters, Microsoft's notes on the standard say that Excel wants values or dates, but Excel 16.0 reads and writes both in one list.
 
-- [ ] **Remove obsolete chart properties ([#1906]).** `pictureOptions` and `bubble3D` were removed from five chart series types in Office 2013. Also remove their entries from `DataModelWriterExtensions`. Breaking after 1.0.0.
-- [ ] **IDs of PowerPoint table rows and columns ([#1860]).** `a16:rowId` and `a16:colId` load as `OpenXmlUnknownElement`. Lowest priority, because nothing is lost. It also changes `data/typed`, which `SchemaCorrections` can do too.
-- [ ] **A rule for bottom cell margins never runs.** Lowest priority. Seven rules are generated with the `@` still in the name, such as `new AttributeCannotOmitConstraint(builder.CreateQName("@w:type"))`, so they don't find the attribute and report nothing. They come from the five tests in `data/schematrons.json` that are only an attribute name.
-  - Only `BottomMargin` is affected: a missing `w:type` or `w:w` isn't reported (only checked on net10.0). `BottomBorder` gets the same two rules, but doesn't have those attributes. The three for hyperlinks have the wrong name as well, `@a:id` and not `@r:id`, but a missing `r:id` is already reported by another rule.
-  - The other margins don't have such a rule, so it may be better to leave them out in `SchematronCorrections` than to fix them. A fix makes some documents fail that pass today.
-
-None of the test documents has `a16:rowId` or `a16:colId`, so they need a new one.
+Nothing is planned. Section 5 has what isn't known yet.
 
 ## 4. Performance
 
-`docs/Differences.md` has the results of the `Scenarios` benchmarks at `4a5351ce`, and `docs/Streaming.md` those of the streaming benchmarks.
+`docs/Differences.md` has the results of the `Scenarios` benchmarks at `4a5351ce`, and on .NET Framework at `387e4cd7` from one process each. `docs/Streaming.md` has those of the streaming benchmarks.
 
 - [ ] **System.IO.Packaging 11 makes editing cost more on .NET 11.** 0.3.0 depends on 10.0.2, and 0.4.0 on 11.0.1. That stays, as decided on 2026-12-28. It is reported as [dotnet/runtime#139947](https://github.com/dotnet/runtime/issues/139947). What is left is to follow that issue, and maybe to avoid the cost here. Measured on 2026-12-28 with the library at `d48065f8` and only the version of the package changed:
   - Updating a cell and saving allocated 18.85 MB with 10.0.2 and 20.41 MB with 11.0.1. Replacing text in a presentation allocated 5.80 MB and 6.13 MB.
   - In a loop with a stopwatch, updating a cell took 42 ms with 10.0.2 and 55 ms with 11.0.1. Nearly all of that was .NET collecting garbage in the background while the sheet was loaded. With `DOTNET_gcConcurrent=0` it took 47 to 49 ms and 49 to 50 ms. The `Scenarios` benchmarks don't show it: `main` with 11.0.1 took as long as `d48065f8` with 10.0.2. For the presentation there was no difference in time.
   - The cause: to not decompress content that is replaced anyway, `ZipStreamManager` in version 11 opens a part that is overwritten with `ZipArchiveEntry.Open(FileAccess.Write)`. That starts with an empty `MemoryStream`, which doubles until the part fits. Version 10 used the buffer that the part was read into. This is from [dotnet/runtime#129698](https://github.com/dotnet/runtime/pull/129698), and the code was still the same on their `main` on 2026-12-28. The new code is only in the net11.0 assembly of the package, and saves time and memory for parts that are only read. Overwriting a part without reading it first allocates more too.
   - A `MemoryStream` that starts with the size of the old content would avoid most of it. That is a change to System.IO.Compression. The issue suggests it.
-  - This library could avoid it by overwriting an existing part with `GetStream(FileMode.Open, FileAccess.ReadWrite)` and `SetLength(0)`, where it now uses `FileMode.Create`. That decompresses the old content again, as version 10 did. With System.IO.Packaging alone, reading and overwriting a part of 10 MB took 6.4 ms and allocated 9.8 MB with 10.0.2, 10.5 ms and 32.8 MB with 11.0.1, and 6.5 ms and 9.8 MB with 11.0.1 this way. For 1.5 MB the times were 0.91, 1.09 and 0.93 ms, and it allocated 1.5, 4.1 and 1.5 MB. Not tried in this library.
+  - This library could avoid it by overwriting an existing part with `GetStream(FileMode.Open, FileAccess.ReadWrite)` and `SetLength(0)`, where it now uses `FileMode.Create`. That decompresses the old content again, as version 10 did. With System.IO.Packaging alone, reading and overwriting a part of 10 MB took 6.4 ms and allocated 9.8 MB with 10.0.2, 10.5 ms and 32.8 MB with 11.0.1, and 6.5 ms and 9.8 MB with 11.0.1 this way. For 1.5 MB the times were 0.91, 1.09 and 0.93 ms, and it allocated 1.5, 4.1 and 1.5 MB.
+  - Tried in this library on 2026-12-29 for every part that is overwritten, and not kept. Updating a cell allocated 19.8 MB, where it is 21.4 MB, with no difference in time that was larger than the noise. Replacing text in a presentation allocated 0.05 MB more. Overwriting a sheet that wasn't read with a small one took 1.25 ms and 2.1 MB, where it is 0.14 ms and 0.5 MB, because the old content is decompressed for nothing.
   - The same change makes `part.GetStream(FileMode.Open, FileAccess.Read)` return a stream that can't seek when the document is open for editing, unless the part isn't compressed or was changed. With 10.0.2 it could. Nothing in this library, Morph, Parchment or Excelsior was found that seeks in one.
 
 How to measure, for the next change:
@@ -82,34 +72,23 @@ How to measure, for the next change:
 
 ## 5. Investigations
 
-- [ ] **Elements in Microsoft's schemas that have no class.** Found on 2026-12-29 by comparing `data/schemas` with ISO 29500 and Microsoft's specifications. That was done to answer upstream's [question](https://github.com/dotnet/Open-XML-SDK/issues/1033) whether `a14:m` is the only element that is missing its children. `x:protectedRange` was the only other one, and both are fixed. About 200 elements have no published type to compare with. Those below have no class, so they load as `OpenXmlUnknownElement`, which keeps them. Check each with Office first:
-  - 18 top-level elements, such as PowerPoint's Morph transition (`p159:morph`) and Zoom (`sectionZm`, `sldZm`, `summaryZm`), and Python in Excel (`python`). Only Morph was tried, and validation reports it.
-  - `dgm1612:spPr` in the `a:ext` of a SmartArt shape. 16 of the 176 layouts in Excel 16.0 have it. Validation accepts it, because any element can be in that extension.
-  - `cx:dashboard` in `cx:chartSpace`, which wasn't tried, and `x15:timelinePivotFilter`, which Excel didn't write for a pivot table with a timeline.
-- [ ] **Values of strict documents that can't be read.** Reading every attribute of every test document on 2026-12-25 found 14 that have text but where `HasValue` is false. The snapshot of `EveryDocumentTests` lists them. All are in two strict documents, which Word 2013 and PowerPoint 2010 saved. Each needs a decision like the one for `50%`:
-  - Lengths with a unit, where the type is a whole number. `Strict01.docx` has them in 11 attributes: `w:defaultTabStop/@w:val` (`36pt`), all seven of `w:pgMar` (`72pt`), `w:pgSz/@w:w` and `@w:h` (`612pt`), `w:tab/@w:pos` (`467.50pt`) and `w:tblInd/@w:w` (`0pt`). They could be read as twips, as `50%` is read as 1000ths of a percent. The types are `Int32Value`, `UInt32Value` and `Int16Value`.
-  - `w:lvlJc/@w:val` with `start` and `end`, 36 times in `Strict01.docx`. `LevelJustificationValues` only has `left`, `center` and `right`. `JustificationValues` has all five.
-  - `a:bodyPr/@anchor` with `dist`, in `main_bodyPr_anchor_dist.pptx`. `TextAnchoringTypeValues` only has `t`, `ctr` and `b`, where [the standard](https://c-rex.net/samples/ooxml/e1/Part4/OOXML_P4_DOCX_ST_TextAnchoringType_topic_ID0ERBOOB.html) also has `just` and `dist`. `a:tcPr/@anchor` has the same type.
-  - The two enums need `SchemaCorrections` to add values, which it can't do yet.
-- [ ] **Elements that Office writes but that load as `OpenXmlUnknownElement`.** The snapshot of `EveryDocumentTests` lists 33 kinds with their documents. Most are in documents that are invalid on purpose, or that a beta version of Office saved. These look like gaps. [#1860] in section 3 is the same kind of gap.
-  - `wp:wsp` in `a:graphicData`: Word 2013 saves the shapes of a strict document in the namespace of `wp`, and those of other documents as `wps:wsp`. 13 in `Strict01.docx`.
-  - `xlrd2:filterColumn` in the `x:ext` of `x:filterColumn`: Excel 16.0 writes it when a column is filtered by a value and a year through its object model. No test document has it.
-  - Smart tags: `w:smartTag` in 22 documents, with `w:smartTagType` and `w:doNotEmbedSmartTags` in `w:settings`. Validation also reports them as invalid children, for every version. Not checked whether upstream left them out on purpose.
-
-  Not checked for any of them: what the schemas say, and whether upstream has an issue for it.
-- [ ] **A content types file without `Types`.** `ProjectStatusReport_TP10094814.xltx` in the test documents has one. Opening it throws an `XmlException` from `System.IO.Packaging`, not an `OpenXmlPackageException`. Decide whether to wrap it.
-- [ ] **A missing part only throws the first time.** Lowest priority. `missingcalcchainpart.xlsx` in the test documents has a relationship to `/xl/calcChain.xml`, which isn't in the package. Reading a root element loads all the parts first, so the first read throws an `InvalidOperationException` that names the missing part, whichever part is read. A second read of the same root element works. That is why the snapshot of `EveryDocumentTests` blames `/docMetadata/LabelInfo.xml` for it. Checked on net10.0 on 2026-12-25.
-  - `StrictNamespaceFeature` in `Features/StrictNamespaceExtensions.cs` forgets its package before it loads the parts, so it only tries once. Upstream's code at `431ab05c` is written the same way. It wasn't run.
-  - The workbook has its nine other parts afterwards. The missing one is the last relationship in the file, so that doesn't show whether relationships after a missing one are kept.
-  - Decide whether every read should throw, or none. `IgnoreCalculationChainPartRelationship` is there for this one part.
-- [ ] **Leftover content types of macros.** After `ChangeDocumentType` from docm to docx, `[Content_Types].xml` still has `vbaProject` as the default for `bin`, and the macro-enabled type of the main part as the default for `xml`. No part has those types any more. Find out whether Office or virus scanners object to a docx that has them. If they do, find a way to remove them, because `System.IO.Packaging` has no API for that. `DocumentTests.ContentTypesOfMacrosStayDeclared` in `src/OfficeOpenXml.Tests/Packaging` checks what happens now.
-- [ ] **What else to delete with the macros.** `ChangeDocumentType` to a type without macros only deletes the `VbaProjectPart`, and its `VbaDataPart` with it. Check whether `CustomizationPart`, the attached toolbars and Excel's macro sheets are allowed in documents without macros. Upstream's [#2039] also deletes the `CustomizationPart`.
-- [ ] **Relationships without a content type that are still ignored.** Opening throws when `[Content_Types].xml` gives `/_rels/.rels` no content type. `IgnoresRelationships` in `Features/StreamPackageFeature.cs` only reads the archive a second time when the package doesn't know that part, so the check costs nothing for other files. Two cases are left, and both still open without an error:
-  - The relationships of a part, such as `word/_rels/document.xml.rels`, when only those of the package are declared with an `Override`. The main part is found, but the parts it refers to are not, and saving loses them. Finding this needs the names of all entries in the archive on every open, so measure what a second read of them costs first.
-  - A stream that can't seek, because the archive can't be read a second time. `MainDocumentPart` is null as before.
-- [ ] **Escaping instead of removing.** Excel can store control characters in text as `_x0002_`. Check whether saving could do that where the schema allows it, so that nothing is lost. Relevant to [#2064].
-- [ ] **Performance on net472.** All comparisons with upstream used net10.0. `docs/Differences.md` names two reasons why net472 can be different. The benchmarks project only targets net11.0, so it needs net472 as well.
-- [ ] **An async reader ([#2075], [#1910]).** Neither can be ported. [#2075] still loads leaf elements synchronously, so it can block on a slow stream, and [#1910] is an unfinished draft. Needs its own design, if anyone needs it.
+- [ ] **Elements in Microsoft's schemas that still have no class.** None is in a test document, and they are kept as `OpenXmlUnknownElement`.
+  - `python`, `p1510:revInfo`, `pc:chgInfo` and `pc226:cmChg` are the roots of parts, so each needs a class for its part too. Python wasn't tried, because Excel runs it in Microsoft's cloud. The other three are written when several people edit a presentation.
+  - `x15:timelinePivotFilter`: Excel 16.0 opened one that was written by hand and dropped it. Nothing is known to write `cx:dashboard`.
+  - Not tried: `formatcode2`, `actions` of ink, `commentEntityInfo`, `xne:ref`, and `definedNames` and `macrosheet` of excel/2008/2.
+- [ ] **Classes that no parent has.** So their elements load as `OpenXmlUnknownElement`.
+  - `w15:collapsed`: Word 16.0 writes it in `w:pPr` for a heading that is collapsed by default, after the paragraph properties and before `w:rPr`, also in styles and `w:pPrChange`.
+  - Not tried with Office: `p173:tracksInfo`, `p1710:readonlyRecommended`, `p202:designPr`, `p184:classification`, `p16:designElem`, `aanim:animPr`, `a16:cxnDERefs`, `x15:pivotTableServerFormats`, `x15:survey`, `x16:modelTimeGroupings`, `xlpcalc:*`, `xlpds:pivotCacheDataSource` and `c16:literalDataChart`.
+- [ ] **Extensions without a `uri`.** `CommentPropertiesExtension`, for the reactions and tasks of PowerPoint comments, and `PlaceholderExtension` don't have the attribute in the schema files. So validation probably reports it, as it did for charts until `01ce8a10`. Not tried with a document.
+- [ ] **Widths of tables in strict documents are reported as invalid.** `w:tblW`, `w:tcW` and cell margins with a unit, 34 in `Strict01.docx` for each version since Office 2010. Reading them works. The pattern of `w:w` in `w:CT_TblWidth` only allows a percentage.
+- [ ] **Units in DrawingML.** The standard also allows a unit in 28 attributes such as `a:off/@x`. No strict test document has one, and it isn't known whether PowerPoint reads them.
+- [ ] **Other values of enums that are in the standard but not here.** None was checked with Office.
+  - Charts: `none` of `c:scatterStyle`, `auto` of `c:splitType`.
+  - PowerPoint: `lastClick` of `p:cTn/@masterRel`, and `custom` of the `crypt` attributes of `p:modifyVerifier`.
+  - Math: `inside` and `outside` of `m:mcJc`, and `inline`, `inside` and `outside` of `m:baseJc`.
+  - Excel: `prompt` of `x:connection/@credentials`, `saka` of `x:filters/@calendarType`, `drill` and `formula` of `x:format/@action`, and `lin` and `other` of `x:textPr/@fileType`.
+  - Word: `left` and `right` of `w:caption/@w:pos`, `docEnd` of the `w:pos` of footnotes, `both` of the `w:vAlign` of a cell, and `earth3` and `custom` of page borders.
+- [ ] **Validation never checks the version of an enum value.** Nothing calls `EnumValue.IsInVersion`, so a value that Office 2013 added is accepted for Office 2007.
 - [ ] **Why the whole generator gained less than its stages.** Low priority, because it only affects building this repository. `302ae0aa` made the stages about 34 ms faster together, but a full run only 16 ms (from 196 to 181 ms). It may be garbage collection. Those were measured on .NET 10 with an older compiler, so measure both versions again: `--filter "*Generator*"`.
 - [ ] **`ElementParticle.TryMatchOnce` looks the wrong way round.** Lowest priority, seen while profiling Morph. In `Validation/Schema/ElementParticle.cs` it reports a match when the types are different, where `TryMatch` below it reports one when they are the same. Nothing was found that calls it on an `ElementParticle`, so it may never run. Not checked: whether upstream has the same. Fix it, or make it throw.
 
@@ -137,7 +116,7 @@ Do these in order.
 
 The latest version on NuGet is 0.4.0. 0.1.0, the first, was published on 2026-12-25. Releasing a version is described in the CI section of [claude.md](claude.md).
 
-- [ ] **Publish 1.0.0.** Decide on the breaking changes first: section 1, [#1906] and [#1860]. This doesn't have to come before the items below.
+- [ ] **Publish 1.0.0.** The breaking changes that were waiting for a decision are done. This doesn't have to come before the items below.
   - Set the version in `Directory.Build.props` and add it to `changelog.md`. Pushing the tag `1.0.0` publishes it.
   - Push `main` first and wait for the Build and AOT workflows. The run of the tag builds and tests again before it publishes, but a tag on a commit that fails has to be moved.
   - Afterwards, set `PackageValidationBaselineVersion` in `src/OfficeOpenXml/OfficeOpenXml.csproj`, and change the version in the upgrade guide. Leave it unset until then: with 0.1.0 as the baseline, the breaking changes that 1.0.0 is for would fail the build.
@@ -170,164 +149,28 @@ The latest version on NuGet is 0.4.0. 0.1.0, the first, was published on 2026-12
 - Faster XML writing: writing a worksheet's elements took about as long as copying the same XML with .NET's own `XmlReader` and `XmlWriter`.
 - `Descendants` with an array of structs in place of its `Stack<OpenXmlElement>`, which avoids a type check for each element that has children. It took 11% to 15% less time than the version in `3931ee4b`, but needs a type of its own for about 0.1% of Morph's test run.
 - `AggressiveOptimization` on the methods that load and save elements. Loading took 27% less time before the JIT had optimized the code, but 7.5% more afterwards.
+- An async reader ([#2075], [#1910]). Neither can be ported: [#2075] still loads leaf elements synchronously, so it can block on a slow stream, and [#1910] is an unfinished draft. It would need its own design, and nobody asked for it.
+- An option that keeps the default namespace of a root element ([#2180]). Saving `<workbook xmlns="...">` still gives `<x:workbook xmlns:x="...">`, which means the same. Parts that weren't changed keep their exact content.
 - Upstream's own build, CI and versions: [#2059], [#2105], [#2124], [#2135], [#2136], [#2137], [#2138], [#2161], [#2170].
-
-## Reproductions
-
-Each snippet shows one bug and runs on its own. Put the first block and one snippet in a file named `repro.cs`, replace `C:/Code/OfficeOpenXml` with the path of the clone in both places, and run `dotnet run repro.cs`. Keep the file outside the repository, or its build settings apply.
-
-The comments at the end say what the snippet prints now, and what it should print.
-
-```cs
-#:project C:/Code/OfficeOpenXml/src/OfficeOpenXml/OfficeOpenXml.csproj
-using System.IO.Compression;
-using System.Text.RegularExpressions;
-using OfficeOpenXml;
-using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Validation;
-using OfficeOpenXml.Wordprocessing;
-using A = OfficeOpenXml.Drawing;
-using P = OfficeOpenXml.Presentation;
-using S = OfficeOpenXml.Spreadsheet;
-
-const string assets = "C:/Code/OfficeOpenXml/src/OfficeOpenXml.Tests.Assets/assets";
-```
-
-### A clone with an older compatibility level gets made-up link targets
-
-```cs
-var source = new MemoryStream();
-source.Write(File.ReadAllBytes($"{assets}/TestFiles/malformed_uri.xlsx"));
-var clone = new MemoryStream();
-
-using (var document = SpreadsheetDocument.Open(source, true))
-{
-    var settings = new OpenSettings { CompatibilityLevel = CompatibilityLevel.Version_2_20 };
-    document.Clone(clone, true, settings).Dispose();
-}
-
-// The target of the link, as it is in the clone
-using var zip = new ZipArchive(clone, ZipArchiveMode.Read);
-using var reader = new StreamReader(zip.GetEntry("xl/worksheets/_rels/sheet1.xml.rels")!.Open());
-var relationship = Regex.Match(reader.ReadToEnd(), "<Relationship [^>]*External[^>]*>").Value;
-Console.WriteLine(Regex.Match(relationship, "Target=\"([^\"]*)\"").Groups[1].Value);
-// Now: rewritten://1bf19152-91c6-4296-9663-1bd20118b7a6, with another GUID each time
-// Should be: mailto:one@, or an exception from Clone
-```
-
-### Leftover content types of macros
-
-```cs
-var stream = new MemoryStream();
-using (var word = WordprocessingDocument.Create(stream, WordprocessingDocumentType.MacroEnabledDocument))
-{
-    var main = word.AddMainDocumentPart();
-    main.Document = new(new Body());
-    main.AddNewPart<VbaProjectPart>().FeedData(new MemoryStream([1, 2, 3]));
-}
-
-using (var word = WordprocessingDocument.Open(stream, true))
-{
-    word.ChangeDocumentType(WordprocessingDocumentType.Document);
-}
-
-// The macros are gone here, but their content types aren't
-using (var zip = new ZipArchive(stream, ZipArchiveMode.Read, true))
-using (var reader = new StreamReader(zip.GetEntry("[Content_Types].xml")!.Open()))
-{
-    var contentTypes = reader.ReadToEnd();
-    Console.WriteLine(contentTypes.Contains("vbaProject"));
-    Console.WriteLine(contentTypes.Contains("macroEnabled"));
-}
-// Now: True
-// Now: True
-// Should be: False, twice, if the investigation finds that they do harm.
-```
-
-### IDs of PowerPoint table rows
-
-```cs
-var row = new A.TableRow(
-    """
-    <a:tr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" h="1">
-      <a:extLst>
-        <a:ext uri="{0D108BD9-81ED-4DB2-BD59-A6C34878D82A}">
-          <a16:rowId xmlns:a16="http://schemas.microsoft.com/office/drawing/2014/main" val="5"/>
-        </a:ext>
-      </a:extLst>
-    </a:tr>
-    """);
-Console.WriteLine(row.Descendants().Last().GetType().Name);
-// Now: OpenXmlUnknownElement
-// Should be: the name of a new generated class
-```
-
-### A rule for bottom cell margins never runs
-
-```cs
-var margins = new TableCellMarginDefault(new BottomMargin());
-Console.WriteLine(new OpenXmlValidator(FileFormatVersions.Microsoft365).Validate(margins).Count());
-// Now: 0
-// Should be: 2, or still 0 if the rules are left out
-```
-
-### Invalid XML characters
-
-```cs
-using var word = WordprocessingDocument.Create(new MemoryStream(), WordprocessingDocumentType.Document);
-word.AddMainDocumentPart().Document = new(new Body(new Paragraph(new Run(new Text("a\u0002b")))));
-word.Save();
-Console.WriteLine("saved");
-// Now: throws ArgumentException
-// Should be: depends on the decision
-```
-
-### Default namespaces
-
-```cs
-var stream = new MemoryStream();
-using (var excel = SpreadsheetDocument.Create(stream, SpreadsheetDocumentType.Workbook))
-{
-    using var writer = new StreamWriter(excel.AddWorkbookPart().GetStream(FileMode.Create));
-    writer.Write("<workbook xmlns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'><sheets/></workbook>");
-}
-
-using (var excel = SpreadsheetDocument.Open(stream, true))
-{
-    excel.WorkbookPart!.Workbook!.Save();
-    using var reader = new StreamReader(excel.WorkbookPart.GetStream());
-    Console.WriteLine(Regex.Match(reader.ReadToEnd(), "<[^?> ]*workbook").Value);
-}
-// Now: <x:workbook
-// Should be: depends on the decision
-```
 
 ## Reviewed commits
 
-The last commit of each pull request with something left to do. If one has newer commits, look at what they change first.
+The last commit of the pull requests that are still open and not ported as a whole. If one has newer commits, look at what they change first.
 
 | Pull request | Commit |
 |---|---|
-| [#1860] | `0585a6ba` |
-| [#1906] | `e0eb6a4f` |
 | [#1910] | `e2d7badc` |
-| [#2039] | `b460faee` |
-| [#2064] | `318fadb0` |
 | [#2075] | `7aa9cc01` |
 | [#2151] | `0d74d1bc` |
 | [#2158] | `84974905` |
 | [#2180] | `bb81df48` |
 
 [#1844]: https://github.com/dotnet/Open-XML-SDK/pull/1844
-[#1860]: https://github.com/dotnet/Open-XML-SDK/pull/1860
-[#1906]: https://github.com/dotnet/Open-XML-SDK/pull/1906
 [#1910]: https://github.com/dotnet/Open-XML-SDK/pull/1910
 [#1959]: https://github.com/dotnet/Open-XML-SDK/pull/1959
-[#2039]: https://github.com/dotnet/Open-XML-SDK/pull/2039
 [#2042]: https://github.com/dotnet/Open-XML-SDK/pull/2042
 [#2058]: https://github.com/dotnet/Open-XML-SDK/pull/2058
 [#2059]: https://github.com/dotnet/Open-XML-SDK/pull/2059
-[#2064]: https://github.com/dotnet/Open-XML-SDK/pull/2064
 [#2074]: https://github.com/dotnet/Open-XML-SDK/pull/2074
 [#2075]: https://github.com/dotnet/Open-XML-SDK/pull/2075
 [#2076]: https://github.com/dotnet/Open-XML-SDK/pull/2076
