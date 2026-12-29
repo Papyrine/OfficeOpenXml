@@ -2,7 +2,7 @@
 
 # Documents and parts that throw: 7
 
-TestDataStorage.v2FxTestFiles.spreadsheet.O12_templates.ProjectStatusReport_TP10094814.xltx: XmlException
+TestDataStorage.v2FxTestFiles.spreadsheet.O12_templates.ProjectStatusReport_TP10094814.xltx: OpenXmlPackageException
 TestDataStorage.v2FxTestFiles.wordprocessing.protected.document with password.docx: OpenXmlPackageException
 TestDataStorage.v2FxTestFiles.wordprocessing.unable_to_normalized.document with password.docx: OpenXmlPackageException
 TestFiles.InvalidDocProps.docx: InvalidOperationException

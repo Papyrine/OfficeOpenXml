@@ -431,6 +431,28 @@ public class OpenXmlPackageTests
         await Assert.That(word.MainDocumentPart!.Document!.Body!.ChildElements.Count).IsEqualTo(1);
     }
 
+    [Test]
+    [Arguments("", false)]
+    [Arguments("", true)]
+    [Arguments("""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>""", false)]
+    [Arguments("""<?xml version="1.0" encoding="UTF-8" standalone="yes"?>""", true)]
+    [Arguments("<Types/>", false)]
+    [Arguments("""<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>""", false)]
+    [Arguments("""<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">""", false)]
+    [Arguments("""<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="xml"/></Types>""", false)]
+    public async Task OpenThrowsWhenContentTypesAreNotValid(string contentTypes, bool isEditable)
+    {
+        using var stream = CreateWordPackage(relationshipDeclarations: string.Empty, contentTypes: contentTypes);
+        var before = stream.ToArray();
+
+        var exception = Assert.ThrowsExactly<OpenXmlPackageException>(() => WordprocessingDocument.Open(stream, isEditable));
+
+        await Assert.That(exception.Message).Contains("[Content_Types].xml");
+        await Assert.That(exception.InnerException).IsTypeOf<XmlException>();
+        await Assert.That(stream.CanRead).IsTrue();
+        await Assert.That(stream.ToArray()).IsEquivalentTo(before, CollectionOrdering.Matching);
+    }
+
     // Nothing was ignored in these, so they open as before
     [Test]
     [Arguments(false)]
@@ -457,7 +479,7 @@ public class OpenXmlPackageTests
         await Assert.That(word.MainDocumentPart).IsNull();
     }
 
-    static MemoryStream CreateWordPackage(string relationshipDeclarations, bool hasRelationships = true)
+    static MemoryStream CreateWordPackage(string relationshipDeclarations, bool hasRelationships = true, string? contentTypes = null)
     {
         var stream = new MemoryStream();
 
@@ -466,6 +488,7 @@ public class OpenXmlPackageTests
             Write(
                 zip,
                 "[Content_Types].xml",
+                contentTypes ??
                 $"""
                  <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
                  <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">

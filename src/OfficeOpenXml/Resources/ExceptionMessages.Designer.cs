@@ -404,6 +404,15 @@ internal class ExceptionMessages {
     }
     
     /// <summary>
+    ///   Looks up a localized string similar to The package can&apos;t be opened, because its [Content_Types].xml isn&apos;t valid. See inner exception for details..
+    /// </summary>
+    internal static string InvalidContentTypes {
+        get {
+            return ResourceManager.GetString("InvalidContentTypes", resourceCulture);
+        }
+    }
+    
+    /// <summary>
     ///   Looks up a localized string similar to The specified value is not valid according to the specified enum type..
     /// </summary>
     internal static string InvalidEnumValue {

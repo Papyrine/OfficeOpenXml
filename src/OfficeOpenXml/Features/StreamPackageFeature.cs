@@ -135,6 +135,11 @@ class StreamPackageFeature : PackageFeatureBase,
         {
             throw new OpenXmlPackageException(ExceptionMessages.FailedToOpenPackage, ex);
         }
+        catch (XmlException ex)
+        {
+            // Opening a package reads no other XML. The relationships are read when something asks for them.
+            throw new OpenXmlPackageException(ExceptionMessages.InvalidContentTypes, ex);
+        }
 
         if (mode != FileMode.Create && IgnoresRelationships(package, stream))
         {

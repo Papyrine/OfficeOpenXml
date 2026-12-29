@@ -189,6 +189,9 @@
   <data name="InvalidContentTypePart" xml:space="preserve">
     <value>The content type of the part is invalid. The expected content type is: {0}.</value>
   </data>
+  <data name="InvalidContentTypes" xml:space="preserve">
+    <value>The package can't be opened, because its [Content_Types].xml isn't valid. See inner exception for details.</value>
+  </data>
   <data name="InvalidEnumValue" xml:space="preserve">
     <value>The specified value is not valid according to the specified enum type.</value>
   </data>
