@@ -168,6 +168,7 @@ static class SchemaCorrections
     public static void Apply(SchemaNamespace schema)
     {
         AddMissingValues(schema);
+        SmartTags.AddTo(schema);
 
         if (schema.TargetNamespace == word)
         {
@@ -264,7 +265,7 @@ static class SchemaCorrections
 
         if (!classes.Any(_ => protectedRange.Equals(_.Name)))
         {
-            return classes;
+            return [.. classes, .. SmartTags.ClassesFor(classes)];
         }
 
         return
@@ -814,7 +815,7 @@ static class SchemaCorrections
         return names.Contains(wordFormat.Name) && !names.Contains(drawingFormat.Name);
     }
 
-    static InvalidOperationException NoLongerMatches(TypedQName type) => NoLongerMatches(type.ToString());
+    public static InvalidOperationException NoLongerMatches(TypedQName type) => NoLongerMatches(type.ToString());
 
     static InvalidOperationException NoLongerMatches(QName type) => NoLongerMatches(type.ToString());
 

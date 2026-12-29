@@ -119,6 +119,12 @@ public partial class TestAssets
         /// </summary>
         public const string SmartArtExtensions = "TestFiles.SmartArtExtensions.xlsx";
 
+        /// <summary>
+        /// Saved by Word 16.0 build 20625. It has the smart tags of a document that was made by hand, as Word 2003 and 2007
+        /// wrote them.
+        /// </summary>
+        public const string SmartTags = "TestFiles.SmartTags.docx";
+
         public const string Svg = "TestFiles.svg.docx";
 
         public const string Spreadsheet = "TestFiles.Spreadsheet.xlsx";

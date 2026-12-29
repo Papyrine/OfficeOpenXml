@@ -2211,11 +2211,11 @@ public class OpenXmlValidatorTest
         using var wordTestDocument = WordprocessingDocument.Open(stream, false);
         // TODO: Abstract for version
         var o12actual = O12Validator.Validate(wordTestDocument);
-        await Assert.That(o12actual).HasSingleItem(); // The value 'actual' should contain one validation error for 'doNotEmbedSmartTags' in the test document.
+        await Assert.That(o12actual).IsEmpty();
 
         // Office2010
         var o14actual = O14Validator.Validate(wordTestDocument);
-        await Assert.That(o14actual).HasSingleItem(); // The value 'actual' should contain one validation error for 'doNotEmbedSmartTags' in the test document.
+        await Assert.That(o14actual).IsEmpty();
     }
 
     /// <summary>
@@ -2231,11 +2231,11 @@ public class OpenXmlValidatorTest
         actual = O12Validator.Validate(wordTestDocument);
 
         // There are Office2010 elements and attributes in the document, so there are should validation errors.
-        await Assert.That(actual.Count()).IsEqualTo(34); // The value 'actual' should contain 34 validation error including 'doNotEmbedSmartTags' in the test document.
+        await Assert.That(actual.Count()).IsEqualTo(33);
 
         // Office2010
         actual = O14Validator.Validate(wordTestDocument);
-        await Assert.That(actual).HasSingleItem(); // The value 'actual' should contain one validation error for 'doNotEmbedSmartTags' in the test document.
+        await Assert.That(actual).IsEmpty();
     }
 
     /// <summary>
@@ -3024,7 +3024,7 @@ public class OpenXmlValidatorTest
 
         // Office2010
         actual = O14Validator.Validate(wordTestDocument);
-        await Assert.That(actual).HasSingleItem(); // The value 'actual' should contain one validation error for 'doNotEmbedSmartTags' in the test document.
+        await Assert.That(actual).IsEmpty();
 
         // the following line should throw exception.
         Assert.ThrowsExactly<InvalidOperationException>(() =>

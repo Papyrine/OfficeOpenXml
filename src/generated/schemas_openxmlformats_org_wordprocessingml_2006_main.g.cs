@@ -8719,6 +8719,7 @@ public partial class PermEnd : OpenXmlLeafElement
 ///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -8749,6 +8750,7 @@ public partial class InsertedRun : RunTrackChangeType
                     Particle.Choice([
                         Particle.Group(0, 0, [
                             Particle.Choice([
+                                Particle.Element(SmartTagRun.ElementType),
                                 Particle.Element(SdtRun.ElementType),
                                 Particle.Group(0, 0, [
                                     Particle.Choice([
@@ -8890,6 +8892,7 @@ public partial class InsertedRun : RunTrackChangeType
 ///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -8920,6 +8923,7 @@ public partial class DeletedRun : RunTrackChangeType
                     Particle.Choice([
                         Particle.Group(0, 0, [
                             Particle.Choice([
+                                Particle.Element(SmartTagRun.ElementType),
                                 Particle.Element(SdtRun.ElementType),
                                 Particle.Group(0, 0, [
                                     Particle.Choice([
@@ -9061,6 +9065,7 @@ public partial class DeletedRun : RunTrackChangeType
 ///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -9091,6 +9096,7 @@ public partial class MoveFromRun : RunTrackChangeType
                     Particle.Choice([
                         Particle.Group(0, 0, [
                             Particle.Choice([
+                                Particle.Element(SmartTagRun.ElementType),
                                 Particle.Element(SdtRun.ElementType),
                                 Particle.Group(0, 0, [
                                     Particle.Choice([
@@ -9232,6 +9238,7 @@ public partial class MoveFromRun : RunTrackChangeType
 ///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -9262,6 +9269,7 @@ public partial class MoveToRun : RunTrackChangeType
                     Particle.Choice([
                         Particle.Group(0, 0, [
                             Particle.Choice([
+                                Particle.Element(SmartTagRun.ElementType),
                                 Particle.Element(SdtRun.ElementType),
                                 Particle.Group(0, 0, [
                                     Particle.Choice([
@@ -9399,6 +9407,7 @@ public partial class MoveToRun : RunTrackChangeType
 ///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -9484,6 +9493,7 @@ public abstract partial class RunTrackChangeType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictInsertion());
         builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictDeletion());
         builder.AddChild(SdtRun.ElementType, static () => new SdtRun());
+        builder.AddChild(SmartTagRun.ElementType, static () => new SmartTagRun());
         builder.AddChild(CustomXmlInsRangeStart.ElementType, static () => new CustomXmlInsRangeStart());
         builder.AddChild(CustomXmlDelRangeStart.ElementType, static () => new CustomXmlDelRangeStart());
         builder.AddChild(CustomXmlMoveFromRangeStart.ElementType, static () => new CustomXmlMoveFromRangeStart());
@@ -9951,6 +9961,7 @@ public partial class SdtBlock : SdtElement
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -10054,6 +10065,7 @@ public partial class Paragraph : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictDeletion());
         builder.AddChild(SdtRun.ElementType, static () => new SdtRun());
         builder.AddChild(SimpleField.ElementType, static () => new SimpleField());
+        builder.AddChild(SmartTagRun.ElementType, static () => new SmartTagRun());
         builder.AddChild(CustomXmlInsRangeStart.ElementType, static () => new CustomXmlInsRangeStart());
         builder.AddChild(CustomXmlDelRangeStart.ElementType, static () => new CustomXmlDelRangeStart());
         builder.AddChild(CustomXmlMoveFromRangeStart.ElementType, static () => new CustomXmlMoveFromRangeStart());
@@ -10089,6 +10101,7 @@ public partial class Paragraph : OpenXmlCompositeElement
                         Particle.Choice([
                             Particle.Group(0, 0, [
                                 Particle.Choice([
+                                    Particle.Element(SmartTagRun.ElementType),
                                     Particle.Element(SdtRun.ElementType),
                                     Particle.Group(0, 0, [
                                         Particle.Choice([
@@ -11270,6 +11283,7 @@ public partial class SdtCell : SdtElement
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -11349,6 +11363,7 @@ public partial class CustomXmlRun : CustomXmlElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictDeletion());
         builder.AddChild(SdtRun.ElementType, static () => new SdtRun());
         builder.AddChild(SimpleField.ElementType, static () => new SimpleField());
+        builder.AddChild(SmartTagRun.ElementType, static () => new SmartTagRun());
         builder.AddChild(CustomXmlInsRangeStart.ElementType, static () => new CustomXmlInsRangeStart());
         builder.AddChild(CustomXmlDelRangeStart.ElementType, static () => new CustomXmlDelRangeStart());
         builder.AddChild(CustomXmlMoveFromRangeStart.ElementType, static () => new CustomXmlMoveFromRangeStart());
@@ -11368,6 +11383,7 @@ public partial class CustomXmlRun : CustomXmlElement
                         Particle.Choice([
                             Particle.Group(0, 0, [
                                 Particle.Choice([
+                                    Particle.Element(SmartTagRun.ElementType),
                                     Particle.Element(SdtRun.ElementType),
                                     Particle.Group(0, 0, [
                                         Particle.Choice([
@@ -11511,6 +11527,7 @@ public partial class CustomXmlRun : CustomXmlElement
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -11599,6 +11616,7 @@ public partial class SimpleField : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictDeletion());
         builder.AddChild(SdtRun.ElementType, static () => new SdtRun());
         builder.AddChild(SimpleField.ElementType, static () => new SimpleField());
+        builder.AddChild(SmartTagRun.ElementType, static () => new SmartTagRun());
         builder.AddChild(CustomXmlInsRangeStart.ElementType, static () => new CustomXmlInsRangeStart());
         builder.AddChild(CustomXmlDelRangeStart.ElementType, static () => new CustomXmlDelRangeStart());
         builder.AddChild(CustomXmlMoveFromRangeStart.ElementType, static () => new CustomXmlMoveFromRangeStart());
@@ -11621,6 +11639,7 @@ public partial class SimpleField : OpenXmlCompositeElement
                         Particle.Choice([
                             Particle.Group(0, 0, [
                                 Particle.Choice([
+                                    Particle.Element(SmartTagRun.ElementType),
                                     Particle.Element(SdtRun.ElementType),
                                     Particle.Group(0, 0, [
                                         Particle.Choice([
@@ -11766,6 +11785,7 @@ public partial class SimpleField : OpenXmlCompositeElement
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -11862,6 +11882,7 @@ public partial class Hyperlink : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictDeletion());
         builder.AddChild(SdtRun.ElementType, static () => new SdtRun());
         builder.AddChild(SimpleField.ElementType, static () => new SimpleField());
+        builder.AddChild(SmartTagRun.ElementType, static () => new SmartTagRun());
         builder.AddChild(CustomXmlInsRangeStart.ElementType, static () => new CustomXmlInsRangeStart());
         builder.AddChild(CustomXmlDelRangeStart.ElementType, static () => new CustomXmlDelRangeStart());
         builder.AddChild(CustomXmlMoveFromRangeStart.ElementType, static () => new CustomXmlMoveFromRangeStart());
@@ -11885,6 +11906,7 @@ public partial class Hyperlink : OpenXmlCompositeElement
                     Particle.Choice([
                         Particle.Group(0, 0, [
                             Particle.Choice([
+                                Particle.Element(SmartTagRun.ElementType),
                                 Particle.Element(SdtRun.ElementType),
                                 Particle.Group(0, 0, [
                                     Particle.Choice([
@@ -12031,6 +12053,7 @@ public partial class Hyperlink : OpenXmlCompositeElement
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -12113,6 +12136,7 @@ public partial class BidirectionalOverride : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictDeletion());
         builder.AddChild(SdtRun.ElementType, static () => new SdtRun());
         builder.AddChild(SimpleField.ElementType, static () => new SimpleField());
+        builder.AddChild(SmartTagRun.ElementType, static () => new SmartTagRun());
         builder.AddChild(CustomXmlInsRangeStart.ElementType, static () => new CustomXmlInsRangeStart());
         builder.AddChild(CustomXmlDelRangeStart.ElementType, static () => new CustomXmlDelRangeStart());
         builder.AddChild(CustomXmlMoveFromRangeStart.ElementType, static () => new CustomXmlMoveFromRangeStart());
@@ -12131,6 +12155,7 @@ public partial class BidirectionalOverride : OpenXmlCompositeElement
                     Particle.Choice([
                         Particle.Group(0, 0, [
                             Particle.Choice([
+                                Particle.Element(SmartTagRun.ElementType),
                                 Particle.Element(SdtRun.ElementType),
                                 Particle.Group(0, 0, [
                                     Particle.Choice([
@@ -12276,6 +12301,7 @@ public partial class BidirectionalOverride : OpenXmlCompositeElement
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -12358,6 +12384,7 @@ public partial class BidirectionalEmbedding : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictDeletion());
         builder.AddChild(SdtRun.ElementType, static () => new SdtRun());
         builder.AddChild(SimpleField.ElementType, static () => new SimpleField());
+        builder.AddChild(SmartTagRun.ElementType, static () => new SmartTagRun());
         builder.AddChild(CustomXmlInsRangeStart.ElementType, static () => new CustomXmlInsRangeStart());
         builder.AddChild(CustomXmlDelRangeStart.ElementType, static () => new CustomXmlDelRangeStart());
         builder.AddChild(CustomXmlMoveFromRangeStart.ElementType, static () => new CustomXmlMoveFromRangeStart());
@@ -12376,6 +12403,7 @@ public partial class BidirectionalEmbedding : OpenXmlCompositeElement
                     Particle.Choice([
                         Particle.Group(0, 0, [
                             Particle.Choice([
+                                Particle.Element(SmartTagRun.ElementType),
                                 Particle.Element(SdtRun.ElementType),
                                 Particle.Group(0, 0, [
                                     Particle.Choice([
@@ -15239,6 +15267,7 @@ public abstract partial class HeaderFooterType : OpenXmlCompositeElement
 ///   <item><see cref="UICompatibleWith97To2003" /> <c>&lt;w:uiCompat97To2003></c></item>
 ///   <item><see cref="DoNotIncludeSubdocsInStats" /> <c>&lt;w:doNotIncludeSubdocsInStats></c></item>
 ///   <item><see cref="DoNotAutoCompressPictures" /> <c>&lt;w:doNotAutoCompressPictures></c></item>
+///   <item><see cref="DoNotEmbedSmartTags" /> <c>&lt;w:doNotEmbedSmartTags></c></item>
 ///   <item><see cref="Office2013.Word.ChartTrackingRefBased" /> <c>&lt;w15:chartTrackingRefBased></c></item>
 ///   <item><see cref="ProofState" /> <c>&lt;w:proofState></c></item>
 ///   <item><see cref="ReadModeInkLockDown" /> <c>&lt;w:readModeInkLockDown></c></item>
@@ -15246,6 +15275,7 @@ public abstract partial class HeaderFooterType : OpenXmlCompositeElement
 ///   <item><see cref="SaveThroughXslt" /> <c>&lt;w:saveThroughXslt></c></item>
 ///   <item><see cref="HeaderShapeDefaults" /> <c>&lt;w:hdrShapeDefaults></c></item>
 ///   <item><see cref="ShapeDefaults" /> <c>&lt;w:shapeDefaults></c></item>
+///   <item><see cref="SmartTagType" /> <c>&lt;w:smartTagType></c></item>
 ///   <item><see cref="AttachedSchema" /> <c>&lt;w:attachedSchema></c></item>
 ///   <item><see cref="DecimalSymbol" /> <c>&lt;w:decimalSymbol></c></item>
 ///   <item><see cref="ListSeparator" /> <c>&lt;w:listSeparator></c></item>
@@ -15360,6 +15390,7 @@ public partial class Settings : OpenXmlPartRootElement
         builder.AddChild(UICompatibleWith97To2003.ElementType, static () => new UICompatibleWith97To2003());
         builder.AddChild(DoNotIncludeSubdocsInStats.ElementType, static () => new DoNotIncludeSubdocsInStats());
         builder.AddChild(DoNotAutoCompressPictures.ElementType, static () => new DoNotAutoCompressPictures());
+        builder.AddChild(DoNotEmbedSmartTags.ElementType, static () => new DoNotEmbedSmartTags());
         builder.AddChild(OfficeOpenXml.Office2013.Word.ChartTrackingRefBased.ElementType, static () => new OfficeOpenXml.Office2013.Word.ChartTrackingRefBased());
         builder.AddChild(ProofState.ElementType, static () => new ProofState());
         builder.AddChild(ReadModeInkLockDown.ElementType, static () => new ReadModeInkLockDown());
@@ -15367,6 +15398,7 @@ public partial class Settings : OpenXmlPartRootElement
         builder.AddChild(SaveThroughXslt.ElementType, static () => new SaveThroughXslt());
         builder.AddChild(HeaderShapeDefaults.ElementType, static () => new HeaderShapeDefaults());
         builder.AddChild(ShapeDefaults.ElementType, static () => new ShapeDefaults());
+        builder.AddChild(SmartTagType.ElementType, static () => new SmartTagType());
         builder.AddChild(AttachedSchema.ElementType, static () => new AttachedSchema());
         builder.AddChild(DecimalSymbol.ElementType, static () => new DecimalSymbol());
         builder.AddChild(ListSeparator.ElementType, static () => new ListSeparator());
@@ -15487,8 +15519,10 @@ public partial class Settings : OpenXmlPartRootElement
             Particle.Element(ForceUpgrade.ElementType, 0, 1),
             Particle.Element(Captions.ElementType, 0, 1),
             Particle.Element(ReadModeInkLockDown.ElementType, 0, 1),
+            Particle.Element(SmartTagType.ElementType, 0, 0),
             Particle.Element(OfficeOpenXml.CustomXmlSchemaReferences.SchemaLibrary.ElementType, 0, 1),
             Particle.Element(ShapeDefaults.ElementType, 0, 1),
+            Particle.Element(DoNotEmbedSmartTags.ElementType, 0, 1),
             Particle.Element(DecimalSymbol.ElementType, 0, 1),
             Particle.Element(ListSeparator.ElementType, 0, 1),
             Particle.Element(OfficeOpenXml.Office2010.Word.DocumentId.ElementType, 0, 1, version: FileFormatVersions.Office2010),
@@ -15601,6 +15635,7 @@ public partial class Settings : OpenXmlPartRootElement
 ///   <item><see cref="Wordprocessing.DoNotSaveAsSingleFile" /> <c>&lt;w:doNotSaveAsSingleFile></c></item>
 ///   <item><see cref="Wordprocessing.DoNotOrganizeInFolder" /> <c>&lt;w:doNotOrganizeInFolder></c></item>
 ///   <item><see cref="Wordprocessing.DoNotUseLongFileNames" /> <c>&lt;w:doNotUseLongFileNames></c></item>
+///   <item><see cref="Wordprocessing.SaveSmartTagsAsXml" /> <c>&lt;w:saveSmartTagsAsXml></c></item>
 ///   <item><see cref="Wordprocessing.WebPageEncoding" /> <c>&lt;w:encoding></c></item>
 ///   <item><see cref="Wordprocessing.TargetScreenSize" /> <c>&lt;w:targetScreenSz></c></item>
 /// </list>
@@ -15631,6 +15666,7 @@ public partial class WebSettings : OpenXmlPartRootElement
         builder.AddChild(DoNotSaveAsSingleFile.ElementType, static () => new DoNotSaveAsSingleFile());
         builder.AddChild(DoNotOrganizeInFolder.ElementType, static () => new DoNotOrganizeInFolder());
         builder.AddChild(DoNotUseLongFileNames.ElementType, static () => new DoNotUseLongFileNames());
+        builder.AddChild(SaveSmartTagsAsXml.ElementType, static () => new SaveSmartTagsAsXml());
         builder.AddChild(WebPageEncoding.ElementType, static () => new WebPageEncoding());
         builder.AddChild(TargetScreenSize.ElementType, static () => new TargetScreenSize());
         builder.Particle = Particle.Sequence([
@@ -15645,7 +15681,8 @@ public partial class WebSettings : OpenXmlPartRootElement
             Particle.Element(DoNotOrganizeInFolder.ElementType, 0, 1),
             Particle.Element(DoNotUseLongFileNames.ElementType, 0, 1),
             Particle.Element(PixelsPerInch.ElementType, 0, 1),
-            Particle.Element(TargetScreenSize.ElementType, 0, 1)]);
+            Particle.Element(TargetScreenSize.ElementType, 0, 1),
+            Particle.Element(SaveSmartTagsAsXml.ElementType, 0, 1)]);
     }
 
     /// <summary>Represents w:frameset</summary>
@@ -15683,6 +15720,9 @@ public partial class WebSettings : OpenXmlPartRootElement
 
     /// <summary>Represents w:targetScreenSz</summary>
     public TargetScreenSize? TargetScreenSize { get => GetElement(TargetScreenSize.ElementType) as TargetScreenSize; set => SetElement(value, TargetScreenSize.ElementType); }
+
+    /// <summary>Represents w:saveSmartTagsAsXml</summary>
+    public SaveSmartTagsAsXml? SaveSmartTagsAsXml { get => GetElement(SaveSmartTagsAsXml.ElementType) as SaveSmartTagsAsXml; set => SetElement(value, SaveSmartTagsAsXml.ElementType); }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<WebSettings>(deep);
 
@@ -19530,6 +19570,7 @@ public partial class SdtContentBlock : OpenXmlCompositeElement
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -19608,6 +19649,7 @@ public partial class SdtContentRun : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictDeletion());
         builder.AddChild(SdtRun.ElementType, static () => new SdtRun());
         builder.AddChild(SimpleField.ElementType, static () => new SimpleField());
+        builder.AddChild(SmartTagRun.ElementType, static () => new SmartTagRun());
         builder.AddChild(CustomXmlInsRangeStart.ElementType, static () => new CustomXmlInsRangeStart());
         builder.AddChild(CustomXmlDelRangeStart.ElementType, static () => new CustomXmlDelRangeStart());
         builder.AddChild(CustomXmlMoveFromRangeStart.ElementType, static () => new CustomXmlMoveFromRangeStart());
@@ -19629,6 +19671,7 @@ public partial class SdtContentRun : OpenXmlCompositeElement
                         Particle.Choice([
                             Particle.Group(0, 0, [
                                 Particle.Choice([
+                                    Particle.Element(SmartTagRun.ElementType),
                                     Particle.Element(SdtRun.ElementType),
                                     Particle.Group(0, 0, [
                                         Particle.Choice([
@@ -29724,6 +29767,362 @@ public partial class LevelOverride : OpenXmlCompositeElement
     public Level? Level { get => GetElement(Level.ElementType) as Level; set => SetElement(value, Level.ElementType); }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<LevelOverride>(deep);
+}
+
+/// <summary>
+/// <para>Inline-Level Smart Tag.</para>
+/// <para>The w:smartTag element.</para>
+/// </summary>
+/// <remarks>
+/// <para>Child types:</para>
+/// <list type="bullet">
+///   <item><see cref="Math.Accent" /> <c>&lt;m:acc></c></item>
+///   <item><see cref="Math.Bar" /> <c>&lt;m:bar></c></item>
+///   <item><see cref="Math.BorderBox" /> <c>&lt;m:borderBox></c></item>
+///   <item><see cref="Math.Box" /> <c>&lt;m:box></c></item>
+///   <item><see cref="Math.Delimiter" /> <c>&lt;m:d></c></item>
+///   <item><see cref="Math.EquationArray" /> <c>&lt;m:eqArr></c></item>
+///   <item><see cref="Math.Fraction" /> <c>&lt;m:f></c></item>
+///   <item><see cref="Math.MathFunction" /> <c>&lt;m:func></c></item>
+///   <item><see cref="Math.GroupChar" /> <c>&lt;m:groupChr></c></item>
+///   <item><see cref="Math.LimitLower" /> <c>&lt;m:limLow></c></item>
+///   <item><see cref="Math.LimitUpper" /> <c>&lt;m:limUpp></c></item>
+///   <item><see cref="Math.Matrix" /> <c>&lt;m:m></c></item>
+///   <item><see cref="Math.Nary" /> <c>&lt;m:nary></c></item>
+///   <item><see cref="Math.OfficeMath" /> <c>&lt;m:oMath></c></item>
+///   <item><see cref="Math.Paragraph" /> <c>&lt;m:oMathPara></c></item>
+///   <item><see cref="Math.Phantom" /> <c>&lt;m:phant></c></item>
+///   <item><see cref="Math.Run" /> <c>&lt;m:r></c></item>
+///   <item><see cref="Math.Radical" /> <c>&lt;m:rad></c></item>
+///   <item><see cref="Math.PreSubSuper" /> <c>&lt;m:sPre></c></item>
+///   <item><see cref="Math.Subscript" /> <c>&lt;m:sSub></c></item>
+///   <item><see cref="Math.SubSuperscript" /> <c>&lt;m:sSubSup></c></item>
+///   <item><see cref="Math.Superscript" /> <c>&lt;m:sSup></c></item>
+///   <item><see cref="BidirectionalOverride" /> <c>&lt;w:bdo></c></item>
+///   <item><see cref="BookmarkStart" /> <c>&lt;w:bookmarkStart></c></item>
+///   <item><see cref="ContentPart" /> <c>&lt;w:contentPart></c></item>
+///   <item><see cref="CustomXmlRun" /> <c>&lt;w:customXml></c></item>
+///   <item><see cref="BidirectionalEmbedding" /> <c>&lt;w:dir></c></item>
+///   <item><see cref="Hyperlink" /> <c>&lt;w:hyperlink></c></item>
+///   <item><see cref="CustomXmlInsRangeEnd" /> <c>&lt;w:customXmlInsRangeEnd></c></item>
+///   <item><see cref="CustomXmlDelRangeEnd" /> <c>&lt;w:customXmlDelRangeEnd></c></item>
+///   <item><see cref="CustomXmlMoveFromRangeEnd" /> <c>&lt;w:customXmlMoveFromRangeEnd></c></item>
+///   <item><see cref="CustomXmlMoveToRangeEnd" /> <c>&lt;w:customXmlMoveToRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeEnd" /> <c>&lt;w14:customXmlConflictInsRangeEnd></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeEnd" /> <c>&lt;w14:customXmlConflictDelRangeEnd></c></item>
+///   <item><see cref="BookmarkEnd" /> <c>&lt;w:bookmarkEnd></c></item>
+///   <item><see cref="CommentRangeStart" /> <c>&lt;w:commentRangeStart></c></item>
+///   <item><see cref="CommentRangeEnd" /> <c>&lt;w:commentRangeEnd></c></item>
+///   <item><see cref="MoveFromRangeEnd" /> <c>&lt;w:moveFromRangeEnd></c></item>
+///   <item><see cref="MoveToRangeEnd" /> <c>&lt;w:moveToRangeEnd></c></item>
+///   <item><see cref="MoveFromRangeStart" /> <c>&lt;w:moveFromRangeStart></c></item>
+///   <item><see cref="MoveToRangeStart" /> <c>&lt;w:moveToRangeStart></c></item>
+///   <item><see cref="PermEnd" /> <c>&lt;w:permEnd></c></item>
+///   <item><see cref="PermStart" /> <c>&lt;w:permStart></c></item>
+///   <item><see cref="ProofError" /> <c>&lt;w:proofErr></c></item>
+///   <item><see cref="Run" /> <c>&lt;w:r></c></item>
+///   <item><see cref="SubDocumentReference" /> <c>&lt;w:subDoc></c></item>
+///   <item><see cref="InsertedRun" /> <c>&lt;w:ins></c></item>
+///   <item><see cref="DeletedRun" /> <c>&lt;w:del></c></item>
+///   <item><see cref="MoveFromRun" /> <c>&lt;w:moveFrom></c></item>
+///   <item><see cref="MoveToRun" /> <c>&lt;w:moveTo></c></item>
+///   <item><see cref="Office2010.Word.RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
+///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
+///   <item><see cref="SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.SmartTagProperties" /> <c>&lt;w:smartTagPr></c></item>
+///   <item><see cref="SmartTagRun" /> <c>&lt;w:smartTag></c></item>
+///   <item><see cref="CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
+///   <item><see cref="CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
+///   <item><see cref="CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
+///   <item><see cref="CustomXmlMoveToRangeStart" /> <c>&lt;w:customXmlMoveToRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictInsertionRangeStart" /> <c>&lt;w14:customXmlConflictInsRangeStart></c></item>
+///   <item><see cref="Office2010.Word.CustomXmlConflictDeletionRangeStart" /> <c>&lt;w14:customXmlConflictDelRangeStart></c></item>
+/// </list>
+/// </remarks>
+public partial class SmartTagRun : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w, "smartTag"), new(Ns.w, "CT_SmartTagRun"));
+
+    public SmartTagRun() { }
+
+    public SmartTagRun(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
+
+    public SmartTagRun(params OpenXmlElement[] childElements) : base(childElements) { }
+
+    public SmartTagRun(string outerXml) : base(outerXml) { }
+
+    /// <summary>Smart Tag Namespace. Represents w:uri in the schema</summary>
+    public StringValue? Uri { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
+
+    /// <summary>Smart Tag Name. Represents w:element in the schema</summary>
+    public StringValue? Element { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.AddChild(OfficeOpenXml.Math.Accent.ElementType, static () => new OfficeOpenXml.Math.Accent());
+        builder.AddChild(OfficeOpenXml.Math.Bar.ElementType, static () => new OfficeOpenXml.Math.Bar());
+        builder.AddChild(OfficeOpenXml.Math.BorderBox.ElementType, static () => new OfficeOpenXml.Math.BorderBox());
+        builder.AddChild(OfficeOpenXml.Math.Box.ElementType, static () => new OfficeOpenXml.Math.Box());
+        builder.AddChild(OfficeOpenXml.Math.Delimiter.ElementType, static () => new OfficeOpenXml.Math.Delimiter());
+        builder.AddChild(OfficeOpenXml.Math.EquationArray.ElementType, static () => new OfficeOpenXml.Math.EquationArray());
+        builder.AddChild(OfficeOpenXml.Math.Fraction.ElementType, static () => new OfficeOpenXml.Math.Fraction());
+        builder.AddChild(OfficeOpenXml.Math.MathFunction.ElementType, static () => new OfficeOpenXml.Math.MathFunction());
+        builder.AddChild(OfficeOpenXml.Math.GroupChar.ElementType, static () => new OfficeOpenXml.Math.GroupChar());
+        builder.AddChild(OfficeOpenXml.Math.LimitLower.ElementType, static () => new OfficeOpenXml.Math.LimitLower());
+        builder.AddChild(OfficeOpenXml.Math.LimitUpper.ElementType, static () => new OfficeOpenXml.Math.LimitUpper());
+        builder.AddChild(OfficeOpenXml.Math.Matrix.ElementType, static () => new OfficeOpenXml.Math.Matrix());
+        builder.AddChild(OfficeOpenXml.Math.Nary.ElementType, static () => new OfficeOpenXml.Math.Nary());
+        builder.AddChild(OfficeOpenXml.Math.OfficeMath.ElementType, static () => new OfficeOpenXml.Math.OfficeMath());
+        builder.AddChild(OfficeOpenXml.Math.Paragraph.ElementType, static () => new OfficeOpenXml.Math.Paragraph());
+        builder.AddChild(OfficeOpenXml.Math.Phantom.ElementType, static () => new OfficeOpenXml.Math.Phantom());
+        builder.AddChild(OfficeOpenXml.Math.Run.ElementType, static () => new OfficeOpenXml.Math.Run());
+        builder.AddChild(OfficeOpenXml.Math.Radical.ElementType, static () => new OfficeOpenXml.Math.Radical());
+        builder.AddChild(OfficeOpenXml.Math.PreSubSuper.ElementType, static () => new OfficeOpenXml.Math.PreSubSuper());
+        builder.AddChild(OfficeOpenXml.Math.Subscript.ElementType, static () => new OfficeOpenXml.Math.Subscript());
+        builder.AddChild(OfficeOpenXml.Math.SubSuperscript.ElementType, static () => new OfficeOpenXml.Math.SubSuperscript());
+        builder.AddChild(OfficeOpenXml.Math.Superscript.ElementType, static () => new OfficeOpenXml.Math.Superscript());
+        builder.AddChild(BidirectionalOverride.ElementType, static () => new BidirectionalOverride());
+        builder.AddChild(BookmarkStart.ElementType, static () => new BookmarkStart());
+        builder.AddChild(ContentPart.ElementType, static () => new ContentPart());
+        builder.AddChild(CustomXmlRun.ElementType, static () => new CustomXmlRun());
+        builder.AddChild(BidirectionalEmbedding.ElementType, static () => new BidirectionalEmbedding());
+        builder.AddChild(Hyperlink.ElementType, static () => new Hyperlink());
+        builder.AddChild(CustomXmlInsRangeEnd.ElementType, static () => new CustomXmlInsRangeEnd());
+        builder.AddChild(CustomXmlDelRangeEnd.ElementType, static () => new CustomXmlDelRangeEnd());
+        builder.AddChild(CustomXmlMoveFromRangeEnd.ElementType, static () => new CustomXmlMoveFromRangeEnd());
+        builder.AddChild(CustomXmlMoveToRangeEnd.ElementType, static () => new CustomXmlMoveToRangeEnd());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd());
+        builder.AddChild(BookmarkEnd.ElementType, static () => new BookmarkEnd());
+        builder.AddChild(CommentRangeStart.ElementType, static () => new CommentRangeStart());
+        builder.AddChild(CommentRangeEnd.ElementType, static () => new CommentRangeEnd());
+        builder.AddChild(MoveFromRangeEnd.ElementType, static () => new MoveFromRangeEnd());
+        builder.AddChild(MoveToRangeEnd.ElementType, static () => new MoveToRangeEnd());
+        builder.AddChild(MoveFromRangeStart.ElementType, static () => new MoveFromRangeStart());
+        builder.AddChild(MoveToRangeStart.ElementType, static () => new MoveToRangeStart());
+        builder.AddChild(PermEnd.ElementType, static () => new PermEnd());
+        builder.AddChild(PermStart.ElementType, static () => new PermStart());
+        builder.AddChild(ProofError.ElementType, static () => new ProofError());
+        builder.AddChild(Run.ElementType, static () => new Run());
+        builder.AddChild(SubDocumentReference.ElementType, static () => new SubDocumentReference());
+        builder.AddChild(InsertedRun.ElementType, static () => new InsertedRun());
+        builder.AddChild(DeletedRun.ElementType, static () => new DeletedRun());
+        builder.AddChild(MoveFromRun.ElementType, static () => new MoveFromRun());
+        builder.AddChild(MoveToRun.ElementType, static () => new MoveToRun());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictInsertion());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictDeletion());
+        builder.AddChild(SdtRun.ElementType, static () => new SdtRun());
+        builder.AddChild(SimpleField.ElementType, static () => new SimpleField());
+        builder.AddChild(SmartTagProperties.ElementType, static () => new SmartTagProperties());
+        builder.AddChild(SmartTagRun.ElementType, static () => new SmartTagRun());
+        builder.AddChild(CustomXmlInsRangeStart.ElementType, static () => new CustomXmlInsRangeStart());
+        builder.AddChild(CustomXmlDelRangeStart.ElementType, static () => new CustomXmlDelRangeStart());
+        builder.AddChild(CustomXmlMoveFromRangeStart.ElementType, static () => new CustomXmlMoveFromRangeStart());
+        builder.AddChild(CustomXmlMoveToRangeStart.ElementType, static () => new CustomXmlMoveToRangeStart());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart());
+        builder.AddChild(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, static () => new OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart());
+        builder.AddAttribute<StringValue>("w:uri", nameof(Uri));
+        builder.AddAttribute<StringValue>("w:element", nameof(Element), _ =>
+        {
+            _.AddValidator(RequiredValidator.Instance);
+            _.AddValidator(new StringValidator() { IsNcName = (true) });
+        });
+        builder.Particle = Particle.Sequence([
+            Particle.Element(SmartTagProperties.ElementType, 0, 1),
+            Particle.Group(0, 0, [
+                Particle.Choice([
+                    Particle.Group(0, 0, [
+                        Particle.Choice([
+                            Particle.Element(CustomXmlRun.ElementType),
+                            Particle.Element(SimpleField.ElementType, 0, 0),
+                            Particle.Element(Hyperlink.ElementType)])]),
+                    Particle.Group(0, 0, [
+                        Particle.Choice([
+                            Particle.Group(0, 0, [
+                                Particle.Choice([
+                                    Particle.Element(SmartTagRun.ElementType),
+                                    Particle.Element(SdtRun.ElementType),
+                                    Particle.Group(0, 0, [
+                                        Particle.Choice([
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Element(ProofError.ElementType, 0, 1),
+                                                            Particle.Element(PermStart.ElementType, 0, 1),
+                                                            Particle.Element(PermEnd.ElementType, 0, 1)])]),
+                                                    Particle.Group(0, 0, [
+                                                        Particle.Choice([
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(BookmarkStart.ElementType),
+                                                                    Particle.Element(BookmarkEnd.ElementType),
+                                                                    Particle.Element(CommentRangeStart.ElementType),
+                                                                    Particle.Element(CommentRangeEnd.ElementType)])]),
+                                                            Particle.Group(0, 0, [
+                                                                Particle.Choice([
+                                                                    Particle.Element(MoveFromRangeStart.ElementType),
+                                                                    Particle.Element(MoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(MoveToRangeStart.ElementType),
+                                                                    Particle.Element(MoveToRangeEnd.ElementType),
+                                                                    Particle.Element(CustomXmlInsRangeStart.ElementType),
+                                                                    Particle.Element(CustomXmlInsRangeEnd.ElementType),
+                                                                    Particle.Element(CustomXmlDelRangeStart.ElementType),
+                                                                    Particle.Element(CustomXmlDelRangeEnd.ElementType),
+                                                                    Particle.Element(CustomXmlMoveFromRangeStart.ElementType),
+                                                                    Particle.Element(CustomXmlMoveFromRangeEnd.ElementType),
+                                                                    Particle.Element(CustomXmlMoveToRangeStart.ElementType),
+                                                                    Particle.Element(CustomXmlMoveToRangeEnd.ElementType)])]),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictInsertionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeStart.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.CustomXmlConflictDeletionRangeEnd.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                                                    Particle.Element(InsertedRun.ElementType, 0, 1),
+                                                    Particle.Element(DeletedRun.ElementType, 0, 1),
+                                                    Particle.Element(MoveFromRun.ElementType),
+                                                    Particle.Element(MoveToRun.ElementType),
+                                                    Particle.Element(ContentPart.ElementType, 0, 0, version: FileFormatVersions.Office2010),
+                                                    Particle.Group(0, 1, version: FileFormatVersions.Office2010, [
+                                                        Particle.Sequence([
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictInsertion.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                                                            Particle.Element(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, 0, 1, version: FileFormatVersions.Office2010)])])])]),
+                                            Particle.Group(0, 0, [
+                                                Particle.Choice([
+                                                    Particle.Element(OfficeOpenXml.Math.Paragraph.ElementType),
+                                                    Particle.Element(OfficeOpenXml.Math.OfficeMath.ElementType),
+                                                    Particle.Group([
+                                                        Particle.Choice([
+                                                            Particle.Element(OfficeOpenXml.Math.Accent.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.Bar.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.Box.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.BorderBox.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.Delimiter.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.EquationArray.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.Fraction.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.MathFunction.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.GroupChar.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.LimitLower.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.LimitUpper.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.Matrix.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.Nary.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.Phantom.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.Radical.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.PreSubSuper.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.Subscript.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.SubSuperscript.ElementType),
+                                                            Particle.Element(OfficeOpenXml.Math.Superscript.ElementType),
+                                                            Particle.Group([
+                                                                Particle.Choice([
+                                                                    Particle.Element(OfficeOpenXml.Math.Run.ElementType)])])])])])])])])])]),
+                            Particle.Group([
+                                Particle.Choice([
+                                    Particle.Element(Run.ElementType)])]),
+                            Particle.Element(BidirectionalOverride.ElementType, 0, 1, version: FileFormatVersions.Office2010),
+                            Particle.Element(BidirectionalEmbedding.ElementType, 0, 1, version: FileFormatVersions.Office2010)])]),
+                    Particle.Element(SubDocumentReference.ElementType)])])]);
+    }
+
+    /// <summary>Represents w:smartTagPr</summary>
+    public SmartTagProperties? SmartTagProperties { get => GetElement(SmartTagProperties.ElementType) as SmartTagProperties; set => SetElement(value, SmartTagProperties.ElementType); }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SmartTagRun>(deep);
+}
+
+/// <summary>The w:smartTagPr element.</summary>
+/// <remarks>
+/// <para>Child types:</para>
+/// <list type="bullet">
+///   <item><see cref="CustomXmlAttribute" /> <c>&lt;w:attr></c></item>
+/// </list>
+/// </remarks>
+public partial class SmartTagProperties : OpenXmlCompositeElement
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w, "smartTagPr"), new(Ns.w, "CT_SmartTagPr"));
+
+    public SmartTagProperties() { }
+
+    public SmartTagProperties(IEnumerable<OpenXmlElement> childElements) : base(childElements) { }
+
+    public SmartTagProperties(params OpenXmlElement[] childElements) : base(childElements) { }
+
+    public SmartTagProperties(string outerXml) : base(outerXml) { }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.AddChild(CustomXmlAttribute.ElementType, static () => new CustomXmlAttribute());
+        builder.Particle = Particle.Sequence([
+            Particle.Element(CustomXmlAttribute.ElementType, 0, 0)]);
+    }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SmartTagProperties>(deep);
+}
+
+/// <summary>
+/// <para>Supplementary Smart Tag Information.</para>
+/// <para>The w:smartTagType element.</para>
+/// </summary>
+public partial class SmartTagType : OpenXmlLeafElement
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w, "smartTagType"), new(Ns.w, "CT_SmartTagType"));
+
+    /// <summary>Represents w:namespaceuri in the schema</summary>
+    public StringValue? SmartTagNamespace { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
+
+    /// <summary>Smart Tag Name. Represents w:name in the schema</summary>
+    public StringValue? Name { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
+
+    /// <summary>Smart Tag Supplemental URL. Represents w:url in the schema</summary>
+    public StringValue? Url { get => GetAttribute<StringValue>(); set => SetAttribute(value); }
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+        builder.AddAttribute<StringValue>("w:namespaceuri", nameof(SmartTagNamespace));
+        builder.AddAttribute<StringValue>("w:name", nameof(Name));
+        builder.AddAttribute<StringValue>("w:url", nameof(Url));
+    }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SmartTagType>(deep);
+}
+
+/// <summary>
+/// <para>Remove Smart Tags When Saving.</para>
+/// <para>The w:doNotEmbedSmartTags element.</para>
+/// </summary>
+public partial class DoNotEmbedSmartTags : OnOffType
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w, "doNotEmbedSmartTags"), new(Ns.w, "CT_OnOff"));
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<DoNotEmbedSmartTags>(deep);
+}
+
+/// <summary>
+/// <para>Save Smart Tag Data in XML Property Bag.</para>
+/// <para>The w:saveSmartTagsAsXml element.</para>
+/// </summary>
+public partial class SaveSmartTagsAsXml : OnOffType
+{
+    internal static readonly new OpenXmlSchemaType ElementType = new(new(Ns.w, "saveSmartTagsAsXml"), new(Ns.w, "CT_OnOff"));
+
+    internal override void ConfigureMetadata(ElementMetadata.Builder builder)
+    {
+        base.ConfigureMetadata(builder);
+        builder.SetSchema(ElementType);
+    }
+
+    public override OpenXmlElement CloneNode(bool deep) => CloneImp<SaveSmartTagsAsXml>(deep);
 }
 
 public readonly record struct OnOffOnlyValues : IEnumValue, IEnumValueFactory<OnOffOnlyValues>

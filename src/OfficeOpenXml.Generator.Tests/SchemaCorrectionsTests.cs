@@ -53,6 +53,11 @@ public class SchemaCorrectionsTests
 
     const string nonNegativeShort = "w:CT_NonNegativeShort/";
 
+    const string smartTag = "w:CT_SmartTagRun/w:smartTag";
+    const string customXml = "w:CT_CustomXmlRun/w:customXml";
+    const string settings = "w:CT_Settings/w:settings";
+    const string webSettings = "w:CT_WebSettings/w:webSettings";
+
     static readonly (string Name, string Type, string[] Attributes)[] lengths =
     [
         ("w:CT_FramePr/w:framePr", "UInt32Value", ["w:h"]),
@@ -656,14 +661,131 @@ public class SchemaCorrectionsTests
     {
         string[] types = [.. LengthTypes().Select(_ => _.Contains($"\"{name}\"") ? _.Replace(renamed, $"{renamed}2") : _)];
 
-        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(word, types));
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(word, [.. types, .. SmartTagTypes()]));
 
         // The base type is only looked for when the type itself has no attributes
         await Assert.That(exception.Message).Contains(name.TrimEnd('/'));
     }
 
     /// <summary>
-    /// The classes of the types that are renamed keep their names, and the type that is added gets one.
+    /// In the standard, a smart tag comes right before the content control. It has the same content as w:customXml.
+    /// </summary>
+    [Test]
+    public async Task RunsCanBeInSmartTags()
+    {
+        var types = ReadRunProperties().Types;
+        var custom = types.Single(_ => _.Name.ToString() == customXml);
+        var tag = types.Single(_ => _.Name.ToString() == smartTag);
+
+        const string content = "Group 0..0 (Choice 1..1 (w:hyperlink 1..1 Office2007, w:smartTag 1..1 Office2007, w:sdt 1..1 Office2007, w:r 0..0 Office2007))";
+        await Assert.That(Describe(custom.Particle!)).IsEqualTo($"Sequence 1..1 (w:customXmlPr 0..1 Office2007, {content})");
+        await Assert.That(Describe(tag.Particle!)).IsEqualTo($"Sequence 1..1 (w:smartTagPr 0..1 Office2007, {content})");
+
+        await Assert.That(custom.Children.Select(_ => _.Name.QName.Name)).IsEquivalentTo(
+            ["hyperlink", "smartTag", "sdt", "r"],
+            CollectionOrdering.Matching);
+        await Assert.That(tag.Children.Select(_ => $"{_.Name.QName.Name} {_.PropertyName}")).IsEquivalentTo(
+            ["smartTagPr SmartTagProperties", "hyperlink ", "smartTag ", "sdt ", "r "],
+            CollectionOrdering.Matching);
+    }
+
+    /// <summary>
+    /// Equations are in another file, which doesn't get the types.
+    /// </summary>
+    [Test]
+    public async Task EquationsCanHaveSmartTags()
+    {
+        const string oMath = "m:CT_OMath/m:oMath";
+        const string content = """{ "Kind": "Choice", "Items": [ { "Name": "w:CT_SdtRun/w:sdt" } ] }""";
+
+        var types = Read(officeMath, Type(run, runParticle), Type(control, controlParticle), Type(oMath, content)).Types;
+
+        await Assert.That(Describe(types[2].Particle!)).IsEqualTo("Choice 1..1 (w:smartTag 1..1 Office2007, w:sdt 1..1 Office2007)");
+        await Assert.That(types.Count).IsEqualTo(3);
+    }
+
+    /// <summary>
+    /// The abstract type of w:ins and w:del has no particle.
+    /// </summary>
+    [Test]
+    public async Task AbstractTypesHaveSmartTagsInTheirLists()
+    {
+        const string json =
+            """
+            {
+              "Name": "w:CT_RunTrackChange/",
+              "Summary": "",
+              "BaseClass": "",
+              "IsAbstract": true,
+              "AdditionalElements": [ "w:CT_R/w:r", "w:CT_SdtRun/w:sdt" ],
+              "Children": [ { "Name": "w:CT_SdtRun/w:sdt" }, { "Name": "w:CT_R/w:r" } ]
+            }
+            """;
+
+        var type = Read(word, [json, .. LengthTypes(), .. SmartTagTypes(), .. new[] {defaultRun, styleRun, listRun}.Select(_ => RunPropertiesType(_, null))]).Types[0];
+
+        await Assert.That(type.KnownChildren.Select(_ => _.ToString())).IsEquivalentTo(
+            ["w:CT_R/w:r", "w:CT_SdtRun/w:sdt", smartTag],
+            CollectionOrdering.Matching);
+        await Assert.That(type.Children.Select(_ => _.Name.ToString())).IsEquivalentTo(
+            [smartTag, "w:CT_SdtRun/w:sdt", "w:CT_R/w:r"],
+            CollectionOrdering.Matching);
+    }
+
+    [Test]
+    public async Task SettingsHaveThoseOfSmartTags()
+    {
+        var types = ReadRunProperties().Types;
+
+        await Assert.That(types.Where(_ => _.Name.ToString() is settings or webSettings).Select(_ => Describe(_.Particle!))).IsEquivalentTo(
+            [
+                "Sequence 1..1 (w:readModeInkLockDown 0..1 Office2007, w:smartTagType 0..0 Office2007, w:shapeDefaults 0..1 Office2007, w:doNotEmbedSmartTags 0..1 Office2007, w:decimalSymbol 0..1 Office2007)",
+                "Sequence 1..1 (w:targetScreenSz 0..1 Office2007, w:saveSmartTagsAsXml 0..1 Office2007)",
+            ],
+            CollectionOrdering.Matching);
+        await Assert.That(types.Where(_ => _.Name.ToString() is settings or webSettings).SelectMany(_ => _.Children).Select(_ => $"{_.Name.QName.Name} {_.PropertyName}")).IsEquivalentTo(
+            [
+                "readModeInkLockDown ",
+                "smartTagType ",
+                "shapeDefaults ",
+                "doNotEmbedSmartTags ",
+                "decimalSymbol ",
+                "targetScreenSz TargetScreenSize",
+                "saveSmartTagsAsXml SaveSmartTagsAsXml",
+            ],
+            CollectionOrdering.Matching);
+    }
+
+    [Test]
+    [Arguments(settings, "readModeInkLockDown")]
+    [Arguments(settings, "shapeDefaults")]
+    [Arguments(webSettings, "targetScreenSz")]
+    [Arguments(customXml, "customXmlPr")]
+    public async Task FailsWhenWhatIsNextToSmartTagsWasCorrected(string name, string next)
+    {
+        var types = SmartTagTypes().Select(_ => _.Contains($"\"{name}\"") ? _.Replace($"w:{next}\"", $"w:{next}2\"") : _);
+
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(word, [.. types, .. LengthTypes()]));
+
+        await Assert.That(exception.Message).Contains(name);
+    }
+
+    [Test]
+    public async Task FailsWhenSmartTagsWereAdded()
+    {
+        // The type
+        var ofType = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(word, [.. SmartTagTypes(), Type(smartTag, choice)]));
+        await Assert.That(ofType.Message).Contains(smartTag);
+
+        // An element with runs
+        var ofRuns = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(word, [.. SmartTagTypes().Select(_ => _.Replace("w:CT_Hyperlink/w:hyperlink", smartTag))]));
+        await Assert.That(ofRuns.Message).Contains(customXml);
+    }
+
+    /// <summary>
+    /// The classes of the types that are renamed keep their names, and the types that are added get one.
     /// </summary>
     [Test]
     public async Task CorrectedTypesHaveClasses()
@@ -681,6 +803,17 @@ public class SchemaCorrectionsTests
                 "dgm:CT_DiagramDefinitionExtension/a:ext First",
                 "am3d:CT_Model3DExtension/a:ext Second",
                 $"{diagramList} Third",
+            ],
+            CollectionOrdering.Matching);
+
+        await Assert.That(ReadClasses((customXml, "CustomXmlRun"))).IsEquivalentTo(
+            [
+                $"{customXml} CustomXmlRun",
+                $"{smartTag} SmartTagRun",
+                "w:CT_SmartTagPr/w:smartTagPr SmartTagProperties",
+                "w:CT_SmartTagType/w:smartTagType SmartTagType",
+                "w:CT_OnOff/w:doNotEmbedSmartTags DoNotEmbedSmartTags",
+                "w:CT_OnOff/w:saveSmartTagsAsXml SaveSmartTagsAsXml",
             ],
             CollectionOrdering.Matching);
     }
@@ -719,7 +852,7 @@ public class SchemaCorrectionsTests
                 Type(extension, extensionParticle),
             ]);
 
-    // The types with lengths have to be there too
+    // The types with lengths and those around smart tags have to be there too
     static SchemaNamespace ReadRunProperties(string? changed = null, Func<string, string>? change = null) =>
         Read(
             word,
@@ -727,7 +860,63 @@ public class SchemaCorrectionsTests
                 .. new[] {defaultRun, styleRun, listRun}
                     .Select(_ => RunPropertiesType(_, _ == changed ? change : null)),
                 .. LengthTypes(),
+                .. SmartTagTypes(),
             ]);
+
+    /// <summary>
+    /// As in the schema files, with fewer elements.
+    /// </summary>
+    static string[] SmartTagTypes() =>
+    [
+        Type(
+            customXml,
+            """
+            {
+              "Kind": "Sequence",
+              "Items": [
+                { "Name": "w:CT_CustomXmlPr/w:customXmlPr", "Occurs": [ { "Max": 1 } ] },
+                {
+                  "Kind": "Group",
+                  "Occurs": [ {} ],
+                  "Items": [
+                    {
+                      "Kind": "Choice",
+                      "Items": [
+                        { "Name": "w:CT_Hyperlink/w:hyperlink" },
+                        { "Name": "w:CT_SdtRun/w:sdt" },
+                        { "Name": "w:CT_R/w:r", "Occurs": [ {} ] }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+            """,
+            """[ { "Name": "w:CT_Hyperlink/w:hyperlink" }, { "Name": "w:CT_SdtRun/w:sdt" }, { "Name": "w:CT_R/w:r" } ]"""),
+        Type(
+            settings,
+            """
+            {
+              "Kind": "Sequence",
+              "Items": [
+                { "Name": "w:CT_ReadingModeInkLockDown/w:readModeInkLockDown", "Occurs": [ { "Max": 1 } ] },
+                { "Name": "w:CT_ShapeDefaults/w:shapeDefaults", "Occurs": [ { "Max": 1 } ] },
+                { "Name": "w:CT_String/w:decimalSymbol", "Occurs": [ { "Max": 1 } ] }
+              ]
+            }
+            """,
+            """
+            [
+              { "Name": "w:CT_ReadingModeInkLockDown/w:readModeInkLockDown" },
+              { "Name": "w:CT_ShapeDefaults/w:shapeDefaults" },
+              { "Name": "w:CT_String/w:decimalSymbol" }
+            ]
+            """),
+        Type(
+            webSettings,
+            """{ "Kind": "Sequence", "Items": [ { "Name": "w:CT_TargetScreenSz/w:targetScreenSz", "Occurs": [ { "Max": 1 } ] } ] }""",
+            """[ { "Name": "w:CT_TargetScreenSz/w:targetScreenSz", "PropertyName": "TargetScreenSize" } ]"""),
+    ];
 
     /// <summary>
     /// As in the schema files, with only the attributes that are lengths, and one type for all of an element's.

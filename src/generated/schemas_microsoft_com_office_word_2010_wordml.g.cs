@@ -85,6 +85,7 @@ file static class Ns
 ///   <item><see cref="RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
 ///   <item><see cref="RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="Wordprocessing.SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -116,6 +117,7 @@ public partial class RunConflictInsertion : RunTrackChangeType
                     Particle.Choice([
                         Particle.Group(0, 0, [
                             Particle.Choice([
+                                Particle.Element(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType),
                                 Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
                                 Particle.Group(0, 0, [
                                     Particle.Choice([
@@ -256,6 +258,7 @@ public partial class RunConflictInsertion : RunTrackChangeType
 ///   <item><see cref="RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
 ///   <item><see cref="RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="Wordprocessing.SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -287,6 +290,7 @@ public partial class RunConflictDeletion : RunTrackChangeType
                     Particle.Choice([
                         Particle.Group(0, 0, [
                             Particle.Choice([
+                                Particle.Element(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType),
                                 Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
                                 Particle.Group(0, 0, [
                                     Particle.Choice([
@@ -423,6 +427,7 @@ public partial class RunConflictDeletion : RunTrackChangeType
 ///   <item><see cref="RunConflictInsertion" /> <c>&lt;w14:conflictIns></c></item>
 ///   <item><see cref="RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
+///   <item><see cref="Wordprocessing.SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -508,6 +513,7 @@ public abstract partial class RunTrackChangeType : OpenXmlCompositeElement
         builder.AddChild(RunConflictInsertion.ElementType, static () => new RunConflictInsertion());
         builder.AddChild(RunConflictDeletion.ElementType, static () => new RunConflictDeletion());
         builder.AddChild(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.SdtRun());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.SmartTagRun());
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart());
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart());
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart());

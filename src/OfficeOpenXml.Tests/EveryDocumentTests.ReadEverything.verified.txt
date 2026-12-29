@@ -1,4 +1,4 @@
-﻿913 documents, of which 909 open
+﻿914 documents, of which 910 open
 
 # Documents and parts that throw: 7
 
@@ -12,7 +12,7 @@ TestFiles.missingcalcchainpart.xlsx /docMetadata/LabelInfo.xml: InvalidOperation
 
 # Attributes with text that isn't a value: 0
 
-# Elements without a class: 32
+# Elements without a class: 29
 
 <:worksheetEx14> of http://schemas.openxmlformats.org/spreadsheetml/2006/main in <x:ext> OfficeOpenXml.Spreadsheet.WorksheetExtension
   3 in 1 document:
@@ -118,14 +118,6 @@ TestFiles.missingcalcchainpart.xlsx /docMetadata/LabelInfo.xml: InvalidOperation
   1 in 1 document:
     TestFiles.mcdoc.docx
 
-<w:doNotEmbedSmartTags> of http://schemas.openxmlformats.org/wordprocessingml/2006/main in <w:settings> OfficeOpenXml.Wordprocessing.Settings
-  68 in 68 documents:
-    TestDataStorage.v2FxTestFiles.wordprocessing.Normalize.complex0.docx
-    TestDataStorage.v2FxTestFiles.wordprocessing.O12_templates.2007BusinessCalendar_SatSun_TP10169556.dotx
-    TestDataStorage.v2FxTestFiles.wordprocessing.O12_templates.2007_calendar2_TP10072666.dotx
-    TestDataStorage.v2FxTestFiles.wordprocessing.O12_templates.Agenda_TP10169557.dotx
-    and 64 more
-
 <w:p2> of http://schemas.openxmlformats.org/wordprocessingml/2006/main in <w:body> OfficeOpenXml.Wordprocessing.Body
   1 in 1 document:
     TestFiles.UnknownElement.docx
@@ -133,22 +125,6 @@ TestFiles.missingcalcchainpart.xlsx /docMetadata/LabelInfo.xml: InvalidOperation
 <w:pPr> of http://schemas.openxmlformats.org/wordprocessingml/2006/main in <w:pPr> OfficeOpenXml.Wordprocessing.ParagraphProperties
   1 in 1 document:
     TestFiles.5Errors.docx
-
-<w:smartTag> of http://schemas.openxmlformats.org/wordprocessingml/2006/main in <w:p> OfficeOpenXml.Wordprocessing.Paragraph
-  272 in 22 documents:
-    TestDataStorage.v2FxTestFiles.ForTestCase.comment.docx
-    TestDataStorage.v2FxTestFiles.ForTestCase.endnote.docx
-    TestDataStorage.v2FxTestFiles.ForTestCase.footnote.docx
-    TestDataStorage.v2FxTestFiles.bvt.complex2005_12rtm.docx
-    and 18 more
-
-<w:smartTagType> of http://schemas.openxmlformats.org/wordprocessingml/2006/main in <w:settings> OfficeOpenXml.Wordprocessing.Settings
-  75 in 22 documents:
-    TestDataStorage.v2FxTestFiles.ForTestCase.comment.docx
-    TestDataStorage.v2FxTestFiles.ForTestCase.endnote.docx
-    TestDataStorage.v2FxTestFiles.ForTestCase.footnote.docx
-    TestDataStorage.v2FxTestFiles.bvt.complex2005_12rtm.docx
-    and 18 more
 
 <wps:wsp> of http://schemas.microsoft.com/office/word/2008/6/28/wordprocessingShape in <a:graphicData> OfficeOpenXml.Drawing.GraphicData
   1 in 1 document:

@@ -58,6 +58,7 @@ public static partial class W
     public static readonly XName asciiTheme = w + "asciiTheme";
     public static readonly XName attachedSchema = w + "attachedSchema";
     public static readonly XName attachedTemplate = w + "attachedTemplate";
+    public static readonly XName attr = w + "attr";
     public static readonly XName author = w + "author";
     public static readonly XName autoCaption = w + "autoCaption";
     public static readonly XName autoCaptions = w + "autoCaptions";
@@ -247,6 +248,7 @@ public static partial class W
     public static readonly XName doNotBreakWrappedTables = w + "doNotBreakWrappedTables";
     public static readonly XName doNotDemarcateInvalidXml = w + "doNotDemarcateInvalidXml";
     public static readonly XName doNotDisplayPageBoundaries = w + "doNotDisplayPageBoundaries";
+    public static readonly XName doNotEmbedSmartTags = w + "doNotEmbedSmartTags";
     public static readonly XName doNotExpandShiftReturn = w + "doNotExpandShiftReturn";
     public static readonly XName doNotHyphenateCaps = w + "doNotHyphenateCaps";
     public static readonly XName doNotIncludeSubdocsInStats = w + "doNotIncludeSubdocsInStats";
@@ -290,6 +292,7 @@ public static partial class W
     public static readonly XName edGrp = w + "edGrp";
     public static readonly XName edit = w + "edit";
     public static readonly XName effect = w + "effect";
+    public static readonly XName element = w + "element";
     public static readonly XName em = w + "em";
     public static readonly XName embedBold = w + "embedBold";
     public static readonly XName embedBoldItalic = w + "embedBoldItalic";
@@ -496,6 +499,7 @@ public static partial class W
     public static readonly XName multiLine = w + "multiLine";
     public static readonly XName mwSmallCaps = w + "mwSmallCaps";
     public static readonly XName name = w + "name";
+    public static readonly XName namespaceuri = w + "namespaceuri";
     public static readonly XName next = w + "next";
     public static readonly XName nlCheck = w + "nlCheck";
     public static readonly XName noBorder = w + "noBorder";
@@ -630,6 +634,7 @@ public static partial class W
     public static readonly XName saveFormsData = w + "saveFormsData";
     public static readonly XName saveInvalidXml = w + "saveInvalidXml";
     public static readonly XName savePreviewPicture = w + "savePreviewPicture";
+    public static readonly XName saveSmartTagsAsXml = w + "saveSmartTagsAsXml";
     public static readonly XName saveSubsetFonts = w + "saveSubsetFonts";
     public static readonly XName saveThroughXslt = w + "saveThroughXslt";
     public static readonly XName saveXmlDataOnly = w + "saveXmlDataOnly";
@@ -658,6 +663,9 @@ public static partial class W
     public static readonly XName size = w + "size";
     public static readonly XName sizeAuto = w + "sizeAuto";
     public static readonly XName smallCaps = w + "smallCaps";
+    public static readonly XName smartTag = w + "smartTag";
+    public static readonly XName smartTagPr = w + "smartTagPr";
+    public static readonly XName smartTagType = w + "smartTagType";
     public static readonly XName snapToGrid = w + "snapToGrid";
     public static readonly XName softHyphen = w + "softHyphen";
     public static readonly XName solutionID = w + "solutionID";
@@ -792,6 +800,7 @@ public static partial class W
     public static readonly XName updateFields = w + "updateFields";
     public static readonly XName updateMode = w + "updateMode";
     public static readonly XName uri = w + "uri";
+    public static readonly XName url = w + "url";
     public static readonly XName usb0 = w + "usb0";
     public static readonly XName usb1 = w + "usb1";
     public static readonly XName usb2 = w + "usb2";

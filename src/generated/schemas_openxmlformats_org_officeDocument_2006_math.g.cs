@@ -1294,6 +1294,7 @@ public partial class Paragraph : OpenXmlCompositeElement
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -1368,6 +1369,7 @@ public partial class OfficeMath : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictDeletion());
         builder.AddChild(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.SdtRun());
         builder.AddChild(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, static () => new OfficeOpenXml.Wordprocessing.SimpleField());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.SmartTagRun());
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart());
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart());
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart());
@@ -1410,6 +1412,7 @@ public partial class OfficeMath : OpenXmlCompositeElement
                                     Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
                             Particle.Group(0, 0, [
                                 Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType),
                                     Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
                                     Particle.Group(0, 0, [
                                         Particle.Choice([
@@ -2430,6 +2433,7 @@ public partial class AccentProperties : OpenXmlCompositeElement
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -2491,6 +2495,7 @@ public partial class Base : OfficeMathArgumentType
                                     Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
                             Particle.Group(0, 0, [
                                 Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType),
                                     Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
                                     Particle.Group(0, 0, [
                                         Particle.Choice([
@@ -2626,6 +2631,7 @@ public partial class Base : OfficeMathArgumentType
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -2687,6 +2693,7 @@ public partial class Numerator : OfficeMathArgumentType
                                     Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
                             Particle.Group(0, 0, [
                                 Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType),
                                     Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
                                     Particle.Group(0, 0, [
                                         Particle.Choice([
@@ -2822,6 +2829,7 @@ public partial class Numerator : OfficeMathArgumentType
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -2883,6 +2891,7 @@ public partial class Denominator : OfficeMathArgumentType
                                     Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
                             Particle.Group(0, 0, [
                                 Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType),
                                     Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
                                     Particle.Group(0, 0, [
                                         Particle.Choice([
@@ -3018,6 +3027,7 @@ public partial class Denominator : OfficeMathArgumentType
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -3079,6 +3089,7 @@ public partial class FunctionName : OfficeMathArgumentType
                                     Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
                             Particle.Group(0, 0, [
                                 Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType),
                                     Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
                                     Particle.Group(0, 0, [
                                         Particle.Choice([
@@ -3217,6 +3228,7 @@ public partial class FunctionName : OfficeMathArgumentType
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -3278,6 +3290,7 @@ public partial class Limit : OfficeMathArgumentType
                                     Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
                             Particle.Group(0, 0, [
                                 Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType),
                                     Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
                                     Particle.Group(0, 0, [
                                         Particle.Choice([
@@ -3416,6 +3429,7 @@ public partial class Limit : OfficeMathArgumentType
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -3477,6 +3491,7 @@ public partial class SubArgument : OfficeMathArgumentType
                                     Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
                             Particle.Group(0, 0, [
                                 Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType),
                                     Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
                                     Particle.Group(0, 0, [
                                         Particle.Choice([
@@ -3615,6 +3630,7 @@ public partial class SubArgument : OfficeMathArgumentType
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -3676,6 +3692,7 @@ public partial class SuperArgument : OfficeMathArgumentType
                                     Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
                             Particle.Group(0, 0, [
                                 Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType),
                                     Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
                                     Particle.Group(0, 0, [
                                         Particle.Choice([
@@ -3811,6 +3828,7 @@ public partial class SuperArgument : OfficeMathArgumentType
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -3872,6 +3890,7 @@ public partial class Degree : OfficeMathArgumentType
                                     Particle.Element(OfficeOpenXml.Wordprocessing.Hyperlink.ElementType)])]),
                             Particle.Group(0, 0, [
                                 Particle.Choice([
+                                    Particle.Element(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType),
                                     Particle.Element(OfficeOpenXml.Wordprocessing.SdtRun.ElementType),
                                     Particle.Group(0, 0, [
                                         Particle.Choice([
@@ -4006,6 +4025,7 @@ public partial class Degree : OfficeMathArgumentType
 ///   <item><see cref="Office2010.Word.RunConflictDeletion" /> <c>&lt;w14:conflictDel></c></item>
 ///   <item><see cref="Wordprocessing.SdtRun" /> <c>&lt;w:sdt></c></item>
 ///   <item><see cref="Wordprocessing.SimpleField" /> <c>&lt;w:fldSimple></c></item>
+///   <item><see cref="Wordprocessing.SmartTagRun" /> <c>&lt;w:smartTag></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlInsRangeStart" /> <c>&lt;w:customXmlInsRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlDelRangeStart" /> <c>&lt;w:customXmlDelRangeStart></c></item>
 ///   <item><see cref="Wordprocessing.CustomXmlMoveFromRangeStart" /> <c>&lt;w:customXmlMoveFromRangeStart></c></item>
@@ -4081,6 +4101,7 @@ public abstract partial class OfficeMathArgumentType : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2010.Word.RunConflictDeletion.ElementType, static () => new OfficeOpenXml.Office2010.Word.RunConflictDeletion());
         builder.AddChild(OfficeOpenXml.Wordprocessing.SdtRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.SdtRun());
         builder.AddChild(OfficeOpenXml.Wordprocessing.SimpleField.ElementType, static () => new OfficeOpenXml.Wordprocessing.SimpleField());
+        builder.AddChild(OfficeOpenXml.Wordprocessing.SmartTagRun.ElementType, static () => new OfficeOpenXml.Wordprocessing.SmartTagRun());
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlInsRangeStart());
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlDelRangeStart());
         builder.AddChild(OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart.ElementType, static () => new OfficeOpenXml.Wordprocessing.CustomXmlMoveFromRangeStart());
