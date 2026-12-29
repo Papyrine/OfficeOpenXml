@@ -85,20 +85,22 @@ public partial class MailMergeRecipientDataPart
 
     void TryLoadRootElement()
     {
+        if (rootEle is not null)
+        {
+            return;
+        }
+
+        try
+        {
+            LoadDomTree<Wordprocessing.Recipients>();
+        }
+        catch (InvalidDataException)
+        {
+        }
+
         if (rootEle is null)
         {
-            try
-            {
-                LoadDomTree<Wordprocessing.Recipients>();
-            }
-            catch (InvalidDataException)
-            {
-            }
-
-            if (rootEle is null)
-            {
-                LoadDomTree<MailMergeRecipients>();
-            }
+            LoadDomTree<MailMergeRecipients>();
         }
     }
 }

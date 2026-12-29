@@ -12,19 +12,17 @@
     <File Path="../nuget.config" />
     <File Path="../readme.md" />
   </Folder>
-  <Folder Name="/src/">
-    <Project Path="OfficeOpenXml/OfficeOpenXml.csproj" />
-    <Project Path="OfficeOpenXml.AotSamples/OfficeOpenXml.AotSamples.csproj">
-      <Build Solution="Debug|*" Project="false" />
-    </Project>
-    <Project Path="OfficeOpenXml.Benchmarks/OfficeOpenXml.Benchmarks.csproj" />
-    <Project Path="OfficeOpenXml.Generator/OfficeOpenXml.Generator.csproj" />
-    <Project Path="OfficeOpenXml.Generator.Models/OfficeOpenXml.Generator.Models.csproj" />
-    <Project Path="OfficeOpenXml.Generator.Tests/OfficeOpenXml.Generator.Tests.csproj" />
-    <Project Path="OfficeOpenXml.Tests.Assets/OfficeOpenXml.Tests.Assets.csproj" />
-    <Project Path="OfficeOpenXml.Tests/OfficeOpenXml.Tests.csproj" />
-    <Project Path="OfficeOpenXml.Html/OfficeOpenXml.Html.csproj" />
-    <Project Path="OfficeOpenXml.Html.Benchmarks/OfficeOpenXml.Html.Benchmarks.csproj" />
-    <Project Path="OfficeOpenXml.Html.Tests/OfficeOpenXml.Html.Tests.csproj" />
-  </Folder>
+  <Project Path="OfficeOpenXml.AotSamples/OfficeOpenXml.AotSamples.csproj">
+    <Build Solution="Debug|*" Project="false" />
+  </Project>
+  <Project Path="OfficeOpenXml.Benchmarks/OfficeOpenXml.Benchmarks.csproj" />
+  <Project Path="OfficeOpenXml.Generator.Models/OfficeOpenXml.Generator.Models.csproj" />
+  <Project Path="OfficeOpenXml.Generator.Tests/OfficeOpenXml.Generator.Tests.csproj" />
+  <Project Path="OfficeOpenXml.Generator/OfficeOpenXml.Generator.csproj" />
+  <Project Path="OfficeOpenXml.Html.Benchmarks/OfficeOpenXml.Html.Benchmarks.csproj" />
+  <Project Path="OfficeOpenXml.Html.Tests/OfficeOpenXml.Html.Tests.csproj" />
+  <Project Path="OfficeOpenXml.Html/OfficeOpenXml.Html.csproj" />
+  <Project Path="OfficeOpenXml.Tests.Assets/OfficeOpenXml.Tests.Assets.csproj" />
+  <Project Path="OfficeOpenXml.Tests/OfficeOpenXml.Tests.csproj" />
+  <Project Path="OfficeOpenXml/OfficeOpenXml.csproj" />
 </Solution>

@@ -8,10 +8,10 @@ public class PivotTest
     {
         using var stream = GetStream(Generated.Pivot, true);
 
-        var connectionTestEntities = new ConnectionTestEntities(stream);
+        var entities = new ConnectionTestEntities(stream);
 
-        connectionTestEntities.EditElement(stream);
-        await connectionTestEntities.VerifyElement(stream);
+        entities.EditElement(stream);
+        await entities.VerifyElement(stream);
     }
 
     [Test]
@@ -30,9 +30,9 @@ public class PivotTest
     {
         using var stream = GetStream(Generated.Pivot, true);
 
-        var connectionTestEntities = new ConnectionTestEntities(stream);
+        var entities = new ConnectionTestEntities(stream);
 
-        connectionTestEntities.AddElement(stream);
-        await connectionTestEntities.VerifyAddedElement(stream);
+        entities.AddElement(stream);
+        await entities.VerifyAddedElement(stream);
     }
 }

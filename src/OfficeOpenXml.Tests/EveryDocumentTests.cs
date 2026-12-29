@@ -39,8 +39,7 @@ public class EveryDocumentTests
                 using var package = Opener(name)!(path);
                 result.Opened();
 
-                // Not as an extension method, which would be the one of TestPackageExtensions here
-                foreach (var part in OpenXmlPackageExtensions.GetAllParts(package))
+                foreach (var part in package.GetAllParts())
                 {
                     try
                     {

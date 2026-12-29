@@ -462,20 +462,16 @@ public class MCSupport
         testStream.Position = 0;
 
         // Open it again, mark sure in font part, the "w14" prefix is still recognized
-        using (var testDocument = WordprocessingDocument.Open(testStream, true))
-        {
-            OpenXmlPart target = testDocument.MainDocumentPart!.FontTablePart!;
+        using var testDocument = WordprocessingDocument.Open(testStream, true);
+        OpenXmlPart target = testDocument.MainDocumentPart!.FontTablePart!;
 
-            using (var stream = target.GetStream())
-            using (var reader = XmlReader.Create(stream))
-            {
-                reader.Read();
-                reader.MoveToContent();
+        using var stream = target.GetStream();
+        using var reader = XmlReader.Create(stream);
+        reader.Read();
+        reader.MoveToContent();
 
-                var ns = reader.LookupNamespace("w14");
-                await Assert.That(ns).IsNotNull();
-            }
-        }
+        var ns = reader.LookupNamespace("w14");
+        await Assert.That(ns).IsNotNull();
     }
 
     /// <summary>

@@ -84,13 +84,9 @@ abstract class TypedPackageFeatureCollection<TDocumentType, TMainPart>(OpenXmlPa
         {
             Package.ChangeDocumentTypeInternal(CreateMainPart());
         }
-        catch (OpenXmlPackageException e)
+        catch (OpenXmlPackageException e) when (e.Message == ExceptionMessages.CannotChangeDocumentType)
         {
-            if (e.Message == ExceptionMessages.CannotChangeDocumentType)
-            {
-                documentType = oldType;
-            }
-
+            documentType = oldType;
             throw;
         }
 

@@ -2509,6 +2509,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     {
         if (NamespaceDeclField is not null)
         {
+            // ReSharper disable once ForCanBeConvertedToForeach
             for (var i = 0; i < NamespaceDeclField.Count; i++)
             {
                 if (NamespaceDeclField[i].Key == prefix)
@@ -2642,6 +2643,142 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
         }
 
         return root as OpenXmlPartRootElement;
+    }
+
+    /// <summary>
+    /// Gets the part that the element is in.
+    /// </summary>
+    /// <returns>The part that the element is in, or null if it isn't in a part.</returns>
+    internal OpenXmlPart? GetPart() => GetPartRootElement()?.OpenXmlPart;
+
+    /// <summary>
+    /// Gets the URI of the part that the element is in.
+    /// </summary>
+    /// <returns>The URI of the part that the element is in, or null if it isn't in a part.</returns>
+    internal Uri? GetPartUri() => GetPart()?.Uri;
+
+    /// <summary>
+    /// Gets the position of the element among the children of its parent that have the same type.
+    /// </summary>
+    /// <returns>The position, starting at 1.</returns>
+    internal int GetXPathIndex()
+    {
+        if (Parent is null)
+        {
+            return 1;
+        }
+
+        var count = 1;
+
+        if (this is OpenXmlMiscNode)
+        {
+            return 1;
+        }
+
+        if (this is OpenXmlUnknownElement)
+        {
+            foreach (var child in Parent.ChildElements)
+            {
+                if (this == child)
+                {
+                    return count;
+                }
+
+                if (child is OpenXmlUnknownElement &&
+                    child.NamespaceUri == NamespaceUri &&
+                    child.LocalName == LocalName)
+                {
+                    count++;
+                }
+            }
+        }
+        else
+        {
+            var type = GetType();
+
+            foreach (var child in Parent.ChildElements)
+            {
+                if (this == child)
+                {
+                    return count;
+                }
+
+                if (type == child.GetType())
+                {
+                    count++;
+                }
+            }
+        }
+
+        Debug.Assert(false);
+        return count;
+    }
+
+    /// <summary>
+    /// Gets the value of an attribute.
+    /// </summary>
+    /// <param name="localName">The local name of the attribute.</param>
+    /// <param name="namespaceUri">The namespace URI of the attribute.</param>
+    /// <returns>The value of the attribute, or null if the element doesn't have it.</returns>
+    internal string? GetAttributeValueEx(string localName, string namespaceUri)
+    {
+        try
+        {
+            return GetAttribute(localName, namespaceUri).Value;
+        }
+        catch (KeyNotFoundException)
+        {
+            return null;
+        }
+    }
+
+    internal bool CanContainChild(OpenXmlElement child)
+    {
+        if (this is OpenXmlCompositeElement)
+        {
+            var childType = child.Metadata.Type;
+
+            foreach (var element in Metadata.Children.Elements)
+            {
+                if (element.Type == childType)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Tries to create a child element from the specified namespace URI and local name.
+    /// </summary>
+    /// <param name="fileFormat">The specified file format version.</param>
+    /// <param name="namespaceUri">The namespace URI of the requested child element.</param>
+    /// <param name="localName">The local name of the requested child element.</param>
+    /// <returns>A new element, or null if this element can't contain a child with that name in the specified version.</returns>
+    internal OpenXmlElement? TryCreateValidChild(FileFormatVersions fileFormat, string namespaceUri, string localName)
+    {
+        Debug.Assert(this is OpenXmlCompositeElement);
+
+        var newElement = CreateElement(new(namespaceUri, localName), string.Empty);
+
+        if (newElement is OpenXmlUnknownElement || !newElement.IsInVersion(fileFormat))
+        {
+            return null;
+        }
+
+        return newElement;
+    }
+
+    internal bool IsInVersion(FileFormatVersions version)
+    {
+        if (InitialVersion == FileFormatVersions.None)
+        {
+            return false;
+        }
+
+        return version.AtLeast(InitialVersion);
     }
 
     [DebuggerDisplay("Count = {GetCount()}")]
