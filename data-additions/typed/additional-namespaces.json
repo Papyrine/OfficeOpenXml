@@ -2,5 +2,21 @@
   {
     "Prefix": "p159",
     "Namespace": "DocumentFormat.OpenXml.Office2019.Presentation"
+  },
+  {
+    "Prefix": "p166",
+    "Namespace": "DocumentFormat.OpenXml.Office2019.Presentation"
+  },
+  {
+    "Prefix": "psez",
+    "Namespace": "DocumentFormat.OpenXml.Office2019.Presentation"
+  },
+  {
+    "Prefix": "pslz",
+    "Namespace": "DocumentFormat.OpenXml.Office2019.Presentation"
+  },
+  {
+    "Prefix": "psuz",
+    "Namespace": "DocumentFormat.OpenXml.Office2019.Presentation"
   }
 ]

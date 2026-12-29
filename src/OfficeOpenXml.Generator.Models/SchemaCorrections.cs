@@ -66,7 +66,7 @@ static class SchemaCorrections
             ]
         },
         {
-            drawingMain, [("a:CT_GraphicalObjectData/a:graphicData", AddChartsAndModelsToGraphics)]
+            drawingMain, [("a:CT_GraphicalObjectData/a:graphicData", AddKnownElementsToGraphics)]
         },
         {
             word,
@@ -461,11 +461,19 @@ static class SchemaCorrections
 
     /// <remarks>
     /// Any element can be in a:graphicData, so the data has a list of those that are read as their class. The charts that
-    /// Office 2016 added and 3D models aren't in it, although it has the older charts, c:chart.
+    /// Office 2016 added and 3D models aren't in it, although it has the older charts, c:chart. The zooms of PowerPoint are
+    /// in data-additions/. MS-PPTX 2.2.15 has them in p:spTree, but PowerPoint writes them here.
     /// </remarks>
-    static void AddChartsAndModelsToGraphics(SchemaType type)
+    static void AddKnownElementsToGraphics(SchemaType type)
     {
-        TypedQName[] missing = ["cx:CT_RelId/cx:chart", "am3d:CT_Model3D/am3d:model3d"];
+        TypedQName[] missing =
+        [
+            "cx:CT_RelId/cx:chart",
+            "am3d:CT_Model3D/am3d:model3d",
+            "psez:CT_SectionZoom/psez:sectionZm",
+            "pslz:CT_SlideZoom/pslz:sldZm",
+            "psuz:CT_SummaryZoom/psuz:summaryZm",
+        ];
 
         if (type.AdditionalElements.Count == 0 ||
             type.AdditionalElements.Intersect(missing).Any())

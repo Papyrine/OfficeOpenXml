@@ -33,6 +33,9 @@ public class SchemaCorrectionsTests
     const string graphicData = "a:CT_GraphicalObjectData/a:graphicData";
     const string chart = "cx:CT_RelId/cx:chart";
     const string model3D = "am3d:CT_Model3D/am3d:model3d";
+    const string sectionZoom = "psez:CT_SectionZoom/psez:sectionZm";
+    const string slideZoom = "pslz:CT_SlideZoom/pslz:sldZm";
+    const string summaryZoom = "psuz:CT_SummaryZoom/psuz:summaryZm";
 
     const string presentation = "http://schemas.openxmlformats.org/presentationml/2006/main";
     const string transition = "p:CT_SlideTransition/p:transition";
@@ -475,7 +478,7 @@ public class SchemaCorrectionsTests
     }
 
     [Test]
-    public async Task GraphicsHaveChartsAndModels()
+    public async Task GraphicsHaveChartsModelsAndZooms()
     {
         var type = Read(drawingMain, Graphic(graphicElements)).Types.Single();
 
@@ -485,10 +488,13 @@ public class SchemaCorrectionsTests
                 "dgm:CT_RelIds/dgm:relIds",
                 chart,
                 model3D,
+                sectionZoom,
+                slideZoom,
+                summaryZoom,
             ],
             CollectionOrdering.Matching);
         await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}"))
-            .IsEquivalentTo([$" {chart}", $" {model3D}"], CollectionOrdering.Matching);
+            .IsEquivalentTo([$" {chart}", $" {model3D}", $" {sectionZoom}", $" {slideZoom}", $" {summaryZoom}"], CollectionOrdering.Matching);
         await Assert.That(Describe(type.Particle!)).IsEqualTo("Sequence 1..1 (Any 0..0 ())");
     }
 
@@ -496,6 +502,7 @@ public class SchemaCorrectionsTests
     [Arguments("[]")]
     [Arguments($"""[ "{chart}" ]""")]
     [Arguments($"""[ "{model3D}" ]""")]
+    [Arguments($"""[ "{slideZoom}" ]""")]
     public async Task FailsWhenGraphicsWereCorrected(string elements)
     {
         var exception = Assert.ThrowsExactly<InvalidOperationException>(() => Read(drawingMain, Graphic(elements)));

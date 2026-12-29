@@ -1,0 +1,18 @@
+[
+  {
+    "Name": "psez:CT_SectionZoom/psez:sectionZm",
+    "ClassName": "SectionZoom"
+  },
+  {
+    "Name": "psez:CT_SectionZoomObject/psez:sectionZmObj",
+    "ClassName": "SectionZoomObject"
+  },
+  {
+    "Name": "p166:CT_ZoomObjectProperties/psez:zmPr",
+    "ClassName": "SectionZoomObjectProperties"
+  },
+  {
+    "Name": "p:CT_ExtensionList/psez:extLst",
+    "ClassName": "SectionZoomExtensionList"
+  }
+]

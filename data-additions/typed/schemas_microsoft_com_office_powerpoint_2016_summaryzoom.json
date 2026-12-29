@@ -1,0 +1,26 @@
+[
+  {
+    "Name": "psuz:CT_SummaryZoom/psuz:summaryZm",
+    "ClassName": "SummaryZoom"
+  },
+  {
+    "Name": "psuz:CT_SummaryZoomObject/psuz:summaryZmObj",
+    "ClassName": "SummaryZoomObject"
+  },
+  {
+    "Name": "p166:CT_ZoomObjectProperties/psuz:zmPr",
+    "ClassName": "SummaryZoomObjectProperties"
+  },
+  {
+    "Name": "p:CT_ExtensionList/psuz:extLst",
+    "ClassName": "SummaryZoomExtensionList"
+  },
+  {
+    "Name": "psuz:CT_GridLayout/psuz:gridLayout",
+    "ClassName": "GridLayout"
+  },
+  {
+    "Name": "psuz:CT_FixedLayout/psuz:fixedLayout",
+    "ClassName": "FixedLayout"
+  }
+]

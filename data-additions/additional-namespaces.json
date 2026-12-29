@@ -3,5 +3,25 @@
     "Prefix": "p159",
     "Uri": "http://schemas.microsoft.com/office/powerpoint/2015/09/main",
     "Version": "Office2019"
+  },
+  {
+    "Prefix": "p166",
+    "Uri": "http://schemas.microsoft.com/office/powerpoint/2016/6/main",
+    "Version": "Office2019"
+  },
+  {
+    "Prefix": "psez",
+    "Uri": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom",
+    "Version": "Office2019"
+  },
+  {
+    "Prefix": "pslz",
+    "Uri": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom",
+    "Version": "Office2019"
+  },
+  {
+    "Prefix": "psuz",
+    "Uri": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom",
+    "Version": "Office2019"
   }
 ]

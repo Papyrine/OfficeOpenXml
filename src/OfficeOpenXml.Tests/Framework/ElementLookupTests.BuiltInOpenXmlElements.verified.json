@@ -10430,6 +10430,18 @@
         "Type": "http://schemas.microsoft.com/office/powerpoint/2013/main/command*CT_SummaryZoomMonikerList"
       },
       {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom*sectionZm",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom*CT_SectionZoom"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom*sldZm",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom*CT_SlideZoom"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom*summaryZm",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom*CT_SummaryZoom"
+      },
+      {
         "Name": "http://schemas.microsoft.com/office/powerpoint/2018/8/main*authorLst",
         "Type": "http://schemas.microsoft.com/office/powerpoint/2018/8/main*CT_AuthorList"
       },
@@ -37871,12 +37883,172 @@
     "Children": []
   },
   {
+    "Element": "OfficeOpenXml.Office2019.Presentation.FixedLayout",
+    "Children": []
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.GridLayout",
+    "Children": []
+  },
+  {
     "Element": "OfficeOpenXml.Office2019.Presentation.MorphTransition",
     "Children": []
   },
   {
     "Element": "OfficeOpenXml.Office2019.Presentation.ReadonlyRecommended",
     "Children": []
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.SectionZoom",
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom*extLst",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main*CT_ExtensionList"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom*sectionZmObj",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom*CT_SectionZoomObject"
+      }
+    ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.SectionZoomExtensionList",
+    "Children": [
+      {
+        "Name": "http://schemas.openxmlformats.org/presentationml/2006/main*ext",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main*CT_Extension"
+      }
+    ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.SectionZoomObject",
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom*extLst",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main*CT_ExtensionList"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom*zmPr",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/6/main*CT_ZoomObjectProperties"
+      }
+    ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.SectionZoomObjectProperties",
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/6/main*blipFill",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_BlipFillProperties"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/6/main*spPr",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_ShapeProperties"
+      }
+    ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.SlideZoom",
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom*extLst",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main*CT_ExtensionList"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom*sldZmObj",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom*CT_SlideZoomObject"
+      }
+    ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.SlideZoomExtensionList",
+    "Children": [
+      {
+        "Name": "http://schemas.openxmlformats.org/presentationml/2006/main*ext",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main*CT_Extension"
+      }
+    ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.SlideZoomObject",
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom*extLst",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main*CT_ExtensionList"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom*zmPr",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/6/main*CT_ZoomObjectProperties"
+      }
+    ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.SlideZoomObjectProperties",
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/6/main*blipFill",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_BlipFillProperties"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/6/main*spPr",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_ShapeProperties"
+      }
+    ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.SummaryZoom",
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom*extLst",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main*CT_ExtensionList"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom*fixedLayout",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom*CT_FixedLayout"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom*gridLayout",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom*CT_GridLayout"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom*summaryZmObj",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom*CT_SummaryZoomObject"
+      }
+    ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.SummaryZoomExtensionList",
+    "Children": [
+      {
+        "Name": "http://schemas.openxmlformats.org/presentationml/2006/main*ext",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main*CT_Extension"
+      }
+    ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.SummaryZoomObject",
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom*extLst",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main*CT_ExtensionList"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom*zmPr",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/6/main*CT_ZoomObjectProperties"
+      }
+    ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.SummaryZoomObjectProperties",
+    "Children": [
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/6/main*blipFill",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_BlipFillProperties"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/6/main*spPr",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_ShapeProperties"
+      }
+    ]
   },
   {
     "Element": "OfficeOpenXml.Office2019.Presentation.Track",
@@ -37897,6 +38069,92 @@
       {
         "Name": "http://schemas.microsoft.com/office/powerpoint/2017/3/main*trackLst",
         "Type": "http://schemas.microsoft.com/office/powerpoint/2017/3/main*CT_TrackList"
+      }
+    ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.ZoomBlipFill",
+    "Children": [
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*blip",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_Blip"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*srcRect",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_RelativeRect"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*stretch",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_StretchInfoProperties"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*tile",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_TileInfoProperties"
+      }
+    ]
+  },
+  {
+    "Element": "OfficeOpenXml.Office2019.Presentation.ZoomShapeProperties",
+    "Children": [
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*blipFill",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_BlipFillProperties"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*custGeom",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_CustomGeometry2D"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*effectDag",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_EffectContainer"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*effectLst",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_EffectList"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*extLst",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_ShapePropertiesExtensionList"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*gradFill",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_GradientFillProperties"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*grpFill",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_GroupFillProperties"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*ln",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_LineProperties"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*noFill",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_NoFillProperties"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*pattFill",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_PatternFillProperties"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*prstGeom",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_PresetGeometry2D"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*scene3d",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_Scene3D"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*solidFill",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_SolidColorFillProperties"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*sp3d",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_Shape3D"
+      },
+      {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main*xfrm",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main*CT_Transform2D"
       }
     ]
   },

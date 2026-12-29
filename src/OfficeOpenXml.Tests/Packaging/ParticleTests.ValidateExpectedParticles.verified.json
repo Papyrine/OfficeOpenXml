@@ -76655,6 +76655,352 @@
   ]
  },
  {
+  "Key": "OfficeOpenXml.Office2019.Presentation.SectionZoom",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom:sectionZmObj",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom:CT_SectionZoomObject"
+       }
+      },
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom:extLst",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_ExtensionList"
+       }
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2019.Presentation.SectionZoomExtensionList",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "MaxOccurs": 0,
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:ext",
+            "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_Extension"
+           }
+          }
+         ],
+         "ParticleType": "Sequence"
+        }
+       ],
+       "MinOccurs": 0,
+       "ParticleType": "Group"
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2019.Presentation.SectionZoomObject",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom:zmPr",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/6/main:CT_ZoomObjectProperties"
+       }
+      },
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom:extLst",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_ExtensionList"
+       }
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2019.Presentation.SectionZoomObjectProperties",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/6/main:blipFill",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_BlipFillProperties"
+       }
+      },
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/6/main:spPr",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_ShapeProperties"
+       }
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2019.Presentation.SlideZoom",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom:sldZmObj",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom:CT_SlideZoomObject"
+       }
+      },
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom:extLst",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_ExtensionList"
+       }
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2019.Presentation.SlideZoomExtensionList",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "MaxOccurs": 0,
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:ext",
+            "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_Extension"
+           }
+          }
+         ],
+         "ParticleType": "Sequence"
+        }
+       ],
+       "MinOccurs": 0,
+       "ParticleType": "Group"
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2019.Presentation.SlideZoomObject",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom:zmPr",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/6/main:CT_ZoomObjectProperties"
+       }
+      },
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom:extLst",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_ExtensionList"
+       }
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2019.Presentation.SlideZoomObjectProperties",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/6/main:blipFill",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_BlipFillProperties"
+       }
+      },
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/6/main:spPr",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_ShapeProperties"
+       }
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2019.Presentation.SummaryZoom",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "MaxOccurs": 0,
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom:summaryZmObj",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom:CT_SummaryZoomObject"
+       }
+      },
+      {
+       "ChildrenParticles": [
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom:gridLayout",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom:CT_GridLayout"
+         }
+        },
+        {
+         "Type": {
+          "Name": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom:fixedLayout",
+          "Type": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom:CT_FixedLayout"
+         }
+        }
+       ],
+       "ParticleType": "Choice"
+      },
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom:extLst",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_ExtensionList"
+       }
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2019.Presentation.SummaryZoomExtensionList",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "MaxOccurs": 0,
+           "MinOccurs": 0,
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/presentationml/2006/main:ext",
+            "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_Extension"
+           }
+          }
+         ],
+         "ParticleType": "Sequence"
+        }
+       ],
+       "MinOccurs": 0,
+       "ParticleType": "Group"
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2019.Presentation.SummaryZoomObject",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom:zmPr",
+        "Type": "http://schemas.microsoft.com/office/powerpoint/2016/6/main:CT_ZoomObjectProperties"
+       }
+      },
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom:extLst",
+        "Type": "http://schemas.openxmlformats.org/presentationml/2006/main:CT_ExtensionList"
+       }
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2019.Presentation.SummaryZoomObjectProperties",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/6/main:blipFill",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_BlipFillProperties"
+       }
+      },
+      {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/powerpoint/2016/6/main:spPr",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_ShapeProperties"
+       }
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
   "Key": "OfficeOpenXml.Office2019.Presentation.TrackList",
   "Value": [
    {
@@ -76687,6 +77033,197 @@
        "Type": {
         "Name": "http://schemas.microsoft.com/office/powerpoint/2017/3/main:trackLst",
         "Type": "http://schemas.microsoft.com/office/powerpoint/2017/3/main:CT_TrackList"
+       }
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2019.Presentation.ZoomBlipFill",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:blip",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_Blip"
+       }
+      },
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:srcRect",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_RelativeRect"
+       }
+      },
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:tile",
+            "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_TileInfoProperties"
+           }
+          },
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:stretch",
+            "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_StretchInfoProperties"
+           }
+          }
+         ],
+         "ParticleType": "Choice"
+        }
+       ],
+       "MinOccurs": 0,
+       "ParticleType": "Group"
+      }
+     ],
+     "ParticleType": "Sequence"
+    }
+   }
+  ]
+ },
+ {
+  "Key": "OfficeOpenXml.Office2019.Presentation.ZoomShapeProperties",
+  "Value": [
+   {
+    "Key": "Office2019, Office2021, Microsoft365",
+    "Value": {
+     "ChildrenParticles": [
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:xfrm",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_Transform2D"
+       }
+      },
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:custGeom",
+            "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_CustomGeometry2D"
+           }
+          },
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:prstGeom",
+            "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_PresetGeometry2D"
+           }
+          }
+         ],
+         "ParticleType": "Choice"
+        }
+       ],
+       "MinOccurs": 0,
+       "ParticleType": "Group"
+      },
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:noFill",
+            "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_NoFillProperties"
+           }
+          },
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:solidFill",
+            "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_SolidColorFillProperties"
+           }
+          },
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:gradFill",
+            "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_GradientFillProperties"
+           }
+          },
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:blipFill",
+            "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_BlipFillProperties"
+           }
+          },
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:pattFill",
+            "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_PatternFillProperties"
+           }
+          },
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:grpFill",
+            "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_GroupFillProperties"
+           }
+          }
+         ],
+         "ParticleType": "Choice"
+        }
+       ],
+       "MinOccurs": 0,
+       "ParticleType": "Group"
+      },
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:ln",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_LineProperties"
+       }
+      },
+      {
+       "ChildrenParticles": [
+        {
+         "ChildrenParticles": [
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:effectLst",
+            "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_EffectList"
+           }
+          },
+          {
+           "Type": {
+            "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:effectDag",
+            "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_EffectContainer"
+           }
+          }
+         ],
+         "ParticleType": "Choice"
+        }
+       ],
+       "MinOccurs": 0,
+       "ParticleType": "Group"
+      },
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:scene3d",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_Scene3D"
+       }
+      },
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:sp3d",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_Shape3D"
+       }
+      },
+      {
+       "MinOccurs": 0,
+       "Type": {
+        "Name": "http://schemas.openxmlformats.org/drawingml/2006/main:extLst",
+        "Type": "http://schemas.openxmlformats.org/drawingml/2006/main:CT_ShapePropertiesExtensionList"
        }
       }
      ],

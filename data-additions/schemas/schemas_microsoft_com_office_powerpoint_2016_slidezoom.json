@@ -1,0 +1,183 @@
+{
+  "TargetNamespace": "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom",
+  "Types": [
+    {
+      "Name": "pslz:CT_SlideZoom/pslz:sldZm",
+      "ClassName": "SlideZoom",
+      "Summary": "Slide Zoom.",
+      "CompositeType": "OneSequence",
+      "BaseClass": "OpenXmlCompositeElement",
+      "Version": "Office2019",
+      "Children": [
+        {
+          "Name": "pslz:CT_SlideZoomObject/pslz:sldZmObj",
+          "PropertyName": "SlideZoomObject"
+        },
+        {
+          "Name": "p:CT_ExtensionList/pslz:extLst",
+          "PropertyName": "SlideZoomExtensionList"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Name": "pslz:CT_SlideZoomObject/pslz:sldZmObj",
+            "InitialVersion": "Office2019"
+          },
+          {
+            "Name": "p:CT_ExtensionList/pslz:extLst",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ],
+            "InitialVersion": "Office2019"
+          }
+        ]
+      }
+    },
+    {
+      "Name": "pslz:CT_SlideZoomObject/pslz:sldZmObj",
+      "ClassName": "SlideZoomObject",
+      "Summary": "Slide Zoom Object.",
+      "CompositeType": "OneSequence",
+      "BaseClass": "OpenXmlCompositeElement",
+      "Version": "Office2019",
+      "Attributes": [
+        {
+          "QName": ":sldId",
+          "PropertyName": "SlideId",
+          "Type": "UInt32Value",
+          "Version": "Office2019",
+          "PropertyComments": "The ID of the slide that it shows",
+          "Validators": [
+            {
+              "Name": "RequiredValidator"
+            },
+            {
+              "Arguments": [
+                {
+                  "Type": "Long",
+                  "Name": "MaxExclusive",
+                  "Value": "2147483648"
+                },
+                {
+                  "Type": "Long",
+                  "Name": "MinInclusive",
+                  "Value": "256"
+                }
+              ],
+              "Name": "NumberValidator",
+              "IsInitialVersion": true
+            }
+          ]
+        },
+        {
+          "QName": ":cId",
+          "PropertyName": "CreationId",
+          "Type": "UInt32Value",
+          "Version": "Office2019",
+          "PropertyComments": "The creation ID of the slide that it shows"
+        }
+      ],
+      "Children": [
+        {
+          "Name": "p166:CT_ZoomObjectProperties/pslz:zmPr",
+          "PropertyName": "SlideZoomObjectProperties"
+        },
+        {
+          "Name": "p:CT_ExtensionList/pslz:extLst",
+          "PropertyName": "SlideZoomExtensionList"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Name": "p166:CT_ZoomObjectProperties/pslz:zmPr",
+            "InitialVersion": "Office2019"
+          },
+          {
+            "Name": "p:CT_ExtensionList/pslz:extLst",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ],
+            "InitialVersion": "Office2019"
+          }
+        ]
+      }
+    },
+    {
+      "Name": "p166:CT_ZoomObjectProperties/pslz:zmPr",
+      "ClassName": "SlideZoomObjectProperties",
+      "Summary": "Properties of a slide zoom object.",
+      "BaseClass": "ZoomObjectProperties",
+      "IsDerived": true,
+      "Version": "Office2019",
+      "Children": [
+        {
+          "Name": "a:CT_BlipFillProperties/p166:blipFill",
+          "PropertyName": "ZoomBlipFill"
+        },
+        {
+          "Name": "a:CT_ShapeProperties/p166:spPr",
+          "PropertyName": "ZoomShapeProperties"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Name": "a:CT_BlipFillProperties/p166:blipFill",
+            "InitialVersion": "Office2019"
+          },
+          {
+            "Name": "a:CT_ShapeProperties/p166:spPr",
+            "InitialVersion": "Office2019"
+          }
+        ]
+      }
+    },
+    {
+      "Name": "p:CT_ExtensionList/pslz:extLst",
+      "ClassName": "SlideZoomExtensionList",
+      "Summary": "Defines the SlideZoomExtensionList Class.",
+      "BaseClass": "OpenXmlCompositeElement",
+      "Children": [
+        {
+          "Name": "p:CT_Extension/p:ext"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Kind": "Group",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ],
+            "Items": [
+              {
+                "Kind": "Sequence",
+                "Items": [
+                  {
+                    "Name": "p:CT_Extension/p:ext",
+                    "Occurs": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "Version": "Office2019"
+    }
+  ]
+}

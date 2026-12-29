@@ -1,0 +1,253 @@
+{
+  "TargetNamespace": "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom",
+  "Types": [
+    {
+      "Name": "psuz:CT_SummaryZoom/psuz:summaryZm",
+      "ClassName": "SummaryZoom",
+      "Summary": "Summary Zoom.",
+      "BaseClass": "OpenXmlCompositeElement",
+      "Version": "Office2019",
+      "Children": [
+        {
+          "Name": "psuz:CT_SummaryZoomObject/psuz:summaryZmObj"
+        },
+        {
+          "Name": "psuz:CT_GridLayout/psuz:gridLayout"
+        },
+        {
+          "Name": "psuz:CT_FixedLayout/psuz:fixedLayout"
+        },
+        {
+          "Name": "p:CT_ExtensionList/psuz:extLst"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Name": "psuz:CT_SummaryZoomObject/psuz:summaryZmObj",
+            "Occurs": [
+              {}
+            ],
+            "InitialVersion": "Office2019"
+          },
+          {
+            "Kind": "Choice",
+            "Items": [
+              {
+                "Name": "psuz:CT_GridLayout/psuz:gridLayout",
+                "InitialVersion": "Office2019"
+              },
+              {
+                "Name": "psuz:CT_FixedLayout/psuz:fixedLayout",
+                "InitialVersion": "Office2019"
+              }
+            ]
+          },
+          {
+            "Name": "p:CT_ExtensionList/psuz:extLst",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ],
+            "InitialVersion": "Office2019"
+          }
+        ]
+      }
+    },
+    {
+      "Name": "psuz:CT_SummaryZoomObject/psuz:summaryZmObj",
+      "ClassName": "SummaryZoomObject",
+      "Summary": "Summary Zoom Object.",
+      "CompositeType": "OneSequence",
+      "BaseClass": "OpenXmlCompositeElement",
+      "Version": "Office2019",
+      "Attributes": [
+        {
+          "QName": ":sectionId",
+          "PropertyName": "SectionId",
+          "Type": "StringValue",
+          "Version": "Office2019",
+          "PropertyComments": "The ID of the section that it shows",
+          "Validators": [
+            {
+              "Name": "RequiredValidator"
+            },
+            {
+              "Arguments": [
+                {
+                  "Type": "Boolean",
+                  "Name": "IsToken",
+                  "Value": "True"
+                },
+                {
+                  "Type": "String",
+                  "Name": "Pattern",
+                  "Value": "\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}"
+                }
+              ],
+              "Name": "StringValidator",
+              "IsInitialVersion": true
+            }
+          ]
+        },
+        {
+          "QName": ":title",
+          "PropertyName": "Title",
+          "Type": "StringValue",
+          "Version": "Office2019",
+          "PropertyComments": "Title"
+        },
+        {
+          "QName": ":descr",
+          "PropertyName": "Description",
+          "Type": "StringValue",
+          "Version": "Office2019",
+          "PropertyComments": "Description"
+        },
+        {
+          "QName": ":offsetFactorX",
+          "PropertyName": "OffsetFactorX",
+          "Type": "Int32Value",
+          "Version": "Office2019",
+          "PropertyComments": "The horizontal offset, in thousandths of a percent"
+        },
+        {
+          "QName": ":offsetFactorY",
+          "PropertyName": "OffsetFactorY",
+          "Type": "Int32Value",
+          "Version": "Office2019",
+          "PropertyComments": "The vertical offset, in thousandths of a percent"
+        },
+        {
+          "QName": ":scaleFactorX",
+          "PropertyName": "ScaleFactorX",
+          "Type": "Int32Value",
+          "Version": "Office2019",
+          "PropertyComments": "The horizontal scale, in thousandths of a percent"
+        },
+        {
+          "QName": ":scaleFactorY",
+          "PropertyName": "ScaleFactorY",
+          "Type": "Int32Value",
+          "Version": "Office2019",
+          "PropertyComments": "The vertical scale, in thousandths of a percent"
+        }
+      ],
+      "Children": [
+        {
+          "Name": "p166:CT_ZoomObjectProperties/psuz:zmPr",
+          "PropertyName": "SummaryZoomObjectProperties"
+        },
+        {
+          "Name": "p:CT_ExtensionList/psuz:extLst",
+          "PropertyName": "SummaryZoomExtensionList"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Name": "p166:CT_ZoomObjectProperties/psuz:zmPr",
+            "InitialVersion": "Office2019"
+          },
+          {
+            "Name": "p:CT_ExtensionList/psuz:extLst",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ],
+            "InitialVersion": "Office2019"
+          }
+        ]
+      }
+    },
+    {
+      "Name": "p166:CT_ZoomObjectProperties/psuz:zmPr",
+      "ClassName": "SummaryZoomObjectProperties",
+      "Summary": "Properties of a summary zoom object.",
+      "BaseClass": "ZoomObjectProperties",
+      "IsDerived": true,
+      "Version": "Office2019",
+      "Children": [
+        {
+          "Name": "a:CT_BlipFillProperties/p166:blipFill",
+          "PropertyName": "ZoomBlipFill"
+        },
+        {
+          "Name": "a:CT_ShapeProperties/p166:spPr",
+          "PropertyName": "ZoomShapeProperties"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Name": "a:CT_BlipFillProperties/p166:blipFill",
+            "InitialVersion": "Office2019"
+          },
+          {
+            "Name": "a:CT_ShapeProperties/p166:spPr",
+            "InitialVersion": "Office2019"
+          }
+        ]
+      }
+    },
+    {
+      "Name": "p:CT_ExtensionList/psuz:extLst",
+      "ClassName": "SummaryZoomExtensionList",
+      "Summary": "Defines the SummaryZoomExtensionList Class.",
+      "BaseClass": "OpenXmlCompositeElement",
+      "Children": [
+        {
+          "Name": "p:CT_Extension/p:ext"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Kind": "Group",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ],
+            "Items": [
+              {
+                "Kind": "Sequence",
+                "Items": [
+                  {
+                    "Name": "p:CT_Extension/p:ext",
+                    "Occurs": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "Version": "Office2019"
+    },
+    {
+      "Name": "psuz:CT_GridLayout/psuz:gridLayout",
+      "ClassName": "GridLayout",
+      "Summary": "Arranges the objects of a summary zoom in a grid.",
+      "BaseClass": "OpenXmlLeafElement",
+      "IsLeafElement": true,
+      "Version": "Office2019"
+    },
+    {
+      "Name": "psuz:CT_FixedLayout/psuz:fixedLayout",
+      "ClassName": "FixedLayout",
+      "Summary": "Keeps the objects of a summary zoom where they are.",
+      "BaseClass": "OpenXmlLeafElement",
+      "IsLeafElement": true,
+      "Version": "Office2019"
+    }
+  ]
+}

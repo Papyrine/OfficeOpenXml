@@ -1,0 +1,382 @@
+{
+  "TargetNamespace": "http://schemas.microsoft.com/office/powerpoint/2016/6/main",
+  "Types": [
+    {
+      "Name": "p166:CT_ZoomObjectProperties/",
+      "ClassName": "ZoomObjectProperties",
+      "Summary": "The properties of a slide, section or summary zoom object.",
+      "CompositeType": "OneSequence",
+      "BaseClass": "OpenXmlCompositeElement",
+      "IsAbstract": true,
+      "AdditionalElements": [
+        "a:CT_BlipFillProperties/p166:blipFill",
+        "a:CT_ShapeProperties/p166:spPr"
+      ],
+      "Version": "Office2019",
+      "Attributes": [
+        {
+          "QName": ":id",
+          "PropertyName": "Id",
+          "Type": "StringValue",
+          "Version": "Office2019",
+          "PropertyComments": "The ID of the zoom object",
+          "Validators": [
+            {
+              "Name": "RequiredValidator"
+            },
+            {
+              "Arguments": [
+                {
+                  "Type": "Boolean",
+                  "Name": "IsToken",
+                  "Value": "True"
+                },
+                {
+                  "Type": "String",
+                  "Name": "Pattern",
+                  "Value": "\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}"
+                }
+              ],
+              "Name": "StringValidator",
+              "IsInitialVersion": true
+            }
+          ]
+        },
+        {
+          "QName": ":returnToParent",
+          "PropertyName": "ReturnToParent",
+          "Type": "BooleanValue",
+          "Version": "Office2019",
+          "PropertyComments": "Whether the show returns to the zoom object, true by default"
+        },
+        {
+          "QName": ":imageType",
+          "PropertyName": "ImageType",
+          "Type": "EnumValue<DocumentFormat.OpenXml.Office2019.Presentation.ZoomObjectImageValues>",
+          "Version": "Office2019",
+          "PropertyComments": "Whether it shows a preview of the slide, the default, or another picture"
+        },
+        {
+          "QName": ":transitionDur",
+          "PropertyName": "TransitionDuration",
+          "Type": "StringValue",
+          "Version": "Office2019",
+          "PropertyComments": "How long the zoom takes, in milliseconds"
+        },
+        {
+          "QName": ":showBg",
+          "PropertyName": "ShowBackground",
+          "Type": "BooleanValue",
+          "Version": "Office2019",
+          "PropertyComments": "Whether it shows the background of the slide, true by default"
+        }
+      ],
+      "Children": [
+        {
+          "Name": "a:CT_BlipFillProperties/p166:blipFill",
+          "PropertyName": "ZoomBlipFill"
+        },
+        {
+          "Name": "a:CT_ShapeProperties/p166:spPr",
+          "PropertyName": "ZoomShapeProperties"
+        }
+      ]
+    },
+    {
+      "Name": "a:CT_BlipFillProperties/p166:blipFill",
+      "ClassName": "ZoomBlipFill",
+      "Summary": "Picture Fill of a zoom object.",
+      "CompositeType": "OneSequence",
+      "BaseClass": "OpenXmlCompositeElement",
+      "Version": "Office2019",
+      "Attributes": [
+        {
+          "QName": ":dpi",
+          "PropertyName": "Dpi",
+          "Type": "UInt32Value",
+          "PropertyComments": "DPI Setting"
+        },
+        {
+          "QName": ":rotWithShape",
+          "PropertyName": "RotateWithShape",
+          "Type": "BooleanValue",
+          "PropertyComments": "Rotate With Shape"
+        }
+      ],
+      "Children": [
+        {
+          "Name": "a:CT_Blip/a:blip",
+          "PropertyName": "Blip"
+        },
+        {
+          "Name": "a:CT_RelativeRect/a:srcRect",
+          "PropertyName": "SourceRectangle",
+          "PropertyComments": "Source Rectangle"
+        },
+        {
+          "Name": "a:CT_TileInfoProperties/a:tile"
+        },
+        {
+          "Name": "a:CT_StretchInfoProperties/a:stretch"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Name": "a:CT_Blip/a:blip",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ]
+          },
+          {
+            "Name": "a:CT_RelativeRect/a:srcRect",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ]
+          },
+          {
+            "Kind": "Group",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ],
+            "Items": [
+              {
+                "Kind": "Choice",
+                "Items": [
+                  {
+                    "Name": "a:CT_TileInfoProperties/a:tile"
+                  },
+                  {
+                    "Name": "a:CT_StretchInfoProperties/a:stretch"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "Name": "a:CT_ShapeProperties/p166:spPr",
+      "ClassName": "ZoomShapeProperties",
+      "Summary": "Shape Properties of a zoom object.",
+      "CompositeType": "OneSequence",
+      "BaseClass": "OpenXmlCompositeElement",
+      "Version": "Office2019",
+      "Attributes": [
+        {
+          "QName": ":bwMode",
+          "PropertyName": "BlackWhiteMode",
+          "Type": "EnumValue<DocumentFormat.OpenXml.Drawing.BlackWhiteModeValues>",
+          "PropertyComments": "Black and White Mode",
+          "Validators": [
+            {
+              "Arguments": [
+                {
+                  "Type": "Boolean",
+                  "Name": "IsToken",
+                  "Value": "True"
+                }
+              ],
+              "Name": "StringValidator",
+              "IsInitialVersion": true
+            }
+          ]
+        }
+      ],
+      "Children": [
+        {
+          "Name": "a:CT_Transform2D/a:xfrm",
+          "PropertyName": "Transform2D",
+          "PropertyComments": "2D Transform for Individual Objects"
+        },
+        {
+          "Name": "a:CT_CustomGeometry2D/a:custGeom"
+        },
+        {
+          "Name": "a:CT_PresetGeometry2D/a:prstGeom"
+        },
+        {
+          "Name": "a:CT_NoFillProperties/a:noFill"
+        },
+        {
+          "Name": "a:CT_SolidColorFillProperties/a:solidFill"
+        },
+        {
+          "Name": "a:CT_GradientFillProperties/a:gradFill"
+        },
+        {
+          "Name": "a:CT_BlipFillProperties/a:blipFill"
+        },
+        {
+          "Name": "a:CT_PatternFillProperties/a:pattFill"
+        },
+        {
+          "Name": "a:CT_GroupFillProperties/a:grpFill"
+        },
+        {
+          "Name": "a:CT_LineProperties/a:ln"
+        },
+        {
+          "Name": "a:CT_EffectList/a:effectLst"
+        },
+        {
+          "Name": "a:CT_EffectContainer/a:effectDag"
+        },
+        {
+          "Name": "a:CT_Scene3D/a:scene3d"
+        },
+        {
+          "Name": "a:CT_Shape3D/a:sp3d"
+        },
+        {
+          "Name": "a:CT_ShapePropertiesExtensionList/a:extLst"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Name": "a:CT_Transform2D/a:xfrm",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ]
+          },
+          {
+            "Kind": "Group",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ],
+            "Items": [
+              {
+                "Kind": "Choice",
+                "Items": [
+                  {
+                    "Name": "a:CT_CustomGeometry2D/a:custGeom"
+                  },
+                  {
+                    "Name": "a:CT_PresetGeometry2D/a:prstGeom"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Kind": "Group",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ],
+            "Items": [
+              {
+                "Kind": "Choice",
+                "Items": [
+                  {
+                    "Name": "a:CT_NoFillProperties/a:noFill"
+                  },
+                  {
+                    "Name": "a:CT_SolidColorFillProperties/a:solidFill"
+                  },
+                  {
+                    "Name": "a:CT_GradientFillProperties/a:gradFill"
+                  },
+                  {
+                    "Name": "a:CT_BlipFillProperties/a:blipFill"
+                  },
+                  {
+                    "Name": "a:CT_PatternFillProperties/a:pattFill"
+                  },
+                  {
+                    "Name": "a:CT_GroupFillProperties/a:grpFill"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Name": "a:CT_LineProperties/a:ln",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ]
+          },
+          {
+            "Kind": "Group",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ],
+            "Items": [
+              {
+                "Kind": "Choice",
+                "Items": [
+                  {
+                    "Name": "a:CT_EffectList/a:effectLst"
+                  },
+                  {
+                    "Name": "a:CT_EffectContainer/a:effectDag"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Name": "a:CT_Scene3D/a:scene3d",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ]
+          },
+          {
+            "Name": "a:CT_Shape3D/a:sp3d",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ]
+          },
+          {
+            "Name": "a:CT_ShapePropertiesExtensionList/a:extLst",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "Enums": [
+    {
+      "Type": "p166:ST_ZoomObjectImageType",
+      "Name": "ZoomObjectImageValues",
+      "Facets": [
+        {
+          "Version": "Office2019",
+          "Value": "preview"
+        },
+        {
+          "Version": "Office2019",
+          "Value": "cover"
+        }
+      ],
+      "Version": "Office2019"
+    }
+  ]
+}

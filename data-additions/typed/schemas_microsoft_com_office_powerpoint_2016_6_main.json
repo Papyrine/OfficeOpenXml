@@ -1,0 +1,14 @@
+[
+  {
+    "Name": "p166:CT_ZoomObjectProperties/",
+    "ClassName": "ZoomObjectProperties"
+  },
+  {
+    "Name": "a:CT_BlipFillProperties/p166:blipFill",
+    "ClassName": "ZoomBlipFill"
+  },
+  {
+    "Name": "a:CT_ShapeProperties/p166:spPr",
+    "ClassName": "ZoomShapeProperties"
+  }
+]

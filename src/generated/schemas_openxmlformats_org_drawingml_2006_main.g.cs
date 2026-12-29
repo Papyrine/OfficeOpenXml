@@ -8156,6 +8156,9 @@ public partial class GraphicFrameLocks : OpenXmlCompositeElement
 ///   <item><see cref="Office2016.Presentation.Command.StringTagMonikerList" /> <c>&lt;pc:tagMkLst></c></item>
 ///   <item><see cref="Office2016.Presentation.Command.SummaryZoomMonikerList" /> <c>&lt;pc:tocMkLst></c></item>
 ///   <item><see cref="Drawing.Pictures.Picture" /> <c>&lt;pic:pic></c></item>
+///   <item><see cref="Office2019.Presentation.SectionZoom" /> <c>&lt;psez:sectionZm></c></item>
+///   <item><see cref="Office2019.Presentation.SlideZoom" /> <c>&lt;pslz:sldZm></c></item>
+///   <item><see cref="Office2019.Presentation.SummaryZoom" /> <c>&lt;psuz:summaryZm></c></item>
 ///   <item><see cref="Vml.Presentation.InkAnnotationFlag" /> <c>&lt;pvml:iscomment></c></item>
 ///   <item><see cref="Vml.Presentation.TextData" /> <c>&lt;pvml:textdata></c></item>
 ///   <item><see cref="CustomXmlSchemaReferences.SchemaLibrary" /> <c>&lt;sl:schemaLibrary></c></item>
@@ -8528,6 +8531,9 @@ public partial class GraphicData : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office2016.Presentation.Command.StringTagMonikerList.ElementType, static () => new OfficeOpenXml.Office2016.Presentation.Command.StringTagMonikerList());
         builder.AddChild(OfficeOpenXml.Office2016.Presentation.Command.SummaryZoomMonikerList.ElementType, static () => new OfficeOpenXml.Office2016.Presentation.Command.SummaryZoomMonikerList());
         builder.AddChild(OfficeOpenXml.Drawing.Pictures.Picture.ElementType, static () => new OfficeOpenXml.Drawing.Pictures.Picture());
+        builder.AddChild(OfficeOpenXml.Office2019.Presentation.SectionZoom.ElementType, static () => new OfficeOpenXml.Office2019.Presentation.SectionZoom());
+        builder.AddChild(OfficeOpenXml.Office2019.Presentation.SlideZoom.ElementType, static () => new OfficeOpenXml.Office2019.Presentation.SlideZoom());
+        builder.AddChild(OfficeOpenXml.Office2019.Presentation.SummaryZoom.ElementType, static () => new OfficeOpenXml.Office2019.Presentation.SummaryZoom());
         builder.AddChild(OfficeOpenXml.Vml.Presentation.InkAnnotationFlag.ElementType, static () => new OfficeOpenXml.Vml.Presentation.InkAnnotationFlag());
         builder.AddChild(OfficeOpenXml.Vml.Presentation.TextData.ElementType, static () => new OfficeOpenXml.Vml.Presentation.TextData());
         builder.AddChild(OfficeOpenXml.CustomXmlSchemaReferences.SchemaLibrary.ElementType, static () => new OfficeOpenXml.CustomXmlSchemaReferences.SchemaLibrary());

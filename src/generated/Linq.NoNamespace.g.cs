@@ -1179,6 +1179,8 @@ public static partial class NoNamespace
     public static readonly XName oEmbedUrl = "oEmbedUrl";
     public static readonly XName offset = "offset";
     public static readonly XName offset2 = "offset2";
+    public static readonly XName offsetFactorX = "offsetFactorX";
+    public static readonly XName offsetFactorY = "offsetFactorY";
     public static readonly XName old = "old";
     public static readonly XName oldComment = "oldComment";
     public static readonly XName oldCustomMenu = "oldCustomMenu";
@@ -1467,6 +1469,8 @@ public static partial class NoNamespace
     public static readonly XName sb = "sb";
     public static readonly XName scale = "scale";
     public static readonly XName scaled = "scaled";
+    public static readonly XName scaleFactorX = "scaleFactorX";
+    public static readonly XName scaleFactorY = "scaleFactorY";
     public static readonly XName scaleToFitPaper = "scaleToFitPaper";
     public static readonly XName scaleWithDoc = "scaleWithDoc";
     public static readonly XName scaling = "scaling";
@@ -1481,6 +1485,7 @@ public static partial class NoNamespace
     public static readonly XName second = "second";
     public static readonly XName secondColumnMaxWidth = "secondColumnMaxWidth";
     public static readonly XName secondColumnMinWidth = "secondColumnMinWidth";
+    public static readonly XName sectionId = "sectionId";
     public static readonly XName securityDescriptor = "securityDescriptor";
     public static readonly XName seek = "seek";
     public static readonly XName sel = "sel";

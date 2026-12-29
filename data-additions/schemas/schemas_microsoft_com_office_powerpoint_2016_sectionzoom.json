@@ -1,0 +1,176 @@
+{
+  "TargetNamespace": "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom",
+  "Types": [
+    {
+      "Name": "psez:CT_SectionZoom/psez:sectionZm",
+      "ClassName": "SectionZoom",
+      "Summary": "Section Zoom.",
+      "CompositeType": "OneSequence",
+      "BaseClass": "OpenXmlCompositeElement",
+      "Version": "Office2019",
+      "Children": [
+        {
+          "Name": "psez:CT_SectionZoomObject/psez:sectionZmObj",
+          "PropertyName": "SectionZoomObject"
+        },
+        {
+          "Name": "p:CT_ExtensionList/psez:extLst",
+          "PropertyName": "SectionZoomExtensionList"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Name": "psez:CT_SectionZoomObject/psez:sectionZmObj",
+            "InitialVersion": "Office2019"
+          },
+          {
+            "Name": "p:CT_ExtensionList/psez:extLst",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ],
+            "InitialVersion": "Office2019"
+          }
+        ]
+      }
+    },
+    {
+      "Name": "psez:CT_SectionZoomObject/psez:sectionZmObj",
+      "ClassName": "SectionZoomObject",
+      "Summary": "Section Zoom Object.",
+      "CompositeType": "OneSequence",
+      "BaseClass": "OpenXmlCompositeElement",
+      "Version": "Office2019",
+      "Attributes": [
+        {
+          "QName": ":sectionId",
+          "PropertyName": "SectionId",
+          "Type": "StringValue",
+          "Version": "Office2019",
+          "PropertyComments": "The ID of the section that it shows",
+          "Validators": [
+            {
+              "Name": "RequiredValidator"
+            },
+            {
+              "Arguments": [
+                {
+                  "Type": "Boolean",
+                  "Name": "IsToken",
+                  "Value": "True"
+                },
+                {
+                  "Type": "String",
+                  "Name": "Pattern",
+                  "Value": "\\{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\\}"
+                }
+              ],
+              "Name": "StringValidator",
+              "IsInitialVersion": true
+            }
+          ]
+        }
+      ],
+      "Children": [
+        {
+          "Name": "p166:CT_ZoomObjectProperties/psez:zmPr",
+          "PropertyName": "SectionZoomObjectProperties"
+        },
+        {
+          "Name": "p:CT_ExtensionList/psez:extLst",
+          "PropertyName": "SectionZoomExtensionList"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Name": "p166:CT_ZoomObjectProperties/psez:zmPr",
+            "InitialVersion": "Office2019"
+          },
+          {
+            "Name": "p:CT_ExtensionList/psez:extLst",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ],
+            "InitialVersion": "Office2019"
+          }
+        ]
+      }
+    },
+    {
+      "Name": "p166:CT_ZoomObjectProperties/psez:zmPr",
+      "ClassName": "SectionZoomObjectProperties",
+      "Summary": "Properties of a section zoom object.",
+      "BaseClass": "ZoomObjectProperties",
+      "IsDerived": true,
+      "Version": "Office2019",
+      "Children": [
+        {
+          "Name": "a:CT_BlipFillProperties/p166:blipFill",
+          "PropertyName": "ZoomBlipFill"
+        },
+        {
+          "Name": "a:CT_ShapeProperties/p166:spPr",
+          "PropertyName": "ZoomShapeProperties"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Name": "a:CT_BlipFillProperties/p166:blipFill",
+            "InitialVersion": "Office2019"
+          },
+          {
+            "Name": "a:CT_ShapeProperties/p166:spPr",
+            "InitialVersion": "Office2019"
+          }
+        ]
+      }
+    },
+    {
+      "Name": "p:CT_ExtensionList/psez:extLst",
+      "ClassName": "SectionZoomExtensionList",
+      "Summary": "Defines the SectionZoomExtensionList Class.",
+      "BaseClass": "OpenXmlCompositeElement",
+      "Children": [
+        {
+          "Name": "p:CT_Extension/p:ext"
+        }
+      ],
+      "Particle": {
+        "Kind": "Sequence",
+        "Items": [
+          {
+            "Kind": "Group",
+            "Occurs": [
+              {
+                "Max": 1
+              }
+            ],
+            "Items": [
+              {
+                "Kind": "Sequence",
+                "Items": [
+                  {
+                    "Name": "p:CT_Extension/p:ext",
+                    "Occurs": [
+                      {}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "Version": "Office2019"
+    }
+  ]
+}

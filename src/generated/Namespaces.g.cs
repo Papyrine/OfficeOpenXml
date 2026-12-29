@@ -182,6 +182,10 @@ internal partial class OpenXmlNamespaceResolver
         { "http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020", "xxpim" },
         { "http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo", "xxpvi" },
         { "http://schemas.microsoft.com/office/powerpoint/2015/09/main", "p159" },
+        { "http://schemas.microsoft.com/office/powerpoint/2016/6/main", "p166" },
+        { "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom", "psez" },
+        { "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom", "pslz" },
+        { "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom", "psuz" },
     };
 
     private readonly Dictionary<string, string> _prefixToUrl = new()
@@ -355,6 +359,10 @@ internal partial class OpenXmlNamespaceResolver
         { "xxpim", "http://schemas.microsoft.com/office/spreadsheetml/2020/pivotNov2020" },
         { "xxpvi", "http://schemas.microsoft.com/office/spreadsheetml/2022/pivotVersionInfo" },
         { "p159", "http://schemas.microsoft.com/office/powerpoint/2015/09/main" },
+        { "p166", "http://schemas.microsoft.com/office/powerpoint/2016/6/main" },
+        { "psez", "http://schemas.microsoft.com/office/powerpoint/2016/sectionzoom" },
+        { "pslz", "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom" },
+        { "psuz", "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom" },
     };
 
     private readonly Dictionary<string, FileFormatVersions> _prefixToVersion = new()
@@ -528,5 +536,9 @@ internal partial class OpenXmlNamespaceResolver
         { "xxpim", FileFormatVersions.Office2021 },
         { "xxpvi", FileFormatVersions.Microsoft365 },
         { "p159", FileFormatVersions.Office2019 },
+        { "p166", FileFormatVersions.Office2019 },
+        { "psez", FileFormatVersions.Office2019 },
+        { "pslz", FileFormatVersions.Office2019 },
+        { "psuz", FileFormatVersions.Office2019 },
     };
 }

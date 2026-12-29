@@ -135,6 +135,12 @@ public partial class TestAssets
         public const string Morph = "TestFiles.Morph.pptx";
 
         /// <summary>
+        /// Saved by PowerPoint 16.0 build 20625. The first slide has a zoom to a slide, one to a section, and a summary of all
+        /// sections.
+        /// </summary>
+        public const string Zoom = "TestFiles.Zoom.pptx";
+
+        /// <summary>
         /// Saved by Excel 16.0 build 20625. One column is filtered on two values and on a year of dates, with
         /// <c>Range.AutoFilter</c>.
         /// </summary>

@@ -1,0 +1,18 @@
+[
+  {
+    "Name": "pslz:CT_SlideZoom/pslz:sldZm",
+    "ClassName": "SlideZoom"
+  },
+  {
+    "Name": "pslz:CT_SlideZoomObject/pslz:sldZmObj",
+    "ClassName": "SlideZoomObject"
+  },
+  {
+    "Name": "p166:CT_ZoomObjectProperties/pslz:zmPr",
+    "ClassName": "SlideZoomObjectProperties"
+  },
+  {
+    "Name": "p:CT_ExtensionList/pslz:extLst",
+    "ClassName": "SlideZoomExtensionList"
+  }
+]
