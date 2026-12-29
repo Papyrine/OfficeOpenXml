@@ -28,6 +28,8 @@ public class SchemaCorrectionsTests
     const string extension = "x:CT_Extension/x:ext";
     const string richFilter = "xlrd2:CT_RichFilterColumn/xlrd2:filterColumn";
     const string richSort = "xlrd2:CT_RichSortCondition/xlrd2:richSortCondition";
+    const string icons = "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIcons";
+    const string iconsOfView = "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIconsCustomSheetView";
 
     const string drawingMain = "http://schemas.openxmlformats.org/drawingml/2006/main";
     const string graphicData = "a:CT_GraphicalObjectData/a:graphicData";
@@ -459,13 +461,13 @@ public class SchemaCorrectionsTests
     }
 
     [Test]
-    public async Task ExtensionsHaveRichFilters()
+    public async Task ExtensionsHaveRichFiltersAndIcons()
     {
         var type = ReadSpreadsheet(Type(filters, choice)).Types.Single(_ => _.Name.ToString() == extension);
 
-        await Assert.That(type.KnownChildren.Select(_ => _.ToString())).IsEquivalentTo([richFilter, richSort], CollectionOrdering.Matching);
+        await Assert.That(type.KnownChildren.Select(_ => _.ToString())).IsEquivalentTo([richFilter, richSort, icons, iconsOfView], CollectionOrdering.Matching);
         await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}"))
-            .IsEquivalentTo([$" {richFilter}", $" {richSort}"], CollectionOrdering.Matching);
+            .IsEquivalentTo([$" {richFilter}", $" {richSort}", $" {icons}", $" {iconsOfView}"], CollectionOrdering.Matching);
         await Assert.That(Describe(type.Particle!)).IsEqualTo("Sequence 1..1 (Any 0..1 ())");
     }
 

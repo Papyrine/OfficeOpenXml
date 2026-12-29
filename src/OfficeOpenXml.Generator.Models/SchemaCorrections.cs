@@ -65,7 +65,7 @@ static class SchemaCorrections
                 (protectedRange, GiveProtectedRangesTheirDescriptors),
                 ("x:CT_Workbook/x:workbook", AddRevisionToWorkbooks),
                 ("x:CT_WorkbookExtension/x:ext", AddExtensionsOfWorkbooks),
-                ("x:CT_Extension/x:ext", AddRichFiltersToExtensions),
+                ("x:CT_Extension/x:ext", AddFiltersAndIconsToExtensions),
             ]
         },
         {
@@ -482,10 +482,16 @@ static class SchemaCorrections
     /// <remarks>
     /// Any element can be in this x:ext, and the types that Microsoft extended have one of their own in the data. That is
     /// missing for x:filterColumn and x:sortState, although the data has the elements that are in it (MS-XLSX 2.2.4.12). Excel
-    /// writes a filter with values and dates like that.
+    /// writes a filter with values and dates like that. The icons are in x:sheetView and x:customSheetView, and their types are
+    /// in data-additions/.
     /// </remarks>
-    static void AddRichFiltersToExtensions(SchemaType type) =>
-        AddToExtensions(type, "xlrd2:CT_RichFilterColumn/xlrd2:filterColumn", "xlrd2:CT_RichSortCondition/xlrd2:richSortCondition");
+    static void AddFiltersAndIconsToExtensions(SchemaType type) =>
+        AddToExtensions(
+            type,
+            "xlrd2:CT_RichFilterColumn/xlrd2:filterColumn",
+            "xlrd2:CT_RichSortCondition/xlrd2:richSortCondition",
+            "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIcons",
+            "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIconsCustomSheetView");
 
     /// <remarks>
     /// The same for a:ext. The data has the type of the element, which is in the shapes of SmartArt layouts

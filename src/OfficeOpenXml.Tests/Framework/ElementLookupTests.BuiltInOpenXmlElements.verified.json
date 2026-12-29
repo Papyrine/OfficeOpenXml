@@ -22976,6 +22976,14 @@
     "Children": []
   },
   {
+    "Element": "OfficeOpenXml.Office.SpreadSheetML.Y2023.ShowDataTypeIcons.ShowDataTypeIcons",
+    "Children": []
+  },
+  {
+    "Element": "OfficeOpenXml.Office.SpreadSheetML.Y2023.ShowDataTypeIcons.ShowDataTypeIconsCustomSheetView",
+    "Children": []
+  },
+  {
     "Element": "OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotAutoRefresh.Xsdboolean",
     "Children": []
   },
@@ -44146,6 +44154,14 @@
       {
         "Name": "http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2*richSortCondition",
         "Type": "http://schemas.microsoft.com/office/spreadsheetml/2017/richdata2*CT_RichSortCondition"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2023/showDataTypeIcons*showDataTypeIcons",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2023/showDataTypeIcons*CT_ShowDataTypeIcons"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2023/showDataTypeIcons*showDataTypeIconsCustomSheetView",
+        "Type": "http://schemas.microsoft.com/office/spreadsheetml/2023/showDataTypeIcons*CT_ShowDataTypeIcons"
       }
     ]
   },

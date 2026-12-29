@@ -7,7 +7,7 @@ public class OpenXmlNamespaceTests
     public async Task NamespaceCount()
     {
         var resolver = new OpenXmlNamespaceResolver();
-        await Assert.That(resolver.GetNamespacesInScope(XmlNamespaceScope.All).Count).IsEqualTo(173);
+        await Assert.That(resolver.GetNamespacesInScope(XmlNamespaceScope.All).Count).IsEqualTo(174);
     }
 
     [Arguments("", "", FileFormatVersions.Office2007)]

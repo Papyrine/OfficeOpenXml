@@ -45,6 +45,8 @@ file static class Ns
 /// <list type="bullet">
 ///   <item><see cref="Office2019.Excel.RichData2.RichFilterColumn" /> <c>&lt;xlrd2:filterColumn></c></item>
 ///   <item><see cref="Office2019.Excel.RichData2.RichSortCondition" /> <c>&lt;xlrd2:richSortCondition></c></item>
+///   <item><see cref="Office.SpreadSheetML.Y2023.ShowDataTypeIcons.ShowDataTypeIcons" /> <c>&lt;xlsdti:showDataTypeIcons></c></item>
+///   <item><see cref="Office.SpreadSheetML.Y2023.ShowDataTypeIcons.ShowDataTypeIconsCustomSheetView" /> <c>&lt;xlsdti:showDataTypeIconsCustomSheetView></c></item>
 /// </list>
 /// </remarks>
 public partial class Extension : OpenXmlCompositeElement
@@ -67,6 +69,8 @@ public partial class Extension : OpenXmlCompositeElement
         builder.SetSchema(ElementType);
         builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichFilterColumn.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichFilterColumn());
         builder.AddChild(OfficeOpenXml.Office2019.Excel.RichData2.RichSortCondition.ElementType, static () => new OfficeOpenXml.Office2019.Excel.RichData2.RichSortCondition());
+        builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2023.ShowDataTypeIcons.ShowDataTypeIcons.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2023.ShowDataTypeIcons.ShowDataTypeIcons());
+        builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2023.ShowDataTypeIcons.ShowDataTypeIconsCustomSheetView.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2023.ShowDataTypeIcons.ShowDataTypeIconsCustomSheetView());
         builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
         {
             _.AddValidator(RequiredValidator.Instance);

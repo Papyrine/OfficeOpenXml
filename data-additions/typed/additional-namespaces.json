@@ -18,5 +18,9 @@
   {
     "Prefix": "psuz",
     "Namespace": "DocumentFormat.OpenXml.Office2019.Presentation"
+  },
+  {
+    "Prefix": "xlsdti",
+    "Namespace": "DocumentFormat.OpenXml.Office.SpreadSheetML.Y2023.ShowDataTypeIcons"
   }
 ]

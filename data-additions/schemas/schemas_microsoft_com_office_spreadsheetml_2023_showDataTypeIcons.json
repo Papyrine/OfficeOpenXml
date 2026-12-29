@@ -1,0 +1,39 @@
+{
+  "TargetNamespace": "http://schemas.microsoft.com/office/spreadsheetml/2023/showDataTypeIcons",
+  "Types": [
+    {
+      "Name": "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIcons",
+      "ClassName": "ShowDataTypeIcons",
+      "Summary": "Whether a sheet view shows the icons of data types.",
+      "BaseClass": "OpenXmlLeafElement",
+      "IsLeafElement": true,
+      "Version": "Microsoft365",
+      "Attributes": [
+        {
+          "QName": ":visible",
+          "PropertyName": "Visible",
+          "Type": "BooleanValue",
+          "Version": "Microsoft365",
+          "PropertyComments": "Whether the icons are shown, true by default"
+        }
+      ]
+    },
+    {
+      "Name": "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIconsCustomSheetView",
+      "ClassName": "ShowDataTypeIconsCustomSheetView",
+      "Summary": "Whether a custom sheet view shows the icons of data types.",
+      "BaseClass": "OpenXmlLeafElement",
+      "IsLeafElement": true,
+      "Version": "Microsoft365",
+      "Attributes": [
+        {
+          "QName": ":visible",
+          "PropertyName": "Visible",
+          "Type": "BooleanValue",
+          "Version": "Microsoft365",
+          "PropertyComments": "Whether the icons are shown, true by default"
+        }
+      ]
+    }
+  ]
+}

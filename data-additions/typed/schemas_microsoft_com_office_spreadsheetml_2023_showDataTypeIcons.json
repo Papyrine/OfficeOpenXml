@@ -1,0 +1,10 @@
+[
+  {
+    "Name": "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIcons",
+    "ClassName": "ShowDataTypeIcons"
+  },
+  {
+    "Name": "xlsdti:CT_ShowDataTypeIcons/xlsdti:showDataTypeIconsCustomSheetView",
+    "ClassName": "ShowDataTypeIconsCustomSheetView"
+  }
+]

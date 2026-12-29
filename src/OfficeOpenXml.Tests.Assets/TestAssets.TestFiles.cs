@@ -120,6 +120,12 @@ public partial class TestAssets
         public const string SmartArtExtensions = "TestFiles.SmartArtExtensions.xlsx";
 
         /// <summary>
+        /// Saved by Excel 16.0 build 20625. The icons of data types are turned off in the sheet view, and in one of the two
+        /// custom views.
+        /// </summary>
+        public const string DataTypeIcons = "TestFiles.DataTypeIcons.xlsx";
+
+        /// <summary>
         /// Saved by Excel 16.0 build 20625. It has a diagram with the layout Bullet Timeline, whose shapes have properties in
         /// an extension.
         /// </summary>
