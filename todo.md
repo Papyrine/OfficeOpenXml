@@ -131,8 +131,6 @@ The latest version on NuGet is 0.4.0. 0.1.0, the first, was published on 2026-12
 ## 8. Cleanup and CI
 
 - [ ] **Run the benchmarks workflow once.** It last ran on 2026-12-23, before the move to .NET 11 and BenchmarkDotNet's preview. It runs every benchmark, which now includes the ones for the generator and the comparison with upstream, so check that it stays below GitHub's limit of 6 hours. If not, give the workflow a filter.
-- [ ] **Test the built package.** The tests use the project, so CI doesn't notice when something is wrong with the package itself. These were only checked by hand: using it from apps on net10.0 and net472, using it next to `DocumentFormat.OpenXml`, and `OfficeOpenXmlAliases`, which comes from an MSBuild file in the package.
-- [ ] **Build the benchmarks with upstream's package in CI.** Nothing in CI does, so nobody noticed when `fadd4491` broke it. It was only found by running a comparison while profiling Morph, and `28d70b5c` fixed it. One step in `build.yml` is enough: `dotnet build src/OfficeOpenXml.Benchmarks -c Release -p:Upstream=true --artifacts-path <another folder>`.
 - [ ] Optional: add `.github/FUNDING.yml`, as in the other Papyrine repositories.
 
 ## Reviewed, nothing to do
