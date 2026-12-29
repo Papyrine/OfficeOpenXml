@@ -304,8 +304,8 @@ public class InvalidCharacterTests
         using var reopened = WordprocessingDocument.Open(stream, false);
         var saved = reopened.PackageProperties;
 
-        await Assert.That(new[] {saved.Title, saved.Subject, saved.Creator, saved.Keywords, saved.Description, saved.LastModifiedBy, saved.Category, saved.Identifier, saved.ContentStatus}.Distinct())
-            .IsEquivalentTo([removed]);
+        await Assert.That(new string?[] {saved.Title, saved.Subject, saved.Creator, saved.Keywords, saved.Description, saved.LastModifiedBy, saved.Category, saved.Identifier, saved.ContentStatus}.Distinct())
+            .IsEquivalentTo(new string?[] {removed});
         await Assert.That($"{saved.Language} {saved.Revision} {saved.Version}").IsEqualTo("en 1 2");
     }
 
