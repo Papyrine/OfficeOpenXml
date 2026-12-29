@@ -21,6 +21,7 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 - `OpenXmlPartWriter.WriteElementAsync` now also writes the children and the text of the element. It only wrote its start and end, and the rest was lost without an error.
 - `ChangeDocumentType` no longer loses changes to the main part that weren't saved yet. A document that was created and changed in one go ended up with an empty main part.
 - `ChangeDocumentType` from xlsm to xlsx or xltx now replaces macro sheets with worksheets, without the cells that have a formula, and removes the names of macros. Excel refused to open the file before.
+- `Clone` with an `OpenSettings` now keeps those settings. The clone used to get the ones of the source, so with `AutoSave = false` it was still saved when it was closed.
 - `Clone` with `CompatibilityLevel.Version_2_20` now throws an `OpenXmlPackageException` when a link has a target that isn't a valid URI, such as `mailto:one@`. It used to write a made-up address, and the target was lost.
 - Opening a package whose `[Content_Types].xml` isn't valid now throws an `OpenXmlPackageException`, where it was an `XmlException`.
 - Opening a package that gives the relationships of its parts no content type now throws an `OpenXmlPackageException`. Those parts were missing without an error. The same goes for a stream that can't seek when no relationships have one.

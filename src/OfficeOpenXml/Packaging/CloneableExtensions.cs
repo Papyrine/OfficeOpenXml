@@ -56,7 +56,7 @@ public static class CloneableExtensions
             .UseSettings(openSettings)
             .Build()
             .Open(stream, PackageOpenMode.Create)
-            .CopyFrom(openXmlPackage)
+            .CopyFrom(openXmlPackage, openSettings)
             .Reload(isEditable);
 
     internal static void Clone<TPackage>(this TPackage source, TPackage destination)
@@ -111,7 +111,7 @@ public static class CloneableExtensions
     /// <param name="openXmlPackage"></param>
     /// <param name="path">The path and file name of the target document.</param>
     /// <param name="isEditable">In ReadWrite mode. False for Read only mode.</param>
-    /// <param name="openSettings">The advanced settings for opening a document.</param>
+    /// <param name="openSettings">The advanced settings for opening a document. With null, the clone gets those of this OpenXml package.</param>
     /// <returns>The cloned document.</returns>
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, string path, bool isEditable, OpenSettings? openSettings)
         where TPackage : OpenXmlPackage
@@ -125,7 +125,7 @@ public static class CloneableExtensions
         try
         {
             return clone
-                .CopyFrom(openXmlPackage)
+                .CopyFrom(openXmlPackage, openSettings)
                 .Reload(isEditable);
         }
         catch
@@ -153,7 +153,7 @@ public static class CloneableExtensions
     /// </summary>
     /// <param name="openXmlPackage"></param>
     /// <param name="package">The specified instance of Package.</param>
-    /// <param name="openSettings">The advanced settings for opening a document.</param>
+    /// <param name="openSettings">The advanced settings for opening a document. With null, the clone gets those of this OpenXml package.</param>
     /// <returns>The cloned OpenXml package.</returns>
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Package package, OpenSettings? openSettings)
         where TPackage : OpenXmlPackage =>
@@ -162,7 +162,7 @@ public static class CloneableExtensions
               .UseSettings(openSettings ?? new())
               .Build()
               .Open(package)
-              .CopyFrom(openXmlPackage);
+              .CopyFrom(openXmlPackage, openSettings);
 
     static TPackage CopyFrom<TPackage>(this TPackage destination, TPackage source, OpenSettings? settings = null)
         where TPackage : OpenXmlPackage
@@ -179,7 +179,8 @@ public static class CloneableExtensions
                 destination.AddPart(part.OpenXmlPart, part.RelationshipId);
             }
 
-            destination.OpenSettings = settings ?? new(source.OpenSettings);
+            // A copy, because the settings can be those of the source
+            destination.OpenSettings = new(settings ?? source.OpenSettings);
 
             destination.Features.Set(existing);
 

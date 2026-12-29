@@ -27,12 +27,15 @@ Paths to code are relative to `src/OfficeOpenXml`, unless they start with `src/`
 ## 1. Decisions
 
 - [ ] **Offer more fixes to upstream.** Upstream still has the bugs that `docs/Differences.md` lists as fixed here. Four are reported, on 2026-12-29: the lost text of comments ([#2182](https://github.com/dotnet/Open-XML-SDK/issues/2182)), the lost edits to list values ([#2183](https://github.com/dotnet/Open-XML-SDK/issues/2183)), the lost content with `WriteElementAsync` ([#2184](https://github.com/dotnet/Open-XML-SDK/issues/2184)) and the crash in `HexBinaryValue.Create` ([#2185](https://github.com/dotnet/Open-XML-SDK/issues/2185)). Follow those first. Whether they already have an issue wasn't checked for all of the others.
+- [ ] **Whether validation should check the version of an enum value.** It doesn't, so a value that Office 2010 added is accepted for Office 2007. Upstream does the same. Tried on 2026-12-29 and left out:
+  - 15 enums have values of a later version, such as `start` of `w:jc`, `d` of `x:c/@t` and 50 preset colours. They are all from Office 2010, except three names of compatibility settings. So the check would only matter for Office 2007.
+  - That is the default of `OpenXmlValidator`. Whoever doesn't pass a version would get an error for each cell with a date, which `CellValidationTest` expects to be valid.
+  - The names of compatibility settings can't be checked this way. Word 16.0 writes `useWord2013TrackBottomHyphenation` in a new document, and opens one with a made-up name. No other value of a later version was reported in the 917 test documents.
+  - It would make more sense if the default were the newest version. That is a breaking change.
 
 ## 2. Bug fixes
 
-[docs/Differences.md](docs/Differences.md) lists the fixes with their commits, and section 5 has what they left open.
-
-- [ ] **A clone doesn't keep the settings that it was given.** Lowest priority, found on 2026-12-29. `Clone(stream, isEditable, openSettings)` with `AutoSave = false` gives a document whose `AutoSave` is true, because `CopyFrom` replaces its settings with those of the document that it copies. Upstream does the same.
+[docs/Differences.md](docs/Differences.md) lists the fixes with their commits, and section 5 has what they left open. Nothing else is planned.
 
 ## 3. Schema fixes
 
@@ -85,7 +88,6 @@ How to measure, for the next change:
   - Math: `inside` and `outside` of `m:mcJc`, and `inline`, `inside` and `outside` of `m:baseJc`.
   - Excel: `prompt` of `x:connection/@credentials`, `saka` of `x:filters/@calendarType`, `drill` and `formula` of `x:format/@action`, and `lin` and `other` of `x:textPr/@fileType`.
   - Word: `left` and `right` of `w:caption/@w:pos`, `docEnd` of the `w:pos` of footnotes, `both` of the `w:vAlign` of a cell, and `earth3` and `custom` of page borders.
-- [ ] **Validation never checks the version of an enum value.** Nothing calls `EnumValue.IsInVersion`, so a value that Office 2013 added is accepted for Office 2007.
 - [ ] **Why the whole generator gained less than its stages.** Low priority, because it only affects building this repository. `302ae0aa` made the stages about 34 ms faster together, but a full run only 16 ms (from 196 to 181 ms). It may be garbage collection. Those were measured on .NET 10 with an older compiler, so measure both versions again: `--filter "*Generator*"`.
 - [ ] **`ElementParticle.TryMatchOnce` looks the wrong way round.** Lowest priority, seen while profiling Morph. In `Validation/Schema/ElementParticle.cs` it reports a match when the types are different, where `TryMatch` below it reports one when they are the same. Nothing was found that calls it on an `ElementParticle`, so it may never run. Not checked: whether upstream has the same. Fix it, or make it throw.
 

@@ -222,6 +222,87 @@ public class SaveAndCloneTests
         }
     }
 
+    public enum CloneTarget
+    {
+        Stream,
+        Path,
+        Package
+    }
+
+    [Test]
+    [Arguments(CloneTarget.Stream)]
+    [Arguments(CloneTarget.Path)]
+    [Arguments(CloneTarget.Package)]
+    public async Task CloneKeepsTheSettingsThatItWasGiven(CloneTarget target)
+    {
+        using var file = TemporaryFile.Create();
+        using var stream = GetStream(TestFiles.Document);
+        using var source = WordprocessingDocument.Open(stream, false);
+        using var cloneStream = new MemoryStream();
+
+        // Only writes to its stream when it is closed, and a document leaves that to who opened it
+        using var package = target == CloneTarget.Package ? Package.Open(cloneStream, FileMode.Create) : null;
+        var settings = new OpenSettings
+        {
+            AutoSave = false,
+            MaxCharactersInPart = 10_000_000,
+            MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly, FileFormatVersions.Office2013)
+        };
+
+        using (var clone = target switch
+               {
+                   CloneTarget.Stream => source.Clone(cloneStream, true, settings),
+                   CloneTarget.Path => source.Clone(file.Path, true, settings),
+                   _ => source.Clone(package!, settings)
+               })
+        {
+            // The clone has its own settings, so a later change doesn't reach it
+            settings.AutoSave = true;
+
+            await Assert.That(clone.AutoSave).IsFalse();
+            await Assert.That(clone.MaxCharactersInPart).IsEqualTo(10_000_000);
+            await Assert.That(clone.MarkupCompatibilityProcessSettings.ProcessMode).IsEqualTo(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly);
+            await Assert.That(clone.MarkupCompatibilityProcessSettings.TargetFileFormatVersions).IsEqualTo(FileFormatVersions.Office2013);
+
+            // Not saved, because AutoSave is off
+            clone.MainDocumentPart!.Document!.Body!.RemoveAllChildren();
+        }
+
+        package?.Close();
+
+        await Assert.That(source.AutoSave).IsTrue();
+        await Assert.That(source.MaxCharactersInPart).IsEqualTo(0);
+
+        using var saved = target == CloneTarget.Path
+            ? WordprocessingDocument.Open(file.Path, false)
+            : WordprocessingDocument.Open(cloneStream, false);
+        await PackageAssert.Equal(source, saved);
+    }
+
+    [Test]
+    public async Task CloneWithoutSettingsGetsThoseOfTheSource()
+    {
+        using var file = TemporaryFile.Create();
+        using var stream = GetStream(TestFiles.Document);
+        using var source = WordprocessingDocument.Open(stream, false, new()
+        {
+            AutoSave = false,
+            MaxCharactersInPart = 10_000_000
+        });
+
+        using (var clone = source.Clone(new MemoryStream(), true))
+        {
+            await Assert.That(clone.AutoSave).IsFalse();
+            await Assert.That(clone.MaxCharactersInPart).IsEqualTo(10_000_000);
+        }
+
+        using (var clone = source.Clone(file.Path, true, null))
+        {
+            await Assert.That(clone.AutoSave).IsFalse();
+            await Assert.That(clone.MaxCharactersInPart).IsEqualTo(10_000_000);
+        }
+    }
+
     [Test]
     public async Task CanSaveAutosaveFalse()
     {
