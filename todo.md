@@ -89,7 +89,6 @@ How to measure, for the next change:
   - Excel: `prompt` of `x:connection/@credentials`, `saka` of `x:filters/@calendarType`, `drill` and `formula` of `x:format/@action`, and `lin` and `other` of `x:textPr/@fileType`.
   - Word: `left` and `right` of `w:caption/@w:pos`, `docEnd` of the `w:pos` of footnotes, `both` of the `w:vAlign` of a cell, and `earth3` and `custom` of page borders.
 - [ ] **Why the whole generator gained less than its stages.** Low priority, because it only affects building this repository. `302ae0aa` made the stages about 34 ms faster together, but a full run only 16 ms (from 196 to 181 ms). It may be garbage collection. Those were measured on .NET 10 with an older compiler, so measure both versions again: `--filter "*Generator*"`.
-- [ ] **`ElementParticle.TryMatchOnce` looks the wrong way round.** Lowest priority, seen while profiling Morph. In `Validation/Schema/ElementParticle.cs` it reports a match when the types are different, where `TryMatch` below it reports one when they are the same. Nothing was found that calls it on an `ElementParticle`, so it may never run. Not checked: whether upstream has the same. Fix it, or make it throw.
 
 ## 6. Dependencies
 

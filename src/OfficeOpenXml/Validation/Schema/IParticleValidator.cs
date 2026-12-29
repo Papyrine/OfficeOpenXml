@@ -7,13 +7,6 @@
 interface IParticleValidator
 {
     /// <summary>
-    /// Try match the particle once.
-    /// </summary>
-    /// <param name="particleMatchInfo"></param>
-    /// <param name="validationContext">The context information for validation.</param>
-    void TryMatchOnce(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext);
-
-    /// <summary>
     /// Try match the particle,
     /// </summary>
     /// <param name="particleMatchInfo"></param>

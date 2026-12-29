@@ -27,22 +27,6 @@ class ElementParticle : ParticleConstraint, IParticleValidator
     internal override IParticleValidator ParticleValidator => this;
 
     /// <inheritdoc/>
-    public void TryMatchOnce(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
-    {
-        if (!IsMatch(particleMatchInfo.StartElement))
-        {
-            particleMatchInfo.Match = ParticleMatch.Matched;
-            particleMatchInfo.LastMatchedElement = particleMatchInfo.StartElement;
-        }
-        else
-        {
-            particleMatchInfo.Match = ParticleMatch.Nomatch;
-        }
-
-        return;
-    }
-
-    /// <inheritdoc/>
     public void TryMatch(ref ParticleMatchInfo particleMatchInfo, ValidationContext validationContext)
     {
         if (!IsMatch(particleMatchInfo.StartElement))
