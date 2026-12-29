@@ -11,15 +11,15 @@ using OfficeOpenXml.Generator.Schematron;
 /// </summary>
 record Schematron1_1(ElementReference Type, AttributeReference Attribute) : ISchematron
 {
-    // category 1.19
-    // element;attribute;value1;value2...;;atribute;value;value;...
-    // ((@a=1 or @a=2 or @a=3) and (@b=4 or @b=5 or @b=6)) or (@b!=4 and @b!=5 and @b!=6)
+    // attribute cannot omit
+    // element;attribute
+    // @attribute
     public static IEnumerable<ISchematron> Parse(SchematronEntry data, SyntaxTree tree)
     {
         var contextElements = ParseContext.ParseContextElement(data.Context);
         foreach (var type in contextElements)
         {
-            var attribute = ParseContext.ParseAttribute(data.Test);
+            var attribute = ParseContext.ParseAttribute(data.Test.TrimStart('@'));
 
             yield return new Schematron1_1(type, attribute);
         }

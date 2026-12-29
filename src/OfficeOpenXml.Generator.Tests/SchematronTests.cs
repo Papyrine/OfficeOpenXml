@@ -1,4 +1,5 @@
 using System.Text.Json;
+using OfficeOpenXml.Generator.Schematron;
 
 namespace OfficeOpenXml.Generator.Tests;
 
@@ -12,8 +13,6 @@ public class SchematronTests
     {
         string[] rules =
         [
-            // The generated name keeps the @, so this constraint never finds its attribute and never reports anything.
-            // Fixing that makes validation report new errors for the real rules of this kind.
             "@s:id",
             """matches(@s:val, ".{1}")""",
             "@s:x >= 0",
@@ -54,6 +53,49 @@ public class SchematronTests
         ];
 
         return VerifyConstraints(rules);
+    }
+
+    /// <summary>
+    /// The real rules that are only the name of an attribute are wrong: neither the standard nor Office requires it.
+    /// </summary>
+    [Test]
+    [Arguments("a:hlinkClick", "@a:id")]
+    [Arguments("a:hlinkHover", "@a:id")]
+    [Arguments("a:hlinkMouseOver", "@a:id")]
+    [Arguments("w:bottom", "@w:type")]
+    [Arguments("w:bottom", "@w:w")]
+    public async Task RulesThatAreLeftOut(string context, string test)
+    {
+        await Assert.That(Parse(context, test)).IsEmpty();
+        await Assert.That(Parse("s:document", test)).HasSingleItem();
+
+        static IEnumerable<ISchematron> Parse(string context, string test) =>
+            new SchematronDataParser().Parse(
+                new()
+                {
+                    Context = context,
+                    Test = test,
+                });
+    }
+
+    /// <summary>
+    /// When upstream corrects a rule or removes it, the correction can go.
+    /// </summary>
+    [Test]
+    public async Task TheDataStillHasTheCorrectedRules()
+    {
+        var json = File.ReadAllText(RepositoryFolder.PathOf("data/schematrons.json")).ToCharArray();
+        var rules = OpenXmlGeneratorDataSource.Deserialize<SchematronEntry[]>(json)!;
+
+        foreach (var test in SchematronCorrections.Tests.Keys)
+        {
+            await Assert.That(rules.Any(_ => _.Test == test)).IsTrue().Because(test);
+        }
+
+        foreach (var (context, test) in SchematronCorrections.LeftOut)
+        {
+            await Assert.That(rules.Any(_ => _.Context == context && _.Test == test)).IsTrue().Because($"{context} {test}");
+        }
     }
 
     [Test]

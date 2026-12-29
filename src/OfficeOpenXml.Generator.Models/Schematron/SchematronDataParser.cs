@@ -29,6 +29,11 @@ class SchematronDataParser
 
     public IEnumerable<ISchematron> Parse(SchematronEntry schematron)
     {
+        if (SchematronCorrections.IsLeftOut(schematron))
+        {
+            return [];
+        }
+
         schematron = SchematronCorrections.Apply(schematron);
 
         var tree = SyntaxAnalysor.Analysis(schematron.Test);

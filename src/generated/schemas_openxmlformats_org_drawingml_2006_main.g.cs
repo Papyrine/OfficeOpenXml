@@ -15895,7 +15895,6 @@ public partial class HyperlinkOnClick : HyperlinkType
         builder.Particle = Particle.Sequence([
             Particle.Element(HyperlinkSound.ElementType, 0, 1),
             Particle.Element(HyperlinkExtensionList.ElementType, 0, 1)]);
-        builder.AddConstraint(new AttributeCannotOmitConstraint(builder.CreateQName("@a:id")));
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")));
     }
 
@@ -15929,7 +15928,6 @@ public partial class HyperlinkOnMouseOver : HyperlinkType
         builder.Particle = Particle.Sequence([
             Particle.Element(HyperlinkSound.ElementType, 0, 1),
             Particle.Element(HyperlinkExtensionList.ElementType, 0, 1)]);
-        builder.AddConstraint(new AttributeCannotOmitConstraint(builder.CreateQName("@a:id")));
         builder.AddConstraint(new RelationshipExistConstraint(builder.CreateQName("r:id")));
     }
 
@@ -15963,7 +15961,6 @@ public partial class HyperlinkOnHover : HyperlinkType
         builder.Particle = Particle.Sequence([
             Particle.Element(HyperlinkSound.ElementType, 0, 1),
             Particle.Element(HyperlinkExtensionList.ElementType, 0, 1)]);
-        builder.AddConstraint(new AttributeCannotOmitConstraint(builder.CreateQName("@a:id")));
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<HyperlinkOnHover>(deep);

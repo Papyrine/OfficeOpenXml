@@ -6566,8 +6566,6 @@ public partial class BottomBorder : BorderType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeCannotOmitConstraint(builder.CreateQName("@w:type")) { Application = ApplicationType.Word });
-        builder.AddConstraint(new AttributeCannotOmitConstraint(builder.CreateQName("@w:w")) { Application = ApplicationType.Word });
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BottomBorder>(deep);
@@ -12818,8 +12816,6 @@ public partial class BottomMargin : TableWidthType
     {
         base.ConfigureMetadata(builder);
         builder.SetSchema(ElementType);
-        builder.AddConstraint(new AttributeCannotOmitConstraint(builder.CreateQName("@w:type")) { Application = ApplicationType.Word });
-        builder.AddConstraint(new AttributeCannotOmitConstraint(builder.CreateQName("@w:w")) { Application = ApplicationType.Word });
     }
 
     public override OpenXmlElement CloneNode(bool deep) => CloneImp<BottomMargin>(deep);

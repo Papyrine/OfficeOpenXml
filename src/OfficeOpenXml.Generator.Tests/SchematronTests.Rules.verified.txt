@@ -1,5 +1,5 @@
 ﻿@s:id
-    builder.AddConstraint(new AttributeCannotOmitConstraint(builder.CreateQName("@s:id")));
+    builder.AddConstraint(new AttributeCannotOmitConstraint(builder.CreateQName("s:id")));
 
 matches(@s:val, ".{1}")
     builder.AddConstraint(new AttributeValuePatternConstraint(builder.CreateQName("s:val"), @".{1}"));

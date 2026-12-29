@@ -121,4 +121,19 @@ public class TableTests
         await Assert.That(table.TableRows).IsNotNull();
         await Assert.That(table.TableRows).IsEmpty();
     }
+
+    /// <summary>
+    /// The standard has the width and the type of a margin as optional, and Word reads one without them.
+    /// </summary>
+    [Test]
+    public async Task MarginsCanBeWithoutWidthAndType()
+    {
+        var margins = new TableCellMarginDefault(
+            new TopMargin(),
+            new StartMargin(),
+            new BottomMargin(),
+            new EndMargin());
+
+        await Assert.That(new OpenXmlValidator(FileFormatVersions.Microsoft365).Validate(margins)).IsEmpty();
+    }
 }
