@@ -77,12 +77,6 @@ How to measure, for the next change:
 - [ ] **Classes that no parent has.** So their elements load as `OpenXmlUnknownElement`.
   - Not tried with Office: `p173:tracksInfo`, `p1710:readonlyRecommended`, `p202:designPr`, `p184:classification`, `p16:designElem`, `aanim:animPr`, `a16:cxnDERefs`, `x15:pivotTableServerFormats`, `x15:survey`, `x16:modelTimeGroupings`, `xlpcalc:*`, `xlpds:pivotCacheDataSource` and `c16:literalDataChart`.
 - [ ] **Units in DrawingML.** The standard also allows a unit in 28 attributes such as `a:off/@x`. No strict test document has one, and it isn't known whether PowerPoint reads them.
-- [ ] **Other values of enums that are in the standard but not here.** None was checked with Office.
-  - Charts: `none` of `c:scatterStyle`, `auto` of `c:splitType`.
-  - PowerPoint: `lastClick` of `p:cTn/@masterRel`, and `custom` of the `crypt` attributes of `p:modifyVerifier`.
-  - Math: `inside` and `outside` of `m:mcJc`, and `inline`, `inside` and `outside` of `m:baseJc`.
-  - Excel: `prompt` of `x:connection/@credentials`, `saka` of `x:filters/@calendarType`, `drill` and `formula` of `x:format/@action`, and `lin` and `other` of `x:textPr/@fileType`.
-  - Word: `left` and `right` of `w:caption/@w:pos`, `docEnd` of the `w:pos` of footnotes, `both` of the `w:vAlign` of a cell, and `earth3` and `custom` of page borders.
 - [ ] **Why the whole generator gained less than its stages.** Low priority, because it only affects building this repository. `302ae0aa` made the stages about 34 ms faster together, but a full run only 16 ms (from 196 to 181 ms). It may be garbage collection. Those were measured on .NET 10 with an older compiler, so measure both versions again: `--filter "*Generator*"`.
 
 ## 6. Dependencies
@@ -137,6 +131,9 @@ The latest version on NuGet is 0.4.0. 0.1.0, the first, was published on 2026-12
   - 15 enums have values of a later version. They are all from Office 2010, except three names of compatibility settings, so the check would only matter for Office 2007.
   - That is the default of `OpenXmlValidator`. Whoever doesn't pass a version would get an error for each cell with a date, which `CellValidationTest` expects to be valid.
   - The names of compatibility settings can't be checked this way. Word 16.0 writes `useWord2013TrackBottomHyphenation` in a new document, and opens one with a made-up name. No other value of a later version was reported in the 917 test documents.
+- 16 values of enums that are in the standard but not here. Tried on 2026-12-29 with Office 16.0, next to a valid and a made-up value. The seven values that Office keeps were added.
+  - Office doesn't open a file with `none` of `c:scatterStyle` or `auto` of `c:splitType` (tried in Excel), `prompt` of `x:connection/@credentials`, or `custom` of the three `crypt` attributes of `p:modifyVerifier`.
+  - It reads these like a made-up value, and doesn't write them back: `inside` and `outside` of `m:mcJc`, `inline`, `inside` and `outside` of `m:baseJc` (both tried in Word), `saka` of `x:filters/@calendarType`, `lin` and `other` of `x:textPr/@fileType`, and `earth3` and `custom` of page borders.
 - `AggressiveOptimization` on the methods that load and save elements. Loading took 27% less time before the JIT had optimized the code, but 7.5% more afterwards.
 - An async reader ([#2075], [#1910]). Neither can be ported: [#2075] still loads leaf elements synchronously, so it can block on a slow stream, and [#1910] is an unfinished draft. It would need its own design, and nobody asked for it.
 - An option that keeps the default namespace of a root element ([#2180]). Saving `<workbook xmlns="...">` still gives `<x:workbook xmlns:x="...">`, which means the same. Parts that weren't changed keep their exact content.

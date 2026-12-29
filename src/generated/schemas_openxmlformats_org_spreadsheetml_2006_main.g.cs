@@ -21917,12 +21917,14 @@ public readonly record struct FormatActionValues : IEnumValue, IEnumValueFactory
     private readonly string? _value;
     public FormatActionValues(string value) => _value = value;
     FormatActionValues IEnumValueFactory<FormatActionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue is "blank" or "formatting";
+    bool IEnumValue.IsValid => InternalValue is "blank" or "formatting" or "drill" or "formula";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "blank";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static FormatActionValues Blank => new("blank");
     public static FormatActionValues Formatting => new("formatting");
+    public static FormatActionValues Drill => new("drill");
+    public static FormatActionValues Formula => new("formula");
 }
 
 public readonly record struct PivotTableAxisValues : IEnumValue, IEnumValueFactory<PivotTableAxisValues>

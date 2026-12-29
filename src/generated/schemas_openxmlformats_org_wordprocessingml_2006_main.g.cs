@@ -30995,13 +30995,15 @@ public readonly record struct TableVerticalAlignmentValues : IEnumValue, IEnumVa
     private readonly string? _value;
     public TableVerticalAlignmentValues(string value) => _value = value;
     TableVerticalAlignmentValues IEnumValueFactory<TableVerticalAlignmentValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue is "top" or "center" or "bottom";
+    bool IEnumValue.IsValid => InternalValue is "top" or "center" or "bottom" or "both";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "top";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static TableVerticalAlignmentValues Top => new("top");
     public static TableVerticalAlignmentValues Center => new("center");
     public static TableVerticalAlignmentValues Bottom => new("bottom");
+    /// <summary>Vertical Justification. Word shows the text at the top</summary>
+    public static TableVerticalAlignmentValues Both => new("both");
 }
 
 public readonly record struct DocGridValues : IEnumValue, IEnumValueFactory<DocGridValues>
@@ -31371,7 +31373,7 @@ public readonly record struct FootnotePositionValues : IEnumValue, IEnumValueFac
     private readonly string? _value;
     public FootnotePositionValues(string value) => _value = value;
     FootnotePositionValues IEnumValueFactory<FootnotePositionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue is "pageBottom" or "beneathText" or "sectEnd";
+    bool IEnumValue.IsValid => InternalValue is "pageBottom" or "beneathText" or "sectEnd" or "docEnd";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "pageBottom";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -31381,6 +31383,8 @@ public readonly record struct FootnotePositionValues : IEnumValue, IEnumValueFac
     public static FootnotePositionValues BeneathText => new("beneathText");
     /// <summary>Footnotes Positioned At End of Section. Represents "sectEnd" in the schema</summary>
     public static FootnotePositionValues SectionEnd => new("sectEnd");
+    /// <summary>Footnotes Positioned at End of Document. Word shows them beneath the text. Represents "docEnd" in the schema</summary>
+    public static FootnotePositionValues DocumentEnd => new("docEnd");
 }
 
 public readonly record struct EndnotePositionValues : IEnumValue, IEnumValueFactory<EndnotePositionValues>
@@ -31871,7 +31875,7 @@ public readonly record struct CaptionPositionValues : IEnumValue, IEnumValueFact
     private readonly string? _value;
     public CaptionPositionValues(string value) => _value = value;
     CaptionPositionValues IEnumValueFactory<CaptionPositionValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue is "above" or "below";
+    bool IEnumValue.IsValid => InternalValue is "above" or "below" or "left" or "right";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "above";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
@@ -31879,6 +31883,10 @@ public readonly record struct CaptionPositionValues : IEnumValue, IEnumValueFact
     public static CaptionPositionValues Above => new("above");
     /// <summary>Position Caption Below Object</summary>
     public static CaptionPositionValues Below => new("below");
+    /// <summary>Position Caption to the Left of Object</summary>
+    public static CaptionPositionValues Left => new("left");
+    /// <summary>Position Caption to the Right of Object</summary>
+    public static CaptionPositionValues Right => new("right");
 }
 
 /// <summary>Horizontal Alignment Type</summary>

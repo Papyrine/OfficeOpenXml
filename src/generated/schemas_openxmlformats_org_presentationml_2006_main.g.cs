@@ -11432,12 +11432,13 @@ public readonly record struct TimeNodeMasterRelationValues : IEnumValue, IEnumVa
     private readonly string? _value;
     public TimeNodeMasterRelationValues(string value) => _value = value;
     TimeNodeMasterRelationValues IEnumValueFactory<TimeNodeMasterRelationValues>.Create(string name) => new(name);
-    bool IEnumValue.IsValid => InternalValue is "sameClick" or "nextClick";
+    bool IEnumValue.IsValid => InternalValue is "sameClick" or "nextClick" or "lastClick";
     string IEnumValue.Value => InternalValue;
     private string InternalValue => _value ?? "sameClick";
     FileFormatVersions IEnumValue.Version => FileFormatVersions.Office2007;
     public static TimeNodeMasterRelationValues SameClick => new("sameClick");
     public static TimeNodeMasterRelationValues NextClick => new("nextClick");
+    public static TimeNodeMasterRelationValues LastClick => new("lastClick");
 }
 
 public readonly record struct TimeNodeSyncValues : IEnumValue, IEnumValueFactory<TimeNodeSyncValues>

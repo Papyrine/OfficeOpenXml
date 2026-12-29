@@ -135,12 +135,12 @@ public class MalformedDataTests
     {
         var schema = new DataFile(
             "Schema",
-            """{ "TargetNamespace": "http://schemas.openxmlformats.org/spreadsheetml/2006/main", "Types": [] }""");
+            """{ "TargetNamespace": "http://schemas.microsoft.com/office/drawing/2010/main", "Types": [] }""");
 
         var driver = GeneratorRunner.Run([schema], ["Schemas"]);
 
         var exception = await AssertFailed<InvalidOperationException>(driver);
-        await Assert.That(exception.Message).Contains("x:CT_Filters/x:filters");
+        await Assert.That(exception.Message).Contains("a14:CT_TextMath/a14:m");
     }
 
     static async Task<TException> AssertFailed<TException>(GeneratorDriver driver)

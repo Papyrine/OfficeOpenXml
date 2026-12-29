@@ -92,6 +92,11 @@ public class SchemaCorrectionsTests
     const string levelAlignment = "w:ST_LevelJustification";
     const string tableAlignment = "w:ST_TblJc";
     const string textAnchor = "a:ST_TextAnchoringType";
+    const string cellAlignment = "w:ST_VerticalTblJc";
+    const string footnotePosition = "w:ST_FtnPos";
+    const string captionPosition = "w:ST_CaptionPos";
+    const string formatAction = "x:ST_FormatAction";
+    const string masterRelation = "p:ST_TLTimeNodeMasterRelation";
 
     const string nonNegativeShort = "w:CT_NonNegativeShort/";
 
@@ -933,9 +938,20 @@ public class SchemaCorrectionsTests
     [Arguments(word, levelAlignment, "left, center, right, start Office2010 Start, end Office2010 End")]
     [Arguments(word, tableAlignment, "left, center, right, start Office2010 Start, end Office2010 End")]
     [Arguments(drawingMain, textAnchor, "t, ctr, b, just Office2007 Justified, dist Office2007 Distributed")]
+    [Arguments(word, cellAlignment, "top, center, bottom, both Office2007 Both")]
+    [Arguments(word, footnotePosition, "pageBottom, beneathText, sectEnd, docEnd Office2007 DocumentEnd")]
+    [Arguments(word, captionPosition, "above, below, left Office2007 Left, right Office2007 Right")]
+    [Arguments(spreadsheet, formatAction, "blank, formatting, drill Office2007 Drill, formula Office2007 Formula")]
+    [Arguments(presentation, masterRelation, "sameClick, nextClick, lastClick Office2007 LastClick")]
     public async Task EnumsHaveTheirMissingValues(string targetNamespace, string name, string expected)
     {
-        var schema = targetNamespace == word ? ReadRunProperties() : ReadDrawing(graphicElements);
+        var schema = targetNamespace switch
+        {
+            word => ReadRunProperties(),
+            spreadsheet => ReadSpreadsheet(Type(filters, choice)),
+            presentation => ReadPresentation(),
+            _ => ReadDrawing(graphicElements),
+        };
         var facets = schema.Enums.Single(_ => _.Type.ToString() == name).Facets;
         var original = expected.Split([", "], StringSplitOptions.None).Count(_ => !_.Contains(' '));
         var values = facets.Select((facet, index) => index < original ? facet.Value : $"{facet.Value} {facet.Version} {facet.Name}");
@@ -947,6 +963,11 @@ public class SchemaCorrectionsTests
     [Arguments(word, levelAlignment, "left", "start")]
     [Arguments(word, tableAlignment, "right", "end")]
     [Arguments(drawingMain, textAnchor, "b", "dist")]
+    [Arguments(word, cellAlignment, "bottom", "both")]
+    [Arguments(word, footnotePosition, "sectEnd", "docEnd")]
+    [Arguments(word, captionPosition, "below", "left")]
+    [Arguments(spreadsheet, formatAction, "formatting", "drill")]
+    [Arguments(presentation, masterRelation, "nextClick", "lastClick")]
     public async Task FailsWhenAnEnumWasCorrected(string targetNamespace, string name, string value, string added)
     {
         var enums = EnumsOf(targetNamespace);
@@ -1605,8 +1626,17 @@ public class SchemaCorrectionsTests
     static string[] EnumsOf(string targetNamespace) =>
         targetNamespace switch
         {
-            word => [Enum(levelAlignment, "left", "center", "right"), Enum(tableAlignment, "left", "center", "right")],
+            word =>
+            [
+                Enum(levelAlignment, "left", "center", "right"),
+                Enum(tableAlignment, "left", "center", "right"),
+                Enum(cellAlignment, "top", "center", "bottom"),
+                Enum(footnotePosition, "pageBottom", "beneathText", "sectEnd"),
+                Enum(captionPosition, "above", "below"),
+            ],
             drawingMain => [Enum(textAnchor, "t", "ctr", "b")],
+            spreadsheet => [Enum(formatAction, "blank", "formatting")],
+            presentation => [Enum(masterRelation, "sameClick", "nextClick")],
             _ => [],
         };
 

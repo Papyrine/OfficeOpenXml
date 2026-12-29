@@ -166,6 +166,11 @@ static class SchemaCorrections
     /// <para>
     /// The anchor of text in a shape or a cell of a table can also be just and dist. PowerPoint 16.0 reads and writes both.
     /// </para>
+    /// <para>
+    /// The others are in the standard, and Office 16.0 keeps them when it opens and saves a file, where it drops or refuses
+    /// a made-up value. Microsoft's notes about the standard list most of them as not supported, so they are in few files.
+    /// The other values of the standard that aren't in the data are left out, because Office ignores them or refuses the file.
+    /// </para>
     /// </remarks>
     static readonly Dictionary<string, (QName Type, string[] Values, SchemaEnumFacet[] Missing)[]> missingValues = new()
     {
@@ -174,6 +179,74 @@ static class SchemaCorrections
             [
                 ("w:ST_LevelJustification", ["left", "center", "right"], startAndEnd),
                 ("w:ST_TblJc", ["left", "center", "right"], startAndEnd),
+                (
+                    "w:ST_VerticalTblJc",
+                    ["top", "center", "bottom"],
+                    [
+                        new()
+                        {
+                            Value = "both",
+                            Comments = "Vertical Justification. Word shows the text at the top",
+                        },
+                    ]),
+                (
+                    "w:ST_FtnPos",
+                    ["pageBottom", "beneathText", "sectEnd"],
+                    [
+                        new()
+                        {
+                            Value = "docEnd",
+                            Name = "DocumentEnd",
+                            Comments = "Footnotes Positioned at End of Document. Word shows them beneath the text",
+                        },
+                    ]),
+                (
+                    "w:ST_CaptionPos",
+                    ["above", "below"],
+                    [
+                        new()
+                        {
+                            Value = "left",
+                            Comments = "Position Caption to the Left of Object",
+                        },
+                        new()
+                        {
+                            Value = "right",
+                            Comments = "Position Caption to the Right of Object",
+                        },
+                    ]),
+            ]
+        },
+        {
+            spreadsheet,
+            [
+                (
+                    "x:ST_FormatAction",
+                    ["blank", "formatting"],
+                    [
+                        new()
+                        {
+                            Value = "drill",
+                        },
+                        new()
+                        {
+                            Value = "formula",
+                        },
+                    ]),
+            ]
+        },
+        {
+            presentation,
+            [
+                (
+                    "p:ST_TLTimeNodeMasterRelation",
+                    ["sameClick", "nextClick"],
+                    [
+                        new()
+                        {
+                            Value = "lastClick",
+                        },
+                    ]),
             ]
         },
         {
