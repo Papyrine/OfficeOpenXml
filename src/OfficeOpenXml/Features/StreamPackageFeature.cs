@@ -26,6 +26,16 @@ class StreamPackageFeature : PackageFeatureBase,
             throw new OpenXmlPackageException(ExceptionMessages.StreamAccessModeShouldBeWrite);
         }
 
+        // The rest needs a stream that can seek, such as to read the archive a second time. On .NET, opening a package copies
+        // a stream that can't to memory as well, so this only does it earlier. On .NET Framework, opening one throws.
+        if (openMode == PackageOpenMode.Read && !stream.CanSeek)
+        {
+            var copy = new MemoryStream();
+            stream.CopyTo(copy);
+            copy.Position = 0;
+            stream = copy;
+        }
+
         // Ensure the stream we're operating on is readonly if that is the requested mode
         this.stream = openMode == PackageOpenMode.Read && stream.CanWrite ? new ReadOnlyStream(stream) : stream;
 
@@ -141,10 +151,10 @@ class StreamPackageFeature : PackageFeatureBase,
             throw new OpenXmlPackageException(ExceptionMessages.InvalidContentTypes, ex);
         }
 
-        if (mode != FileMode.Create && IgnoresRelationships(package, stream))
+        if (mode != FileMode.Create && FindIgnoredRelationships(package, stream) is { } ignored)
         {
             // The package isn't closed, because that can write to a stream that was opened for writing
-            throw new OpenXmlPackageException(ExceptionMessages.RelationshipsWithoutContentType);
+            throw new OpenXmlPackageException(SR.Format(ExceptionMessages.RelationshipsWithoutContentType, ignored));
         }
     }
 
@@ -152,15 +162,17 @@ class StreamPackageFeature : PackageFeatureBase,
 
     // System.IO.Packaging only knows the entries that [Content_Types].xml gives a content type, whether with
     // a Default or an Override. The relationships of some packages aren't among them, so they were ignored
-    // without an error, and the document seemed to have no parts.
-    static bool IgnoresRelationships(Package package, Stream stream)
+    // without an error, and the document seemed to have no parts, or none but the main one.
+    static string? FindIgnoredRelationships(Package package, Stream stream)
     {
-        // Nearly every package has this part, so the archive is only read a second time for the ones without it
-        if (package.PartExists(packageRelationships) ||
+        // A Default gives all relationships their content type, so when those of a part are known, the others are as well.
+        // Nearly every package has both, so the archive is only read a second time for the ones without.
+        var knowsOwn = package.PartExists(packageRelationships);
+        if ((knowsOwn && package.GetParts().Any(_ => IsRelationshipsOfPart(_.Uri.OriginalString))) ||
             !stream.CanSeek ||
             stream.Length == 0)
         {
-            return false;
+            return null;
         }
 
         var position = stream.Position;
@@ -171,20 +183,29 @@ class StreamPackageFeature : PackageFeatureBase,
 
             foreach (var entry in archive.Entries)
             {
-                // Part names don't depend on case
-                if (string.Equals(entry.FullName, "_rels/.rels", StringComparison.OrdinalIgnoreCase))
+                var name = $"/{entry.FullName}";
+                if (knowsOwn ? IsRelationshipsOfPart(name) : IsRelationshipsOfPackage(name))
                 {
-                    return true;
+                    return name;
                 }
             }
 
-            return false;
+            return null;
         }
         finally
         {
             stream.Position = position;
         }
     }
+
+    // Part names don't depend on case
+    static bool IsRelationshipsOfPackage(string name) =>
+        string.Equals(name, "/_rels/.rels", StringComparison.OrdinalIgnoreCase);
+
+    static bool IsRelationshipsOfPart(string name) =>
+        name.EndsWith(".rels", StringComparison.OrdinalIgnoreCase) &&
+        name.Contains("/_rels/", StringComparison.OrdinalIgnoreCase) &&
+        !IsRelationshipsOfPackage(name);
 
     protected override Package Package => package;
 

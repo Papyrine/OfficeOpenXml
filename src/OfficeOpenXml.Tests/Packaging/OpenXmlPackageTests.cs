@@ -339,13 +339,23 @@ public class OpenXmlPackageTests
     [Test]
     public void IsEncryptedOfficeFile_ThrowsArgumentException_ForUnseekableStream()
     {
-        var unseekable = new UnseekableStream();
+        var unseekable = new UnseekableStream([]);
         Assert.ThrowsExactly<ArgumentException>(() => OpenXmlPackage.IsEncryptedOfficeFile(unseekable));
     }
 
-    class UnseekableStream : MemoryStream
+    class UnseekableStream(byte[] bytes) : MemoryStream(bytes)
     {
         public override bool CanSeek => false;
+
+        public override long Length => throw new NotSupportedException();
+
+        public override long Position
+        {
+            get => throw new NotSupportedException();
+            set => throw new NotSupportedException();
+        }
+
+        public override long Seek(long offset, SeekOrigin loc) => throw new NotSupportedException();
     }
 
     [Test]
@@ -417,6 +427,58 @@ public class OpenXmlPackageTests
         }
     }
 
+    // The main part is found in these, but not the parts it refers to
+    [Test]
+    [Arguments(false)]
+    [Arguments(true)]
+    public async Task OpenThrowsWhenRelationshipsOfAPartHaveNoContentType(bool isEditable)
+    {
+        using var stream = CreateWordPackage(
+            $"""<Override PartName="/_rels/.rels" ContentType="{relationshipsContentType}"/>""",
+            hasDocumentRelationships: true);
+
+        var exception = Assert.ThrowsExactly<OpenXmlPackageException>(() => WordprocessingDocument.Open(stream, isEditable));
+
+        await Assert.That(exception.Message).Contains("/word/_rels/document.xml.rels");
+    }
+
+    [Test]
+    [Arguments($"""<Default Extension="rels" ContentType="{relationshipsContentType}"/>""")]
+    [Arguments(
+        $"""
+         <Override PartName="/_rels/.rels" ContentType="{relationshipsContentType}"/>
+         <Override PartName="/word/_rels/document.xml.rels" ContentType="{relationshipsContentType}"/>
+         """)]
+    public async Task OpenReadsRelationshipsOfAPartHoweverTheyAreDeclared(string relationshipDeclarations)
+    {
+        using var stream = CreateWordPackage(relationshipDeclarations, hasDocumentRelationships: true);
+        using var word = WordprocessingDocument.Open(stream, false);
+
+        await Assert.That(word.MainDocumentPart!.HyperlinkRelationships.Single().Id).IsEqualTo("link");
+    }
+
+    // System.IO.Packaging can only open such a stream on .NET, where it copies the stream
+    [Test]
+    public async Task OpenReadsStreamThatCannotSeek()
+    {
+        using var stream = CreateWordPackage($"""<Default Extension="rels" ContentType="{relationshipsContentType}"/>""");
+        using var word = WordprocessingDocument.Open(new UnseekableStream(stream.ToArray()), false);
+
+        await Assert.That(word.MainDocumentPart!.Document!.Body!.ChildElements.Count).IsEqualTo(1);
+    }
+
+    [Test]
+    public async Task OpenThrowsForStreamThatCannotSeekWhenRelationshipsHaveNoContentType()
+    {
+        using var stream = CreateWordPackage(relationshipDeclarations: string.Empty);
+        using var unseekable = new UnseekableStream(stream.ToArray());
+
+        var exception = Assert.ThrowsExactly<OpenXmlPackageException>(() => WordprocessingDocument.Open(unseekable, false));
+
+        await Assert.That(exception.Message).Contains("/_rels/.rels");
+        await Assert.That(unseekable.CanRead).IsTrue();
+    }
+
     // The content type decides what a relationship part is, not how it was declared
     [Test]
     [Arguments($"""<Default Extension="rels" ContentType="{relationshipsContentType}"/>""")]
@@ -479,7 +541,11 @@ public class OpenXmlPackageTests
         await Assert.That(word.MainDocumentPart).IsNull();
     }
 
-    static MemoryStream CreateWordPackage(string relationshipDeclarations, bool hasRelationships = true, string? contentTypes = null)
+    static MemoryStream CreateWordPackage(
+        string relationshipDeclarations,
+        bool hasRelationships = true,
+        bool hasDocumentRelationships = false,
+        string? contentTypes = null)
     {
         var stream = new MemoryStream();
 
@@ -507,6 +573,19 @@ public class OpenXmlPackageTests
                     <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
                     <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
                       <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+                    </Relationships>
+                    """);
+            }
+
+            if (hasDocumentRelationships)
+            {
+                Write(
+                    zip,
+                    "word/_rels/document.xml.rels",
+                    """
+                    <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+                    <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+                      <Relationship Id="link" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="http://localhost/" TargetMode="External"/>
                     </Relationships>
                     """);
             }
