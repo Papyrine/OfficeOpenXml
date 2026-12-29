@@ -1,0 +1,20 @@
+{
+  "TargetNamespace": "http://schemas.microsoft.com/office/spreadsheetml/2026/pivotDataSourceClean",
+  "Types": [
+    {
+      "Name": "xsd:boolean/xlpdsc:dataSourceClean",
+      "ClassName": "DataSourceClean",
+      "Summary": "Whether a pivot cache had the current data of its source when the file was saved.",
+      "BaseClass": "OpenXmlLeafTextElement",
+      "IsLeafText": true,
+      "Version": "Microsoft365",
+      "Validators": [
+        {
+          "Name": "NumberValidator",
+          "Type": "xsd:boolean",
+          "IsInitialVersion": true
+        }
+      ]
+    }
+  ]
+}

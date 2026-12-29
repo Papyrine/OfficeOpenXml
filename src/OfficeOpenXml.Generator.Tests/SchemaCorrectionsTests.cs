@@ -23,6 +23,8 @@ public class SchemaCorrectionsTests
     const string workbook = "x:CT_Workbook/x:workbook";
     const string revision = "xr:CT_RevisionPtr/xr:revisionPtr";
     const string workbookExtension = "x:CT_WorkbookExtension/x:ext";
+    const string pivotExtension = "x:CT_PivotCacheDefinitionExtension/x:ext";
+    const string clean = "xsd:boolean/xlpdsc:dataSourceClean";
     const string features = "xcalcf:CT_CalcFeatures/xcalcf:calcFeatures";
     const string links = "xxlnp:CT_ExternalLinksPr/xxlnp:externalLinksPr";
     const string extension = "x:CT_Extension/x:ext";
@@ -143,6 +145,10 @@ public class SchemaCorrectionsTests
           ]
         }
         """;
+
+    // As it is in the schema files, with fewer extensions
+    const string pivotExtensionParticle =
+        """{ "Kind": "Choice", "Items": [ { "Name": "xsd:boolean/xlpar:autoRefresh", "InitialVersion": "Microsoft365" }, { "Kind": "Any", "Occurs": [ { "Max": 1 } ] } ] }""";
 
     // As it is in the schema files, with fewer transitions
     const string transitionParticle =
@@ -383,7 +389,7 @@ public class SchemaCorrectionsTests
         var types = ReadSpreadsheet(Type(filters, choice)).Types;
 
         await Assert.That(types.Select(_ => _.Name.ToString()))
-            .IsEquivalentTo([filters, protectedRange, workbook, workbookExtension, extension, securityDescriptor], CollectionOrdering.Matching);
+            .IsEquivalentTo([filters, protectedRange, workbook, workbookExtension, pivotExtension, extension, securityDescriptor], CollectionOrdering.Matching);
 
         var range = types[1];
         await Assert.That(Describe(range.Particle!)).IsEqualTo("Sequence 1..1 (x:securityDescriptor 0..0 Office2007)");
@@ -394,8 +400,8 @@ public class SchemaCorrectionsTests
         await Assert.That(range.Children.Select(_ => $"{_.PropertyName} {_.Name}"))
             .IsEquivalentTo([$" {securityDescriptor}"], CollectionOrdering.Matching);
 
-        await Assert.That(types[5].BaseClass).IsEqualTo("OpenXmlLeafTextElement");
-        await Assert.That(types[5].IsLeafText).IsTrue();
+        await Assert.That(types[6].BaseClass).IsEqualTo("OpenXmlLeafTextElement");
+        await Assert.That(types[6].IsLeafText).IsTrue();
     }
 
     [Test]
@@ -433,6 +439,31 @@ public class SchemaCorrectionsTests
             "Choice 1..1 (x14:slicerCaches 1..1 Office2010, xcalcf:calcFeatures 1..1 Office2019, xxlnp:externalLinksPr 1..1 Office2021, Any 1..1 ())");
         await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}"))
             .IsEquivalentTo([$"CalcFeatures {features}", $"ExternalLinksPr {links}"], CollectionOrdering.Matching);
+    }
+
+    [Test]
+    public async Task ExtensionsOfPivotCachesHaveCleanDataSources()
+    {
+        var type = ReadSpreadsheet(Type(filters, choice)).Types.Single(_ => _.Name.ToString() == pivotExtension);
+
+        await Assert.That(Describe(type.Particle!)).IsEqualTo(
+            "Choice 1..1 (xlpar:autoRefresh 1..1 Microsoft365, xlpdsc:dataSourceClean 1..1 Microsoft365, Any 0..1 ())");
+        await Assert.That(type.Children.Select(_ => $"{_.PropertyName} {_.Name}")).IsEquivalentTo([$"DataSourceClean {clean}"], CollectionOrdering.Matching);
+    }
+
+    [Test]
+    public async Task FailsWhenExtensionsOfPivotCachesWereCorrected()
+    {
+        var exception = Assert.ThrowsExactly<InvalidOperationException>(
+            () => Read(
+                spreadsheet,
+                Type(filters, choice),
+                protectedRangeLeaf,
+                Type(workbook, workbookParticle, workbookChildren),
+                Type(workbookExtension, workbookExtensionParticle),
+                Type(pivotExtension, pivotExtensionParticle.Replace("xsd:boolean/xlpar:autoRefresh", clean))));
+
+        await Assert.That(exception.Message).Contains(pivotExtension);
     }
 
     [Test]
@@ -483,6 +514,7 @@ public class SchemaCorrectionsTests
                 protectedRangeLeaf,
                 Type(workbook, workbookParticle, workbookChildren),
                 Type(workbookExtension, workbookExtensionParticle),
+                Type(pivotExtension, pivotExtensionParticle),
                 Type(extension, corrected)));
 
         await Assert.That(exception.Message).Contains(extension);
@@ -972,6 +1004,7 @@ public class SchemaCorrectionsTests
                 protectedRangeLeaf,
                 Type(workbook, workbookParticle, workbookChildren),
                 Type(workbookExtension, workbookExtensionParticle),
+                Type(pivotExtension, pivotExtensionParticle),
                 Type(extension, extensionParticle),
             ]);
 

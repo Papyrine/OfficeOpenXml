@@ -20241,6 +20241,7 @@ public partial class PivotCacheDefinitionExtensionList : OpenXmlCompositeElement
 ///   <item><see cref="Office.SpreadSheetML.Y2022.PivotRichData.PivotCacheRichInfo" /> <c>&lt;xprd:richInfo></c></item>
 ///   <item><see cref="Office2021.Excel.Pivot.Xsdboolean" /> <c>&lt;xxpim:implicitMeasureSupport></c></item>
 ///   <item><see cref="Office.SpreadSheetML.Y2024.PivotAutoRefresh.Xsdboolean" /> <c>&lt;xlpar:autoRefresh></c></item>
+///   <item><see cref="Office.SpreadSheetML.Y2026.PivotDataSourceClean.DataSourceClean" /> <c>&lt;xlpdsc:dataSourceClean></c></item>
 ///   <item><see cref="Office.SpreadSheetML.Y2022.PivotVersionInfo.CacheVersionInfo" /> <c>&lt;xxpvi:cacheVersionInfo></c></item>
 /// </list>
 /// </remarks>
@@ -20270,6 +20271,7 @@ public partial class PivotCacheDefinitionExtension : OpenXmlCompositeElement
         builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotRichData.PivotCacheRichInfo.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotRichData.PivotCacheRichInfo());
         builder.AddChild(OfficeOpenXml.Office2021.Excel.Pivot.Xsdboolean.ElementType, static () => new OfficeOpenXml.Office2021.Excel.Pivot.Xsdboolean());
         builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotAutoRefresh.Xsdboolean.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotAutoRefresh.Xsdboolean());
+        builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2026.PivotDataSourceClean.DataSourceClean.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2026.PivotDataSourceClean.DataSourceClean());
         builder.AddChild(OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.CacheVersionInfo.ElementType, static () => new OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.CacheVersionInfo());
         builder.AddAttribute<StringValue>("uri", nameof(Uri), _ =>
         {
@@ -20286,6 +20288,7 @@ public partial class PivotCacheDefinitionExtension : OpenXmlCompositeElement
             Particle.Element(OfficeOpenXml.Office.SpreadSheetML.Y2022.PivotVersionInfo.CacheVersionInfo.ElementType, version: FileFormatVersions.Microsoft365),
             Particle.Element(OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotAutoRefresh.Xsdboolean.ElementType, version: FileFormatVersions.Microsoft365),
             Particle.Element(OfficeOpenXml.Office.SpreadSheetML.Y2024.PivotDynamicArrays.PivotCacheDynamicArray.ElementType, version: FileFormatVersions.Microsoft365),
+            Particle.Element(OfficeOpenXml.Office.SpreadSheetML.Y2026.PivotDataSourceClean.DataSourceClean.ElementType, version: FileFormatVersions.Microsoft365),
             Particle.Any(0, 1)]);
     }
 

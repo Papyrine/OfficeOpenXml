@@ -65,6 +65,7 @@ static class SchemaCorrections
                 (protectedRange, GiveProtectedRangesTheirDescriptors),
                 ("x:CT_Workbook/x:workbook", AddRevisionToWorkbooks),
                 ("x:CT_WorkbookExtension/x:ext", AddExtensionsOfWorkbooks),
+                ("x:CT_PivotCacheDefinitionExtension/x:ext", AddCleanDataSourcesToExtensions),
                 ("x:CT_Extension/x:ext", AddFiltersAndIconsToExtensions),
             ]
         },
@@ -419,6 +420,12 @@ static class SchemaCorrections
             type,
             ("xcalcf:CT_CalcFeatures/xcalcf:calcFeatures", "CalcFeatures", OfficeVersion.Office2019),
             ("xxlnp:CT_ExternalLinksPr/xxlnp:externalLinksPr", "ExternalLinksPr", OfficeVersion.Office2021));
+
+    /// <remarks>
+    /// Excel 16.0 writes this for every pivot table. The type is in data-additions/.
+    /// </remarks>
+    static void AddCleanDataSourcesToExtensions(SchemaType type) =>
+        AddToChoice(type, ("xsd:boolean/xlpdsc:dataSourceClean", "DataSourceClean", OfficeVersion.Microsoft365));
 
     /// <remarks>
     /// PowerPoint marks what it records for the narration of a slide with this, in p:nvPr (MS-PPTX 2.2.14). The data has neither

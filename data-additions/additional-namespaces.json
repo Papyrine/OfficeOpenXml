@@ -28,5 +28,10 @@
     "Prefix": "xlsdti",
     "Uri": "http://schemas.microsoft.com/office/spreadsheetml/2023/showDataTypeIcons",
     "Version": "Microsoft365"
+  },
+  {
+    "Prefix": "xlpdsc",
+    "Uri": "http://schemas.microsoft.com/office/spreadsheetml/2026/pivotDataSourceClean",
+    "Version": "Microsoft365"
   }
 ]

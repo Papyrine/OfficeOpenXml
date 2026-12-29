@@ -187,6 +187,7 @@ internal partial class OpenXmlNamespaceResolver
         { "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom", "pslz" },
         { "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom", "psuz" },
         { "http://schemas.microsoft.com/office/spreadsheetml/2023/showDataTypeIcons", "xlsdti" },
+        { "http://schemas.microsoft.com/office/spreadsheetml/2026/pivotDataSourceClean", "xlpdsc" },
     };
 
     private readonly Dictionary<string, string> _prefixToUrl = new()
@@ -365,6 +366,7 @@ internal partial class OpenXmlNamespaceResolver
         { "pslz", "http://schemas.microsoft.com/office/powerpoint/2016/slidezoom" },
         { "psuz", "http://schemas.microsoft.com/office/powerpoint/2016/summaryzoom" },
         { "xlsdti", "http://schemas.microsoft.com/office/spreadsheetml/2023/showDataTypeIcons" },
+        { "xlpdsc", "http://schemas.microsoft.com/office/spreadsheetml/2026/pivotDataSourceClean" },
     };
 
     private readonly Dictionary<string, FileFormatVersions> _prefixToVersion = new()
@@ -543,5 +545,6 @@ internal partial class OpenXmlNamespaceResolver
         { "pslz", FileFormatVersions.Office2019 },
         { "psuz", FileFormatVersions.Office2019 },
         { "xlsdti", FileFormatVersions.Microsoft365 },
+        { "xlpdsc", FileFormatVersions.Microsoft365 },
     };
 }

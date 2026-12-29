@@ -23009,6 +23009,10 @@
     ]
   },
   {
+    "Element": "OfficeOpenXml.Office.SpreadSheetML.Y2026.PivotDataSourceClean.DataSourceClean",
+    "Children": []
+  },
+  {
     "Element": "OfficeOpenXml.Office.Word.AllocatedCommand",
     "Children": []
   },
@@ -45606,6 +45610,10 @@
       {
         "Name": "http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays*pivotCacheDynamicArray",
         "Type": "http://schemas.microsoft.com/office/spreadsheetml/2024/pivotDynamicArrays*CT_PivotCacheDynamicArray"
+      },
+      {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2026/pivotDataSourceClean*dataSourceClean",
+        "Type": "http://www.w3.org/2001/XMLSchema*boolean"
       }
     ]
   },

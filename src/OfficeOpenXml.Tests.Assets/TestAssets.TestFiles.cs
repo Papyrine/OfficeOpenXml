@@ -120,6 +120,11 @@ public partial class TestAssets
         public const string SmartArtExtensions = "TestFiles.SmartArtExtensions.xlsx";
 
         /// <summary>
+        /// Saved by Excel 16.0 build 20625. It has a pivot table.
+        /// </summary>
+        public const string PivotTable = "TestFiles.PivotTable.xlsx";
+
+        /// <summary>
         /// Saved by Excel 16.0 build 20625. The icons of data types are turned off in the sheet view, and in one of the two
         /// custom views.
         /// </summary>

@@ -92661,6 +92661,12 @@
        }
       },
       {
+       "Type": {
+        "Name": "http://schemas.microsoft.com/office/spreadsheetml/2026/pivotDataSourceClean:dataSourceClean",
+        "Type": "http://www.w3.org/2001/XMLSchema:boolean"
+       }
+      },
+      {
        "MinOccurs": 0,
        "ParticleType": "Any"
       }

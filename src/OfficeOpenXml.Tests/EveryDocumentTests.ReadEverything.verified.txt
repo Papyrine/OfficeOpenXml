@@ -1,4 +1,4 @@
-﻿919 documents, of which 915 open
+﻿920 documents, of which 916 open
 
 # Documents and parts that throw: 7
 
@@ -12,7 +12,7 @@ TestFiles.missingcalcchainpart.xlsx /docMetadata/LabelInfo.xml: InvalidOperation
 
 # Attributes with text that isn't a value: 0
 
-# Elements without a class: 29
+# Elements without a class: 30
 
 <:worksheetEx14> of http://schemas.openxmlformats.org/spreadsheetml/2006/main in <x:ext> OfficeOpenXml.Spreadsheet.WorksheetExtension
   3 in 1 document:
@@ -137,6 +137,10 @@ TestFiles.missingcalcchainpart.xlsx /docMetadata/LabelInfo.xml: InvalidOperation
 <x15:workbookPr15> of http://schemas.microsoft.com/office/spreadsheetml/2010/11/main in <x:ext> OfficeOpenXml.Spreadsheet.WorkbookExtension
   1 in 1 document:
     Generated.Pivot.xlsx
+
+<xpdl:pivotTableDefinition16> of http://schemas.microsoft.com/office/spreadsheetml/2016/pivotdefaultlayout in <x:ext> OfficeOpenXml.Spreadsheet.PivotTableDefinitionExtension
+  1 in 1 document:
+    TestFiles.PivotTable.xlsx
 
 <xsd:schema> of http://www.w3.org/2001/XMLSchema in <x:Schema> OfficeOpenXml.Spreadsheet.Schema
   2 in 1 document:

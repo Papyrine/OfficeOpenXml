@@ -22,5 +22,9 @@
   {
     "Prefix": "xlsdti",
     "Namespace": "DocumentFormat.OpenXml.Office.SpreadSheetML.Y2023.ShowDataTypeIcons"
+  },
+  {
+    "Prefix": "xlpdsc",
+    "Namespace": "DocumentFormat.OpenXml.Office.SpreadSheetML.Y2026.PivotDataSourceClean"
   }
 ]
