@@ -106,7 +106,7 @@ These are all still in upstream:
   - The IDs are counted over the whole package, and one that was removed isn't used again. But two documents can have the same ones. So adding a part to another document with the ID that it had in the first one can throw, where a random ID was nearly always free.
   - What an app adds itself can still differ, such as the current date, and so can the files of .NET and .NET Framework, which compress differently.
   - A `Package` that the caller opened is written by the caller, so only the IDs are counted there.
-- The part that `Save` adds for the first properties of the package, such as the title, was unknown to the document until it was opened again. `CoreFilePropertiesPart` was null, and `Clone` lost the properties. `AddCoreFilePropertiesPart` added a second part, and then reading the properties of the file threw a `FileFormatException`. It now throws an `OpenXmlPackageException`, as it does for a document that was opened with the part. The fix is in `OpenXmlPackage.Save`.
+- The part that `Save` adds for the first properties of the package, such as the title, was unknown to the document until it was opened again. `CoreFilePropertiesPart` was null, and `Clone` lost the properties. `AddCoreFilePropertiesPart` added a second part, and then reading the properties of the file threw a `FileFormatException`. It now throws an `OpenXmlPackageException`, as it does for a document that was opened with the part. The fix is in `OpenXmlPackage.Save`. Commit: [`48ba5218`](https://github.com/Papyrine/OfficeOpenXml/commit/48ba52186bef313735617c017db294e5f04c983f).
 
 Because of these, a document can get validation errors here that upstream doesn't report, and the other way around.
 
