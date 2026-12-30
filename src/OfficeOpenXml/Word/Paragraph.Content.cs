@@ -149,8 +149,7 @@ public partial class Paragraph
     /// </remarks>
     public Paragraph AddLink(Document document, string url, string text, string? styleId = "Hyperlink")
     {
-        var relationship = PartRelationships.OwnerOf(element, document)
-            .AddHyperlinkRelationship(new(url, UriKind.RelativeOrAbsolute), true);
+        var relationship = document.AddLinkRelationship(element, new(url, UriKind.RelativeOrAbsolute));
         var link = new W.Hyperlink
         {
             Id = relationship.Id

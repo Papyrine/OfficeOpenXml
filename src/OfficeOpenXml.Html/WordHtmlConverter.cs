@@ -245,8 +245,7 @@ public static class WordHtmlConverter
     {
         using var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
         var main = document.AddMainDocumentPart();
-        // AddMainDocumentPart generates a random relationship id; pin it so the package is
-        // byte-reproducible.
+        // An id that says what it is for, as the other parts have
         document.ChangeIdOfPart(main, "rMainDocument");
         var body = new Body();
         AppendHtml(body, html, main);
@@ -281,8 +280,7 @@ public static class WordHtmlConverter
     {
         using var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
         var main = document.AddMainDocumentPart();
-        // AddMainDocumentPart generates a random relationship id; pin it so the package is
-        // byte-reproducible.
+        // An id that says what it is for, as the other parts have
         document.ChangeIdOfPart(main, "rMainDocument");
         var body = new Body();
         AppendHtml(body, html, main, settings);

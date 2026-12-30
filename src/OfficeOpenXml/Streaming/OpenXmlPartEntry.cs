@@ -74,7 +74,7 @@ public sealed class OpenXmlPartEntry : IDisposable
     {
         var relsPath = GetRelsPath();
 
-        var relsEntry = archive.CreateEntry(relsPath, compressionLevel);
+        var relsEntry = OpenXmlPackageWriter.CreateEntry(archive, relsPath, compressionLevel);
         using var relsStream = relsEntry.Open();
         OpenXmlPackageWriter.WriteRelationshipsXml(relsStream, relationships!.Items);
     }

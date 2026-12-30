@@ -15,6 +15,7 @@ namespace OfficeOpenXml.Word;
 public sealed partial class Document
 {
     int nextImageIndex;
+    bool linkIdsAreRead;
     uint? lastDrawingId;
     int nextBookmarkId = -1;
     int nextFootnoteId = -1;
@@ -45,6 +46,30 @@ public sealed partial class Document
         while (PartRelationships.IsIdInUse(part, id));
 
         return id;
+    }
+
+    /// <summary>
+    /// Adds the relationship of a link to a web address, to the part <paramref name="element"/> is in.
+    /// </summary>
+    /// <remarks>
+    /// The id has to be free in every part, not only in this one. A paragraph that is not in the
+    /// document yet gets its relationship on the main part, and when it lands in a header that has
+    /// the same id already, <see cref="PartRelationships.MoveInto"/> takes that for its own and the
+    /// link opens the wrong address. The package counts on from the ids it has read, and only reads
+    /// those of a part when something asks for them. So in an opened document, the first link asks.
+    /// </remarks>
+    internal HyperlinkRelationship AddLinkRelationship(OpenXmlElement element, Uri uri)
+    {
+        if (!linkIdsAreRead)
+        {
+            linkIdsAreRead = true;
+            foreach (var part in MainPart.Parts)
+            {
+                _ = part.OpenXmlPart.HyperlinkRelationships.Any();
+            }
+        }
+
+        return PartRelationships.OwnerOf(element, this).AddHyperlinkRelationship(uri, true);
     }
 
     /// <summary>

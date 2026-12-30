@@ -71,13 +71,14 @@ This is also why changing existing content can't be added by flushing a view: re
 - **That merge works on elements, not format objects** (`PropertiesOverlay`), because `Font` has no theme font references and would drop them. Most children replace the one with the same name. `rFonts`, `lang`, `u`, `spacing` and `ind` merge attribute by attribute, and setting an attribute removes the ones Word would use instead of it: `ascii` removes `asciiTheme`, `after` removes `afterAutospacing` and `afterLines`, and `firstLine` removes `hanging`.
 - **The settings part has `compatibilityMode` 15**, or Word opens the document in Word 2007 mode. Add anything else to the settings with `SchemaOrder.Place`.
 - `OpenForAppend` writes none of this, because a template's own settings should apply.
-- **Relationship ids are fixed** (`rStyles`, `rNumbering`, `rImage{n}`), so the same calls give the same part XML, byte for byte. The zip around it differs, because its entries have timestamps. `DeterminismTests` pins both.
+- **Relationship ids are fixed** (`rStyles`, `rNumbering`, `rImage{n}`) or counted by the package (`R{n}`, for links, headers and footers), so the same calls give the same file, byte for byte. `DeterminismTests` pins it.
 - **Fixed ids still have to be free.** `rImage{n}` skips the ids that the part already uses, and drawing ids continue after the largest one in the document. Otherwise a picture added to an opened document replaces one that was there. `ImageIdTests` pins both.
 
 
 ## Things that go wrong without an error
 
 - **A relationship belongs to the part that the content is in.** A picture or link in a header needs its relationship on the header part. `AddImage` and `AddLink` use `PartRelationships.OwnerOf`. Content built on its own has no part yet, so it registers with the main part, and `PartRelationships.MoveInto` moves the relationship when the content is appended. Every method that appends content has to call it.
+- **`MoveInto` takes an id that the part already has for the right one**, so the id of a link has to be free in every part. The package counts on from the ids it has read, so `AddLinkRelationship` reads those of all parts before the first link.
 - **`OpenXmlPackage.Clone` doesn't copy the core properties**, such as the title and author. `Document.CopyTo` does it by hand.
 - **Characters that XML forbids** are left out on `Save`. `XmlChars.Strip` is applied to every string that becomes a `w:t`, so that the element has the text that is written.
 - **The empty paragraph after a table is provisional.** Two tables in a row are read as one, and a document can't end with a table. `BlockAppender` adds the paragraph, and removes it again if a paragraph is appended next. It never removes one that the caller added. Everything that holds block content appends through it, including `Cell`, which isn't a `BlockContainer`. `TableSeparatorTests` and `NestedTableTests` pin the rules.

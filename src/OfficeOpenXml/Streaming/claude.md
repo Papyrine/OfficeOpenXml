@@ -10,6 +10,7 @@ It shares nothing with `OfficeOpenXml.Word`. It takes ordinary elements, and wri
 ## The package writer
 
 - `OpenXmlPackageWriter` writes the zip through `ZipArchive` in `Create` mode, which doesn't seek back. `[Content_Types].xml` and `_rels/.rels` go last, on dispose.
+- Create entries with `OpenXmlPackageWriter.CreateEntry`, which gives them a fixed time. `ZipArchive` uses the current one, and the same package would be different each time.
 - `BufferedWriteStream` sits between that and the target. `ZipArchive` only writes synchronously, so the asynchronous methods set `Hold`, which grows the buffer instead of passing it on, and send it with `PushAsync` afterwards. It overrides `WriteAsync` as well as `Write`, because the base implementation falls back to the synchronous one.
 - **`BufferedWriteStream.Flush` does nothing, and has to.** `XmlWriter` and `ZipArchive` call it at the end of every part, so passing it on would be a synchronous write to the target, which ASP.NET Core refuses. `AsyncOnlyTargetTests` pins that.
 - Its array is rented from `ArrayPool<byte>.Shared` and **isn't returned after a failure**, because a cancelled write can still be reading it. The pool rounds the length up, so the buffer is emptied at the size that was asked for, not at the length of the array.

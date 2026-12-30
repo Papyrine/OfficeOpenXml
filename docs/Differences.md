@@ -102,6 +102,10 @@ These are all still in upstream:
 - Validation reported the types 100 to 103 of a connection, `x:connection/@type`, which are for the sources of a data model. Excel 16.0 writes 102 for a table of the same workbook. The rule from the schema files only allows 1 to 8, and is corrected in `SchematronCorrections`. Commit: [`7b5ca45b`](https://github.com/Papyrine/OfficeOpenXml/commit/7b5ca45bd1141da1f187fb2aae3f293a88238803).
 - Five validation rules were only the name of an attribute, which makes it required: `w:w` and `w:type` of `w:bottom`, and the ID of `a:hlinkClick`, `a:hlinkHover` and `a:hlinkMouseOver`. The generator kept the `@` in the name, so they never found it and reported nothing. They are left out now, in `SchematronCorrections`, because neither the standard nor Office requires these attributes: Word 16.0 reads a bottom margin without them as it does any other margin, and PowerPoint 16.0 opens a link without an ID. Validation reports the same as before. Commit: [`2df9bd4b`](https://github.com/Papyrine/OfficeOpenXml/commit/2df9bd4b25292c39a440b16320f16fd7f834bb89).
 - `GetAllParts` returned a part twice when both the package and another part refer to it. The same went for the references of such a part to media, in `GetDataPartReferenceRelationships`. The fix is in `OpenXmlPackage`. Commit: [`7b0e6f80`](https://github.com/Papyrine/OfficeOpenXml/commit/7b0e6f8093d0a2dbdb6c37423ba6e44830cd40a1).
+- Writing the same document twice gave two different files. A relationship that was added without an ID got a random one, which is also in the elements that refer to it. The properties of the package were in a part with a random name, and each entry of the zip file had the time when it was created. Now the IDs are counted (`R1`, `R2`), the properties of a new document are in `/docProps/core.xml`, and the time is 1980-01-01. Office does the last two as well. The fixes are in `PackageFeatureBase` and `ZipHeaders`.
+  - The IDs are counted over the whole package, and one that was removed isn't used again. But two documents can have the same ones. So adding a part to another document with the ID that it had in the first one can throw, where a random ID was nearly always free.
+  - What an app adds itself can still differ, such as the current date, and so can the files of .NET and .NET Framework, which compress differently.
+  - A `Package` that the caller opened is written by the caller, so only the IDs are counted there.
 
 Because of these, a document can get validation errors here that upstream doesn't report, and the other way around.
 
@@ -141,6 +145,7 @@ These are changed in the API that both have:
 - **Properties that get or set a child** take less time when there are many children. Children of the same type that follow each other are compared once. For a paragraph with 256 runs, reading `ParagraphProperties` when there is none took 0.26 µs, where it was 0.40 µs before and 5.9 µs with upstream's package. Setting it took 9.5 µs, where it was 88 µs before and 745 µs with upstream's package. The changes are in `ParticleCollection`, `ParticleExtensions` and `CompiledParticle`. Commit: [`9a8ae06b`](https://github.com/Papyrine/OfficeOpenXml/commit/9a8ae06b77244f13928d387c8fea1059ae3479dc).
 - **Opening and closing a document with many parts** copies less. The relationships of each part are only read into an `XDocument` when one of them has a target that .NET can't read as a URI, and what to call when the document is closed is in a list, where adding to it used to copy all that was there. The documents have too few parts for a difference that can be measured. The changes are in `PackageUriHandlingExtensions` and `PackageFeatureCollection`. Commit: [`9a8ae06b`](https://github.com/Papyrine/OfficeOpenXml/commit/9a8ae06b77244f13928d387c8fea1059ae3479dc).
 - **The first use of each element class** in a process does less to set up its attributes. The property of each was given as an expression, such as `_ => _.Id`, and creating one takes several objects. Now it is given by its name. Creating a first small Word document took 70.3 ms and allocated 332 KB, where it was 73.7 ms and 574 KB before, and 77.3 ms and 609 KB with upstream's package. Validating it as well took 96.5 ms and allocated 497 KB, where it was 100.1 ms and 727 KB before, and 104.6 ms and 917 KB with upstream's package. Setting up all 4,119 classes took 559 ms and allocated 10.2 MB, where it was 1,053 ms and 62.9 MB before, and 1,145 ms and 64.2 MB with upstream's package. The fix is in `ElementMetadata.Builder`. Commit: [`2eabef6e`](https://github.com/Papyrine/OfficeOpenXml/commit/2eabef6ea653205f2ad27b1a36b424b72e2a3f9c).
+- **Relationship IDs** are counted, where each was made from a new GUID. Creating a Word document with 1,000 links took 4.8 ms, where it was 6.7 ms before and 7.5 ms with upstream's package. The file is 7 KB, where both others wrote 22 KB, because random text can't be compressed. Creating a workbook with 50 sheets and 20 links on each took 6.4 ms, where it was 7.4 ms before and 9.9 ms with upstream's package, and the file is 60 KB instead of 70 KB. This includes changing the headers of the zip file, which takes less than 1 µs in memory. A document with few relationships takes as long as before. All of them ran with System.IO.Packaging 11.0.1. The change is in `PackageFeatureBase`.
 - **The source generator** reads its data files with less copying, and looks up and parses each validation rule once. This only makes building this repository faster, not apps that use the package. Commit: [`302ae0aa`](https://github.com/Papyrine/OfficeOpenXml/commit/302ae0aa0be369c852425c5cfa88b7adcc4164f3).
 
 To notice changes, string and list attribute values are 8 bytes larger in memory. The other values are the same size.
@@ -337,20 +342,20 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **7,011** | **7,066** |
+| **This fork: OfficeOpenXml** | **7,014** | **7,070** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 7,794 KB on net472 and 7,850 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 7,798 KB on net472 and 7,854 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,764 KB on net472 and 7,687 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,768 KB on net472 and 7,690 KB on net10.0.
 
 The code that sets up the attributes of the elements is also smaller. It gives the name of each property, where upstream's gives an expression such as `_ => _.Id`, which is compiled to code that creates several objects. There are 8,510 of them.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 1,338 KB on net472 and 1,175 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 1,335 KB on net472 and 1,171 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ### Documentation files
 
@@ -358,7 +363,7 @@ Each assembly comes with an XML file of its documentation comments, which editor
 
 | Documentation file | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml.xml** | **5,785** | **5,831** |
+| **This fork: OfficeOpenXml.xml** | **5,788** | **5,834** |
 | Upstream: all four | 20,013 | 19,990 |
 | DocumentFormat.OpenXml.xml | 13,977 | 13,977 |
 | DocumentFormat.OpenXml.Framework.xml | 536 | 534 |

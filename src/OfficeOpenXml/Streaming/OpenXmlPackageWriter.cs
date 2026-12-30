@@ -107,7 +107,7 @@ public sealed class OpenXmlPackageWriter :
 
         contentTypes.Add((partUri, contentType));
 
-        var zipEntry = archive.CreateEntry(entryPath, compressionLevel);
+        var zipEntry = CreateEntry(archive, entryPath, compressionLevel);
         var stream = zipEntry.Open();
 
         currentEntry = new(archive, partUri, stream, compressionLevel);
@@ -343,6 +343,14 @@ public sealed class OpenXmlPackageWriter :
     public Task FlushAsync(Cancel cancel = default) =>
         output.FlushAsync(cancel);
 
+    // An entry has the current time otherwise, and the same package would be different each time
+    internal static ZipArchiveEntry CreateEntry(ZipArchive archive, string path, CompressionLevel compressionLevel)
+    {
+        var entry = archive.CreateEntry(path, compressionLevel);
+        entry.LastWriteTime = ZipHeaders.Time;
+        return entry;
+    }
+
     void WritePackageRelationships()
     {
         if (relationships.Items.Count == 0)
@@ -350,7 +358,7 @@ public sealed class OpenXmlPackageWriter :
             return;
         }
 
-        var entry = archive.CreateEntry("_rels/.rels", compressionLevel);
+        var entry = CreateEntry(archive, "_rels/.rels", compressionLevel);
         using var stream = entry.Open();
         WriteRelationshipsXml(stream, relationships.Items);
     }
@@ -382,7 +390,7 @@ public sealed class OpenXmlPackageWriter :
 
     void WriteContentTypes()
     {
-        var entry = archive.CreateEntry("[Content_Types].xml", compressionLevel);
+        var entry = CreateEntry(archive, "[Content_Types].xml", compressionLevel);
         using var stream = entry.Open();
         using var writer = XmlWriter.Create(stream, xmlSettings);
 

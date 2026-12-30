@@ -175,8 +175,8 @@ public class WordListNumberingTests
     [Test]
     public async Task NumberingPartUsesDeterministicRelationshipId()
     {
-        // The numbering part must be added with an explicit, deterministic relationship id — the
-        // OpenXML default is random, which makes output non-reproducible.
+        // The numbering part must be added with an explicit relationship id — the default is
+        // counted, so it depends on what was added before.
         using var stream = new MemoryStream();
         using var doc = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
         var main = doc.AddMainDocumentPart();
@@ -194,21 +194,20 @@ public class WordListNumberingTests
         // Converting the same list HTML twice (into a document with no pre-existing numbering part)
         // must produce the same package — guards the numbering relationship id determinism.
         //
-        // Compared part by part rather than as raw bytes. A zip entry records when it was written,
-        // to a two-second resolution, so two packages built either side of a tick differ in those
-        // fields and nowhere else. Comparing the bytes failed whenever the two renders straddled
-        // one, which had nothing to do with what this is guarding.
-        var first = ReadParts(RenderListDocx());
-        var second = ReadParts(RenderListDocx());
+        // The bytes have to be the same as well, but comparing the parts first says which one differs.
+        var firstBytes = RenderListDocx();
+        var secondBytes = RenderListDocx();
+        var first = ReadParts(firstBytes);
+        var second = ReadParts(secondBytes);
 
         await Assert.That(first.Select(_ => _.Name)).IsEquivalentTo(second.Select(_ => _.Name), CollectionOrdering.Matching);
         await Assert.That(first.Select(_ => _.Content)).IsEquivalentTo(second.Select(_ => _.Content), CollectionOrdering.Matching);
         await Assert.That(first.Select(_ => _.Name)).Contains("/word/numbering.xml as rNumbering");
+        await Assert.That(firstBytes).IsEquivalentTo(secondBytes, CollectionOrdering.Matching);
     }
 
     // Every part of the package in a stable order: its uri, the relationship id it is reached by,
-    // and its content. That is everything a conversion decides; the zip container's own
-    // bookkeeping is left out.
+    // and its content. That is everything a conversion decides.
     static List<(string Name, string Content)> ReadParts(byte[] docx)
     {
         using var stream = new MemoryStream(docx);

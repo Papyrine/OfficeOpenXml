@@ -285,6 +285,9 @@ Each of these is a way to produce a document that opens wrong.
   it. A raw `w:tbl` passed to `AppendElement` is handled the same way, and an empty paragraph you
   add yourself is never removed. A table nested in a cell gets the same treatment, so two in a row
   stay two tables.
+- **The same bytes each time.** The same calls write the same file, so two runs can be compared
+  byte for byte. Only what the content itself has, such as the current date, still differs. So do
+  files written on .NET and on .NET Framework, because they compress differently.
 
 
 ## Name collisions
@@ -355,10 +358,3 @@ To inspect a document while building it, take a view of it: `DocumentView.Of(doc
 
 **Charts, content controls, and OLE.** These have no types of their own here, but the elements can be added
 through the escape hatch.
-
-**Byte-identical packages.** Relationship ids are pinned, so the same calls produce byte-identical
-part XML. The zip around them is not: its entries carry their own timestamps, written by System.IO.Packaging.
-If you need two runs to agree byte for byte — because you paginate documents yourself and write page
-numbers in, say — add [DeterministicIoPackaging](https://github.com/SimonCropp/DeterministicIoPackaging),
-which replaces that layer. It is deliberately your dependency rather than this package's, because it
-changes how every document in the process is written.

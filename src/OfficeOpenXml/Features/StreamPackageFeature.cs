@@ -10,6 +10,9 @@ class StreamPackageFeature : PackageFeatureBase,
 
     // Null from when it is disposed until the next one is opened, and after that when opening it failed
     Stream? stream;
+
+    // What the package writes to, which can still be the previous stream when the package is closed. Null when it is only read.
+    WriteTrackingStream? output;
     bool disposedValue;
     bool isOwned;
 
@@ -123,7 +126,7 @@ class StreamPackageFeature : PackageFeatureBase,
         mode ??= Mode;
         access ??= Access;
 
-        package.Close();
+        ClosePackage();
 
         if (stream is null || Mode != mode || Access != access)
         {
@@ -138,7 +141,8 @@ class StreamPackageFeature : PackageFeatureBase,
     {
         try
         {
-            package = Package.Open(stream, mode, access);
+            output = access == FileAccess.Read ? null : new WriteTrackingStream(stream);
+            package = Package.Open(output ?? stream, mode, access);
         }
         catch (ArgumentException ex)
         {
@@ -154,6 +158,23 @@ class StreamPackageFeature : PackageFeatureBase,
         {
             // The package isn't closed, because that can write to a stream that was opened for writing
             throw new OpenXmlPackageException(SR.Format(ExceptionMessages.RelationshipsWithoutContentType, ignored));
+        }
+    }
+
+    void ClosePackage()
+    {
+        AddCorePropertiesPart();
+        package.Close();
+        NormalizeOutput();
+    }
+
+    // A document that was opened for editing and not changed isn't written, and has to stay as it is
+    protected override void NormalizeOutput()
+    {
+        if (output is {IsWritten: true})
+        {
+            ZipHeaders.Normalize(output);
+            output.IsWritten = false;
         }
     }
 
@@ -222,7 +243,7 @@ class StreamPackageFeature : PackageFeatureBase,
         {
             if (disposing)
             {
-                package.Close();
+                ClosePackage();
 
                 if (isOwned)
                 {

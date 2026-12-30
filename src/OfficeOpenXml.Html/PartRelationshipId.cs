@@ -1,9 +1,9 @@
 namespace OfficeOpenXml.Html;
 
 /// <summary>
-/// Mints an explicit, deterministic relationship id for a part or an external link. The default id
-/// <c>AddNewPart</c> and <c>AddHyperlinkRelationship</c> assign is random, which breaks deterministic
-/// packaging for consumers relying on reproducible output.
+/// Mints a relationship id for a part or an external link that says what it is for. The ones
+/// <c>AddNewPart</c> and <c>AddHyperlinkRelationship</c> assign are counted over the whole package, so
+/// they change with whatever else was added before.
 /// </summary>
 static class PartRelationshipId
 {

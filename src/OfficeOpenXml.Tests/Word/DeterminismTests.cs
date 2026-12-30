@@ -14,21 +14,16 @@ public class DeterminismTests
     }
 
     [Test]
-    public async Task ThePackageItselfIsNotByteIdenticalWithoutDeterministicPackaging()
+    public async Task ThePackageItselfIsByteIdentical()
     {
         var first = Build();
+        // The entries of a zip file have a time, in steps of two seconds
+        await Task.Delay(2100);
         var second = Build();
 
-        // Worth pinning as a known limit rather than leaving to be discovered. The zip entries
-        // carry their own modification timestamps, written by System.IO.Packaging,
-        // so two runs a second apart differ in bytes while being identical in content.
-        //
-        // A consumer that needs byte equality — the estate paginates documents itself and writes
-        // page numbers in, so it does — adds DeterministicIoPackaging, which replaces that layer.
-        // That is deliberately the consumer's dependency rather than this package's: it changes how
-        // every document in the process is written, which is not a decision a wrapper should make
-        // on their behalf.
-        await Assert.That(second).IsNotEquivalentTo(first, CollectionOrdering.Matching);
+        // A consumer that paginates documents itself and writes page numbers in compares two runs
+        // byte for byte, so the package around the parts has to agree as well.
+        await Assert.That(second).IsEquivalentTo(first, CollectionOrdering.Matching);
     }
 
     [Test]
@@ -73,6 +68,9 @@ public class DeterminismTests
 
         document.Styles.EnsureBuiltIn(WBuiltInStyle.TableGrid);
         document.Body.Paragraph("Heading", "Heading1");
+        document.Body.AddParagraph().AddLink(document, "https://example.org", "link");
+        document.Body.Section.AddHeader().AddParagraph().AddLink(document, "https://example.org/header", "link");
+        document.Body.Section.AddFooter().AddParagraph("footer");
         document.Body.AddTable(
             _ => _
                 .Style("TableGrid")

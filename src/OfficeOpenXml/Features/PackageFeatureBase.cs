@@ -17,6 +17,12 @@ abstract class PackageFeatureBase : IPackage,
     Action<Uri>? relationshipsReading;
     Dictionary<Uri, PackagePart>? parts;
 
+    // The highest number of an id like R1 in the relationships that were read or created so far, whichever part has them
+    int lastRelationshipId;
+
+    // Whether the package has properties that it didn't write yet
+    bool propertiesAreSet;
+
 #if NETFRAMEWORK
     // The parts, or "/" for the package, that got relationships since the last save
     readonly HashSet<Uri> addedRelationships = [];
@@ -78,11 +84,19 @@ abstract class PackageFeatureBase : IPackage,
 
     void IPackage.Save()
     {
-        Package.Flush();
+        Flush();
 
 #if NETFRAMEWORK
         FinishSaving();
+        NormalizeOutput();
 #endif
+    }
+
+    /// <summary>
+    /// Replaces what is different in the zip file each time, when the package was written to it.
+    /// </summary>
+    protected virtual void NormalizeOutput()
+    {
     }
 
 #if NETFRAMEWORK
@@ -205,7 +219,101 @@ abstract class PackageFeatureBase : IPackage,
         => relationshipsReading += action;
 
     // On .NET this doesn't write to the file or stream, because the archive is only written when it is closed
-    void IRelationshipFilterFeature.WriteChangedRelationships() => Package.Flush();
+    void IRelationshipFilterFeature.WriteChangedRelationships() => Flush();
+
+    void Flush()
+    {
+        AddCorePropertiesPart();
+        Package.Flush();
+    }
+
+    /// <summary>
+    /// Adds the part for the properties, when there are any to write and it doesn't exist yet. The package would add one with
+    /// a random name and id, but only looks for it when it writes them. So this has to be called before it is flushed or closed.
+    /// </summary>
+    protected void AddCorePropertiesPart()
+    {
+        if (!propertiesAreSet)
+        {
+            return;
+        }
+
+        propertiesAreSet = false;
+
+        if (Package.FileOpenAccess == FileAccess.Read ||
+            Package.GetRelationshipsByType(CoreFilePropertiesPart.RelationshipTypeConstant).Any())
+        {
+            return;
+        }
+
+        // Where Office has it
+        var uri = new Uri("/docProps/core.xml", UriKind.Relative);
+        for (var number = 1; Package.PartExists(uri); number++)
+        {
+            uri = new($"/docProps/core{number}.xml", UriKind.Relative);
+        }
+
+        // Not compressed, like the one that the package would add. On .NET Framework, the end of a compressed one would only be
+        // in the file once the package is closed.
+        Package.CreatePart(uri, CoreFilePropertiesPart.ContentTypeConstant, CompressionOption.NotCompressed);
+
+        string id;
+        do
+        {
+            id = NextRelationshipId();
+        } while (Package.RelationshipExists(id));
+
+        Package.CreateRelationship(uri, TargetMode.Internal, CoreFilePropertiesPart.RelationshipTypeConstant, id);
+    }
+
+    PackageProperties GetPropertiesToSet(object? value)
+    {
+        // The package has nothing to write for a property that is set to null and had no value
+        propertiesAreSet |= value is not null;
+        return Package.PackageProperties;
+    }
+
+    /// <summary>
+    /// Gets the next ID for a relationship: R1, R2 and so on. System.IO.Packaging would use a random one, so the same document would
+    /// be different each time.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The parts of a package share the count, so an ID from here isn't used by another part that was read. An element can then be
+    /// moved to another part together with its relationship.
+    /// </para>
+    /// <para>
+    /// The ID of a relationship that was removed isn't used again, because an element can still have it.
+    /// </para>
+    /// </remarks>
+    string NextRelationshipId()
+    {
+        lastRelationshipId++;
+        return $"R{lastRelationshipId.ToString(CultureInfo.InvariantCulture)}";
+    }
+
+    void KeepRelationshipId(string id)
+    {
+        // Longer ones can't be reached by counting. The random ones of System.IO.Packaging have 17 characters.
+        if (id.Length is < 2 or > 10 || id[0] != 'R')
+        {
+            return;
+        }
+
+        var number = 0;
+        for (var index = 1; index < id.Length; index++)
+        {
+            var digit = id[index] - '0';
+            if (digit is < 0 or > 9)
+            {
+                return;
+            }
+
+            number = number * 10 + digit;
+        }
+
+        lastRelationshipId = Math.Max(lastRelationshipId, number);
+    }
 
     public virtual void Register(IFeatureCollection features)
     {
@@ -218,97 +326,97 @@ abstract class PackageFeatureBase : IPackage,
     string? IPackageProperties.Title
     {
         get => Package.PackageProperties.Title;
-        set => Package.PackageProperties.Title = XmlText.Remove(value);
+        set => GetPropertiesToSet(value).Title = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Subject
     {
         get => Package.PackageProperties.Subject;
-        set => Package.PackageProperties.Subject = XmlText.Remove(value);
+        set => GetPropertiesToSet(value).Subject = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Creator
     {
         get => Package.PackageProperties.Creator;
-        set => Package.PackageProperties.Creator = XmlText.Remove(value);
+        set => GetPropertiesToSet(value).Creator = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Keywords
     {
         get => Package.PackageProperties.Keywords;
-        set => Package.PackageProperties.Keywords = XmlText.Remove(value);
+        set => GetPropertiesToSet(value).Keywords = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Description
     {
         get => Package.PackageProperties.Description;
-        set => Package.PackageProperties.Description = XmlText.Remove(value);
+        set => GetPropertiesToSet(value).Description = XmlText.Remove(value);
     }
 
     string? IPackageProperties.LastModifiedBy
     {
         get => Package.PackageProperties.LastModifiedBy;
-        set => Package.PackageProperties.LastModifiedBy = XmlText.Remove(value);
+        set => GetPropertiesToSet(value).LastModifiedBy = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Revision
     {
         get => Package.PackageProperties.Revision;
-        set => Package.PackageProperties.Revision = XmlText.Remove(value);
+        set => GetPropertiesToSet(value).Revision = XmlText.Remove(value);
     }
 
     DateTime? IPackageProperties.LastPrinted
     {
         get => Package.PackageProperties.LastPrinted;
-        set => Package.PackageProperties.LastPrinted = value;
+        set => GetPropertiesToSet(value).LastPrinted = value;
     }
 
     DateTime? IPackageProperties.Created
     {
         get => Package.PackageProperties.Created;
-        set => Package.PackageProperties.Created = value;
+        set => GetPropertiesToSet(value).Created = value;
     }
 
     DateTime? IPackageProperties.Modified
     {
         get => Package.PackageProperties.Modified;
-        set => Package.PackageProperties.Modified = value;
+        set => GetPropertiesToSet(value).Modified = value;
     }
 
     string? IPackageProperties.Category
     {
         get => Package.PackageProperties.Category;
-        set => Package.PackageProperties.Category = XmlText.Remove(value);
+        set => GetPropertiesToSet(value).Category = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Identifier
     {
         get => Package.PackageProperties.Identifier;
-        set => Package.PackageProperties.Identifier = XmlText.Remove(value);
+        set => GetPropertiesToSet(value).Identifier = XmlText.Remove(value);
     }
 
     string? IPackageProperties.ContentType
     {
         get => Package.PackageProperties.ContentType;
-        set => Package.PackageProperties.ContentType = XmlText.Remove(value);
+        set => GetPropertiesToSet(value).ContentType = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Language
     {
         get => Package.PackageProperties.Language;
-        set => Package.PackageProperties.Language = XmlText.Remove(value);
+        set => GetPropertiesToSet(value).Language = XmlText.Remove(value);
     }
 
     string? IPackageProperties.Version
     {
         get => Package.PackageProperties.Version;
-        set => Package.PackageProperties.Version = XmlText.Remove(value);
+        set => GetPropertiesToSet(value).Version = XmlText.Remove(value);
     }
 
     string? IPackageProperties.ContentStatus
     {
         get => Package.PackageProperties.ContentStatus;
-        set => Package.PackageProperties.ContentStatus = XmlText.Remove(value);
+        set => GetPropertiesToSet(value).ContentStatus = XmlText.Remove(value);
     }
 
     sealed class PackagePart(PackageFeatureBase package, System.IO.Packaging.PackagePart part) : IPackagePart
@@ -333,7 +441,7 @@ abstract class PackageFeatureBase : IPackage,
     {
         protected override Uri Uri => OpenXmlPackage.Uri;
 
-        protected override PackageRelationship CreateRelationshipInternal(Uri targetUri, TargetMode targetMode, string relationshipType, string? id = null)
+        protected override PackageRelationship CreateRelationshipInternal(Uri targetUri, TargetMode targetMode, string relationshipType, string id)
             => Feature.Package.CreateRelationship(targetUri, targetMode, relationshipType, id);
 
         protected override void Delete(string id)
@@ -347,7 +455,7 @@ abstract class PackageFeatureBase : IPackage,
     {
         protected override Uri Uri { get; } = uri;
 
-        protected override PackageRelationship CreateRelationshipInternal(Uri targetUri, TargetMode targetMode, string relationshipType, string? id = null)
+        protected override PackageRelationship CreateRelationshipInternal(Uri targetUri, TargetMode targetMode, string relationshipType, string id)
             => Feature.Package.GetPart(Uri).CreateRelationship(targetUri, targetMode, relationshipType, id);
 
         protected override void Delete(string id)
@@ -390,6 +498,9 @@ abstract class PackageFeatureBase : IPackage,
 
                 foreach (var relationship in GetRelationships())
                 {
+                    // Also of one that the filter removes, because the package still has it
+                    Feature.KeepRelationshipId(relationship.Id);
+
                     var wrapped = new PackageRelationshipBuilder(Uri, relationship);
                     Feature.RunFilter(wrapped);
 
@@ -407,7 +518,7 @@ abstract class PackageFeatureBase : IPackage,
 
         protected abstract void Delete(string id);
 
-        protected abstract PackageRelationship CreateRelationshipInternal(Uri targetUri, TargetMode targetMode, string relationshipType, string? id = null);
+        protected abstract PackageRelationship CreateRelationshipInternal(Uri targetUri, TargetMode targetMode, string relationshipType, string id);
 
         public IPackageRelationship Create(Uri targetUri, TargetMode targetMode, string relationshipType, string? id = null)
         {
@@ -417,8 +528,17 @@ abstract class PackageFeatureBase : IPackage,
             // After the package was opened again, it reads the relationships again before it changes them
             Feature.RunReading(Uri);
 
+            if (id is null)
+            {
+                do
+                {
+                    id = Feature.NextRelationshipId();
+                } while (relationships.ContainsKey(id));
+            }
+
             var relationship = new PackageRelationshipBuilder(Uri, CreateRelationshipInternal(XmlText.GetTarget(targetUri), targetMode, relationshipType, id));
             Relationships.Add(relationship.Id, relationship);
+            Feature.KeepRelationshipId(id);
 #if NETFRAMEWORK
             Feature.addedRelationships.Add(Uri);
 #endif

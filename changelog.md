@@ -2,6 +2,15 @@
 
 The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Html` packages. Versions before 1.0.0 can have breaking changes.
 
+## 0.7.0
+
+- Writing the same document again now gives the same bytes. Relationships without an ID got a random one, the properties of the package, such as the title, were in a part with a random name, and the zip file had the time when each part was written.
+- The ID of a relationship that is added without one is now `R1`, `R2` and so on, counted over the whole package. These IDs are the same in different documents. So code that adds a part of one document to another with the ID that it had there can now find that the ID is in use, and gets an `ArgumentException`. Leave out the ID to get a free one.
+- The properties of a new document are now in `/docProps/core.xml`, where Office puts them. A document that has them in another part keeps that one.
+- The parts of a document that is written now have the time 1980-01-01 in the zip file, as in the files of Office. A document that is opened for editing and not changed is still left as it is.
+- Files with many links are smaller, because random IDs can't be compressed. A document with 1,000 links went from 22 KB to 7 KB, and takes 28% less time to create.
+- A `System.IO.Packaging.Package` that is passed to `Create` or `Open` is still written by its owner, so its file has the current time, and its properties can be in a part with a random name.
+
 ## 0.6.0
 
 - `IPackage`, `IPackagePart`, `IPackageProperties`, `IPackageRelationship`, `IRelationshipCollection` and `PackageExtensions` are no longer marked as experimental and obsolete. Using their names gave the warning `OOXML0001`, so a project that suppresses it no longer has to.

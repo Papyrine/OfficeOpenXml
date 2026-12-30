@@ -89,6 +89,75 @@ public class RelationshipIdTests
     /// <summary>
     /// Parts of an unknown type can have any part, so they add them with code of their own.
     /// </summary>
+    // Without an ID they were random, so the same document was different each time
+    [Test]
+    public async Task IdsAreCountedInTheWholePackage()
+    {
+        using var stream = new MemoryStream();
+        using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
+        {
+            var main = document.AddMainDocumentPart();
+            var header = main.AddNewPart<HeaderPart>();
+            var link = main.AddHyperlinkRelationship(uri, true);
+            var headerLink = header.AddHyperlinkRelationship(uri, true);
+            var external = main.AddExternalRelationship(relationshipType, uri);
+
+            await Assert.That(document.GetIdOfPart(main)).IsEqualTo("R1");
+            await Assert.That(main.GetIdOfPart(header)).IsEqualTo("R2");
+            await Assert.That(link.Id).IsEqualTo("R3");
+            await Assert.That(headerLink.Id).IsEqualTo("R4");
+            await Assert.That(external.Id).IsEqualTo("R5");
+        }
+
+        using (var document = WordprocessingDocument.Open(stream, true))
+        {
+            var main = document.MainDocumentPart!;
+            await Assert.That(main.AddHyperlinkRelationship(uri, true).Id).IsEqualTo("R6");
+        }
+    }
+
+    // An element can still have the ID, and would then refer to something else
+    [Test]
+    public async Task IdOfRemovedRelationshipIsNotUsedAgain()
+    {
+        using var stream = new MemoryStream();
+        using var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        var main = document.AddMainDocumentPart();
+        main.DeletePart(main.AddNewPart<HeaderPart>());
+        main.DeleteReferenceRelationship(main.AddHyperlinkRelationship(uri, true));
+        document.Save();
+
+        await Assert.That(main.AddHyperlinkRelationship(uri, true).Id).IsEqualTo("R4");
+    }
+
+    [Test]
+    [Arguments("R7", "R8")]
+    [Arguments("R007", "R8")]
+    [Arguments("R999999999", "R1000000000")]
+    [Arguments("R1234567890", "R2")]
+    [Arguments("R1a2b3c4d5e6f7890", "R2")]
+    [Arguments("R", "R2")]
+    [Arguments("R7a", "R2")]
+    [Arguments("rId7", "R2")]
+    [Arguments("r7", "R2")]
+    [Arguments("R\u0667", "R2")]
+    public async Task IdsAreCountedFromTheHighestThatIsUsed(string used, string expected)
+    {
+        using var stream = new MemoryStream();
+        using (var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document))
+        {
+            var main = document.AddMainDocumentPart();
+            main.AddHyperlinkRelationship(uri, true, used);
+            await Assert.That(main.AddHyperlinkRelationship(uri, true).Id).IsEqualTo(expected);
+        }
+
+        using (var document = WordprocessingDocument.Open(stream, true))
+        {
+            // Throws when it is an ID that the part has
+            document.MainDocumentPart!.AddHyperlinkRelationship(uri, true);
+        }
+    }
+
     [Test]
     public async Task UsedIdIsRejectedByExtendedPart()
     {

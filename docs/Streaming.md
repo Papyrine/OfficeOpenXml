@@ -47,6 +47,7 @@ This was `OpenXmlKit.Streaming`, and the OpenXmlStreaming package before that. T
  * **Content types and package relationships are written last** (during `Dispose`/`DisposeAsync`), so they capture all parts that were written.
  * **The destination stream does not need to be seekable.** The writer uses `ZipArchive` in `Create` mode and emits ZIP data descriptors.
  * **`Dispose`/`DisposeAsync` finalizes the package.**
+ * **The same calls write the same bytes.** Each ZIP entry has the time 1980-01-01, as in the files of Office. Only the operating system, which `ZipArchive` writes for each entry, differs between Windows and Unix.
 
 
 ## Core API

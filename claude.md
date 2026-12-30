@@ -136,6 +136,16 @@ Saving only writes the parts whose root element `IsChanged`, so a change that is
 
 Text can have characters that XML doesn't allow, such as `\u0002`, and an `XmlWriter` throws for them. So everything that writes text or an attribute of an element gets it from `XmlText.Get`, which writes them as `_x0002_` in the elements of Excel and leaves them out elsewhere, as Office does.
 
+### The same bytes each time
+
+Writing the same document again gives the same file, and `SameBytesTests` checks it. System.IO.Packaging doesn't do that, so don't let it choose anything:
+
+- `PackageFeatureBase` counts the IDs of relationships over the whole package. An ID isn't used again after its relationship was removed, because an element can still have it.
+- `AddCorePropertiesPart` creates `/docProps/core.xml` right before the package is flushed or closed. The package only looks for that part when it writes the properties, and creates one with a random name if there is none.
+- `ZipHeaders` changes the time and the operating system in the headers after the package was closed. `WriteTrackingStream` knows whether it was written at all, because a document that wasn't changed has to stay as it is.
+
+Don't use `Guid.NewGuid`, `Random` or the current time for anything that is written.
+
 ### Validation
 
 `OpenXmlValidator` checks the package structure, then walks each part's elements twice: once against the schema particles, once against the semantic constraints generated from the schematron rules. Results depend on the `FileFormatVersions` passed in.

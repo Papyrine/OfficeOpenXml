@@ -8,6 +8,37 @@ using S = OfficeOpenXml.Spreadsheet;
 public class OpenXmlPackageWriterTests
 {
     [Test]
+    public async Task SamePackageHasTheSameBytes()
+    {
+        var first = Write();
+        // The entries of a zip file have a time, in steps of two seconds
+        await Task.Delay(2100);
+        var second = Write();
+
+        await Assert.That(second).IsEquivalentTo(first, CollectionOrdering.Matching);
+
+        using var archive = new ZipArchive(new MemoryStream(first));
+        await Assert.That(archive.Entries.Count).IsEqualTo(4);
+        await Assert.That(archive.Entries.All(_ => _.LastWriteTime.DateTime == new DateTime(1980, 1, 1))).IsTrue();
+
+        static byte[] Write()
+        {
+            using var stream = new MemoryStream();
+            using (var writer = new OpenXmlPackageWriter(stream, leaveOpen: true))
+            {
+                var uri = new Uri("/word/document.xml", UriKind.Relative);
+                writer.AddRelationship(uri, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument");
+                using var entry = writer.CreatePart(uri, "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml");
+                entry.AddRelationship(new("https://example.com/"), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink", TargetMode.External);
+                using var text = new StreamWriter(entry.Stream);
+                text.Write("<document/>");
+            }
+
+            return stream.ToArray();
+        }
+    }
+
+    [Test]
     public async Task WriteMinimalDocx_RoundTrips()
     {
         using var stream = new MemoryStream();

@@ -146,6 +146,43 @@ public class PartRelationshipTests
         await Assert.That(ImagesByContainer(read)).IsEquivalentTo([png, png], CollectionOrdering.Matching);
     }
 
+    [Test]
+    public async Task ALinkBuiltOnItsOwnKeepsItsAddressInAHeaderThatHasLinks()
+    {
+        using var document = WDocument.Create();
+        var paragraph = new WParagraph();
+        paragraph.AddLink(document, "https://example.org/other", "other");
+        document.Body.Section.AddHeader()
+            .AddParagraph(_ => _.AddLink(document, url, "link"))
+            .Append(paragraph);
+
+        using var read = WDocumentView.Open(document.ToArray());
+        await Assert.That(UrlsByContainer(read)).IsEquivalentTo([url, "https://example.org/other"], CollectionOrdering.Matching);
+    }
+
+    // The ids of the header are only read when something asks for them, so a link could get one that
+    // the header has, and then open the address of that one.
+    [Test]
+    public async Task ALinkBuiltOnItsOwnKeepsItsAddressInAnOpenedDocument()
+    {
+        byte[] bytes;
+        using (var document = WDocument.Create())
+        {
+            document.Body.Section.AddHeader().AddParagraph().AddLink(document, url, "link");
+            bytes = document.ToArray();
+        }
+
+        using var opened = WDocument.OpenForAppend(bytes);
+        var paragraph = new WParagraph();
+        paragraph.AddLink(opened, "https://example.org/other", "other");
+        var header = opened.MainPart.HeaderParts.Single();
+        header.Header!.AppendChild(new W.Paragraph());
+        PartRelationships.MoveInto(header.Header.AppendChild(paragraph.ToOpenXml().CloneNode(true)));
+
+        using var read = WDocumentView.Open(opened.ToArray());
+        await Assert.That(UrlsByContainer(read)).IsEquivalentTo([url, "https://example.org/other"], CollectionOrdering.Matching);
+    }
+
     static void PictureAndLink(WParagraph paragraph, WDocument document, byte[] png)
     {
         paragraph.AddImage(document, png);

@@ -14,9 +14,8 @@ static class WordNumberingBuilder
             return part;
         }
 
-        // Use an explicit, deterministic relationship id (matching the rImage{n} convention) so the
-        // output is byte-reproducible. AddNewPart's default generates a random id, which breaks
-        // deterministic packaging for consumers relying on reproducible output.
+        // An explicit relationship id (matching the rImage{n} convention) stays the same whatever else
+        // was added before. The ones AddNewPart assigns are counted.
         part = main.AddNewPart<NumberingDefinitionsPart>(PartRelationshipId.Next(main, "rNumbering"));
         part.Numbering = new();
         return part;
