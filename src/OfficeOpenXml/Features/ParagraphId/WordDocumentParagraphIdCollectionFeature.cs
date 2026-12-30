@@ -1,6 +1,8 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using OfficeOpenXml.Wordprocessing;
+
 sealed class WordDocumentParagraphIdCollectionFeature(
     WordprocessingDocument doc,
     ParagraphIdOptions options,
@@ -61,7 +63,7 @@ sealed class WordDocumentParagraphIdCollectionFeature(
     {
         if (obj.Type == EventType.Removed)
         {
-            if (obj.Argument.Element.TryGetParagraphId(out var paraId) && paraId is not null && parts.TryGetValue(obj.Argument.Part, out var set))
+            if (TryGetParagraphId(obj.Argument.Element, out var paraId) && paraId is not null && parts.TryGetValue(obj.Argument.Part, out var set))
             {
                 set.Remove(paraId);
             }
@@ -112,7 +114,7 @@ sealed class WordDocumentParagraphIdCollectionFeature(
 
     void Register(OpenXmlPart part, OpenXmlElement element)
     {
-        if (element.TryGetParagraphId(out var paraId))
+        if (TryGetParagraphId(element, out var paraId))
         {
             if (paraId is not null)
             {
@@ -123,7 +125,7 @@ sealed class WordDocumentParagraphIdCollectionFeature(
                     var generator = doc.Features.GetRequired<IParagraphIdGeneratorFeature>();
 
                     paraId = generator.CreateUniqueParagraphId();
-                    element.SetParagraphId(paraId);
+                    SetParagraphId(element, paraId);
                 }
 
                 Add(part, paraId);
@@ -133,7 +135,7 @@ sealed class WordDocumentParagraphIdCollectionFeature(
                 var generator = doc.Features.GetRequired<IParagraphIdGeneratorFeature>();
 
                 paraId = generator.CreateUniqueParagraphId();
-                element.SetParagraphId(paraId);
+                SetParagraphId(element, paraId);
 
                 Add(part, paraId);
             }
@@ -149,6 +151,40 @@ sealed class WordDocumentParagraphIdCollectionFeature(
         }
 
         set.Add(paraId);
+    }
+
+    static bool TryGetParagraphId(OpenXmlElement element, out string? paraId)
+    {
+        if (element is Paragraph p)
+        {
+            paraId = p.ParagraphId;
+            return true;
+        }
+
+        if (element is TableRow row)
+        {
+            paraId = row.ParagraphId;
+            return true;
+        }
+
+        paraId = null;
+        return false;
+    }
+
+    static void SetParagraphId(OpenXmlElement element, string paraId)
+    {
+        if (element is Paragraph p)
+        {
+            p.ParagraphId = paraId;
+        }
+        else if (element is TableRow row)
+        {
+            row.ParagraphId = paraId;
+        }
+        else
+        {
+            throw new NotSupportedException();
+        }
     }
 
     static bool IsParagraphContainerPart(OpenXmlPart part) => part is MainDocumentPart or

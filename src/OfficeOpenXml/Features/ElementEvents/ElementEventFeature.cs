@@ -6,11 +6,28 @@ sealed class ElementEventFeature : IDisposable, IFeatureEvent<PartElementEventAr
     readonly Dictionary<OpenXmlPart, ElementContextHolder> rootElements = [];
     readonly IPartRootEventsFeature rootEvents;
 
-    public ElementEventFeature(IPartRootEventsFeature rootEvents)
+    ElementEventFeature(IPartRootEventsFeature rootEvents)
     {
         this.rootEvents = rootEvents;
 
         this.rootEvents.Change += RootEventsChange;
+    }
+
+    public static ElementEventFeature GetOrAdd(OpenXmlPackage package)
+    {
+        if (package.Features.Get<ElementEventFeature>() is { } existing)
+        {
+            return existing;
+        }
+
+        package.AddPartRootEventsFeature();
+
+        var feature = new ElementEventFeature(package.Features.GetRequired<IPartRootEventsFeature>());
+
+        package.Features.GetRequired<IDisposableFeature>().Register(feature);
+        package.Features.Set(feature);
+
+        return feature;
     }
 
     public event Action<FeatureEventArgs<PartElementEventArgs>>? Change;

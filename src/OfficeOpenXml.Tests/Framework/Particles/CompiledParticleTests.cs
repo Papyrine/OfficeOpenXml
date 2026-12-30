@@ -517,3 +517,12 @@ public class CompiledParticleTests
         internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.SetSchema(type);
     }
 }
+
+file static class CompiledParticleTestExtensions
+{
+    public static ParticleCollection GetCollection(this CompiledParticle compiled, OpenXmlSchemaType type, OpenXmlCompositeElement element)
+        => new(type, compiled, element);
+
+    public static CompiledParticle Compile(this CompositeParticle.Builder builder)
+        => builder.Build().Compile();
+}

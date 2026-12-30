@@ -12,9 +12,6 @@ static class PackageUriHandlingExtensions
     const string targetModeAttributeName = "TargetMode";
     const string idAttributeName = "Id";
 
-    public static void EnableUriHandling(this OpenXmlPackage package)
-        => package.Features.EnableUriHandling();
-
     [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with package")]
     internal static IFeatureCollection EnableUriHandling(this IFeatureCollection features)
     {

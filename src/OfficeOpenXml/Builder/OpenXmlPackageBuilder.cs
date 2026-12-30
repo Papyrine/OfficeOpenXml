@@ -65,7 +65,7 @@ abstract class OpenXmlPackageBuilder<TPackage>
     {
         Use((package, next) =>
         {
-            package.UseTransitionalRelationshipNamespaces();
+            StrictNamespaceFeature.Add(package);
             package.IgnoreRelationship("http://schemas.microsoft.com/office/2006/relationships/recovered");
 
             next(package);
@@ -76,8 +76,8 @@ abstract class OpenXmlPackageBuilder<TPackage>
 
             if (compatLevel >= CompatibilityLevel.Version_3_0)
             {
-                package.EnableSavePackage();
-                package.EnableUriHandling();
+                package.Features.EnableSavePackage();
+                package.Features.EnableUriHandling();
             }
 
             if (compatLevel == CompatibilityLevel.Version_2_20)

@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using OfficeOpenXml.Wordprocessing;
-
 namespace OfficeOpenXml.Features;
 
 /// <summary>
@@ -25,13 +23,12 @@ public static class ParagraphIdFeatureExtensions
         if (doc.Features.Get<IParagraphIdCollectionFeature>() is null)
         {
             doc.AddPartEventsFeature();
-            doc.AddElementEventFeature();
 
             var feature = new WordDocumentParagraphIdCollectionFeature(
                 doc,
                 options,
                 doc.Features.GetRequired<IPartEventsFeature>(),
-                doc.Features.GetRequired<ElementEventFeature>());
+                ElementEventFeature.GetOrAdd(doc));
 
             doc.Features.GetRequired<IDisposableFeature>().Register(feature);
             doc.Features.Set<IParagraphIdCollectionFeature>(feature);
@@ -50,40 +47,6 @@ public static class ParagraphIdFeatureExtensions
         {
             doc.AddRandomNumberGeneratorFeature();
             doc.Features.Set<IParagraphIdGeneratorFeature>(new ParagraphIdGeneratorFeature(doc.Features, doc.Features.GetRequired<IRandomNumberGeneratorFeature>()));
-        }
-    }
-
-    internal static bool TryGetParagraphId(this OpenXmlElement element, out string? paraId)
-    {
-        if (element is Paragraph p)
-        {
-            paraId = p.ParagraphId;
-            return true;
-        }
-
-        if (element is TableRow row)
-        {
-            paraId = row.ParagraphId;
-            return true;
-        }
-
-        paraId = null;
-        return false;
-    }
-
-    internal static void SetParagraphId(this OpenXmlElement element, string paraId)
-    {
-        if (element is Paragraph p)
-        {
-            p.ParagraphId = paraId;
-        }
-        else if (element is TableRow row)
-        {
-            row.ParagraphId = paraId;
-        }
-        else
-        {
-            throw new NotSupportedException();
         }
     }
 }

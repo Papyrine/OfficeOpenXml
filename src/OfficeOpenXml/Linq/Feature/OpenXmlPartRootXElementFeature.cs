@@ -13,12 +13,29 @@ sealed class OpenXmlPartRootXElementFeature : IDisposable
 
     XDocument? partXDocument;
 
-    public OpenXmlPartRootXElementFeature(OpenXmlPart part)
+    OpenXmlPartRootXElementFeature(OpenXmlPart part)
     {
         this.part = part;
         events = this.part.Features.GetRequired<IPartRootEventsFeature>();
 
         events.Change += OnPartRootChange;
+    }
+
+    public static OpenXmlPartRootXElementFeature GetOrAdd(OpenXmlPart part)
+    {
+        if (part.Features.Get<OpenXmlPartRootXElementFeature>() is { } existing)
+        {
+            return existing;
+        }
+
+        part.AddPartRootEventsFeature();
+
+        var feature = new OpenXmlPartRootXElementFeature(part);
+
+        part.Features.Set(feature);
+        part.Features.GetRequired<IDisposableFeature>().Register(feature);
+
+        return feature;
     }
 
     /// <summary>

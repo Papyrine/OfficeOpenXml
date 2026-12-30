@@ -6,9 +6,6 @@
 /// </summary>
 static class ParticleExtensions
 {
-    public static ParticleCollection GetCollection(this CompiledParticle compiled, OpenXmlSchemaType type, OpenXmlCompositeElement element)
-        => new(type, compiled, element);
-
     public static OpenXmlElement? Get(this CompiledParticle? compiled, OpenXmlCompositeElement element, OpenXmlSchemaType type)
     {
         if (compiled is null)
@@ -74,9 +71,6 @@ static class ParticleExtensions
 
         return true;
     }
-
-    public static CompiledParticle Compile(this CompositeParticle.Builder builder)
-        => Compile(builder.Build());
 
     public static CompiledParticle Compile(this ParticleConstraint? particle)
         => new(particle);
