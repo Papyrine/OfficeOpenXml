@@ -4,8 +4,6 @@
 /// <summary>
 /// A structure that defines a fully qualified name with a namespace and name.
 /// </summary>
-[Experimental(ExperimentalApis.Framework, UrlFormat = ExperimentalApis.UrlFormat)]
-[Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.Framework, UrlFormat = ExperimentalApis.UrlFormat)]
 readonly record struct OpenXmlQualifiedName : IComparable<OpenXmlQualifiedName>
 {
     internal OpenXmlQualifiedName(in OpenXmlNamespace ns, string name)

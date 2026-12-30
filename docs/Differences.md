@@ -53,7 +53,7 @@ These are all still in upstream:
 - On .NET, the `Uri` of such a relationship showed the address that the library made up when it was put into text with `$"{uri}"`, `string.Format` or `StringBuilder.Append`, for example `rewritten://c78be797-ad57-4e85-90ea-ff7c456bbe16/`. `ToString` had the target, and the others now have it too. `OriginalString`, `AbsoluteUri` and the other properties of the `Uri` still have the made-up address. The fix is in `PackageUriHandlingExtensions`. Commit: [`ef82deab`](https://github.com/Papyrine/OfficeOpenXml/commit/ef82deab60961eebb2a09a9fc41a1f874a7797a0).
 - The target of such a relationship was lost when the document was written in any way but closing it unchanged, and the made-up address stayed in its place. That happened in a clone made with `Clone(stream)` or `Clone(path)`, in a document that was closed after a relationship of the same part was added or removed, such as a second link or a part of the sheet, and in another document that the `Uri` of the link was given to. `Save` wrote the made-up address too, and only closing the document put the target back. The target is now put back before everything that writes the relationships, and it is only replaced again when the package next has to read them. A clone that is opened for reading reads a temporary copy of what was written. A clone that is made with `CompatibilityLevel.Version_2_20` still gets the made-up address, because that level doesn't handle such targets. The fix is in `PackageUriHandlingExtensions`. Commit: [`d5ca3f2c`](https://github.com/Papyrine/OfficeOpenXml/commit/d5ca3f2c615b78a81f24bcd3812b15b22b04f3a3).
 - Copying a null `Base64BinaryValue` with `new Base64BinaryValue(source)` gave an empty value. It now throws, as the other simple types do. Commit: [`8b7ece05`](https://github.com/Papyrine/OfficeOpenXml/commit/8b7ece053c2077d6dca5dc7518836261474db2e0).
-- Using anything in `Linq.P188`, the names of the elements of modern PowerPoint comments, threw a `TypeInitializationException`. Its obsolete field `ext` was made from another field that wasn't set yet. Commit: [`7ab0979c`](https://github.com/Papyrine/OfficeOpenXml/commit/7ab0979c91c7ec906aa7db8287e1409256a81703).
+- Using anything in `Linq.P188`, the names of the elements of modern PowerPoint comments, threw a `TypeInitializationException`. Its obsolete field `ext` was made from another field that wasn't set yet. That field is now [removed](#removed-apis). Commit: [`7ab0979c`](https://github.com/Papyrine/OfficeOpenXml/commit/7ab0979c91c7ec906aa7db8287e1409256a81703).
 - ISO Strict has other names and values for some attributes, which are translated when they are read. In text, as in `new Indentation(xml)`, `OuterXml` and `InnerXml`, and with `OpenXmlReader`, attributes were translated even if they weren't strict. So `<w:ind w:left="10"/>` set `Start` and not `Left`, and was written as `w:start="10"`. A `w:jc` with the value `start` became `left`. They are now only translated when their namespace is a strict one. An attribute without a namespace can't tell, so it is still translated. The fix is in `XmlConvertingReader`. Commit: [`9a8ae06b`](https://github.com/Papyrine/OfficeOpenXml/commit/9a8ae06b77244f13928d387c8fea1059ae3479dc).
 - A part that was added with a relationship ID that was already in use was lost without an error. A link, an external relationship or media can have the ID as well as a part. `AddNewPart` only looked at other parts, and `AddImagePart`, `AddPart`, `CreateRelationshipToPart` and `AddExtendedPart` at nothing. The part was there until the document was closed, and was gone when it was opened again. When another part had the ID, that one couldn't be found by it until then. Changing the ID of a part with `ChangeIdOfPart` to that of a link lost the part too. All of them now throw an `ArgumentException`, and add nothing to the document. The fix is in `OpenXmlPartContainer`. Commit: [`4a5351ce`](https://github.com/Papyrine/OfficeOpenXml/commit/4a5351ce9563faa6f92f6c86d78bc34823cb3e44).
 - `Clone` with an `OpenSettings` ignored it once the document was copied. The clone had the settings of the source, so with `AutoSave = false` it was still saved when it was closed. It now keeps the ones it was given, in a copy of its own. Without any, or with null, it still gets those of the source. The fix is in `CloneableExtensions`. Commit: [`0ca6aa47`](https://github.com/Papyrine/OfficeOpenXml/commit/0ca6aa470d006790855a738b4ce48ec3cb2d11cf).
@@ -302,10 +302,13 @@ These, on the frameworks that are still supported:
 - `DataDisplayOptions16` in `OfficeOpenXml.Drawing.Charts` is now `ChartExtension`. [Bug fixes](#bug-fixes) has the reason. The class with that name in `OfficeOpenXml.Office2019.Drawing.Chart` is the element in the extension.
 - `PivotTableName` and `FormatId` of `PivotSource` in `OfficeOpenXml.Office2013.Drawing.Chart` have the classes with these names in the same namespace as their types, where upstream's are from `OfficeOpenXml.Drawing.Charts`. [Bug fixes](#bug-fixes) has the reason.
 - `OfficeOpenXml.Linq.C16R3.val`, because that element has `NoNamespace.val`.
+- `OfficeOpenXml.Linq.P188.ext` and `CommentPropertiesExtension` in `OfficeOpenXml.Office2021.PowerPoint.Comment`. Upstream marks both as obsolete, and using them is an error there. Use `P.ext`, and the `CommentPropertiesExtension` in `OfficeOpenXml.Presentation`.
 - `OpenXmlPackageExtensions` in `OfficeOpenXml.Packaging`. Its only method, `GetAllParts`, is now a member of `OpenXmlPackage`, so `package.GetAllParts()` compiles without a change.
 - `PlaceholderExtension` in `OfficeOpenXml.Presentation`. It had no `uri`, nothing was read as this class, and validation reported it wherever it was added. The extension of a placeholder is an `Extension`. Commit: [`9a1be3f6`](https://github.com/Papyrine/OfficeOpenXml/commit/9a1be3f6ba33c1403634dbde9a86947848401b7b).
 
 Apart from that, the namespaces and the added APIs, the net10.0 assembly has the same public API as upstream's four net10.0 assemblies together. The net11.0 assembly is built from the same code as the net10.0 one. The net472 assembly has the same as upstream's four net46 assemblies, which are the ones net472 apps get from upstream.
+
+`IPackage`, `IPackagePart`, `IPackageProperties`, `IPackageRelationship`, `IRelationshipCollection` and `PackageExtensions` are no longer marked as experimental and obsolete, so using their names doesn't give the warning `OOXML0001`.
 
 Some parameters that already accepted null are now also marked as nullable, such as the attributes and namespace declarations of `OpenXmlWriter.WriteStartElement`, the namespace of `OpenXmlElement.GetAttribute`, and the part of `DeletePart`. What they do with null is the same. `RemoveChild` and `ReplaceChild` are marked as returning null only when the child to remove or replace is null, so the compiler only warns about using their result when that child can be null. Upstream's attributes name the wrong parameter, so with its packages `RemoveChild` always seems able to return null, and `ReplaceChild` on an `OpenXmlElement` never does. A class that overrides one of them, such as one that derives from `OpenXmlWriter`, gets a nullable warning until its parameters are marked as nullable too.
 
@@ -334,20 +337,20 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **7,017** | **7,072** |
+| **This fork: OfficeOpenXml** | **7,015** | **7,071** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 7,802 KB on net472 and 7,857 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 7,799 KB on net472 and 7,855 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,771 KB on net472 and 7,693 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,769 KB on net472 and 7,691 KB on net10.0.
 
 The code that sets up the attributes of the elements is also smaller. It gives the name of each property, where upstream's gives an expression such as `_ => _.Id`, which is compiled to code that creates several objects. There are 8,510 of them.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 1,332 KB on net472 and 1,169 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 1,334 KB on net472 and 1,170 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ### Documentation files
 
@@ -355,7 +358,7 @@ Each assembly comes with an XML file of its documentation comments, which editor
 
 | Documentation file | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml.xml** | **5,788** | **5,834** |
+| **This fork: OfficeOpenXml.xml** | **5,784** | **5,831** |
 | Upstream: all four | 20,013 | 19,990 |
 | DocumentFormat.OpenXml.xml | 13,977 | 13,977 |
 | DocumentFormat.OpenXml.Framework.xml | 536 | 534 |

@@ -4,8 +4,6 @@
 /// <summary>
 /// A structure that defines a namespace.
 /// </summary>
-[Experimental(ExperimentalApis.Framework, UrlFormat = ExperimentalApis.UrlFormat)]
-[Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.Framework, UrlFormat = ExperimentalApis.UrlFormat)]
 readonly record struct OpenXmlNamespace : IComparable<OpenXmlNamespace>
 {
     /// <summary>

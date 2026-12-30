@@ -6,8 +6,6 @@ namespace OfficeOpenXml.Packaging;
 /// <summary>
 /// A collection of relationships for a <see cref="IPackage"/> of <see cref="IPackagePart"/>.
 /// </summary>
-[Experimental(ExperimentalApis.IPackage, UrlFormat = ExperimentalApis.UrlFormat)]
-[Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.IPackage, UrlFormat = ExperimentalApis.UrlFormat)]
 public interface IRelationshipCollection : IEnumerable<IPackageRelationship>
 {
     /// <summary>

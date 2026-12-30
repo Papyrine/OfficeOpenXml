@@ -4,8 +4,6 @@
 /// <summary>
 /// A collection of extensions to add a template as part of the <see cref="IPackageBuilder{TPackage}"/>.
 /// </summary>
-[Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-[Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
 static class TemplateBuilderExtensions
 {
     public static IPackageFactory<TPackage> WithTemplate<TPackage, TType>(this IPackageFactory<TPackage> packageFactory, string path, TType type)

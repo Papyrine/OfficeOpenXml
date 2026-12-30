@@ -4,8 +4,6 @@
 /// <summary>
 /// An initializer for a package.
 /// </summary>
-[Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-[Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
 interface IPackageInitializer
 {
     /// <summary>

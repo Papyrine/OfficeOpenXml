@@ -21,23 +21,17 @@ public partial class WordprocessingDocument
     /// Creates a default builder for <see cref="WordprocessingDocument"/>
     /// </summary>
     /// <returns>The default builder.</returns>
-    [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-    [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     internal static IPackageBuilder<WordprocessingDocument> CreateBuilder() => new Builder();
 
     /// <summary>
     /// Creates a builder that has minimal initialization for <see cref="WordprocessingDocument"/>.
     /// </summary>
     /// <returns>A minimal builder.</returns>
-    [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-    [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     internal static IPackageBuilder<WordprocessingDocument> CreateDefaultBuilder() => defaultBuilder.Clone();
 
     /// <summary>
     /// Gets the default factory for <see cref="WordprocessingDocument"/>.
     /// </summary>
-    [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-    [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     internal static IPackageFactory<WordprocessingDocument> DefaultFactory { get; } = defaultBuilder.Build();
 
     sealed class Builder(Builder? builder = null) : OpenXmlPackageBuilder<WordprocessingDocument>(builder)

@@ -3,8 +3,6 @@
   <PropertyGroup>
     <TargetFrameworks>$(ProductTargetFrameworks)</TargetFrameworks>
     <NoWarn>$(NoWarn);3003</NoWarn>
-    <!-- System/ObsoleteAttribute.cs replaces the .NET Framework one -->
-    <NoWarn Condition="$(IsFramework)">$(NoWarn);CS0436</NoWarn>
     <IsTrimmable Condition="$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net6.0'))">true</IsTrimmable>
   </PropertyGroup>
 

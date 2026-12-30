@@ -78622,47 +78622,6 @@
   ]
  },
  {
-  "Key": "OfficeOpenXml.Office2021.PowerPoint.Comment.CommentPropertiesExtension",
-  "Value": [
-   {
-    "Key": "Office2021",
-    "Value": {
-     "ChildrenParticles": [
-      {
-       "MinOccurs": 0,
-       "ParticleType": "Any"
-      }
-     ],
-     "ParticleType": "Choice"
-    }
-   },
-   {
-    "Key": "Microsoft365",
-    "Value": {
-     "ChildrenParticles": [
-      {
-       "Type": {
-        "Name": "http://schemas.microsoft.com/office/powerpoint/2022/08/main:taskDetails",
-        "Type": "http://schemas.microsoft.com/office/powerpoint/2022/08/main:CT_TaskDetails"
-       }
-      },
-      {
-       "Type": {
-        "Name": "http://schemas.microsoft.com/office/powerpoint/2022/03/main:reactions",
-        "Type": "http://schemas.microsoft.com/office/powerpoint/2022/03/main:CT_Reactions"
-       }
-      },
-      {
-       "MinOccurs": 0,
-       "ParticleType": "Any"
-      }
-     ],
-     "ParticleType": "Choice"
-    }
-   }
-  ]
- },
- {
   "Key": "OfficeOpenXml.Office2021.PowerPoint.Comment.CommentPropertiesExtensionList",
   "Value": [
    {

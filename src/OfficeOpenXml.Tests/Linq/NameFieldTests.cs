@@ -32,13 +32,4 @@ public class NameFieldTests
 
         await Assert.That(problems).IsEmpty();
     }
-
-    // It is obsolete, and using it is an error, so only reflection can read it
-    [Test]
-    public async Task ObsoleteFieldHasTheNamespaceOfItsClass()
-    {
-        var field = typeof(P188).GetField("ext")!;
-
-        await Assert.That(field.GetValue(null)).IsEqualTo(P188.p188 + "ext");
-    }
 }

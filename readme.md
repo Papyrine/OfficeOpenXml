@@ -162,7 +162,6 @@ Check these first:
 * [Samples](docs/Samples.md) has threaded comments, SVG images, document tasks and more.
 * [HTML](docs/Html.md) covers converting HTML to Word and Excel content, with the `OfficeOpenXml.Html` package.
 * [Features](docs/Features.md) explains how to extend documents and parts with custom behavior.
-* [Diagnostics](docs/Diagnostics.md) lists the warnings for experimental APIs.
 
 
 ## Known issues

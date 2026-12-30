@@ -4,8 +4,6 @@
 /// <summary>
 /// An enum that describes how a package is going to be opened
 /// </summary>
-[Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-[Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
 enum PackageOpenMode
 {
     /// <summary>

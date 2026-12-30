@@ -19,23 +19,17 @@ public partial class PresentationDocument
     /// Creates a default builder for <see cref="PresentationDocument"/>
     /// </summary>
     /// <returns>The default builder.</returns>
-    [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-    [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     internal static IPackageBuilder<PresentationDocument> CreateBuilder() => new Builder();
 
     /// <summary>
     /// Creates a builder that has minimal initialization for <see cref="PresentationDocument"/>.
     /// </summary>
     /// <returns>A minimal builder.</returns>
-    [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-    [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     internal static IPackageBuilder<PresentationDocument> CreateDefaultBuilder() => defaultBuilder.Clone();
 
     /// <summary>
     /// Gets the default factory for <see cref="PresentationDocument"/>.
     /// </summary>
-    [Experimental(ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
-    [Obsolete(ExperimentalApis.Message, DiagnosticId = ExperimentalApis.PackageBuilder, UrlFormat = ExperimentalApis.UrlFormat)]
     internal static IPackageFactory<PresentationDocument> DefaultFactory { get; } = defaultBuilder.Build();
 
     sealed class Builder(Builder? builder = null) : OpenXmlPackageBuilder<PresentationDocument>(builder)

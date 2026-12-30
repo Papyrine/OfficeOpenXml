@@ -2,6 +2,11 @@
 
 The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Html` packages. Versions before 1.0.0 can have breaking changes.
 
+## 0.6.0
+
+- `IPackage`, `IPackagePart`, `IPackageProperties`, `IPackageRelationship`, `IRelationshipCollection` and `PackageExtensions` are no longer marked as experimental and obsolete. Using their names gave the warning `OOXML0001`, so a project that suppresses it no longer has to.
+- Removed `OfficeOpenXml.Linq.P188.ext`, and `CommentPropertiesExtension` in `OfficeOpenXml.Office2021.PowerPoint.Comment`. They were obsolete, and using them was already an error. Use `P.ext`, and the `CommentPropertiesExtension` in `OfficeOpenXml.Presentation`.
+
 ## 0.5.0
 
 - Equations in PowerPoint can now be read. `TextMath`, the `a14:m` element, had no children, so `CloneNode` lost the equation, also when a whole slide was cloned. Validating a document with equations reported `Sch_InvalidChildinLeafElement`. Opening and saving a document kept them.

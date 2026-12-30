@@ -5,9 +5,6 @@
 
     <NoWarn>$(NoWarn);PolyfillTargetsForNuget</NoWarn>
 
-    <!-- We want to use experimental APIs internally -->
-    <NoWarn>$(NoWarn);OOXML0001;OOXML0002;OOXML0003;OOXML0004</NoWarn>
-
     <ArtifactsPath>$(MSBuildThisFileDirectory)artifacts</ArtifactsPath>
 
     <Verify_SponsorshipExemption>OpenSource</Verify_SponsorshipExemption>

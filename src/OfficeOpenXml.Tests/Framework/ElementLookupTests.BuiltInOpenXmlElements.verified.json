@@ -38951,19 +38951,6 @@
     ]
   },
   {
-    "Element": "OfficeOpenXml.Office2021.PowerPoint.Comment.CommentPropertiesExtension",
-    "Children": [
-      {
-        "Name": "http://schemas.microsoft.com/office/powerpoint/2022/03/main*reactions",
-        "Type": "http://schemas.microsoft.com/office/powerpoint/2022/03/main*CT_Reactions"
-      },
-      {
-        "Name": "http://schemas.microsoft.com/office/powerpoint/2022/08/main*taskDetails",
-        "Type": "http://schemas.microsoft.com/office/powerpoint/2022/08/main*CT_TaskDetails"
-      }
-    ]
-  },
-  {
     "Element": "OfficeOpenXml.Office2021.PowerPoint.Comment.CommentPropertiesExtensionList",
     "Children": [
       {
