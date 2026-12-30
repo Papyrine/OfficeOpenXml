@@ -33,7 +33,7 @@ sealed class ElementEventFeature : IDisposable, IFeatureEvent<PartElementEventAr
 
     void Register(OpenXmlPart part)
     {
-        if (part.RootElement?.OpenXmlElementContext is not OpenXmlElementContext context)
+        if (part.RootElement?.OpenXmlElementContext is not { } context)
         {
             return;
         }
@@ -79,12 +79,15 @@ sealed class ElementEventFeature : IDisposable, IFeatureEvent<PartElementEventAr
 
     void RaiseOnLoad(OpenXmlPart part)
     {
-        if (part.RootElement is not null && Change is Action<FeatureEventArgs<PartElementEventArgs>> onChange)
+        if (part.RootElement is null ||
+            Change is not { } onChange)
         {
-            foreach (var element in part.RootElement.Descendants())
-            {
-                onChange(new(EventType.Reloading, new(part, element, null)));
-            }
+            return;
+        }
+
+        foreach (var element in part.RootElement.Descendants())
+        {
+            onChange(new(EventType.Reloading, new(part, element, null)));
         }
     }
 
