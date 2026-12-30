@@ -1,15 +1,16 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
+/// <summary>
+/// Builds the pipeline that initializes a <typeparamref name="TPackage"/>.
+/// </summary>
+/// <typeparam name="TPackage">Type of the <see cref="OpenXmlPackage"/>.</typeparam>
+abstract class OpenXmlPackageBuilder<TPackage>
     where TPackage : OpenXmlPackage
 {
-    Dictionary<string, object?>? properties;
     PackageDelegate<TPackage>? pipeline;
     bool isLocked;
     List<Func<PackageDelegate<TPackage>, PackageDelegate<TPackage>>>? middleware;
-
-    public IDictionary<string, object?> Properties => properties ??= [];
 
     internal OpenXmlPackageBuilder(OpenXmlPackageBuilder<TPackage>? parent)
     {
@@ -21,19 +22,17 @@ abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
             {
                 middleware = [.. parent.middleware];
             }
-
-            if (parent.properties is not null)
-            {
-                properties = [with(parent.properties)];
-            }
         }
     }
 
-    public IPackageBuilder<TPackage> Use(Func<PackageDelegate<TPackage>, PackageDelegate<TPackage>> configure)
+    /// <summary>
+    /// Adds middleware to the builder.
+    /// </summary>
+    public OpenXmlPackageBuilder<TPackage> Use(Func<PackageDelegate<TPackage>, PackageDelegate<TPackage>> configure)
     {
         if (isLocked)
         {
-            throw new InvalidOperationException("Middleware cannot be added after pipeline has been built. Call `.New()` to create a copy that can be added to.");
+            throw new InvalidOperationException("Middleware cannot be added after pipeline has been built. Call `.Clone()` to create a copy that can be added to.");
         }
 
         // Any potentially stored pipeline from previous builders are no longer valid as we have added a new middleware
@@ -43,11 +42,81 @@ abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
         return this;
     }
 
-    public abstract IPackageBuilder<TPackage> Clone();
+    /// <summary>
+    /// Adds middleware that decides when the rest of the pipeline runs.
+    /// </summary>
+    public OpenXmlPackageBuilder<TPackage> Use(Action<TPackage, PackageDelegate<TPackage>> middleware)
+        => Use(next => _ => middleware(_, next));
+
+    /// <summary>
+    /// Adds an action that runs before the rest of the pipeline.
+    /// </summary>
+    public OpenXmlPackageBuilder<TPackage> Use(PackageDelegate<TPackage> action)
+        => Use((package, next) =>
+        {
+            action(package);
+            next(package);
+        });
+
+    public OpenXmlPackageBuilder<TPackage> UseSettings(OpenSettings settings)
+        => Use(_ => _.OpenSettings = settings);
+
+    public OpenXmlPackageBuilder<TPackage> UseDefaultBehaviorAndLockBuilder()
+    {
+        Use((package, next) =>
+        {
+            package.UseTransitionalRelationshipNamespaces();
+            package.IgnoreRelationship("http://schemas.microsoft.com/office/2006/relationships/recovered");
+
+            next(package);
+
+            ValidateSettings(package);
+
+            var compatLevel = package.OpenSettings.CompatibilityLevel;
+
+            if (compatLevel >= CompatibilityLevel.Version_3_0)
+            {
+                package.EnableSavePackage();
+                package.EnableUriHandling();
+            }
+
+            if (compatLevel == CompatibilityLevel.Version_2_20)
+            {
+                package.RejectReplacedTargets();
+
+                // Before v3.0, all parts were eagerly loaded
+                package.LoadAllParts();
+            }
+        });
+
+        // Eagerly build
+        _ = Build();
+
+        return this;
+    }
+
+    static void ValidateSettings(OpenXmlPackage package)
+    {
+        var settings = package.OpenSettings.MarkupCompatibilityProcessSettings;
+
+        if (settings.ProcessMode != MarkupCompatibilityProcessMode.NoProcess &&
+            !settings.TargetFileFormatVersions.Any())
+        {
+            throw new ArgumentException(ExceptionMessages.InvalidMCMode);
+        }
+    }
+
+    /// <summary>
+    /// Creates a copy of the builder that has the same middleware, and that more can be added to.
+    /// </summary>
+    public abstract OpenXmlPackageBuilder<TPackage> Clone();
 
     public abstract TPackage Create();
 
-    public IPackageFactory<TPackage> Build() => new Factory(Create, BuildPipeline());
+    /// <summary>
+    /// Builds the pipeline, or takes the one that was already built if no middleware was added since.
+    /// </summary>
+    public PackageFactory<TPackage> Build() => new(Create, BuildPipeline());
 
     [MemberNotNull(nameof(pipeline))]
     PackageDelegate<TPackage> BuildPipeline()
@@ -59,7 +128,7 @@ abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
             return this.pipeline;
         }
 
-        var factory = new PackageFactoryFeature(Clone());
+        var factory = new PackageFactoryFeature<TPackage>(Clone());
         var pipeline = new PackageDelegate<TPackage>(factory.PipelineTerminator);
 
         if (middleware is not null)
@@ -71,45 +140,5 @@ abstract class OpenXmlPackageBuilder<TPackage> : IPackageBuilder<TPackage>
         }
 
         return this.pipeline = pipeline;
-    }
-
-    sealed class Factory(Func<TPackage> package, PackageDelegate<TPackage> pipeline) : IPackageFactory<TPackage>
-    {
-        public PackageDelegate<TPackage>? Template { get; set; }
-
-        public IPackageFactory<TPackage> New() => new Factory(package, pipeline);
-
-        public TPackage Create(IPackageInitializer initializer)
-        {
-            var package1 = package();
-
-            initializer.Initialize(package1);
-
-            package1.Features.Set<TemplateFeature>(new(Template));
-            pipeline(package1);
-            package1.Features.Set<TemplateFeature>(null);
-
-            return package1;
-        }
-    }
-
-    sealed class PackageFactoryFeature(IPackageBuilder<TPackage> builder) : IPackageFactoryFeature<TPackage>
-    {
-        public IPackageBuilder<TPackage> Create() => builder.Clone();
-
-        public void PipelineTerminator(TPackage package)
-        {
-            package.Features.Set<IPackageFactoryFeature<TPackage>>(this);
-
-            if (package.Features.Get<TemplateFeature>() is { } feature)
-            {
-                feature.Initialize(package);
-            }
-        }
-    }
-
-    sealed class TemplateFeature(PackageDelegate<TPackage>? initializer)
-    {
-        public void Initialize(TPackage package) => initializer?.Invoke(package);
     }
 }

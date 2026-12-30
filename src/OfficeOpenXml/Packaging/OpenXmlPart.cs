@@ -37,7 +37,7 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
             throw new InvalidOperationException(errorMessage);
         }
 
-        Features.Set<IPackagePartFeature>(new PackagePartFeature(part));
+        Features.Set<PackagePartFeature>(new(part));
 
         if (IsContentTypeFixed && !IsValidContentType(part))
         {
@@ -79,7 +79,7 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
     void CreatePart(OpenXmlPackage package, Uri uri, string contentType)
     {
         var part = package.CreateMetroPart(uri, contentType);
-        Features.Set<IPackagePartFeature>(new PackagePartFeature(part));
+        Features.Set<PackagePartFeature>(new(part));
     }
 
     [MemberNotNull(nameof(_openXmlPackage))]
@@ -335,7 +335,7 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
         get
         {
             ThrowIfObjectDisposed();
-            return Features.GetRequired<IPackagePartFeature>().Part;
+            return Features.GetRequired<PackagePartFeature>().Part;
         }
     }
 

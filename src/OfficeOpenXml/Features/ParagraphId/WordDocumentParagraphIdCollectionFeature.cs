@@ -5,7 +5,7 @@ sealed class WordDocumentParagraphIdCollectionFeature(
     WordprocessingDocument doc,
     ParagraphIdOptions options,
     IPartEventsFeature partEvents,
-    IElementEventFeature elementEvents) :
+    ElementEventFeature elementEvents) :
     IParagraphIdCollectionFeature,
     IDisposable
 {

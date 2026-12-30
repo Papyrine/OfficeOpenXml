@@ -5,7 +5,6 @@ struct FeatureContainer
 {
     readonly int initialCapacity = 2;
     Dictionary<Type, object>? features;
-    volatile int containerRevision;
 
     public FeatureContainer(int initialCapacity = 2)
     {
@@ -13,10 +12,10 @@ struct FeatureContainer
 
         this.initialCapacity = initialCapacity;
         features = null;
-        containerRevision = 0;
+        Revision = 0;
     }
 
-    public readonly int Revision => containerRevision;
+    public int Revision { get; private set; }
 
     public readonly IEnumerable<Type> Types => features?.Keys ?? Enumerable.Empty<Type>();
 
@@ -40,7 +39,7 @@ struct FeatureContainer
             {
                 if (features is not null && features.Remove(key))
                 {
-                    containerRevision++;
+                    Revision++;
                 }
 
                 return;
@@ -49,7 +48,7 @@ struct FeatureContainer
             features ??= [with(initialCapacity)];
 
             features[key] = value;
-            containerRevision++;
+            Revision++;
         }
     }
 

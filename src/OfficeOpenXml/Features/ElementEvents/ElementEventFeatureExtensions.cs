@@ -6,7 +6,7 @@ static class ElementEventFeatureExtensions
     [SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Registered for disposal")]
     public static void AddElementEventFeature(this OpenXmlPackage package)
     {
-        if (package.Features.Get<IElementEventFeature>() is null)
+        if (package.Features.Get<ElementEventFeature>() is null)
         {
             package.AddPartRootEventsFeature();
 
@@ -15,7 +15,7 @@ static class ElementEventFeatureExtensions
             var feature = new ElementEventFeature(rootEvent);
 
             package.Features.GetRequired<IDisposableFeature>().Register(feature);
-            package.Features.Set<IElementEventFeature>(feature);
+            package.Features.Set(feature);
         }
     }
 }

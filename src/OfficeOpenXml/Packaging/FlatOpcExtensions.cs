@@ -123,44 +123,7 @@ public static class FlatOpcExtensions
     static string ToChunkedBase64String(byte[] byteArray)
         => Convert.ToBase64String(byteArray, Base64FormattingOptions.InsertLineBreaks);
 
-    internal static IPackageFactory<TPackage> WithFlatOpcTemplate<TPackage>(this IPackageFactory<TPackage> builder, string text, bool? isEditable = default)
-        where TPackage : OpenXmlPackage
-        => builder.WithFlatOpcTemplate(XDocument.Parse(text), isEditable);
-
-    internal static IPackageFactory<TPackage> WithFlatOpcTemplate<TPackage>(this IPackageFactory<TPackage> builder, XDocument document, bool? isEditable = default)
-        where TPackage : OpenXmlPackage
-    {
-        builder.Template += package =>
-        {
-            var p = package.Features.GetRequired<IPackageFeature>().Package;
-
-            if (p.GetParts().Any())
-            {
-                throw new InvalidOperationException("FlatOpc must be loaded into an empty package");
-            }
-
-            if (document.Root is not null)
-            {
-                AddPackageParts(document.Root, p);
-            }
-
-#if NETFRAMEWORK
-            if (package.CanSave)
-            {
-                package.Save();
-            }
-#endif
-
-            if (isEditable.HasValue)
-            {
-                package.Reload(isEditable);
-            }
-        };
-
-        return builder;
-    }
-
-    static void AddPackageParts(XElement flatOpcPackage, IPackage package)
+    internal static void AddPackageParts(XElement flatOpcPackage, IPackage package)
     {
         foreach (var flatOpcPart in flatOpcPackage.Elements())
         {

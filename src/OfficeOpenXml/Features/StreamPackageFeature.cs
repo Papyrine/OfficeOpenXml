@@ -4,8 +4,7 @@
 using System.IO.Compression;
 
 class StreamPackageFeature : PackageFeatureBase,
-    IDisposable,
-    IPackageStreamFeature
+    IDisposable
 {
     Package package;
 
@@ -241,11 +240,11 @@ class StreamPackageFeature : PackageFeatureBase,
         GC.SuppressFinalize(this);
     }
 
-    protected override void Register(IFeatureCollection features)
+    public override void Register(IFeatureCollection features)
     {
         base.Register(features);
 
-        features.Set<IPackageStreamFeature>(this);
+        features.Set(this);
         features.GetRequired<IDisposableFeature>().Register(this);
     }
 }

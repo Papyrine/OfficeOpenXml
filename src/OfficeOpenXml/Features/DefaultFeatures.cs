@@ -4,7 +4,7 @@
 class DefaultFeatures : IFeatureCollection
 {
     IOpenXmlNamespaceResolver? openXmlNamespaceResolver;
-    IElementMetadataFactoryFeature? elementMetadata;
+    ElementMetadataFactoryFeature? elementMetadata;
 
     public object? this[Type key]
     {
@@ -20,7 +20,7 @@ class DefaultFeatures : IFeatureCollection
                 return openXmlNamespaceResolver;
             }
 
-            if (key == typeof(IElementMetadataFactoryFeature))
+            if (key == typeof(ElementMetadataFactoryFeature))
             {
                 if (elementMetadata is null)
                 {
@@ -44,7 +44,7 @@ class DefaultFeatures : IFeatureCollection
     public IEnumerator<KeyValuePair<Type, object>> GetEnumerator()
     {
         yield return GetPair<IOpenXmlNamespaceResolver>();
-        yield return GetPair<IElementMetadataFactoryFeature>();
+        yield return GetPair<ElementMetadataFactoryFeature>();
     }
 
     KeyValuePair<Type, object> GetPair<T>() => new(typeof(T), this[typeof(T)]!);

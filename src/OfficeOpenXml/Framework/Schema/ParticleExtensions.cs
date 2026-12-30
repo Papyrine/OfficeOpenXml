@@ -24,7 +24,7 @@ static class ParticleExtensions
         }
 
         var child = first;
-        IElementMetadata? other = null;
+        ElementMetadata? other = null;
 
         do
         {

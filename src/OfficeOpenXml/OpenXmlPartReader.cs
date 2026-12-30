@@ -93,7 +93,7 @@ public class OpenXmlPartReader : OpenXmlReader
     {
         resolver = features.GetRequired<IOpenXmlNamespaceResolver>();
         rootElements = features.GetRequired<IRootElementFeature>();
-        context = new(resolver, FeatureCollection.Default.GetRequired<IElementMetadataFactoryFeature>());
+        context = new(resolver, FeatureCollection.Default.GetRequired<ElementMetadataFactoryFeature>());
         xmlReader = CreateReader(partStream, options.CloseStream, options.MaxCharactersInPart, ignoreWhitespace: options.IgnoreWhitespace, out standalone, out encoding);
     }
 

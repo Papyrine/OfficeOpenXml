@@ -187,7 +187,7 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
         ParticleCollection collection = collection;
 
         // Children beside each other often have the same type, such as the runs of a paragraph, and then the same path
-        IElementMetadata? lastMetadata;
+        ElementMetadata? lastMetadata;
         ParticlePath? lastPath;
 
         public OpenXmlElement? Current { get; private set; }

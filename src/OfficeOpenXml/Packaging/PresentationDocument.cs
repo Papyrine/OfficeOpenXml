@@ -13,28 +13,16 @@ public partial class PresentationDocument
     {
     }
 
-    static readonly IPackageBuilder<PresentationDocument> defaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
+    static readonly OpenXmlPackageBuilder<PresentationDocument> defaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
 
     /// <summary>
-    /// Creates a default builder for <see cref="PresentationDocument"/>
+    /// Creates a copy of the default builder, which more middleware can be added to.
     /// </summary>
-    /// <returns>The default builder.</returns>
-    internal static IPackageBuilder<PresentationDocument> CreateBuilder() => new Builder();
-
-    /// <summary>
-    /// Creates a builder that has minimal initialization for <see cref="PresentationDocument"/>.
-    /// </summary>
-    /// <returns>A minimal builder.</returns>
-    internal static IPackageBuilder<PresentationDocument> CreateDefaultBuilder() => defaultBuilder.Clone();
-
-    /// <summary>
-    /// Gets the default factory for <see cref="PresentationDocument"/>.
-    /// </summary>
-    internal static IPackageFactory<PresentationDocument> DefaultFactory { get; } = defaultBuilder.Build();
+    internal static OpenXmlPackageBuilder<PresentationDocument> CreateDefaultBuilder() => defaultBuilder.Clone();
 
     sealed class Builder(Builder? builder = null) : OpenXmlPackageBuilder<PresentationDocument>(builder)
     {
-        public override IPackageBuilder<PresentationDocument> Clone() => new Builder(this);
+        public override OpenXmlPackageBuilder<PresentationDocument> Clone() => new Builder(this);
 
         public override PresentationDocument Create() => new();
     }

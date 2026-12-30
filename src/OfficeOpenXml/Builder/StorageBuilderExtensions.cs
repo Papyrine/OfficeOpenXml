@@ -37,7 +37,7 @@ static class StorageBuilderExtensions
             features.GetRequired<IDisposableFeature>().Register(disposable);
         }
 
-        if (packageFeature is IPackageStreamFeature streamFeature)
+        if (packageFeature is StreamPackageFeature streamFeature)
         {
             features.Set(streamFeature);
         }

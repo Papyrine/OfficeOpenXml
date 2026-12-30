@@ -62,12 +62,12 @@ public class NestedLoadingTests
         using var stream = CreateNested();
         using var document = WordprocessingDocument.Open(stream, false);
         var body = document.MainDocumentPart!.Document!.Body!;
-        var factory = body.Features.GetRequired<IElementMetadataFactoryFeature>();
+        var factory = body.Features.GetRequired<ElementMetadataFactoryFeature>();
         var elements = body.Descendants().ToList();
 
         var different = elements
             .Where(_ => !ReferenceEquals(_.Metadata, factory.GetMetadata(_)) ||
-                        !ReferenceEquals(_.Metadata, _.Features.Get<IElementMetadata>()))
+                        !ReferenceEquals(_.Metadata, _.Features.Get<ElementMetadata>()))
             .Select(_ => _.LocalName)
             .ToList();
 

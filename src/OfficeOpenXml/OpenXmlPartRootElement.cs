@@ -53,7 +53,7 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
     /// <summary>
     /// Gets the OpenXmlElementContext.
     /// </summary>
-    internal override OpenXmlElementContext RootElementContext => ExistingContext ??= new(Features.GetNamespaceResolver(), Features.GetRequired<IElementMetadataFactoryFeature>());
+    internal override OpenXmlElementContext RootElementContext => ExistingContext ??= new(Features.GetNamespaceResolver(), Features.GetRequired<ElementMetadataFactoryFeature>());
 
     /// <summary>
     /// Gets the context if something needed it already. Events are handled through it, so without one there is nothing

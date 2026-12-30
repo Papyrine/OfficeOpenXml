@@ -9,16 +9,17 @@ namespace OfficeOpenXml.Packaging;
 /// Extensions to access the <see cref="XElement"/> representation of an <see cref="OpenXmlPart"/>'s
 /// root element, either directly or via the containing <see cref="XDocument"/>.
 /// </summary>
+[SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope", Justification = "Disposable is registered with part")]
 public static class OpenXmlPartRootXElementExtensions
 {
     /// <summary>
-    /// Will create or get a cached instance of <see cref="IOpenXmlPartRootXElementFeature"/>.
+    /// Will create or get a cached instance of <see cref="OpenXmlPartRootXElementFeature"/>.
     /// </summary>
     /// <param name="part">The part to provide an <see cref="XElement"/> instance.</param>
-    /// <returns>A <see cref="IOpenXmlPartRootXElementFeature"/>.</returns>
-    internal static IOpenXmlPartRootXElementFeature GetOpenXmlPartRootXElementFeature(this OpenXmlPart part)
+    /// <returns>A <see cref="OpenXmlPartRootXElementFeature"/>.</returns>
+    internal static OpenXmlPartRootXElementFeature GetOpenXmlPartRootXElementFeature(this OpenXmlPart part)
     {
-        var feature = part.Features.Get<IOpenXmlPartRootXElementFeature>();
+        var feature = part.Features.Get<OpenXmlPartRootXElementFeature>();
 
         if (feature is not null)
         {
@@ -29,7 +30,7 @@ public static class OpenXmlPartRootXElementExtensions
 
         var newFeature = new OpenXmlPartRootXElementFeature(part);
 
-        part.Features.Set<IOpenXmlPartRootXElementFeature>(newFeature);
+        part.Features.Set(newFeature);
         part.Features.GetRequired<IDisposableFeature>().Register(newFeature);
 
         return newFeature;

@@ -51,7 +51,7 @@ public static class CloneableExtensions
     /// <returns>The cloned OpenXml package.</returns>
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Stream stream, bool isEditable, OpenSettings openSettings)
         where TPackage : OpenXmlPackage =>
-        openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
+        openXmlPackage.Features.GetRequired<PackageFactoryFeature<TPackage>>()
             .Create()
             .UseSettings(openSettings)
             .Build()
@@ -116,7 +116,7 @@ public static class CloneableExtensions
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, string path, bool isEditable, OpenSettings? openSettings)
         where TPackage : OpenXmlPackage
     {
-        var clone = openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
+        var clone = openXmlPackage.Features.GetRequired<PackageFactoryFeature<TPackage>>()
             .Create()
             .UseSettings(openSettings ?? new())
             .Build()
@@ -157,7 +157,7 @@ public static class CloneableExtensions
     /// <returns>The cloned OpenXml package.</returns>
     public static TPackage Clone<TPackage>(this TPackage openXmlPackage, Package package, OpenSettings? openSettings)
         where TPackage : OpenXmlPackage =>
-        openXmlPackage.Features.GetRequired<IPackageFactoryFeature<TPackage>>()
+        openXmlPackage.Features.GetRequired<PackageFactoryFeature<TPackage>>()
               .Create()
               .UseSettings(openSettings ?? new())
               .Build()

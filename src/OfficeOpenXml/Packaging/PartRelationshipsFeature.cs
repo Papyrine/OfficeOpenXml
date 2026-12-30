@@ -270,7 +270,7 @@ sealed class PartRelationshipsFeature(OpenXmlPartContainer owner) :
     {
         if (owner is OpenXmlPart part)
         {
-            return part.Features.GetRequired<IPackagePartFeature>().Part.Relationships.Create(externalUri, mode, relationshipType, id);
+            return part.Features.GetRequired<PackagePartFeature>().Part.Relationships.Create(externalUri, mode, relationshipType, id);
         }
 
         if (owner is OpenXmlPackage package)
@@ -290,7 +290,7 @@ sealed class PartRelationshipsFeature(OpenXmlPartContainer owner) :
 
             if (owner is OpenXmlPart part)
             {
-                part.Features.GetRequired<IPackagePartFeature>().Part.Relationships.Remove(id);
+                part.Features.GetRequired<PackagePartFeature>().Part.Relationships.Remove(id);
                 return true;
             }
 

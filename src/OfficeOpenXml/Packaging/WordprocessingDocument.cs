@@ -15,30 +15,18 @@ public partial class WordprocessingDocument
     {
     }
 
-    static readonly IPackageBuilder<WordprocessingDocument> defaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
+    static readonly OpenXmlPackageBuilder<WordprocessingDocument> defaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
 
     /// <summary>
-    /// Creates a default builder for <see cref="WordprocessingDocument"/>
+    /// Creates a copy of the default builder, which more middleware can be added to.
     /// </summary>
-    /// <returns>The default builder.</returns>
-    internal static IPackageBuilder<WordprocessingDocument> CreateBuilder() => new Builder();
-
-    /// <summary>
-    /// Creates a builder that has minimal initialization for <see cref="WordprocessingDocument"/>.
-    /// </summary>
-    /// <returns>A minimal builder.</returns>
-    internal static IPackageBuilder<WordprocessingDocument> CreateDefaultBuilder() => defaultBuilder.Clone();
-
-    /// <summary>
-    /// Gets the default factory for <see cref="WordprocessingDocument"/>.
-    /// </summary>
-    internal static IPackageFactory<WordprocessingDocument> DefaultFactory { get; } = defaultBuilder.Build();
+    internal static OpenXmlPackageBuilder<WordprocessingDocument> CreateDefaultBuilder() => defaultBuilder.Clone();
 
     sealed class Builder(Builder? builder = null) : OpenXmlPackageBuilder<WordprocessingDocument>(builder)
     {
         public override WordprocessingDocument Create() => new();
 
-        public override IPackageBuilder<WordprocessingDocument> Clone() => new Builder(this);
+        public override OpenXmlPackageBuilder<WordprocessingDocument> Clone() => new Builder(this);
     }
 
     /// <summary>

@@ -1,10 +1,15 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using System.IO.Packaging;
+using OfficeOpenXml.Features;
+
 namespace OfficeOpenXml.Benchmarks;
 
 public class BuilderBenchmarks
 {
+    static readonly NoStorage noStorage = new();
+
     TestBuilder builder = null!;
 
     [GlobalSetup]
@@ -62,21 +67,22 @@ public class BuilderBenchmarks
     {
         public override MyPackage Create() => new();
 
-        public override IPackageBuilder<MyPackage> Clone() => new TestBuilder(this);
+        public override OpenXmlPackageBuilder<MyPackage> Clone() => new TestBuilder(this);
 
-        public OpenXmlPackage OpenEmpty()
-        {
-            var package = Create();
-            Build().Create(package);
-            return package;
-        }
+        public OpenXmlPackage OpenEmpty() => Build().Create(noStorage);
     }
 
-    sealed class MyPackage : OpenXmlPackage, IPackageInitializer
+    sealed class MyPackage : OpenXmlPackage
     {
         public int Count { get; set; }
+    }
 
-        public void Initialize(OpenXmlPackage package)
+    // Leaves the package without storage, so that only the builder is measured
+    sealed class NoStorage : PackageFeatureBase
+    {
+        protected override Package Package => throw new NotSupportedException();
+
+        public override void Register(IFeatureCollection features)
         {
         }
     }

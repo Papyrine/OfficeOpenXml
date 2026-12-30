@@ -3,7 +3,10 @@
 
 using System.Xml.Linq;
 
-sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, IDisposable
+/// <summary>
+/// Feature to allow access to <see cref="XElement"/> representation of a <see cref="OpenXmlPart"/>.
+/// </summary>
+sealed class OpenXmlPartRootXElementFeature : IDisposable
 {
     readonly OpenXmlPart part;
     readonly IPartRootEventsFeature events;
@@ -18,7 +21,9 @@ sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, I
         events.Change += OnPartRootChange;
     }
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Gets or sets the associated <see cref="XDocument" />. Setting will save the underlying <see cref="OpenXmlPart"/>.
+    /// </summary>
     public XDocument Document
     {
         get
@@ -62,7 +67,9 @@ sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, I
         }
     }
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Gets or sets the associated <see cref="XElement"/>. Setting will save the underlying <see cref="OpenXmlPart"/>.
+    /// </summary>
     [DisallowNull]
     public XElement? Root
     {
@@ -89,7 +96,9 @@ sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, I
         }
     }
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Gets a value indicating whether the <see cref="Root"/> is loaded from the part or it has been set.
+    /// </summary>
     [MemberNotNullWhen(true, nameof(partXDocument))]
     [MemberNotNullWhen(true, nameof(Root))]
     public bool IsRootXElementLoaded => partXDocument?.Root is not null;
@@ -117,7 +126,13 @@ sealed class OpenXmlPartRootXElementFeature : IOpenXmlPartRootXElementFeature, I
         return partXDocument.Root;
     }
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Saves the currently loaded, non-null <see cref="Root"/>, if any, to the <see cref="OpenXmlPart"/>.
+    /// </summary>
+    /// <returns>
+    /// <see langword="true"/>, if the currently loaded, non-null <see cref="Root"/> was saved;
+    /// <see langword="false"/>, otherwise.
+    /// </returns>
     public bool Save()
     {
         if (!IsRootXElementLoaded)

@@ -5,14 +5,14 @@
 /// The metadata of an element together with the values of its attributes. An element keeps the two in separate fields,
 /// and only the values: which attributes they belong to is in the metadata.
 /// </summary>
-readonly struct ElementMetadataState(IElementMetadata metadata, object?[] attributeData)
+readonly struct ElementMetadataState(ElementMetadata metadata, object?[] attributeData)
 {
-    public ElementMetadataState(IElementMetadata metadata)
+    public ElementMetadataState(ElementMetadata metadata)
         : this(metadata, AttributeCollection.CreateData(metadata.Attributes))
     {
     }
 
     public AttributeCollection Attributes => new(Metadata.Attributes, attributeData);
 
-    public IElementMetadata Metadata { get; } = metadata;
+    public ElementMetadata Metadata { get; } = metadata;
 }

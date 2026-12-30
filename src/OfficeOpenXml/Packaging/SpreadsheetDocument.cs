@@ -13,28 +13,16 @@ public partial class SpreadsheetDocument
     {
     }
 
-    static readonly IPackageBuilder<SpreadsheetDocument> defaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
+    static readonly OpenXmlPackageBuilder<SpreadsheetDocument> defaultBuilder = new Builder().UseDefaultBehaviorAndLockBuilder();
 
     /// <summary>
-    /// Creates a default builder for <see cref="SpreadsheetDocument"/>
+    /// Creates a copy of the default builder, which more middleware can be added to.
     /// </summary>
-    /// <returns>The default builder.</returns>
-    internal static IPackageBuilder<SpreadsheetDocument> CreateBuilder() => new Builder();
-
-    /// <summary>
-    /// Creates a builder that has minimal initialization for <see cref="SpreadsheetDocument"/>.
-    /// </summary>
-    /// <returns>A minimal builder.</returns>
-    internal static IPackageBuilder<SpreadsheetDocument> CreateDefaultBuilder() => defaultBuilder.Clone();
-
-    /// <summary>
-    /// Gets the default factory for <see cref="SpreadsheetDocument"/>.
-    /// </summary>
-    internal static IPackageFactory<SpreadsheetDocument> DefaultFactory { get; } = defaultBuilder.Build();
+    internal static OpenXmlPackageBuilder<SpreadsheetDocument> CreateDefaultBuilder() => defaultBuilder.Clone();
 
     sealed class Builder(Builder? builder = null) : OpenXmlPackageBuilder<SpreadsheetDocument>(builder)
     {
-        public override IPackageBuilder<SpreadsheetDocument> Clone() => new Builder(this);
+        public override OpenXmlPackageBuilder<SpreadsheetDocument> Clone() => new Builder(this);
 
         public override SpreadsheetDocument Create() => new();
     }

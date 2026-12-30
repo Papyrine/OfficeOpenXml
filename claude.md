@@ -128,7 +128,7 @@ Each generated element overrides `ConfigureMetadata`, which declares its schema 
 
 Behavior and state hang off `IFeatureCollection`, modelled on ASP.NET Core's request features ([docs/Features.md](docs/Features.md)). Lookups fall through from element to part to package to the shared defaults. Reach for an existing feature before adding a field to `OpenXmlPackage` or `OpenXmlPart`.
 
-Opening a document runs a middleware-style pipeline of `Use(...)` steps that set these features up. The default pipeline is `UseDefaultBehaviorAndLockBuilder` in `Builder/OpenXmlPackageBuilderExtensions.cs`.
+Opening a document runs a middleware-style pipeline of `Use(...)` steps that set these features up. The default pipeline is `UseDefaultBehaviorAndLockBuilder` in `Builder/OpenXmlPackageBuilder.cs`.
 
 ### Saving
 

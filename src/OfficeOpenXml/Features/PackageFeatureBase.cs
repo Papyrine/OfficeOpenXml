@@ -8,8 +8,7 @@ using System.IO.IsolatedStorage;
 abstract class PackageFeatureBase : IPackage,
     IPackageFeature,
     IRelationshipFilterFeature,
-    IPackageProperties,
-    IPackageInitializer
+    IPackageProperties
 {
     RelationshipCollection? relationships;
     Action<PackageRelationshipBuilder>? relationshipFilter;
@@ -208,13 +207,11 @@ abstract class PackageFeatureBase : IPackage,
     // On .NET this doesn't write to the file or stream, because the archive is only written when it is closed
     void IRelationshipFilterFeature.WriteChangedRelationships() => Package.Flush();
 
-    protected virtual void Register(IFeatureCollection features)
+    public virtual void Register(IFeatureCollection features)
     {
         features.Set<IPackageFeature>(this);
         features.Set<IRelationshipFilterFeature>(this);
     }
-
-    void IPackageInitializer.Initialize(OpenXmlPackage package) => Register(package.Features);
 
     IPackageProperties IPackage.PackageProperties => this;
 

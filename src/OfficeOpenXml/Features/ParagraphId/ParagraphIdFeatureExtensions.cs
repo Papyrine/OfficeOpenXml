@@ -31,7 +31,7 @@ public static class ParagraphIdFeatureExtensions
                 doc,
                 options,
                 doc.Features.GetRequired<IPartEventsFeature>(),
-                doc.Features.GetRequired<IElementEventFeature>());
+                doc.Features.GetRequired<ElementEventFeature>());
 
             doc.Features.GetRequired<IDisposableFeature>().Register(feature);
             doc.Features.Set<IParagraphIdCollectionFeature>(feature);

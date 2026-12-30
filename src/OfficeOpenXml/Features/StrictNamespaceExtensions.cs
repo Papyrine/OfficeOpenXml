@@ -10,7 +10,7 @@ static class StrictNamespaceExtensions
         var foundFeature = new StrictNamespaceFeature(package);
         var alteredRelationships = new Dictionary<Uri, List<PackageRelationshipBuilder>>();
 
-        package.Features.Set<IStrictNamespaceFeature>(foundFeature);
+        package.Features.Set(foundFeature);
 
         var relationshipFeature = package.Features.GetRequired<IRelationshipFilterFeature>();
         relationshipFeature.AddFilter(r =>
@@ -28,7 +28,7 @@ static class StrictNamespaceExtensions
                 existing.Add(r);
 
                 r.RelationshipType = transitionalNamespace.Uri;
-                foundFeature.Found = true;
+                foundFeature.MarkFound();
             }
         });
 
@@ -79,33 +79,6 @@ static class StrictNamespaceExtensions
 
             relationships.Remove(toReplace.Id);
             relationships.Create(toReplace.TargetUri, toReplace.TargetMode, toReplace.RelationshipType, toReplace.Id);
-        }
-    }
-
-    sealed class StrictNamespaceFeature(OpenXmlPackage package) : IStrictNamespaceFeature
-    {
-        OpenXmlPackage? package = package;
-
-        bool IStrictNamespaceFeature.Found
-        {
-            get
-            {
-                EnsureAllPartsLoaded();
-
-                return Found;
-            }
-        }
-
-        public bool Found { get; set; }
-
-        // Loading the parts loads their relationships. Only the first call does anything.
-        public void EnsureAllPartsLoaded()
-        {
-            if (this.package is { } package)
-            {
-                this.package = null;
-                package.LoadAllParts();
-            }
         }
     }
 }

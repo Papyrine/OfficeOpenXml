@@ -141,7 +141,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     // The metadata and the attribute values are two fields and not one ElementMetadataState, because a struct with both
     // can't be assigned in one step: another thread could read it half written. They are also created at different
     // times: an element needs its metadata to create its children, whether or not it has attributes.
-    IElementMetadata? metadata;
+    ElementMetadata? metadata;
     object?[]? attributeData;
 
     /// <summary>
@@ -165,12 +165,12 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     AttributeCollection StoredAttributes
         => attributeData is null ? default : new(Metadata.Attributes, attributeData);
 
-    internal IElementMetadata Metadata => metadata ??= CreateMetadata();
+    internal ElementMetadata Metadata => metadata ??= CreateMetadata();
 
     // Doesn't use Features, because that creates a feature collection for the element. The feature collection gets the
     // metadata from here, so the two can't differ.
-    IElementMetadata CreateMetadata()
-        => ElementFeatureCollection.GetInherited<IElementMetadataFactoryFeature>(this).GetMetadata(this);
+    ElementMetadata CreateMetadata()
+        => ElementFeatureCollection.GetInherited<ElementMetadataFactoryFeature>(this).GetMetadata(this);
 
     /// <summary>
     /// Gets an array of fixed attributes which will be parsed out if they are not yet parsed. If parsing is not required, please
@@ -1853,7 +1853,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
     /// Sets the metadata of this element, so that it doesn't have to walk up to the root to find it. The element must
     /// already have its parent, because finding it that way has to give the same metadata.
     /// </summary>
-    internal void SeedMetadata(IElementMetadataFactoryFeature factory)
+    internal void SeedMetadata(ElementMetadataFactoryFeature factory)
         => metadata ??= factory.GetMetadata(this);
 
     // Called for every element that is read, which has the resolver of its reader. Without one, the element has to
@@ -2803,7 +2803,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
                     return annotationsFeature ??= new();
                 }
 
-                if (key == typeof(IElementMetadata))
+                if (key == typeof(ElementMetadata))
                 {
                     return owner.Metadata;
                 }
@@ -2834,7 +2834,7 @@ public abstract class OpenXmlElement : IEnumerable<OpenXmlElement>,
 
         public TFeature? Get<TFeature>() => (TFeature?) this[typeof(TFeature)];
 
-        public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => FeatureCollection.CreateEnumerator(this, [typeof(AnnotationsFeature), typeof(IElementMetadata)], default, GetPartFeatures(), Default);
+        public IEnumerator<KeyValuePair<Type, object>> GetEnumerator() => FeatureCollection.CreateEnumerator(this, [typeof(AnnotationsFeature), typeof(ElementMetadata)], default, GetPartFeatures(), Default);
 
         IEnumerator IEnumerable.GetEnumerator() => throw new NotImplementedException();
     }

@@ -33,7 +33,7 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     /// <summary>
     /// Gets a value indicating whether this package contains Transitional relationships converted from Strict.
     /// </summary>
-    public bool StrictRelationshipFound => Features.Get<IStrictNamespaceFeature>()?.Found ?? false;
+    public bool StrictRelationshipFound => Features.Get<StrictNamespaceFeature>()?.Found ?? false;
 
     internal IPackage Package => Features.GetRequired<IPackageFeature>().Package;
 

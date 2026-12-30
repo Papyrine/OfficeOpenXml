@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-class ElementMetadataFactoryFeature : IElementMetadataFactoryFeature
+class ElementMetadataFactoryFeature
 {
     readonly ConcurrentDictionary<Type, ElementMetadata> lookup = new(
     [
@@ -9,7 +9,7 @@ class ElementMetadataFactoryFeature : IElementMetadataFactoryFeature
         new(typeof(OpenXmlMiscNode), new()),
     ]);
 
-    public IElementMetadata GetMetadata(OpenXmlElement element)
+    public ElementMetadata GetMetadata(OpenXmlElement element)
     {
         var type = element.GetType();
 

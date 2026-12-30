@@ -10,11 +10,11 @@ static class WriteableStreamExtensions
     /// can replace with a copy that can.
     /// </summary>
     public static bool CanEnableWriteableStream(this IFeatureCollection features) =>
-        features.Get<IPackageStreamFeature>() is {Stream.CanWrite: false} &&
+        features.Get<StreamPackageFeature>() is {Stream.CanWrite: false} &&
         features.CanUseCopyOfStream();
 
     static bool CanUseCopyOfStream(this IFeatureCollection features) =>
-        features.Get<IPackageStreamFeature>() is {Stream.CanSeek: true} &&
+        features.Get<StreamPackageFeature>() is {Stream.CanSeek: true} &&
         features.Get<IPackageFeature>() is { } packageFeature &&
         packageFeature.Capabilities.HasFlag(PackageCapabilities.Reload);
 
@@ -25,7 +25,7 @@ static class WriteableStreamExtensions
     public static bool UseCopyOfStream(this IFeatureCollection features)
     {
         if (features.CanUseCopyOfStream() &&
-            features.Get<IPackageStreamFeature>() is { } feature)
+            features.Get<StreamPackageFeature>() is { } feature)
         {
             var tempStream = new FileStream(Path.GetTempFileName(), FileMode.Create, FileAccess.ReadWrite, FileShare.None, defaultBufferSize, FileOptions.DeleteOnClose);
 
@@ -34,7 +34,7 @@ static class WriteableStreamExtensions
 
             tempStream.Position = 0;
 
-            // IPackageStreamFeature will take ownership of the stream it is supplied. Since it has DeleteOnClose, it will be deleted
+            // StreamPackageFeature will take ownership of the stream it is supplied. Since it has DeleteOnClose, it will be deleted
             // when the package is closed.
             feature.Stream = tempStream;
 

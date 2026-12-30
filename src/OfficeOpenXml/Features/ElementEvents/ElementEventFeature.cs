@@ -1,7 +1,7 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-sealed class ElementEventFeature : IDisposable, IElementEventFeature
+sealed class ElementEventFeature : IDisposable, IFeatureEvent<PartElementEventArgs>
 {
     readonly Dictionary<OpenXmlPart, ElementContextHolder> rootElements = [];
     readonly IPartRootEventsFeature rootEvents;

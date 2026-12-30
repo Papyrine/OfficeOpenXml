@@ -270,7 +270,7 @@ public class ReadAfterSaveTests
     // A file can't be opened again while the document is open
     static byte[] Bytes(OpenXmlPackage document)
     {
-        var stream = document.Features.GetRequired<IPackageStreamFeature>().Stream;
+        var stream = document.Features.GetRequired<StreamPackageFeature>().Stream;
         var position = stream.Position;
         stream.Position = 0;
 
