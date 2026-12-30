@@ -20,6 +20,11 @@ public struct OpenXmlPartReaderOptions
     public long MaxCharactersInPart { get; set; }
 
     /// <summary>
+    /// Gets or sets how deep the elements of a part can be nested, where the root element is 1. Zero (0) means the limit of the package, or none for a stream.
+    /// </summary>
+    public int MaxDepthInPart { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether whitespace will be ignored.
     /// </summary>
     public bool IgnoreWhitespace { get; set; }
@@ -33,6 +38,7 @@ public struct OpenXmlPartReaderOptions
     {
         ReadMiscellaneousNodes = ReadMiscellaneousNodes,
         MaxCharactersInPart = MaxCharactersInPart != 0 ? MaxCharactersInPart : part.MaxCharactersInPart,
+        MaxDepthInPart = MaxDepthInPart != 0 ? MaxDepthInPart : part.MaxDepthInPart,
         IgnoreWhitespace = IgnoreWhitespace,
         CloseStream = true,
     };

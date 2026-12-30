@@ -10,14 +10,21 @@ class XmlConvertingReader : XmlReader,
     /// <summary>
     /// Creates an instance of <see cref="XmlConvertingReader"/>
     /// </summary>
-    public XmlConvertingReader(XmlReader baseReader, IOpenXmlNamespaceResolver resolver, bool strictRelationshipFound)
+    /// <param name="baseReader">The reader to read from.</param>
+    /// <param name="resolver">What knows the namespaces.</param>
+    /// <param name="strictRelationshipFound">Whether strict translation is enabled.</param>
+    /// <param name="maxDepth">How deep elements can be nested, where the root element is 1. There is no limit when it is 0.</param>
+    public XmlConvertingReader(XmlReader baseReader, IOpenXmlNamespaceResolver resolver, bool strictRelationshipFound, int maxDepth = 0)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(maxDepth);
+        this.maxDepth = maxDepth;
         this.resolver = resolver;
         BaseReader = baseReader;
         StrictRelationshipFound = strictRelationshipFound;
     }
 
     readonly IOpenXmlNamespaceResolver resolver;
+    readonly int maxDepth;
 
     /// <summary>
     /// Gets the namespace resolver that the reader was created with. The elements it reads use it, and don't have to
@@ -67,7 +74,23 @@ class XmlConvertingReader : XmlReader,
     }
 
     /// <inheritdoc/>
-    public override bool Read() => BaseReader.Read();
+    public override bool Read()
+    {
+        if (!BaseReader.Read())
+        {
+            return false;
+        }
+
+        // Here, because everything that moves to another element does it with this method, also what skips elements
+        if (maxDepth != 0 &&
+            BaseReader.Depth >= maxDepth &&
+            BaseReader.NodeType == XmlNodeType.Element)
+        {
+            throw new InvalidDataException(SR.Format(ExceptionMessages.Fmt_ElementsNestedTooDeep, maxDepth));
+        }
+
+        return true;
+    }
 
     /// <inheritdoc/>
     public override string GetAttribute(int index) => BaseReader.GetAttribute(index);

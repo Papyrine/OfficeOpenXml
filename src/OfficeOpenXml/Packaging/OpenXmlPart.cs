@@ -366,6 +366,18 @@ public abstract class OpenXmlPart : OpenXmlPartContainer
         }
     }
 
+    /// <summary>
+    /// Gets a value that indicates how deep the elements of the part can be nested, where the root element is 1. A zero (0) value specifies that there is no limit.
+    /// </summary>
+    internal int MaxDepthInPart
+    {
+        get
+        {
+            ThrowIfObjectDisposed();
+            return OpenXmlPackage.MaxDepthInPart;
+        }
+    }
+
     #endregion
 
     #region internal virtual methods / properties

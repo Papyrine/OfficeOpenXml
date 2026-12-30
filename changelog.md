@@ -12,6 +12,7 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 - A `System.IO.Packaging.Package` that is passed to `Create` or `Open` is still written by its owner, so its file has the current time, and its properties can be in a part with a random name.
 - `CoreFilePropertiesPart` now returns the part that `Save` adds for the first properties, such as the title. It returned null until the document was opened again, so `AddCoreFilePropertiesPart` added a second one, and then the properties of the file couldn't be read. It now throws an `OpenXmlPackageException`, as it does for a document that was opened with the part.
 - `Clone` now copies properties that were set since the document was created. The clone only had them when the document was opened with a part for them.
+- New: `OpenSettings.MaxDepthInPart` limits how deep the elements of a part can be nested. Elements are loaded by recursion, so a file of a few KB with thousands of tables in each other uses up the stack, which ends the process. With a limit, reading such a part throws an `InvalidDataException`. There is no limit unless it is set. `OpenXmlPartReaderOptions` has it too.
 
 ## 0.6.0
 

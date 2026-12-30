@@ -26,6 +26,7 @@ public class OpenSettings
         MarkupCompatibilityProcessSettings.ProcessMode = other.MarkupCompatibilityProcessSettings.ProcessMode;
         MarkupCompatibilityProcessSettings.TargetFileFormatVersions = other.MarkupCompatibilityProcessSettings.TargetFileFormatVersions;
         MaxCharactersInPart = other.MaxCharactersInPart;
+        MaxDepthInPart = other.MaxDepthInPart;
         CompatibilityLevel = other.CompatibilityLevel;
     }
 
@@ -60,4 +61,13 @@ public class OpenSettings
     /// This property allows you to mitigate denial of service attacks where the attacker submits a package with an extremely large Open XML part. By limiting the size of the part, you can detect the attack and recover reliably.
     /// </remarks>
     public long MaxCharactersInPart { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value that indicates how deep the elements of an Open XML part can be nested, where the root element is 1. A zero (0) value, the default, indicates that there is no limit.
+    /// </summary>
+    /// <remarks>
+    /// Loading an element loads the ones in it by recursion, so a small file with thousands of tables in each other uses up the stack. That ends the process, and can't be caught.
+    /// With a limit, reading such a part throws an <see cref="InvalidDataException"/>. It throws when the part is read, not when the package is opened.
+    /// </remarks>
+    public int MaxDepthInPart { get; set; }
 }

@@ -341,6 +341,15 @@ internal class ExceptionMessages {
     }
     
     /// <summary>
+    ///   Looks up a localized string similar to The part has elements that are nested more than {0} deep..
+    /// </summary>
+    internal static string Fmt_ElementsNestedTooDeep {
+        get {
+            return ResourceManager.GetString("Fmt_ElementsNestedTooDeep", resourceCulture);
+        }
+    }
+    
+    /// <summary>
     ///   Looks up a localized string similar to The root XML element &quot;{0}&quot; in the part is incorrect. The expected root XML element is: &quot;{1}&quot;..
     /// </summary>
     internal static string Fmt_PartRootIsInvalid {

@@ -234,6 +234,7 @@ public class SaveAndCloneTests
         {
             AutoSave = false,
             MaxCharactersInPart = 10_000_000,
+            MaxDepthInPart = 256,
             MarkupCompatibilityProcessSettings = new(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly, FileFormatVersions.Office2013)
         };
 
@@ -249,6 +250,7 @@ public class SaveAndCloneTests
 
             await Assert.That(clone.AutoSave).IsFalse();
             await Assert.That(clone.MaxCharactersInPart).IsEqualTo(10_000_000);
+            await Assert.That(clone.MaxDepthInPart).IsEqualTo(256);
             await Assert.That(clone.MarkupCompatibilityProcessSettings.ProcessMode).IsEqualTo(MarkupCompatibilityProcessMode.ProcessLoadedPartsOnly);
             await Assert.That(clone.MarkupCompatibilityProcessSettings.TargetFileFormatVersions).IsEqualTo(FileFormatVersions.Office2013);
 
@@ -260,6 +262,7 @@ public class SaveAndCloneTests
 
         await Assert.That(source.AutoSave).IsTrue();
         await Assert.That(source.MaxCharactersInPart).IsEqualTo(0);
+        await Assert.That(source.MaxDepthInPart).IsEqualTo(0);
 
         using var saved = target == CloneTarget.Path
             ? WordprocessingDocument.Open(file.Path, false)

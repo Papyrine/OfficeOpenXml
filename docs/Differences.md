@@ -283,6 +283,8 @@ These classes are for elements that upstream doesn't know, and that Office write
 
 `WorkbookPart` has `PivotTableParts`.
 
+`OpenSettings`, `OpenXmlPackage` and `OpenXmlPartReaderOptions` have `MaxDepthInPart`, next to `MaxCharactersInPart`. It limits how deep the elements of a part can be nested, and there is no limit unless it is set. Elements are loaded by recursion, so a file of a few KB with thousands of tables in each other uses up the stack, which ends the process. With a limit, reading such a part throws an `InvalidDataException`. That is checked while the part is read, so it doesn't have to be read an extra time to find out.
+
 More enums have the values of the standard:
 
 - `Start` and `End` in `LevelJustificationValues` and `TableRowAlignmentValues`

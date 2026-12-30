@@ -69,6 +69,15 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
     public long MaxCharactersInPart => OpenSettings.MaxCharactersInPart;
 
     /// <summary>
+    /// Gets a value that indicates how deep the elements of an Open XML part can be nested, where the root element is 1. A zero (0) value indicates that there is no limit.
+    /// </summary>
+    /// <remarks>
+    /// Loading an element loads the ones in it by recursion, so a small file with thousands of tables in each other uses up the stack. That ends the process, and can't be caught.
+    /// With a limit, reading such a part throws an <see cref="InvalidDataException"/>. It throws when the part is read, not when the package is opened.
+    /// </remarks>
+    public int MaxDepthInPart => OpenSettings.MaxDepthInPart;
+
+    /// <summary>
     /// Gets a value indicating whether saving the package is supported by calling <see cref="Save"/>. Some platforms (such as .NET Core), have limited support for saving.
     /// If <c>false</c>, in order to save, the document and/or package needs to be fully closed and disposed and then reopened.
     /// </summary>

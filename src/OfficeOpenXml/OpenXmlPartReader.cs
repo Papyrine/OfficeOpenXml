@@ -94,7 +94,7 @@ public class OpenXmlPartReader : OpenXmlReader
         resolver = features.GetRequired<IOpenXmlNamespaceResolver>();
         rootElements = features.GetRequired<IRootElementFeature>();
         context = new(resolver, FeatureCollection.Default.GetRequired<ElementMetadataFactoryFeature>());
-        xmlReader = CreateReader(partStream, options.CloseStream, options.MaxCharactersInPart, ignoreWhitespace: options.IgnoreWhitespace, out standalone, out encoding);
+        xmlReader = CreateReader(partStream, options.CloseStream, options.MaxCharactersInPart, options.MaxDepthInPart, ignoreWhitespace: options.IgnoreWhitespace, out standalone, out encoding);
     }
 
     /// <summary>
@@ -650,7 +650,7 @@ public class OpenXmlPartReader : OpenXmlReader
         xmlReader.Close();
     }
 
-    XmlReader CreateReader(Stream partStream, bool closeInput, long maxCharactersInPart, bool ignoreWhitespace, out bool? standalone, out string? encoding)
+    XmlReader CreateReader(Stream partStream, bool closeInput, long maxCharactersInPart, int maxDepthInPart, bool ignoreWhitespace, out bool? standalone, out string? encoding)
     {
         var settings = new XmlReaderSettings
         {
@@ -660,7 +660,7 @@ public class OpenXmlPartReader : OpenXmlReader
             DtdProcessing = DtdProcessing.Prohibit,
         };
 
-        var xmlReader = XmlConvertingReaderFactory.Create(partStream, resolver, settings);
+        var xmlReader = XmlConvertingReaderFactory.Create(partStream, resolver, settings, maxDepthInPart);
 
         xmlReader.Read();
 

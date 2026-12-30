@@ -121,7 +121,7 @@ public abstract class OpenXmlPartRootElement : OpenXmlCompositeElement
 
         context.XmlReaderSettings.DtdProcessing = DtdProcessing.Prohibit; // set to prohibit explicitly for security fix
 
-        using (var xmlReader = XmlConvertingReaderFactory.Create(partStream, Features.GetNamespaceResolver(), context.XmlReaderSettings, strictRelationshipFound))
+        using (var xmlReader = XmlConvertingReaderFactory.Create(partStream, Features.GetNamespaceResolver(), context.XmlReaderSettings, strictRelationshipFound, openXmlPart.MaxDepthInPart))
         {
             context.MCSettings = openXmlPart.MCSettings;
 

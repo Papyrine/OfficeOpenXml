@@ -8,13 +8,13 @@ static class XmlConvertingReaderFactory
 {
     // When the strictRelationshipFound flag is 'true', the XmlConvertingReader tries to search the incoming xml stream for any Strict namespace
     // that can be translated to Transitional. When the flag is 'false', the reader skips searching.
-    public static XmlReader Create(Stream partStream, IOpenXmlNamespaceResolver resolver, XmlReaderSettings settings) => Create(partStream, resolver, settings, true);
+    public static XmlReader Create(Stream partStream, IOpenXmlNamespaceResolver resolver, XmlReaderSettings settings, int maxDepth) => Create(partStream, resolver, settings, true, maxDepth);
 
-    public static XmlReader Create(Stream partStream, IOpenXmlNamespaceResolver resolver, XmlReaderSettings settings, bool strictRelationshipFound)
+    public static XmlReader Create(Stream partStream, IOpenXmlNamespaceResolver resolver, XmlReaderSettings settings, bool strictRelationshipFound, int maxDepth)
     {
         var xmlReader = XmlReader.Create(partStream, settings);
 
-        return new XmlConvertingReader(xmlReader, resolver, strictRelationshipFound);
+        return new XmlConvertingReader(xmlReader, resolver, strictRelationshipFound, maxDepth);
     }
 
     public static XmlReader Create(TextReader textReader, IOpenXmlNamespaceResolver resolver, XmlReaderSettings settings)

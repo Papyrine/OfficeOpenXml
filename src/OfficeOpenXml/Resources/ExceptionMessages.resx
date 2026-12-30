@@ -177,6 +177,9 @@
   <data name="FileFormatNotSupported" xml:space="preserve">
     <value>The specified FileFormatVersions parameter has an invalid value: {0}</value>
   </data>
+  <data name="Fmt_ElementsNestedTooDeep" xml:space="preserve">
+    <value>The part has elements that are nested more than {0} deep.</value>
+  </data>
   <data name="Fmt_PartRootIsInvalid" xml:space="preserve">
     <value>The root XML element "{0}" in the part is incorrect. The expected root XML element is: "{1}".</value>
   </data>
