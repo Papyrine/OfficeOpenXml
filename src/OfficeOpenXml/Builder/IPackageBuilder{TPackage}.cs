@@ -4,7 +4,7 @@
 /// <summary>
 /// A delegate for initializing a package.
 /// </summary>
-delegate void PackageDelegate<TPackage>(TPackage package);
+delegate void PackageDelegate<in TPackage>(TPackage package);
 
 /// <summary>
 /// Defines a builder to create an initialization pipeline for a <typeparamref name="TPackage"/>.
