@@ -42,7 +42,6 @@ public static partial class TestAssets
                 public const string AudioCdModifiedAndReSaved_pptx = "TestDataStorage.O14ISOStrict.Graphics.audioCdModifiedAndReSaved.pptx";
                 public const string Axis_Title_O12_XL_ChartProperties_xlsx = "TestDataStorage.O14ISOStrict.Graphics.Axis Title-O12-XL-ChartProperties.xlsx";
                 public const string Bevel_O12_XL_OartEffects_xlsx = "TestDataStorage.O14ISOStrict.Graphics.Bevel-O12-XL-OartEffects.xlsx";
-                public const string Thumbs_db = "TestDataStorage.O14ISOStrict.Graphics.Thumbs.db";
             }
 
             public static class Word
@@ -97,11 +96,6 @@ public static partial class TestAssets
                 public const string TblLayout_Table_Layout_docx = "TestDataStorage.O14ISOStrict.Word.tblLayout-Table Layout.docx";
                 public const string TextDirection_Paragraph_Text_Flow_Direction_val_tbRl_docx = "TestDataStorage.O14ISOStrict.Word.textDirection-Paragraph Text Flow Direction-val-tbRl.docx";
                 public const string Top_Table_Top_Border_sz_255_docx = "TestDataStorage.O14ISOStrict.Word.top-Table Top Border-sz-255.docx";
-                public const string Top_Top_Border_themeColor_accent4_docx = "TestDataStorage.O14ISOStrict.Word.top-Top Border-themeColor-accent4.docx";
-                public const string Top_Top_Border_val_handmade2_docx = "TestDataStorage.O14ISOStrict.Word.top-Top Border-val-handmade2.docx";
-                public const string Top_Top_Border_val_whiteFlowers_docx = "TestDataStorage.O14ISOStrict.Word.top-Top Border-val-whiteFlowers.docx";
-                public const string Truncatefontheightslikewp6_Truncate_Font_Height_val_docx = "TestDataStorage.O14ISOStrict.Word.truncatefontheightslikewp6-Truncate Font Height-val.docx";
-                public const string W_ExpandedCompressed_Text_val_33_docx = "TestDataStorage.O14ISOStrict.Word.w-Expanded&Compressed Text-val-33.docx";
             }
 
             public static class PowerPoint
@@ -156,28 +150,6 @@ public static partial class TestAssets
                 public const string Sldsz_Slide_Size_type_screen16x9_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.sldsz-Slide Size-type-screen16x9.pptx";
                 public const string Spc_400000_rPr_CharacterSpacingMinimum_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.spc-400000_rPr_CharacterSpacingMinimum.pptx";
                 public const string StrikeNoStrike_mainDefRPr_StrikethroughDefaultNoStrike_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.strikeNoStrike_mainDefRPr_StrikethroughDefaultNoStrike.pptx";
-                public const string Thumbs_db = "TestDataStorage.O14ISOStrict.PowerPoint.Thumbs.db";
-                public const string Typeface_mainSym_TypeFaceOfFont_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.typeface_mainSym_TypeFaceOfFont.pptx";
-                public const string UDbl_rprU_UnderlineDouble_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.uDbl_rprU_UnderlineDouble.pptx";
-                public const string UDottedHeavy_rprU_UnderlineDottedHeavy_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.uDottedHeavy_rprU_UnderlineDottedHeavy.pptx";
-                public const string UlnW20116800_main_UnderlineStrokeLineWidthMaximum_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.ulnW20116800_main_UnderlineStrokeLineWidthMaximum.pptx";
-                public const string UWavy_rprU_UnderlineWavy_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.uWavy_rprU_UnderlineWavy.pptx";
-                public const string VertOverflowEllipsis_bodyPrVertOverflow_VertOverflowEllipsis_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.vertOverflowEllipsis_bodyPrVertOverflow_VertOverflowEllipsis.pptx";
-                public const string WebPr_WebProperties_ImageTargetResolution_imgsz_1024x786_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.webPr-WebProperties-ImageTargetResolution-imgsz-1024x786.pptx";
-                public const string WebPr_WebProperties_NavigationControl_clr_blackTextOnWhite_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.webPr-WebProperties-NavigationControl-clr-blackTextOnWhite.pptx";
-                public const string WrapEAvert_bodyPrVert_VerticalTextEAvert_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.wrapEAvert_bodyPrVert_VerticalTextEAvert.pptx";
-                public const string HCanimclr_Direction_cw_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.[HC]animclr-Direction-cw.pptx";
-                public const string HCbg_Background_bwmode_white_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.[HC]bg-Background-bwmode-white.pptx";
-                public const string HCclrMap_ColorMap_accent1_accent3_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.[HC]clrMap-ColorMap-accent1-accent3.pptx";
-                public const string HCcmedianode_CommonMediaNodProperties_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.[HC]cmedianode-CommonMediaNodProperties.pptx";
-                public const string HCgridSpacing_GidSpacing_cy_0_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.[HC]gridSpacing-GidSpacing-cy-0.pptx";
-                public const string HCgrpsppr_GroupShapeProperties_bwmode_ltgray_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.[HC]grpsppr-GroupShapeProperties-bwmode-ltgray.pptx";
-                public const string HCnotes_Notes_showMasterPhAnim_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.[HC]notes-Notes-showMasterPhAnim.pptx";
-                public const string HCrestoredLeft_NormalViewRestoredTop_sz_100000_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.[HC]restoredLeft-NormalViewRestoredTop-sz-100000.pptx";
-                public const string HCsndtgt_SoundTarget_builtIn_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.[HC]sndtgt-SoundTarget-builtIn.pptx";
-                public const string HCtavlst_Time_tav_tm_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.[HC]tavlst-Time-tav-tm.pptx";
-                public const string HCval_Boolean_Variant_boolVal_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.[HC]val-Boolean Variant-boolVal.pptx";
-                public const string HCviewPr_PresentationViewProperties_showComments_1_pptx = "TestDataStorage.O14ISOStrict.PowerPoint.[HC]viewPr-PresentationViewProperties-showComments-1.pptx";
             }
         }
 
