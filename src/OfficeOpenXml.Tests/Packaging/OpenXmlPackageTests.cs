@@ -439,21 +439,15 @@ public class OpenXmlPackageTests
     [Test]
     public async Task IsEncryptedOfficeFile_ReturnsTrue_ForEncryptedFilePath()
     {
-        var filePath = GetTestFilePath(TestFiles.Encrypted_pptx);
-        await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(filePath)).IsTrue();
-
-        // Clean up the test file path
-        File.Delete(filePath);
+        using var file = OpenFile(TestFiles.Encrypted_pptx, FileAccess.Read);
+        await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(file.Path)).IsTrue();
     }
 
     [Test]
     public async Task IsEncryptedOfficeFile_ReturnsFalse_ForUnencryptedFile_FromString()
     {
-        var filePath = GetTestFilePath(TestFiles.Presentation);
-        await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(filePath)).IsFalse();
-
-        // Clean up the test file path
-        File.Delete(filePath);
+        using var file = OpenFile(TestFiles.Presentation, FileAccess.Read);
+        await Assert.That(OpenXmlPackage.IsEncryptedOfficeFile(file.Path)).IsFalse();
     }
 
     const string relationshipsContentType = "application/vnd.openxmlformats-package.relationships+xml";
@@ -483,26 +477,19 @@ public class OpenXmlPackageTests
     [Arguments(true)]
     public async Task OpenThrowsForFileWhenRelationshipsHaveNoContentType(bool isEditable)
     {
-        var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".docx");
+        using var file = new TempFile(".docx");
 
-        try
+        using (var stream = CreateWordPackage(relationshipDeclarations: string.Empty))
         {
-            using (var stream = CreateWordPackage(relationshipDeclarations: string.Empty))
-            {
-                File.WriteAllBytes(path, stream.ToArray());
-            }
-
-            var before = File.ReadAllBytes(path);
-
-            Assert.ThrowsExactly<OpenXmlPackageException>(() => WordprocessingDocument.Open(path, isEditable));
-
-            // The file is closed again, and nothing was written to it
-            await Assert.That(File.ReadAllBytes(path)).IsEquivalentTo(before, CollectionOrdering.Matching);
+            File.WriteAllBytes(file, stream.ToArray());
         }
-        finally
-        {
-            File.Delete(path);
-        }
+
+        var before = File.ReadAllBytes(file);
+
+        Assert.ThrowsExactly<OpenXmlPackageException>(() => WordprocessingDocument.Open(file, isEditable));
+
+        // The file is closed again, and nothing was written to it
+        await Assert.That(File.ReadAllBytes(file)).IsEquivalentTo(before, CollectionOrdering.Matching);
     }
 
     // The main part is found in these, but not the parts it refers to

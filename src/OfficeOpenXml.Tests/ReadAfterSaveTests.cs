@@ -16,7 +16,7 @@ public class ReadAfterSaveTests
     [Arguments("pptx", true)]
     public async Task CreatedDocument(string extension, bool isFile)
     {
-        using var file = TemporaryFile.Create();
+        using var file = TempFile.Create();
         using var stream = new MemoryStream();
         List<string> saved;
 

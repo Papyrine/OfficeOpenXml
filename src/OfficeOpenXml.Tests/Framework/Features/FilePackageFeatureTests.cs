@@ -7,14 +7,14 @@ public class FilePackageFeatureTests
     public async Task OpenInvalidFileFailsGracefully()
     {
         // Arrange
-        var path = Path.GetTempFileName();
-        File.WriteAllText(path, "This is not a valid document");
+        using var file = new TempFile();
+        File.WriteAllText(file, "This is not a valid document");
 
         // Act
-        Assert.ThrowsExactly<FileFormatException>(() => new FilePackageFeature(path, PackageOpenMode.Read));
+        Assert.ThrowsExactly<FileFormatException>(() => new FilePackageFeature(file, PackageOpenMode.Read));
 
         // Assert
-        using var reopened = File.Open(path, FileMode.Open, FileAccess.Read);
+        using var reopened = File.Open(file, FileMode.Open, FileAccess.Read);
         await Assert.That(reopened).IsNotNull();
     }
 
@@ -22,12 +22,12 @@ public class FilePackageFeatureTests
     public async Task DisposeAfterReopeningFailed()
     {
         // Arrange
-        var path = Path.GetTempFileName();
-        using (WordprocessingDocument.Create(path, WordprocessingDocumentType.Document))
+        using var file = new TempFile(".docx");
+        using (WordprocessingDocument.Create(file, WordprocessingDocumentType.Document))
         {
         }
 
-        var feature = new FilePackageFeature(path, PackageOpenMode.ReadWrite);
+        var feature = new FilePackageFeature(file, PackageOpenMode.ReadWrite);
 
         // CreateNew doesn't open a file that exists, so the old stream is closed and there is no new one
         Assert.ThrowsExactly<IOException>(() => feature.Reload(FileMode.CreateNew, FileAccess.ReadWrite));
@@ -36,7 +36,7 @@ public class FilePackageFeatureTests
         feature.Dispose();
 
         // Assert
-        File.Delete(path);
-        await Assert.That(File.Exists(path)).IsFalse();
+        File.Delete(file);
+        await Assert.That(File.Exists(file)).IsFalse();
     }
 }

@@ -86,30 +86,22 @@ public class WordRemoteImageTests
     [Test]
     public async Task LocalImage_SafeDirectory()
     {
-        var tempDir = Path.Combine(Path.GetTempPath(), "OpenXmlHtmlTest_" + Guid.NewGuid().ToString("N")[..8]);
-        Directory.CreateDirectory(tempDir);
-        try
-        {
-            var imagePath = Path.Combine(tempDir, "test.png");
-            await File.WriteAllBytesAsync(imagePath, PngBytes);
+        using var tempDir = new TempDirectory();
+        var imagePath = tempDir.BuildPath("test.png");
+        await File.WriteAllBytesAsync(imagePath, PngBytes);
 
-            var settings = new HtmlConvertSettings
-            {
-                LocalImages = ImagePolicy.SafeDirectories(tempDir)
-            };
-
-            using var stream = new MemoryStream();
-            WordHtmlConverter.ConvertToDocx(
-                $"""<p><img src="{imagePath.Replace('\\', '/')}" width="50" height="50"></p>""",
-                stream,
-                settings);
-            stream.Position = 0;
-            await Verify(stream, "docx");
-        }
-        finally
+        var settings = new HtmlConvertSettings
         {
-            Directory.Delete(tempDir, true);
-        }
+            LocalImages = ImagePolicy.SafeDirectories(tempDir)
+        };
+
+        using var stream = new MemoryStream();
+        WordHtmlConverter.ConvertToDocx(
+            $"""<p><img src="{imagePath.Replace('\\', '/')}" width="50" height="50"></p>""",
+            stream,
+            settings);
+        stream.Position = 0;
+        await Verify(stream, "docx");
     }
 
     [Test]

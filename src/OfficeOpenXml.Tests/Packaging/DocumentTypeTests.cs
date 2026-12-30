@@ -351,46 +351,39 @@ public class DocumentTypeTests
     [Test]
     public async Task FromPath()
     {
-        var folder = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
-        Directory.CreateDirectory(folder);
-        try
+        using var folder = new TempDirectory();
+
+        var word = folder.BuildPath("a.docx");
+        using (var document = WordprocessingDocument.Create(word, WordprocessingDocumentType.Document))
         {
-            var word = Path.Combine(folder, "a.docx");
-            using (var document = WordprocessingDocument.Create(word, WordprocessingDocumentType.Document))
-            {
-                document.AddMainDocumentPart().Document = new(new Body());
-            }
-
-            using (var document = WordprocessingDocument.Open(word, false))
-            {
-                await Assert.That(document.MainDocumentPart!.Document!.Body).IsNotNull();
-            }
-
-            var excel = Path.Combine(folder, "a.xlsx");
-            using (var document = SpreadsheetDocument.Create(excel, SpreadsheetDocumentType.Workbook))
-            {
-                document.AddWorkbookPart().Workbook = new(new Sheets());
-            }
-
-            using (var document = SpreadsheetDocument.Open(excel, false))
-            {
-                await Assert.That(document.WorkbookPart!.Workbook!.Sheets).IsNotNull();
-            }
-
-            var powerPoint = Path.Combine(folder, "a.pptx");
-            using (var document = PresentationDocument.Create(powerPoint, PresentationDocumentType.Presentation))
-            {
-                document.AddPresentationPart().Presentation = new(new SlideIdList());
-            }
-
-            using (var document = PresentationDocument.Open(powerPoint, false))
-            {
-                await Assert.That(document.PresentationPart!.Presentation!.SlideIdList).IsNotNull();
-            }
+            document.AddMainDocumentPart().Document = new(new Body());
         }
-        finally
+
+        using (var document = WordprocessingDocument.Open(word, false))
         {
-            Directory.Delete(folder, true);
+            await Assert.That(document.MainDocumentPart!.Document!.Body).IsNotNull();
+        }
+
+        var excel = folder.BuildPath("a.xlsx");
+        using (var document = SpreadsheetDocument.Create(excel, SpreadsheetDocumentType.Workbook))
+        {
+            document.AddWorkbookPart().Workbook = new(new Sheets());
+        }
+
+        using (var document = SpreadsheetDocument.Open(excel, false))
+        {
+            await Assert.That(document.WorkbookPart!.Workbook!.Sheets).IsNotNull();
+        }
+
+        var powerPoint = folder.BuildPath("a.pptx");
+        using (var document = PresentationDocument.Create(powerPoint, PresentationDocumentType.Presentation))
+        {
+            document.AddPresentationPart().Presentation = new(new SlideIdList());
+        }
+
+        using (var document = PresentationDocument.Open(powerPoint, false))
+        {
+            await Assert.That(document.PresentationPart!.Presentation!.SlideIdList).IsNotNull();
         }
     }
 

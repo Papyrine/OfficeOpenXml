@@ -11,7 +11,7 @@ public class SaveAndCloneTests
     [Test]
     public async Task CanCloneDocument()
     {
-        using var file = TemporaryFile.Create();
+        using var file = TempFile.Create();
         using var stream = GetStream(TestFiles.Document);
         using var source = WordprocessingDocument.Open(stream, false);
         using var clone = source.Clone();
@@ -29,7 +29,7 @@ public class SaveAndCloneTests
     [Test]
     public async Task CanDoFileBasedClone()
     {
-        using var tempFile = TemporaryFile.Create();
+        using var tempFile = TempFile.Create();
         using var stream = GetStream(TestFiles.Document);
         using var source = WordprocessingDocument.Open(stream, false);
         using (source.Clone(tempFile.Path, false))
@@ -42,7 +42,7 @@ public class SaveAndCloneTests
     [Test]
     public async Task CanDoFileBasedCloneSpreadsheet()
     {
-        using var tempFile = TemporaryFile.Create();
+        using var tempFile = TempFile.Create();
         using var stream = GetStream(TestFiles.Spreadsheet);
         using var source = SpreadsheetDocument.Open(stream, false);
         using (source.Clone(tempFile.Path, false))
@@ -55,7 +55,7 @@ public class SaveAndCloneTests
     [Test]
     public async Task CanDoFileBasedClonePresentation()
     {
-        using var tempFile = TemporaryFile.Create();
+        using var tempFile = TempFile.Create();
         using var stream = GetStream(TestFiles.Presentation);
         using var source = PresentationDocument.Open(stream, false);
         using (source.Clone(tempFile.Path, false))
@@ -77,7 +77,7 @@ public class SaveAndCloneTests
             body1!.GetFirstChild<Paragraph>()!
                 .InsertBeforeSelf(new Paragraph(new Run(new Text("Clone 1"))));
 
-            using (var tempFile = TemporaryFile.Create())
+            using (var tempFile = TempFile.Create())
             using (var clone2 = clone1.Clone(tempFile.Path))
             {
                 var body2 = clone2.MainDocumentPart!.Document!.Body;
@@ -152,7 +152,7 @@ public class SaveAndCloneTests
                 .InsertBeforeSelf(new Paragraph(new Run(new Text("Changes."))));
             thirdClone.Package.Save();
 
-            using var tempFile = TemporaryFile.Create();
+            using var tempFile = TempFile.Create();
             using (clone.Clone(tempFile.Path))
             {
             }
@@ -223,7 +223,7 @@ public class SaveAndCloneTests
     [Arguments(CloneTarget.Package)]
     public async Task CloneKeepsTheSettingsThatItWasGiven(CloneTarget target)
     {
-        using var file = TemporaryFile.Create();
+        using var file = TempFile.Create();
         using var stream = GetStream(TestFiles.Document);
         using var source = WordprocessingDocument.Open(stream, false);
         using var cloneStream = new MemoryStream();
@@ -270,7 +270,7 @@ public class SaveAndCloneTests
     [Test]
     public async Task CloneWithoutSettingsGetsThoseOfTheSource()
     {
-        using var file = TemporaryFile.Create();
+        using var file = TempFile.Create();
         using var stream = GetStream(TestFiles.Document);
         using var source = WordprocessingDocument.Open(stream, false, new()
         {
@@ -356,7 +356,7 @@ public class SaveAndCloneTests
     [Test]
     public async Task CanSaveAsWord()
     {
-        using var tempFile = TemporaryFile.Create();
+        using var tempFile = TempFile.Create();
         using var stream = GetStream(TestFiles.Document);
         using var source = WordprocessingDocument.Open(stream, false);
         using (source.Clone(tempFile.Path))
@@ -417,7 +417,7 @@ public class SaveAndCloneTests
     [Test]
     public async Task CanSaveAsExcel()
     {
-        using var tempFile = TemporaryFile.Create();
+        using var tempFile = TempFile.Create();
         using var stream = GetStream(TestFiles.Spreadsheet);
         using var source = SpreadsheetDocument.Open(stream, false);
         using (source.Clone(tempFile.Path))
@@ -433,7 +433,7 @@ public class SaveAndCloneTests
     {
         using var stream = GetStream(TestFiles.Presentation);
         using var source = PresentationDocument.Open(stream, false);
-        using var tempFile = TemporaryFile.Create();
+        using var tempFile = TempFile.Create();
         using (source.Clone(tempFile.Path))
         {
         }

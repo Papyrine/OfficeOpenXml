@@ -20,18 +20,11 @@ public class ReadmeSnippets
     [Test]
     public async Task WordDocument()
     {
-        var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.docx");
-        try
-        {
-            CreateDocument(path);
-            ReadDocument(path);
-            ValidateDocument(path);
-            QueryDocument(path);
-        }
-        finally
-        {
-            File.Delete(path);
-        }
+        using var file = new TempFile(".docx");
+        CreateDocument(file);
+        ReadDocument(file);
+        ValidateDocument(file);
+        QueryDocument(file);
 
         // Once from reading and once from querying, with no validation errors between them
         var lines = TestContext.Current!.GetStandardOutput().Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries);

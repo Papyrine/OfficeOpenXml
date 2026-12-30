@@ -28,43 +28,36 @@ public class EveryDocumentTests
     {
         var bytes = Bytes(name);
 
-        // A copy, so that a bug that writes to it can't change the test documents
-        var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}{Path.GetExtension(name)}");
-        File.WriteAllBytes(path, bytes);
+        // A copy, so that a bug that writes to it can't change the test documents.
+        // Disposing it throws when the document still has the file open.
+        using var file = new TempFile(Path.GetExtension(name));
+        File.WriteAllBytes(file, bytes);
 
         try
         {
-            try
-            {
-                using var package = Opener(name)!(path);
-                result.Opened();
+            using var package = Opener(name)!(file);
+            result.Opened();
 
-                foreach (var part in package.GetAllParts())
+            foreach (var part in package.GetAllParts())
+            {
+                try
                 {
-                    try
-                    {
-                        ReadPart(part, name, result);
-                    }
-                    catch (Exception exception)
-                    {
-                        result.Failed($"{name} {part.Uri}", exception);
-                    }
+                    ReadPart(part, name, result);
+                }
+                catch (Exception exception)
+                {
+                    result.Failed($"{name} {part.Uri}", exception);
                 }
             }
-            catch (Exception exception)
-            {
-                result.Failed(name, exception);
-            }
-
-            if (!File.ReadAllBytes(path).AsSpan().SequenceEqual(bytes))
-            {
-                result.Changed.Add(name);
-            }
         }
-        finally
+        catch (Exception exception)
         {
-            // Throws when the document still has the file open
-            File.Delete(path);
+            result.Failed(name, exception);
+        }
+
+        if (!File.ReadAllBytes(file).AsSpan().SequenceEqual(bytes))
+        {
+            result.Changed.Add(name);
         }
     }
 

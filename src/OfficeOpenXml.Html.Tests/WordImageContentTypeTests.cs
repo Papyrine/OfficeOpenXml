@@ -430,32 +430,24 @@ public class WordImageContentTypeTests
     [Arguments(null, "photo.unknown", "image/png", ".png")]
     public async Task LocalImageFollowsBytesThenExtension(string? sample, string fileName, string contentType, string extension)
     {
-        var directory = Path.Combine(Path.GetTempPath(), "OpenXmlHtmlTest_" + Guid.NewGuid().ToString("N")[..8]);
-        Directory.CreateDirectory(directory);
-        try
+        using var directory = new TempDirectory();
+        byte[] bytes = [1, 2, 3];
+        if (sample != null)
         {
-            byte[] bytes = [1, 2, 3];
-            if (sample != null)
-            {
-                bytes = Sample(sample);
-            }
-
-            var path = Path.Combine(directory, fileName);
-            await File.WriteAllBytesAsync(path, bytes);
-            var settings = new HtmlConvertSettings
-            {
-                LocalImages = ImagePolicy.SafeDirectories(directory)
-            };
-
-            var (parts, errors) = Store($"""<p><img src="{path.Replace('\\', '/')}" width="16" height="16"></p>""", settings);
-
-            await Assert.That(parts).IsEquivalentTo([new StoredPart(contentType, extension)], CollectionOrdering.Matching);
-            await Assert.That(errors).IsEmpty();
+            bytes = Sample(sample);
         }
-        finally
+
+        var path = directory.BuildPath(fileName);
+        await File.WriteAllBytesAsync(path, bytes);
+        var settings = new HtmlConvertSettings
         {
-            Directory.Delete(directory, true);
-        }
+            LocalImages = ImagePolicy.SafeDirectories(directory)
+        };
+
+        var (parts, errors) = Store($"""<p><img src="{path.Replace('\\', '/')}" width="16" height="16"></p>""", settings);
+
+        await Assert.That(parts).IsEquivalentTo([new StoredPart(contentType, extension)], CollectionOrdering.Matching);
+        await Assert.That(errors).IsEmpty();
     }
 
     // A server's Content-Type is often the generic one, or missing. The bytes decide; where they

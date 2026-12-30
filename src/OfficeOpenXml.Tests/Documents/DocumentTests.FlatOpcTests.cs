@@ -37,7 +37,7 @@ public abstract partial class DocumentTests<T>
         using var source = Open(inputStream, false);
         var flatOpcDoc = source.ToFlatOpcDocument();
 
-        using var tempFile = TemporaryFile.Create();
+        using var tempFile = TempFile.Create();
         using (FromFlatOpcDocument(flatOpcDoc, tempFile.Path, false))
         using (var dest = Open(tempFile.Path, false))
         {
@@ -91,7 +91,7 @@ public abstract partial class DocumentTests<T>
         using var source = Open(inputStream, false);
         var flatOpcString = source.ToFlatOpcString();
 
-        using var tempFile = TemporaryFile.Create();
+        using var tempFile = TempFile.Create();
         using (FromFlatOpcString(flatOpcString, tempFile.Path, false))
         using (var dest = Open(tempFile.Path, false))
         {

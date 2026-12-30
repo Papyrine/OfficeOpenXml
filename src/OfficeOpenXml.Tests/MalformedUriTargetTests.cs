@@ -115,7 +115,7 @@ public class MalformedUriTargetTests
     {
         using var source = GetStream(TestFiles.Malformed_uri_xlsx, isEditable);
         using var document = SpreadsheetDocument.Open(source, isEditable);
-        using var file = TemporaryFile.Create();
+        using var file = TempFile.Create();
 
         using (var clone = document.Clone(file.Path))
         {
@@ -188,7 +188,7 @@ public class MalformedUriTargetTests
     {
         using var source = GetStream(TestFiles.Malformed_uri_xlsx);
         using var document = SpreadsheetDocument.Open(source, isEditable: false);
-        using var file = TemporaryFile.Create();
+        using var file = TempFile.Create();
         using var packageStream = new MemoryStream();
         using var package = Package.Open(packageStream, FileMode.Create);
 

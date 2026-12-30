@@ -55,8 +55,11 @@ public class CreateFromTemplateTests
     {
         using var stream = OpenFile(TestFiles.Templates.Presentation, FileAccess.ReadWrite);
         using var packageDocument = PresentationDocument.CreateFromTemplate(stream.Path);
+        using var file = new TempFile(".pptx");
 
-        _ = packageDocument.Clone(Path.GetTempFileName());
+        using (packageDocument.Clone(file))
+        {
+        }
     }
 
     [Test]
@@ -64,8 +67,11 @@ public class CreateFromTemplateTests
     {
         using var stream = OpenFile(TestFiles.Templates.Spreadsheet, FileAccess.ReadWrite);
         using var packageDocument = SpreadsheetDocument.CreateFromTemplate(stream.Path);
+        using var file = new TempFile(".xlsx");
 
-        _ = packageDocument.Clone(Path.GetTempFileName());
+        using (packageDocument.Clone(file))
+        {
+        }
     }
 
     [Test]
@@ -73,7 +79,10 @@ public class CreateFromTemplateTests
     {
         using var stream = OpenFile(TestFiles.Templates.Document, FileAccess.ReadWrite);
         using var packageDocument = WordprocessingDocument.CreateFromTemplate(stream.Path);
+        using var file = new TempFile(".docx");
 
-        _ = packageDocument.Clone(Path.GetTempFileName());
+        using (packageDocument.Clone(file))
+        {
+        }
     }
 }

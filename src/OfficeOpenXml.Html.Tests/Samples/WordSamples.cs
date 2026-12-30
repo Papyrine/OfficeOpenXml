@@ -474,8 +474,8 @@ public class WordSamples
     [Test]
     public async Task ConvertFileToDocx()
     {
-        var htmlPath = await TempFile.CreateText("<h1>Hello</h1><p>World</p>");
-        var docxPath = new TempFile("docx");
+        using var htmlPath = await TempFile.CreateText("<h1>Hello</h1><p>World</p>");
+        using var docxPath = new TempFile("docx");
 
         #region ConvertFileToDocx
 
