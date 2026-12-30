@@ -300,10 +300,13 @@ public class SaveAndCloneTests
             package.AddMainDocumentPart();
         }
 
-        using (var package = WordprocessingDocument.Open(stream, true, new()
-               {
-                   AutoSave = false
-               }))
+        using (var package = WordprocessingDocument.Open(
+                   stream,
+                   true,
+                   new()
+                   {
+                       AutoSave = false
+                   }))
         {
             await Assert.That(package.MainDocumentPart!.Document).IsNull();
             package.MainDocumentPart.Document = new();
@@ -312,10 +315,13 @@ public class SaveAndCloneTests
             package.Save();
         }
 
-        using (var package = WordprocessingDocument.Open(stream, false, new()
-               {
-                   AutoSave = false
-               }))
+        using (var package = WordprocessingDocument.Open(
+                   stream,
+                   false,
+                   new()
+                   {
+                       AutoSave = false
+                   }))
         {
             await Assert.That(package.MainDocumentPart).IsNotNull();
             await Assert.That(package.MainDocumentPart.Document).IsNotNull();

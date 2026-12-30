@@ -38,10 +38,12 @@ public abstract partial class DocumentTests<T>
         using var stream = OpenFile(Path, true);
         string? expected;
 
-        using (var package = stream.Open(true, new()
-               {
-                   AutoSave = autosave
-               }))
+        using (var package = stream.Open(
+                   true,
+                   new()
+                   {
+                       AutoSave = autosave
+                   }))
         {
             expected = package.MainPart().RootElement!.FirstChild?.InnerText;
             package.MainPart().RootElement!.FirstChild!.Remove();
@@ -52,10 +54,12 @@ public abstract partial class DocumentTests<T>
             }
         }
 
-        using (var package = stream.Open(true, new()
-               {
-                   AutoSave = false
-               }))
+        using (var package = stream.Open(
+                   true,
+                   new()
+                   {
+                       AutoSave = false
+                   }))
         {
             var actual = package.MainPart().RootElement!.FirstChild?.InnerText;
 
@@ -140,10 +144,12 @@ public abstract partial class DocumentTests<T>
         using var stream = OpenFile(Path, true);
         string? expected;
 
-        using (var package = stream.Open(edit, new()
-               {
-                   AutoSave = autosave
-               }))
+        using (var package = stream.Open(
+                   edit,
+                   new()
+                   {
+                       AutoSave = autosave
+                   }))
         {
             expected = package.MainPart().RootElement!.FirstChild?.InnerText;
             package.MainPart().RootElement!.FirstChild!.Remove();
@@ -154,10 +160,12 @@ public abstract partial class DocumentTests<T>
             }
         }
 
-        using (var package = stream.Open(false, new()
-               {
-                   AutoSave = false
-               }))
+        using (var package = stream.Open(
+                   false,
+                   new()
+                   {
+                       AutoSave = false
+                   }))
         {
             var actual = package.MainPart().RootElement!.FirstChild?.InnerText;
 
