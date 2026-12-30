@@ -576,10 +576,22 @@ public abstract class OpenXmlPackage : OpenXmlPartContainer, IDisposable
             lock (Features.GetRequired<ILockFeature>().SyncLock)
             {
                 SavePartContents(true);
+
+                var hadProperties = FindPropertiesRelationship() is not null;
                 package.Save();
+
+                // The package adds the part for the properties when it saves the first ones. Without loading it here,
+                // it could be added a second time, and a clone wouldn't have it.
+                if (!hadProperties && FindPropertiesRelationship() is { } added)
+                {
+                    ChildrenRelationshipParts.Load(added);
+                }
             }
         }
     }
+
+    IPackageRelationship? FindPropertiesRelationship()
+        => Relationships.FirstOrDefault(_ => _.RelationshipType == CoreFilePropertiesPart.RelationshipTypeConstant);
 
     /// <inheritdoc/>
     public override IFeatureCollection Features => _features ??= new PackageFeatureCollection(this);

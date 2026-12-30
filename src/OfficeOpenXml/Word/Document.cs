@@ -224,30 +224,10 @@ public sealed partial class Document :
     }
 
     // Cloning writes the package out without closing it, so the document stays usable afterwards
-    // and this can be called more than once. What cloning does not carry is the package's core
-    // properties — title, author, dates — which live outside the part graph it copies, so they are
-    // put back by hand. Losing them is silent: the document opens fine, with a blank properties
-    // dialog.
+    // and this can be called more than once.
     void CopyTo(Stream stream)
     {
         using var clone = package.Clone(stream);
-        var source = package.PackageProperties;
-        var target = clone.PackageProperties;
-        target.Title = source.Title;
-        target.Subject = source.Subject;
-        target.Creator = source.Creator;
-        target.Description = source.Description;
-        target.Keywords = source.Keywords;
-        target.Category = source.Category;
-        target.ContentStatus = source.ContentStatus;
-        target.Identifier = source.Identifier;
-        target.Language = source.Language;
-        target.Revision = source.Revision;
-        target.Version = source.Version;
-        target.LastModifiedBy = source.LastModifiedBy;
-        target.Created = source.Created;
-        target.Modified = source.Modified;
-        target.LastPrinted = source.LastPrinted;
     }
 
     /// <summary>

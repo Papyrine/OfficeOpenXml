@@ -37,6 +37,14 @@ sealed class PartRelationshipsFeature(OpenXmlPartContainer owner) :
         Events?.OnChange(part, EventType.Created);
     }
 
+    void IPartRelationshipsFeature.Load(IPackageRelationship relationship)
+    {
+        if (parts is not null && referenceRelationships is not null)
+        {
+            Load(relationship, owner.InternalOpenXmlPackage, owner as OpenXmlPart, parts, referenceRelationships);
+        }
+    }
+
     void Add(Dictionary<string, OpenXmlPart> parts, string uri, OpenXmlPart part)
     {
         Events?.OnChange(part, EventType.Creating);

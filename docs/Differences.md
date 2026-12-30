@@ -106,6 +106,7 @@ These are all still in upstream:
   - The IDs are counted over the whole package, and one that was removed isn't used again. But two documents can have the same ones. So adding a part to another document with the ID that it had in the first one can throw, where a random ID was nearly always free.
   - What an app adds itself can still differ, such as the current date, and so can the files of .NET and .NET Framework, which compress differently.
   - A `Package` that the caller opened is written by the caller, so only the IDs are counted there.
+- The part that `Save` adds for the first properties of the package, such as the title, was unknown to the document until it was opened again. `CoreFilePropertiesPart` was null, and `Clone` lost the properties. `AddCoreFilePropertiesPart` added a second part, and then reading the properties of the file threw a `FileFormatException`. It now throws an `OpenXmlPackageException`, as it does for a document that was opened with the part. The fix is in `OpenXmlPackage.Save`.
 
 Because of these, a document can get validation errors here that upstream doesn't report, and the other way around.
 
@@ -342,20 +343,20 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **7,014** | **7,070** |
+| **This fork: OfficeOpenXml** | **7,015** | **7,070** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 7,798 KB on net472 and 7,854 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 7,798 KB on net472 and 7,855 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,768 KB on net472 and 7,690 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,768 KB on net472 and 7,691 KB on net10.0.
 
 The code that sets up the attributes of the elements is also smaller. It gives the name of each property, where upstream's gives an expression such as `_ => _.Id`, which is compiled to code that creates several objects. There are 8,510 of them.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 1,335 KB on net472 and 1,171 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 1,334 KB on net472 and 1,171 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 273 KB of the assembly on net472, which only has the first of them, and 323 KB on net10.0.
 
 ### Documentation files
 
@@ -363,7 +364,7 @@ Each assembly comes with an XML file of its documentation comments, which editor
 
 | Documentation file | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml.xml** | **5,788** | **5,834** |
+| **This fork: OfficeOpenXml.xml** | **5,789** | **5,835** |
 | Upstream: all four | 20,013 | 19,990 |
 | DocumentFormat.OpenXml.xml | 13,977 | 13,977 |
 | DocumentFormat.OpenXml.Framework.xml | 536 | 534 |

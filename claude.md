@@ -141,7 +141,7 @@ Text can have characters that XML doesn't allow, such as `\u0002`, and an `XmlWr
 Writing the same document again gives the same file, and `SameBytesTests` checks it. System.IO.Packaging doesn't do that, so don't let it choose anything:
 
 - `PackageFeatureBase` counts the IDs of relationships over the whole package. An ID isn't used again after its relationship was removed, because an element can still have it.
-- `AddCorePropertiesPart` creates `/docProps/core.xml` right before the package is flushed or closed. The package only looks for that part when it writes the properties, and creates one with a random name if there is none.
+- `AddCorePropertiesPart` creates `/docProps/core.xml` right before the package is flushed or closed. The package only looks for that part when it writes the properties, and creates one with a random name if there is none. `OpenXmlPackage.Save` then loads it, or the document wouldn't know the part.
 - `ZipHeaders` changes the time and the operating system in the headers after the package was closed. `WriteTrackingStream` knows whether it was written at all, because a document that wasn't changed has to stay as it is.
 
 Don't use `Guid.NewGuid`, `Random` or the current time for anything that is written.

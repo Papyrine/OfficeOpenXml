@@ -10,6 +10,11 @@ interface IPartRelationshipsFeature : IEnumerable<KeyValuePair<string, OpenXmlPa
     /// <param name="id">Id of part if supplied.</param>
     void Add(OpenXmlPart part, string? id = null);
 
+    /// <summary>
+    /// Loads the part of a relationship that was created without <see cref="Add"/>. When the others weren't loaded yet, it is loaded with them.
+    /// </summary>
+    void Load(IPackageRelationship relationship);
+
     bool Contains(string id);
 
     bool Contains(OpenXmlPart part);

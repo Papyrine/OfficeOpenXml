@@ -263,7 +263,8 @@ abstract class PackageFeatureBase : IPackage,
             id = NextRelationshipId();
         } while (Package.RelationshipExists(id));
 
-        Package.CreateRelationship(uri, TargetMode.Internal, CoreFilePropertiesPart.RelationshipTypeConstant, id);
+        var relationship = Package.CreateRelationship(uri, TargetMode.Internal, CoreFilePropertiesPart.RelationshipTypeConstant, id);
+        relationships?.AddCreated(relationship);
     }
 
     PackageProperties GetPropertiesToSet(object? value)
@@ -545,6 +546,12 @@ abstract class PackageFeatureBase : IPackage,
             Feature.RunCreated(relationship);
             return relationship;
         }
+
+        /// <summary>
+        /// Adds a relationship that was created in the package itself. When the others weren't read yet, it is read with them.
+        /// </summary>
+        public void AddCreated(PackageRelationship relationship)
+            => relationships?.Add(relationship.Id, new(Uri, relationship));
 
         public void Remove(string id)
         {
