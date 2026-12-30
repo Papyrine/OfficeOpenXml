@@ -215,7 +215,7 @@ public class DataModelTests
 
         var errors = new OpenXmlValidator(FileFormatVersions.Microsoft365)
             .Validate(workbook.ConnectionsPart!)
-            .Select(_ => _.Id!);
+            .Select(_ => _.Id);
 
         await Assert.That(errors).IsEquivalentTo(valid ? Array.Empty<string>() : ["Sem_AttributeValueDataTypeDetailed"]);
     }
@@ -241,5 +241,5 @@ public class DataModelTests
     static IEnumerable<string> Validate(OpenXmlElement element) =>
         new OpenXmlValidator(FileFormatVersions.Microsoft365)
             .Validate(element)
-            .Select(_ => _.Id!);
+            .Select(_ => _.Id);
 }
