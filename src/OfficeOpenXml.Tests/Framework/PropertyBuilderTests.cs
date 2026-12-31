@@ -29,10 +29,7 @@ public class PropertyBuilderTests
     public async Task IsRequired()
     {
         var builder = new ElementMetadata.Builder(new OpenXmlNamespaceResolver());
-        builder.AddAttribute<StringValue>("s", nameof(SomeElement.Str), a =>
-        {
-            a.AddValidator(new RequiredValidator());
-        });
+        builder.AddAttribute<StringValue>("s", nameof(SomeElement.Str), _ => _.AddValidator(new RequiredValidator()));
         var data = builder.Build();
 
         var elementData = await Assert.That(data.Attributes).HasSingleItem();

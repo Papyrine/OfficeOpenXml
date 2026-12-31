@@ -90,10 +90,7 @@ public class WebExtensionTest
         // Verify that OOXML SDK can write WebExtension section
         await VerifyWriteRead<WebExtensionPart>(
             stream,
-            wep =>
-            {
-                WalkWep(wep, StringValueFixer, Int32ValueFixer);
-            },
+            _ => WalkWep(_, StringValueFixer, Int32ValueFixer),
             wep =>
             {
                 WalkWep(wep, StringValueChecker, Int32ValueChecker);
@@ -103,10 +100,7 @@ public class WebExtensionTest
         // Verify that OOXML SDK can write Taskpanes section
         await VerifyWriteRead<Wetp.Taskpanes>(
             stream,
-            tps =>
-            {
-                Walker_WebExtentionPane(tps, StringValueFixer, DoubleValueFixer, UInt32ValueFixer, BooleanValueFixer);
-            },
+            _ => Walker_WebExtentionPane(_, StringValueFixer, DoubleValueFixer, UInt32ValueFixer, BooleanValueFixer),
             tps =>
             {
                 Walker_WebExtentionPane(tps, StringValueChecker, DoubleValueChecker, UInt32ValueChecker, BooleanValueChecker);

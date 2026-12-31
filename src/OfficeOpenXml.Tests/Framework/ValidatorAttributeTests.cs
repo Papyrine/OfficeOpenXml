@@ -56,10 +56,7 @@ public class ValidatorAttributeTests
     {
         public StringValue? Val { get; set; }
 
-        internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.AddAttribute<StringValue>("val", nameof(Val), a =>
-        {
-            a.AddValidator(new RequiredValidator());
-        });
+        internal override void ConfigureMetadata(ElementMetadata.Builder builder) => builder.AddAttribute<StringValue>("val", nameof(Val), _ => _.AddValidator(new RequiredValidator()));
     }
 
     class JustUnionValidator : BaseElement

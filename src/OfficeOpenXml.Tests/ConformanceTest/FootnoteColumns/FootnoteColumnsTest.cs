@@ -18,16 +18,7 @@ public class FootnoteColumnsTest :
     [Test]
     public Task FootnoteColumnsReadWriteTest() => SimpleReadWriteTest(
         Generated.FootnoteColumns,
-        async e =>
-        {
-            await Assert.That(e.Val!.Value).IsEqualTo(originalValue);
-        },
-        e =>
-        {
-            e.Val!.Value = modifiedValue;
-        },
-        async e =>
-        {
-            await Assert.That(e.Val!.Value).IsEqualTo(modifiedValue);
-        });
+        async _ => await Assert.That(_.Val!.Value).IsEqualTo(originalValue),
+        _ => _.Val!.Value = modifiedValue,
+        async _ => await Assert.That(_.Val!.Value).IsEqualTo(modifiedValue));
 }

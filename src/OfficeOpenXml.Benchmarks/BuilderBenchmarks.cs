@@ -52,10 +52,7 @@ public class BuilderBenchmarks
     {
         var builder = (TestBuilder)this.builder.Clone();
 
-        builder.Use((package, next) =>
-        {
-            next(package);
-        });
+        builder.Use((package, next) => next(package));
 
         return builder.OpenEmpty();
     }
