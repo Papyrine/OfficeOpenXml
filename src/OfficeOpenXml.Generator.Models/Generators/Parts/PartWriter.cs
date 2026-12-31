@@ -335,18 +335,12 @@ public static class PartWriter
     {
         if (type.ContentType is not null)
         {
-            yield return new(ItemType.Property, "ContentTypeConstant", writer =>
-            {
-                writer.Write("public sealed override string ContentType => ContentTypeConstant;");
-            });
+            yield return new(ItemType.Property, "ContentTypeConstant", _ => _.Write("public sealed override string ContentType => ContentTypeConstant;"));
         }
 
         if (type.RelationshipType is not null)
         {
-            yield return new(ItemType.Property, "RelationshipType", writer =>
-            {
-                writer.Write("public sealed override string RelationshipType => RelationshipTypeConstant;");
-            });
+            yield return new(ItemType.Property, "RelationshipType", _ => _.Write("public sealed override string RelationshipType => RelationshipTypeConstant;"));
         }
     }
 
