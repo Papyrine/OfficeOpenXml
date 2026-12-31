@@ -213,39 +213,6 @@ Measured on 2026-12-31 with commit [`7fc0125e`](https://github.com/Papyrine/Offi
 dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -- --filter "*Scenarios*"
 ```
 
-### Measurements on .NET Framework
-
-**Every scenario took less time than with upstream's package: 47% to 75% less for reading a document, 49% less for validating one and 15% to 58% less for creating one. Changing a document and saving it took 50% less time for Word and Excel, and 2% to 14% for PowerPoint.**
-
-| | Upstream | This fork | Time ratio | Upstream allocated | This fork allocated |
-|---|--:|--:|--:|--:|--:|
-| **Word** | | | | | |
-| Create a document | 1.29 ms | 0.96 ms | 0.75 | 0.46 MB | 0.29 MB |
-| Create a document, call `Save` and close it | 2.32 ms | 0.96 ms | 0.42 | 0.59 MB | 0.29 MB |
-| Read the text | 19.77 ms | 6.71 ms | 0.34 | 4.40 MB | 2.24 MB |
-| Read the text of 5,000 paragraphs in ten nested tables | 16.66 ms | 4.45 ms | 0.27 | 2.98 MB | 1.33 MB |
-| Replace text and save | 37.72 ms | 18.74 ms | 0.50 | 5.35 MB | 3.73 MB |
-| Validate | 65.23 ms | 33.06 ms | 0.51 | 24.99 MB | 5.08 MB |
-| **Excel** | | | | | |
-| Create, 10,000 cells | 28.98 ms | 20.55 ms | 0.71 | 8.72 MB | 5.37 MB |
-| Create with `OpenXmlWriter`, 100,000 cells | 226.15 ms | 191.90 ms | 0.85 | 90.23 MB | 54.26 MB |
-| Read the cells | 187.43 ms | 68.65 ms | 0.37 | 35.12 MB | 16.31 MB |
-| Read the cells with `OpenXmlReader` | 112.83 ms | 55.27 ms | 0.49 | 34.60 MB | 15.82 MB |
-| Read the cells of a workbook that is open for editing | 274.69 ms | 68.60 ms | 0.25 | 43.82 MB | 16.61 MB |
-| Update a cell and save | 239.33 ms | 119.99 ms | 0.50 | 35.16 MB | 20.90 MB |
-| **PowerPoint** | | | | | |
-| Read the text | 7.61 ms | 3.99 ms | 0.53 | 3.92 MB | 2.81 MB |
-| Replace text and save | 13.59 ms | 11.67 ms | 0.86 | 18.70 MB | 17.15 MB |
-| Add a slide and save | 8.37 ms | 8.18 ms | 0.98 | 8.96 MB | 8.56 MB |
-
-The twelve benchmarks of single elements took 27% to 99% less time.
-
-Measured on 2026-12-31 with commit [`7fc0125e`](https://github.com/Papyrine/OfficeOpenXml/commit/7fc0125e53e8ec361739b69a7bcca32edbdd4527), on .NET Framework 4.8 and the same computer. This is from one process for each library, so it is less certain than the tables above. First use isn't in the table, because one process only gives one time for it. To measure again:
-
-```bash
-dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -p:NetFramework=true --artifacts-path <another folder> -- --filter "*Scenarios*" --launchCount 1
-```
-
 ## Namespaces
 
 `DocumentFormat.OpenXml` is now `OfficeOpenXml`, in every namespace that starts with it. For example, `DocumentFormat.OpenXml.Wordprocessing` is now `OfficeOpenXml.Wordprocessing`. The rest of each namespace is the same, and so are the type names.
