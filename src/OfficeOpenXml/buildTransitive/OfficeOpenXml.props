@@ -18,6 +18,8 @@
   -->
 
   <ItemGroup Condition="'$(OfficeOpenXmlAliases)' == 'W'">
+    <Using Include="OfficeOpenXml.Word.AppendOptions" Alias="WAppendOptions" />
+    <Using Include="OfficeOpenXml.Word.AppendStyles" Alias="WAppendStyles" />
     <Using Include="OfficeOpenXml.Word.BlockContainer" Alias="WBlockContainer" />
     <Using Include="OfficeOpenXml.Word.BlockContainerView" Alias="WBlockContainerView" />
     <Using Include="OfficeOpenXml.Word.Body" Alias="WBody" />
@@ -118,6 +120,8 @@
   </ItemGroup>
 
   <ItemGroup Condition="'$(OfficeOpenXmlAliases)' == 'Word'">
+    <Using Include="OfficeOpenXml.Word.AppendOptions" Alias="WordAppendOptions" />
+    <Using Include="OfficeOpenXml.Word.AppendStyles" Alias="WordAppendStyles" />
     <Using Include="OfficeOpenXml.Word.BlockContainer" Alias="WordBlockContainer" />
     <Using Include="OfficeOpenXml.Word.BlockContainerView" Alias="WordBlockContainerView" />
     <Using Include="OfficeOpenXml.Word.Body" Alias="WordBody" />

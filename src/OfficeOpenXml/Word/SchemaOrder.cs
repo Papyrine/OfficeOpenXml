@@ -45,6 +45,19 @@ public static partial class SchemaOrder
             }
         }
 
+        Add(parent, child);
+    }
+
+    /// <summary>
+    /// Inserts <paramref name="child"/> into <paramref name="parent"/> at its position in the
+    /// schema sequence, after the ones already there under the same name.
+    /// </summary>
+    /// <remarks>
+    /// For a child that can repeat, such as the <c>w:abstractNum</c> and <c>w:num</c> of a numbering
+    /// part, where <see cref="Place"/> would remove the others.
+    /// </remarks>
+    internal static void Add(OpenXmlCompositeElement parent, OpenXmlElement child)
+    {
         var sequence = SequenceFor(parent);
         var position = sequence == null ? -1 : Array.IndexOf(sequence, Key(child));
         if (position < 0)

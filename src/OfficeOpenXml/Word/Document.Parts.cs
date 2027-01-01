@@ -19,6 +19,7 @@ public sealed partial class Document
     uint? lastDrawingId;
     int nextBookmarkId = -1;
     int nextFootnoteId = -1;
+    int nextEndnoteId = -1;
 
     // The body of every footnote added, kept so that a flush reaches it. The content callback is
     // handed the container, and is free to hold on to it or to a paragraph or table it adds there
@@ -89,42 +90,28 @@ public sealed partial class Document
 
     // The id is unique across the document rather than per part, so every part that can hold a
     // drawing is looked at, not just the body.
-    uint LargestDrawingId()
-    {
-        OpenXmlPartRootElement?[] roots =
-        [
-            MainPart.Document,
-            ..MainPart.HeaderParts.Select(_ => _.Header),
-            ..MainPart.FooterParts.Select(_ => _.Footer),
-            MainPart.FootnotesPart?.Footnotes,
-            MainPart.EndnotesPart?.Endnotes,
-            MainPart.WordprocessingCommentsPart?.Comments
-        ];
-
-        return roots
-            .SelectMany(_ => _?.Descendants<DW.DocProperties>() ?? [])
+    uint LargestDrawingId() =>
+        Stories
+            .SelectMany(_ => _.Descendants<DW.DocProperties>())
             .Select(_ => _.Id?.Value ?? 0)
             .DefaultIfEmpty(0U)
             .Max();
-    }
 
+    /// <summary>
+    /// The next free id for a bookmark, a tracked change or a protected range.
+    /// </summary>
+    /// <remarks>
+    /// These are all annotations with a <c>w:id</c>, and they can be in a header or a note as well
+    /// as in the body.
+    /// </remarks>
     internal int NextBookmarkId()
     {
         if (nextBookmarkId < 0)
         {
-            nextBookmarkId = MainPart.Document?.Body?
-                .Descendants<W.BookmarkStart>()
-                .Select(_ =>
-                {
-                    if (int.TryParse(_.Id?.Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var id))
-                    {
-                        return id;
-                    }
-
-                    return 0;
-                })
-                .DefaultIfEmpty(-1)
-                .Max() + 1 ?? 0;
+            nextBookmarkId = (Stories
+                .SelectMany(_ => _.Descendants())
+                .Select(MarkupImporter.AnnotationId)
+                .Max() ?? -1) + 1;
         }
 
         return nextBookmarkId++;
@@ -135,10 +122,8 @@ public sealed partial class Document
     /// </summary>
     internal int AddFootnote(Action<BlockContainer> content)
     {
-        var part = MainPart.FootnotesPart ?? CreateFootnotesPart();
-        var footnotes = part.Footnotes!;
-
-        var id = NextFootnoteId(footnotes);
+        var footnotes = RequireFootnotesPart().Footnotes!;
+        var id = NextFootnoteId();
         var footnote = new W.Footnote
         {
             Id = id
@@ -175,29 +160,43 @@ public sealed partial class Document
         }
     }
 
-    int NextFootnoteId(W.Footnotes footnotes)
+    internal int NextFootnoteId()
     {
         if (nextFootnoteId < 0)
         {
-            nextFootnoteId = (int) footnotes
-                .Elements<W.Footnote>()
-                .Select(_ => _.Id?.Value ?? 0)
-                .DefaultIfEmpty(0)
-                .Max() + 1;
-            if (nextFootnoteId < 1)
-            {
-                nextFootnoteId = 1;
-            }
+            nextFootnoteId = LargestNoteId(MainPart.FootnotesPart?.Footnotes) + 1;
         }
 
         return nextFootnoteId++;
     }
 
+    internal int NextEndnoteId()
+    {
+        if (nextEndnoteId < 0)
+        {
+            nextEndnoteId = LargestNoteId(MainPart.EndnotesPart?.Endnotes) + 1;
+        }
+
+        return nextEndnoteId++;
+    }
+
+    static int LargestNoteId(OpenXmlPartRootElement? notes) =>
+        (int) (notes?
+            .Elements<W.FootnoteEndnoteType>()
+            .Select(_ => _.Id?.Value ?? 0)
+            .Append(0)
+            .Max() ?? 0);
+
     // Word expects the two special notes with ids 0 and -1 to be present; a footnotes part without
     // them opens as a document with a missing separator line.
-    FootnotesPart CreateFootnotesPart()
+    internal FootnotesPart RequireFootnotesPart()
     {
-        var part = MainPart.AddNewPart<FootnotesPart>("rFootnotes");
+        if (MainPart.FootnotesPart is { Footnotes: not null } existing)
+        {
+            return existing;
+        }
+
+        var part = MainPart.FootnotesPart ?? MainPart.AddNewPart<FootnotesPart>("rFootnotes");
         part.Footnotes = new(
             new W.Footnote(
                 new W.Paragraph(
@@ -207,6 +206,32 @@ public sealed partial class Document
                 Id = -1
             },
             new W.Footnote(
+                new W.Paragraph(
+                    new W.Run(new W.ContinuationSeparatorMark())))
+            {
+                Type = W.FootnoteEndnoteValues.ContinuationSeparator,
+                Id = 0
+            });
+        return part;
+    }
+
+    internal EndnotesPart RequireEndnotesPart()
+    {
+        if (MainPart.EndnotesPart is { Endnotes: not null } existing)
+        {
+            return existing;
+        }
+
+        var part = MainPart.EndnotesPart ?? MainPart.AddNewPart<EndnotesPart>("rEndnotes");
+        part.Endnotes = new(
+            new W.Endnote(
+                new W.Paragraph(
+                    new W.Run(new W.SeparatorMark())))
+            {
+                Type = W.FootnoteEndnoteValues.Separator,
+                Id = -1
+            },
+            new W.Endnote(
                 new W.Paragraph(
                     new W.Run(new W.ContinuationSeparatorMark())))
             {

@@ -240,12 +240,15 @@ public sealed partial class Document :
     /// </remarks>
     internal void EnableEvenAndOddHeaders()
     {
-        var part = MainPart.DocumentSettingsPart ??
-                   MainPart.AddNewPart<DocumentSettingsPart>(settingsRelationshipId);
-        var settings = part.Settings ??= new();
-        if (settings.GetFirstChild<W.EvenAndOddHeaders>() == null)
+        var settings = RequireSettings();
+        var existing = settings.GetFirstChild<W.EvenAndOddHeaders>();
+        if (existing == null)
         {
             SchemaOrder.Place(settings, new W.EvenAndOddHeaders());
+        }
+        else if (existing.Val?.Value == false)
+        {
+            existing.Val = null;
         }
     }
 

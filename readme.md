@@ -10,7 +10,7 @@ This is a fork of Microsoft's [Open XML SDK](https://github.com/dotnet/Open-XML-
 
 Most of the API is low level. It has a class for each XML element in the file formats, so using it well takes some knowledge of [how the formats work](https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk). On top of that, there are two APIs that the Open XML SDK doesn't have:
 
-* [`OfficeOpenXml.Word`](docs/Word.md) builds and reads Word documents, and takes care of the details that are easy to get wrong.
+* [`OfficeOpenXml.Word`](docs/Word.md) builds and reads Word documents, and takes care of the details that are easy to get wrong. It can also [append one document to another](docs/Word.md#appending-another-document), and each keeps its look.
 * [`OfficeOpenXml.Streaming`](docs/Streaming.md) writes Word, Excel and PowerPoint files to streams that can't seek, such as HTTP responses. It needs .NET 10 or later.
 
 A second package, [`OfficeOpenXml.Html`](docs/Html.md), converts HTML to Word and Excel content.

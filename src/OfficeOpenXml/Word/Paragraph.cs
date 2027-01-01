@@ -171,6 +171,23 @@ public partial class Paragraph
             return;
         }
 
-        element.ParagraphProperties = (format ?? new()).ToProperties(markFont);
+        // A section that ends on this paragraph is stored in its properties. That isn't formatting,
+        // and appending a document puts it there after the paragraph was built.
+        var existing = element.ParagraphProperties;
+        var section = existing?.SectionProperties;
+        section?.Remove();
+        var properties = (format ?? new()).ToProperties(markFont);
+        if (section != null)
+        {
+            properties ??= new();
+            properties.SectionProperties = section;
+            // Only the appending writes this attribute.
+            if (existing!.SpacingBetweenLines?.AfterLines != null)
+            {
+                SectionImporter.RemoveSpaceAfter(properties);
+            }
+        }
+
+        element.ParagraphProperties = properties;
     }
 }

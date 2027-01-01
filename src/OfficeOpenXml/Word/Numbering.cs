@@ -175,7 +175,7 @@ public class Numbering
             _ => "Wingdings"
         };
 
-    int AllocateAbstractId()
+    internal int AllocateAbstractId()
     {
         if (nextAbstractId < 0)
         {
@@ -189,7 +189,7 @@ public class Numbering
         return nextAbstractId++;
     }
 
-    int AllocateNumberingId()
+    internal int AllocateNumberingId()
     {
         if (nextNumberingId < 0)
         {
@@ -208,6 +208,16 @@ public class Numbering
 
     const string numberingRelationshipId = "rNumbering";
 
+    /// <summary>
+    /// The root of the numbering part, which is added when the document has none.
+    /// </summary>
+    internal W.Numbering RequireRoot()
+    {
+        var part = document.MainPart.NumberingDefinitionsPart ??
+                   document.MainPart.AddNewPart<NumberingDefinitionsPart>(numberingRelationshipId);
+        return part.Numbering ??= new();
+    }
+
     internal void Save()
     {
         if (pending.Count == 0)
@@ -215,21 +225,20 @@ public class Numbering
             return;
         }
 
-        var part = document.MainPart.NumberingDefinitionsPart ??
-                   document.MainPart.AddNewPart<NumberingDefinitionsPart>(numberingRelationshipId);
-        var root = part.Numbering ??= new();
+        var root = RequireRoot();
 
         foreach (var entry in pending.Where(_ => _.CreateAbstract))
         {
-            root.AppendChild(BuildAbstract(entry.Definition));
+            SchemaOrder.Add(root, BuildAbstract(entry.Definition));
         }
 
         // Every abstractNum has to precede every num in the part: the schema sequences them, and
-        // Word rejects the file otherwise. Since abstracts are written first and instances second,
-        // and both append, the order falls out — but only because the two loops are separate.
+        // Word rejects the file otherwise. Appending would do for a new part, but an opened
+        // document has the nums of its own lists there already.
         foreach (var entry in pending)
         {
-            root.AppendChild(
+            SchemaOrder.Add(
+                root,
                 new W.NumberingInstance(
                     new W.AbstractNumId
                     {

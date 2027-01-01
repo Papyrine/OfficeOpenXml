@@ -24,6 +24,8 @@ public class Styles :
         }
     }
 
+    internal W.Styles Element => Root;
+
     internal const string RelationshipId = "rStyles";
 
     /// <summary>
@@ -223,13 +225,17 @@ public class Styles :
     IEnumerator IEnumerable.GetEnumerator() =>
         GetEnumerator();
 
-    internal void Save()
+    internal void Flush()
     {
         foreach (var style in cache.Values)
         {
             style.Flush();
         }
+    }
 
+    internal void Save()
+    {
+        Flush();
         document.MainPart.StyleDefinitionsPart?.Styles?.Save();
     }
 }

@@ -20,26 +20,30 @@ public sealed class DocumentView :
     IDisposable
 {
     readonly WordprocessingDocument package;
-    readonly bool ownsPackage;
     bool disposed;
 
-    DocumentView(WordprocessingDocument package, bool ownsPackage)
+    DocumentView(WordprocessingDocument package, Document? builder = null)
     {
         this.package = package;
-        this.ownsPackage = ownsPackage;
+        Builder = builder;
     }
+
+    /// <summary>
+    /// The document being built that this is a view of, or null for a document that was opened.
+    /// </summary>
+    internal Document? Builder { get; }
 
     /// <summary>
     /// Reads a document from a stream.
     /// </summary>
     public static DocumentView Open(Stream stream) =>
-        new(WordprocessingDocument.Open(stream, false), true);
+        new(WordprocessingDocument.Open(stream, false));
 
     /// <summary>
     /// Reads a document from a file.
     /// </summary>
     public static DocumentView Open(string path) =>
-        new(WordprocessingDocument.Open(path, false), true);
+        new(WordprocessingDocument.Open(path, false));
 
     /// <summary>
     /// Reads a document from its bytes.
@@ -56,7 +60,7 @@ public sealed class DocumentView :
     public static DocumentView Of(Document document)
     {
         document.Flush();
-        return new(document.Package, false);
+        return new(document.Package, document);
     }
 
     /// <summary>
@@ -242,7 +246,7 @@ public sealed class DocumentView :
         disposed = true;
         // A view taken of a document still being built does not own the package, and closing it
         // would take the builder down with it.
-        if (ownsPackage)
+        if (Builder == null)
         {
             package.Dispose();
         }

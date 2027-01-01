@@ -167,6 +167,102 @@ Word surprises come from, and one in particular: **a paragraph style outranks a 
 branding a table's font through its table style alone silently loses to whatever `Normal` says.
 
 
+## Appending another document
+
+`Document.Append` adds the whole of another document to the end of this one:
+
+<!-- snippet: AppendingADocument -->
+<a id='snippet-AppendingADocument'></a>
+```cs
+using var document = Document.OpenForAppend(letter);
+
+using (var source = DocumentView.Open(report))
+{
+    document.Append(source);
+}
+
+// Anything added after this goes below the report.
+document.Body.Paragraph("End of the report.");
+
+var merged = document.ToArray();
+```
+<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L194-L208' title='Snippet source file'>snippet source</a> | <a href='#snippet-AppendingADocument' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
+
+Each document looks in the merged file as it did on its own:
+
+- **Pages.** Every section keeps its page size, orientation, margins, columns, borders, headers and
+  footers. A document without headers doesn't get the ones of the document before it.
+- **Styles.** A style that is the same in both is used for both. One that differs is added under a new
+  name, such as `heading 1 (2)`. Only styles that are used are added.
+- **Fonts, spacing and colours.** The default font and spacing and the theme are stored once per
+  document. Where they differ, the values are written into the added styles and content. Embedded
+  fonts are copied.
+- **Lists** start at their own first number. So do numbered headings.
+- **Pictures, charts, SmartArt, embedded objects, links, footnotes, endnotes, comments and tracked
+  changes** come along, with new ids where theirs are taken. A bookmark whose name is taken is
+  renamed, and so are the links and fields that refer to it.
+
+The appended document is only read. It can be a `DocumentView.Of` a document that is still being
+built. To start with an empty document, append to a `Document.Create()`, which leaves no blank first
+page.
+
+`AppendOptions` changes how a document is added:
+
+<!-- snippet: AppendingWithOptions -->
+<a id='snippet-AppendingWithOptions'></a>
+```cs
+using var document = Document.Create();
+
+foreach (var chapter in chapters)
+{
+    using var source = DocumentView.Open(chapter);
+    document.Append(
+        source,
+        new()
+        {
+            Start = SectionStart.OddPage,
+            Styles = AppendStyles.UseExisting,
+            RestartPageNumbers = true
+        });
+}
+```
+<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L221-L238' title='Snippet source file'>snippet source</a> | <a href='#snippet-AppendingWithOptions' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
+
+| | |
+|---|---|
+| `Start` | Where the document begins: on the next page, which is the default, on the next odd or even page, or on the same page. |
+| `Styles` | `KeepLook`, the default, is described above. `UseExisting` gives the added document the look of the existing one. Styles are matched by name, and only missing ones are added. |
+| `RestartPageNumbers` | Starts the page numbers at 1. By default they run on, unless the document states where its own start. |
+
+### What is shared after that
+
+Word has one of these for the whole file, so the first document's apply:
+
+- The compatibility mode and its flags. So a document in Word 2007 mode can look slightly different
+  once it is added to one in the current mode.
+- The distance of the default tab stops, mirrored margins, hyphenation, and the line breaking and
+  punctuation rules of East Asian text.
+- The background colour of the page, and the font of line numbers.
+- The document properties, such as the title, and macros.
+
+An empty document takes these from the first one that is appended, apart from the compatibility mode,
+the font of line numbers, the properties and macros.
+
+Some content changes with the document that it is in:
+
+- The total number of pages, captions and the numbers of footnotes and endnotes run on. Line numbers
+  start again.
+- The lines above footnotes and endnotes are the ones of the first document that has notes.
+- Updating a table of contents in Word makes it cover the whole merged document.
+- Content controls keep their text, but lose the link to their data.
+- Word adds an empty page where page numbers restart after an odd page, if the document has different
+  headers for odd and even pages.
+- A shape that gets its outline, fill or shadow from the theme keeps its colours, but the effects are
+  those of the first document's theme.
+
+
 ## Table styles
 
 A table style is mostly its conditional blocks: the whole-table formatting is the base, and the
@@ -325,7 +421,7 @@ var raw = table.ToOpenXml();
 using var document = Document.Create();
 document.Body.AppendElement(raw);
 ```
-<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L193-L201' title='Snippet source file'>snippet source</a> | <a href='#snippet-EscapeHatch' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Tests/Word/WordSamples.cs#L250-L258' title='Snippet source file'>snippet source</a> | <a href='#snippet-EscapeHatch' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 This is deliberate and load-bearing. A library that adopts this does so a piece at a time,

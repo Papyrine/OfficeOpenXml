@@ -4,6 +4,8 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 
 ## 0.8.0
 
+- `Document.Append` in `OfficeOpenXml.Word` adds the whole of another Word document to the end of one. Each document keeps its page sizes, margins, headers, footers, styles, fonts, spacing, colours and lists. `AppendOptions` can start it on an odd page, restart its page numbers, or give it the styles of the first document. https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/Word.md#appending-another-document
+- Adding a list with `OfficeOpenXml.Word` to a document that already has lists now writes valid XML. The definition of the new list was after the existing lists, where the schema doesn't allow it.
 - `AddChild` no longer removes children that can occur many times. Adding a `Paragraph` to a `Body` removed all its paragraphs and tables, and adding a `Cell` to a `Row` removed the other cells, without an error. It now only removes a child that the schema doesn't allow beside the new one, such as the `MergeCells` that a worksheet already has. So code that used it to replace something that can occur many times, such as a `ConditionalFormatting`, now gets a second one. Remove the old one first.
 - The properties of `Source` and `AuthorList` in a bibliography, and of `ShowEventRecordList` in PowerPoint, no longer remove each other. A `Source` only kept the one that was set last, such as its year, and lost its title.
 - `AddChild` and properties such as `Slide.SlideExtensionList` no longer put a child first that belongs last. It happened when the last child was an `mc:AlternateContent`, a comment or an unknown element, as in a worksheet that ends with form controls or a slide with a Morph transition. Excel and PowerPoint refused to open those files.

@@ -186,6 +186,63 @@ public class WordSamples
     }
 
     [Test]
+    public async Task AppendingADocument()
+    {
+        var letter = BuildSource();
+        var report = BuildSource();
+
+        #region AppendingADocument
+
+        using var document = Document.OpenForAppend(letter);
+
+        using (var source = DocumentView.Open(report))
+        {
+            document.Append(source);
+        }
+
+        // Anything added after this goes below the report.
+        document.Body.Paragraph("End of the report.");
+
+        var merged = document.ToArray();
+
+        #endregion
+
+        DocumentAssert.IsValid(merged);
+        using var read = DocumentView.Open(merged);
+        await Assert.That(read.Body.Paragraphs.Count(_ => _.Text == "Delivery update")).IsEqualTo(2);
+        await Assert.That(read.Body.Paragraphs.Last().Text).IsEqualTo("End of the report.");
+    }
+
+    [Test]
+    public async Task AppendingWithOptions()
+    {
+        var chapters = new[] { BuildSource(), BuildSource() };
+
+        #region AppendingWithOptions
+
+        using var document = Document.Create();
+
+        foreach (var chapter in chapters)
+        {
+            using var source = DocumentView.Open(chapter);
+            document.Append(
+                source,
+                new()
+                {
+                    Start = SectionStart.OddPage,
+                    Styles = AppendStyles.UseExisting,
+                    RestartPageNumbers = true
+                });
+        }
+
+        #endregion
+
+        DocumentAssert.IsValid(document);
+        var read = DocumentView.Of(document);
+        await Assert.That(read.Body.Paragraphs.Count(_ => _.Text == "Delivery update")).IsEqualTo(2);
+    }
+
+    [Test]
     public void EscapeHatch()
     {
         var table = Table.Create().Row("a", "b");

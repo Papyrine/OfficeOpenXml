@@ -342,6 +342,24 @@ public class ReadTests
         await Assert.That(second.NumberingId).IsGreaterThan(firstId);
     }
 
+    // Every definition of a list has to come before the first numbering that uses one, also when
+    // the document had lists already.
+    [Test]
+    public void AListAddedToADocumentWithListsGoesBeforeTheirNumberings()
+    {
+        byte[] bytes;
+        using (var written = WDocument.Create())
+        {
+            written.Builder.ListItem(written.Numbering.AddNumbered()).Writeln("one");
+            bytes = written.ToArray();
+        }
+
+        using var reopened = WDocument.OpenForAppend(bytes);
+        reopened.Builder.ListItem(reopened.Numbering.AddBullet()).Writeln("two");
+
+        DocumentAssert.IsValid(reopened);
+    }
+
     static WDocumentView Read(Action<WDocument> build)
     {
         using var document = WDocument.Create();
