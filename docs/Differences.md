@@ -19,7 +19,7 @@ Both can be used in the same project, for example when a library depends on upst
 
 A second package, `OfficeOpenXml.Html`, converts HTML to Word and Excel content. It is built on this library and has the same version. It was the OpenXmlHtml package, which uses upstream's package. See [Html.md](Html.md).
 
-On .NET Framework, `OfficeOpenXml` depends on the `Microsoft.Bcl.HashCode` package. Upstream's packages have their own copy of that type instead.
+On .NET Framework, `OfficeOpenXml` depends on the `Microsoft.Bcl.HashCode` and `System.Memory` packages. Upstream's packages have their own copies of the types instead.
 
 The debugging symbols are inside the assembly. Upstream publishes them separately, as `.snupkg` packages.
 
@@ -229,7 +229,7 @@ These come from [OpenXmlKit](https://github.com/Papyrine/OpenXmlKit), which was 
 - **`OfficeOpenXml.Streaming`** writes docx, xlsx and pptx files to streams that can't seek. It isn't in the net472 assembly. See [Streaming.md](Streaming.md).
 - **`OfficeOpenXml.XmlChars`** removes the characters that XML doesn't allow from text.
 
-The overloads of `Color.TryParse`, `Color.TryParseArgb` and `XmlChars.Strip` that take a `ReadOnlySpan<char>` aren't in the net472 assembly.
+On .NET Framework, `HexBinaryValue` has `TryWriteBytes`, and a `Create` that takes a `ReadOnlySpan<byte>`. Upstream only has them on .NET.
 
 `OpenXmlElement.Append(OpenXmlElement)` is from upstream's pull request [#2173](https://github.com/dotnet/Open-XML-SDK/pull/2173), which isn't merged there. Calls with one element use it without a change to the code, and no longer create an array. `Append(null)` no longer compiles, because `null` can now be an element or an array. It did nothing, so remove the call, or cast `null` to `OpenXmlElement?`.
 
@@ -315,20 +315,20 @@ Release build sizes in KB, built with the same settings and without debugging sy
 
 | Assembly | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml** | **7,113** | **7,169** |
+| **This fork: OfficeOpenXml** | **7,117** | **7,169** |
 | Upstream: all four | 8,698 | 8,577 |
 | DocumentFormat.OpenXml | 7,894 | 7,786 |
 | DocumentFormat.OpenXml.Framework | 455 | 455 |
 | DocumentFormat.OpenXml.Features | 27 | 21 |
 | DocumentFormat.OpenXml.Linq | 322 | 316 |
 
-The assembly in the package also contains its symbols, which makes it 7,913 KB on net472 and 7,970 KB on net10.0. Apps published with native AOT don't include them.
+The assembly in the package also contains its symbols, which makes it 7,918 KB on net472 and 7,970 KB on net10.0. Apps published with native AOT don't include them.
 
-[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,866 KB on net472 and 7,789 KB on net10.0.
+[Squash](https://github.com/SimonCropp/Squash) makes it smaller, by trimming internal code that nothing uses, such as most of Polyfill. Without it, the assembly would be 7,980 KB on net472 and 7,789 KB on net10.0.
 
 The code that sets up the attributes of the elements is also smaller. It gives the name of each property, where upstream's gives an expression such as `_ => _.Id`, which is compiled to code that creates several objects. There are 8,545 of them here, and 8,510 upstream.
 
-It is also smaller than upstream's main package with Framework, which that package brings in: by 1,236 KB on net472 and 1,072 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 366 KB of the assembly on net472, which only has the first of them, and 416 KB on net10.0. Appending a document to another is 96 KB of that.
+It is also smaller than upstream's main package with Framework, which that package brings in: by 1,232 KB on net472 and 1,072 KB on net10.0. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` make up 366 KB of the assembly on net472, which only has the first of them, and 416 KB on net10.0. Appending a document to another is 96 KB of that.
 
 ### Documentation files
 
@@ -336,7 +336,7 @@ Each assembly comes with an XML file of its documentation comments, which editor
 
 | Documentation file | net472 | net10.0 |
 |---|--:|--:|
-| **This fork: OfficeOpenXml.xml** | **5,830** | **5,875** |
+| **This fork: OfficeOpenXml.xml** | **5,835** | **5,875** |
 | Upstream: all four | 20,013 | 19,990 |
 | DocumentFormat.OpenXml.xml | 13,977 | 13,977 |
 | DocumentFormat.OpenXml.Framework.xml | 536 | 534 |

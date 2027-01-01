@@ -1,12 +1,3 @@
-#if NET
-using Characters = System.ReadOnlySpan<char>;
-#else
-// ReadOnlySpan is in System.Memory on .NET Framework, which this library doesn't depend on
-using Characters = string;
-#endif
-// On .NET Framework, that makes every string look like a use of the alias
-// ReSharper disable UseSymbolAlias
-
 namespace OfficeOpenXml.Word;
 
 /// <summary>
@@ -76,7 +67,6 @@ public readonly record struct Color
         return ParseText(value, out color);
     }
 
-#if NET
     /// <summary>
     /// Parses <c>#RRGGBB</c>, <c>RRGGBB</c>, <c>#RGB</c> or the literal <c>auto</c>.
     /// </summary>
@@ -85,11 +75,10 @@ public readonly record struct Color
     /// it came from, and a colour is a slice of that. Offering only the string form would put a
     /// ToString on every one of those boundaries, for text that is being read rather than kept.
     /// </remarks>
-    public static bool TryParse(Characters value, out Color color) =>
+    public static bool TryParse(ReadOnlySpan<char> value, out Color color) =>
         ParseText(value, out color);
-#endif
 
-    static bool ParseText(Characters value, out Color color)
+    static bool ParseText(ReadOnlySpan<char> value, out Color color)
     {
         color = Auto;
 
@@ -170,13 +159,11 @@ public readonly record struct Color
         return ParseArgbText(value, out color);
     }
 
-#if NET
     /// <inheritdoc cref="TryParseArgb(string?, out Color)"/>
-    public static bool TryParseArgb(Characters value, out Color color) =>
+    public static bool TryParseArgb(ReadOnlySpan<char> value, out Color color) =>
         ParseArgbText(value, out color);
-#endif
 
-    static bool ParseArgbText(Characters value, out Color color)
+    static bool ParseArgbText(ReadOnlySpan<char> value, out Color color)
     {
         var span = value.Trim();
         if (span.Length > 0 &&

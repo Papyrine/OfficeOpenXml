@@ -69,7 +69,7 @@ public class ReadAfterSaveTests
     // The part for the relationships of the main part doesn't exist before
     [Test]
     public Task FirstPartOfAPart() =>
-        ChangeOpened(_ => AddPart(_));
+        ChangeOpened(AddPart);
 
     [Test]
     public Task FirstLinkOfAPart() =>

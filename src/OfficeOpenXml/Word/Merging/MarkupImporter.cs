@@ -23,7 +23,7 @@ sealed class MarkupImporter(Document target, UsedNames used)
     /// The name that a bookmark got, or null when it kept its own.
     /// </summary>
     internal string? NewBookmark(string name) =>
-        bookmarks.TryGetValue(name, out var renamed) ? renamed : null;
+        bookmarks.GetValueOrDefault(name);
 
     internal void Apply(OpenXmlElement element)
     {

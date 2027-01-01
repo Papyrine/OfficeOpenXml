@@ -158,4 +158,4 @@ These are rare, and not in the user docs:
 
 ## Parsing text
 
-Methods that parse text take a `ReadOnlySpan<char>`, and have an overload for `string`, because callers often have a slice of something longer. .NET Framework has no spans without another package, so only the `string` overload exists there. In those files, the `Characters` alias is whichever type the framework has.
+Methods that parse text take a `ReadOnlySpan<char>`, and have an overload for `string`, because callers often have a slice of something longer.

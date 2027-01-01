@@ -92,8 +92,10 @@ public class OpenXmlPackageTest
             await Assert.That(changedDocEnumerator.MoveNext()).IsTrue();
             if (originalPart is not (MainDocumentPart or StyleDefinitionsPart))
             {
-                await Assert.That(changedDocEnumerator.Current.GetType()).IsEqualTo(originalPart.GetType());
-                await Assert.That(changedDocEnumerator.Current.GetStream().Length).IsEqualTo(originalPart.GetStream().Length);
+                // ReSharper disable once RedundantSuppressNullableWarningExpression
+                var current = changedDocEnumerator.Current!;
+                await Assert.That(current.GetType()).IsEqualTo(originalPart.GetType());
+                await Assert.That(current.GetStream().Length).IsEqualTo(originalPart.GetStream().Length);
             }
         }
     }

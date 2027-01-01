@@ -215,17 +215,16 @@ sealed class ThemeFlattener
         {
             if (attribute.Value is not { } value ||
                 value.Length == 0 ||
-                value[value.Length - 1] != ']')
+                value[^1] != ']')
             {
                 continue;
             }
 
             var start = value.LastIndexOf(" [", StringComparison.Ordinal);
             if (start <= 0 ||
-                !value
-                    .Skip(start + 2)
-                    .Take(value.Length - start - 3)
-                    .All(_ => _ is >= '0' and <= '9'))
+                value
+                    .AsSpan(start + 2, value.Length - start - 3)
+                    .ContainsAnyExceptInRange('0', '9'))
             {
                 continue;
             }

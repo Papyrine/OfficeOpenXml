@@ -84,7 +84,6 @@ public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
         await Assert.That(bytes).IsNull();
     }
 
-#if NET
     [Test]
     [Arguments("", 0, true)]
     [Arguments("FF01", 2, true)]
@@ -106,7 +105,6 @@ public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
             await Assert.That(Convert.ToHexString(buffer)).IsEqualTo(value!.ToUpperInvariant());
         }
     }
-#endif
 
     [Test]
     public async Task CreateFromBytes()
@@ -142,13 +140,11 @@ public class HexBinaryValueTests : OpenXmlComparableSimpleReferenceTests<string>
         await Assert.That(value.TryGetBytes(out var result)).IsTrue();
         await Assert.That(result.SequenceEqual(bytes)).IsTrue();
 
-#if NET
         var fromSpan = HexBinaryValue.Create(new ReadOnlySpan<byte>(bytes));
         await Assert.That(string.Equals(fromSpan.Value, text, StringComparison.Ordinal)).IsTrue();
 
         var buffer = new byte[bytes.Length];
         await Assert.That(fromSpan.TryWriteBytes(buffer)).IsTrue();
         await Assert.That(buffer.SequenceEqual(bytes)).IsTrue();
-#endif
     }
 }

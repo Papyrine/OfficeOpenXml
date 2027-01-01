@@ -23,7 +23,6 @@ abstract class CompositeParticleValidator(CompositeParticle particleConstraint) 
         }
 
         var child = validationContext.GetFirstChildMc();
-        ValidationErrorInfo errorInfo;
 
         // no children
         if (child is null)
@@ -38,7 +37,7 @@ abstract class CompositeParticleValidator(CompositeParticle particleConstraint) 
 
             if (requiredElements.Count > 0)
             {
-                errorInfo = validationContext.ComposeSchemaValidationError(element, null, "Sch_IncompleteContentExpectingComplex", GetExpectedChildrenMessage(element, requiredElements));
+                var errorInfo = validationContext.ComposeSchemaValidationError(element, null, "Sch_IncompleteContentExpectingComplex", GetExpectedChildrenMessage(element, requiredElements));
                 validationContext.AddError(errorInfo);
             }
 

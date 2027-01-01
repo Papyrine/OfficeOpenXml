@@ -20,11 +20,11 @@ static class CompatibilityRuleAttributesValidator
         }
 
         HashSet<string>? ignorableNamespaces = null;
-        ValidationErrorInfo errorInfo;
 
         if (element.MCAttributes is not null)
         {
             // validate Ignorable attribute
+            ValidationErrorInfo errorInfo;
             if (!string.IsNullOrEmpty(element.MCAttributes.Ignorable))
             {
                 ignorableNamespaces = [];

@@ -536,7 +536,8 @@ public class OpenXmlElementTest
         foreach (var elem in clonedDocument.Descendants())
         {
             await Assert.That(docEnumerator.MoveNext()).IsTrue();
-            var curElem = docEnumerator.Current;
+            // ReSharper disable once RedundantSuppressNullableWarningExpression
+            var curElem = docEnumerator.Current!;
             await Assert.That(elem.GetType()).IsEqualTo(curElem.GetType());
             await Assert.That(elem.NamespaceUri).IsEqualTo(curElem.NamespaceUri);
             await Assert.That(elem.XmlQualifiedName).IsEqualTo(curElem.XmlQualifiedName);

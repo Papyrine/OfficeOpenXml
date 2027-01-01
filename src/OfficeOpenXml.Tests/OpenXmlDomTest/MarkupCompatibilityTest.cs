@@ -3687,7 +3687,7 @@ public class MarkupCompatibilityTest : OpenXmlDomTestBase
             return (host!, null);
         }
 
-        var target = host
+        var target = host!
             .Descendants()
             .Union([host])
             .FirstOrDefault(_ => _.Path() == targetPath);

@@ -112,13 +112,15 @@ sealed class ListImporter(
     // Word takes two definitions with the same nsid for one list.
     string UniqueNsid(string nsid)
     {
-        usedNsids ??= new(
-            target.Numbering
+        usedNsids ??=
+        [
+            with(StringComparer.OrdinalIgnoreCase),
+            .. target.Numbering
                 .RequireRoot()
                 .Elements<W.AbstractNum>()
                 .Select(_ => _.Nsid?.Val?.Value)
-                .OfType<string>(),
-            StringComparer.OrdinalIgnoreCase);
+                .OfType<string>()
+        ];
 
         while (!usedNsids.Add(nsid))
         {

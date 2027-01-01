@@ -24,7 +24,7 @@ class DefaultFeatures : IFeatureCollection
             {
                 if (elementMetadata is null)
                 {
-                    Interlocked.CompareExchange(ref elementMetadata, new ElementMetadataFactoryFeature(), null);
+                    Interlocked.CompareExchange(ref elementMetadata, new(), null);
                 }
 
                 return elementMetadata;

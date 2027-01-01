@@ -205,7 +205,7 @@ public class AppendListTests
         static byte[] Document(byte size) =>
             Create(
                 Item($"Item {size}", 1),
-                numbering: picture + Definition(0, "1A2B3C4D").Replace("""<w:lvlJc""", """<w:lvlPicBulletId w:val="0"/><w:lvlJc""") + Instance(1, 0),
+                numbering: picture + Definition(0, "1A2B3C4D").Replace("<w:lvlJc", """<w:lvlPicBulletId w:val="0"/><w:lvlJc""") + Instance(1, 0),
                 parts: _ => AddPicture(_, size));
 
         using var merged = Append(Document(3), Document(4));

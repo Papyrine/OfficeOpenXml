@@ -138,7 +138,7 @@ public class AppendStyleTests
     {
         var source = Create(
             Text("Added"),
-            defaults + normal.Replace("</w:style>", """<w:rPr><w:i/></w:rPr></w:style>"""));
+            defaults + normal.Replace("</w:style>", "<w:rPr><w:i/></w:rPr></w:style>"));
 
         using var merged = Append(Create(Text("Existing"), defaults + normal), source);
 
@@ -156,7 +156,7 @@ public class AppendStyleTests
     {
         var source = Create(
             Text("Added"),
-            defaults + normal.Replace("</w:style>", """<w:rPr><w:i/></w:rPr></w:style>"""));
+            defaults + normal.Replace("</w:style>", "<w:rPr><w:i/></w:rPr></w:style>"));
 
         using var merged = Append(Create(Text("Existing"), defaults), source);
 

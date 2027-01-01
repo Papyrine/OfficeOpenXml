@@ -265,11 +265,11 @@ public class OpenXmlPackageTests
 
         // Check to see that the Model3DReferenceRelationshippart has content type 'model/gltf-binary'
         var presentationPart = presDoc.PresentationPart;
-        var slidePart = presentationPart!.GetPartsOfType<SlidePart>().FirstOrDefault();
+        var slidePart = presentationPart!.GetPartsOfType<SlidePart>().FirstOrDefault()!;
 
         await Assert.That(slidePart).IsNotNull();
 
-        var model3DReferenceRelationshipPart = slidePart.Model3DReferenceRelationshipParts.FirstOrDefault();
+        var model3DReferenceRelationshipPart = slidePart.Model3DReferenceRelationshipParts.FirstOrDefault()!;
 
         await Assert.That(model3DReferenceRelationshipPart).IsNotNull();
 

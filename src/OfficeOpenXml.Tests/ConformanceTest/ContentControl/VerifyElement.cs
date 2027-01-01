@@ -48,7 +48,7 @@ public static class VerifyElement
                 case TestTagStrings.TagContent03:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    appearance = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().FirstOrDefault();
+                    appearance = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().FirstOrDefault()!;
 
                     await Assert.That(appearance).IsNotNull();
                     await Assert.That(appearance.Val!.Value).IsEqualTo(W15.SdtAppearance.Tags);
@@ -59,7 +59,7 @@ public static class VerifyElement
                 case TestTagStrings.TagContent04:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    appearance = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().FirstOrDefault();
+                    appearance = sdtBlock.SdtProperties!.Descendants<W15.Appearance>().FirstOrDefault()!;
 
                     await Assert.That(appearance).IsNotNull();
                     await Assert.That(appearance.Val!.Value).IsEqualTo(W15.SdtAppearance.Hidden);
@@ -83,7 +83,7 @@ public static class VerifyElement
                 case TestTagStrings.TagContent06:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
 
-                    var color = sdtBlock.SdtProperties!.Descendants<W15.Color>().FirstOrDefault();
+                    var color = sdtBlock.SdtProperties!.Descendants<W15.Color>().FirstOrDefault()!;
 
                     await Assert.That(color).IsNotNull();
                     await Assert.That(color.Val!.Value).IsEqualTo(TestColorValues.TestColor);
@@ -128,7 +128,7 @@ public static class VerifyElement
                 // Tag is "Test1.4.4"
                 case TestTagStrings.TagContent11:
                     sdtBlock = tag.Ancestors<SdtBlock>().First();
-                    var sectionTitle = sdtBlock.Descendants<W15.SectionTitle>().FirstOrDefault();
+                    var sectionTitle = sdtBlock.Descendants<W15.SectionTitle>().FirstOrDefault()!;
 
                     await Assert.That(sectionTitle).IsNotNull();
                     await Assert.That(sectionTitle.Val!.Value).Contains("TEST_TEST");

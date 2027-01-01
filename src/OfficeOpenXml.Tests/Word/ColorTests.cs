@@ -24,7 +24,6 @@ public class ColorTests
         await Assert.That(WColor.TryParse(null, out _)).IsFalse();
     }
 
-#if NET
     [Test]
     public async Task ASliceParsesWithoutBeingMaterialised()
     {
@@ -58,7 +57,6 @@ public class ColorTests
         await Assert.That(WColor.TryParse(default(ReadOnlySpan<char>), out var color)).IsFalse();
         await Assert.That(color.IsAuto).IsTrue();
     }
-#endif
 
     [Test]
     public async Task ArgbHexIsExcelsEightDigitAlphaFirstForm()

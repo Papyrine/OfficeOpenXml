@@ -25,15 +25,15 @@ static class UnitLength
         var (count, units) = GetUnit(text);
 
         if (count == 0 ||
-            !decimal.TryParse(Number(text), styles, NumberFormatInfo.InvariantInfo, out var length) ||
-            System.Math.Abs(length) > int.MaxValue)
+            !decimal.TryParse(text.AsSpan(0, text.Length - 2), styles, NumberFormatInfo.InvariantInfo, out var length) ||
+            Math.Abs(length) > int.MaxValue)
         {
             return false;
         }
 
         // Word writes points with two decimals, which always gives a whole number. It cuts off what is left of any other
         // length, and has 567 twips in a centimeter, so what it reads can be a little less than this.
-        var rounded = System.Math.Round(length * count / units, MidpointRounding.AwayFromZero);
+        var rounded = Math.Round(length * count / units, MidpointRounding.AwayFromZero);
 
         twips = decimal.ToInt64(rounded).ToString(NumberFormatInfo.InvariantInfo);
         return true;
@@ -50,10 +50,4 @@ static class UnitLength
             ('m', 'm') => (14400, 254),
             _ => default,
         };
-
-#if NET
-    static ReadOnlySpan<char> Number(string text) => text.AsSpan(0, text.Length - 2);
-#else
-    static string Number(string text) => text.Substring(0, text.Length - 2);
-#endif
 }

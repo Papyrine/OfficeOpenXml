@@ -276,7 +276,8 @@ public class SameBytesTests
 
         using (var package = Package.Open(stream, FileMode.Open, FileAccess.ReadWrite))
         {
-            var part = package.CreatePart(new(existing, UriKind.Relative), "application/vnd.openxmlformats-package.core-properties+xml");
+            // ReSharper disable once RedundantSuppressNullableWarningExpression
+            var part = package.CreatePart(new(existing, UriKind.Relative), "application/vnd.openxmlformats-package.core-properties+xml")!;
             package.CreateRelationship(part.Uri, TargetMode.Internal, coreRelationship, "core");
             using var writer = new StreamWriter(part.GetStream(FileMode.Create));
             writer.Write("""<coreProperties xmlns="http://schemas.openxmlformats.org/package/2006/metadata/core-properties"/>""");

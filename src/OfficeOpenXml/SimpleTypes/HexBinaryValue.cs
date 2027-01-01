@@ -104,8 +104,6 @@ public class HexBinaryValue : StringValue
         return true;
     }
 
-#if NET
-
     /// <summary>
     /// Attempts to write the bytes associated with this <see cref="HexBinaryValue"/> if available.
     /// </summary>
@@ -122,7 +120,6 @@ public class HexBinaryValue : StringValue
     /// <param name="bytes">A byte array to use to create a new <see cref="HexBinaryValue"/> object.</param>
     /// <returns>A <see cref="HexBinaryValue"/> object that corresponds to the value parameter.</returns>
     public static HexBinaryValue Create(ReadOnlySpan<byte> bytes) => new(Convert.ToHexString(bytes));
-#endif
 
     /// <summary>
     /// Returns a new <see cref="HexBinaryValue"/> object that was created from <paramref name="bytes"/>.

@@ -1,12 +1,12 @@
 // Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
+using Spreadsheet = OfficeOpenXml.Spreadsheet;
+
 /// <summary>
 /// Saving a strict package writes every relationship with its transitional type, and doesn't bring back a relationship
 /// that was removed after the package was opened.
 /// </summary>
-using Spreadsheet = OfficeOpenXml.Spreadsheet;
-
 public class StrictRelationshipSaveTests
 {
     const string strictRelationships = "http://purl.oclc.org/ooxml/officeDocument/relationships";
@@ -233,7 +233,8 @@ public class StrictRelationshipSaveTests
 
     static PackagePart AddPart(Package package, string uri, string contentType, string xml)
     {
-        var part = package.CreatePart(new(uri, UriKind.Relative), contentType);
+        // ReSharper disable once RedundantSuppressNullableWarningExpression
+        var part = package.CreatePart(new(uri, UriKind.Relative), contentType)!;
         var bytes = Encoding.UTF8.GetBytes(xml);
 
         using var partStream = part.GetStream(FileMode.Create, FileAccess.Write);

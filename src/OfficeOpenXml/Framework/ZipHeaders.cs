@@ -13,7 +13,7 @@ static class ZipHeaders
     const int entrySize = 46;
 
     // 1980-01-01, the first day a zip file can have, and what Office writes
-    static readonly byte[] time = [0, 0, 0x21, 0];
+    static readonly byte[] time = [.. "\0\0!\0"u8];
 
     /// <summary>
     /// The same time, for entries that are created with <see cref="System.IO.Compression.ZipArchive"/>.
@@ -110,14 +110,11 @@ static class ZipHeaders
             isChanged |= Replace(directory, index + 40, 0);
             isChanged |= Replace(directory, index + 41, 0);
 
-            var hasTime = true;
-            for (var offset = 0; offset < time.Length; offset++)
+            var entryTime = directory.AsSpan(index + 12, time.Length);
+            if (!entryTime.SequenceEqual(time))
             {
-                hasTime &= !Replace(directory, index + 12 + offset, time[offset]);
-            }
+                time.CopyTo(entryTime);
 
-            if (!hasTime)
-            {
                 // Each entry has the time again, in front of its content
                 stream.Position = ReadUInt32(directory, index + 42) + 10;
                 stream.Write(time, 0, time.Length);

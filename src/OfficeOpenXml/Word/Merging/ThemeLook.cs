@@ -95,7 +95,7 @@ sealed class ThemeLook
             _ => reference
         };
 
-        return fonts.TryGetValue(key, out var font) ? font : null;
+        return fonts.GetValueOrDefault(key);
     }
 
     /// <summary>
@@ -120,7 +120,7 @@ sealed class ThemeLook
             _ => reference
         };
 
-        return colors.TryGetValue(key, out var color) ? color : null;
+        return colors.GetValueOrDefault(key);
     }
 
     void ReadFonts(A.FontScheme? scheme, W.ThemeFontLanguages? languages)

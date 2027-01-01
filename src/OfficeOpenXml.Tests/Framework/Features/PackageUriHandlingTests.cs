@@ -209,7 +209,8 @@ public class PackageUriHandlingTests
     static void AddProblemRelationships(Stream stream)
     {
         using var package = Package.Open(stream, FileMode.Open);
-        var part = package.CreatePart(PackUriHelper.GetRelationshipPartUri(part1.Uri), "application/vnd.openxmlformats-package.relationships+xml");
+        // ReSharper disable once RedundantSuppressNullableWarningExpression
+        var part = package.CreatePart(PackUriHelper.GetRelationshipPartUri(part1.Uri), "application/vnd.openxmlformats-package.relationships+xml")!;
 
         using (var partStream = part.GetStream(FileMode.Create, FileAccess.Write))
         {

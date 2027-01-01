@@ -105,13 +105,12 @@ class AnyParticleValidator : IParticleValidator
         else
         {
             // try to match multiple times.
-            ParticleMatchInfo nextParticleMatchInfo;
             var matchCount = 0;
             var next = particleMatchInfo.StartElement;
 
             while (next is not null && ParticleConstraint.MaxOccursGreaterThan(matchCount))
             {
-                nextParticleMatchInfo = new(next);
+                var nextParticleMatchInfo = new ParticleMatchInfo(next);
                 TryMatchOnce(ref nextParticleMatchInfo, validationContext);
 
                 if (nextParticleMatchInfo.Match == ParticleMatch.Nomatch)

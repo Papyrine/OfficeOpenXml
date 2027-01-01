@@ -1,6 +1,3 @@
-using System.IO.Packaging;
-using OfficeOpenXml.Packaging;
-using OfficeOpenXml.Presentation;
 using OfficeOpenXml.Wordprocessing;
 using S = OfficeOpenXml.Spreadsheet;
 
@@ -38,7 +35,7 @@ public class PropertiesPartTests
         {
             document.PackageProperties.Title = "title";
             document.Save();
-            await Assert.That(() => document.AddCoreFilePropertiesPart()).Throws<OpenXmlPackageException>();
+            await Assert.That(document.AddCoreFilePropertiesPart).Throws<OpenXmlPackageException>();
         }
 
         await Assert.That(Read(stream)).IsEqualTo("title in 1 part");
@@ -52,14 +49,14 @@ public class PropertiesPartTests
         workbook.PackageProperties.Title = "title";
         workbook.Save();
         await Assert.That(workbook.CoreFilePropertiesPart).IsNotNull();
-        await Assert.That(() => workbook.AddCoreFilePropertiesPart()).Throws<OpenXmlPackageException>();
+        await Assert.That(workbook.AddCoreFilePropertiesPart).Throws<OpenXmlPackageException>();
 
         using var presentation = PresentationDocument.Create(new MemoryStream(), PresentationDocumentType.Presentation);
-        presentation.AddPresentationPart().Presentation = new Presentation();
+        presentation.AddPresentationPart().Presentation = new();
         presentation.PackageProperties.Title = "title";
         presentation.Save();
         await Assert.That(presentation.CoreFilePropertiesPart).IsNotNull();
-        await Assert.That(() => presentation.AddCoreFilePropertiesPart()).Throws<OpenXmlPackageException>();
+        await Assert.That(presentation.AddCoreFilePropertiesPart).Throws<OpenXmlPackageException>();
     }
 
     [Test]
@@ -185,7 +182,7 @@ public class PropertiesPartTests
             document.PackageProperties.Title = "title";
             document.Save();
             await Assert.That(document.CoreFilePropertiesPart).IsNotNull();
-            await Assert.That(() => document.AddCoreFilePropertiesPart()).Throws<OpenXmlPackageException>();
+            await Assert.That(document.AddCoreFilePropertiesPart).Throws<OpenXmlPackageException>();
         }
 
         await Assert.That(Read(stream)).IsEqualTo("title in 1 part");

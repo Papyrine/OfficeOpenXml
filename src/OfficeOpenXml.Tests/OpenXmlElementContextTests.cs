@@ -8,7 +8,7 @@ public class OpenXmlElementContextTests
     [Test]
     public async Task DefaultMarkupCompatibilitySettings()
     {
-        var context = new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new ElementMetadataFactoryFeature());
+        var context = new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new());
 
         await Assert.That(context.MCSettings).IsNotNull();
         await Assert.That(context.MCSettings).IsSameReferenceAs(context.MCSettings);
@@ -20,7 +20,7 @@ public class OpenXmlElementContextTests
     [Test]
     public async Task SetMarkupCompatibility()
     {
-        var context = new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new ElementMetadataFactoryFeature());
+        var context = new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new());
         var settings = new MarkupCompatibilityProcessSettings(MarkupCompatibilityProcessMode.NoProcess, FileFormatVersions.Office2010);
 
         context.MCSettings = settings;
@@ -46,7 +46,7 @@ public class OpenXmlElementContextTests
     [Test]
     public async Task ElementInsertingEventTest()
     {
-        var context = new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new ElementMetadataFactoryFeature());
+        var context = new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new());
         var element = Substitute.For<OpenXmlElement>();
         var parent = Substitute.For<OpenXmlElement>();
 
@@ -72,7 +72,7 @@ public class OpenXmlElementContextTests
     [Test]
     public async Task ElementInsertedEventTest()
     {
-        var context = new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new ElementMetadataFactoryFeature());
+        var context = new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new());
         var element = Substitute.For<OpenXmlElement>();
         var parent = Substitute.For<OpenXmlElement>();
 
@@ -98,7 +98,7 @@ public class OpenXmlElementContextTests
     [Test]
     public async Task ElementRemovingEventTest()
     {
-        var context = new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new ElementMetadataFactoryFeature());
+        var context = new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new());
         var element = Substitute.For<OpenXmlElement>();
         var parent = Substitute.For<OpenXmlElement>();
 
@@ -124,7 +124,7 @@ public class OpenXmlElementContextTests
     [Test]
     public async Task ElementRemovedEventTest()
     {
-        var context = new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new ElementMetadataFactoryFeature());
+        var context = new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new());
         var element = Substitute.For<OpenXmlElement>();
         var parent = Substitute.For<OpenXmlElement>();
 
@@ -149,7 +149,7 @@ public class OpenXmlElementContextTests
 
     public static IEnumerable<Func<XmlReaderSettings>> GetXmlReaders()
     {
-        yield return () => new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new ElementMetadataFactoryFeature()).XmlReaderSettings;
+        yield return () => new OpenXmlElementContext(new OpenXmlNamespaceResolver(), new()).XmlReaderSettings;
         yield return OpenXmlElementContext.CreateDefaultXmlReaderSettings;
     }
 }

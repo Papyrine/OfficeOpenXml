@@ -38,7 +38,7 @@ public class MaxDepthInPartTests
     public async Task TheLimitIsTheDeepestThatIsRead()
     {
         const int tables = 20;
-        const int deepest = (tables * perTable) + around;
+        const int deepest = tables * perTable + around;
         using var stream = Create(Tables(tables));
 
         using (var document = WordprocessingDocument.Open(stream, false, Limit(deepest)))

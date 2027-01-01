@@ -13,7 +13,8 @@ public class PackageStructureTests
     public async Task OnlyOnePartAllowed() =>
         await Assert.That(Validate(_ =>
             {
-                var part = _.CreatePart(new("/word/styles2.xml", UriKind.Relative), "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml");
+                // ReSharper disable once RedundantSuppressNullableWarningExpression
+                var part = _.CreatePart(new("/word/styles2.xml", UriKind.Relative), "application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml")!;
                 using (var writer = new StreamWriter(part.GetStream(FileMode.Create)))
                 {
                     writer.Write("""<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>""");
@@ -43,7 +44,8 @@ public class PackageStructureTests
     public async Task MediaReferenceNotAllowed() =>
         await Assert.That(Validate(_ =>
             {
-                var video = _.CreatePart(new("/media/video.mp4", UriKind.Relative), "video/mp4");
+                // ReSharper disable once RedundantSuppressNullableWarningExpression
+                var video = _.CreatePart(new("/media/video.mp4", UriKind.Relative), "video/mp4")!;
                 _.GetPart(new("/word/styles.xml", UriKind.Relative)).CreateRelationship(video.Uri, TargetMode.Internal, $"{relationships}video");
             }))
             .IsEquivalentTo(["Pkg_DataPartReferenceIsNotAllowed: The package/part 'StyleDefinitionsPart{/word/styles.xml}' cannot have a relationship that targets part '/media/video.mp4'."]);
@@ -52,7 +54,8 @@ public class PackageStructureTests
     public async Task UnknownPartsAreAllowed() =>
         await Assert.That(Validate(_ =>
             {
-                var part = _.CreatePart(new("/word/other.txt", UriKind.Relative), "text/plain");
+                // ReSharper disable once RedundantSuppressNullableWarningExpression
+                var part = _.CreatePart(new("/word/other.txt", UriKind.Relative), "text/plain")!;
                 _.GetPart(document).CreateRelationship(part.Uri, TargetMode.Internal, "urn:other");
             }))
             .IsEmpty();

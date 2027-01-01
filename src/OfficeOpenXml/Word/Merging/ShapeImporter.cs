@@ -103,7 +103,7 @@ sealed class ShapeImporter(Document target, HashSet<string> used)
     static bool IsStandard(string id) =>
         id.Length > standardType.Length &&
         id.StartsWith(standardType, StringComparison.Ordinal) &&
-        id.Skip(standardType.Length).All(_ => _ is >= '0' and <= '9');
+        !id.AsSpan(standardType.Length).ContainsAnyExceptInRange('0', '9');
 
     HashSet<string> TypesIn(OpenXmlPart part)
     {
@@ -155,8 +155,7 @@ sealed class ShapeImporter(Document target, HashSet<string> used)
             start--;
         }
 
-        var digits = id.Substring(start);
-        return long.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out var number)
+        return long.TryParse(id.AsSpan(start), NumberStyles.None, CultureInfo.InvariantCulture, out var number)
             ? Next(id.Substring(0, start), number)
             : UniqueWithSuffix(id);
     }
@@ -247,5 +246,5 @@ sealed class ShapeImporter(Document target, HashSet<string> used)
     }
 
     string New(string id) =>
-        ids.TryGetValue(id, out var mapped) ? mapped : id;
+        ids.GetValueOrDefault(id, id);
 }

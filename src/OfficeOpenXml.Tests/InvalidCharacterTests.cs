@@ -339,7 +339,7 @@ public class InvalidCharacterTests
             {
                 DataType = CellValues.InlineString
             };
-            workbook.AddWorksheet("One", new(new SheetData()), [new Row(cell)]);
+            workbook.AddWorksheet("One", new(new SheetData()), [new(cell)]);
         }
 
         using var reopened = SpreadsheetDocument.Open(stream, false);

@@ -1,5 +1,4 @@
 using System.Text.RegularExpressions;
-using V = OfficeOpenXml.Validation;
 using W = OfficeOpenXml.Wordprocessing;
 
 /// <summary>
@@ -13,12 +12,12 @@ using W = OfficeOpenXml.Wordprocessing;
 public class AppendEveryDocumentTests
 {
     [Test]
-    public async Task KeepingTheLook() =>
-        await Run(UsualDocument(), new());
+    public Task KeepingTheLook() =>
+        Run(UsualDocument(), new());
 
     [Test]
-    public async Task UsingTheExistingStyles() =>
-        await Run(
+    public Task UsingTheExistingStyles() =>
+        Run(
             UsualDocument(),
             new()
             {
@@ -29,15 +28,15 @@ public class AppendEveryDocumentTests
     /// To a document where everything that could come through is set to something else.
     /// </summary>
     [Test]
-    public async Task ToAnOddDocument() =>
-        await Run(OddDocument(), new());
+    public Task ToAnOddDocument() =>
+        Run(OddDocument(), new());
 
     /// <summary>
     /// Every name and id in the document is taken then.
     /// </summary>
     [Test]
-    public async Task ToItself() =>
-        await Run(null, new());
+    public Task ToItself() =>
+        Run(null, new());
 
     static async Task Run(byte[]? existing, WAppendOptions options)
     {
@@ -263,7 +262,7 @@ public class AppendEveryDocumentTests
 
     static IEnumerable<string> NewErrors(WordprocessingDocument before, WordprocessingDocument after, int times)
     {
-        var validator = new V.OpenXmlValidator(FileFormatVersions.Microsoft365)
+        var validator = new OpenXmlValidator(FileFormatVersions.Microsoft365)
         {
             MaxNumberOfErrors = 0
         };
@@ -284,7 +283,7 @@ public class AppendEveryDocumentTests
 
     // An element in the wrong place is described by what is before it, which can be new. The others
     // have ids in the text, which change.
-    static string Describe(V.ValidationErrorInfo error)
+    static string Describe(ValidationErrorInfo error)
     {
         if (error.RelatedNode is { } related)
         {

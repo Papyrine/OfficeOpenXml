@@ -1,12 +1,6 @@
 #if NET
 using System.Buffers;
-using Characters = System.ReadOnlySpan<char>;
-#else
-// ReadOnlySpan is in System.Memory on .NET Framework, which this library doesn't depend on
-using Characters = string;
 #endif
-// On .NET Framework, that makes every string look like a use of the alias
-// ReSharper disable UseSymbolAlias
 
 namespace OfficeOpenXml;
 
@@ -46,7 +40,6 @@ public static class XmlChars
         return StripFrom(value, suspect) ?? value;
     }
 
-#if NET
     /// <summary>
     /// The given text with anything XML 1.0 forbids removed.
     /// </summary>
@@ -55,7 +48,7 @@ public static class XmlChars
     /// over its input, typically — where going through a string would allocate one per call for
     /// text that virtually never needs changing. Clean input comes back as the same memory.
     /// </remarks>
-    public static Characters Strip(Characters value)
+    public static ReadOnlySpan<char> Strip(ReadOnlySpan<char> value)
     {
         var suspect = IndexOfSuspect(value);
         if (suspect < 0)
@@ -70,7 +63,6 @@ public static class XmlChars
 
         return value;
     }
-#endif
 
     /// <summary>
     /// Whether the text is already free of characters XML 1.0 forbids.
@@ -80,7 +72,7 @@ public static class XmlChars
 
     // Everything before the first suspect is known good, so the per-character walk starts there
     // rather than at the beginning. Null means there was nothing to remove.
-    static string? StripFrom(Characters value, int start)
+    static string? StripFrom(ReadOnlySpan<char> value, int start)
     {
         // The builder stays null when nothing turns out to be invalid, which happens whenever the
         // scan above stopped on a surrogate that proves to be half of a valid pair — pair
@@ -143,7 +135,7 @@ public static class XmlChars
     // in one pass rather than a character at a time.
     static readonly SearchValues<char> suspects = SearchValues.Create(BuildSuspects());
 
-    static int IndexOfSuspect(Characters value) =>
+    static int IndexOfSuspect(ReadOnlySpan<char> value) =>
         value.IndexOfAny(suspects);
 
     static char[] BuildSuspects()
@@ -160,7 +152,7 @@ public static class XmlChars
         return [.. result];
     }
 #else
-    static int IndexOfSuspect(string value)
+    static int IndexOfSuspect(ReadOnlySpan<char> value)
     {
         for (var index = 0; index < value.Length; index++)
         {

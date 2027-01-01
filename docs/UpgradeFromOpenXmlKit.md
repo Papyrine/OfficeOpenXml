@@ -41,8 +41,6 @@ If the project uses [aliases](Word.md#name-collisions), rename the property:
 +<OfficeOpenXmlAliases>W</OfficeOpenXmlAliases>
 ```
 
-On .NET Framework, OpenXmlKit also brought in `System.Memory`. This package doesn't, so add a reference to it if the project's own code uses types such as `Span<T>`.
-
 
 ## 2. Replace the namespaces
 
@@ -78,8 +76,6 @@ using Length = OfficeOpenXml.Word.Length;
 If it needs many of them, turn on the [aliases](Word.md#name-collisions) instead.
 
 **`WXmlChars` or `WordXmlChars` can't be found.** `XmlChars` has no alias, because its name isn't used anywhere else. Use `XmlChars`, with `using OfficeOpenXml;`.
-
-**`Color.TryParse`, `Color.TryParseArgb` or `XmlChars.Strip` doesn't take a `ReadOnlySpan<char>`.** On .NET Framework they only take a string. On .NET they take both.
 
 
 ## 4. Check what behaves differently

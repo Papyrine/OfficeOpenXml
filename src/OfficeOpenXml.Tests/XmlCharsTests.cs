@@ -36,7 +36,6 @@ public class XmlCharsTests
         await Assert.That(XmlChars.Strip("a\uFFFDb")).IsEqualTo("a\uFFFDb");
     }
 
-#if NET
     [Test]
     public async Task CleanSpansComeBackAsTheSameMemory()
     {
@@ -71,7 +70,6 @@ public class XmlCharsTests
             await Assert.That(XmlChars.Strip(value.AsSpan()).ToString()).IsEqualTo(XmlChars.Strip(value)).Because(value);
         }
     }
-#endif
 
     [Test]
     public async Task TextWrittenThroughTheBuildApiIsStripped()

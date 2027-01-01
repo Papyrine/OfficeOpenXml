@@ -27,7 +27,6 @@ class ChoiceParticleValidator : CompositeParticleValidator
         particleMatchInfo.LastMatchedElement = null;
         particleMatchInfo.Match = ParticleMatch.Nomatch;
 
-        ParticleConstraint childConstraint;
         var constraintIndex = 0;
         var constraintTotal = ParticleConstraint.ChildrenParticles.Length;
 
@@ -35,7 +34,7 @@ class ChoiceParticleValidator : CompositeParticleValidator
 
         while (constraintIndex < constraintTotal && next is not null)
         {
-            childConstraint = ParticleConstraint.ChildrenParticles[constraintIndex];
+            var childConstraint = ParticleConstraint.ChildrenParticles[constraintIndex];
 
             // Use Reset() instead of new() to avoid heavy memory allocation and GC.
             childMatchInfo.Reset(next);

@@ -10,6 +10,7 @@ The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Ht
 - The properties of `Source` and `AuthorList` in a bibliography, and of `ShowEventRecordList` in PowerPoint, no longer remove each other. A `Source` only kept the one that was set last, such as its year, and lost its title.
 - `AddChild` and properties such as `Slide.SlideExtensionList` no longer put a child first that belongs last. It happened when the last child was an `mc:AlternateContent`, a comment or an unknown element, as in a worksheet that ends with form controls or a slide with a Morph transition. Excel and PowerPoint refused to open those files.
 - `Run.RunProperties` is now put before a drawing that is in an `mc:AlternateContent`, where it belongs. It was put after it.
+- On .NET Framework, `OfficeOpenXml` now also depends on the `System.Memory` package. So `Color.TryParse`, `Color.TryParseArgb`, `XmlChars.Strip` and `HexBinaryValue.Create` take a span there too, and `HexBinaryValue` has `TryWriteBytes`. These were only on .NET before.
 
 ## 0.7.0
 

@@ -140,10 +140,16 @@ sealed class MergedDocument(byte[] bytes) :
     public string? Referenced<T>(W.SectionProperties section, W.HeaderFooterValues type)
         where T : W.HeaderFooterReferenceType
     {
+        // Not as a T, because Rider then takes the null check for one that is never true
         var reference = section
             .Elements<T>()
-            .SingleOrDefault(_ => (_.Type?.Value ?? W.HeaderFooterValues.Default) == type);
-        return reference == null ? null : Main.GetPartById(reference.Id!.Value!).RootElement!.InnerText;
+            .SingleOrDefault<W.HeaderFooterReferenceType>(_ => (_.Type?.Value ?? W.HeaderFooterValues.Default) == type);
+        if (reference == null)
+        {
+            return null;
+        }
+
+        return Main.GetPartById(reference.Id!.Value!).RootElement!.InnerText;
     }
 
     public string? Header(W.SectionProperties section) =>

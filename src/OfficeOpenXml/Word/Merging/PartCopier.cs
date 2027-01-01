@@ -30,7 +30,11 @@ sealed class PartCopier(MainDocumentPart source, MainDocumentPart target, ThemeF
         {
             // VML has its own name for the relationship of a picture.
             if (attribute.NamespaceUri != RelationshipsNamespace &&
-                !(attribute.LocalName == "relid" && attribute.NamespaceUri == officeNamespace))
+                attribute is not
+                {
+                    LocalName: "relid",
+                    NamespaceUri: officeNamespace
+                })
             {
                 continue;
             }

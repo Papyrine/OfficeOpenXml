@@ -32,7 +32,7 @@ sealed class DivImporter(Document target, MainDocumentPart source)
             Add(div.Ancestors<W.Div>().LastOrDefault() ?? div);
         }
 
-        return mapped.TryGetValue(id, out var result) ? result : null;
+        return mapped.GetValueOrDefault(id);
     }
 
     W.Div? Find(string id) =>
@@ -73,15 +73,16 @@ sealed class DivImporter(Document target, MainDocumentPart source)
 
     // The ones that content refers to count as well, because it can do that without a block for it.
     HashSet<string> UsedIds(W.WebSettings settings) =>
-        new(
-            settings
-                .Descendants<W.Div>()
-                .Select(_ => _.Id?.Value)
-                .Concat(
-                    target
-                        .Stories
-                        .SelectMany(_ => _.Descendants<W.DivId>())
-                        .Select(_ => _.Val?.Value))
-                .OfType<string>(),
-            StringComparer.Ordinal);
+    [
+        with(StringComparer.Ordinal),
+        .. settings
+            .Descendants<W.Div>()
+            .Select(_ => _.Id?.Value)
+            .Concat(
+                target
+                    .Stories
+                    .SelectMany(_ => _.Descendants<W.DivId>())
+                    .Select(_ => _.Val?.Value))
+            .OfType<string>()
+    ];
 }

@@ -226,7 +226,7 @@ public class AppendPartTests
         for (var i = 0; i < objects.Count; i++)
         {
             var shape = objects[i].Descendants<V.Shape>().Single();
-            var file = objects[i].Descendants<OfficeOpenXml.Vml.Office.OleObject>().Single();
+            var file = objects[i].Descendants<V.Office.OleObject>().Single();
             await Assert.That(file.ShapeId!.Value).IsEqualTo(shape.Id!.Value);
             await Assert.That(shape.Type!.Value).IsEqualTo("#_x0000_t75");
             await Assert.That(BytesOf(merged.Main.GetPartById(file.Id!.Value!)).Single()).IsEqualTo((byte) (3 + i));
