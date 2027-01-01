@@ -7,11 +7,11 @@ using W = OfficeOpenXml.Wordprocessing;
 /// </summary>
 /// <remarks>
 /// A styles part without <c>w:docDefaults</c> leaves every viewer to substitute its own, and they
-/// disagree. Word, measured over COM, lays such a document out in Calibri 12pt with 8pt after each
-/// paragraph and a 278/240 multiple line (13.9pt at 12pt); other renderers pick other values. These
-/// are Word's values written out, so a document looks in Word exactly as it did before they were
-/// stated, and every other viewer now agrees with it. The heading definitions in
-/// <see cref="BuiltInStyleDefinitions"/> are Word's own and assume them.
+/// disagree. Word 16, measured over COM, lays such a document out at 12pt with 8pt after each
+/// paragraph and a 278/240 multiple line (13.9pt at 12pt), in the body font of the theme, which is
+/// Aptos when there is no theme part; other renderers pick other values. The size and spacing here
+/// are Word's. The font is not: Calibri was Word's default before Aptos, and the heading definitions
+/// in <see cref="BuiltInStyleDefinitions"/>, with their Calibri Light, are from then too.
 /// <para>
 /// Word substitutes per half: a styles part with <c>rPrDefault</c> but no <c>pPrDefault</c> still
 /// gets Word's paragraph values, and the reverse, but a half that is present is read as stated —

@@ -362,13 +362,14 @@ Each of these is a way to produce a document that opens wrong.
   only writes them into a document when a user inserts something that uses them, so a generated
   document that names one renders unstyled. `Styles.EnsureBuiltIn` supplies the definitions.
 - **Document defaults.** A document that states no `docDefaults` is laid out with whatever each
-  viewer substitutes, and they disagree: Word uses Calibri 12pt with 8pt after every paragraph and
-  a 1.16 line, and other renderers pick other values. `Document.Create` writes Word's values out, so
-  a document looks the same in Word as it did before and the same everywhere else.
-  `Styles.SetDefaults` merges what it is given onto those values and keeps the rest, so setting
-  only the size keeps Calibri, and setting only the space after keeps the 1.16 line. Replacing
-  would undo the point of writing them: a font default with a size and no face is Times New Roman
-  in Word, and one with a face and no size is 10pt.
+  viewer substitutes, and they disagree. Word 16 uses 12pt text with 8pt after every paragraph and
+  a 1.16 line, in the body font of the theme, or Aptos when the document has no theme. Other
+  renderers pick other values. `Document.Create` writes Word's size and spacing out, but with
+  Calibri, which was Word's default font before Aptos. So the font of a document doesn't depend on
+  what opens it. `Styles.SetDefaults` merges what it is given onto those values and keeps the rest,
+  so setting only the size keeps Calibri, and setting only the space after keeps the 1.16 line.
+  Replacing would undo the point of writing them: a font default with a size and no face is Times
+  New Roman in Word, and one with a face and no size is 10pt.
 - **Compatibility mode.** Without a settings part that says otherwise, Word opens a document in
   Word 2007 compatibility mode, with the newer layout switched off and "Compatibility Mode" in the
   title bar. `Document.Create` writes `compatibilityMode` 15. `Document.OpenForAppend` writes
@@ -434,7 +435,7 @@ and code that hands raw elements across a boundary has to keep working while it 
 
 | | | |
 |---|---|---|
-| `Document.Create()` | `Document` | A new document, stating Word's defaults and compatibility mode. |
+| `Document.Create()` | `Document` | A new document, stating its default font and spacing, and compatibility mode. |
 | `Document.OpenForAppend(...)` | `Document` | An existing one, to add content to — a branded template, typically, whose styles, headers and page setup the new content inherits. |
 | `DocumentView.Open(...)` | `DocumentView` | An existing one, to read. |
 

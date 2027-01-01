@@ -35,10 +35,10 @@ public sealed partial class Document :
     /// gets the bytes out.
     /// </summary>
     /// <remarks>
-    /// The document states the defaults Word would otherwise substitute (Calibri 12pt, 8pt after
-    /// each paragraph, a 1.16 line), so it lays out the same in every viewer, and a compatibility
-    /// mode of 15, so Word does not open it as a Word 2007 document. <see cref="Styles.SetDefaults"/>
-    /// changes any of the defaults and keeps the rest.
+    /// The document states its defaults (Calibri 12pt, 8pt after each paragraph, a 1.16 line), so
+    /// they do not depend on the viewer, and a compatibility mode of 15, so Word does not open it as
+    /// a Word 2007 document. <see cref="Styles.SetDefaults"/> changes any of the defaults and keeps
+    /// the rest.
     /// </remarks>
     public static Document Create()
     {

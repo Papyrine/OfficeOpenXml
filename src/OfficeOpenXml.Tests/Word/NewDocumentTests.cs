@@ -6,9 +6,10 @@ using W = OfficeOpenXml.Wordprocessing;
 /// </summary>
 /// <remarks>
 /// A styles part without <c>w:docDefaults</c> is laid out with whatever each viewer substitutes,
-/// and a document without a settings part opens in Word 2007 compatibility mode. The values pinned
-/// here are the ones Word 16 reported over COM for a document that states nothing — Calibri 12pt,
-/// 8pt after, a 13.9pt multiple line — and for one that states these, which Word lays out the same.
+/// and a document without a settings part opens in Word 2007 compatibility mode. The size and
+/// spacing pinned here are the ones Word 16 reports over COM for a document that states nothing:
+/// 12pt, 8pt after, a 13.9pt multiple line. It reports Aptos as the font of that document, or the
+/// body font of its theme. Calibri, pinned here, was the default before Aptos.
 /// </remarks>
 public class NewDocumentTests
 {
@@ -23,7 +24,7 @@ public class NewDocumentTests
     [Arguments(CreateOverload.InMemory)]
     [Arguments(CreateOverload.Stream)]
     [Arguments(CreateOverload.Path)]
-    public async Task EveryCreateOverloadStatesWordsDefaults(CreateOverload overload)
+    public async Task EveryCreateOverloadStatesTheDefaults(CreateOverload overload)
     {
         var bytes = Create(overload);
         DocumentAssert.IsValid(bytes);

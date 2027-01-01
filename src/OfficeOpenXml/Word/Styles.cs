@@ -152,10 +152,10 @@ public class Styles :
     /// </summary>
     /// <remarks>
     /// What the callbacks state is merged onto the defaults already there, and everything they
-    /// leave unstated is kept. A new document starts with Word's own values — Calibri 12pt, 8pt
-    /// after, a 1.16 multiple line — so setting only the size keeps Calibri, setting only the face
-    /// keeps 12pt, and setting only the space after keeps the 1.16 line. A document opened for
-    /// append keeps its template's defaults the same way.
+    /// leave unstated is kept. A new document starts with Calibri 12pt, 8pt after and a 1.16
+    /// multiple line, so setting only the size keeps Calibri, setting only the face keeps 12pt, and
+    /// setting only the space after keeps the 1.16 line. A document opened for append keeps its
+    /// template's defaults the same way.
     /// <para>
     /// Merged rather than replaced because Word substitutes for a missing value per half, not per
     /// property: a font default that states a size and no face is Times New Roman in Word, while
