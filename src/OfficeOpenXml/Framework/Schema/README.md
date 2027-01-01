@@ -46,12 +46,15 @@ For each type, there is a path description which flattens the composite particle
 
 This mapping is used to identify if a given type is before or the other in the collection of items. The logic of this is implemented in `CompiledParticle` and is exposed via the `IComparer<OpenXmlElement>` interface. The important flow is the following:
 
-- If it is within a choice, the other items in the choice need to be removed and replaced with the element
+- If it is within a choice that occurs once, the other items in the choice need to be removed and replaced with the element
 - If it is within a sequence, the element must be placed after the appropriate element
 - If it is within an all, the element should be placed at the end of the all
 
+How often an element can occur depends on the element and on everything around it, so each step of a path also has whether it can repeat. A group has no step of its own, so the particle in it has the occurrence of both. When an element or a choice around it can repeat, a new element is added beside the others. A sequence of several elements that can repeat is the exception, because the schema data only has it for properties, where each makes sense once.
+
 In all these cases, the APIs expose the following methods:
 
-- `Set<TElement>(TElement element)`: Clears out other instances and inserts the supplied element
+- `Set<TElement>(TElement element)`: Clears out other instances and inserts the supplied element. The typed properties use it
+- `Add<TElement>(TElement element)`: Inserts the supplied element, and only removes what can't be there beside it. `AddChild` uses it
 - `Get<TElement>()`: Returns the first element of the type
 - `GetCollection<TElement>()`: Returns a collection scoped to the specific element

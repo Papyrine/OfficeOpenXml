@@ -77,10 +77,10 @@ public class OpenXmlCompositeElementTest
         await Assert.That(target.Bold).IsSameReferenceAs(bold);
         await Assert.That(target.Italic).IsSameReferenceAs(italic);
         await Assert.That(target.Caps).IsSameReferenceAs(caps);
-        await Assert.That(target.LastChild).IsSameReferenceAs(miscNod);
+        await Assert.That(target.SequenceEqual([bold, italic, miscNod, caps])).IsTrue();
 
         var shadow = new Shadow();
-        target.InsertAfter(shadow, miscNod);
+        target.InsertAfter(shadow, caps);
         await Assert.That(target.Bold).IsSameReferenceAs(bold);
         await Assert.That(target.Italic).IsSameReferenceAs(italic);
         await Assert.That(target.Caps).IsSameReferenceAs(caps);

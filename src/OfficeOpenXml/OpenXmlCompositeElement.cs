@@ -161,6 +161,10 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
     /// <summary>
     /// Adds the specified element to the element if it is a known child. This adds the element in the correct location according to the schema.
     /// </summary>
+    /// <remarks>
+    /// When the schema only allows one element of its type, or one of several elements, the new one replaces the one that
+    /// is there. Elements that can occur many times are kept.
+    /// </remarks>
     /// <param name="newChild">The OpenXmlElement element to append.</param>
     /// <param name="throwOnError">A flag to indicate if the method should throw if the child could not be added.</param>
     /// <returns>Success if the element was added, otherwise <c>false</c>.</returns>
@@ -176,7 +180,7 @@ public abstract class OpenXmlCompositeElement : OpenXmlElement
             return false;
         }
 
-        var wasAdded = Metadata.Particle.Set(this, newChild);
+        var wasAdded = Metadata.Particle.Add(this, newChild);
 
         if (throwOnError && !wasAdded)
         {

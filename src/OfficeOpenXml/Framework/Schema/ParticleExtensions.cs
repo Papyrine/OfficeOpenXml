@@ -45,9 +45,30 @@ static class ParticleExtensions
         return null;
     }
 
+    /// <summary>
+    /// Adds an element at its position, and removes what can't be there beside it.
+    /// </summary>
+    public static bool Add(this CompiledParticle? compiled, OpenXmlCompositeElement parent, OpenXmlElement value)
+    {
+        if (compiled is null)
+        {
+            return false;
+        }
+
+        var collection = new ParticleCollection(value.Metadata.Type, compiled, parent);
+
+        collection.Clear(removeSameType: false);
+
+        return collection.Add(value);
+    }
+
     public static bool Set(this CompiledParticle? compiled, OpenXmlCompositeElement parent, OpenXmlElement value)
         => Set(compiled, parent, value, value.Metadata.Type);
 
+    /// <summary>
+    /// Replaces the elements of a type with an element, or removes them when it is null. This also removes what can't be
+    /// there beside it.
+    /// </summary>
     public static bool Set(this CompiledParticle? compiled, OpenXmlCompositeElement parent, OpenXmlElement? value, OpenXmlSchemaType? type)
     {
         if (type is null)
@@ -62,7 +83,7 @@ static class ParticleExtensions
 
         var collection = new ParticleCollection(type.Value, compiled, parent);
 
-        collection.Clear();
+        collection.Clear(removeSameType: true);
 
         if (value is not null)
         {

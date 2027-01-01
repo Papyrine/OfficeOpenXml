@@ -1,35 +1,75 @@
 ﻿// Copyright (c) Microsoft. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
+class ParticlePath : IComparable<ParticlePath>
 {
     readonly ParticlePathItem[] values;
 
-    public static ParticlePath Create(params ParticlePathItem[] values)
-        => new(values);
+    // Whether the element itself can repeat, without what is around it
+    readonly bool repeats;
 
-    ParticlePath(ParticlePathItem[] values) => this.values = values;
+    public static ParticlePath Create(ParticlePathItem[] values, bool repeats)
+        => new(values, repeats);
 
-    public ParticleType Type
+    ParticlePath(ParticlePathItem[] values, bool repeats)
     {
-        get
-        {
-            if (values.Length == 0)
-            {
-                return ParticleType.Invalid;
-            }
-
-            return values[^1].Type;
-        }
+        this.values = values;
+        this.repeats = repeats;
+        ReplacesAny = FindReplacesAny();
     }
 
-    public int CompareTo(ParticlePath? other)
-        => CompareTo(other, true);
+    /// <summary>
+    /// Gets a value indicating whether there are elements that a new one replaces, of its own type or another.
+    /// </summary>
+    public bool ReplacesAny { get; }
 
     public override string ToString()
         => string.Join<ParticlePathItem>(", ", values);
 
-    int CompareTo(ParticlePath? other, bool isCompare)
+    /// <summary>
+    /// Gets whether a new element replaces one at the other path, because only one of the two can be there. That is the
+    /// same element when it occurs once, or another one of the same choice when that occurs once.
+    /// </summary>
+    public bool Replaces(ParticlePath other)
+    {
+        for (var i = 0; i < values.Length && i < other.values.Length; i++)
+        {
+            var value = values[i];
+
+            if (value.Repeats)
+            {
+                // Each can be in one of its own
+                return false;
+            }
+
+            if (value.Index != other.values[i].Index)
+            {
+                return value.Type == ParticleType.Choice;
+            }
+        }
+
+        return !repeats;
+    }
+
+    bool FindReplacesAny()
+    {
+        foreach (var value in values)
+        {
+            if (value.Repeats)
+            {
+                return false;
+            }
+
+            if (value.Type == ParticleType.Choice)
+            {
+                return true;
+            }
+        }
+
+        return !repeats;
+    }
+
+    public int CompareTo(ParticlePath? other)
     {
         if (other is null)
         {
@@ -42,8 +82,8 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
 
         while (en.MoveNext() && on.MoveNext())
         {
-            var (currentParticleType, currentIndex) = en.Current;
-            var (otherParticleType, otherIndex) = on.Current;
+            var (currentParticleType, currentIndex, _) = en.Current;
+            var (otherParticleType, otherIndex, _) = on.Current;
 
             if (currentParticleType == ParticleType.Element && otherParticleType == ParticleType.Element)
             {
@@ -70,12 +110,10 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
             }
             else if (currentParticleType == ParticleType.All && otherParticleType == ParticleType.All)
             {
-                var compared = currentIndex.CompareTo(otherIndex);
-
-                if (compared != 0)
+                // Anything within an All is equivalent
+                if (currentIndex != otherIndex)
                 {
-                    // When checking for compare, anything within an All is equivalent. For equality, it needs to be the same
-                    return isCompare ? 0 : -1;
+                    return 0;
                 }
             }
             else
@@ -85,50 +123,6 @@ class ParticlePath : IComparable<ParticlePath>, IEquatable<ParticlePath>
         }
 
         return 0;
-    }
-
-    public bool IsSibling(ParticlePath? other)
-      => Equals(other, values.Length - 1);
-
-    public override bool Equals(object? obj)
-    {
-        if (obj is ParticlePath path)
-        {
-            return Equals(path);
-        }
-
-        return false;
-    }
-
-    /// <summary>
-    /// Checks if two <see cref="ParticlePath"/> instances are the same. They may not have the exact same sequence, but if they are replaceable, then they are equal.
-    /// </summary>
-    /// <param name="other"></param>
-    /// <returns></returns>
-    public bool Equals(ParticlePath? other)
-        => CompareTo(other, false) == 0;
-
-    public override int GetHashCode()
-        => HashCode.Combine(Type, values.Length);
-
-    bool Equals(ParticlePath? other, int length)
-    {
-        if (other is null)
-        {
-            return false;
-        }
-
-        length = Math.Min(other.values.Length, length);
-
-        for (var i = 0; i < length; i++)
-        {
-            if (!Equals(values[i], other.values[i]))
-            {
-                return false;
-            }
-        }
-
-        return true;
     }
 
     struct Enumerator(ParticlePath path)

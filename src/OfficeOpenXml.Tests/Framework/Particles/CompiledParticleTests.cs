@@ -251,6 +251,93 @@ public class CompiledParticleTests
     }
 
     [Test]
+    public async Task AllInSequence()
+    {
+        var particle = new CompositeParticle.Builder(ParticleType.Sequence, 0, 1)
+        {
+            new ElementParticle(T1.ElementType, 0, 1),
+            new CompositeParticle.Builder(ParticleType.All, 0, 1)
+            {
+                new ElementParticle(T2.ElementType, 0, 1),
+                new ElementParticle(T3.ElementType, 0, 1),
+            },
+            new ElementParticle(T4.ElementType, 0, 1),
+        }.Compile();
+        var t1 = new T1();
+        var t2 = new T2();
+        var t3 = new T3();
+        var t4 = new T4();
+        var data = new TestOpenXmlCompositeElement();
+
+        data.Append(t1, t4);
+
+        await Assert.That(particle.Set(data, t2)).IsTrue();
+        await Assert.That(data.SequenceEqual([t1, t2, t4])).IsTrue();
+
+        await Assert.That(particle.Set(data, t3)).IsTrue();
+        await Assert.That(data.SequenceEqual([t1, t2, t3, t4])).IsTrue();
+
+        // Replaces only the one with the same type
+        var second = new T2();
+        await Assert.That(particle.Set(data, second)).IsTrue();
+        await Assert.That(data.SequenceEqual([t1, t3, second, t4])).IsTrue();
+    }
+
+    [Test]
+    public async Task AddReplacesOnlyWhatOccursOnce()
+    {
+        // A choice that occurs once, with an element that can repeat and a choice that can
+        var particle = new CompositeParticle.Builder(ParticleType.Sequence, 1, 1)
+        {
+            new ElementParticle(T1.ElementType, 0, 1),
+            new CompositeParticle.Builder(ParticleType.Choice, 0, 1)
+            {
+                new ElementParticle(T2.ElementType, 0, 0),
+                new CompositeParticle.Builder(ParticleType.Group, 0, 0)
+                {
+                    new CompositeParticle.Builder(ParticleType.Choice, 1, 1)
+                    {
+                        new ElementParticle(T3.ElementType, 1, 1),
+                        new ElementParticle(T4.ElementType, 1, 1),
+                    },
+                },
+            },
+            new ElementParticle(T5.ElementType, 0, 2),
+        }.Compile();
+        var data = new TestOpenXmlCompositeElement();
+
+        await Add("name1", new T1());
+        await Add("name1 name5", new T5());
+        await Add("name1 name2 name5", new T2());
+        await Add("name1 name2 name2 name5", new T2());
+
+        // Replaces the other item of the outer choice, but not those of the inner one
+        await Add("name1 name3 name5", new T3());
+        await Add("name1 name3 name4 name5", new T4());
+        await Add("name1 name3 name4 name3 name5", new T3());
+        await Add("name1 name2 name5", new T2());
+
+        await Add("name1 name2 name5 name5", new T5());
+        await Add("name1 name2 name5 name5", new T1());
+
+        // Setting replaces its own type too, as a property does
+        await Assert.That(particle.Set(data, new T5())).IsTrue();
+        await Assert.That(Names()).IsEqualTo("name1 name2 name5");
+
+        await Assert.That(particle.Add(data, new T6())).IsFalse();
+        await Assert.That(Names()).IsEqualTo("name1 name2 name5");
+
+        async Task Add(string expected, OpenXmlElement element)
+        {
+            await Assert.That(particle.Add(data, element)).IsTrue();
+            await Assert.That(Names()).IsEqualTo(expected);
+            await Assert.That(data.Contains(element)).IsTrue();
+        }
+
+        string Names() => string.Join(" ", data.Select(_ => _.LocalName));
+    }
+
+    [Test]
     public async Task TwoElementOneCollectionInSequenceTest()
     {
         var particle = new CompositeParticle.Builder(ParticleType.Sequence, 0, 1)

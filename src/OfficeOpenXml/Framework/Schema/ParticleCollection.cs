@@ -20,11 +20,19 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
     }
 
     /// <summary>
-    /// Clears any elements that compare as equal based on the schema particles. For example, equivalent choice
-    /// items will be removed.
+    /// Removes the elements that can't be there beside a new one. That is the one of the same type when it occurs once,
+    /// and the other items of a choice when that occurs once.
     /// </summary>
-    public void Clear()
+    /// <param name="removeSameType">
+    /// Whether to remove the elements of the same type even when they can occur many times.
+    /// </param>
+    public void Clear(bool removeSameType)
     {
+        if (elementPath is null || !(removeSameType || elementPath.ReplacesAny))
+        {
+            return;
+        }
+
         var enumerator = new OpenXmlCompositeElementEnumerator(this);
 
         // We track an item to remove and do it after the enumerator is advanced to we don't try to remove
@@ -36,7 +44,8 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
             remove?.Remove();
             remove = null;
 
-            if (enumerator.Path is { } current && elementPath is not null && current.Equals(elementPath))
+            // Each type has one path, so the same path is the same type
+            if (enumerator.Path is { } current && ((removeSameType && current == elementPath) || elementPath.Replaces(current)))
             {
                 remove = enumerator.Current;
             }
@@ -60,6 +69,13 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
         if (IsNil)
         {
             return false;
+        }
+
+        // Usually, many elements of one type are added after each other. This doesn't read all of them for each.
+        if (element.LastChild is { } last && last.Metadata == value.Metadata)
+        {
+            element.InsertAfter(value, last);
+            return true;
         }
 
         var node = GetNode();
@@ -94,6 +110,11 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
         return false;
     }
 
+    /// <summary>
+    /// Gets the child that a new element goes after, or null when it goes first. It goes right before the first child
+    /// that belongs after it, and last when there is none. The children that the schema has no position for, such as
+    /// comments, don't count, so it goes first when all the others belong after it.
+    /// </summary>
     OpenXmlElement? GetNode()
     {
         if (elementPath is null)
@@ -101,37 +122,21 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
             return null;
         }
 
-        var enumerator = new OpenXmlCompositeElementEnumerator(this);
+        var enumerator = new OpenXmlCompositeElementEnumerator(this, readAlternateContent: true);
+        var isFirst = true;
 
         while (enumerator.MoveNext())
         {
-            var data = enumerator.Current!;
-            var compared = elementPath.CompareTo(enumerator.Path);
-
-            if (compared < 0)
+            if (elementPath.CompareTo(enumerator.Path) < 0)
             {
-                return data.PreviousSibling();
+                return enumerator.Current!.PreviousSibling();
             }
 
-            if (compared == 0)
-            {
-                var result = enumerator.Current;
-
-                while (enumerator.MoveNext() && elementPath.Equals(enumerator.Path))
-                {
-                    result = enumerator.Current;
-                }
-
-                return result;
-            }
-
-            if (data == element.LastChild)
-            {
-                return data;
-            }
+            isFirst = false;
         }
 
-        return null;
+        // The last child can be one without a position, which the enumerator doesn't return
+        return isFirst ? null : element.LastChild;
     }
 
     public Enumerator GetEnumerator() => new(element, type);
@@ -182,9 +187,14 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
         void IEnumerator.Reset() => throw new NotImplementedException();
     }
 
-    struct OpenXmlCompositeElementEnumerator(in ParticleCollection collection)
+    /// <param name="collection">The collection with the element to read the children of.</param>
+    /// <param name="readAlternateContent">
+    /// Whether an mc:AlternateContent is at the position of the elements in it. Otherwise it has none.
+    /// </param>
+    struct OpenXmlCompositeElementEnumerator(in ParticleCollection collection, bool readAlternateContent = false)
     {
         ParticleCollection collection = collection;
+        readonly bool readAlternateContent = readAlternateContent;
 
         // Children beside each other often have the same type, such as the runs of a paragraph, and then the same path
         ElementMetadata? lastMetadata;
@@ -224,14 +234,13 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
                 return Complete();
             }
 
-            if (collection.elementPath is { Type: ParticleType.All } elementPath && !elementPath.IsSibling(Path))
-            {
-                return Complete();
-            }
-
             return true;
         }
 
+        /// <summary>
+        /// Finds the first child that doesn't belong after the element. When no child has a position, it is the first
+        /// one, without a path.
+        /// </summary>
         bool Initialize()
         {
             Advance();
@@ -291,8 +300,30 @@ readonly struct ParticleCollection : IEnumerable<OpenXmlElement>
                 }
 
                 Path = lastPath;
+
+                if (Path is null && readAlternateContent && Current is AlternateContent)
+                {
+                    Path = FindContentPath(Current);
+                }
             }
             while (Path is null);
+        }
+
+        readonly ParticlePath? FindContentPath(OpenXmlElement alternateContent)
+        {
+            // The mc:Choice elements and the mc:Fallback
+            foreach (var branch in alternateContent.ChildElements)
+            {
+                foreach (var content in branch.ChildElements)
+                {
+                    if (collection.compiled.Find(content) is { } path)
+                    {
+                        return path;
+                    }
+                }
+            }
+
+            return null;
         }
     }
 }
