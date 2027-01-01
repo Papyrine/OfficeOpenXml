@@ -92,7 +92,8 @@ public class AppendPageTests
     static List<byte[]> Pages(byte[] document)
     {
         using var stream = new MemoryStream(document);
-        return [.. new SkiaDocumentConverter().ConvertToImageData(stream)];
+        // Linux has none of the fonts of these documents, and Morph throws for a missing one
+        return [.. new SkiaDocumentConverter().ConvertToImageData(stream, new() { FontFallback = _ => "Aptos" })];
     }
 
     static byte[] Merge(params byte[][] documents)
