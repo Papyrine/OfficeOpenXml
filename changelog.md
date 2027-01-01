@@ -2,6 +2,13 @@
 
 The notable changes in each version of the `OfficeOpenXml` and `OfficeOpenXml.Html` packages. Versions before 1.0.0 can have breaking changes.
 
+## 0.8.0
+
+- `AddChild` no longer removes children that can occur many times. Adding a `Paragraph` to a `Body` removed all its paragraphs and tables, and adding a `Cell` to a `Row` removed the other cells, without an error. It now only removes a child that the schema doesn't allow beside the new one, such as the `MergeCells` that a worksheet already has. So code that used it to replace something that can occur many times, such as a `ConditionalFormatting`, now gets a second one. Remove the old one first.
+- The properties of `Source` and `AuthorList` in a bibliography, and of `ShowEventRecordList` in PowerPoint, no longer remove each other. A `Source` only kept the one that was set last, such as its year, and lost its title.
+- `AddChild` and properties such as `Slide.SlideExtensionList` no longer put a child first that belongs last. It happened when the last child was an `mc:AlternateContent`, a comment or an unknown element, as in a worksheet that ends with form controls or a slide with a Morph transition. Excel and PowerPoint refused to open those files.
+- `Run.RunProperties` is now put before a drawing that is in an `mc:AlternateContent`, where it belongs. It was put after it.
+
 ## 0.7.0
 
 - Writing the same document again now gives the same bytes. Relationships without an ID got a random one, the properties of the package, such as the title, were in a part with a random name, and the zip file had the time when each part was written.
