@@ -40,12 +40,18 @@ var bytes = document.ToArray();
 
 On .NET 10 and later, `OfficeOpenXml.Streaming` writes Word, Excel and PowerPoint files to streams that can't seek, such as HTTP responses, without holding the whole file in memory.
 
+## HTML to Word and Excel
+
+A second package, [OfficeOpenXml.Html](https://www.nuget.org/packages/OfficeOpenXml.Html), converts HTML to Word documents and to rich text in Excel cells. It needs .NET 10 or later.
+
 ## Documentation and feedback
 
+- How-to guides: [files and parts](https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/HowToPackages.md), [Word](https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/HowToWord.md), [Excel](https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/HowToExcel.md) and [PowerPoint](https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/HowToPowerPoint.md)
 - Upgrading from OpenXmlKit: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/UpgradeFromOpenXmlKit.md
 - Upgrading from OpenXmlHtml: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/UpgradeFromOpenXmlHtml.md
 - Word documents: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/Word.md
 - Streaming: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/Streaming.md
+- HTML: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/Html.md
 - Official SDK docs: https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk
 - Source: https://github.com/Papyrine/OfficeOpenXml
 - Samples: https://github.com/Papyrine/OfficeOpenXml/blob/main/docs/Samples.md

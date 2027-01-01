@@ -14,7 +14,7 @@ dotnet test --project src/OfficeOpenXml.Html.Tests -c Release --treenode-filter 
 
 - The library references `src/OfficeOpenXml` as a project. A Release build packs it as `OfficeOpenXml.Html`, with the version in the root `Directory.Build.props`. Its package readme is `nuget.md` in its folder.
 - The tests only run on net11.0.
-- Building the test project runs MarkdownSnippets, which rewrites `docs/Html.md` from the `#region` snippets in `src/OfficeOpenXml.Html.Tests/Samples/`.
+- Building the test project runs MarkdownSnippets, which rewrites `docs/Html.md` and the HTML example in `readme.md` from the `#region` snippets in `src/OfficeOpenXml.Html.Tests/Samples/`.
 - The png snapshots need the fonts in `src/Fonts` to be installed.
 
 ## Verify Snapshot Testing

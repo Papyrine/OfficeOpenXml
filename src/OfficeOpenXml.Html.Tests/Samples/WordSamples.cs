@@ -189,6 +189,36 @@ public class WordSamples
     }
 
     [Test]
+    public async Task HeadingLevelOffset()
+    {
+        using var stream = new MemoryStream();
+        using var document = WordprocessingDocument.Create(stream, WordprocessingDocumentType.Document);
+        var mainPart = document.AddMainDocumentPart();
+        mainPart.Document = new(new Body());
+
+        #region HeadingLevelOffset
+
+        var settings = new HtmlConvertSettings
+        {
+            HeadingLevelOffset = 1
+        };
+
+        // The h1 gets the style Heading2, and the h2 gets Heading3
+        WordHtmlConverter.AppendHtml(
+            mainPart.Document.Body!,
+            "<h1>Results</h1><h2>By region</h2>",
+            mainPart,
+            settings);
+
+        #endregion
+
+        var styles = mainPart.Document.Body!
+            .Elements<Paragraph>()
+            .Select(_ => _.ParagraphProperties!.ParagraphStyleId!.Val!.Value!);
+        await Assert.That(styles).IsEquivalentTo(["Heading2", "Heading3"], CollectionOrdering.Matching);
+    }
+
+    [Test]
     public void SharedNumberingSession()
     {
         using var stream = new MemoryStream();

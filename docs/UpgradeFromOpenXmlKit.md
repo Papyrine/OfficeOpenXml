@@ -2,7 +2,7 @@
 
 [OpenXmlKit](https://github.com/Papyrine/OpenXmlKit) is now part of this library. The `OfficeOpenXml` package replaces both `OpenXmlKit` and `DocumentFormat.OpenXml`.
 
-The types and their members are nearly all the same as in OpenXmlKit 1.2, so most of the upgrade is replacing package references and namespaces. The [NuGet package](/readme.md#nuget-package) section of the readme says which versions are released.
+The types and their members are nearly all the same as in OpenXmlKit 1.2, so most of the upgrade is replacing package references and namespaces. The [NuGet packages](/readme.md#nuget-packages) section of the readme has links to the released versions.
 
 
 ## Before starting

@@ -2,6 +2,7 @@ The MIT License (MIT)
 
 Copyright (c) .NET Foundation and Contributors
 Copyright (c) Brandt Vavasour and Simon Cropp
+Copyright (c) Microsoft Corporation (the samples that the how-to guides in docs are based on)
 
 All rights reserved.
 

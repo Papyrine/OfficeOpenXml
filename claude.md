@@ -79,7 +79,8 @@ dotnet run --project src/OfficeOpenXml.Benchmarks -c Release -p:NetFramework=tru
 
 - [ProjectDefaults](https://github.com/SimonCropp/ProjectDefaults) supplies the language version, nullable and implicit usings, signing (`src/key.snk`), the package icon (`src/icon.png`) and readme (`src/nuget.md`), and most package metadata. Don't repeat those settings in the props or project files.
 - It also overwrites the root `.editorconfig` on each build, so put local rules in `src/OfficeOpenXml/.editorconfig`.
-- The code in `readme.md` and `docs/` is copied by MarkdownSnippets from the regions in `src/OfficeOpenXml.Tests`, when the tests project builds. They are in `Snippets`, `Samples`, `Word/WordSamples.cs` and `Streaming`. Edit the code there. `src/nuget.md` has plain code blocks, because nuget.org doesn't render the HTML that MarkdownSnippets adds.
+- The code in `readme.md` and `docs/` is copied by MarkdownSnippets from the regions in `src/OfficeOpenXml.Tests`, when the tests project builds. They are in `Snippets`, `Samples`, `Word/WordSamples.cs` and `Streaming`. Edit the code there. The code of `docs/Html.md` and the HTML example in the readme are in `src/OfficeOpenXml.Html.Tests/Samples`. `src/nuget.md` has plain code blocks, because nuget.org doesn't render the HTML that MarkdownSnippets adds.
+- The `docs/HowTo*.md` guides are based on the samples in [OfficeDev/open-xml-docs](https://github.com/OfficeDev/open-xml-docs), which is MIT licensed. The code of each is in the class with its name in `Snippets`, such as `ExcelGuide`. Each method there has a test that validates the document it changed. Write the text anew, and leave out what Microsoft quotes from the ISO standard, because the license does not cover it.
 
 ## Architecture
 

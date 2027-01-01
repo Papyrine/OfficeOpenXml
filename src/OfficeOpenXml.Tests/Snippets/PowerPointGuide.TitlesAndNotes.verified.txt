@@ -1,0 +1,39 @@
+﻿[
+  {
+    Title: Typical Performance Presentation ,
+    Notes:
+Presentation will be more of an overview presentation.  It will contain multiple PowerPoint features. 
+Used most of the slide layouts.  Dad’s tie template applied
+  },
+  {
+    Title: Text – different font applied to each bullet level
+  },
+  {
+    Title: Two Charts
+  },
+  {
+    Title: Inserted Objects,
+    Notes: All objects on this slide inserted off the insert object dialog: image document, word pad, equation3.0, powerpoint slide
+  },
+  {
+    Title: Some more text related features…
+  },
+  {
+    Title: Clipart & Text Placeholder
+  },
+  {
+    Notes:
+Inserted rainbow.gif from :\\powerpoint1\projects\Filters97\GIF\TestSuite\Real World\Internet\Regular
+Goldengate.bmp \\powerpoint1\projects\Filters97\bmp\from filters dir\AMERICA.24B
+Rubber-Necking \\powerpoint1\projects\Filters97\rubber-necking.jpg
+  },
+  {},
+  {
+    Title:
+Tediously Drawn “Network” diagrams 
+,
+    Notes: Copied content of slide from a previous presentation 
+  },
+  {},
+  {}
+]

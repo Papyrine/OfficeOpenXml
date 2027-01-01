@@ -23,7 +23,7 @@ OfficeOpenXml.Html has two HTML-to-Word code paths. Several features exist only 
 
 | Path | Entry points | Strengths | Limits |
 |------|--------------|-----------|--------|
-| **Flat segments** | `WordHtmlConverter.ToParagraphs`, `SpreadsheetHtmlConverter` | No `MainDocumentPart` required; cheap for simple rich text; drives xlsx runs | No tables, no real heading/list styles, no hyperlinks, no images, no CSS class mapping |
+| **Flat segments** | `WordHtmlConverter.ToParagraphs`, `SpreadsheetHtmlConverter` | `MainDocumentPart` is optional; cheap for simple rich text; drives xlsx runs | No tables, no real heading/list styles, no CSS class mapping. Images and links to other sites only when `ToParagraphs` is given a `MainDocumentPart`, and never in Excel |
 | **DOM builder** | `WordHtmlConverter.ToElements`, `AppendHtml`, `ConvertToDocx`, `ConvertFileToDocx` | Full feature set: tables, heading styles, real numbering, style mapping, images, footnotes, bookmarks, hyperlinks | Requires a `MainDocumentPart` |
 
 Features below are annotated `[flat]`, `[dom]`, or `[both]` to show which path they work on.
@@ -300,6 +300,7 @@ Model: `FormatState` (flat) / `RunFormatState` (DOM).
 - **HTML**: `<h1>`–`<h6>`
 - **DOM path**: Mapped to Word built-in heading styles via `WordStyleLookup`
 - **Flat path**: Emitted as bold paragraphs (no heading style reference)
+- **Options**: `HtmlConvertSettings.HeadingLevelOffset` shifts the level on the DOM path, kept between 1 and 9 (default 0)
 - **Test**: `WordHeadingTests`, `WordBlockTests.HeadingTags`
 
 
@@ -466,7 +467,7 @@ Entry points: `WordContentBuilder.ProcessTable`.
 
 - **HTML**: `<a href="https://...">`
 - **DOM path**: Emits a real `Hyperlink` with relationship
-- **Flat path**: Renders the URL in parentheses after the text
+- **Flat path**: Emits the same when `ToParagraphs` is given a `MainDocumentPart`. Without one, and in Excel, renders the URL in parentheses after the text
 - **Test**: `WordAnchorTests.ExternalLink`
 
 
@@ -525,7 +526,7 @@ Entry points: `ImageResolver`, `ImagePolicy`, `HtmlConvertSettings`.
 ### 6.5 SVG `DONE` `[dom]`
 
 - **HTML**: `<svg>` inline or `<img src="*.svg">`
-- **Behaviour**: Width/height inferred from `viewBox` when explicit dimensions are missing
+- **Behaviour**: For an inline `<svg>`, width/height are inferred from `viewBox` when explicit dimensions are missing. For an `<img>`, a missing dimension is 100px
 - **Test**: `WordConvertToDocxTests.InlineSvg`
 
 
@@ -539,10 +540,10 @@ Entry points: `ImageResolver`, `ImagePolicy`, `HtmlConvertSettings`.
 
 - **CSS**: `width`, `height` on `<img>` in pt, px, em, in, cm, mm
 - **Behaviour**: CSS `width`/`height` takes precedence over the HTML `width=`/`height=` attributes. Percentage values are ignored (Word images need absolute dimensions) and fall through to the HTML attribute if present.
-- **Class**: `ImageResolver.ParseImageDimensions`, `StyleParser.ParseLengthToPixels`
+- **Class**: `ImageResolver.ParseImageDimensions`, `ImageSize`, `StyleParser.ParseLengthToPixels`
 - **Test**: `WordImageSizingTests`
 
-> **Consumers**: When only one dimension is specified, the other defaults to 100px — aspect ratio is not inferred from intrinsic image dimensions. `object-fit` and `object-position` are not honoured.
+> **Consumers**: When only one dimension is specified, the other follows the proportions of the image. When neither is, the image has its own size, scaled down to 602px wide if it is wider, which is the text width of an A4 page. The size of an image can be read from png, gif, bmp and jpeg. For the other formats, a missing dimension is 100px. `object-fit` and `object-position` are not honoured.
 
 
 ### 6.8 Alt Fallback `DONE` `[both]`

@@ -4,7 +4,7 @@ Converts HTML to OpenXml elements for use in xlsx and docx files.
 
 Uses [AngleSharp](https://github.com/AngleSharp/AngleSharp) for HTML parsing and `OfficeOpenXml` for OpenXml generation.
 
-It is a separate package, `OfficeOpenXml.Html`, with the same version as `OfficeOpenXml`. The code is in [`src/OfficeOpenXml.Html`](/src/OfficeOpenXml.Html).
+It is a separate package, `OfficeOpenXml.Html`, with the same version as `OfficeOpenXml`. It needs .NET 10 or later, and doesn't support .NET Framework. The code is in [`src/OfficeOpenXml.Html`](/src/OfficeOpenXml.Html).
 
 This was the [OpenXmlHtml](https://nuget.org/packages/OpenXmlHtml/) package, built from [Papyrine/OpenXmlHtml](https://github.com/Papyrine/OpenXmlHtml) on `DocumentFormat.OpenXml` and OpenXmlKit. To move from it, see [Upgrading from OpenXmlHtml](UpgradeFromOpenXmlHtml.md).
 
@@ -197,7 +197,7 @@ Convert an HTML file to a docx file:
 ```cs
 WordHtmlConverter.ConvertFileToDocx(htmlPath, docxPath);
 ```
-<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L480-L484' title='Snippet source file'>snippet source</a> | <a href='#snippet-ConvertFileToDocx' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L510-L514' title='Snippet source file'>snippet source</a> | <a href='#snippet-ConvertFileToDocx' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 
@@ -225,7 +225,7 @@ WordHtmlConverter.SetHeader(headerMainPart,
 WordHtmlConverter.SetFooter(headerMainPart,
     """<p style="text-align: center; font-size: 9pt; color: gray">Confidential</p>""");
 ```
-<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L256-L275' title='Snippet source file'>snippet source</a> | <a href='#snippet-HeadersAndFooters' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L286-L305' title='Snippet source file'>snippet source</a> | <a href='#snippet-HeadersAndFooters' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Headers and footers support all the same HTML elements and CSS properties as the document body (tables, formatting, images, etc.). Overloads accepting `HtmlConvertSettings` are also available.
@@ -269,6 +269,31 @@ Available policies:
 All conversion methods (`ToParagraphs`, `ToElements`, `AppendHtml`, `ConvertToDocx`, `ConvertFileToDocx`) and their spreadsheet equivalents accept an `HtmlConvertSettings` parameter. A custom `HttpClient` can be provided via `HtmlConvertSettings.HttpClient`.
 
 
+### Heading Levels
+
+`<h1>` to `<h6>` get the Word styles `Heading1` to `Heading6`. When the HTML goes under a heading that the document already has, `HtmlConvertSettings.HeadingLevelOffset` moves its headings down:
+
+<!-- snippet: HeadingLevelOffset -->
+<a id='snippet-HeadingLevelOffset'></a>
+```cs
+var settings = new HtmlConvertSettings
+{
+    HeadingLevelOffset = 1
+};
+
+// The h1 gets the style Heading2, and the h2 gets Heading3
+WordHtmlConverter.AppendHtml(
+    mainPart.Document.Body!,
+    "<h1>Results</h1><h2>By region</h2>",
+    mainPart,
+    settings);
+```
+<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L199-L213' title='Snippet source file'>snippet source</a> | <a href='#snippet-HeadingLevelOffset' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
+
+The level stays between 1 and 9, whatever the offset is. The document needs the styles that the headings end up with, and `WordStyles.EnsureStyleDefinitions` only adds the ones up to `Heading6`. The offset has no effect on `ToParagraphs`, which writes headings as bold text without a style.
+
+
 ### Shared Numbering Session
 
 When calling `ToElements` multiple times to build a single Word document, each call normally creates its own bullet abstract numbering definition. Passing the same `HtmlNumberingSession` via `HtmlConvertSettings.NumberingSession` makes all calls share one definition:
@@ -286,7 +311,7 @@ var settings = new HtmlConvertSettings
 var first = WordHtmlConverter.ToElements("<ul><li>a</li><li>b</li></ul>", mainPart, settings);
 var second = WordHtmlConverter.ToElements("<ul><li>c</li><li>d</li></ul>", mainPart, settings);
 ```
-<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L199-L211' title='Snippet source file'>snippet source</a> | <a href='#snippet-SharedNumberingSession' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L229-L241' title='Snippet source file'>snippet source</a> | <a href='#snippet-SharedNumberingSession' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Without a session each `ToElements` call allocates its own abstract, which is harmless but produces redundant definitions. A session is only needed when you call `ToElements` several times against the same `MainDocumentPart` within one render.
@@ -304,7 +329,7 @@ A numbering part is created only when the converted HTML actually contains a lis
 // A bullet and a decimal definition for Word to reference, so it never has to create one.
 WordNumbering.EnsureListDefinitions(mainPart);
 ```
-<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L225-L230' title='Snippet source file'>snippet source</a> | <a href='#snippet-EnsureListDefinitions' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L255-L260' title='Snippet source file'>snippet source</a> | <a href='#snippet-EnsureListDefinitions' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 It adds one bullet and one decimal definition, each with a numbering instance (Word cannot apply an abstract definition that no instance points at). It is idempotent and safe to call either side of a conversion: a format already present is left alone, and new ids continue past the highest in use. The part is created with a deterministic relationship id, so output stays byte-reproducible.
@@ -324,7 +349,7 @@ The same problem applies to named paragraph styles. Applying **Heading 1** (or a
 // Normal + Heading1-6 + ListParagraph, so Word's style gallery is available.
 WordStyles.EnsureStyleDefinitions(mainPart);
 ```
-<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L243-L248' title='Snippet source file'>snippet source</a> | <a href='#snippet-EnsureStyleDefinitions' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L273-L278' title='Snippet source file'>snippet source</a> | <a href='#snippet-EnsureStyleDefinitions' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 It adds `Normal`, `Heading1`–`Heading6`, and `ListParagraph` with their built-in `w:styleId`s (Word links its Heading buttons to those ids, so they must be exact). It is idempotent — a style already present by id is left untouched, so a template's own definitions win — and the part is created with a deterministic relationship id, so output stays byte-reproducible.
@@ -350,7 +375,7 @@ WordHtmlConverter.AppendHtml(
     """,
     styleMainPart);
 ```
-<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L306-L319' title='Snippet source file'>snippet source</a> | <a href='#snippet-StyleMapping' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L336-L349' title='Snippet source file'>snippet source</a> | <a href='#snippet-StyleMapping' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
  * Paragraph styles (`w:type="paragraph"`) are applied via `ParagraphStyleId`
@@ -409,7 +434,7 @@ WordHtmlConverter.AppendHtml(
     """,
     styleMainPart);
 ```
-<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L347-L373' title='Snippet source file'>snippet source</a> | <a href='#snippet-StyleFromEnclosingBlock' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L377-L403' title='Snippet source file'>snippet source</a> | <a href='#snippet-StyleFromEnclosingBlock' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 The style is scoped to the block that set it:
@@ -450,7 +475,7 @@ WordHtmlConverter.ConvertToDocx(
 // IgnoredAttribute, width, "40%", w:gridCol takes an absolute width, ...
 // UnsupportedElement, iframe, no Word equivalent
 ```
-<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L430-L453' title='Snippet source file'>snippet source</a> | <a href='#snippet-Diagnostics' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L460-L483' title='Snippet source file'>snippet source</a> | <a href='#snippet-Diagnostics' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 Each `HtmlDiagnostic` carries a `Kind`, the `Name` of the property, attribute, or element, the `Value` that was discarded, and a `Reason`:

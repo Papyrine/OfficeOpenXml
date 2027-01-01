@@ -1,7 +1,8 @@
 # OfficeOpenXml
 
 [![Build](https://github.com/Papyrine/OfficeOpenXml/actions/workflows/build.yml/badge.svg)](https://github.com/Papyrine/OfficeOpenXml/actions/workflows/build.yml)
-[![NuGet Status](https://img.shields.io/nuget/v/OfficeOpenXml.svg)](https://www.nuget.org/packages/OfficeOpenXml/)
+[![NuGet Status](https://img.shields.io/nuget/v/OfficeOpenXml.svg?label=OfficeOpenXml)](https://www.nuget.org/packages/OfficeOpenXml/)
+[![NuGet Status](https://img.shields.io/nuget/v/OfficeOpenXml.Html.svg?label=OfficeOpenXml.Html)](https://www.nuget.org/packages/OfficeOpenXml.Html/)
 
 A .NET library for reading, writing and validating Word, Excel and PowerPoint files (docx, xlsx and pptx). Office is not required.
 
@@ -12,17 +13,20 @@ Most of the API is low level. It has a class for each XML element in the file fo
 * [`OfficeOpenXml.Word`](docs/Word.md) builds and reads Word documents, and takes care of the details that are easy to get wrong.
 * [`OfficeOpenXml.Streaming`](docs/Streaming.md) writes Word, Excel and PowerPoint files to streams that can't seek, such as HTTP responses. It needs .NET 10 or later.
 
+A second package, [`OfficeOpenXml.Html`](docs/Html.md), converts HTML to Word and Excel content.
 
-## NuGet package
 
-Everything is in one package, [`OfficeOpenXml`](https://www.nuget.org/packages/OfficeOpenXml/). The first release is 0.1.0, and versions before 1.0.0 can have breaking changes.
+## NuGet packages
 
-It supports .NET 10 and later, and .NET Framework 4.7.2 and later.
+* [`OfficeOpenXml`](https://www.nuget.org/packages/OfficeOpenXml/) has everything except the HTML conversion. It supports .NET 10 and later, and .NET Framework 4.7.2 and later.
+* [`OfficeOpenXml.Html`](https://www.nuget.org/packages/OfficeOpenXml.Html/) converts HTML, and brings in `OfficeOpenXml`. It needs .NET 10 or later.
+
+Each release has both packages, with the same version. Versions before 1.0.0 can have breaking changes.
 
 
 ## Usage
 
-The examples use these namespaces, apart from the one for `OfficeOpenXml.Word`:
+The examples use these namespaces, apart from the ones for `OfficeOpenXml.Word` and `OfficeOpenXml.Html`:
 
 <!-- snippet: Namespaces -->
 <a id='snippet-Namespaces'></a>
@@ -127,6 +131,31 @@ foreach (var text in xml.Descendants(W.t))
 <sup><a href='/src/OfficeOpenXml.Tests/Snippets/ReadmeSnippets.cs#L79-L88' title='Snippet source file'>snippet source</a> | <a href='#snippet-QueryDocument' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
+
+### Convert HTML to a Word document
+
+This is in the `OfficeOpenXml.Html` package, and the namespace has the same name.
+
+<!-- snippet: ConvertToDocx -->
+<a id='snippet-ConvertToDocx'></a>
+```cs
+using var stream = new MemoryStream();
+WordHtmlConverter.ConvertToDocx(
+    """
+    <h1>Report</h1>
+    <p>This is a <b>bold</b> statement.</p>
+    <ul>
+      <li>Item one</li>
+      <li>Item two</li>
+    </ul>
+    """,
+    stream);
+```
+<sup><a href='/src/OfficeOpenXml.Html.Tests/Samples/WordSamples.cs#L69-L83' title='Snippet source file'>snippet source</a> | <a href='#snippet-ConvertToDocx' title='Start of snippet'>anchor</a></sup>
+<!-- endSnippet -->
+
+HTML can also be added to a document that is open, or put in an Excel cell as rich text. [HTML](docs/Html.md) has examples of both.
+
 For more, see the [samples](docs/Samples.md).
 
 
@@ -149,19 +178,23 @@ Check these first:
 
 * .NET 8, .NET 9 and .NET Standard are not supported.
 * Other packages that depend on `DocumentFormat.OpenXml` can be used in the same project, but they won't accept objects from this library, such as a `WordprocessingDocument`.
-* [EPPlus](https://github.com/EPPlusSoftware/EPPlus) also uses the `OfficeOpenXml` namespace, so some type names could be ambiguous in a project that uses both.
 
 [Differences from Open-XML-SDK](docs/Differences.md) has the full list.
 
 
 ## Documentation
 
-* [Microsoft's Open XML SDK documentation](https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk) also applies to this fork, apart from the package names and namespaces. It has how-to guides for [Word](https://learn.microsoft.com/en-us/office/open-xml/word/overview), [Excel](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/overview) and [PowerPoint](https://learn.microsoft.com/en-us/office/open-xml/presentation/overview).
+* How-to guides, based on Microsoft's:
+  * [Opening files and working with parts](docs/HowToPackages.md)
+  * [Word](docs/HowToWord.md)
+  * [Excel](docs/HowToExcel.md)
+  * [PowerPoint](docs/HowToPowerPoint.md)
 * [Word documents](docs/Word.md) covers building and reading with `OfficeOpenXml.Word`.
 * [Streaming](docs/Streaming.md) covers writing files with `OfficeOpenXml.Streaming`.
 * [Samples](docs/Samples.md) has threaded comments, SVG images, document tasks and more.
 * [HTML](docs/Html.md) covers converting HTML to Word and Excel content, with the `OfficeOpenXml.Html` package.
 * [Features](docs/Features.md) explains how to extend documents and parts with custom behavior.
+* [Microsoft's Open XML SDK documentation](https://learn.microsoft.com/en-us/office/open-xml/open-xml-sdk) also applies to this fork, apart from the package names and namespaces.
 
 
 ## Known issues
@@ -182,4 +215,4 @@ dotnet test --solution src/OfficeOpenXml.slnx
 
 ## License
 
-[MIT](LICENSE). Most of the code comes from the Open XML SDK, by Microsoft and its contributors. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` come from OpenXmlKit, by Brandt Vavasour and Simon Cropp.
+[MIT](license.md). Most of the code comes from the Open XML SDK, by Microsoft and its contributors. `OfficeOpenXml.Word` and `OfficeOpenXml.Streaming` come from OpenXmlKit, by [Brandt Vavasour](https://github.com/BrandtVavasour) and [Simon Cropp](https://github.com/SimonCropp). `OfficeOpenXml.Html` comes from OpenXmlHtml, by Simon Cropp.
